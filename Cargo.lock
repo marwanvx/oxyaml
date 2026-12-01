@@ -177,6 +177,7 @@ version = "0.0.0"
 name = "oxyaml_server"
 version = "0.0.0"
 dependencies = [
+ "crossbeam-channel",
  "gen-lsp-types",
  "lsp-server",
  "serde_json",

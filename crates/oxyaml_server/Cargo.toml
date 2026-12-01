@@ -11,7 +11,13 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+# Requests that only exist to test the scheduler (blocking, panicking). The `oxyaml` crate enables
+# it for its integration tests through a dev-dependency, so release builds never contain it.
+test-requests = []
+
 [dependencies]
+crossbeam-channel.workspace = true
 gen-lsp-types.workspace = true
 lsp-server.workspace = true
 serde_json.workspace = true

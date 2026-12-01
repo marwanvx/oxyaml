@@ -50,6 +50,17 @@ fn ci() -> ExitCode {
             "-D",
             "warnings",
         ],
+        // Without dev-dependencies, so the shipped feature set (no `test-requests`) is linted too.
+        &[
+            "clippy",
+            "--workspace",
+            "--lib",
+            "--bins",
+            "--locked",
+            "--",
+            "-D",
+            "warnings",
+        ],
         &["test", "--workspace", "--locked"],
     ];
     for args in steps {

@@ -4,6 +4,7 @@
 mod common;
 
 use std::process::Command;
+use std::time::{Duration, Instant};
 
 use common::{Client, editor_capabilities};
 use serde_json::{Value, json};
@@ -11,6 +12,8 @@ use serde_json::{Value, json};
 const INVALID_REQUEST: i64 = -32600;
 const METHOD_NOT_FOUND: i64 = -32601;
 const SERVER_NOT_INITIALIZED: i64 = -32002;
+const REQUEST_CANCELLED: i64 = -32800;
+const INTERNAL_ERROR: i64 = -32603;
 
 #[test]
 fn launch_flags() {
@@ -164,4 +167,100 @@ fn closed_stdin_without_exit_code_1() {
     let mut client = Client::spawn(&["--stdio"]);
     client.start();
     assert_eq!(client.wait_exit().code, Some(1));
+}
+
+// Scheduler scenarios. `oxyaml/test/*` exist only in builds with the `test-requests` feature, which
+// this crate's dev-dependency on oxyaml_server turns on.
+
+#[test]
+fn cancelled_request_gets_request_cancelled() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    client.send(&json!({"jsonrpc": "2.0", "id": 100, "method": "oxyaml/test/block", "params": {}}));
+    client.notify("$/cancelRequest", &json!({"id": 100}));
+
+    let response = client.recv();
+    assert_eq!(response["id"], 100);
+    assert_eq!(response["error"]["code"], REQUEST_CANCELLED);
+
+    // The handler sees its token cancelled and finishes; its answer must be dropped, so nothing
+    // else may arrive for id 100.
+    assert_eq!(client.recv_within(Duration::from_millis(300)), None);
+    let echo = client.request("oxyaml/test/echo", &json!("still serving"));
+    assert_eq!(echo["result"], "still serving");
+}
+
+#[test]
+fn cancelling_a_finished_request_is_ignored() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    let echo = client.request("oxyaml/test/echo", &json!(1));
+    assert_eq!(echo["result"], 1);
+    client.notify("$/cancelRequest", &json!({"id": 1}));
+    assert_eq!(client.recv_within(Duration::from_millis(200)), None);
+}
+
+#[test]
+fn handler_panic_gets_internal_error_and_server_keeps_serving() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    let response = client.request("oxyaml/test/panic", &json!({}));
+    assert_eq!(response["error"]["code"], INTERNAL_ERROR);
+    let echo = client.request("oxyaml/test/echo", &json!("next"));
+    assert_eq!(echo["result"], "next");
+}
+
+#[test]
+fn background_handler_panic_gets_internal_error_and_server_keeps_serving() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    // Twice as often as there can be workers, so a worker lost to a panic would starve the pool.
+    for _ in 0..20 {
+        let response = client.request("oxyaml/test/panicInBackground", &json!({}));
+        assert_eq!(response["error"]["code"], INTERNAL_ERROR);
+    }
+    let block = client.request("oxyaml/test/block", &json!({"timeoutMs": 10}));
+    assert_eq!(block["result"], "timeout");
+}
+
+#[test]
+fn notification_panic_keeps_serving() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    client.notify("oxyaml/test/panicNotification", &json!({}));
+    let echo = client.request("oxyaml/test/echo", &json!("next"));
+    assert_eq!(echo["result"], "next");
+}
+
+#[test]
+fn background_task_does_not_block_other_requests() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    client.send(&json!({"jsonrpc": "2.0", "id": 100, "method": "oxyaml/test/block", "params": {}}));
+    let echo = client.request("oxyaml/test/echo", &json!("while blocked"));
+    assert_eq!(echo["result"], "while blocked");
+}
+
+#[test]
+fn shutdown_while_a_background_task_runs_exits_cleanly() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    client.send(&json!({"jsonrpc": "2.0", "id": 100, "method": "oxyaml/test/block", "params": {}}));
+    let response = client.shutdown();
+    assert_eq!(response["result"], Value::Null);
+    client.exit();
+    let started = Instant::now();
+    assert_eq!(client.wait_exit().code, Some(0));
+    assert!(
+        started.elapsed() < Duration::from_secs(5),
+        "exit waited for the blocked task"
+    );
+}
+
+#[test]
+fn request_unknown_to_the_scheduler_is_method_not_found() {
+    let mut client = Client::spawn(&["--stdio"]);
+    client.start();
+    let response = client.request("oxyaml/test/nope", &json!({}));
+    assert_eq!(response["error"]["code"], METHOD_NOT_FOUND);
 }

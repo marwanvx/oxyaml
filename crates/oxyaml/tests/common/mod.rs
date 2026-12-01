@@ -99,6 +99,11 @@ impl Client {
             .expect("the server sends a message in time")
     }
 
+    /// The next message if one arrives within `wait`; used to prove that nothing else is sent.
+    pub fn recv_within(&self, wait: Duration) -> Option<Value> {
+        self.messages.recv_timeout(wait).ok()
+    }
+
     /// `initialize` with the given client capabilities; returns the `result` object.
     pub fn initialize(&mut self, capabilities: &Value) -> Value {
         let response = self.request(

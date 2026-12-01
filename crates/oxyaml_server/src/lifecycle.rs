@@ -7,10 +7,12 @@
 //! with 0 after `shutdown` and 1 without it.
 
 use gen_lsp_types::{InitializeParams, LspNotificationMethod, LspRequestMethod};
-use lsp_server::{Connection, ErrorCode, Message, Request, Response};
+use lsp_server::{Connection, ErrorCode, Message, Response};
 
-use crate::capabilities::{PositionEncoding, initialize_result};
+use crate::capabilities::initialize_result;
 use crate::error::ServerError;
+use crate::scheduler::Scheduler;
+use crate::session::Session;
 
 /// How the server stopped; the binary turns it into the process exit code.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -35,55 +37,77 @@ impl ExitStatus {
 /// Serves LSP over stdin/stdout until the client ends the session.
 ///
 /// # Errors
-/// Returns an error when a transport thread fails.
+/// Returns an error when a worker or transport thread fails.
 pub fn serve_stdio() -> Result<ExitStatus, ServerError> {
     let (connection, io_threads) = Connection::stdio();
     let status = serve(&connection);
     // The writer thread ends when the connection's sender is dropped.
     drop(connection);
     io_threads.join()?;
-    Ok(status)
+    status
 }
 
 /// Serves one client connection until it ends the session.
-#[must_use]
-pub fn serve(connection: &Connection) -> ExitStatus {
-    let Some(_session) = initialize(connection) else {
-        return ExitStatus::Unclean;
+///
+/// # Errors
+/// Returns an error when the worker threads cannot be started.
+pub fn serve(connection: &Connection) -> Result<ExitStatus, ServerError> {
+    let Some(mut session) = initialize(connection) else {
+        return Ok(ExitStatus::Unclean);
     };
+    let scheduler = Scheduler::new(connection.sender.clone())?;
     let mut phase = Phase::Running;
-    loop {
+    let status = loop {
         let Ok(message) = connection.receiver.recv() else {
-            return phase.exit_status();
+            break phase.exit_status();
         };
         match message {
-            Message::Request(request) => {
-                let response = handle_request(&mut phase, request);
-                if connection.sender.send(response.into()).is_err() {
-                    return phase.exit_status();
+            Message::Request(request) => match phase {
+                Phase::ShuttingDown => {
+                    let response = Response::new_err(
+                        request.id,
+                        ErrorCode::InvalidRequest as i32,
+                        "Server is shutting down.".to_owned(),
+                    );
+                    if connection.sender.send(response.into()).is_err() {
+                        break phase.exit_status();
+                    }
                 }
-            }
+                Phase::Running => match LspRequestMethod::from(request.method.as_str()) {
+                    LspRequestMethod::Shutdown => {
+                        phase = Phase::ShuttingDown;
+                        let response = Response::new_ok(request.id, ());
+                        if connection.sender.send(response.into()).is_err() {
+                            break phase.exit_status();
+                        }
+                    }
+                    LspRequestMethod::Initialize => {
+                        let response = Response::new_err(
+                            request.id,
+                            ErrorCode::InvalidRequest as i32,
+                            "Server is already initialized.".to_owned(),
+                        );
+                        if connection.sender.send(response.into()).is_err() {
+                            break phase.exit_status();
+                        }
+                    }
+                    _ => scheduler.request(&mut session, request),
+                },
+            },
             Message::Notification(notification) => {
                 if LspNotificationMethod::from(notification.method.as_str())
                     == LspNotificationMethod::Exit
                 {
-                    return phase.exit_status();
+                    break phase.exit_status();
                 }
-                // `initialized` starts the settings pull in task 5.3; every other notification
-                // belongs to features that are not built yet, and the protocol lets a server drop them.
+                scheduler.notification(&mut session, notification);
             }
             // Answers to server-to-client requests (settings pull, from task 5.3) land here.
             Message::Response(_) => {}
         }
-    }
-}
-
-/// What the client negotiated at `initialize`; later tasks keep their session state here.
-#[derive(Debug)]
-struct Session {
-    /// Used by document sync (task 5.4).
-    #[expect(dead_code, reason = "read by document sync in task 5.4")]
-    position_encoding: PositionEncoding,
+    };
+    scheduler.stop();
+    Ok(status)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -134,7 +158,7 @@ fn initialize(connection: &Connection) -> Option<Session> {
                     .sender
                     .send(Response::new_ok(request.id, result).into())
                     .ok()?;
-                return Some(Session { position_encoding });
+                return Some(Session::new(position_encoding));
             }
             Message::Notification(notification) => {
                 if LspNotificationMethod::from(notification.method.as_str())
@@ -145,31 +169,5 @@ fn initialize(connection: &Connection) -> Option<Session> {
             }
             Message::Response(_) => {}
         }
-    }
-}
-
-fn handle_request(phase: &mut Phase, request: Request) -> Response {
-    if *phase == Phase::ShuttingDown {
-        return Response::new_err(
-            request.id,
-            ErrorCode::InvalidRequest as i32,
-            "Server is shutting down.".to_owned(),
-        );
-    }
-    match LspRequestMethod::from(request.method.as_str()) {
-        LspRequestMethod::Shutdown => {
-            *phase = Phase::ShuttingDown;
-            Response::new_ok(request.id, ())
-        }
-        LspRequestMethod::Initialize => Response::new_err(
-            request.id,
-            ErrorCode::InvalidRequest as i32,
-            "Server is already initialized.".to_owned(),
-        ),
-        _ => Response::new_err(
-            request.id,
-            ErrorCode::MethodNotFound as i32,
-            format!("Unhandled method {}", request.method),
-        ),
     }
 }
