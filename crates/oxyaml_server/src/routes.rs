@@ -5,6 +5,7 @@ use serde_json::Value;
 
 use crate::cancel::CancelToken;
 use crate::session::{Session, Snapshot};
+use crate::settings_intake;
 
 /// What a request handler returns: the result, or the error to answer with.
 pub(crate) type HandlerResult = Result<Value, lsp_server::ResponseError>;
@@ -15,7 +16,7 @@ pub(crate) type LocalRequest = fn(&mut Session, Value) -> HandlerResult;
 pub(crate) type BackgroundRequest = fn(&Snapshot, &CancelToken, Value) -> HandlerResult;
 /// Notifications always run on the main loop, in arrival order; slow follow-up work is spawned
 /// from them as background tasks.
-pub(crate) type LocalNotification = fn(&mut Session, Value);
+pub(crate) type LocalNotification = fn(&mut Session, &Value);
 
 #[cfg_attr(
     not(feature = "test-requests"),
@@ -44,17 +45,15 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     None
 }
 
-#[cfg_attr(
-    not(feature = "test-requests"),
-    allow(
-        unused_variables,
-        reason = "the first real handlers arrive with document sync (5.4)"
-    )
-)]
 pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<LocalNotification> {
-    #[cfg(feature = "test-requests")]
-    if let Some(route) = crate::test_requests::notification_route(method) {
-        return Some(route);
+    match method {
+        LspNotificationMethod::Initialized => Some(settings_intake::initialized),
+        LspNotificationMethod::WorkspaceDidChangeConfiguration => {
+            Some(settings_intake::did_change_configuration)
+        }
+        #[cfg(feature = "test-requests")]
+        method => crate::test_requests::notification_route(method),
+        #[cfg(not(feature = "test-requests"))]
+        _ => None,
     }
-    None
 }

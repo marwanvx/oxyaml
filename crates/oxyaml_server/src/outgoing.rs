@@ -1,0 +1,58 @@
+//! Requests the server sends to the client, matched with their answers by id.
+
+use std::collections::HashMap;
+
+use crossbeam_channel::Sender;
+use gen_lsp_types::LspRequestMethod;
+use lsp_server::{Message, Request, RequestId};
+use serde::Serialize;
+
+use crate::log;
+
+/// What to do with the answer to an outgoing request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Purpose {
+    /// `workspace/configuration` for the four settings sections.
+    PullSettings,
+    /// `client/registerCapability`: only a failure is worth a log line.
+    Register,
+}
+
+#[derive(Debug)]
+pub(crate) struct Outgoing {
+    sender: Sender<Message>,
+    next_id: i32,
+    pending: HashMap<RequestId, Purpose>,
+}
+
+impl Outgoing {
+    pub(crate) fn new(sender: Sender<Message>) -> Self {
+        Self {
+            sender,
+            next_id: 0,
+            pending: HashMap::new(),
+        }
+    }
+
+    /// Sends a request; its answer arrives as a response that [`complete`](Self::complete) matches.
+    pub(crate) fn send(
+        &mut self,
+        purpose: Purpose,
+        method: LspRequestMethod<'_>,
+        params: impl Serialize,
+    ) {
+        let id = RequestId::from(self.next_id);
+        self.next_id += 1;
+        let request = Request::new(id.clone(), method.as_str().to_owned(), params);
+        if self.sender.send(request.into()).is_ok() {
+            self.pending.insert(id, purpose);
+        } else {
+            log::error("the client is gone; dropped a request to it");
+        }
+    }
+
+    /// The purpose of the request `id` answers, once.
+    pub(crate) fn complete(&mut self, id: &RequestId) -> Option<Purpose> {
+        self.pending.remove(id)
+    }
+}

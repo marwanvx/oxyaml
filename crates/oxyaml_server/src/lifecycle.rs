@@ -6,13 +6,16 @@
 //! `ServerNotInitialized`, requests after `shutdown` get `InvalidRequest`, `exit` ends the process
 //! with 0 after `shutdown` and 1 without it.
 
+use std::sync::Arc;
+
 use gen_lsp_types::{InitializeParams, LspNotificationMethod, LspRequestMethod};
 use lsp_server::{Connection, ErrorCode, Message, Response};
 
 use crate::capabilities::initialize_result;
 use crate::error::ServerError;
-use crate::scheduler::Scheduler;
-use crate::session::Session;
+use crate::scheduler::{self, Scheduler};
+use crate::session::{ClientSupport, Session};
+use crate::settings_intake;
 
 /// How the server stopped; the binary turns it into the process exit code.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -102,8 +105,7 @@ pub fn serve(connection: &Connection) -> Result<ExitStatus, ServerError> {
                 }
                 scheduler.notification(&mut session, notification);
             }
-            // Answers to server-to-client requests (settings pull, from task 5.3) land here.
-            Message::Response(_) => {}
+            Message::Response(response) => scheduler::response(&mut session, response),
         }
     };
     scheduler.stop();
@@ -158,7 +160,18 @@ fn initialize(connection: &Connection) -> Option<Session> {
                     .sender
                     .send(Response::new_ok(request.id, result).into())
                     .ok()?;
-                return Some(Session::new(position_encoding));
+                let mut session = Session::new(
+                    position_encoding,
+                    ClientSupport::from_capabilities(&params.capabilities),
+                    connection.sender.clone(),
+                );
+                if let Some(options) = &params.initialization_options {
+                    settings_intake::apply_initialization_options(
+                        Arc::make_mut(&mut session.settings),
+                        options,
+                    );
+                }
+                return Some(session);
             }
             Message::Notification(notification) => {
                 if LspNotificationMethod::from(notification.method.as_str())

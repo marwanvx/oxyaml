@@ -1,0 +1,91 @@
+//! Settings intake (spec: server-lifecycle, "Settings intake"). yls reads settings from the
+//! `workspace/configuration` pull only; `initializationOptions` and pushed settings are oxyaml
+//! additions (docs/DIFFERENCES.md entries 6 and 7).
+
+use std::sync::Arc;
+
+use gen_lsp_types::{
+    ConfigurationItem, ConfigurationParams, LspRequestMethod, Registration, RegistrationParams,
+};
+use lsp_server::Response;
+use serde_json::{Value, json};
+
+use crate::log;
+use crate::outgoing::Purpose;
+use crate::session::Session;
+use oxyaml_settings::{Sections, Settings};
+
+/// Settings sent with `initialize` (`initializationOptions`, keyed by section name).
+pub(crate) fn apply_initialization_options(settings: &mut Settings, options: &Value) {
+    if options.is_object() {
+        settings.apply(&Sections::from_keyed(options));
+    }
+}
+
+/// `initialized`: follow yls and register for configuration changes, then pull the settings.
+pub(crate) fn initialized(session: &mut Session, _params: &Value) {
+    if session.client.registers_config_changes {
+        let registration = Registration {
+            id: "oxyaml-didChangeConfiguration".to_owned(),
+            method: "workspace/didChangeConfiguration".to_owned(),
+            // yls sends an empty object here.
+            register_options: Some(json!({})),
+        };
+        session.outgoing.send(
+            Purpose::Register,
+            LspRequestMethod::ClientRegisterCapability,
+            RegistrationParams {
+                registrations: vec![registration],
+            },
+        );
+    }
+    if session.client.configuration {
+        pull(session);
+    }
+}
+
+/// `workspace/didChangeConfiguration`: pull again; a client that cannot be pulled from is trusted
+/// to push the sections in `settings`.
+pub(crate) fn did_change_configuration(session: &mut Session, params: &Value) {
+    if session.client.configuration {
+        pull(session);
+    } else if let Some(pushed) = params.get("settings") {
+        apply(session, &Sections::from_keyed(pushed));
+    }
+}
+
+/// The answer to one of the server's requests.
+pub(crate) fn response(session: &mut Session, response: Response) {
+    let Some(purpose) = session.outgoing.complete(&response.id) else {
+        return;
+    };
+    match (purpose, response.response_result) {
+        (Purpose::PullSettings, Ok(result)) => apply(session, &Sections::from_pull(&result)),
+        (Purpose::PullSettings, Err(error)) => {
+            log::error(&format!("settings pull failed: {}", error.message));
+        }
+        (Purpose::Register, Err(error)) => {
+            log::error(&format!("registration failed: {}", error.message));
+        }
+        (Purpose::Register, Ok(_)) => {}
+    }
+}
+
+fn pull(session: &mut Session) {
+    let items = Sections::NAMES
+        .iter()
+        .map(|name| ConfigurationItem {
+            section: Some((*name).to_owned()),
+            ..ConfigurationItem::default()
+        })
+        .collect();
+    session.outgoing.send(
+        Purpose::PullSettings,
+        LspRequestMethod::WorkspaceConfiguration,
+        ConfigurationParams { items },
+    );
+}
+
+fn apply(session: &mut Session, sections: &Sections) {
+    Arc::make_mut(&mut session.settings).apply(sections);
+}

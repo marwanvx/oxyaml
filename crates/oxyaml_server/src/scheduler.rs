@@ -25,6 +25,7 @@ use crate::cancel::CancelToken;
 use crate::log;
 use crate::routes::{HandlerResult, RequestRoute, notification_route, request_route};
 use crate::session::Session;
+use crate::settings_intake;
 
 type Job = Box<dyn FnOnce() + Send>;
 
@@ -192,7 +193,7 @@ impl Scheduler {
         }
         if let Some(handler) = notification_route(method_kind) {
             // A panic is logged by `guarded`; a notification has nobody to answer.
-            let _ = catch_handler(&method, || handler(session, params));
+            let _ = catch_handler(&method, || handler(session, &params));
         }
     }
 
@@ -202,6 +203,13 @@ impl Scheduler {
         self.responder.cancel_all();
         self.pool.close();
     }
+}
+
+/// An answer to a request the server sent; runs on the main loop like a notification.
+pub(crate) fn response(session: &mut Session, response: Response) {
+    let _ = catch_handler("a response from the client", || {
+        settings_intake::response(session, response);
+    });
 }
 
 /// The `id` of a `$/cancelRequest`: a number or a string.

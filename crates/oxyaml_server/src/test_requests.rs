@@ -11,6 +11,7 @@
 use std::time::{Duration, Instant};
 
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
+use lsp_server::{ErrorCode, ResponseError};
 use serde_json::{Value, json};
 
 use crate::cancel::CancelToken;
@@ -19,6 +20,7 @@ use crate::session::{Session, Snapshot};
 
 const ECHO: &str = "oxyaml/test/echo";
 const BLOCK: &str = "oxyaml/test/block";
+const SETTINGS: &str = "oxyaml/test/settings";
 const PANIC: &str = "oxyaml/test/panic";
 const PANIC_IN_BACKGROUND: &str = "oxyaml/test/panicInBackground";
 const PANIC_NOTIFICATION: &str = "oxyaml/test/panicNotification";
@@ -29,6 +31,7 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     };
     match name {
         ECHO => Some(RequestRoute::Local(echo)),
+        SETTINGS => Some(RequestRoute::Local(settings)),
         PANIC => Some(RequestRoute::Local(panic_local)),
         BLOCK => Some(RequestRoute::Background(block)),
         PANIC_IN_BACKGROUND => Some(RequestRoute::Background(panic_background)),
@@ -41,6 +44,15 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
         LspNotificationMethod::Custom(PANIC_NOTIFICATION) => Some(panic_notification),
         _ => None,
     }
+}
+
+/// The effective settings as JSON.
+fn settings(session: &mut Session, _params: Value) -> HandlerResult {
+    serde_json::to_value(&*session.settings).map_err(|error| ResponseError {
+        code: ErrorCode::InternalError as i32,
+        message: error.to_string(),
+        data: None,
+    })
 }
 
 /// Answers with its params, on the main loop.
@@ -56,7 +68,7 @@ fn panic_background(_snapshot: &Snapshot, _token: &CancelToken, _params: Value) 
     panic!("test panic in a background request");
 }
 
-fn panic_notification(_session: &mut Session, _params: Value) {
+fn panic_notification(_session: &mut Session, _params: &Value) {
     panic!("test panic in a notification");
 }
 

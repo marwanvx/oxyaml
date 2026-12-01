@@ -1,0 +1,48 @@
+---
+source: crates/oxyaml/tests/settings_intake.rs
+expression: settings(&mut client)
+---
+{
+  "validate": true,
+  "hover": true,
+  "hoverAnchor": true,
+  "completion": true,
+  "hoverSchemaSource": true,
+  "schemas": [],
+  "kubernetesVersion": null,
+  "disableSchemaDetection": [],
+  "customTags": [],
+  "maxItemsComputed": 5000,
+  "schemaStore": {
+    "enable": true,
+    "url": "https://www.schemastore.org/api/json/catalog.json"
+  },
+  "kubernetesCRDStore": {
+    "enable": true,
+    "url": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main"
+  },
+  "yamlVersion": "1.2",
+  "format": {
+    "enable": true,
+    "singleQuote": false,
+    "bracketSpacing": true,
+    "proseWrap": "preserve",
+    "printWidth": 80,
+    "trailingComma": true
+  },
+  "disableAdditionalProperties": false,
+  "disableDefaultProperties": false,
+  "suggest": {
+    "parentSkeletonSelectedFirst": false
+  },
+  "style": {
+    "flowMapping": "allow",
+    "flowSequence": "allow"
+  },
+  "keyOrdering": false,
+  "indentation": null,
+  "http": {
+    "proxy": "",
+    "proxyStrictSSL": false
+  }
+}

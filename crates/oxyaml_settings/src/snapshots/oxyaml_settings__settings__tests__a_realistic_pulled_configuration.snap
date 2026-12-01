@@ -1,0 +1,73 @@
+---
+source: crates/oxyaml_settings/src/settings.rs
+expression: settings
+---
+{
+  "validate": true,
+  "hover": true,
+  "hoverAnchor": true,
+  "completion": true,
+  "hoverSchemaSource": true,
+  "schemas": [
+    {
+      "uri": "https://json.schemastore.org/github-workflow.json",
+      "fileMatch": [
+        ".github/workflows/*.{yml,yaml}"
+      ]
+    },
+    {
+      "uri": "kubernetes",
+      "fileMatch": [
+        "k8s/**/*.yaml",
+        "deploy/*.yml"
+      ]
+    },
+    {
+      "uri": "./local.schema.json",
+      "fileMatch": [
+        "local/*.yaml"
+      ]
+    }
+  ],
+  "kubernetesVersion": "v1.29.1",
+  "disableSchemaDetection": [
+    "legacy/*.yaml"
+  ],
+  "customTags": [
+    "!Ref",
+    "!Sub scalar"
+  ],
+  "maxItemsComputed": 10000,
+  "schemaStore": {
+    "enable": true,
+    "url": "https://www.schemastore.org/api/json/catalog.json"
+  },
+  "kubernetesCRDStore": {
+    "enable": false,
+    "url": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main"
+  },
+  "yamlVersion": "1.1",
+  "format": {
+    "enable": true,
+    "singleQuote": true,
+    "bracketSpacing": false,
+    "proseWrap": "always",
+    "printWidth": 100,
+    "trailingComma": true
+  },
+  "disableAdditionalProperties": true,
+  "disableDefaultProperties": false,
+  "suggest": {
+    "parentSkeletonSelectedFirst": true
+  },
+  "style": {
+    "flowMapping": "forbid",
+    "flowSequence": "allow"
+  },
+  "keyOrdering": true,
+  "indentation": "    ",
+  "http": {
+    "proxy": "http://proxy.local:3128",
+    "proxyStrictSSL": true
+  }
+}

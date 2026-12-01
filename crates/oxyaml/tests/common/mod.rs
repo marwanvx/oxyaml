@@ -99,6 +99,27 @@ impl Client {
             .expect("the server sends a message in time")
     }
 
+    /// Answers a request the server sent.
+    pub fn respond(&mut self, request: &Value, result: &Value) {
+        self.send(&json!({"jsonrpc": "2.0", "id": request["id"], "result": result}));
+    }
+
+    /// Answers a request the server sent with an error.
+    pub fn respond_error(&mut self, request: &Value, message: &str) {
+        self.send(&json!({
+            "jsonrpc": "2.0",
+            "id": request["id"],
+            "error": {"code": -32603, "message": message}
+        }));
+    }
+
+    /// A client that has initialized a server with no capabilities.
+    pub fn spawn_initialized() -> Self {
+        let mut client = Self::spawn(&["--stdio"]);
+        client.initialize(&json!({}));
+        client
+    }
+
     /// The next message if one arrives within `wait`; used to prove that nothing else is sent.
     pub fn recv_within(&self, wait: Duration) -> Option<Value> {
         self.messages.recv_timeout(wait).ok()
@@ -164,11 +185,15 @@ pub fn editor_capabilities() -> Value {
             "publishDiagnostics": {}
         },
         "workspace": {
-            "configuration": true,
             "workspaceFolders": true,
             "didChangeConfiguration": {"dynamicRegistration": true}
         }
     })
+}
+
+/// Capabilities of a client that answers `workspace/configuration`.
+pub fn configuration_capabilities() -> Value {
+    json!({"workspace": {"configuration": true}})
 }
 
 fn read_message(reader: &mut impl BufRead) -> Option<Value> {
