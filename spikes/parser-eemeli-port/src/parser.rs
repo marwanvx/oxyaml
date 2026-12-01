@@ -1,0 +1,1053 @@
+//! Port of eemeli/yaml v2.8.3 src/parse/parser.ts (CST parser) and line-counter.ts.
+//!
+//! Ownership model: the JS parser shares nothing by reference except arrays it deliberately aliases and
+//! then mutates (`getPrevProps` + `getFirstKeyStartProps` splice a parent's trailing props out). Here the stack
+//! owns its nodes; `pop` moves a finished node into its parent; the aliasing cases become
+//! `&mut Vec<Tok>` helpers. Offsets are UTF-8 byte offsets (see lexer.rs).
+
+use crate::cst::*;
+use crate::lexer::Lexer;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Document,
+    Scalar,
+    BlockScalar,
+    BlockMap,
+    BlockSeq,
+    Flow,
+    DocEnd,
+    Other,
+}
+
+fn kind(n: &Node<'_>) -> Kind {
+    match n {
+        Node::Document(_) => Kind::Document,
+        Node::Scalar(_) => Kind::Scalar,
+        Node::BlockScalar(_) => Kind::BlockScalar,
+        Node::BlockMap(_) => Kind::BlockMap,
+        Node::BlockSeq(_) => Kind::BlockSeq,
+        Node::Flow(_) => Kind::Flow,
+        Node::DocEnd(_) => Kind::DocEnd,
+        _ => Kind::Other,
+    }
+}
+
+fn find_non_empty_index(list: &[Tok<'_>]) -> Option<usize> {
+    list.iter().position(|t| !matches!(t.ty, Ty::Space | Ty::Comment | Ty::Newline))
+}
+
+/// getPrevProps(parent)
+fn prev_props<'b, 'a>(parent: Option<&'b mut Node<'a>>) -> Option<&'b mut Vec<Tok<'a>>> {
+    match parent? {
+        Node::Document(d) => Some(&mut d.start),
+        Node::BlockMap(c) => {
+            let it = c.items.last_mut()?;
+            if it.sep.is_some() {
+                it.sep.as_mut()
+            } else {
+                Some(&mut it.start)
+            }
+        }
+        Node::BlockSeq(c) => Some(&mut c.items.last_mut()?.start),
+        _ => None,
+    }
+}
+
+/// getFirstKeyStartProps(prev): note, may modify the input array (splices the tail out).
+fn first_key_start_props<'a>(prev: Option<&mut Vec<Tok<'a>>>) -> Vec<Tok<'a>> {
+    let Some(prev) = prev else { return Vec::new() };
+    if prev.is_empty() {
+        return Vec::new();
+    }
+    let mut i = prev.len() as isize;
+    loop {
+        i -= 1;
+        if i < 0 {
+            break;
+        }
+        if let Some(t) = prev.get(i as usize) {
+            if matches!(t.ty, Ty::DocStart | Ty::ExplicitKeyInd | Ty::MapValueInd | Ty::SeqItemInd | Ty::Newline) {
+                break;
+            }
+        }
+    }
+    let mut i = (i + 1) as usize;
+    while prev.get(i).is_some_and(|t| t.ty == Ty::Space) {
+        i += 1;
+    }
+    prev.split_off(i.min(prev.len()))
+}
+
+fn fix_flow_seq_items(fc: &mut FlowCollection<'_>) {
+    if fc.start.ty != Ty::FlowSeqStart {
+        return;
+    }
+    for it in fc.items.iter_mut() {
+        let Some(sep) = it.sep.as_ref() else { continue };
+        if it.value.is_none() && !includes_token(&it.start, Ty::ExplicitKeyInd) && !includes_token(sep, Ty::MapValueInd) {
+            let sep = it.sep.take().unwrap_or_default();
+            // if (it.key) it.value = it.key; delete it.key
+            if let Key::Node(k) = std::mem::replace(&mut it.key, Key::Absent) {
+                it.value = Some(k);
+            }
+            match it.value.as_deref_mut() {
+                Some(Node::Scalar(s)) => match s.end.as_mut() {
+                    Some(e) => e.extend(sep),
+                    None => s.end = Some(sep),
+                },
+                Some(Node::Flow(f)) => f.end.extend(sep),
+                _ => it.start.extend(sep),
+            }
+        }
+    }
+}
+
+pub struct Parser<'a> {
+    at_new_line: bool,
+    at_scalar: bool,
+    indent: usize,
+    offset: usize,
+    on_key_line: bool,
+    stack: Vec<Node<'a>>,
+    source: &'a str,
+    ty: Ty,
+    out: Vec<Node<'a>>,
+    /// LineCounter.lineStarts (only when requested)
+    pub line_starts: Option<Vec<usize>>,
+}
+
+pub struct ParseResult<'a> {
+    pub tokens: Vec<Node<'a>>,
+    pub line_starts: Option<Vec<usize>>,
+}
+
+/// Parse a whole YAML stream (the equivalent of `[...new Parser(lc.addNewLine).parse(src)]`).
+pub fn parse<'a>(src: &'a str, count_lines: bool) -> ParseResult<'a> {
+    let mut p = Parser {
+        at_new_line: true,
+        at_scalar: false,
+        indent: 0,
+        offset: 0,
+        on_key_line: false,
+        stack: Vec::new(),
+        source: "",
+        ty: Ty::Scalar,
+        out: Vec::new(),
+        line_starts: if count_lines { Some(vec![0]) } else { None },
+    };
+    {
+        let mut lx = Lexer::new(src, |s| p.next(s));
+        lx.lex();
+    }
+    p.end();
+    ParseResult { tokens: p.out, line_starts: p.line_starts }
+}
+
+/// LineCounter.linePos: 1-indexed { line, col } (line 0 when before the first newline).
+pub fn line_pos(line_starts: &[usize], offset: usize) -> (usize, usize) {
+    let (mut low, mut high) = (0usize, line_starts.len());
+    while low < high {
+        let mid = (low + high) >> 1;
+        if line_starts[mid] < offset {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+    if line_starts.get(low) == Some(&offset) {
+        return (low + 1, 1);
+    }
+    if low == 0 {
+        return (0, offset);
+    }
+    (low, offset - line_starts[low - 1] + 1)
+}
+
+impl<'a> Parser<'a> {
+    fn on_new_line(&mut self, offset: usize) {
+        if let Some(ls) = self.line_starts.as_mut() {
+            ls.push(offset);
+        }
+    }
+
+    fn on_newlines_in(&mut self, source: &str) {
+        if self.line_starts.is_some() {
+            let base = self.offset;
+            for (i, b) in source.bytes().enumerate() {
+                if b == b'\n' {
+                    self.on_new_line(base + i + 1);
+                }
+            }
+        }
+    }
+
+    fn next(&mut self, source: &'a str) {
+        self.source = source;
+        if self.at_scalar {
+            self.at_scalar = false;
+            self.step();
+            self.offset += source.len();
+            return;
+        }
+        let Some(ty) = token_type(source) else {
+            let message = format!("Not a YAML token: {source}");
+            self.pop(Some(Node::Error { offset: self.offset, message, source }));
+            self.offset += source.len();
+            return;
+        };
+        if ty == Ty::Scalar {
+            self.at_new_line = false;
+            self.at_scalar = true;
+            self.ty = Ty::Scalar;
+            return;
+        }
+        self.ty = ty;
+        self.step();
+        match ty {
+            Ty::Newline => {
+                self.at_new_line = true;
+                self.indent = 0;
+                self.on_new_line(self.offset + source.len());
+            }
+            Ty::Space => {
+                if self.at_new_line && source.as_bytes().first() == Some(&b' ') {
+                    self.indent += source.len();
+                }
+            }
+            Ty::ExplicitKeyInd | Ty::MapValueInd | Ty::SeqItemInd => {
+                if self.at_new_line {
+                    self.indent += source.len();
+                }
+            }
+            Ty::DocMode | Ty::FlowErrorEnd => return,
+            _ => self.at_new_line = false,
+        }
+        self.offset += source.len();
+    }
+
+    fn end(&mut self) {
+        while !self.stack.is_empty() {
+            self.pop(None);
+        }
+    }
+
+    fn source_token(&self) -> Tok<'a> {
+        Tok { ty: self.ty, offset: self.offset, indent: self.indent, source: self.source }
+    }
+
+    fn step(&mut self) {
+        let top = self.stack.last().map(kind);
+        if self.ty == Ty::DocEnd && top != Some(Kind::DocEnd) {
+            while !self.stack.is_empty() {
+                self.pop(None);
+            }
+            self.stack.push(Node::DocEnd(DocEnd { offset: self.offset, source: self.source, end: None }));
+            return;
+        }
+        match top {
+            None => self.stream(),
+            Some(Kind::Document) => self.document(),
+            Some(Kind::Scalar) => self.scalar(),
+            Some(Kind::BlockScalar) => self.block_scalar(),
+            Some(Kind::BlockMap) => self.block_map(),
+            Some(Kind::BlockSeq) => self.block_sequence(),
+            Some(Kind::Flow) => self.flow_collection(),
+            Some(Kind::DocEnd) => self.document_end(),
+            Some(Kind::Other) => self.pop(None),
+        }
+    }
+
+    fn pop(&mut self, error: Option<Node<'a>>) {
+        let token = match error {
+            Some(e) => e,
+            None => match self.stack.pop() {
+                Some(t) => t,
+                None => {
+                    self.out.push(Node::Error {
+                        offset: self.offset,
+                        message: "Tried to pop an empty stack".to_string(),
+                        source: "",
+                    });
+                    return;
+                }
+            },
+        };
+        if self.stack.is_empty() {
+            self.out.push(token);
+            return;
+        }
+        let mut token = token;
+        let top_indent = self.stack.last().and_then(|t| t.indent());
+        let top_is_doc = matches!(self.stack.last(), Some(Node::Document(_)));
+        match &mut token {
+            Node::BlockScalar(bs) => {
+                // Block scalars use their parent rather than header indent
+                bs.indent = top_indent.unwrap_or(0);
+            }
+            Node::Flow(fc) => {
+                if top_is_doc {
+                    // Ignore all indent for top-level flow collections
+                    fc.indent = 0;
+                }
+                fix_flow_seq_items(fc);
+            }
+            _ => {}
+        }
+        let is_coll = matches!(token, Node::BlockMap(_) | Node::BlockSeq(_));
+        let Some(top) = self.stack.last_mut() else { return };
+        match top {
+            Node::Document(d) => d.value = Some(Box::new(token)),
+            Node::BlockScalar(b) => b.props.push(Prop::Node(Box::new(token))), // error
+            Node::BlockMap(c) => {
+                let Some(it) = c.items.last_mut() else { return };
+                if it.value.is_some() {
+                    c.items.push(Item::pair(Vec::new(), Key::Node(Box::new(token)), Vec::new()));
+                    self.on_key_line = true;
+                    return;
+                } else if it.sep.is_some() {
+                    it.value = Some(Box::new(token));
+                } else {
+                    it.key = Key::Node(Box::new(token));
+                    it.sep = Some(Vec::new());
+                    self.on_key_line = !it.explicit_key;
+                    return;
+                }
+            }
+            Node::BlockSeq(c) => {
+                let Some(it) = c.items.last_mut() else { return };
+                if it.value.is_some() {
+                    let mut ni = Item::new(Vec::new());
+                    ni.value = Some(Box::new(token));
+                    c.items.push(ni);
+                } else {
+                    it.value = Some(Box::new(token));
+                }
+            }
+            Node::Flow(f) => {
+                match f.items.last_mut() {
+                    Some(it) if it.value.is_none() => {
+                        if it.sep.is_some() {
+                            it.value = Some(Box::new(token));
+                        } else {
+                            it.key = Key::Node(Box::new(token));
+                            it.sep = Some(Vec::new());
+                        }
+                    }
+                    _ => f.items.push(Item::pair(Vec::new(), Key::Node(Box::new(token)), Vec::new())),
+                }
+                return;
+            }
+            _ => {
+                // "should not happen" default in JS: pop(); pop(token)
+                self.pop(None);
+                self.pop(Some(token));
+                return;
+            }
+        }
+        if !is_coll {
+            return;
+        }
+        // Post-processing: trailing comment-only item of a just-closed block collection moves to the parent.
+        let Some(top) = self.stack.last_mut() else { return };
+        let taken: Option<Vec<Tok<'a>>> = {
+            let placed: Option<&mut Node<'a>> = match top {
+                Node::Document(d) => d.value.as_deref_mut(),
+                Node::BlockMap(c) | Node::BlockSeq(c) => c.items.last_mut().and_then(|i| i.value.as_deref_mut()),
+                _ => None,
+            };
+            match placed {
+                Some(Node::BlockMap(tc)) | Some(Node::BlockSeq(tc)) => {
+                    let tindent = tc.indent;
+                    let ok = tc.items.last().is_some_and(|last| {
+                        last.sep.is_none()
+                            && last.value.is_none()
+                            && !last.start.is_empty()
+                            && find_non_empty_index(&last.start).is_none()
+                            && (tindent == 0 || last.start.iter().all(|st| st.ty != Ty::Comment || st.indent < tindent))
+                    });
+                    if ok {
+                        tc.items.pop().map(|i| i.start)
+                    } else {
+                        None
+                    }
+                }
+                _ => None,
+            }
+        };
+        if let Some(start) = taken {
+            match top {
+                Node::Document(d) => d.end = Some(start),
+                Node::BlockMap(c) | Node::BlockSeq(c) => c.items.push(Item::new(start)),
+                _ => {}
+            }
+        }
+    }
+
+    fn stream(&mut self) {
+        match self.ty {
+            Ty::DirectiveLine => self.out.push(Node::Directive { offset: self.offset, source: self.source }),
+            Ty::ByteOrderMark | Ty::Space | Ty::Comment | Ty::Newline => {
+                let st = self.source_token();
+                self.out.push(Node::Source(st));
+            }
+            Ty::DocMode | Ty::DocStart => {
+                let mut doc = Document { offset: self.offset, start: Vec::new(), value: None, end: None };
+                if self.ty == Ty::DocStart {
+                    doc.start.push(self.source_token());
+                }
+                self.stack.push(Node::Document(doc));
+            }
+            _ => {
+                let message = format!("Unexpected {} token in YAML stream", self.ty.as_str());
+                self.out.push(Node::Error { offset: self.offset, message, source: self.source });
+            }
+        }
+    }
+
+    fn document(&mut self) {
+        let st = self.source_token();
+        let Some(Node::Document(doc)) = self.stack.last_mut() else { return };
+        if doc.value.is_some() {
+            return self.line_end();
+        }
+        match self.ty {
+            Ty::DocStart => {
+                if find_non_empty_index(&doc.start).is_some() {
+                    self.pop(None);
+                    self.step();
+                } else {
+                    doc.start.push(st);
+                }
+                return;
+            }
+            Ty::Anchor | Ty::Tag | Ty::Space | Ty::Comment | Ty::Newline => {
+                doc.start.push(st);
+                return;
+            }
+            _ => {}
+        }
+        match self.start_block_value() {
+            Some(bv) => self.stack.push(bv),
+            None => {
+                let message = format!("Unexpected {} token in YAML document", self.ty.as_str());
+                self.out.push(Node::Error { offset: self.offset, message, source: self.source });
+            }
+        }
+    }
+
+    fn scalar(&mut self) {
+        if self.ty == Ty::MapValueInd {
+            let st = self.source_token();
+            let Some(Node::Scalar(mut scalar)) = self.stack.pop() else { return };
+            let start = first_key_start_props(prev_props(self.stack.last_mut()));
+            let sep = match scalar.end.take() {
+                Some(mut e) => {
+                    e.push(st);
+                    e
+                }
+                None => vec![st],
+            };
+            let map = Collection {
+                offset: scalar.offset,
+                indent: scalar.indent,
+                items: vec![Item::pair(start, Key::Node(Box::new(Node::Scalar(scalar))), sep)],
+            };
+            self.on_key_line = true;
+            self.stack.push(Node::BlockMap(map));
+        } else {
+            self.line_end();
+        }
+    }
+
+    fn block_scalar(&mut self) {
+        let st = self.source_token();
+        match self.ty {
+            Ty::Space | Ty::Comment | Ty::Newline => {
+                if let Some(Node::BlockScalar(b)) = self.stack.last_mut() {
+                    b.props.push(Prop::Tok(st));
+                }
+            }
+            Ty::Scalar => {
+                if let Some(Node::BlockScalar(b)) = self.stack.last_mut() {
+                    b.source = self.source;
+                }
+                // block-scalar source includes trailing newline
+                self.at_new_line = true;
+                self.indent = 0;
+                let src = self.source;
+                self.on_newlines_in(src);
+                self.pop(None);
+            }
+            _ => {
+                self.pop(None);
+                self.step();
+            }
+        }
+    }
+
+    fn at_indented_comment(&self, start: &[Tok<'_>], indent: usize) -> bool {
+        if self.ty != Ty::Comment {
+            return false;
+        }
+        if self.indent <= indent {
+            return false;
+        }
+        start.iter().all(|st| matches!(st.ty, Ty::Newline | Ty::Space))
+    }
+
+    fn block_map(&mut self) {
+        let st = self.source_token();
+        let ty = self.ty;
+        let cur_indent = self.indent;
+        let cur_offset = self.offset;
+        let map_indent = match self.stack.last() {
+            Some(Node::BlockMap(m)) => m.indent,
+            _ => return,
+        };
+        // Phase 1: newline / space / comment
+        if matches!(ty, Ty::Newline | Ty::Space | Ty::Comment) {
+            let indented_comment = {
+                let Some(Node::BlockMap(map)) = self.stack.last() else { return };
+                let Some(it) = map.items.last() else { return };
+                it.value.is_none() && it.sep.is_none() && self.at_indented_comment(&it.start, map_indent)
+            };
+            let Some(Node::BlockMap(map)) = self.stack.last_mut() else { return };
+            if ty == Ty::Newline {
+                self.on_key_line = false;
+                let Some(it) = map.items.last_mut() else { return };
+                if it.value.is_some() {
+                    let lc = it
+                        .value
+                        .as_deref_mut()
+                        .and_then(|v| v.end_mut())
+                        .and_then(|e| e.last().map(|t| t.ty == Ty::Comment))
+                        .unwrap_or(false);
+                    if lc {
+                        if let Some(e) = it.value.as_deref_mut().and_then(|v| v.end_mut()) {
+                            e.push(st);
+                        }
+                    } else {
+                        map.items.push(Item::new(vec![st]));
+                    }
+                } else if let Some(sep) = it.sep.as_mut() {
+                    sep.push(st);
+                } else {
+                    it.start.push(st);
+                }
+                return;
+            }
+            // space | comment
+            let Some(it) = map.items.last_mut() else { return };
+            if it.value.is_some() {
+                map.items.push(Item::new(vec![st]));
+            } else if let Some(sep) = it.sep.as_mut() {
+                sep.push(st);
+            } else {
+                if indented_comment {
+                    let n = map.items.len();
+                    let has_prev_end = n >= 2
+                        && map.items[n - 2].value.as_deref_mut().and_then(|v| v.end_mut()).is_some();
+                    if has_prev_end {
+                        let last = map.items.pop();
+                        if let (Some(last), Some(prev)) = (last, map.items.last_mut()) {
+                            if let Some(end) = prev.value.as_deref_mut().and_then(|v| v.end_mut()) {
+                                end.extend(last.start);
+                                end.push(st);
+                            }
+                        }
+                        return;
+                    }
+                }
+                let Some(it) = map.items.last_mut() else { return };
+                it.start.push(st);
+            }
+            return;
+        }
+
+        if cur_indent >= map_indent {
+            let is_scalar_ty = matches!(ty, Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar);
+            let fs = if is_scalar_ty { Some(self.flow_scalar(ty)) } else { None };
+            let at_map_indent = !self.on_key_line && cur_indent == map_indent;
+            let mut pending: Option<Node<'a>> = None;
+            let default_start: Option<Vec<Tok<'a>>>;
+            {
+                let Some(Node::BlockMap(map)) = self.stack.last_mut() else { return };
+                let Some(it) = map.items.last_mut() else { return };
+                let at_next_item = at_map_indent && (it.sep.is_some() || it.explicit_key) && ty != Ty::SeqItemInd;
+                // For empty nodes, assign newline-separated not indented empty tokens to following node
+                let mut start: Vec<Tok<'a>> = Vec::new();
+                if at_next_item && it.value.is_none() {
+                    if let Some(sep) = it.sep.as_mut() {
+                        let mut nl: Vec<usize> = Vec::new();
+                        for (i, s) in sep.iter().enumerate() {
+                            match s.ty {
+                                Ty::Newline => nl.push(i),
+                                Ty::Space => {}
+                                Ty::Comment => {
+                                    if s.indent > map_indent {
+                                        nl.clear();
+                                    }
+                                }
+                                _ => nl.clear(),
+                            }
+                        }
+                        if nl.len() >= 2 {
+                            start = sep.split_off(nl[1]);
+                        }
+                    }
+                }
+                match ty {
+                    Ty::Anchor | Ty::Tag => {
+                        if at_next_item || it.value.is_some() {
+                            start.push(st);
+                            map.items.push(Item::new(start));
+                            self.on_key_line = true;
+                        } else if let Some(sep) = it.sep.as_mut() {
+                            sep.push(st);
+                        } else {
+                            it.start.push(st);
+                        }
+                        return;
+                    }
+                    Ty::ExplicitKeyInd => {
+                        if it.sep.is_none() && !it.explicit_key {
+                            it.start.push(st);
+                            it.explicit_key = true;
+                        } else if at_next_item || it.value.is_some() {
+                            start.push(st);
+                            let mut ni = Item::new(start);
+                            ni.explicit_key = true;
+                            map.items.push(ni);
+                        } else {
+                            let mut ni = Item::new(vec![st]);
+                            ni.explicit_key = true;
+                            pending = Some(Node::BlockMap(Collection { offset: cur_offset, indent: cur_indent, items: vec![ni] }));
+                        }
+                        self.on_key_line = true;
+                        if let Some(p) = pending {
+                            self.stack.push(p);
+                        }
+                        return;
+                    }
+                    Ty::MapValueInd => {
+                        let mk = |start: Vec<Tok<'a>>| {
+                            Node::BlockMap(Collection {
+                                offset: cur_offset,
+                                indent: cur_indent,
+                                items: vec![Item::pair(start, Key::Null, vec![st])],
+                            })
+                        };
+                        if it.explicit_key {
+                            if it.sep.is_none() {
+                                if includes_token(&it.start, Ty::Newline) {
+                                    it.key = Key::Null;
+                                    it.sep = Some(vec![st]);
+                                } else {
+                                    let s2 = first_key_start_props(Some(&mut it.start));
+                                    pending = Some(mk(s2));
+                                }
+                            } else if it.value.is_some() {
+                                map.items.push(Item::pair(Vec::new(), Key::Null, vec![st]));
+                            } else if it.sep.as_deref().is_some_and(|s| includes_token(s, Ty::MapValueInd)) {
+                                pending = Some(mk(start));
+                            } else if matches!(&it.key, Key::Node(k) if k.is_flow_token())
+                                && !it.sep.as_deref().is_some_and(|s| includes_token(s, Ty::Newline))
+                            {
+                                let s2 = first_key_start_props(Some(&mut it.start));
+                                let key = std::mem::replace(&mut it.key, Key::Absent);
+                                let mut sep = it.sep.take().unwrap_or_default();
+                                sep.push(st);
+                                pending = Some(Node::BlockMap(Collection {
+                                    offset: cur_offset,
+                                    indent: cur_indent,
+                                    items: vec![Item::pair(s2, key, sep)],
+                                }));
+                            } else if !start.is_empty() {
+                                // Not actually at next item
+                                if let Some(sep) = it.sep.as_mut() {
+                                    sep.extend(start);
+                                    sep.push(st);
+                                }
+                            } else if let Some(sep) = it.sep.as_mut() {
+                                sep.push(st);
+                            }
+                        } else if it.sep.is_none() {
+                            it.key = Key::Null;
+                            it.sep = Some(vec![st]);
+                        } else if it.value.is_some() || at_next_item {
+                            map.items.push(Item::pair(start, Key::Null, vec![st]));
+                        } else if it.sep.as_deref().is_some_and(|s| includes_token(s, Ty::MapValueInd)) {
+                            pending = Some(mk(Vec::new()));
+                        } else if let Some(sep) = it.sep.as_mut() {
+                            sep.push(st);
+                        }
+                        self.on_key_line = true;
+                        if let Some(p) = pending {
+                            self.stack.push(p);
+                        }
+                        return;
+                    }
+                    Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar => {
+                        let Some(fs) = fs else { return };
+                        if at_next_item || it.value.is_some() {
+                            map.items.push(Item::pair(start, Key::Node(Box::new(fs)), Vec::new()));
+                            self.on_key_line = true;
+                        } else if it.sep.is_some() {
+                            self.stack.push(fs);
+                        } else {
+                            it.key = Key::Node(Box::new(fs));
+                            it.sep = Some(Vec::new());
+                            self.on_key_line = true;
+                        }
+                        return;
+                    }
+                    _ => default_start = Some(start),
+                }
+            }
+            if let Some(start) = default_start {
+                if let Some(bv) = self.start_block_value() {
+                    if matches!(bv, Node::BlockSeq(_)) {
+                        let err = {
+                            let Some(Node::BlockMap(map)) = self.stack.last() else { return };
+                            let Some(it) = map.items.last() else { return };
+                            !it.explicit_key
+                                && it.sep.as_deref().is_some_and(|s| !includes_token(s, Ty::Newline))
+                        };
+                        if err {
+                            self.pop(Some(Node::Error {
+                                offset: self.offset,
+                                message: "Unexpected block-seq-ind on same line with key".to_string(),
+                                source: self.source,
+                            }));
+                            return;
+                        }
+                    } else if at_map_indent {
+                        if let Some(Node::BlockMap(map)) = self.stack.last_mut() {
+                            map.items.push(Item::new(start));
+                        }
+                    }
+                    self.stack.push(bv);
+                    return;
+                }
+            }
+        }
+        self.pop(None);
+        self.step();
+    }
+
+    fn block_sequence(&mut self) {
+        let st = self.source_token();
+        let ty = self.ty;
+        let cur_indent = self.indent;
+        let seq_indent = match self.stack.last() {
+            Some(Node::BlockSeq(m)) => m.indent,
+            _ => return,
+        };
+        let indented_comment = {
+            let Some(Node::BlockSeq(seq)) = self.stack.last() else { return };
+            let Some(it) = seq.items.last() else { return };
+            it.value.is_none() && self.at_indented_comment(&it.start, seq_indent)
+        };
+        'sw: {
+            let Some(Node::BlockSeq(seq)) = self.stack.last_mut() else { return };
+            let Some(it) = seq.items.last_mut() else { return };
+            match ty {
+                Ty::Newline => {
+                    if it.value.is_some() {
+                        let lc = it
+                            .value
+                            .as_deref_mut()
+                            .and_then(|v| v.end_mut())
+                            .and_then(|e| e.last().map(|t| t.ty == Ty::Comment))
+                            .unwrap_or(false);
+                        if lc {
+                            if let Some(e) = it.value.as_deref_mut().and_then(|v| v.end_mut()) {
+                                e.push(st);
+                            }
+                        } else {
+                            seq.items.push(Item::new(vec![st]));
+                        }
+                    } else {
+                        it.start.push(st);
+                    }
+                    return;
+                }
+                Ty::Space | Ty::Comment => {
+                    if it.value.is_some() {
+                        seq.items.push(Item::new(vec![st]));
+                    } else {
+                        if indented_comment {
+                            let n = seq.items.len();
+                            let has_prev_end = n >= 2
+                                && seq.items[n - 2].value.as_deref_mut().and_then(|v| v.end_mut()).is_some();
+                            if has_prev_end {
+                                let last = seq.items.pop();
+                                if let (Some(last), Some(prev)) = (last, seq.items.last_mut()) {
+                                    if let Some(end) = prev.value.as_deref_mut().and_then(|v| v.end_mut()) {
+                                        end.extend(last.start);
+                                        end.push(st);
+                                    }
+                                }
+                                return;
+                            }
+                        }
+                        let Some(it) = seq.items.last_mut() else { return };
+                        it.start.push(st);
+                    }
+                    return;
+                }
+                Ty::Anchor | Ty::Tag => {
+                    if it.value.is_some() || cur_indent <= seq_indent {
+                        break 'sw;
+                    }
+                    it.start.push(st);
+                    return;
+                }
+                Ty::SeqItemInd => {
+                    if cur_indent != seq_indent {
+                        break 'sw;
+                    }
+                    if it.value.is_some() || includes_token(&it.start, Ty::SeqItemInd) {
+                        seq.items.push(Item::new(vec![st]));
+                    } else {
+                        it.start.push(st);
+                    }
+                    return;
+                }
+                _ => {}
+            }
+        }
+        if cur_indent > seq_indent {
+            if let Some(bv) = self.start_block_value() {
+                self.stack.push(bv);
+                return;
+            }
+        }
+        self.pop(None);
+        self.step();
+    }
+
+    fn flow_collection(&mut self) {
+        let st = self.source_token();
+        let ty = self.ty;
+        if ty == Ty::FlowErrorEnd {
+            loop {
+                self.pop(None);
+                if !matches!(self.stack.last(), Some(Node::Flow(_))) {
+                    break;
+                }
+            }
+            return;
+        }
+        let end_empty = match self.stack.last() {
+            Some(Node::Flow(f)) => f.end.is_empty(),
+            _ => return,
+        };
+        if end_empty {
+            let is_scalar_ty = matches!(ty, Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar);
+            let fs = if is_scalar_ty { Some(self.flow_scalar(ty)) } else { None };
+            let mut push_fs: Option<Node<'a>> = None;
+            {
+                let Some(Node::Flow(fc)) = self.stack.last_mut() else { return };
+                match ty {
+                    Ty::Comma | Ty::ExplicitKeyInd => {
+                        match fc.items.last_mut() {
+                            Some(it) if it.sep.is_none() => it.start.push(st),
+                            _ => fc.items.push(Item::new(vec![st])),
+                        }
+                        return;
+                    }
+                    Ty::MapValueInd => {
+                        match fc.items.last_mut() {
+                            Some(it) if it.value.is_none() => {
+                                if let Some(sep) = it.sep.as_mut() {
+                                    sep.push(st);
+                                } else {
+                                    it.key = Key::Null;
+                                    it.sep = Some(vec![st]);
+                                }
+                            }
+                            _ => fc.items.push(Item::pair(Vec::new(), Key::Null, vec![st])),
+                        }
+                        return;
+                    }
+                    Ty::Space | Ty::Comment | Ty::Newline | Ty::Anchor | Ty::Tag => {
+                        match fc.items.last_mut() {
+                            Some(it) if it.value.is_none() => {
+                                if let Some(sep) = it.sep.as_mut() {
+                                    sep.push(st);
+                                } else {
+                                    it.start.push(st);
+                                }
+                            }
+                            _ => fc.items.push(Item::new(vec![st])),
+                        }
+                        return;
+                    }
+                    Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar => {
+                        let Some(fs) = fs else { return };
+                        match fc.items.last_mut() {
+                            Some(it) if it.value.is_none() => {
+                                if it.sep.is_some() {
+                                    push_fs = Some(fs);
+                                } else {
+                                    it.key = Key::Node(Box::new(fs));
+                                    it.sep = Some(Vec::new());
+                                }
+                            }
+                            _ => fc.items.push(Item::pair(Vec::new(), Key::Node(Box::new(fs)), Vec::new())),
+                        }
+                    }
+                    Ty::FlowMapEnd | Ty::FlowSeqEnd => {
+                        fc.end.push(st);
+                        return;
+                    }
+                    _ => {}
+                }
+            }
+            if let Some(fs) = push_fs {
+                self.stack.push(fs);
+                return;
+            }
+            if is_scalar_ty {
+                return;
+            }
+            match self.start_block_value() {
+                Some(bv) => self.stack.push(bv),
+                None => {
+                    self.pop(None);
+                    self.step();
+                }
+            }
+        } else {
+            let n = self.stack.len();
+            if n < 2 {
+                return; // JS would throw (no parent); cannot happen
+            }
+            let (fc_indent, branch1, branch2) = {
+                let parent = &self.stack[n - 2];
+                let fc_indent = match &self.stack[n - 1] {
+                    Node::Flow(f) => f.indent,
+                    _ => return,
+                };
+                let b1 = match parent {
+                    Node::BlockMap(p) => {
+                        (ty == Ty::MapValueInd && p.indent == fc_indent)
+                            || (ty == Ty::Newline && p.items.last().is_some_and(|i| i.sep.is_none()))
+                    }
+                    _ => false,
+                };
+                let b2 = ty == Ty::MapValueInd && !matches!(parent, Node::Flow(_));
+                (fc_indent, b1, b2)
+            };
+            let _ = fc_indent;
+            if branch1 {
+                self.pop(None);
+                self.step();
+            } else if branch2 {
+                let Some(Node::Flow(mut fc)) = self.stack.pop() else { return };
+                let start = first_key_start_props(prev_props(self.stack.last_mut()));
+                fix_flow_seq_items(&mut fc);
+                let mut sep = if fc.end.len() > 1 { fc.end.split_off(1) } else { Vec::new() };
+                sep.push(st);
+                let map = Collection {
+                    offset: fc.offset,
+                    indent: fc.indent,
+                    items: vec![Item::pair(start, Key::Node(Box::new(Node::Flow(fc))), sep)],
+                };
+                self.on_key_line = true;
+                self.stack.push(Node::BlockMap(map));
+            } else {
+                self.line_end();
+            }
+        }
+    }
+
+    fn flow_scalar(&mut self, ty: Ty) -> Node<'a> {
+        let src = self.source;
+        self.on_newlines_in(src);
+        Node::Scalar(Scalar { ty, offset: self.offset, indent: self.indent, source: src, end: None })
+    }
+
+    fn start_block_value(&mut self) -> Option<Node<'a>> {
+        let st = self.source_token();
+        match self.ty {
+            Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar => Some(self.flow_scalar(self.ty)),
+            Ty::BlockScalarHeader => Some(Node::BlockScalar(BlockScalar {
+                offset: self.offset,
+                indent: self.indent,
+                props: vec![Prop::Tok(st)],
+                source: "",
+            })),
+            Ty::FlowMapStart | Ty::FlowSeqStart => Some(Node::Flow(FlowCollection {
+                offset: self.offset,
+                indent: self.indent,
+                start: st,
+                items: Vec::new(),
+                end: Vec::new(),
+            })),
+            Ty::SeqItemInd => Some(Node::BlockSeq(Collection {
+                offset: self.offset,
+                indent: self.indent,
+                items: vec![Item::new(vec![st])],
+            })),
+            Ty::ExplicitKeyInd => {
+                self.on_key_line = true;
+                let mut start = first_key_start_props(prev_props(self.stack.last_mut()));
+                start.push(st);
+                let mut it = Item::new(start);
+                it.explicit_key = true;
+                Some(Node::BlockMap(Collection { offset: self.offset, indent: self.indent, items: vec![it] }))
+            }
+            Ty::MapValueInd => {
+                self.on_key_line = true;
+                let start = first_key_start_props(prev_props(self.stack.last_mut()));
+                Some(Node::BlockMap(Collection {
+                    offset: self.offset,
+                    indent: self.indent,
+                    items: vec![Item::pair(start, Key::Null, vec![st])],
+                }))
+            }
+            _ => None,
+        }
+    }
+
+    fn document_end(&mut self) {
+        if self.ty != Ty::DocMode {
+            let st = self.source_token();
+            if let Some(Node::DocEnd(d)) = self.stack.last_mut() {
+                d.end.get_or_insert_with(Vec::new).push(st);
+            }
+            if self.ty == Ty::Newline {
+                self.pop(None);
+            }
+        }
+    }
+
+    fn line_end(&mut self) {
+        let st = self.source_token();
+        match self.ty {
+            Ty::Comma | Ty::DocStart | Ty::DocEnd | Ty::FlowSeqEnd | Ty::FlowMapEnd | Ty::MapValueInd => {
+                self.pop(None);
+                self.step();
+            }
+            _ => {
+                if self.ty == Ty::Newline {
+                    self.on_key_line = false;
+                }
+                // all other values are errors
+                match self.stack.last_mut() {
+                    Some(Node::Scalar(s)) => s.end.get_or_insert_with(Vec::new).push(st),
+                    Some(Node::Document(d)) => d.end.get_or_insert_with(Vec::new).push(st),
+                    Some(Node::Flow(f)) => f.end.push(st),
+                    Some(Node::DocEnd(d)) => d.end.get_or_insert_with(Vec::new).push(st),
+                    _ => {}
+                }
+                if self.ty == Ty::Newline {
+                    self.pop(None);
+                }
+            }
+        }
+    }
+}

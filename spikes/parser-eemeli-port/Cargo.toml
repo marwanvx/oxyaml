@@ -1,0 +1,18 @@
+[package]
+name = "parser-eemeli-port"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Standalone spike: not part of the repo workspace.
+[workspace]
+
+[[bin]]
+name = "cst"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false

@@ -1,0 +1,24 @@
+[package]
+name = "bakeoff"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[features]
+yaml_parser = ["dep:yaml_parser"]
+saphyr = ["dep:saphyr-parser"]
+rlsp = ["dep:rlsp-yaml-parser"]
+biome = ["dep:biome_yaml_parser","dep:biome_yaml_syntax","dep:biome_rowan"]
+
+[dependencies]
+yaml_parser = { version = "0.3", optional = true }
+saphyr-parser = { version = "0.4", optional = true }
+rlsp-yaml-parser = { version = "0.11", optional = true }
+biome_yaml_parser = { version = "0.7", optional = true }
+biome_yaml_syntax = { version = "0.7", optional = true }
+biome_rowan = { version = "0.7", optional = true }
+
+[profile.release]
+opt-level = 3
