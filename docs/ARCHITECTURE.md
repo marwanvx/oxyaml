@@ -65,6 +65,9 @@ The single home of external dependency choices. Add a row before adding a depend
 |---|---|---|---|
 | `lsp-server` | 0.10 | sync LSP transport used by rust-analyzer and ruff | `tower-lsp-server` (async, less control over ordering), `async-lsp` |
 | `gen-lsp-types` | 0.11 | types generated from the official LSP 3.18 metamodel, used by ruff | `lsp-types` (no release since 2024-06) |
+| `serde_json` | 1 | JSON values for LSP messages and the test client; `lsp-server` and `gen-lsp-types` use it | none (already required by `lsp-server`) |
+| `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
+| `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
 | `line-index` | 0.1.2 | UTF-16/UTF-8 line index from rust-analyzer | own implementation |
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |

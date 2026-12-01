@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 3.2 after the eemeli-port spike reports; meanwhile 5.1 (server lifecycle, in progress).
+Current milestone: **M0 foundation** (in progress). Next action: task 5.2 (scheduler, cancellation, panic isolation) and 4.2 (parity baseline), in progress; 3.2 after the eemeli-port spike.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

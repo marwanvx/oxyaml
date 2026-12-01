@@ -1,0 +1,13 @@
+---
+source: crates/oxyaml/tests/server_lifecycle.rs
+expression: result
+---
+{
+  "capabilities": {
+    "textDocumentSync": 2
+  },
+  "serverInfo": {
+    "name": "oxyaml",
+    "version": "[version]"
+  }
+}

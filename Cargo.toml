@@ -16,6 +16,15 @@ repository = "https://github.com/marwanvx/oxyaml"
 # the intended graph is in docs/ARCHITECTURE.md. External dependencies are added by the milestone
 # that first needs them, with the version chosen in docs/ARCHITECTURE.md "Dependencies".
 [workspace.dependencies]
+anyhow = "1"
+gen-lsp-types = "0.11"
+insta = { version = "1.49", features = ["json"] }
+lsp-server = "0.10"
+serde_json = "1"
+thiserror = "2"
+
+# Internal crates
+oxyaml_server = { path = "crates/oxyaml_server" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

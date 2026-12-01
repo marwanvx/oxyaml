@@ -20,7 +20,7 @@
 - [ ] 4.4 Refactor check: one LSP client module shared by bench and parity; verify `cargo xtask ci` and both tools run.
 
 ## 5. Server skeleton
-- [ ] 5.1 Implement launch flags, initialize/initialized, shutdown/exit, serverInfo and per-milestone capabilities; verify the server-lifecycle scenarios with integration tests that spawn the binary, and lifecycle parity equal to the oracle except DIFFERENCES.md entries.
+- [x] 5.1 Implement launch flags, initialize/initialized, shutdown/exit, serverInfo and per-milestone capabilities; verify the server-lifecycle scenarios with integration tests that spawn the binary, and lifecycle parity equal to the oracle except DIFFERENCES.md entries.
 - [ ] 5.2 Implement the scheduler (local vs background tasks, Arc snapshots, cancellation) with `catch_unwind` around every handler; verify the cancellation and panic-isolation scenario tests (a test-only request that blocks, one that panics).
 - [ ] 5.3 Implement settings intake with yls defaults (`Settings` in oxyaml_settings); verify snapshot tests of defaults and of a pulled configuration.
 - [ ] 5.4 Implement document sync with `LineIndex` and position-encoding negotiation; verify the document-sync scenarios with tests that compare the server's document text after full and incremental edits.
