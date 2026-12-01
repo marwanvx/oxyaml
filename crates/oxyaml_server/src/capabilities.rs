@@ -53,10 +53,23 @@ impl PositionEncoding {
 /// M0 advertises text synchronisation only. yls sends the bare kind `2` (incremental), so we do
 /// too. Not yet advertised although yls does: `workspace.workspaceFolders` (no folder handling
 /// yet) and every feature provider (M1 onwards).
-fn server_capabilities(encoding: PositionEncoding) -> ServerCapabilities {
+fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> ServerCapabilities {
     ServerCapabilities {
         position_encoding: encoding.advertised(),
+        // Pull model only for a client that supports it (docs/DIFFERENCES.md entry 2); yls has none.
+        diagnostic_provider: pull_diagnostics
+            .then(|| {
+                serde_json::from_value(serde_json::json!({
+                    "interFileDependencies": false,
+                    "workspaceDiagnostics": false
+                }))
+                .ok()
+            })
+            .flatten(),
         text_document_sync: Some(TextDocumentSyncKind::Incremental.into()),
+        document_symbol_provider: Some(true.into()),
+        folding_range_provider: Some(true.into()),
+        selection_range_provider: Some(true.into()),
         ..ServerCapabilities::default()
     }
 }
@@ -66,7 +79,13 @@ fn server_capabilities(encoding: PositionEncoding) -> ServerCapabilities {
 pub fn initialize_result(client: &ClientCapabilities) -> (InitializeResult, PositionEncoding) {
     let encoding = PositionEncoding::negotiate(client);
     let result = InitializeResult {
-        capabilities: server_capabilities(encoding),
+        capabilities: server_capabilities(
+            encoding,
+            client
+                .text_document
+                .as_ref()
+                .is_some_and(|text_document| text_document.diagnostic.is_some()),
+        ),
         server_info: Some(ServerInfo {
             name: "oxyaml".to_owned(),
             version: Some(env!("CARGO_PKG_VERSION").to_owned()),

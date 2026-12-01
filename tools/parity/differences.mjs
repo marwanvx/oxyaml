@@ -23,6 +23,21 @@ export const differences = [
     },
   },
   {
+    id: 2,
+    title: 'Diagnostics model',
+    applies: (r) => isInit(r.oracle) && isInit(r.candidate),
+    neutralize(o, c) {
+      // yls never advertises diagnosticProvider (push only). The candidate advertises it, with no
+      // inter-file or workspace diagnostics, exactly when the client offered textDocument.diagnostic;
+      // any other shape stays a diff. The diagnostics category removes pull support from the client
+      // capabilities, so its push results are compared as before.
+      const p = c.capabilities.diagnosticProvider;
+      const ok = p && typeof p === 'object' && !o.capabilities.diagnosticProvider && p.interFileDependencies === false && p.workspaceDiagnostics === false;
+      if (ok) delete c.capabilities.diagnosticProvider;
+      return { notes: ok ? ['diagnosticProvider (pull) advertised'] : [] };
+    },
+  },
+  {
     id: 3,
     title: 'serverInfo',
     applies: (r) => isInit(r.oracle) || isInit(r.candidate),

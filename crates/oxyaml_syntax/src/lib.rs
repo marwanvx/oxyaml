@@ -18,7 +18,7 @@ pub use ast::{Ast, AstId, AstKind, AstNode, KeyPath, PathSegment, Source, Source
 pub use compose::MAX_DEPTH;
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
-pub use js::{JsString, is_js_space, trim as js_trim};
+pub use js::{JsString, is_js_space, number_to_string, trim as js_trim};
 pub use line_index::{ColumnUnit, LineCol, LineIndex};
 pub use nodes::{
     Alias, Anchor, Map, Node, NodeKind, NodeRange, Pair, Scalar, ScalarStyle, ScalarValue, Seq,

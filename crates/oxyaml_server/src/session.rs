@@ -9,6 +9,7 @@ use oxyaml_settings::Settings;
 
 use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
+use crate::limit_warnings::LimitWarnings;
 use crate::outgoing::Outgoing;
 
 /// Work a local handler hands to the scheduler's pool once it returns.
@@ -16,6 +17,10 @@ pub(crate) type BackgroundJob = Box<dyn FnOnce() + Send + 'static>;
 
 /// The client capabilities the server's own behaviour depends on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[allow(
+    clippy::struct_excessive_bools,
+    reason = "one flag per client capability the server reads"
+)]
 pub(crate) struct ClientSupport {
     /// `workspace.configuration`: the server may pull settings with `workspace/configuration`.
     pub(crate) configuration: bool,
@@ -23,6 +28,13 @@ pub(crate) struct ClientSupport {
     /// `textDocument.formatting.dynamicRegistration` (not on the capability of the registered
     /// method). Mirrored because a client can observe it.
     pub(crate) registers_config_changes: bool,
+    /// `textDocument.diagnostic`: the client pulls diagnostics, so the server does not push them
+    /// (docs/DIFFERENCES.md entry 2).
+    pub(crate) pull_diagnostics: bool,
+    /// `workspace.diagnostics.refreshSupport`: the server may send `workspace/diagnostic/refresh`.
+    pub(crate) diagnostic_refresh: bool,
+    /// `textDocument.documentSymbol.hierarchicalDocumentSymbolSupport`: symbols are a tree, else a flat list.
+    pub(crate) hierarchical_document_symbols: bool,
 }
 
 impl ClientSupport {
@@ -41,6 +53,22 @@ impl ClientSupport {
         Self {
             configuration,
             registers_config_changes: configuration && formatting_registers,
+            pull_diagnostics: capabilities
+                .text_document
+                .as_ref()
+                .is_some_and(|text_document| text_document.diagnostic.is_some()),
+            diagnostic_refresh: capabilities
+                .workspace
+                .as_ref()
+                .and_then(|workspace| workspace.diagnostics.as_ref())
+                .and_then(|diagnostics| diagnostics.refresh_support)
+                .unwrap_or(false),
+            hierarchical_document_symbols: capabilities
+                .text_document
+                .as_ref()
+                .and_then(|text_document| text_document.document_symbol.as_ref())
+                .and_then(|symbol| symbol.hierarchical_document_symbol_support)
+                .unwrap_or(false),
         }
     }
 }
@@ -56,6 +84,8 @@ pub(crate) struct Session {
     pub(crate) outgoing: Outgoing,
     /// The open documents.
     pub(crate) documents: Documents,
+    /// The pending `yaml/resultLimitReached` notifications.
+    pub(crate) limit_warnings: LimitWarnings,
     /// Background jobs spawned by the running handler; the scheduler takes them after it returns.
     jobs: Jobs,
 }
@@ -80,6 +110,7 @@ impl Session {
             position_encoding,
             client,
             settings: Arc::new(Settings::default()),
+            limit_warnings: LimitWarnings::new(sender.clone()),
             outgoing: Outgoing::new(sender),
             documents: Documents::default(),
             jobs: Jobs::default(),
@@ -102,15 +133,18 @@ impl Session {
             position_encoding: self.position_encoding,
             settings: Arc::clone(&self.settings),
             documents: self.documents.clone(),
+            hierarchical_document_symbols: self.client.hierarchical_document_symbols,
+            limit_warnings: self.limit_warnings.clone(),
         }
     }
 }
 
 /// The part of the session a background task may read.
 #[derive(Debug, Clone)]
-#[expect(dead_code, reason = "read by background features from M1")]
 pub(crate) struct Snapshot {
     pub(crate) position_encoding: PositionEncoding,
     pub(crate) settings: Arc<Settings>,
     pub(crate) documents: Documents,
+    pub(crate) hierarchical_document_symbols: bool,
+    pub(crate) limit_warnings: LimitWarnings,
 }

@@ -4,7 +4,10 @@ expression: result
 ---
 {
   "capabilities": {
-    "textDocumentSync": 2
+    "textDocumentSync": 2,
+    "documentSymbolProvider": true,
+    "foldingRangeProvider": true,
+    "selectionRangeProvider": true
   },
   "serverInfo": {
     "name": "oxyaml",

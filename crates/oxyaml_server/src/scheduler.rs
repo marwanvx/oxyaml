@@ -203,13 +203,26 @@ impl Scheduler {
             let started = Instant::now();
             let _ = catch_handler(&method, || handler(session, &params));
             tracing::debug!(%method, elapsed = ?started.elapsed(), "notification handled");
-            for job in session.take_jobs() {
-                let method = method.clone();
-                // A panic in a background job is logged; it must not end the worker.
-                self.pool.execute(Box::new(move || {
-                    let _ = catch_handler(&method, job);
-                }));
-            }
+            self.run_jobs(session, &method);
+        }
+    }
+
+    /// An answer to a request the server sent; runs on the main loop like a notification.
+    pub(crate) fn response(&self, session: &mut Session, response: Response) {
+        let _ = catch_handler("a response from the client", || {
+            settings_intake::response(session, response);
+        });
+        self.run_jobs(session, "a response from the client");
+    }
+
+    /// Hands the jobs a handler spawned to the pool.
+    fn run_jobs(&self, session: &mut Session, method: &str) {
+        for job in session.take_jobs() {
+            let method = method.to_owned();
+            // A panic in a background job is logged; it must not end the worker.
+            self.pool.execute(Box::new(move || {
+                let _ = catch_handler(&method, job);
+            }));
         }
     }
 
@@ -219,13 +232,6 @@ impl Scheduler {
         self.responder.cancel_all();
         self.pool.close();
     }
-}
-
-/// An answer to a request the server sent; runs on the main loop like a notification.
-pub(crate) fn response(session: &mut Session, response: Response) {
-    let _ = catch_handler("a response from the client", || {
-        settings_intake::response(session, response);
-    });
 }
 
 /// The `id` of a `$/cancelRequest`: a number or a string.

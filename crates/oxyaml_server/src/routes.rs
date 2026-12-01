@@ -4,9 +4,11 @@ use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
+use crate::diagnostics;
 use crate::document_sync;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
+use crate::structure;
 
 /// What a request handler returns: the result, or the error to answer with.
 pub(crate) type HandlerResult = Result<Value, lsp_server::ResponseError>;
@@ -33,6 +35,18 @@ pub(crate) enum RequestRoute {
     allow(unused_variables, reason = "the first request handlers arrive with M1")
 )]
 pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute> {
+    if method == LspRequestMethod::TextDocumentDiagnostic {
+        return Some(RequestRoute::Background(diagnostics::pull));
+    }
+    if method == LspRequestMethod::TextDocumentDocumentSymbol {
+        return Some(RequestRoute::Background(structure::document_symbol));
+    }
+    if method == LspRequestMethod::TextDocumentFoldingRange {
+        return Some(RequestRoute::Background(structure::folding_range));
+    }
+    if method == LspRequestMethod::TextDocumentSelectionRange {
+        return Some(RequestRoute::Background(structure::selection_range));
+    }
     #[cfg(feature = "test-requests")]
     if let Some(route) = crate::test_requests::request_route(method) {
         return Some(route);

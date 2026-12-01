@@ -133,6 +133,10 @@ pub struct Settings {
     /// The indentation string derived from `[yaml] editor.tabSize`; `None` until one is set.
     pub indentation: Option<String>,
     pub http: HttpSettings,
+    /// `[yaml]` `yaml.validate` when the client sent a boolean there. yls asks for it per document
+    /// (`resolveValidationState`) and it wins over `yaml.validate`.
+    #[serde(skip)]
+    pub scoped_validate: Option<bool>,
 }
 
 impl Default for Settings {
@@ -180,6 +184,7 @@ impl Default for Settings {
                 proxy: String::new(),
                 proxy_strict_ssl: false,
             },
+            scoped_validate: None,
         }
     }
 }
@@ -251,7 +256,17 @@ impl Settings {
             self.apply_yaml(yaml);
         }
         self.apply_http(&sections.http);
+        self.scoped_validate = sections
+            .yaml_editor
+            .get("yaml.validate")
+            .and_then(Value::as_bool);
         self.apply_indentation(&sections.yaml_editor, &sections.editor);
+    }
+
+    /// Whether diagnostics are published: the `[yaml]` scoped `yaml.validate` when set, else `yaml.validate`.
+    #[must_use]
+    pub fn validation_enabled(&self) -> bool {
+        self.scoped_validate.unwrap_or(self.validate)
     }
 
     fn apply_yaml(&mut self, yaml: &Map<String, Value>) {

@@ -31,6 +31,7 @@ pub(crate) fn did_open(session: &mut Session, params: &Value) {
     }
     let uri = item.uri;
     session.documents.insert(uri.clone(), document);
+    session.limit_warnings.cancel(&uri);
     diagnostics::schedule(session, &uri);
 }
 
@@ -55,6 +56,7 @@ pub(crate) fn did_change(session: &mut Session, params: &Value) {
     let unit = session.position_encoding.column_unit();
     let updated = current.updated(&params.content_changes, version, unit);
     session.documents.insert(uri.clone(), updated);
+    session.limit_warnings.cancel(&uri);
     diagnostics::schedule(session, &uri);
 }
 
@@ -64,6 +66,7 @@ pub(crate) fn did_close(session: &mut Session, params: &Value) {
     else {
         return;
     };
+    session.limit_warnings.cancel(&params.text_document.uri);
     if let Some(document) = session.documents.remove(&params.text_document.uri) {
         document.generation_advance();
     }

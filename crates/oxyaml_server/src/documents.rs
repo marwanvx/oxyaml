@@ -142,6 +142,10 @@ impl Documents {
         Arc::make_mut(&mut self.by_uri).insert(uri, Arc::new(document));
     }
 
+    pub(crate) fn uris(&self) -> Vec<Uri> {
+        self.by_uri.keys().cloned().collect()
+    }
+
     pub(crate) fn remove(&mut self, uri: &Uri) -> Option<Arc<Document>> {
         Arc::make_mut(&mut self.by_uri).remove(uri)
     }

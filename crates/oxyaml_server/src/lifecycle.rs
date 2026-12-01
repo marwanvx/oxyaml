@@ -14,7 +14,7 @@ use lsp_server::{Connection, ErrorCode, Message, Response};
 use crate::capabilities::initialize_result;
 use crate::error::ServerError;
 use crate::logging::{self, ClientLog};
-use crate::scheduler::{self, Scheduler};
+use crate::scheduler::Scheduler;
 use crate::session::{ClientSupport, Session};
 use crate::settings_intake;
 
@@ -110,7 +110,7 @@ pub fn serve(connection: &Connection, client_log: &ClientLog) -> Result<ExitStat
                 }
                 scheduler.notification(&mut session, notification);
             }
-            Message::Response(response) => scheduler::response(&mut session, response),
+            Message::Response(response) => scheduler.response(&mut session, response),
         }
     };
     scheduler.stop();

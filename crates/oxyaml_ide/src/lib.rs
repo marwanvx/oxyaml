@@ -3,3 +3,7 @@
 //! Positions leave this crate as line and column in the negotiated encoding; inside, everything is bytes.
 
 pub mod diagnostics;
+mod doc_text;
+pub mod folding;
+pub mod selection_ranges;
+pub mod symbols;

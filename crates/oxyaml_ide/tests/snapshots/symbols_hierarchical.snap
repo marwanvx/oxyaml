@@ -1,0 +1,1568 @@
+---
+source: crates/oxyaml_ide/tests/structure.rs
+---
+== 01-bad-indent-mapping
+apiVersion kind=15 0:0-0:14 sel=0:0-0:10 detail=Some("v1")
+kind kind=15 1:0-1:9 sel=1:0-1:4 detail=Some("Pod")
+metadata kind=2 2:0-6:0 sel=2:0-2:8 detail=None
+  name kind=2 3:2-6:0 sel=3:2-3:6 detail=None
+    web labels kind=2 3:8-6:0 sel=3:8-4:9 detail=None
+      app kind=15 5:4-5:12 sel=5:4-5:7 detail=Some("web")
+spec kind=2 6:0-8:0 sel=6:0-6:4 detail=None
+  containers kind=18 7:2-7:16 sel=7:2-7:12 detail=Some("[]")
+== 02-tab-indent
+services kind=2 0:0-1:6 sel=0:0-0:8 detail=None
+  web kind=13 1:2-1:6 sel=1:2-1:5 detail=Some("null")
+image kind=15 2:1-2:13 sel=2:1-2:6 detail=Some("nginx")
+ports kind=18 3:1-5:0 sel=3:1-3:6 detail=None
+  0 kind=15 4:5-4:12 sel=4:5-4:12 detail=None
+== 03-unclosed-flow-mapping
+apiVersion kind=15 0:0-0:14 sel=0:0-0:10 detail=Some("v1")
+kind kind=15 1:0-1:15 sel=1:0-1:4 detail=Some("ConfigMap")
+metadata kind=2 2:0-3:0 sel=2:0-2:8 detail=None
+  name kind=15 2:11-2:25 sel=2:11-2:15 detail=Some("settings")
+  namespace kind=15 2:27-2:45 sel=2:27-2:36 detail=Some("default")
+data kind=2 3:0-5:0 sel=3:0-3:4 detail=None
+  key kind=15 4:2-4:12 sel=4:2-4:5 detail=Some("value")
+== 04-unclosed-flow-sequence
+services kind=2 0:0-5:0 sel=0:0-0:8 detail=None
+  web kind=2 1:2-5:0 sel=1:2-1:5 detail=None
+    image kind=15 2:4-2:16 sel=2:4-2:9 detail=Some("nginx")
+    command kind=18 3:4-4:4 sel=3:4-3:11 detail=None
+      0 kind=15 3:14-3:21 sel=3:14-3:21 detail=None
+      1 kind=15 3:23-3:27 sel=3:23-3:27 detail=None
+      2 kind=15 3:29-3:42 sel=3:29-3:42 detail=None
+    restart kind=15 4:4-4:19 sel=4:4-4:11 detail=Some("always")
+== 05-unclosed-double-quote
+name kind=15 0:0-0:8 sel=0:0-0:4 detail=Some("CI")
+on kind=15 1:0-1:8 sel=1:0-1:2 detail=Some("push")
+jobs kind=2 2:0-7:0 sel=2:0-2:4 detail=None
+  build kind=2 3:2-7:0 sel=3:2-3:7 detail=None
+    runs-on kind=15 4:4-7:0 sel=4:4-4:11 detail=Some("ubuntu-latest steps: - run: make")
+== 06-unclosed-single-quote
+metadata kind=2 0:0-6:0 sel=0:0-0:8 detail=None
+  name kind=15 1:2-1:12 sel=1:2-1:6 detail=Some("demo")
+  annotations kind=2 2:2-6:0 sel=2:2-2:13 detail=None
+    note kind=15 3:4-6:0 sel=3:4-3:8 detail=Some("it's not closed labels: app: demo")
+== 07-duplicate-key
+apiVersion kind=15 0:0-0:14 sel=0:0-0:10 detail=Some("v1")
+kind kind=15 1:0-1:13 sel=1:0-1:4 detail=Some("Service")
+metadata kind=2 2:0-4:0 sel=2:0-2:8 detail=None
+  name kind=15 3:2-3:11 sel=3:2-3:6 detail=Some("web")
+spec kind=2 4:0-11:0 sel=4:0-4:4 detail=None
+  ports kind=18 5:2-7:0 sel=5:2-5:7 detail=None
+    0 kind=2 6:6-7:0 sel=6:6-7:0 detail=None
+      port kind=16 6:6-6:14 sel=6:6-6:10 detail=Some("80")
+  selector kind=2 7:2-9:0 sel=7:2-7:10 detail=None
+    app kind=15 8:4-8:12 sel=8:4-8:7 detail=Some("web")
+  ports kind=18 9:2-11:0 sel=9:2-9:7 detail=None
+    0 kind=2 10:6-11:0 sel=10:6-11:0 detail=None
+      port kind=16 10:6-10:15 sel=10:6-10:10 detail=Some("443")
+== 08-bad-dq-escape
+env kind=2 0:0-3:0 sel=0:0-0:3 detail=None
+  PATTERN kind=15 1:2-1:31 sel=1:2-1:9 detail=Some("C:\\path\to\u{c}ile \\q")
+  GREETING kind=15 2:2-2:19 sel=2:2-2:10 detail=Some("hello")
+== 09-block-scalar-bad-indicator
+jobs kind=2 0:0-7:0 sel=0:0-0:4 detail=None
+  test kind=2 1:2-7:0 sel=1:2-1:6 detail=None
+    steps kind=18 2:4-7:0 sel=2:4-2:9 detail=None
+      0 kind=2 3:8-5:0 sel=3:8-5:0 detail=None
+        run kind=15 3:8-5:0 sel=3:8-3:11 detail=Some("echo hello\n")
+      1 kind=2 5:8-7:0 sel=5:8-7:0 detail=None
+        run kind=15 5:8-6:0 sel=5:8-5:11 detail=Some("")
+== 10-nested-mapping-value
+services kind=2 0:0-5:0 sel=0:0-0:8 detail=None
+  db kind=2 1:2-5:0 sel=1:2-1:4 detail=None
+    image kind=2 2:4-5:0 sel=2:4-2:9 detail=None
+      postgres kind=16 2:11-2:23 sel=2:11-2:19 detail=Some("15")
+      environment kind=2 3:4-5:0 sel=3:4-3:15 detail=None
+        POSTGRES_USER kind=15 4:6-4:24 sel=4:6-4:19 detail=Some("app")
+== 11-multiline-implicit-key
+config kind=2 0:0-4:0 sel=0:0-0:6 detail=None
+  first part of key second part kind=15 1:2-2:21 sel=1:2-2:14 detail=Some("value")
+  other kind=16 3:2-3:10 sel=3:2-3:7 detail=Some("1")
+== 12-missing-space-after-colon
+metadata kind=2 0:0-4:0 sel=0:0-0:8 detail=None
+  name:web labels kind=15 1:2-3:11 sel=1:2-2:8 detail=Some("app:web")
+spec kind=2 4:0-4:18 sel=4:0-4:4 detail=None
+== 13-flow-mapping-double-comma
+apiVersion kind=15 0:0-0:14 sel=0:0-0:10 detail=Some("v1")
+kind kind=15 1:0-1:15 sel=1:0-1:4 detail=Some("ConfigMap")
+metadata kind=2 2:0-2:47 sel=2:0-2:8 detail=None
+  name kind=15 2:11-2:25 sel=2:11-2:15 detail=Some("settings")
+  namespace kind=15 2:28-2:46 sel=2:28-2:37 detail=Some("default")
+data kind=2 3:0-3:12 sel=3:0-3:4 detail=None
+  a kind=16 3:7-3:11 sel=3:7-3:8 detail=Some("1")
+== 14-anchor-on-nothing
+base kind=13 0:0-0:13 sel=0:0-0:4 detail=Some("null")
+other kind=13 1:0-1:8 sel=1:0-1:5 detail=Some("null")
+list kind=18 2:0-5:0 sel=2:0-2:4 detail=None
+  0 kind=13 3:7-3:7 sel=3:7-3:7 detail=None
+  1 kind=13 3:7-3:7 sel=3:7-3:7 detail=None
+== 15-unknown-directive
+apiVersion kind=15 2:0-2:14 sel=2:0-2:10 detail=Some("v1")
+kind kind=15 3:0-3:15 sel=3:0-3:4 detail=Some("Namespace")
+== 16-directive-without-document-start
+apiVersion kind=15 1:0-1:14 sel=1:0-1:10 detail=Some("v1")
+kind kind=15 2:0-2:15 sel=2:0-2:4 detail=Some("Namespace")
+== 17-missing-colon-on-line
+name kind=15 0:0-0:11 sel=0:0-0:4 detail=Some("build")
+run kind=15 1:0-1:9 sel=1:0-1:3 detail=Some("make")
+env test retries kind=16 2:0-3:10 sel=2:0-3:7 detail=Some("3")
+== 18-content-after-document-start
+apiVersion kind=15 0:0-0:14 sel=0:0-0:10 detail=Some("v1")
+kind kind=15 1:0-1:15 sel=1:0-1:4 detail=Some("Namespace")
+metadata name kind=15 2:4-3:12 sel=2:4-3:6 detail=Some("demo")
+== 19-stray-closing-bracket
+args kind=18 0:0-3:0 sel=0:0-0:4 detail=None
+  0 kind=15 1:4-1:7 sel=1:4-1:7 detail=None
+  1 kind=15 2:4-2:8 sel=2:4-2:8 detail=None
+ports kind=18 3:0-3:16 sel=3:0-3:5 detail=None
+  0 kind=16 3:8-3:10 sel=3:8-3:10 detail=None
+  1 kind=16 3:12-3:15 sel=3:12-3:15 detail=None
+== 20-duplicate-key-in-flow-mapping
+resources kind=2 0:0-0:40 sel=0:0-0:9 detail=None
+  cpu kind=16 0:12-0:18 sel=0:12-0:15 detail=Some("1")
+  memory kind=15 0:20-0:31 sel=0:20-0:26 detail=Some("2Gi")
+  cpu kind=16 0:33-0:39 sel=0:33-0:36 detail=Some("2")
+limits kind=2 1:0-1:14 sel=1:0-1:6 detail=None
+  a kind=16 1:9-1:13 sel=1:9-1:10 detail=Some("1")
+== 21-nested-sequence-indent
+matrix kind=2 0:0-7:0 sel=0:0-0:6 detail=None
+  include kind=18 1:2-6:3 sel=1:2-1:9 detail=None
+    0 kind=2 2:6-6:3 sel=2:6-6:3 detail=None
+      os kind=15 2:6-2:15 sel=2:6-2:8 detail=Some("linux")
+      versions kind=18 3:6-5:0 sel=3:6-3:14 detail=None
+        0 kind=16 4:10-4:11 sel=4:10-4:11 detail=None
+== 22-flow-collection-key-block
+== 23-reserved-plain-scalar-start
+name kind=15 0:0-0:10 sel=0:0-0:4 detail=Some("demo")
+port kind=15 1:0-1:12 sel=1:0-1:4 detail=Some("%PORT%")
+user kind=15 2:0-2:12 sel=2:0-2:4 detail=Some("@admin")
+== 24-mapping-in-sequence-misaligned
+steps kind=18 0:0-4:0 sel=0:0-0:5 detail=None
+  0 kind=2 1:4-2:0 sel=1:4-2:0 detail=None
+    name kind=15 1:4-1:15 sel=1:4-1:8 detail=Some("build")
+  1 kind=2 2:3-3:0 sel=2:3-3:0 detail=None
+    run kind=15 2:3-2:12 sel=2:3-2:6 detail=Some("make")
+  2 kind=2 3:4-4:0 sel=3:4-4:0 detail=None
+    name kind=15 3:4-3:14 sel=3:4-3:8 detail=Some("test")
+== 25-unresolved-tags
+a kind=15 0:0-0:12 sel=0:0-0:1 detail=Some("tag")
+b kind=16 1:0-1:9 sel=1:0-1:1 detail=Some("1")
+c kind=16 2:0-2:9 sel=2:0-2:1 detail=Some("2")
+== 26-error-in-second-document
+apiVersion kind=15 0:0-0:14 sel=0:0-0:10 detail=Some("v1")
+kind kind=15 1:0-1:15 sel=1:0-1:4 detail=Some("Namespace")
+metadata kind=2 2:0-4:0 sel=2:0-2:8 detail=None
+  name kind=15 3:2-3:11 sel=3:2-3:6 detail=Some("one")
+apiVersion kind=15 5:0-5:14 sel=5:0-5:10 detail=Some("v1")
+kind kind=15 6:0-6:13 sel=6:0-6:4 detail=Some("Service")
+metadata kind=2 7:0-10:0 sel=7:0-7:8 detail=None
+  name kind=15 8:2-8:11 sel=8:2-8:6 detail=Some("two")
+  ports kind=18 9:2-10:0 sel=9:2-9:7 detail=None
+    0 kind=16 9:10-9:12 sel=9:10-9:12 detail=None
+== 27-error-at-end-of-large-file
+0 kind=2 0:2-5:0 sel=0:2-5:0 detail=None
+  id kind=16 0:2-0:7 sel=0:2-0:4 detail=Some("0")
+  name kind=15 1:2-1:14 sel=1:2-1:6 detail=Some("item-0")
+  tags kind=18 2:2-2:17 sel=2:2-2:6 detail=None
+    0 kind=15 2:9-2:10 sel=2:9-2:10 detail=None
+    1 kind=15 2:12-2:13 sel=2:12-2:13 detail=None
+    2 kind=15 2:15-2:16 sel=2:15-2:16 detail=None
+  meta kind=2 3:2-5:0 sel=3:2-3:6 detail=None
+    enabled kind=17 4:4-4:17 sel=4:4-4:11 detail=Some("true")
+1 kind=2 5:2-10:0 sel=5:2-10:0 detail=None
+  id kind=16 5:2-5:7 sel=5:2-5:4 detail=Some("1")
+  name kind=15 6:2-6:14 sel=6:2-6:6 detail=Some("item-1")
+  tags kind=18 7:2-7:17 sel=7:2-7:6 detail=None
+    0 kind=15 7:9-7:10 sel=7:9-7:10 detail=None
+    1 kind=15 7:12-7:13 sel=7:12-7:13 detail=None
+    2 kind=15 7:15-7:16 sel=7:15-7:16 detail=None
+  meta kind=2 8:2-10:0 sel=8:2-8:6 detail=None
+    enabled kind=17 9:4-9:17 sel=9:4-9:11 detail=Some("true")
+2 kind=2 10:2-15:0 sel=10:2-15:0 detail=None
+  id kind=16 10:2-10:7 sel=10:2-10:4 detail=Some("2")
+  name kind=15 11:2-11:14 sel=11:2-11:6 detail=Some("item-2")
+  tags kind=18 12:2-12:17 sel=12:2-12:6 detail=None
+    0 kind=15 12:9-12:10 sel=12:9-12:10 detail=None
+    1 kind=15 12:12-12:13 sel=12:12-12:13 detail=None
+    2 kind=15 12:15-12:16 sel=12:15-12:16 detail=None
+  meta kind=2 13:2-15:0 sel=13:2-13:6 detail=None
+    enabled kind=17 14:4-14:17 sel=14:4-14:11 detail=Some("true")
+3 kind=2 15:2-20:0 sel=15:2-20:0 detail=None
+  id kind=16 15:2-15:7 sel=15:2-15:4 detail=Some("3")
+  name kind=15 16:2-16:14 sel=16:2-16:6 detail=Some("item-3")
+  tags kind=18 17:2-17:17 sel=17:2-17:6 detail=None
+    0 kind=15 17:9-17:10 sel=17:9-17:10 detail=None
+    1 kind=15 17:12-17:13 sel=17:12-17:13 detail=None
+    2 kind=15 17:15-17:16 sel=17:15-17:16 detail=None
+  meta kind=2 18:2-20:0 sel=18:2-18:6 detail=None
+    enabled kind=17 19:4-19:17 sel=19:4-19:11 detail=Some("true")
+4 kind=2 20:2-25:0 sel=20:2-25:0 detail=None
+  id kind=16 20:2-20:7 sel=20:2-20:4 detail=Some("4")
+  name kind=15 21:2-21:14 sel=21:2-21:6 detail=Some("item-4")
+  tags kind=18 22:2-22:17 sel=22:2-22:6 detail=None
+    0 kind=15 22:9-22:10 sel=22:9-22:10 detail=None
+    1 kind=15 22:12-22:13 sel=22:12-22:13 detail=None
+    2 kind=15 22:15-22:16 sel=22:15-22:16 detail=None
+  meta kind=2 23:2-25:0 sel=23:2-23:6 detail=None
+    enabled kind=17 24:4-24:17 sel=24:4-24:11 detail=Some("true")
+5 kind=2 25:2-30:0 sel=25:2-30:0 detail=None
+  id kind=16 25:2-25:7 sel=25:2-25:4 detail=Some("5")
+  name kind=15 26:2-26:14 sel=26:2-26:6 detail=Some("item-5")
+  tags kind=18 27:2-27:17 sel=27:2-27:6 detail=None
+    0 kind=15 27:9-27:10 sel=27:9-27:10 detail=None
+    1 kind=15 27:12-27:13 sel=27:12-27:13 detail=None
+    2 kind=15 27:15-27:16 sel=27:15-27:16 detail=None
+  meta kind=2 28:2-30:0 sel=28:2-28:6 detail=None
+    enabled kind=17 29:4-29:17 sel=29:4-29:11 detail=Some("true")
+6 kind=2 30:2-35:0 sel=30:2-35:0 detail=None
+  id kind=16 30:2-30:7 sel=30:2-30:4 detail=Some("6")
+  name kind=15 31:2-31:14 sel=31:2-31:6 detail=Some("item-6")
+  tags kind=18 32:2-32:17 sel=32:2-32:6 detail=None
+    0 kind=15 32:9-32:10 sel=32:9-32:10 detail=None
+    1 kind=15 32:12-32:13 sel=32:12-32:13 detail=None
+    2 kind=15 32:15-32:16 sel=32:15-32:16 detail=None
+  meta kind=2 33:2-35:0 sel=33:2-33:6 detail=None
+    enabled kind=17 34:4-34:17 sel=34:4-34:11 detail=Some("true")
+7 kind=2 35:2-40:0 sel=35:2-40:0 detail=None
+  id kind=16 35:2-35:7 sel=35:2-35:4 detail=Some("7")
+  name kind=15 36:2-36:14 sel=36:2-36:6 detail=Some("item-7")
+  tags kind=18 37:2-37:17 sel=37:2-37:6 detail=None
+    0 kind=15 37:9-37:10 sel=37:9-37:10 detail=None
+    1 kind=15 37:12-37:13 sel=37:12-37:13 detail=None
+    2 kind=15 37:15-37:16 sel=37:15-37:16 detail=None
+  meta kind=2 38:2-40:0 sel=38:2-38:6 detail=None
+    enabled kind=17 39:4-39:17 sel=39:4-39:11 detail=Some("true")
+8 kind=2 40:2-45:0 sel=40:2-45:0 detail=None
+  id kind=16 40:2-40:7 sel=40:2-40:4 detail=Some("8")
+  name kind=15 41:2-41:14 sel=41:2-41:6 detail=Some("item-8")
+  tags kind=18 42:2-42:17 sel=42:2-42:6 detail=None
+    0 kind=15 42:9-42:10 sel=42:9-42:10 detail=None
+    1 kind=15 42:12-42:13 sel=42:12-42:13 detail=None
+    2 kind=15 42:15-42:16 sel=42:15-42:16 detail=None
+  meta kind=2 43:2-45:0 sel=43:2-43:6 detail=None
+    enabled kind=17 44:4-44:17 sel=44:4-44:11 detail=Some("true")
+9 kind=2 45:2-50:0 sel=45:2-50:0 detail=None
+  id kind=16 45:2-45:7 sel=45:2-45:4 detail=Some("9")
+  name kind=15 46:2-46:14 sel=46:2-46:6 detail=Some("item-9")
+  tags kind=18 47:2-47:17 sel=47:2-47:6 detail=None
+    0 kind=15 47:9-47:10 sel=47:9-47:10 detail=None
+    1 kind=15 47:12-47:13 sel=47:12-47:13 detail=None
+    2 kind=15 47:15-47:16 sel=47:15-47:16 detail=None
+  meta kind=2 48:2-50:0 sel=48:2-48:6 detail=None
+    enabled kind=17 49:4-49:17 sel=49:4-49:11 detail=Some("true")
+10 kind=2 50:2-55:0 sel=50:2-55:0 detail=None
+  id kind=16 50:2-50:8 sel=50:2-50:4 detail=Some("10")
+  name kind=15 51:2-51:15 sel=51:2-51:6 detail=Some("item-10")
+  tags kind=18 52:2-52:17 sel=52:2-52:6 detail=None
+    0 kind=15 52:9-52:10 sel=52:9-52:10 detail=None
+    1 kind=15 52:12-52:13 sel=52:12-52:13 detail=None
+    2 kind=15 52:15-52:16 sel=52:15-52:16 detail=None
+  meta kind=2 53:2-55:0 sel=53:2-53:6 detail=None
+    enabled kind=17 54:4-54:17 sel=54:4-54:11 detail=Some("true")
+11 kind=2 55:2-60:0 sel=55:2-60:0 detail=None
+  id kind=16 55:2-55:8 sel=55:2-55:4 detail=Some("11")
+  name kind=15 56:2-56:15 sel=56:2-56:6 detail=Some("item-11")
+  tags kind=18 57:2-57:17 sel=57:2-57:6 detail=None
+    0 kind=15 57:9-57:10 sel=57:9-57:10 detail=None
+    1 kind=15 57:12-57:13 sel=57:12-57:13 detail=None
+    2 kind=15 57:15-57:16 sel=57:15-57:16 detail=None
+  meta kind=2 58:2-60:0 sel=58:2-58:6 detail=None
+    enabled kind=17 59:4-59:17 sel=59:4-59:11 detail=Some("true")
+12 kind=2 60:2-65:0 sel=60:2-65:0 detail=None
+  id kind=16 60:2-60:8 sel=60:2-60:4 detail=Some("12")
+  name kind=15 61:2-61:15 sel=61:2-61:6 detail=Some("item-12")
+  tags kind=18 62:2-62:17 sel=62:2-62:6 detail=None
+    0 kind=15 62:9-62:10 sel=62:9-62:10 detail=None
+    1 kind=15 62:12-62:13 sel=62:12-62:13 detail=None
+    2 kind=15 62:15-62:16 sel=62:15-62:16 detail=None
+  meta kind=2 63:2-65:0 sel=63:2-63:6 detail=None
+    enabled kind=17 64:4-64:17 sel=64:4-64:11 detail=Some("true")
+13 kind=2 65:2-70:0 sel=65:2-70:0 detail=None
+  id kind=16 65:2-65:8 sel=65:2-65:4 detail=Some("13")
+  name kind=15 66:2-66:15 sel=66:2-66:6 detail=Some("item-13")
+  tags kind=18 67:2-67:17 sel=67:2-67:6 detail=None
+    0 kind=15 67:9-67:10 sel=67:9-67:10 detail=None
+    1 kind=15 67:12-67:13 sel=67:12-67:13 detail=None
+    2 kind=15 67:15-67:16 sel=67:15-67:16 detail=None
+  meta kind=2 68:2-70:0 sel=68:2-68:6 detail=None
+    enabled kind=17 69:4-69:17 sel=69:4-69:11 detail=Some("true")
+14 kind=2 70:2-75:0 sel=70:2-75:0 detail=None
+  id kind=16 70:2-70:8 sel=70:2-70:4 detail=Some("14")
+  name kind=15 71:2-71:15 sel=71:2-71:6 detail=Some("item-14")
+  tags kind=18 72:2-72:17 sel=72:2-72:6 detail=None
+    0 kind=15 72:9-72:10 sel=72:9-72:10 detail=None
+    1 kind=15 72:12-72:13 sel=72:12-72:13 detail=None
+    2 kind=15 72:15-72:16 sel=72:15-72:16 detail=None
+  meta kind=2 73:2-75:0 sel=73:2-73:6 detail=None
+    enabled kind=17 74:4-74:17 sel=74:4-74:11 detail=Some("true")
+15 kind=2 75:2-80:0 sel=75:2-80:0 detail=None
+  id kind=16 75:2-75:8 sel=75:2-75:4 detail=Some("15")
+  name kind=15 76:2-76:15 sel=76:2-76:6 detail=Some("item-15")
+  tags kind=18 77:2-77:17 sel=77:2-77:6 detail=None
+    0 kind=15 77:9-77:10 sel=77:9-77:10 detail=None
+    1 kind=15 77:12-77:13 sel=77:12-77:13 detail=None
+    2 kind=15 77:15-77:16 sel=77:15-77:16 detail=None
+  meta kind=2 78:2-80:0 sel=78:2-78:6 detail=None
+    enabled kind=17 79:4-79:17 sel=79:4-79:11 detail=Some("true")
+16 kind=2 80:2-85:0 sel=80:2-85:0 detail=None
+  id kind=16 80:2-80:8 sel=80:2-80:4 detail=Some("16")
+  name kind=15 81:2-81:15 sel=81:2-81:6 detail=Some("item-16")
+  tags kind=18 82:2-82:17 sel=82:2-82:6 detail=None
+    0 kind=15 82:9-82:10 sel=82:9-82:10 detail=None
+    1 kind=15 82:12-82:13 sel=82:12-82:13 detail=None
+    2 kind=15 82:15-82:16 sel=82:15-82:16 detail=None
+  meta kind=2 83:2-85:0 sel=83:2-83:6 detail=None
+    enabled kind=17 84:4-84:17 sel=84:4-84:11 detail=Some("true")
+17 kind=2 85:2-90:0 sel=85:2-90:0 detail=None
+  id kind=16 85:2-85:8 sel=85:2-85:4 detail=Some("17")
+  name kind=15 86:2-86:15 sel=86:2-86:6 detail=Some("item-17")
+  tags kind=18 87:2-87:17 sel=87:2-87:6 detail=None
+    0 kind=15 87:9-87:10 sel=87:9-87:10 detail=None
+    1 kind=15 87:12-87:13 sel=87:12-87:13 detail=None
+    2 kind=15 87:15-87:16 sel=87:15-87:16 detail=None
+  meta kind=2 88:2-90:0 sel=88:2-88:6 detail=None
+    enabled kind=17 89:4-89:17 sel=89:4-89:11 detail=Some("true")
+18 kind=2 90:2-95:0 sel=90:2-95:0 detail=None
+  id kind=16 90:2-90:8 sel=90:2-90:4 detail=Some("18")
+  name kind=15 91:2-91:15 sel=91:2-91:6 detail=Some("item-18")
+  tags kind=18 92:2-92:17 sel=92:2-92:6 detail=None
+    0 kind=15 92:9-92:10 sel=92:9-92:10 detail=None
+    1 kind=15 92:12-92:13 sel=92:12-92:13 detail=None
+    2 kind=15 92:15-92:16 sel=92:15-92:16 detail=None
+  meta kind=2 93:2-95:0 sel=93:2-93:6 detail=None
+    enabled kind=17 94:4-94:17 sel=94:4-94:11 detail=Some("true")
+19 kind=2 95:2-100:0 sel=95:2-100:0 detail=None
+  id kind=16 95:2-95:8 sel=95:2-95:4 detail=Some("19")
+  name kind=15 96:2-96:15 sel=96:2-96:6 detail=Some("item-19")
+  tags kind=18 97:2-97:17 sel=97:2-97:6 detail=None
+    0 kind=15 97:9-97:10 sel=97:9-97:10 detail=None
+    1 kind=15 97:12-97:13 sel=97:12-97:13 detail=None
+    2 kind=15 97:15-97:16 sel=97:15-97:16 detail=None
+  meta kind=2 98:2-100:0 sel=98:2-98:6 detail=None
+    enabled kind=17 99:4-99:17 sel=99:4-99:11 detail=Some("true")
+20 kind=2 100:2-105:0 sel=100:2-105:0 detail=None
+  id kind=16 100:2-100:8 sel=100:2-100:4 detail=Some("20")
+  name kind=15 101:2-101:15 sel=101:2-101:6 detail=Some("item-20")
+  tags kind=18 102:2-102:17 sel=102:2-102:6 detail=None
+    0 kind=15 102:9-102:10 sel=102:9-102:10 detail=None
+    1 kind=15 102:12-102:13 sel=102:12-102:13 detail=None
+    2 kind=15 102:15-102:16 sel=102:15-102:16 detail=None
+  meta kind=2 103:2-105:0 sel=103:2-103:6 detail=None
+    enabled kind=17 104:4-104:17 sel=104:4-104:11 detail=Some("true")
+21 kind=2 105:2-110:0 sel=105:2-110:0 detail=None
+  id kind=16 105:2-105:8 sel=105:2-105:4 detail=Some("21")
+  name kind=15 106:2-106:15 sel=106:2-106:6 detail=Some("item-21")
+  tags kind=18 107:2-107:17 sel=107:2-107:6 detail=None
+    0 kind=15 107:9-107:10 sel=107:9-107:10 detail=None
+    1 kind=15 107:12-107:13 sel=107:12-107:13 detail=None
+    2 kind=15 107:15-107:16 sel=107:15-107:16 detail=None
+  meta kind=2 108:2-110:0 sel=108:2-108:6 detail=None
+    enabled kind=17 109:4-109:17 sel=109:4-109:11 detail=Some("true")
+22 kind=2 110:2-115:0 sel=110:2-115:0 detail=None
+  id kind=16 110:2-110:8 sel=110:2-110:4 detail=Some("22")
+  name kind=15 111:2-111:15 sel=111:2-111:6 detail=Some("item-22")
+  tags kind=18 112:2-112:17 sel=112:2-112:6 detail=None
+    0 kind=15 112:9-112:10 sel=112:9-112:10 detail=None
+    1 kind=15 112:12-112:13 sel=112:12-112:13 detail=None
+    2 kind=15 112:15-112:16 sel=112:15-112:16 detail=None
+  meta kind=2 113:2-115:0 sel=113:2-113:6 detail=None
+    enabled kind=17 114:4-114:17 sel=114:4-114:11 detail=Some("true")
+23 kind=2 115:2-120:0 sel=115:2-120:0 detail=None
+  id kind=16 115:2-115:8 sel=115:2-115:4 detail=Some("23")
+  name kind=15 116:2-116:15 sel=116:2-116:6 detail=Some("item-23")
+  tags kind=18 117:2-117:17 sel=117:2-117:6 detail=None
+    0 kind=15 117:9-117:10 sel=117:9-117:10 detail=None
+    1 kind=15 117:12-117:13 sel=117:12-117:13 detail=None
+    2 kind=15 117:15-117:16 sel=117:15-117:16 detail=None
+  meta kind=2 118:2-120:0 sel=118:2-118:6 detail=None
+    enabled kind=17 119:4-119:17 sel=119:4-119:11 detail=Some("true")
+24 kind=2 120:2-125:0 sel=120:2-125:0 detail=None
+  id kind=16 120:2-120:8 sel=120:2-120:4 detail=Some("24")
+  name kind=15 121:2-121:15 sel=121:2-121:6 detail=Some("item-24")
+  tags kind=18 122:2-122:17 sel=122:2-122:6 detail=None
+    0 kind=15 122:9-122:10 sel=122:9-122:10 detail=None
+    1 kind=15 122:12-122:13 sel=122:12-122:13 detail=None
+    2 kind=15 122:15-122:16 sel=122:15-122:16 detail=None
+  meta kind=2 123:2-125:0 sel=123:2-123:6 detail=None
+    enabled kind=17 124:4-124:17 sel=124:4-124:11 detail=Some("true")
+25 kind=2 125:2-130:0 sel=125:2-130:0 detail=None
+  id kind=16 125:2-125:8 sel=125:2-125:4 detail=Some("25")
+  name kind=15 126:2-126:15 sel=126:2-126:6 detail=Some("item-25")
+  tags kind=18 127:2-127:17 sel=127:2-127:6 detail=None
+    0 kind=15 127:9-127:10 sel=127:9-127:10 detail=None
+    1 kind=15 127:12-127:13 sel=127:12-127:13 detail=None
+    2 kind=15 127:15-127:16 sel=127:15-127:16 detail=None
+  meta kind=2 128:2-130:0 sel=128:2-128:6 detail=None
+    enabled kind=17 129:4-129:17 sel=129:4-129:11 detail=Some("true")
+26 kind=2 130:2-135:0 sel=130:2-135:0 detail=None
+  id kind=16 130:2-130:8 sel=130:2-130:4 detail=Some("26")
+  name kind=15 131:2-131:15 sel=131:2-131:6 detail=Some("item-26")
+  tags kind=18 132:2-132:17 sel=132:2-132:6 detail=None
+    0 kind=15 132:9-132:10 sel=132:9-132:10 detail=None
+    1 kind=15 132:12-132:13 sel=132:12-132:13 detail=None
+    2 kind=15 132:15-132:16 sel=132:15-132:16 detail=None
+  meta kind=2 133:2-135:0 sel=133:2-133:6 detail=None
+    enabled kind=17 134:4-134:17 sel=134:4-134:11 detail=Some("true")
+27 kind=2 135:2-140:0 sel=135:2-140:0 detail=None
+  id kind=16 135:2-135:8 sel=135:2-135:4 detail=Some("27")
+  name kind=15 136:2-136:15 sel=136:2-136:6 detail=Some("item-27")
+  tags kind=18 137:2-137:17 sel=137:2-137:6 detail=None
+    0 kind=15 137:9-137:10 sel=137:9-137:10 detail=None
+    1 kind=15 137:12-137:13 sel=137:12-137:13 detail=None
+    2 kind=15 137:15-137:16 sel=137:15-137:16 detail=None
+  meta kind=2 138:2-140:0 sel=138:2-138:6 detail=None
+    enabled kind=17 139:4-139:17 sel=139:4-139:11 detail=Some("true")
+28 kind=2 140:2-145:0 sel=140:2-145:0 detail=None
+  id kind=16 140:2-140:8 sel=140:2-140:4 detail=Some("28")
+  name kind=15 141:2-141:15 sel=141:2-141:6 detail=Some("item-28")
+  tags kind=18 142:2-142:17 sel=142:2-142:6 detail=None
+    0 kind=15 142:9-142:10 sel=142:9-142:10 detail=None
+    1 kind=15 142:12-142:13 sel=142:12-142:13 detail=None
+    2 kind=15 142:15-142:16 sel=142:15-142:16 detail=None
+  meta kind=2 143:2-145:0 sel=143:2-143:6 detail=None
+    enabled kind=17 144:4-144:17 sel=144:4-144:11 detail=Some("true")
+29 kind=2 145:2-150:0 sel=145:2-150:0 detail=None
+  id kind=16 145:2-145:8 sel=145:2-145:4 detail=Some("29")
+  name kind=15 146:2-146:15 sel=146:2-146:6 detail=Some("item-29")
+  tags kind=18 147:2-147:17 sel=147:2-147:6 detail=None
+    0 kind=15 147:9-147:10 sel=147:9-147:10 detail=None
+    1 kind=15 147:12-147:13 sel=147:12-147:13 detail=None
+    2 kind=15 147:15-147:16 sel=147:15-147:16 detail=None
+  meta kind=2 148:2-150:0 sel=148:2-148:6 detail=None
+    enabled kind=17 149:4-149:17 sel=149:4-149:11 detail=Some("true")
+30 kind=2 150:2-155:0 sel=150:2-155:0 detail=None
+  id kind=16 150:2-150:8 sel=150:2-150:4 detail=Some("30")
+  name kind=15 151:2-151:15 sel=151:2-151:6 detail=Some("item-30")
+  tags kind=18 152:2-152:17 sel=152:2-152:6 detail=None
+    0 kind=15 152:9-152:10 sel=152:9-152:10 detail=None
+    1 kind=15 152:12-152:13 sel=152:12-152:13 detail=None
+    2 kind=15 152:15-152:16 sel=152:15-152:16 detail=None
+  meta kind=2 153:2-155:0 sel=153:2-153:6 detail=None
+    enabled kind=17 154:4-154:17 sel=154:4-154:11 detail=Some("true")
+31 kind=2 155:2-160:0 sel=155:2-160:0 detail=None
+  id kind=16 155:2-155:8 sel=155:2-155:4 detail=Some("31")
+  name kind=15 156:2-156:15 sel=156:2-156:6 detail=Some("item-31")
+  tags kind=18 157:2-157:17 sel=157:2-157:6 detail=None
+    0 kind=15 157:9-157:10 sel=157:9-157:10 detail=None
+    1 kind=15 157:12-157:13 sel=157:12-157:13 detail=None
+    2 kind=15 157:15-157:16 sel=157:15-157:16 detail=None
+  meta kind=2 158:2-160:0 sel=158:2-158:6 detail=None
+    enabled kind=17 159:4-159:17 sel=159:4-159:11 detail=Some("true")
+32 kind=2 160:2-165:0 sel=160:2-165:0 detail=None
+  id kind=16 160:2-160:8 sel=160:2-160:4 detail=Some("32")
+  name kind=15 161:2-161:15 sel=161:2-161:6 detail=Some("item-32")
+  tags kind=18 162:2-162:17 sel=162:2-162:6 detail=None
+    0 kind=15 162:9-162:10 sel=162:9-162:10 detail=None
+    1 kind=15 162:12-162:13 sel=162:12-162:13 detail=None
+    2 kind=15 162:15-162:16 sel=162:15-162:16 detail=None
+  meta kind=2 163:2-165:0 sel=163:2-163:6 detail=None
+    enabled kind=17 164:4-164:17 sel=164:4-164:11 detail=Some("true")
+33 kind=2 165:2-170:0 sel=165:2-170:0 detail=None
+  id kind=16 165:2-165:8 sel=165:2-165:4 detail=Some("33")
+  name kind=15 166:2-166:15 sel=166:2-166:6 detail=Some("item-33")
+  tags kind=18 167:2-167:17 sel=167:2-167:6 detail=None
+    0 kind=15 167:9-167:10 sel=167:9-167:10 detail=None
+    1 kind=15 167:12-167:13 sel=167:12-167:13 detail=None
+    2 kind=15 167:15-167:16 sel=167:15-167:16 detail=None
+  meta kind=2 168:2-170:0 sel=168:2-168:6 detail=None
+    enabled kind=17 169:4-169:17 sel=169:4-169:11 detail=Some("true")
+34 kind=2 170:2-175:0 sel=170:2-175:0 detail=None
+  id kind=16 170:2-170:8 sel=170:2-170:4 detail=Some("34")
+  name kind=15 171:2-171:15 sel=171:2-171:6 detail=Some("item-34")
+  tags kind=18 172:2-172:17 sel=172:2-172:6 detail=None
+    0 kind=15 172:9-172:10 sel=172:9-172:10 detail=None
+    1 kind=15 172:12-172:13 sel=172:12-172:13 detail=None
+    2 kind=15 172:15-172:16 sel=172:15-172:16 detail=None
+  meta kind=2 173:2-175:0 sel=173:2-173:6 detail=None
+    enabled kind=17 174:4-174:17 sel=174:4-174:11 detail=Some("true")
+35 kind=2 175:2-180:0 sel=175:2-180:0 detail=None
+  id kind=16 175:2-175:8 sel=175:2-175:4 detail=Some("35")
+  name kind=15 176:2-176:15 sel=176:2-176:6 detail=Some("item-35")
+  tags kind=18 177:2-177:17 sel=177:2-177:6 detail=None
+    0 kind=15 177:9-177:10 sel=177:9-177:10 detail=None
+    1 kind=15 177:12-177:13 sel=177:12-177:13 detail=None
+    2 kind=15 177:15-177:16 sel=177:15-177:16 detail=None
+  meta kind=2 178:2-180:0 sel=178:2-178:6 detail=None
+    enabled kind=17 179:4-179:17 sel=179:4-179:11 detail=Some("true")
+36 kind=2 180:2-185:0 sel=180:2-185:0 detail=None
+  id kind=16 180:2-180:8 sel=180:2-180:4 detail=Some("36")
+  name kind=15 181:2-181:15 sel=181:2-181:6 detail=Some("item-36")
+  tags kind=18 182:2-182:17 sel=182:2-182:6 detail=None
+    0 kind=15 182:9-182:10 sel=182:9-182:10 detail=None
+    1 kind=15 182:12-182:13 sel=182:12-182:13 detail=None
+    2 kind=15 182:15-182:16 sel=182:15-182:16 detail=None
+  meta kind=2 183:2-185:0 sel=183:2-183:6 detail=None
+    enabled kind=17 184:4-184:17 sel=184:4-184:11 detail=Some("true")
+37 kind=2 185:2-190:0 sel=185:2-190:0 detail=None
+  id kind=16 185:2-185:8 sel=185:2-185:4 detail=Some("37")
+  name kind=15 186:2-186:15 sel=186:2-186:6 detail=Some("item-37")
+  tags kind=18 187:2-187:17 sel=187:2-187:6 detail=None
+    0 kind=15 187:9-187:10 sel=187:9-187:10 detail=None
+    1 kind=15 187:12-187:13 sel=187:12-187:13 detail=None
+    2 kind=15 187:15-187:16 sel=187:15-187:16 detail=None
+  meta kind=2 188:2-190:0 sel=188:2-188:6 detail=None
+    enabled kind=17 189:4-189:17 sel=189:4-189:11 detail=Some("true")
+38 kind=2 190:2-195:0 sel=190:2-195:0 detail=None
+  id kind=16 190:2-190:8 sel=190:2-190:4 detail=Some("38")
+  name kind=15 191:2-191:15 sel=191:2-191:6 detail=Some("item-38")
+  tags kind=18 192:2-192:17 sel=192:2-192:6 detail=None
+    0 kind=15 192:9-192:10 sel=192:9-192:10 detail=None
+    1 kind=15 192:12-192:13 sel=192:12-192:13 detail=None
+    2 kind=15 192:15-192:16 sel=192:15-192:16 detail=None
+  meta kind=2 193:2-195:0 sel=193:2-193:6 detail=None
+    enabled kind=17 194:4-194:17 sel=194:4-194:11 detail=Some("true")
+39 kind=2 195:2-200:0 sel=195:2-200:0 detail=None
+  id kind=16 195:2-195:8 sel=195:2-195:4 detail=Some("39")
+  name kind=15 196:2-196:15 sel=196:2-196:6 detail=Some("item-39")
+  tags kind=18 197:2-197:17 sel=197:2-197:6 detail=None
+    0 kind=15 197:9-197:10 sel=197:9-197:10 detail=None
+    1 kind=15 197:12-197:13 sel=197:12-197:13 detail=None
+    2 kind=15 197:15-197:16 sel=197:15-197:16 detail=None
+  meta kind=2 198:2-200:0 sel=198:2-198:6 detail=None
+    enabled kind=17 199:4-199:17 sel=199:4-199:11 detail=Some("true")
+40 kind=2 200:2-205:0 sel=200:2-205:0 detail=None
+  id kind=16 200:2-200:8 sel=200:2-200:4 detail=Some("40")
+  name kind=15 201:2-201:15 sel=201:2-201:6 detail=Some("item-40")
+  tags kind=18 202:2-202:17 sel=202:2-202:6 detail=None
+    0 kind=15 202:9-202:10 sel=202:9-202:10 detail=None
+    1 kind=15 202:12-202:13 sel=202:12-202:13 detail=None
+    2 kind=15 202:15-202:16 sel=202:15-202:16 detail=None
+  meta kind=2 203:2-205:0 sel=203:2-203:6 detail=None
+    enabled kind=17 204:4-204:17 sel=204:4-204:11 detail=Some("true")
+41 kind=2 205:2-210:0 sel=205:2-210:0 detail=None
+  id kind=16 205:2-205:8 sel=205:2-205:4 detail=Some("41")
+  name kind=15 206:2-206:15 sel=206:2-206:6 detail=Some("item-41")
+  tags kind=18 207:2-207:17 sel=207:2-207:6 detail=None
+    0 kind=15 207:9-207:10 sel=207:9-207:10 detail=None
+    1 kind=15 207:12-207:13 sel=207:12-207:13 detail=None
+    2 kind=15 207:15-207:16 sel=207:15-207:16 detail=None
+  meta kind=2 208:2-210:0 sel=208:2-208:6 detail=None
+    enabled kind=17 209:4-209:17 sel=209:4-209:11 detail=Some("true")
+42 kind=2 210:2-215:0 sel=210:2-215:0 detail=None
+  id kind=16 210:2-210:8 sel=210:2-210:4 detail=Some("42")
+  name kind=15 211:2-211:15 sel=211:2-211:6 detail=Some("item-42")
+  tags kind=18 212:2-212:17 sel=212:2-212:6 detail=None
+    0 kind=15 212:9-212:10 sel=212:9-212:10 detail=None
+    1 kind=15 212:12-212:13 sel=212:12-212:13 detail=None
+    2 kind=15 212:15-212:16 sel=212:15-212:16 detail=None
+  meta kind=2 213:2-215:0 sel=213:2-213:6 detail=None
+    enabled kind=17 214:4-214:17 sel=214:4-214:11 detail=Some("true")
+43 kind=2 215:2-220:0 sel=215:2-220:0 detail=None
+  id kind=16 215:2-215:8 sel=215:2-215:4 detail=Some("43")
+  name kind=15 216:2-216:15 sel=216:2-216:6 detail=Some("item-43")
+  tags kind=18 217:2-217:17 sel=217:2-217:6 detail=None
+    0 kind=15 217:9-217:10 sel=217:9-217:10 detail=None
+    1 kind=15 217:12-217:13 sel=217:12-217:13 detail=None
+    2 kind=15 217:15-217:16 sel=217:15-217:16 detail=None
+  meta kind=2 218:2-220:0 sel=218:2-218:6 detail=None
+    enabled kind=17 219:4-219:17 sel=219:4-219:11 detail=Some("true")
+44 kind=2 220:2-225:0 sel=220:2-225:0 detail=None
+  id kind=16 220:2-220:8 sel=220:2-220:4 detail=Some("44")
+  name kind=15 221:2-221:15 sel=221:2-221:6 detail=Some("item-44")
+  tags kind=18 222:2-222:17 sel=222:2-222:6 detail=None
+    0 kind=15 222:9-222:10 sel=222:9-222:10 detail=None
+    1 kind=15 222:12-222:13 sel=222:12-222:13 detail=None
+    2 kind=15 222:15-222:16 sel=222:15-222:16 detail=None
+  meta kind=2 223:2-225:0 sel=223:2-223:6 detail=None
+    enabled kind=17 224:4-224:17 sel=224:4-224:11 detail=Some("true")
+45 kind=2 225:2-230:0 sel=225:2-230:0 detail=None
+  id kind=16 225:2-225:8 sel=225:2-225:4 detail=Some("45")
+  name kind=15 226:2-226:15 sel=226:2-226:6 detail=Some("item-45")
+  tags kind=18 227:2-227:17 sel=227:2-227:6 detail=None
+    0 kind=15 227:9-227:10 sel=227:9-227:10 detail=None
+    1 kind=15 227:12-227:13 sel=227:12-227:13 detail=None
+    2 kind=15 227:15-227:16 sel=227:15-227:16 detail=None
+  meta kind=2 228:2-230:0 sel=228:2-228:6 detail=None
+    enabled kind=17 229:4-229:17 sel=229:4-229:11 detail=Some("true")
+46 kind=2 230:2-235:0 sel=230:2-235:0 detail=None
+  id kind=16 230:2-230:8 sel=230:2-230:4 detail=Some("46")
+  name kind=15 231:2-231:15 sel=231:2-231:6 detail=Some("item-46")
+  tags kind=18 232:2-232:17 sel=232:2-232:6 detail=None
+    0 kind=15 232:9-232:10 sel=232:9-232:10 detail=None
+    1 kind=15 232:12-232:13 sel=232:12-232:13 detail=None
+    2 kind=15 232:15-232:16 sel=232:15-232:16 detail=None
+  meta kind=2 233:2-235:0 sel=233:2-233:6 detail=None
+    enabled kind=17 234:4-234:17 sel=234:4-234:11 detail=Some("true")
+47 kind=2 235:2-240:0 sel=235:2-240:0 detail=None
+  id kind=16 235:2-235:8 sel=235:2-235:4 detail=Some("47")
+  name kind=15 236:2-236:15 sel=236:2-236:6 detail=Some("item-47")
+  tags kind=18 237:2-237:17 sel=237:2-237:6 detail=None
+    0 kind=15 237:9-237:10 sel=237:9-237:10 detail=None
+    1 kind=15 237:12-237:13 sel=237:12-237:13 detail=None
+    2 kind=15 237:15-237:16 sel=237:15-237:16 detail=None
+  meta kind=2 238:2-240:0 sel=238:2-238:6 detail=None
+    enabled kind=17 239:4-239:17 sel=239:4-239:11 detail=Some("true")
+48 kind=2 240:2-245:0 sel=240:2-245:0 detail=None
+  id kind=16 240:2-240:8 sel=240:2-240:4 detail=Some("48")
+  name kind=15 241:2-241:15 sel=241:2-241:6 detail=Some("item-48")
+  tags kind=18 242:2-242:17 sel=242:2-242:6 detail=None
+    0 kind=15 242:9-242:10 sel=242:9-242:10 detail=None
+    1 kind=15 242:12-242:13 sel=242:12-242:13 detail=None
+    2 kind=15 242:15-242:16 sel=242:15-242:16 detail=None
+  meta kind=2 243:2-245:0 sel=243:2-243:6 detail=None
+    enabled kind=17 244:4-244:17 sel=244:4-244:11 detail=Some("true")
+49 kind=2 245:2-250:0 sel=245:2-250:0 detail=None
+  id kind=16 245:2-245:8 sel=245:2-245:4 detail=Some("49")
+  name kind=15 246:2-246:15 sel=246:2-246:6 detail=Some("item-49")
+  tags kind=18 247:2-247:17 sel=247:2-247:6 detail=None
+    0 kind=15 247:9-247:10 sel=247:9-247:10 detail=None
+    1 kind=15 247:12-247:13 sel=247:12-247:13 detail=None
+    2 kind=15 247:15-247:16 sel=247:15-247:16 detail=None
+  meta kind=2 248:2-250:0 sel=248:2-248:6 detail=None
+    enabled kind=17 249:4-249:17 sel=249:4-249:11 detail=Some("true")
+50 kind=2 250:2-255:0 sel=250:2-255:0 detail=None
+  id kind=16 250:2-250:8 sel=250:2-250:4 detail=Some("50")
+  name kind=15 251:2-251:15 sel=251:2-251:6 detail=Some("item-50")
+  tags kind=18 252:2-252:17 sel=252:2-252:6 detail=None
+    0 kind=15 252:9-252:10 sel=252:9-252:10 detail=None
+    1 kind=15 252:12-252:13 sel=252:12-252:13 detail=None
+    2 kind=15 252:15-252:16 sel=252:15-252:16 detail=None
+  meta kind=2 253:2-255:0 sel=253:2-253:6 detail=None
+    enabled kind=17 254:4-254:17 sel=254:4-254:11 detail=Some("true")
+51 kind=2 255:2-260:0 sel=255:2-260:0 detail=None
+  id kind=16 255:2-255:8 sel=255:2-255:4 detail=Some("51")
+  name kind=15 256:2-256:15 sel=256:2-256:6 detail=Some("item-51")
+  tags kind=18 257:2-257:17 sel=257:2-257:6 detail=None
+    0 kind=15 257:9-257:10 sel=257:9-257:10 detail=None
+    1 kind=15 257:12-257:13 sel=257:12-257:13 detail=None
+    2 kind=15 257:15-257:16 sel=257:15-257:16 detail=None
+  meta kind=2 258:2-260:0 sel=258:2-258:6 detail=None
+    enabled kind=17 259:4-259:17 sel=259:4-259:11 detail=Some("true")
+52 kind=2 260:2-265:0 sel=260:2-265:0 detail=None
+  id kind=16 260:2-260:8 sel=260:2-260:4 detail=Some("52")
+  name kind=15 261:2-261:15 sel=261:2-261:6 detail=Some("item-52")
+  tags kind=18 262:2-262:17 sel=262:2-262:6 detail=None
+    0 kind=15 262:9-262:10 sel=262:9-262:10 detail=None
+    1 kind=15 262:12-262:13 sel=262:12-262:13 detail=None
+    2 kind=15 262:15-262:16 sel=262:15-262:16 detail=None
+  meta kind=2 263:2-265:0 sel=263:2-263:6 detail=None
+    enabled kind=17 264:4-264:17 sel=264:4-264:11 detail=Some("true")
+53 kind=2 265:2-270:0 sel=265:2-270:0 detail=None
+  id kind=16 265:2-265:8 sel=265:2-265:4 detail=Some("53")
+  name kind=15 266:2-266:15 sel=266:2-266:6 detail=Some("item-53")
+  tags kind=18 267:2-267:17 sel=267:2-267:6 detail=None
+    0 kind=15 267:9-267:10 sel=267:9-267:10 detail=None
+    1 kind=15 267:12-267:13 sel=267:12-267:13 detail=None
+    2 kind=15 267:15-267:16 sel=267:15-267:16 detail=None
+  meta kind=2 268:2-270:0 sel=268:2-268:6 detail=None
+    enabled kind=17 269:4-269:17 sel=269:4-269:11 detail=Some("true")
+54 kind=2 270:2-275:0 sel=270:2-275:0 detail=None
+  id kind=16 270:2-270:8 sel=270:2-270:4 detail=Some("54")
+  name kind=15 271:2-271:15 sel=271:2-271:6 detail=Some("item-54")
+  tags kind=18 272:2-272:17 sel=272:2-272:6 detail=None
+    0 kind=15 272:9-272:10 sel=272:9-272:10 detail=None
+    1 kind=15 272:12-272:13 sel=272:12-272:13 detail=None
+    2 kind=15 272:15-272:16 sel=272:15-272:16 detail=None
+  meta kind=2 273:2-275:0 sel=273:2-273:6 detail=None
+    enabled kind=17 274:4-274:17 sel=274:4-274:11 detail=Some("true")
+55 kind=2 275:2-280:0 sel=275:2-280:0 detail=None
+  id kind=16 275:2-275:8 sel=275:2-275:4 detail=Some("55")
+  name kind=15 276:2-276:15 sel=276:2-276:6 detail=Some("item-55")
+  tags kind=18 277:2-277:17 sel=277:2-277:6 detail=None
+    0 kind=15 277:9-277:10 sel=277:9-277:10 detail=None
+    1 kind=15 277:12-277:13 sel=277:12-277:13 detail=None
+    2 kind=15 277:15-277:16 sel=277:15-277:16 detail=None
+  meta kind=2 278:2-280:0 sel=278:2-278:6 detail=None
+    enabled kind=17 279:4-279:17 sel=279:4-279:11 detail=Some("true")
+56 kind=2 280:2-285:0 sel=280:2-285:0 detail=None
+  id kind=16 280:2-280:8 sel=280:2-280:4 detail=Some("56")
+  name kind=15 281:2-281:15 sel=281:2-281:6 detail=Some("item-56")
+  tags kind=18 282:2-282:17 sel=282:2-282:6 detail=None
+    0 kind=15 282:9-282:10 sel=282:9-282:10 detail=None
+    1 kind=15 282:12-282:13 sel=282:12-282:13 detail=None
+    2 kind=15 282:15-282:16 sel=282:15-282:16 detail=None
+  meta kind=2 283:2-285:0 sel=283:2-283:6 detail=None
+    enabled kind=17 284:4-284:17 sel=284:4-284:11 detail=Some("true")
+57 kind=2 285:2-290:0 sel=285:2-290:0 detail=None
+  id kind=16 285:2-285:8 sel=285:2-285:4 detail=Some("57")
+  name kind=15 286:2-286:15 sel=286:2-286:6 detail=Some("item-57")
+  tags kind=18 287:2-287:17 sel=287:2-287:6 detail=None
+    0 kind=15 287:9-287:10 sel=287:9-287:10 detail=None
+    1 kind=15 287:12-287:13 sel=287:12-287:13 detail=None
+    2 kind=15 287:15-287:16 sel=287:15-287:16 detail=None
+  meta kind=2 288:2-290:0 sel=288:2-288:6 detail=None
+    enabled kind=17 289:4-289:17 sel=289:4-289:11 detail=Some("true")
+58 kind=2 290:2-295:0 sel=290:2-295:0 detail=None
+  id kind=16 290:2-290:8 sel=290:2-290:4 detail=Some("58")
+  name kind=15 291:2-291:15 sel=291:2-291:6 detail=Some("item-58")
+  tags kind=18 292:2-292:17 sel=292:2-292:6 detail=None
+    0 kind=15 292:9-292:10 sel=292:9-292:10 detail=None
+    1 kind=15 292:12-292:13 sel=292:12-292:13 detail=None
+    2 kind=15 292:15-292:16 sel=292:15-292:16 detail=None
+  meta kind=2 293:2-295:0 sel=293:2-293:6 detail=None
+    enabled kind=17 294:4-294:17 sel=294:4-294:11 detail=Some("true")
+59 kind=2 295:2-300:0 sel=295:2-300:0 detail=None
+  id kind=16 295:2-295:8 sel=295:2-295:4 detail=Some("59")
+  name kind=15 296:2-296:15 sel=296:2-296:6 detail=Some("item-59")
+  tags kind=18 297:2-297:17 sel=297:2-297:6 detail=None
+    0 kind=15 297:9-297:10 sel=297:9-297:10 detail=None
+    1 kind=15 297:12-297:13 sel=297:12-297:13 detail=None
+    2 kind=15 297:15-297:16 sel=297:15-297:16 detail=None
+  meta kind=2 298:2-300:0 sel=298:2-298:6 detail=None
+    enabled kind=17 299:4-299:17 sel=299:4-299:11 detail=Some("true")
+60 kind=2 300:2-305:0 sel=300:2-305:0 detail=None
+  id kind=16 300:2-300:8 sel=300:2-300:4 detail=Some("60")
+  name kind=15 301:2-301:15 sel=301:2-301:6 detail=Some("item-60")
+  tags kind=18 302:2-302:17 sel=302:2-302:6 detail=None
+    0 kind=15 302:9-302:10 sel=302:9-302:10 detail=None
+    1 kind=15 302:12-302:13 sel=302:12-302:13 detail=None
+    2 kind=15 302:15-302:16 sel=302:15-302:16 detail=None
+  meta kind=2 303:2-305:0 sel=303:2-303:6 detail=None
+    enabled kind=17 304:4-304:17 sel=304:4-304:11 detail=Some("true")
+61 kind=2 305:2-310:0 sel=305:2-310:0 detail=None
+  id kind=16 305:2-305:8 sel=305:2-305:4 detail=Some("61")
+  name kind=15 306:2-306:15 sel=306:2-306:6 detail=Some("item-61")
+  tags kind=18 307:2-307:17 sel=307:2-307:6 detail=None
+    0 kind=15 307:9-307:10 sel=307:9-307:10 detail=None
+    1 kind=15 307:12-307:13 sel=307:12-307:13 detail=None
+    2 kind=15 307:15-307:16 sel=307:15-307:16 detail=None
+  meta kind=2 308:2-310:0 sel=308:2-308:6 detail=None
+    enabled kind=17 309:4-309:17 sel=309:4-309:11 detail=Some("true")
+62 kind=2 310:2-315:0 sel=310:2-315:0 detail=None
+  id kind=16 310:2-310:8 sel=310:2-310:4 detail=Some("62")
+  name kind=15 311:2-311:15 sel=311:2-311:6 detail=Some("item-62")
+  tags kind=18 312:2-312:17 sel=312:2-312:6 detail=None
+    0 kind=15 312:9-312:10 sel=312:9-312:10 detail=None
+    1 kind=15 312:12-312:13 sel=312:12-312:13 detail=None
+    2 kind=15 312:15-312:16 sel=312:15-312:16 detail=None
+  meta kind=2 313:2-315:0 sel=313:2-313:6 detail=None
+    enabled kind=17 314:4-314:17 sel=314:4-314:11 detail=Some("true")
+63 kind=2 315:2-320:0 sel=315:2-320:0 detail=None
+  id kind=16 315:2-315:8 sel=315:2-315:4 detail=Some("63")
+  name kind=15 316:2-316:15 sel=316:2-316:6 detail=Some("item-63")
+  tags kind=18 317:2-317:17 sel=317:2-317:6 detail=None
+    0 kind=15 317:9-317:10 sel=317:9-317:10 detail=None
+    1 kind=15 317:12-317:13 sel=317:12-317:13 detail=None
+    2 kind=15 317:15-317:16 sel=317:15-317:16 detail=None
+  meta kind=2 318:2-320:0 sel=318:2-318:6 detail=None
+    enabled kind=17 319:4-319:17 sel=319:4-319:11 detail=Some("true")
+64 kind=2 320:2-325:0 sel=320:2-325:0 detail=None
+  id kind=16 320:2-320:8 sel=320:2-320:4 detail=Some("64")
+  name kind=15 321:2-321:15 sel=321:2-321:6 detail=Some("item-64")
+  tags kind=18 322:2-322:17 sel=322:2-322:6 detail=None
+    0 kind=15 322:9-322:10 sel=322:9-322:10 detail=None
+    1 kind=15 322:12-322:13 sel=322:12-322:13 detail=None
+    2 kind=15 322:15-322:16 sel=322:15-322:16 detail=None
+  meta kind=2 323:2-325:0 sel=323:2-323:6 detail=None
+    enabled kind=17 324:4-324:17 sel=324:4-324:11 detail=Some("true")
+65 kind=2 325:2-330:0 sel=325:2-330:0 detail=None
+  id kind=16 325:2-325:8 sel=325:2-325:4 detail=Some("65")
+  name kind=15 326:2-326:15 sel=326:2-326:6 detail=Some("item-65")
+  tags kind=18 327:2-327:17 sel=327:2-327:6 detail=None
+    0 kind=15 327:9-327:10 sel=327:9-327:10 detail=None
+    1 kind=15 327:12-327:13 sel=327:12-327:13 detail=None
+    2 kind=15 327:15-327:16 sel=327:15-327:16 detail=None
+  meta kind=2 328:2-330:0 sel=328:2-328:6 detail=None
+    enabled kind=17 329:4-329:17 sel=329:4-329:11 detail=Some("true")
+66 kind=2 330:2-335:0 sel=330:2-335:0 detail=None
+  id kind=16 330:2-330:8 sel=330:2-330:4 detail=Some("66")
+  name kind=15 331:2-331:15 sel=331:2-331:6 detail=Some("item-66")
+  tags kind=18 332:2-332:17 sel=332:2-332:6 detail=None
+    0 kind=15 332:9-332:10 sel=332:9-332:10 detail=None
+    1 kind=15 332:12-332:13 sel=332:12-332:13 detail=None
+    2 kind=15 332:15-332:16 sel=332:15-332:16 detail=None
+  meta kind=2 333:2-335:0 sel=333:2-333:6 detail=None
+    enabled kind=17 334:4-334:17 sel=334:4-334:11 detail=Some("true")
+67 kind=2 335:2-340:0 sel=335:2-340:0 detail=None
+  id kind=16 335:2-335:8 sel=335:2-335:4 detail=Some("67")
+  name kind=15 336:2-336:15 sel=336:2-336:6 detail=Some("item-67")
+  tags kind=18 337:2-337:17 sel=337:2-337:6 detail=None
+    0 kind=15 337:9-337:10 sel=337:9-337:10 detail=None
+    1 kind=15 337:12-337:13 sel=337:12-337:13 detail=None
+    2 kind=15 337:15-337:16 sel=337:15-337:16 detail=None
+  meta kind=2 338:2-340:0 sel=338:2-338:6 detail=None
+    enabled kind=17 339:4-339:17 sel=339:4-339:11 detail=Some("true")
+68 kind=2 340:2-345:0 sel=340:2-345:0 detail=None
+  id kind=16 340:2-340:8 sel=340:2-340:4 detail=Some("68")
+  name kind=15 341:2-341:15 sel=341:2-341:6 detail=Some("item-68")
+  tags kind=18 342:2-342:17 sel=342:2-342:6 detail=None
+    0 kind=15 342:9-342:10 sel=342:9-342:10 detail=None
+    1 kind=15 342:12-342:13 sel=342:12-342:13 detail=None
+    2 kind=15 342:15-342:16 sel=342:15-342:16 detail=None
+  meta kind=2 343:2-345:0 sel=343:2-343:6 detail=None
+    enabled kind=17 344:4-344:17 sel=344:4-344:11 detail=Some("true")
+69 kind=2 345:2-350:0 sel=345:2-350:0 detail=None
+  id kind=16 345:2-345:8 sel=345:2-345:4 detail=Some("69")
+  name kind=15 346:2-346:15 sel=346:2-346:6 detail=Some("item-69")
+  tags kind=18 347:2-347:17 sel=347:2-347:6 detail=None
+    0 kind=15 347:9-347:10 sel=347:9-347:10 detail=None
+    1 kind=15 347:12-347:13 sel=347:12-347:13 detail=None
+    2 kind=15 347:15-347:16 sel=347:15-347:16 detail=None
+  meta kind=2 348:2-350:0 sel=348:2-348:6 detail=None
+    enabled kind=17 349:4-349:17 sel=349:4-349:11 detail=Some("true")
+70 kind=2 350:2-355:0 sel=350:2-355:0 detail=None
+  id kind=16 350:2-350:8 sel=350:2-350:4 detail=Some("70")
+  name kind=15 351:2-351:15 sel=351:2-351:6 detail=Some("item-70")
+  tags kind=18 352:2-352:17 sel=352:2-352:6 detail=None
+    0 kind=15 352:9-352:10 sel=352:9-352:10 detail=None
+    1 kind=15 352:12-352:13 sel=352:12-352:13 detail=None
+    2 kind=15 352:15-352:16 sel=352:15-352:16 detail=None
+  meta kind=2 353:2-355:0 sel=353:2-353:6 detail=None
+    enabled kind=17 354:4-354:17 sel=354:4-354:11 detail=Some("true")
+71 kind=2 355:2-360:0 sel=355:2-360:0 detail=None
+  id kind=16 355:2-355:8 sel=355:2-355:4 detail=Some("71")
+  name kind=15 356:2-356:15 sel=356:2-356:6 detail=Some("item-71")
+  tags kind=18 357:2-357:17 sel=357:2-357:6 detail=None
+    0 kind=15 357:9-357:10 sel=357:9-357:10 detail=None
+    1 kind=15 357:12-357:13 sel=357:12-357:13 detail=None
+    2 kind=15 357:15-357:16 sel=357:15-357:16 detail=None
+  meta kind=2 358:2-360:0 sel=358:2-358:6 detail=None
+    enabled kind=17 359:4-359:17 sel=359:4-359:11 detail=Some("true")
+72 kind=2 360:2-365:0 sel=360:2-365:0 detail=None
+  id kind=16 360:2-360:8 sel=360:2-360:4 detail=Some("72")
+  name kind=15 361:2-361:15 sel=361:2-361:6 detail=Some("item-72")
+  tags kind=18 362:2-362:17 sel=362:2-362:6 detail=None
+    0 kind=15 362:9-362:10 sel=362:9-362:10 detail=None
+    1 kind=15 362:12-362:13 sel=362:12-362:13 detail=None
+    2 kind=15 362:15-362:16 sel=362:15-362:16 detail=None
+  meta kind=2 363:2-365:0 sel=363:2-363:6 detail=None
+    enabled kind=17 364:4-364:17 sel=364:4-364:11 detail=Some("true")
+73 kind=2 365:2-370:0 sel=365:2-370:0 detail=None
+  id kind=16 365:2-365:8 sel=365:2-365:4 detail=Some("73")
+  name kind=15 366:2-366:15 sel=366:2-366:6 detail=Some("item-73")
+  tags kind=18 367:2-367:17 sel=367:2-367:6 detail=None
+    0 kind=15 367:9-367:10 sel=367:9-367:10 detail=None
+    1 kind=15 367:12-367:13 sel=367:12-367:13 detail=None
+    2 kind=15 367:15-367:16 sel=367:15-367:16 detail=None
+  meta kind=2 368:2-370:0 sel=368:2-368:6 detail=None
+    enabled kind=17 369:4-369:17 sel=369:4-369:11 detail=Some("true")
+74 kind=2 370:2-375:0 sel=370:2-375:0 detail=None
+  id kind=16 370:2-370:8 sel=370:2-370:4 detail=Some("74")
+  name kind=15 371:2-371:15 sel=371:2-371:6 detail=Some("item-74")
+  tags kind=18 372:2-372:17 sel=372:2-372:6 detail=None
+    0 kind=15 372:9-372:10 sel=372:9-372:10 detail=None
+    1 kind=15 372:12-372:13 sel=372:12-372:13 detail=None
+    2 kind=15 372:15-372:16 sel=372:15-372:16 detail=None
+  meta kind=2 373:2-375:0 sel=373:2-373:6 detail=None
+    enabled kind=17 374:4-374:17 sel=374:4-374:11 detail=Some("true")
+75 kind=2 375:2-380:0 sel=375:2-380:0 detail=None
+  id kind=16 375:2-375:8 sel=375:2-375:4 detail=Some("75")
+  name kind=15 376:2-376:15 sel=376:2-376:6 detail=Some("item-75")
+  tags kind=18 377:2-377:17 sel=377:2-377:6 detail=None
+    0 kind=15 377:9-377:10 sel=377:9-377:10 detail=None
+    1 kind=15 377:12-377:13 sel=377:12-377:13 detail=None
+    2 kind=15 377:15-377:16 sel=377:15-377:16 detail=None
+  meta kind=2 378:2-380:0 sel=378:2-378:6 detail=None
+    enabled kind=17 379:4-379:17 sel=379:4-379:11 detail=Some("true")
+76 kind=2 380:2-385:0 sel=380:2-385:0 detail=None
+  id kind=16 380:2-380:8 sel=380:2-380:4 detail=Some("76")
+  name kind=15 381:2-381:15 sel=381:2-381:6 detail=Some("item-76")
+  tags kind=18 382:2-382:17 sel=382:2-382:6 detail=None
+    0 kind=15 382:9-382:10 sel=382:9-382:10 detail=None
+    1 kind=15 382:12-382:13 sel=382:12-382:13 detail=None
+    2 kind=15 382:15-382:16 sel=382:15-382:16 detail=None
+  meta kind=2 383:2-385:0 sel=383:2-383:6 detail=None
+    enabled kind=17 384:4-384:17 sel=384:4-384:11 detail=Some("true")
+77 kind=2 385:2-390:0 sel=385:2-390:0 detail=None
+  id kind=16 385:2-385:8 sel=385:2-385:4 detail=Some("77")
+  name kind=15 386:2-386:15 sel=386:2-386:6 detail=Some("item-77")
+  tags kind=18 387:2-387:17 sel=387:2-387:6 detail=None
+    0 kind=15 387:9-387:10 sel=387:9-387:10 detail=None
+    1 kind=15 387:12-387:13 sel=387:12-387:13 detail=None
+    2 kind=15 387:15-387:16 sel=387:15-387:16 detail=None
+  meta kind=2 388:2-390:0 sel=388:2-388:6 detail=None
+    enabled kind=17 389:4-389:17 sel=389:4-389:11 detail=Some("true")
+78 kind=2 390:2-395:0 sel=390:2-395:0 detail=None
+  id kind=16 390:2-390:8 sel=390:2-390:4 detail=Some("78")
+  name kind=15 391:2-391:15 sel=391:2-391:6 detail=Some("item-78")
+  tags kind=18 392:2-392:17 sel=392:2-392:6 detail=None
+    0 kind=15 392:9-392:10 sel=392:9-392:10 detail=None
+    1 kind=15 392:12-392:13 sel=392:12-392:13 detail=None
+    2 kind=15 392:15-392:16 sel=392:15-392:16 detail=None
+  meta kind=2 393:2-395:0 sel=393:2-393:6 detail=None
+    enabled kind=17 394:4-394:17 sel=394:4-394:11 detail=Some("true")
+79 kind=2 395:2-400:0 sel=395:2-400:0 detail=None
+  id kind=16 395:2-395:8 sel=395:2-395:4 detail=Some("79")
+  name kind=15 396:2-396:15 sel=396:2-396:6 detail=Some("item-79")
+  tags kind=18 397:2-397:17 sel=397:2-397:6 detail=None
+    0 kind=15 397:9-397:10 sel=397:9-397:10 detail=None
+    1 kind=15 397:12-397:13 sel=397:12-397:13 detail=None
+    2 kind=15 397:15-397:16 sel=397:15-397:16 detail=None
+  meta kind=2 398:2-400:0 sel=398:2-398:6 detail=None
+    enabled kind=17 399:4-399:17 sel=399:4-399:11 detail=Some("true")
+80 kind=2 400:2-405:0 sel=400:2-405:0 detail=None
+  id kind=16 400:2-400:8 sel=400:2-400:4 detail=Some("80")
+  name kind=15 401:2-401:15 sel=401:2-401:6 detail=Some("item-80")
+  tags kind=18 402:2-402:17 sel=402:2-402:6 detail=None
+    0 kind=15 402:9-402:10 sel=402:9-402:10 detail=None
+    1 kind=15 402:12-402:13 sel=402:12-402:13 detail=None
+    2 kind=15 402:15-402:16 sel=402:15-402:16 detail=None
+  meta kind=2 403:2-405:0 sel=403:2-403:6 detail=None
+    enabled kind=17 404:4-404:17 sel=404:4-404:11 detail=Some("true")
+81 kind=2 405:2-410:0 sel=405:2-410:0 detail=None
+  id kind=16 405:2-405:8 sel=405:2-405:4 detail=Some("81")
+  name kind=15 406:2-406:15 sel=406:2-406:6 detail=Some("item-81")
+  tags kind=18 407:2-407:17 sel=407:2-407:6 detail=None
+    0 kind=15 407:9-407:10 sel=407:9-407:10 detail=None
+    1 kind=15 407:12-407:13 sel=407:12-407:13 detail=None
+    2 kind=15 407:15-407:16 sel=407:15-407:16 detail=None
+  meta kind=2 408:2-410:0 sel=408:2-408:6 detail=None
+    enabled kind=17 409:4-409:17 sel=409:4-409:11 detail=Some("true")
+82 kind=2 410:2-415:0 sel=410:2-415:0 detail=None
+  id kind=16 410:2-410:8 sel=410:2-410:4 detail=Some("82")
+  name kind=15 411:2-411:15 sel=411:2-411:6 detail=Some("item-82")
+  tags kind=18 412:2-412:17 sel=412:2-412:6 detail=None
+    0 kind=15 412:9-412:10 sel=412:9-412:10 detail=None
+    1 kind=15 412:12-412:13 sel=412:12-412:13 detail=None
+    2 kind=15 412:15-412:16 sel=412:15-412:16 detail=None
+  meta kind=2 413:2-415:0 sel=413:2-413:6 detail=None
+    enabled kind=17 414:4-414:17 sel=414:4-414:11 detail=Some("true")
+83 kind=2 415:2-420:0 sel=415:2-420:0 detail=None
+  id kind=16 415:2-415:8 sel=415:2-415:4 detail=Some("83")
+  name kind=15 416:2-416:15 sel=416:2-416:6 detail=Some("item-83")
+  tags kind=18 417:2-417:17 sel=417:2-417:6 detail=None
+    0 kind=15 417:9-417:10 sel=417:9-417:10 detail=None
+    1 kind=15 417:12-417:13 sel=417:12-417:13 detail=None
+    2 kind=15 417:15-417:16 sel=417:15-417:16 detail=None
+  meta kind=2 418:2-420:0 sel=418:2-418:6 detail=None
+    enabled kind=17 419:4-419:17 sel=419:4-419:11 detail=Some("true")
+84 kind=2 420:2-425:0 sel=420:2-425:0 detail=None
+  id kind=16 420:2-420:8 sel=420:2-420:4 detail=Some("84")
+  name kind=15 421:2-421:15 sel=421:2-421:6 detail=Some("item-84")
+  tags kind=18 422:2-422:17 sel=422:2-422:6 detail=None
+    0 kind=15 422:9-422:10 sel=422:9-422:10 detail=None
+    1 kind=15 422:12-422:13 sel=422:12-422:13 detail=None
+    2 kind=15 422:15-422:16 sel=422:15-422:16 detail=None
+  meta kind=2 423:2-425:0 sel=423:2-423:6 detail=None
+    enabled kind=17 424:4-424:17 sel=424:4-424:11 detail=Some("true")
+85 kind=2 425:2-430:0 sel=425:2-430:0 detail=None
+  id kind=16 425:2-425:8 sel=425:2-425:4 detail=Some("85")
+  name kind=15 426:2-426:15 sel=426:2-426:6 detail=Some("item-85")
+  tags kind=18 427:2-427:17 sel=427:2-427:6 detail=None
+    0 kind=15 427:9-427:10 sel=427:9-427:10 detail=None
+    1 kind=15 427:12-427:13 sel=427:12-427:13 detail=None
+    2 kind=15 427:15-427:16 sel=427:15-427:16 detail=None
+  meta kind=2 428:2-430:0 sel=428:2-428:6 detail=None
+    enabled kind=17 429:4-429:17 sel=429:4-429:11 detail=Some("true")
+86 kind=2 430:2-435:0 sel=430:2-435:0 detail=None
+  id kind=16 430:2-430:8 sel=430:2-430:4 detail=Some("86")
+  name kind=15 431:2-431:15 sel=431:2-431:6 detail=Some("item-86")
+  tags kind=18 432:2-432:17 sel=432:2-432:6 detail=None
+    0 kind=15 432:9-432:10 sel=432:9-432:10 detail=None
+    1 kind=15 432:12-432:13 sel=432:12-432:13 detail=None
+    2 kind=15 432:15-432:16 sel=432:15-432:16 detail=None
+  meta kind=2 433:2-435:0 sel=433:2-433:6 detail=None
+    enabled kind=17 434:4-434:17 sel=434:4-434:11 detail=Some("true")
+87 kind=2 435:2-440:0 sel=435:2-440:0 detail=None
+  id kind=16 435:2-435:8 sel=435:2-435:4 detail=Some("87")
+  name kind=15 436:2-436:15 sel=436:2-436:6 detail=Some("item-87")
+  tags kind=18 437:2-437:17 sel=437:2-437:6 detail=None
+    0 kind=15 437:9-437:10 sel=437:9-437:10 detail=None
+    1 kind=15 437:12-437:13 sel=437:12-437:13 detail=None
+    2 kind=15 437:15-437:16 sel=437:15-437:16 detail=None
+  meta kind=2 438:2-440:0 sel=438:2-438:6 detail=None
+    enabled kind=17 439:4-439:17 sel=439:4-439:11 detail=Some("true")
+88 kind=2 440:2-445:0 sel=440:2-445:0 detail=None
+  id kind=16 440:2-440:8 sel=440:2-440:4 detail=Some("88")
+  name kind=15 441:2-441:15 sel=441:2-441:6 detail=Some("item-88")
+  tags kind=18 442:2-442:17 sel=442:2-442:6 detail=None
+    0 kind=15 442:9-442:10 sel=442:9-442:10 detail=None
+    1 kind=15 442:12-442:13 sel=442:12-442:13 detail=None
+    2 kind=15 442:15-442:16 sel=442:15-442:16 detail=None
+  meta kind=2 443:2-445:0 sel=443:2-443:6 detail=None
+    enabled kind=17 444:4-444:17 sel=444:4-444:11 detail=Some("true")
+89 kind=2 445:2-450:0 sel=445:2-450:0 detail=None
+  id kind=16 445:2-445:8 sel=445:2-445:4 detail=Some("89")
+  name kind=15 446:2-446:15 sel=446:2-446:6 detail=Some("item-89")
+  tags kind=18 447:2-447:17 sel=447:2-447:6 detail=None
+    0 kind=15 447:9-447:10 sel=447:9-447:10 detail=None
+    1 kind=15 447:12-447:13 sel=447:12-447:13 detail=None
+    2 kind=15 447:15-447:16 sel=447:15-447:16 detail=None
+  meta kind=2 448:2-450:0 sel=448:2-448:6 detail=None
+    enabled kind=17 449:4-449:17 sel=449:4-449:11 detail=Some("true")
+90 kind=2 450:2-455:0 sel=450:2-455:0 detail=None
+  id kind=16 450:2-450:8 sel=450:2-450:4 detail=Some("90")
+  name kind=15 451:2-451:15 sel=451:2-451:6 detail=Some("item-90")
+  tags kind=18 452:2-452:17 sel=452:2-452:6 detail=None
+    0 kind=15 452:9-452:10 sel=452:9-452:10 detail=None
+    1 kind=15 452:12-452:13 sel=452:12-452:13 detail=None
+    2 kind=15 452:15-452:16 sel=452:15-452:16 detail=None
+  meta kind=2 453:2-455:0 sel=453:2-453:6 detail=None
+    enabled kind=17 454:4-454:17 sel=454:4-454:11 detail=Some("true")
+91 kind=2 455:2-460:0 sel=455:2-460:0 detail=None
+  id kind=16 455:2-455:8 sel=455:2-455:4 detail=Some("91")
+  name kind=15 456:2-456:15 sel=456:2-456:6 detail=Some("item-91")
+  tags kind=18 457:2-457:17 sel=457:2-457:6 detail=None
+    0 kind=15 457:9-457:10 sel=457:9-457:10 detail=None
+    1 kind=15 457:12-457:13 sel=457:12-457:13 detail=None
+    2 kind=15 457:15-457:16 sel=457:15-457:16 detail=None
+  meta kind=2 458:2-460:0 sel=458:2-458:6 detail=None
+    enabled kind=17 459:4-459:17 sel=459:4-459:11 detail=Some("true")
+92 kind=2 460:2-465:0 sel=460:2-465:0 detail=None
+  id kind=16 460:2-460:8 sel=460:2-460:4 detail=Some("92")
+  name kind=15 461:2-461:15 sel=461:2-461:6 detail=Some("item-92")
+  tags kind=18 462:2-462:17 sel=462:2-462:6 detail=None
+    0 kind=15 462:9-462:10 sel=462:9-462:10 detail=None
+    1 kind=15 462:12-462:13 sel=462:12-462:13 detail=None
+    2 kind=15 462:15-462:16 sel=462:15-462:16 detail=None
+  meta kind=2 463:2-465:0 sel=463:2-463:6 detail=None
+    enabled kind=17 464:4-464:17 sel=464:4-464:11 detail=Some("true")
+93 kind=2 465:2-470:0 sel=465:2-470:0 detail=None
+  id kind=16 465:2-465:8 sel=465:2-465:4 detail=Some("93")
+  name kind=15 466:2-466:15 sel=466:2-466:6 detail=Some("item-93")
+  tags kind=18 467:2-467:17 sel=467:2-467:6 detail=None
+    0 kind=15 467:9-467:10 sel=467:9-467:10 detail=None
+    1 kind=15 467:12-467:13 sel=467:12-467:13 detail=None
+    2 kind=15 467:15-467:16 sel=467:15-467:16 detail=None
+  meta kind=2 468:2-470:0 sel=468:2-468:6 detail=None
+    enabled kind=17 469:4-469:17 sel=469:4-469:11 detail=Some("true")
+94 kind=2 470:2-475:0 sel=470:2-475:0 detail=None
+  id kind=16 470:2-470:8 sel=470:2-470:4 detail=Some("94")
+  name kind=15 471:2-471:15 sel=471:2-471:6 detail=Some("item-94")
+  tags kind=18 472:2-472:17 sel=472:2-472:6 detail=None
+    0 kind=15 472:9-472:10 sel=472:9-472:10 detail=None
+    1 kind=15 472:12-472:13 sel=472:12-472:13 detail=None
+    2 kind=15 472:15-472:16 sel=472:15-472:16 detail=None
+  meta kind=2 473:2-475:0 sel=473:2-473:6 detail=None
+    enabled kind=17 474:4-474:17 sel=474:4-474:11 detail=Some("true")
+95 kind=2 475:2-480:0 sel=475:2-480:0 detail=None
+  id kind=16 475:2-475:8 sel=475:2-475:4 detail=Some("95")
+  name kind=15 476:2-476:15 sel=476:2-476:6 detail=Some("item-95")
+  tags kind=18 477:2-477:17 sel=477:2-477:6 detail=None
+    0 kind=15 477:9-477:10 sel=477:9-477:10 detail=None
+    1 kind=15 477:12-477:13 sel=477:12-477:13 detail=None
+    2 kind=15 477:15-477:16 sel=477:15-477:16 detail=None
+  meta kind=2 478:2-480:0 sel=478:2-478:6 detail=None
+    enabled kind=17 479:4-479:17 sel=479:4-479:11 detail=Some("true")
+96 kind=2 480:2-485:0 sel=480:2-485:0 detail=None
+  id kind=16 480:2-480:8 sel=480:2-480:4 detail=Some("96")
+  name kind=15 481:2-481:15 sel=481:2-481:6 detail=Some("item-96")
+  tags kind=18 482:2-482:17 sel=482:2-482:6 detail=None
+    0 kind=15 482:9-482:10 sel=482:9-482:10 detail=None
+    1 kind=15 482:12-482:13 sel=482:12-482:13 detail=None
+    2 kind=15 482:15-482:16 sel=482:15-482:16 detail=None
+  meta kind=2 483:2-485:0 sel=483:2-483:6 detail=None
+    enabled kind=17 484:4-484:17 sel=484:4-484:11 detail=Some("true")
+97 kind=2 485:2-490:0 sel=485:2-490:0 detail=None
+  id kind=16 485:2-485:8 sel=485:2-485:4 detail=Some("97")
+  name kind=15 486:2-486:15 sel=486:2-486:6 detail=Some("item-97")
+  tags kind=18 487:2-487:17 sel=487:2-487:6 detail=None
+    0 kind=15 487:9-487:10 sel=487:9-487:10 detail=None
+    1 kind=15 487:12-487:13 sel=487:12-487:13 detail=None
+    2 kind=15 487:15-487:16 sel=487:15-487:16 detail=None
+  meta kind=2 488:2-490:0 sel=488:2-488:6 detail=None
+    enabled kind=17 489:4-489:17 sel=489:4-489:11 detail=Some("true")
+98 kind=2 490:2-495:0 sel=490:2-495:0 detail=None
+  id kind=16 490:2-490:8 sel=490:2-490:4 detail=Some("98")
+  name kind=15 491:2-491:15 sel=491:2-491:6 detail=Some("item-98")
+  tags kind=18 492:2-492:17 sel=492:2-492:6 detail=None
+    0 kind=15 492:9-492:10 sel=492:9-492:10 detail=None
+    1 kind=15 492:12-492:13 sel=492:12-492:13 detail=None
+    2 kind=15 492:15-492:16 sel=492:15-492:16 detail=None
+  meta kind=2 493:2-495:0 sel=493:2-493:6 detail=None
+    enabled kind=17 494:4-494:17 sel=494:4-494:11 detail=Some("true")
+99 kind=2 495:2-500:0 sel=495:2-500:0 detail=None
+  id kind=16 495:2-495:8 sel=495:2-495:4 detail=Some("99")
+  name kind=15 496:2-496:15 sel=496:2-496:6 detail=Some("item-99")
+  tags kind=18 497:2-497:17 sel=497:2-497:6 detail=None
+    0 kind=15 497:9-497:10 sel=497:9-497:10 detail=None
+    1 kind=15 497:12-497:13 sel=497:12-497:13 detail=None
+    2 kind=15 497:15-497:16 sel=497:15-497:16 detail=None
+  meta kind=2 498:2-500:0 sel=498:2-498:6 detail=None
+    enabled kind=17 499:4-499:17 sel=499:4-499:11 detail=Some("true")
+100 kind=2 500:2-505:0 sel=500:2-505:0 detail=None
+  id kind=16 500:2-500:9 sel=500:2-500:4 detail=Some("100")
+  name kind=15 501:2-501:16 sel=501:2-501:6 detail=Some("item-100")
+  tags kind=18 502:2-502:17 sel=502:2-502:6 detail=None
+    0 kind=15 502:9-502:10 sel=502:9-502:10 detail=None
+    1 kind=15 502:12-502:13 sel=502:12-502:13 detail=None
+    2 kind=15 502:15-502:16 sel=502:15-502:16 detail=None
+  meta kind=2 503:2-505:0 sel=503:2-503:6 detail=None
+    enabled kind=17 504:4-504:17 sel=504:4-504:11 detail=Some("true")
+101 kind=2 505:2-510:0 sel=505:2-510:0 detail=None
+  id kind=16 505:2-505:9 sel=505:2-505:4 detail=Some("101")
+  name kind=15 506:2-506:16 sel=506:2-506:6 detail=Some("item-101")
+  tags kind=18 507:2-507:17 sel=507:2-507:6 detail=None
+    0 kind=15 507:9-507:10 sel=507:9-507:10 detail=None
+    1 kind=15 507:12-507:13 sel=507:12-507:13 detail=None
+    2 kind=15 507:15-507:16 sel=507:15-507:16 detail=None
+  meta kind=2 508:2-510:0 sel=508:2-508:6 detail=None
+    enabled kind=17 509:4-509:17 sel=509:4-509:11 detail=Some("true")
+102 kind=2 510:2-515:0 sel=510:2-515:0 detail=None
+  id kind=16 510:2-510:9 sel=510:2-510:4 detail=Some("102")
+  name kind=15 511:2-511:16 sel=511:2-511:6 detail=Some("item-102")
+  tags kind=18 512:2-512:17 sel=512:2-512:6 detail=None
+    0 kind=15 512:9-512:10 sel=512:9-512:10 detail=None
+    1 kind=15 512:12-512:13 sel=512:12-512:13 detail=None
+    2 kind=15 512:15-512:16 sel=512:15-512:16 detail=None
+  meta kind=2 513:2-515:0 sel=513:2-513:6 detail=None
+    enabled kind=17 514:4-514:17 sel=514:4-514:11 detail=Some("true")
+103 kind=2 515:2-520:0 sel=515:2-520:0 detail=None
+  id kind=16 515:2-515:9 sel=515:2-515:4 detail=Some("103")
+  name kind=15 516:2-516:16 sel=516:2-516:6 detail=Some("item-103")
+  tags kind=18 517:2-517:17 sel=517:2-517:6 detail=None
+    0 kind=15 517:9-517:10 sel=517:9-517:10 detail=None
+    1 kind=15 517:12-517:13 sel=517:12-517:13 detail=None
+    2 kind=15 517:15-517:16 sel=517:15-517:16 detail=None
+  meta kind=2 518:2-520:0 sel=518:2-518:6 detail=None
+    enabled kind=17 519:4-519:17 sel=519:4-519:11 detail=Some("true")
+104 kind=2 520:2-525:0 sel=520:2-525:0 detail=None
+  id kind=16 520:2-520:9 sel=520:2-520:4 detail=Some("104")
+  name kind=15 521:2-521:16 sel=521:2-521:6 detail=Some("item-104")
+  tags kind=18 522:2-522:17 sel=522:2-522:6 detail=None
+    0 kind=15 522:9-522:10 sel=522:9-522:10 detail=None
+    1 kind=15 522:12-522:13 sel=522:12-522:13 detail=None
+    2 kind=15 522:15-522:16 sel=522:15-522:16 detail=None
+  meta kind=2 523:2-525:0 sel=523:2-523:6 detail=None
+    enabled kind=17 524:4-524:17 sel=524:4-524:11 detail=Some("true")
+105 kind=2 525:2-530:0 sel=525:2-530:0 detail=None
+  id kind=16 525:2-525:9 sel=525:2-525:4 detail=Some("105")
+  name kind=15 526:2-526:16 sel=526:2-526:6 detail=Some("item-105")
+  tags kind=18 527:2-527:17 sel=527:2-527:6 detail=None
+    0 kind=15 527:9-527:10 sel=527:9-527:10 detail=None
+    1 kind=15 527:12-527:13 sel=527:12-527:13 detail=None
+    2 kind=15 527:15-527:16 sel=527:15-527:16 detail=None
+  meta kind=2 528:2-530:0 sel=528:2-528:6 detail=None
+    enabled kind=17 529:4-529:17 sel=529:4-529:11 detail=Some("true")
+106 kind=2 530:2-535:0 sel=530:2-535:0 detail=None
+  id kind=16 530:2-530:9 sel=530:2-530:4 detail=Some("106")
+  name kind=15 531:2-531:16 sel=531:2-531:6 detail=Some("item-106")
+  tags kind=18 532:2-532:17 sel=532:2-532:6 detail=None
+    0 kind=15 532:9-532:10 sel=532:9-532:10 detail=None
+    1 kind=15 532:12-532:13 sel=532:12-532:13 detail=None
+    2 kind=15 532:15-532:16 sel=532:15-532:16 detail=None
+  meta kind=2 533:2-535:0 sel=533:2-533:6 detail=None
+    enabled kind=17 534:4-534:17 sel=534:4-534:11 detail=Some("true")
+107 kind=2 535:2-540:0 sel=535:2-540:0 detail=None
+  id kind=16 535:2-535:9 sel=535:2-535:4 detail=Some("107")
+  name kind=15 536:2-536:16 sel=536:2-536:6 detail=Some("item-107")
+  tags kind=18 537:2-537:17 sel=537:2-537:6 detail=None
+    0 kind=15 537:9-537:10 sel=537:9-537:10 detail=None
+    1 kind=15 537:12-537:13 sel=537:12-537:13 detail=None
+    2 kind=15 537:15-537:16 sel=537:15-537:16 detail=None
+  meta kind=2 538:2-540:0 sel=538:2-538:6 detail=None
+    enabled kind=17 539:4-539:17 sel=539:4-539:11 detail=Some("true")
+108 kind=2 540:2-545:0 sel=540:2-545:0 detail=None
+  id kind=16 540:2-540:9 sel=540:2-540:4 detail=Some("108")
+  name kind=15 541:2-541:16 sel=541:2-541:6 detail=Some("item-108")
+  tags kind=18 542:2-542:17 sel=542:2-542:6 detail=None
+    0 kind=15 542:9-542:10 sel=542:9-542:10 detail=None
+    1 kind=15 542:12-542:13 sel=542:12-542:13 detail=None
+    2 kind=15 542:15-542:16 sel=542:15-542:16 detail=None
+  meta kind=2 543:2-545:0 sel=543:2-543:6 detail=None
+    enabled kind=17 544:4-544:17 sel=544:4-544:11 detail=Some("true")
+109 kind=2 545:2-550:0 sel=545:2-550:0 detail=None
+  id kind=16 545:2-545:9 sel=545:2-545:4 detail=Some("109")
+  name kind=15 546:2-546:16 sel=546:2-546:6 detail=Some("item-109")
+  tags kind=18 547:2-547:17 sel=547:2-547:6 detail=None
+    0 kind=15 547:9-547:10 sel=547:9-547:10 detail=None
+    1 kind=15 547:12-547:13 sel=547:12-547:13 detail=None
+    2 kind=15 547:15-547:16 sel=547:15-547:16 detail=None
+  meta kind=2 548:2-550:0 sel=548:2-548:6 detail=None
+    enabled kind=17 549:4-549:17 sel=549:4-549:11 detail=Some("true")
+110 kind=2 550:2-555:0 sel=550:2-555:0 detail=None
+  id kind=16 550:2-550:9 sel=550:2-550:4 detail=Some("110")
+  name kind=15 551:2-551:16 sel=551:2-551:6 detail=Some("item-110")
+  tags kind=18 552:2-552:17 sel=552:2-552:6 detail=None
+    0 kind=15 552:9-552:10 sel=552:9-552:10 detail=None
+    1 kind=15 552:12-552:13 sel=552:12-552:13 detail=None
+    2 kind=15 552:15-552:16 sel=552:15-552:16 detail=None
+  meta kind=2 553:2-555:0 sel=553:2-553:6 detail=None
+    enabled kind=17 554:4-554:17 sel=554:4-554:11 detail=Some("true")
+111 kind=2 555:2-560:0 sel=555:2-560:0 detail=None
+  id kind=16 555:2-555:9 sel=555:2-555:4 detail=Some("111")
+  name kind=15 556:2-556:16 sel=556:2-556:6 detail=Some("item-111")
+  tags kind=18 557:2-557:17 sel=557:2-557:6 detail=None
+    0 kind=15 557:9-557:10 sel=557:9-557:10 detail=None
+    1 kind=15 557:12-557:13 sel=557:12-557:13 detail=None
+    2 kind=15 557:15-557:16 sel=557:15-557:16 detail=None
+  meta kind=2 558:2-560:0 sel=558:2-558:6 detail=None
+    enabled kind=17 559:4-559:17 sel=559:4-559:11 detail=Some("true")
+112 kind=2 560:2-565:0 sel=560:2-565:0 detail=None
+  id kind=16 560:2-560:9 sel=560:2-560:4 detail=Some("112")
+  name kind=15 561:2-561:16 sel=561:2-561:6 detail=Some("item-112")
+  tags kind=18 562:2-562:17 sel=562:2-562:6 detail=None
+    0 kind=15 562:9-562:10 sel=562:9-562:10 detail=None
+    1 kind=15 562:12-562:13 sel=562:12-562:13 detail=None
+    2 kind=15 562:15-562:16 sel=562:15-562:16 detail=None
+  meta kind=2 563:2-565:0 sel=563:2-563:6 detail=None
+    enabled kind=17 564:4-564:17 sel=564:4-564:11 detail=Some("true")
+113 kind=2 565:2-570:0 sel=565:2-570:0 detail=None
+  id kind=16 565:2-565:9 sel=565:2-565:4 detail=Some("113")
+  name kind=15 566:2-566:16 sel=566:2-566:6 detail=Some("item-113")
+  tags kind=18 567:2-567:17 sel=567:2-567:6 detail=None
+    0 kind=15 567:9-567:10 sel=567:9-567:10 detail=None
+    1 kind=15 567:12-567:13 sel=567:12-567:13 detail=None
+    2 kind=15 567:15-567:16 sel=567:15-567:16 detail=None
+  meta kind=2 568:2-570:0 sel=568:2-568:6 detail=None
+    enabled kind=17 569:4-569:17 sel=569:4-569:11 detail=Some("true")
+114 kind=2 570:2-575:0 sel=570:2-575:0 detail=None
+  id kind=16 570:2-570:9 sel=570:2-570:4 detail=Some("114")
+  name kind=15 571:2-571:16 sel=571:2-571:6 detail=Some("item-114")
+  tags kind=18 572:2-572:17 sel=572:2-572:6 detail=None
+    0 kind=15 572:9-572:10 sel=572:9-572:10 detail=None
+    1 kind=15 572:12-572:13 sel=572:12-572:13 detail=None
+    2 kind=15 572:15-572:16 sel=572:15-572:16 detail=None
+  meta kind=2 573:2-575:0 sel=573:2-573:6 detail=None
+    enabled kind=17 574:4-574:17 sel=574:4-574:11 detail=Some("true")
+115 kind=2 575:2-580:0 sel=575:2-580:0 detail=None
+  id kind=16 575:2-575:9 sel=575:2-575:4 detail=Some("115")
+  name kind=15 576:2-576:16 sel=576:2-576:6 detail=Some("item-115")
+  tags kind=18 577:2-577:17 sel=577:2-577:6 detail=None
+    0 kind=15 577:9-577:10 sel=577:9-577:10 detail=None
+    1 kind=15 577:12-577:13 sel=577:12-577:13 detail=None
+    2 kind=15 577:15-577:16 sel=577:15-577:16 detail=None
+  meta kind=2 578:2-580:0 sel=578:2-578:6 detail=None
+    enabled kind=17 579:4-579:17 sel=579:4-579:11 detail=Some("true")
+116 kind=2 580:2-585:0 sel=580:2-585:0 detail=None
+  id kind=16 580:2-580:9 sel=580:2-580:4 detail=Some("116")
+  name kind=15 581:2-581:16 sel=581:2-581:6 detail=Some("item-116")
+  tags kind=18 582:2-582:17 sel=582:2-582:6 detail=None
+    0 kind=15 582:9-582:10 sel=582:9-582:10 detail=None
+    1 kind=15 582:12-582:13 sel=582:12-582:13 detail=None
+    2 kind=15 582:15-582:16 sel=582:15-582:16 detail=None
+  meta kind=2 583:2-585:0 sel=583:2-583:6 detail=None
+    enabled kind=17 584:4-584:17 sel=584:4-584:11 detail=Some("true")
+117 kind=2 585:2-590:0 sel=585:2-590:0 detail=None
+  id kind=16 585:2-585:9 sel=585:2-585:4 detail=Some("117")
+  name kind=15 586:2-586:16 sel=586:2-586:6 detail=Some("item-117")
+  tags kind=18 587:2-587:17 sel=587:2-587:6 detail=None
+    0 kind=15 587:9-587:10 sel=587:9-587:10 detail=None
+    1 kind=15 587:12-587:13 sel=587:12-587:13 detail=None
+    2 kind=15 587:15-587:16 sel=587:15-587:16 detail=None
+  meta kind=2 588:2-590:0 sel=588:2-588:6 detail=None
+    enabled kind=17 589:4-589:17 sel=589:4-589:11 detail=Some("true")
+118 kind=2 590:2-595:0 sel=590:2-595:0 detail=None
+  id kind=16 590:2-590:9 sel=590:2-590:4 detail=Some("118")
+  name kind=15 591:2-591:16 sel=591:2-591:6 detail=Some("item-118")
+  tags kind=18 592:2-592:17 sel=592:2-592:6 detail=None
+    0 kind=15 592:9-592:10 sel=592:9-592:10 detail=None
+    1 kind=15 592:12-592:13 sel=592:12-592:13 detail=None
+    2 kind=15 592:15-592:16 sel=592:15-592:16 detail=None
+  meta kind=2 593:2-595:0 sel=593:2-593:6 detail=None
+    enabled kind=17 594:4-594:17 sel=594:4-594:11 detail=Some("true")
+119 kind=2 595:2-600:0 sel=595:2-600:0 detail=None
+  id kind=16 595:2-595:9 sel=595:2-595:4 detail=Some("119")
+  name kind=15 596:2-596:16 sel=596:2-596:6 detail=Some("item-119")
+  tags kind=18 597:2-597:17 sel=597:2-597:6 detail=None
+    0 kind=15 597:9-597:10 sel=597:9-597:10 detail=None
+    1 kind=15 597:12-597:13 sel=597:12-597:13 detail=None
+    2 kind=15 597:15-597:16 sel=597:15-597:16 detail=None
+  meta kind=2 598:2-600:0 sel=598:2-598:6 detail=None
+    enabled kind=17 599:4-599:17 sel=599:4-599:11 detail=Some("true")
+120 kind=2 600:2-605:0 sel=600:2-605:0 detail=None
+  id kind=16 600:2-600:9 sel=600:2-600:4 detail=Some("120")
+  name kind=15 601:2-601:16 sel=601:2-601:6 detail=Some("item-120")
+  tags kind=18 602:2-602:17 sel=602:2-602:6 detail=None
+    0 kind=15 602:9-602:10 sel=602:9-602:10 detail=None
+    1 kind=15 602:12-602:13 sel=602:12-602:13 detail=None
+    2 kind=15 602:15-602:16 sel=602:15-602:16 detail=None
+  meta kind=2 603:2-605:0 sel=603:2-603:6 detail=None
+    enabled kind=17 604:4-604:17 sel=604:4-604:11 detail=Some("true")
+121 kind=2 605:2-610:0 sel=605:2-610:0 detail=None
+  id kind=16 605:2-605:9 sel=605:2-605:4 detail=Some("121")
+  name kind=15 606:2-606:16 sel=606:2-606:6 detail=Some("item-121")
+  tags kind=18 607:2-607:17 sel=607:2-607:6 detail=None
+    0 kind=15 607:9-607:10 sel=607:9-607:10 detail=None
+    1 kind=15 607:12-607:13 sel=607:12-607:13 detail=None
+    2 kind=15 607:15-607:16 sel=607:15-607:16 detail=None
+  meta kind=2 608:2-610:0 sel=608:2-608:6 detail=None
+    enabled kind=17 609:4-609:17 sel=609:4-609:11 detail=Some("true")
+122 kind=2 610:2-615:0 sel=610:2-615:0 detail=None
+  id kind=16 610:2-610:9 sel=610:2-610:4 detail=Some("122")
+  name kind=15 611:2-611:16 sel=611:2-611:6 detail=Some("item-122")
+  tags kind=18 612:2-612:17 sel=612:2-612:6 detail=None
+    0 kind=15 612:9-612:10 sel=612:9-612:10 detail=None
+    1 kind=15 612:12-612:13 sel=612:12-612:13 detail=None
+    2 kind=15 612:15-612:16 sel=612:15-612:16 detail=None
+  meta kind=2 613:2-615:0 sel=613:2-613:6 detail=None
+    enabled kind=17 614:4-614:17 sel=614:4-614:11 detail=Some("true")
+123 kind=2 615:2-620:0 sel=615:2-620:0 detail=None
+  id kind=16 615:2-615:9 sel=615:2-615:4 detail=Some("123")
+  name kind=15 616:2-616:16 sel=616:2-616:6 detail=Some("item-123")
+  tags kind=18 617:2-617:17 sel=617:2-617:6 detail=None
+    0 kind=15 617:9-617:10 sel=617:9-617:10 detail=None
+    1 kind=15 617:12-617:13 sel=617:12-617:13 detail=None
+    2 kind=15 617:15-617:16 sel=617:15-617:16 detail=None
+  meta kind=2 618:2-620:0 sel=618:2-618:6 detail=None
+    enabled kind=17 619:4-619:17 sel=619:4-619:11 detail=Some("true")
+124 kind=2 620:2-625:0 sel=620:2-625:0 detail=None
+  id kind=16 620:2-620:9 sel=620:2-620:4 detail=Some("124")
+  name kind=15 621:2-621:16 sel=621:2-621:6 detail=Some("item-124")
+  tags kind=18 622:2-622:17 sel=622:2-622:6 detail=None
+    0 kind=15 622:9-622:10 sel=622:9-622:10 detail=None
+    1 kind=15 622:12-622:13 sel=622:12-622:13 detail=None
+    2 kind=15 622:15-622:16 sel=622:15-622:16 detail=None
+  meta kind=2 623:2-625:0 sel=623:2-623:6 detail=None
+    enabled kind=17 624:4-624:17 sel=624:4-624:11 detail=Some("true")
+125 kind=2 625:2-630:0 sel=625:2-630:0 detail=None
+  id kind=16 625:2-625:9 sel=625:2-625:4 detail=Some("125")
+  name kind=15 626:2-626:16 sel=626:2-626:6 detail=Some("item-125")
+  tags kind=18 627:2-627:17 sel=627:2-627:6 detail=None
+    0 kind=15 627:9-627:10 sel=627:9-627:10 detail=None
+    1 kind=15 627:12-627:13 sel=627:12-627:13 detail=None
+    2 kind=15 627:15-627:16 sel=627:15-627:16 detail=None
+  meta kind=2 628:2-630:0 sel=628:2-628:6 detail=None
+    enabled kind=17 629:4-629:17 sel=629:4-629:11 detail=Some("true")
+126 kind=2 630:2-635:0 sel=630:2-635:0 detail=None
+  id kind=16 630:2-630:9 sel=630:2-630:4 detail=Some("126")
+  name kind=15 631:2-631:16 sel=631:2-631:6 detail=Some("item-126")
+  tags kind=18 632:2-632:17 sel=632:2-632:6 detail=None
+    0 kind=15 632:9-632:10 sel=632:9-632:10 detail=None
+    1 kind=15 632:12-632:13 sel=632:12-632:13 detail=None
+    2 kind=15 632:15-632:16 sel=632:15-632:16 detail=None
+  meta kind=2 633:2-635:0 sel=633:2-633:6 detail=None
+    enabled kind=17 634:4-634:17 sel=634:4-634:11 detail=Some("true")
+127 kind=2 635:2-640:0 sel=635:2-640:0 detail=None
+  id kind=16 635:2-635:9 sel=635:2-635:4 detail=Some("127")
+  name kind=15 636:2-636:16 sel=636:2-636:6 detail=Some("item-127")
+  tags kind=18 637:2-637:17 sel=637:2-637:6 detail=None
+    0 kind=15 637:9-637:10 sel=637:9-637:10 detail=None
+    1 kind=15 637:12-637:13 sel=637:12-637:13 detail=None
+    2 kind=15 637:15-637:16 sel=637:15-637:16 detail=None
+  meta kind=2 638:2-640:0 sel=638:2-638:6 detail=None
+    enabled kind=17 639:4-639:17 sel=639:4-639:11 detail=Some("true")
+128 kind=2 640:2-645:0 sel=640:2-645:0 detail=None
+  id kind=16 640:2-640:9 sel=640:2-640:4 detail=Some("128")
+  name kind=15 641:2-641:16 sel=641:2-641:6 detail=Some("item-128")
+  tags kind=18 642:2-642:17 sel=642:2-642:6 detail=None
+    0 kind=15 642:9-642:10 sel=642:9-642:10 detail=None
+    1 kind=15 642:12-642:13 sel=642:12-642:13 detail=None
+    2 kind=15 642:15-642:16 sel=642:15-642:16 detail=None
+  meta kind=2 643:2-645:0 sel=643:2-643:6 detail=None
+    enabled kind=17 644:4-644:17 sel=644:4-644:11 detail=Some("true")
+129 kind=2 645:2-650:0 sel=645:2-650:0 detail=None
+  id kind=16 645:2-645:9 sel=645:2-645:4 detail=Some("129")
+  name kind=15 646:2-646:16 sel=646:2-646:6 detail=Some("item-129")
+  tags kind=18 647:2-647:17 sel=647:2-647:6 detail=None
+    0 kind=15 647:9-647:10 sel=647:9-647:10 detail=None
+    1 kind=15 647:12-647:13 sel=647:12-647:13 detail=None
+    2 kind=15 647:15-647:16 sel=647:15-647:16 detail=None
+  meta kind=2 648:2-650:0 sel=648:2-648:6 detail=None
+    enabled kind=17 649:4-649:17 sel=649:4-649:11 detail=Some("true")
+130 kind=2 650:2-655:0 sel=650:2-655:0 detail=None
+  id kind=16 650:2-650:9 sel=650:2-650:4 detail=Some("130")
+  name kind=15 651:2-651:16 sel=651:2-651:6 detail=Some("item-130")
+  tags kind=18 652:2-652:17 sel=652:2-652:6 detail=None
+    0 kind=15 652:9-652:10 sel=652:9-652:10 detail=None
+    1 kind=15 652:12-652:13 sel=652:12-652:13 detail=None
+    2 kind=15 652:15-652:16 sel=652:15-652:16 detail=None
+  meta kind=2 653:2-655:0 sel=653:2-653:6 detail=None
+    enabled kind=17 654:4-654:17 sel=654:4-654:11 detail=Some("true")
+131 kind=2 655:2-660:0 sel=655:2-660:0 detail=None
+  id kind=16 655:2-655:9 sel=655:2-655:4 detail=Some("131")
+  name kind=15 656:2-656:16 sel=656:2-656:6 detail=Some("item-131")
+  tags kind=18 657:2-657:17 sel=657:2-657:6 detail=None
+    0 kind=15 657:9-657:10 sel=657:9-657:10 detail=None
+    1 kind=15 657:12-657:13 sel=657:12-657:13 detail=None
+    2 kind=15 657:15-657:16 sel=657:15-657:16 detail=None
+  meta kind=2 658:2-660:0 sel=658:2-658:6 detail=None
+    enabled kind=17 659:4-659:17 sel=659:4-659:11 detail=Some("true")
+132 kind=2 660:2-665:0 sel=660:2-665:0 detail=None
+  id kind=16 660:2-660:9 sel=660:2-660:4 detail=Some("132")
+  name kind=15 661:2-661:16 sel=661:2-661:6 detail=Some("item-132")
+  tags kind=18 662:2-662:17 sel=662:2-662:6 detail=None
+    0 kind=15 662:9-662:10 sel=662:9-662:10 detail=None
+    1 kind=15 662:12-662:13 sel=662:12-662:13 detail=None
+    2 kind=15 662:15-662:16 sel=662:15-662:16 detail=None
+  meta kind=2 663:2-665:0 sel=663:2-663:6 detail=None
+    enabled kind=17 664:4-664:17 sel=664:4-664:11 detail=Some("true")
+133 kind=2 665:2-670:0 sel=665:2-670:0 detail=None
+  id kind=16 665:2-665:9 sel=665:2-665:4 detail=Some("133")
+  name kind=15 666:2-666:16 sel=666:2-666:6 detail=Some("item-133")
+  tags kind=18 667:2-667:17 sel=667:2-667:6 detail=None
+    0 kind=15 667:9-667:10 sel=667:9-667:10 detail=None
+    1 kind=15 667:12-667:13 sel=667:12-667:13 detail=None
+    2 kind=15 667:15-667:16 sel=667:15-667:16 detail=None
+  meta kind=2 668:2-670:0 sel=668:2-668:6 detail=None
+    enabled kind=17 669:4-669:17 sel=669:4-669:11 detail=Some("true")
+134 kind=2 670:2-675:0 sel=670:2-675:0 detail=None
+  id kind=16 670:2-670:9 sel=670:2-670:4 detail=Some("134")
+  name kind=15 671:2-671:16 sel=671:2-671:6 detail=Some("item-134")
+  tags kind=18 672:2-672:17 sel=672:2-672:6 detail=None
+    0 kind=15 672:9-672:10 sel=672:9-672:10 detail=None
+    1 kind=15 672:12-672:13 sel=672:12-672:13 detail=None
+    2 kind=15 672:15-672:16 sel=672:15-672:16 detail=None
+  meta kind=2 673:2-675:0 sel=673:2-673:6 detail=None
+    enabled kind=17 674:4-674:17 sel=674:4-674:11 detail=Some("true")
+135 kind=2 675:2-680:0 sel=675:2-680:0 detail=None
+  id kind=16 675:2-675:9 sel=675:2-675:4 detail=Some("135")
+  name kind=15 676:2-676:16 sel=676:2-676:6 detail=Some("item-135")
+  tags kind=18 677:2-677:17 sel=677:2-677:6 detail=None
+    0 kind=15 677:9-677:10 sel=677:9-677:10 detail=None
+    1 kind=15 677:12-677:13 sel=677:12-677:13 detail=None
+    2 kind=15 677:15-677:16 sel=677:15-677:16 detail=None
+  meta kind=2 678:2-680:0 sel=678:2-678:6 detail=None
+    enabled kind=17 679:4-679:17 sel=679:4-679:11 detail=Some("true")
+136 kind=2 680:2-685:0 sel=680:2-685:0 detail=None
+  id kind=16 680:2-680:9 sel=680:2-680:4 detail=Some("136")
+  name kind=15 681:2-681:16 sel=681:2-681:6 detail=Some("item-136")
+  tags kind=18 682:2-682:17 sel=682:2-682:6 detail=None
+    0 kind=15 682:9-682:10 sel=682:9-682:10 detail=None
+    1 kind=15 682:12-682:13 sel=682:12-682:13 detail=None
+    2 kind=15 682:15-682:16 sel=682:15-682:16 detail=None
+  meta kind=2 683:2-685:0 sel=683:2-683:6 detail=None
+    enabled kind=17 684:4-684:17 sel=684:4-684:11 detail=Some("true")
+137 kind=2 685:2-690:0 sel=685:2-690:0 detail=None
+  id kind=16 685:2-685:9 sel=685:2-685:4 detail=Some("137")
+  name kind=15 686:2-686:16 sel=686:2-686:6 detail=Some("item-137")
+  tags kind=18 687:2-687:17 sel=687:2-687:6 detail=None
+    0 kind=15 687:9-687:10 sel=687:9-687:10 detail=None
+    1 kind=15 687:12-687:13 sel=687:12-687:13 detail=None
+    2 kind=15 687:15-687:16 sel=687:15-687:16 detail=None
+  meta kind=2 688:2-690:0 sel=688:2-688:6 detail=None
+    enabled kind=17 689:4-689:17 sel=689:4-689:11 detail=Some("true")
+138 kind=2 690:2-695:0 sel=690:2-695:0 detail=None
+  id kind=16 690:2-690:9 sel=690:2-690:4 detail=Some("138")
+  name kind=15 691:2-691:16 sel=691:2-691:6 detail=Some("item-138")
+  tags kind=18 692:2-692:17 sel=692:2-692:6 detail=None
+    0 kind=15 692:9-692:10 sel=692:9-692:10 detail=None
+    1 kind=15 692:12-692:13 sel=692:12-692:13 detail=None
+    2 kind=15 692:15-692:16 sel=692:15-692:16 detail=None
+  meta kind=2 693:2-695:0 sel=693:2-693:6 detail=None
+    enabled kind=17 694:4-694:17 sel=694:4-694:11 detail=Some("true")
+139 kind=2 695:2-700:0 sel=695:2-700:0 detail=None
+  id kind=16 695:2-695:9 sel=695:2-695:4 detail=Some("139")
+  name kind=15 696:2-696:16 sel=696:2-696:6 detail=Some("item-139")
+  tags kind=18 697:2-697:17 sel=697:2-697:6 detail=None
+    0 kind=15 697:9-697:10 sel=697:9-697:10 detail=None
+    1 kind=15 697:12-697:13 sel=697:12-697:13 detail=None
+    2 kind=15 697:15-697:16 sel=697:15-697:16 detail=None
+  meta kind=2 698:2-700:0 sel=698:2-698:6 detail=None
+    enabled kind=17 699:4-699:17 sel=699:4-699:11 detail=Some("true")
+140 kind=2 700:2-705:0 sel=700:2-705:0 detail=None
+  id kind=16 700:2-700:9 sel=700:2-700:4 detail=Some("140")
+  name kind=15 701:2-701:16 sel=701:2-701:6 detail=Some("item-140")
+  tags kind=18 702:2-702:17 sel=702:2-702:6 detail=None
+    0 kind=15 702:9-702:10 sel=702:9-702:10 detail=None
+    1 kind=15 702:12-702:13 sel=702:12-702:13 detail=None
+    2 kind=15 702:15-702:16 sel=702:15-702:16 detail=None
+  meta kind=2 703:2-705:0 sel=703:2-703:6 detail=None
+    enabled kind=17 704:4-704:17 sel=704:4-704:11 detail=Some("true")
+141 kind=2 705:2-710:0 sel=705:2-710:0 detail=None
+  id kind=16 705:2-705:9 sel=705:2-705:4 detail=Some("141")
+  name kind=15 706:2-706:16 sel=706:2-706:6 detail=Some("item-141")
+  tags kind=18 707:2-707:17 sel=707:2-707:6 detail=None
+    0 kind=15 707:9-707:10 sel=707:9-707:10 detail=None
+    1 kind=15 707:12-707:13 sel=707:12-707:13 detail=None
+    2 kind=15 707:15-707:16 sel=707:15-707:16 detail=None
+  meta kind=2 708:2-710:0 sel=708:2-708:6 detail=None
+    enabled kind=17 709:4-709:17 sel=709:4-709:11 detail=Some("true")
+142 kind=2 710:2-715:0 sel=710:2-715:0 detail=None
+  id kind=16 710:2-710:9 sel=710:2-710:4 detail=Some("142")
+  name kind=15 711:2-711:16 sel=711:2-711:6 detail=Some("item-142")
+  tags kind=18 712:2-712:17 sel=712:2-712:6 detail=None
+    0 kind=15 712:9-712:10 sel=712:9-712:10 detail=None
+    1 kind=15 712:12-712:13 sel=712:12-712:13 detail=None
+    2 kind=15 712:15-712:16 sel=712:15-712:16 detail=None
+  meta kind=2 713:2-715:0 sel=713:2-713:6 detail=None
+    enabled kind=17 714:4-714:17 sel=714:4-714:11 detail=Some("true")
+143 kind=2 715:2-720:0 sel=715:2-720:0 detail=None
+  id kind=16 715:2-715:9 sel=715:2-715:4 detail=Some("143")
+  name kind=15 716:2-716:16 sel=716:2-716:6 detail=Some("item-143")
+  tags kind=18 717:2-717:17 sel=717:2-717:6 detail=None
+    0 kind=15 717:9-717:10 sel=717:9-717:10 detail=None
+    1 kind=15 717:12-717:13 sel=717:12-717:13 detail=None
+    2 kind=15 717:15-717:16 sel=717:15-717:16 detail=None
+  meta kind=2 718:2-720:0 sel=718:2-718:6 detail=None
+    enabled kind=17 719:4-719:17 sel=719:4-719:11 detail=Some("true")
+144 kind=2 720:2-725:0 sel=720:2-725:0 detail=None
+  id kind=16 720:2-720:9 sel=720:2-720:4 detail=Some("144")
+  name kind=15 721:2-721:16 sel=721:2-721:6 detail=Some("item-144")
+  tags kind=18 722:2-722:17 sel=722:2-722:6 detail=None
+    0 kind=15 722:9-722:10 sel=722:9-722:10 detail=None
+    1 kind=15 722:12-722:13 sel=722:12-722:13 detail=None
+    2 kind=15 722:15-722:16 sel=722:15-722:16 detail=None
+  meta kind=2 723:2-725:0 sel=723:2-723:6 detail=None
+    enabled kind=17 724:4-724:17 sel=724:4-724:11 detail=Some("true")
+145 kind=2 725:2-730:0 sel=725:2-730:0 detail=None
+  id kind=16 725:2-725:9 sel=725:2-725:4 detail=Some("145")
+  name kind=15 726:2-726:16 sel=726:2-726:6 detail=Some("item-145")
+  tags kind=18 727:2-727:17 sel=727:2-727:6 detail=None
+    0 kind=15 727:9-727:10 sel=727:9-727:10 detail=None
+    1 kind=15 727:12-727:13 sel=727:12-727:13 detail=None
+    2 kind=15 727:15-727:16 sel=727:15-727:16 detail=None
+  meta kind=2 728:2-730:0 sel=728:2-728:6 detail=None
+    enabled kind=17 729:4-729:17 sel=729:4-729:11 detail=Some("true")
+146 kind=2 730:2-735:0 sel=730:2-735:0 detail=None
+  id kind=16 730:2-730:9 sel=730:2-730:4 detail=Some("146")
+  name kind=15 731:2-731:16 sel=731:2-731:6 detail=Some("item-146")
+  tags kind=18 732:2-732:17 sel=732:2-732:6 detail=None
+    0 kind=15 732:9-732:10 sel=732:9-732:10 detail=None
+    1 kind=15 732:12-732:13 sel=732:12-732:13 detail=None
+    2 kind=15 732:15-732:16 sel=732:15-732:16 detail=None
+  meta kind=2 733:2-735:0 sel=733:2-733:6 detail=None
+    enabled kind=17 734:4-734:17 sel=734:4-734:11 detail=Some("true")
+147 kind=2 735:2-740:0 sel=735:2-740:0 detail=None
+  id kind=16 735:2-735:9 sel=735:2-735:4 detail=Some("147")
+  name kind=15 736:2-736:16 sel=736:2-736:6 detail=Some("item-147")
+  tags kind=18 737:2-737:17 sel=737:2-737:6 detail=None
+    0 kind=15 737:9-737:10 sel=737:9-737:10 detail=None
+    1 kind=15 737:12-737:13 sel=737:12-737:13 detail=None
+    2 kind=15 737:15-737:16 sel=737:15-737:16 detail=None
+  meta kind=2 738:2-740:0 sel=738:2-738:6 detail=None
+    enabled kind=17 739:4-739:17 sel=739:4-739:11 detail=Some("true")
+148 kind=2 740:2-745:0 sel=740:2-745:0 detail=None
+  id kind=16 740:2-740:9 sel=740:2-740:4 detail=Some("148")
+  name kind=15 741:2-741:16 sel=741:2-741:6 detail=Some("item-148")
+  tags kind=18 742:2-742:17 sel=742:2-742:6 detail=None
+    0 kind=15 742:9-742:10 sel=742:9-742:10 detail=None
+    1 kind=15 742:12-742:13 sel=742:12-742:13 detail=None
+    2 kind=15 742:15-742:16 sel=742:15-742:16 detail=None
+  meta kind=2 743:2-745:0 sel=743:2-743:6 detail=None
+    enabled kind=17 744:4-744:17 sel=744:4-744:11 detail=Some("true")
+149 kind=2 745:2-750:0 sel=745:2-750:0 detail=None
+  id kind=16 745:2-745:9 sel=745:2-745:4 detail=Some("149")
+  name kind=15 746:2-746:16 sel=746:2-746:6 detail=Some("item-149")
+  tags kind=18 747:2-747:17 sel=747:2-747:6 detail=None
+    0 kind=15 747:9-747:10 sel=747:9-747:10 detail=None
+    1 kind=15 747:12-747:13 sel=747:12-747:13 detail=None
+    2 kind=15 747:15-747:16 sel=747:15-747:16 detail=None
+  meta kind=2 748:2-750:0 sel=748:2-748:6 detail=None
+    enabled kind=17 749:4-749:17 sel=749:4-749:11 detail=Some("true")
+150 kind=2 750:2-753:0 sel=750:2-753:0 detail=None
+  id kind=16 750:2-750:9 sel=750:2-750:4 detail=Some("150")
+  name kind=15 751:2-751:14 sel=751:2-751:6 detail=Some("broken")
+  meta kind=2 752:2-753:0 sel=752:2-752:6 detail=None
+    enabled kind=17 752:9-752:22 sel=752:9-752:16 detail=Some("true")
+== 28-multiple-tags-and-anchors
+a kind=16 0:0-0:16 sel=0:0-0:1 detail=Some("1")
+b kind=15 1:0-1:14 sel=1:0-1:1 detail=Some("value")
+c kind=15 2:0-2:15 sel=2:0-2:1 detail=Some("x")
+d kind=18 3:0-3:12 sel=3:0-3:1 detail=None
+  0 kind=16 3:10-3:11 sel=3:10-3:11 detail=None
+== 29-block-in-flow-and-bad-scalar-start
+a kind=18 0:0-0:15 sel=0:0-0:1 detail=None
+  0 kind=2 0:5-0:8 sel=0:5-0:8 detail=None
+    [] kind=15 0:5-0:8 sel=0:5-0:7 detail=Some("x")
+  1 kind=2 0:10-0:13 sel=0:10-0:13 detail=None
+    [] kind=15 0:10-0:13 sel=0:10-0:12 detail=Some("y")
+b kind=2 1:0-2:7 sel=1:0-1:1 detail=None
+  key kind=15 1:4-2:6 sel=1:4-1:7 detail=Some("| text")
+c kind=15 3:0-3:12 sel=3:0-3:1 detail=Some("@reserved")
+d kind=15 4:0-4:12 sel=4:0-4:1 detail=Some("`backtick")
+== 30-seq-in-mapping-and-misplaced-items
+name kind=15 0:0-0:10 sel=0:0-0:4 detail=Some("demo")
+key kind=2 2:0-6:0 sel=2:0-2:3 detail=None
+  value stray kind=15 2:5-3:13 sel=2:5-3:7 detail=Some("more")
+  second kind=15 4:0-5:4 sel=4:0-4:6 detail=Some("2 - x")
+== two-documents
+a kind=16 0:0-0:4 sel=0:0-0:1 detail=Some("1")
+b kind=18 1:0-4:0 sel=1:0-1:1 detail=None
+  0 kind=15 2:4-2:5 sel=2:4-2:5 detail=None
+  1 kind=2 3:4-4:0 sel=3:4-4:0 detail=None
+    y kind=16 3:4-3:8 sel=3:4-3:5 detail=Some("2")
+c kind=18 5:0-5:9 sel=5:0-5:1 detail=None
+  0 kind=16 5:4-5:5 sel=5:4-5:5 detail=None
+  1 kind=16 5:7-5:8 sel=5:7-5:8 detail=None
+d kind=15 6:0-6:6 sel=6:0-6:1 detail=Some("s")
+== empty-second-document
+a kind=16 0:0-0:4 sel=0:0-0:1 detail=Some("1")
+== aliases
+base kind=2 0:0-2:0 sel=0:0-0:4 detail=None
+  k kind=15 1:2-1:6 sel=1:2-1:3 detail=Some("v")
+use kind=2 2:0-2:7 sel=2:0-2:3 detail=None
+  k kind=15 1:2-1:6 sel=1:2-1:3 detail=Some("v")
+b kind=16 3:0-3:6 sel=3:0-3:2 detail=Some("1")
+[] kind=16 4:2-5:3 sel=4:2-4:8 detail=Some("0")
+200 kind=15 6:0-6:7 sel=6:0-6:3 detail=Some("ok")
+== block-scalar-and-flow
+t kind=15 0:0-3:0 sel=0:0-0:1 detail=Some("line1\nline2\n")
+f kind=2 3:0-3:20 sel=3:0-3:1 detail=None
+  a kind=16 3:4-3:8 sel=3:4-3:5 detail=Some("1")
+  b kind=18 3:10-3:19 sel=3:10-3:11 detail=None
+    0 kind=15 3:14-3:15 sel=3:14-3:15 detail=None
+    1 kind=15 3:17-3:18 sel=3:17-3:18 detail=None

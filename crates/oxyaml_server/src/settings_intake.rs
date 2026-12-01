@@ -69,7 +69,10 @@ pub(crate) fn response(session: &mut Session, response: Response) {
         (Purpose::Register, Err(error)) => {
             tracing::error!(error = %error.message, "registration failed");
         }
-        (Purpose::Register, Ok(_)) => {}
+        (Purpose::Refresh, Err(error)) => {
+            tracing::error!(error = %error.message, "diagnostic refresh failed");
+        }
+        (Purpose::Register | Purpose::Refresh, Ok(_)) => {}
     }
 }
 
@@ -90,4 +93,6 @@ fn pull(session: &mut Session) {
 
 fn apply(session: &mut Session, sections: &Sections) {
     Arc::make_mut(&mut session.settings).apply(sections);
+    // yls revalidates every open document whenever the settings change.
+    crate::diagnostics::revalidate_all(session);
 }

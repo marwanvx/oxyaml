@@ -71,7 +71,7 @@ fn server_info() {
 
 #[test]
 fn capabilities_per_milestone() {
-    // M0 builds text synchronisation only: no feature provider may be advertised.
+    // Only what is built is advertised: text synchronisation and, since M1 3.2-3.4, symbols, folding and selection.
     let mut client = Client::spawn(&["--stdio"]);
     let capabilities = client.start()["capabilities"].clone();
     let advertised: Vec<&String> = capabilities
@@ -79,7 +79,15 @@ fn capabilities_per_milestone() {
         .expect("an object")
         .keys()
         .collect();
-    assert_eq!(advertised, ["textDocumentSync"]);
+    assert_eq!(
+        advertised,
+        [
+            "textDocumentSync",
+            "documentSymbolProvider",
+            "foldingRangeProvider",
+            "selectionRangeProvider"
+        ]
+    );
     // Same value as yls: the bare kind `Incremental`.
     assert_eq!(capabilities["textDocumentSync"], json!(2));
 }

@@ -14,6 +14,8 @@ pub(crate) enum Purpose {
     PullSettings,
     /// `client/registerCapability`: only a failure is worth a log line.
     Register,
+    /// `workspace/diagnostic/refresh`: only a failure is worth a log line.
+    Refresh,
 }
 
 #[derive(Debug)]
