@@ -13,8 +13,8 @@ node tools/parity/run.mjs [--set smoke|broken|unicode|full|all] [--category <nam
 - `--live -- <cmd>`: runs the oracle and the candidate side by side, no recordings.
 - `--set` (default `smoke`): smoke = tools/corpus/smoke, broken, unicode, full = tools/corpus/data (yaml/yml, no
   yaml-test-suite out.yaml), all = smoke + broken + unicode. Per-file categories run over the set.
-- `--check`: exit 1 on any mismatch (task 4.3 replaces this with the baseline comparison, hook `checkAgainstBaseline` in run.mjs).
-  Without it the exit code is 0.
+- `--check`: compare with `baseline.json` (the candidate's passed/total/percent per set and category); exit 1 and print `REGRESSION ...` if a category's passed count or percent drops, or a category disappears. Without it the exit code is 0.
+- `--write-baseline` (replay only): store the current numbers for `--set`; `cargo xtask parity-baseline` does this for `all` with target/debug/oxyaml.
 
 Output: one line per category (`lifecycle: 3/3 = 100.0%`) and a diff report in `tools/parity/out/report.md` (git-ignored).
 

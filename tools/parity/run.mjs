@@ -24,7 +24,7 @@ const SETS = ['smoke', 'broken', 'unicode', 'full', 'all'];
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
-  console.error('usage: node tools/parity/run.mjs [--set ' + SETS.join('|') + '] [--category <name>...] (--record | --replay | --live) [--check] [-- <server command...>]');
+  console.error('usage: node tools/parity/run.mjs [--set ' + SETS.join('|') + '] [--category <name>...] (--record | --replay | --live) [--check] [--write-baseline] [-- <server command...>]');
   process.exit(2);
 }
 
@@ -42,9 +42,11 @@ for (let i = 0; i < flags.length; i++) {
     if (opts.mode) usage('only one of --record, --replay, --live');
     opts.mode = f.slice(2);
   } else if (f === '--check') opts.check = true;
+  else if (f === '--write-baseline') opts.writeBaseline = true;
   else usage('unknown argument ' + f);
 }
 if (!opts.mode) usage('one of --record, --replay, --live is required');
+if (opts.writeBaseline && opts.mode !== 'replay') usage('--write-baseline needs --replay');
 if (!SETS.includes(opts.set)) usage('unknown --set ' + opts.set);
 if (opts.mode !== 'record' && !serverCmd.length) usage('--' + opts.mode + ' needs a server command after --');
 
@@ -203,10 +205,41 @@ function report(summary, header) {
   return bad;
 }
 
-// Hook for task 4.3: compare against tools/parity/baseline.json and fail on regressions.
-// For now --check fails on any mismatch.
+// ---- baseline (tools/parity/baseline.json): the candidate's parity per set and category.
+// --write-baseline (replay only) stores the current numbers for --set; --check fails on regressions.
+const baselinePath = path.join(here, 'baseline.json');
+const pct = (s) => (s.total ? Number(((100 * s.passed) / s.total).toFixed(1)) : 0);
+
+function writeBaseline(summary) {
+  const base = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath, 'utf8')) : { sets: {} };
+  base.oracleVersion = oracleVersion;
+  base.sets[opts.set] = Object.fromEntries(summary.map((s) => [s.category, { passed: s.passed, total: s.total, percent: pct(s) }]));
+  base.sets = Object.fromEntries(Object.keys(base.sets).sort().map((k) => [k, base.sets[k]]));
+  writeJson(baselinePath, base);
+  console.log('wrote ' + path.relative(repoRoot, baselinePath) + ' for set ' + opts.set);
+}
+
+/** Returns true when nothing regressed versus baseline.json; prints what did. */
 function checkAgainstBaseline(summary) {
-  return summary.every((s) => s.mismatches.length === 0);
+  if (!fs.existsSync(baselinePath)) { console.error('check: no baseline.json; run cargo xtask parity-baseline'); return false; }
+  const base = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+  if (base.oracleVersion !== oracleVersion) { console.error('check: baseline is for oracle ' + base.oracleVersion + ', pinned is ' + oracleVersion); return false; }
+  const want = base.sets[opts.set];
+  if (!want) { console.error('check: baseline.json has no set "' + opts.set + '"'); return false; }
+  const have = Object.fromEntries(summary.map((s) => [s.category, s]));
+  const problems = [];
+  for (const [name, b] of Object.entries(want)) {
+    if (opts.categories.length && !opts.categories.includes(name)) continue;
+    const s = have[name];
+    if (!s) problems.push(name + ': category disappeared (baseline ' + b.passed + '/' + b.total + ')');
+    else if (s.passed < b.passed || pct(s) < b.percent) {
+      problems.push(name + ': regressed from ' + b.passed + '/' + b.total + ' = ' + b.percent + '% to ' + s.passed + '/' + s.total + ' = ' + pct(s) + '%');
+    }
+  }
+  for (const p of problems) console.error('REGRESSION ' + p);
+  if (problems.length) console.error('see ' + path.relative(repoRoot, path.join(outDir, 'report.md')));
+  else console.log('check: no regression versus baseline.json (set ' + opts.set + ')');
+  return !problems.length;
 }
 
 // ---- main
@@ -218,4 +251,5 @@ const candidate = await runServer(serverCmd, 'candidate');
 const oracle = opts.mode === 'replay' ? loadRecorded() : await runServer(ORACLE_CMD, 'oracle');
 const summary = compare(oracle, candidate);
 report(summary, 'mode: ' + opts.mode + ', set: ' + opts.set + ', oracle: yaml-language-server ' + oracleVersion + ', candidate: `' + serverCmd.join(' ') + '`');
+if (opts.writeBaseline) writeBaseline(summary);
 process.exit(opts.check && !checkAgainstBaseline(summary) ? 1 : 0);

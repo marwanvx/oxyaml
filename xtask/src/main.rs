@@ -1,6 +1,7 @@
 //! Repository automation. Run `cargo xtask help` for the list of tasks.
 
 mod corpus;
+mod parity;
 
 use std::process::{Command, ExitCode};
 
@@ -13,6 +14,10 @@ const TASKS: &[(&str, &str)] = &[
         "corpus",
         "fetch the pinned corpus sources into tools/corpus/data/",
     ),
+    (
+        "parity-baseline",
+        "build oxyaml, replay parity, write tools/parity/baseline.json",
+    ),
     ("help", "this list"),
 ];
 
@@ -24,8 +29,11 @@ fn main() -> ExitCode {
     if task == "corpus" {
         return corpus::run();
     }
+    if task == "parity-baseline" {
+        return parity::run();
+    }
     for (name, about) in TASKS {
-        println!("cargo xtask {name:<6} {about}");
+        println!("cargo xtask {name:<15} {about}");
     }
     ExitCode::SUCCESS
 }
