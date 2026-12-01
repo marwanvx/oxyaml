@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation done** (archived 2026-12-01). Next action: M1 `m1-syntax-and-structure` — re-plan its draft design.md/tasks.md first (AGENTS.md "Work loop"), starting the parser from branch `spike/m0-parser-bakeoff`.
+Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.1 move the spike lexer and CST parser into oxyaml_syntax with `tools/syntax-diff`.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

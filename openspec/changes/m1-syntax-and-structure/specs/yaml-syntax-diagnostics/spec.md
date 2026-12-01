@@ -29,6 +29,20 @@ The server SHALL report diagnostic ranges in the negotiated position encoding, S
 - **WHEN** two edits arrive while diagnostics for the first are still running
 - **THEN** only diagnostics for the second version are published
 
+### Requirement: Anchor hints
+The server SHALL report unused anchors and unresolved aliases as the oracle does (information severity, unnecessary tag, same message and range).
+
+#### Scenario: Unused anchor
+- **WHEN** a file defines `&base` and never uses `*base`
+- **THEN** one information diagnostic `Unused anchor "&base"` is published at the anchor
+
+### Requirement: Suppression comments
+The server SHALL drop a diagnostic whose line is preceded by a `# yaml-language-server-disable` comment, for all messages or only those containing one of the listed substrings, as the oracle does.
+
+#### Scenario: Disabled line
+- **WHEN** `# yaml-language-server-disable` precedes a line with a syntax error
+- **THEN** no diagnostic is published for that line
+
 ### Requirement: Validation toggle
 When `yaml.validate` is false the server SHALL publish no diagnostics for any document: no syntax diagnostics, and no schema diagnostics once schemas are supported.
 

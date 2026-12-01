@@ -160,30 +160,26 @@ fn open_changes(root: &Path) -> Result<Vec<(String, String)>, String> {
     Ok(out)
 }
 
-/// The only change with an unchecked "- [ ] <id> " line: (change, its tasks.md, line index).
+/// The task in the active change: the first open change (milestone order, as names sort) that still has an
+/// unchecked task. Task ids repeat across changes (every tasks.md starts at 1.1), and milestones are worked in order,
+/// so only the active change is searched. Returns (change, its tasks.md, line index of "- [ ] <id> ").
 fn find_task<'a>(
     changes: &'a [(String, String)],
     id: &str,
 ) -> Result<(&'a str, &'a str, usize), String> {
-    let prefix = format!("- [ ] {id} ");
-    let hits: Vec<_> = changes
+    let Some((change, text)) = changes
         .iter()
-        .filter_map(|(name, text)| {
-            text.lines()
-                .position(|l| l.starts_with(&prefix))
-                .map(|line| (name.as_str(), text.as_str(), line))
+        .find(|(_, text)| text.lines().any(|l| l.starts_with("- [ ] ")))
+    else {
+        return Err("done: no open change has an unchecked task".to_owned());
+    };
+    let prefix = format!("- [ ] {id} ");
+    text.lines()
+        .position(|l| l.starts_with(&prefix))
+        .map(|line| (change.as_str(), text.as_str(), line))
+        .ok_or_else(|| {
+            format!("done: the active change {change} has no unchecked task \"- [ ] {id} \"")
         })
-        .collect();
-    match hits.as_slice() {
-        [one] => Ok(*one),
-        [] => Err(format!(
-            "done: no open change has an unchecked task \"- [ ] {id} \""
-        )),
-        many => Err(format!(
-            "done: task {id} is unchecked in several changes ({}); ids must be unique",
-            many.iter().map(|h| h.0).collect::<Vec<_>>().join(", ")
-        )),
-    }
 }
 
 fn tick(text: &str, line: usize) -> String {
@@ -261,19 +257,29 @@ mod tests {
     }
 
     #[test]
-    fn find_task_needs_exactly_one_unchecked_match() {
+    fn find_task_searches_only_the_active_change() {
         let all = changes();
         assert_eq!(
             find_task(&all, "1.3").unwrap(),
             ("m1-syntax", all[0].1.as_str(), 3)
         );
-        assert!(find_task(&all, "1.2").unwrap_err().contains("several"));
+        // 1.2 is also unchecked in m2, but m1 is the active change.
+        assert_eq!(
+            find_task(&all, "1.2").unwrap(),
+            ("m1-syntax", all[0].1.as_str(), 2)
+        );
         assert!(
             find_task(&all, "1.1")
                 .unwrap_err()
-                .contains("no open change")
+                .contains("active change m1-syntax")
         );
+        assert!(find_task(&all, "2.1").is_err());
         assert!(find_task(&all, "1.").is_err());
+        let finished = vec![
+            ("m1".to_owned(), "- [x] 1.1 a\n".to_owned()),
+            all[1].clone(),
+        ];
+        assert_eq!(find_task(&finished, "2.1").unwrap().0, "m2-schemas");
     }
 
     #[test]
