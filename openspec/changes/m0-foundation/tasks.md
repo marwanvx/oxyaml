@@ -30,4 +30,4 @@
 
 ## 6. Status
 - [x] 6.1 Run `tools/bench/drive.mjs` for oxyaml startup on small and big; verify STATUS.md updated with numbers from that command.
-- [ ] 6.2 Record M0 token use; verify STATUS.md updated with numbers from the session reports.
+- [x] 6.2 Record M0 token use; verify STATUS.md updated with numbers from the session reports.

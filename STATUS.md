@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 6.2 (token use), then archive m0-foundation.
+Current milestone: **M0 foundation** (in progress). Next action: archive m0-foundation, then start M1 in a new chat (`/oxyaml`).
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
@@ -33,8 +33,14 @@ Chosen: a Rust port of eemeli/yaml 2.8.3 (the oracle's parser); table and reason
 The parse budget is 20 ms (docs/PLAN.md); M1 moves the CST to a flat arena layout to meet it.
 
 ## Parity
-Not measured yet (harness is built in M0).
+Command: `cargo build && node tools/parity/run.mjs --set all --replay --check -- target/debug/oxyaml --stdio`
+(set all = smoke 100 + broken 30 + unicode 10 files; recordings of yls 2.0.0 in `tools/parity/recorded/`).
+
+| Category | oxyaml vs oracle | Gate (docs/PLAN.md) |
+|---|---|---|
+| lifecycle | 3/3 = 100% (after DIFFERENCES entries 1, 3, 4) | M0: equal except DIFFERENCES.md |
 
 ## Token use per milestone
 | Milestone | Opus | Sonnet | Notes |
 |---|---|---|---|
+| M0 | not visible to the agent (owner: `/cost`) | 853,300 | Sonnet per subagent (from each task report's `subagent_tokens`, last value per resumed agent): server skeleton 5.1–5.5 312,756; eemeli port spike 180,487; refactor check 93,899; parity harness 4.1–4.3 84,041; crate bake-off 79,114; broken/unicode sets 56,377; corpus fetch 46,606. Opus planned, reviewed, chose the manifest, smoke set, parser and wrote the M0 docs. |
