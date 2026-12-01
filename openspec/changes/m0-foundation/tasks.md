@@ -1,8 +1,8 @@
 # Tasks
 
 ## 1. Repository and CI
-- [ ] 1.1 Confirm `cargo xtask ci` passes in CI on Linux, macOS and Windows; verify the GitHub Actions run is green.
-- [ ] 1.2 Confirm the cargo-deny and typos CI jobs pass; verify the same run.
+- [x] 1.1 Confirm `cargo xtask ci` passes in CI on Linux, macOS and Windows; verify the GitHub Actions run is green.
+- [x] 1.2 Confirm the cargo-deny and typos CI jobs pass; verify the same run.
 
 ## 2. Corpus and oracle
 - [ ] 2.1 Write the corpus manifest with pinned commit SHAs and `cargo xtask corpus`; verify it fetches ≥ 3,000 YAML files into `tools/corpus/data/`, a second run downloads nothing, and the CI cache key is the manifest hash.
