@@ -100,3 +100,6 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 - 2026-12-01: `yaml/resultLimitReached` is debounced 2 s, so its parity result is timing-sensitive: a replay run while the machine
   builds can drop it (one false "regression" in symbols on set full). Re-run a lone limitReached mismatch on an idle machine before
   triaging it.
+- 2026-12-01: the server's peak RSS on big.yaml was 903 MB while one parse peaks at 139 MB: glibc keeps one malloc arena per worker
+  thread and none gives freed memory back. Measure memory once more with `MALLOC_ARENA_MAX=1` to split live data from allocator
+  retention before optimising either. Also: requests on one document version must share one parse (open ran two side by side).

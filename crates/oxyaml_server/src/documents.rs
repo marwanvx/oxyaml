@@ -1,7 +1,7 @@
 //! The open documents: text, version and line index, shared with background tasks as `Arc`s.
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use gen_lsp_types::{
     Position, Range, TextDocumentContentChangeEvent, TextDocumentContentChangePartial, Uri,
@@ -9,6 +9,9 @@ use gen_lsp_types::{
 use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
 
 use crate::cancel::{CancelToken, Generation};
+
+/// A parse, made once by the first caller.
+type ParseCell = Arc<OnceLock<Arc<ParsedFile>>>;
 
 /// One version of an open document. Immutable: an edit makes a new `Document`.
 #[derive(Debug)]
@@ -19,7 +22,9 @@ pub(crate) struct Document {
     /// Advanced by every edit, so work started for an older version sees its token cancelled.
     generation: Generation,
     /// One parse per options (yls's `yamlDocumentsCache`); at most two: diagnostics and structure differ only with custom tags.
-    parses: Mutex<Vec<(ParseOptions, Arc<ParsedFile>)>>,
+    parses: Mutex<Vec<(ParseOptions, ParseCell)>>,
+    /// Advanced by every diagnostics run, so a run superseded by a newer one for the same version is cancelled.
+    diagnostics_run: Generation,
 }
 
 impl Document {
@@ -31,27 +36,31 @@ impl Document {
             line_index,
             generation: Generation::default(),
             parses: Mutex::default(),
+            diagnostics_run: Generation::default(),
         }
     }
 
-    /// The text parsed with `options`, shared by every request on this version.
+    /// The text parsed with `options`, shared by every request on this version. The parse runs outside the lock;
+    /// a caller that comes while it runs waits for it instead of parsing again.
     pub(crate) fn parsed(&self, options: &ParseOptions) -> Arc<ParsedFile> {
-        let find = |parses: &[(ParseOptions, Arc<ParsedFile>)]| {
-            parses
-                .iter()
-                .find(|(o, _)| o == options)
-                .map(|(_, f)| Arc::clone(f))
+        let cell = {
+            let mut parses = self.parses.lock().unwrap_or_else(PoisonError::into_inner);
+            if let Some((_, cell)) = parses.iter().find(|(o, _)| o == options) {
+                Arc::clone(cell)
+            } else {
+                let cell = Arc::default();
+                parses.push((options.clone(), Arc::clone(&cell)));
+                cell
+            }
         };
-        if let Some(hit) = find(&self.parses.lock().unwrap_or_else(PoisonError::into_inner)) {
-            return hit;
-        }
-        // the lock is not held while parsing; a racing parse of the same options is dropped
-        let file = Arc::new(parse_with(&self.text, options, Some(&self.text)));
-        let mut parses = self.parses.lock().unwrap_or_else(PoisonError::into_inner);
-        find(&parses).unwrap_or_else(|| {
-            parses.push((options.clone(), Arc::clone(&file)));
-            file
-        })
+        Arc::clone(cell.get_or_init(|| Arc::new(parse_with(&self.text, options, Some(&self.text)))))
+    }
+
+    /// A token for a diagnostics run of this version, cancelled by the next run (a settings change revalidates the
+    /// same version) or by the next edit.
+    pub(crate) fn diagnostics_token(&self) -> CancelToken {
+        self.diagnostics_run.advance();
+        self.diagnostics_run.token()
     }
 
     pub(crate) fn text(&self) -> &str {
@@ -114,6 +123,7 @@ impl Document {
             line_index,
             generation: self.generation.clone(),
             parses: Mutex::default(),
+            diagnostics_run: Generation::default(),
         }
     }
 }
@@ -134,6 +144,27 @@ mod tests {
         );
         let next = doc.updated(&[edit], 2, ColumnUnit::Utf16);
         assert!(!Arc::ptr_eq(&doc.parsed(&options), &next.parsed(&options)));
+    }
+
+    #[test]
+    fn concurrent_callers_share_one_parse() {
+        let doc = Document::new("a: 1\n".repeat(20_000), 1);
+        let options = ParseOptions::default();
+        let (a, b) = std::thread::scope(|s| {
+            let a = s.spawn(|| doc.parsed(&options));
+            let b = s.spawn(|| doc.parsed(&options));
+            (a.join().unwrap(), b.join().unwrap())
+        });
+        assert!(Arc::ptr_eq(&a, &b));
+    }
+
+    #[test]
+    fn a_new_diagnostics_run_cancels_the_previous_one() {
+        let doc = Document::new("a: 1\n".to_owned(), 1);
+        let first = doc.diagnostics_token();
+        let second = doc.diagnostics_token();
+        assert!(first.is_cancelled());
+        assert!(!second.is_cancelled());
     }
 }
 

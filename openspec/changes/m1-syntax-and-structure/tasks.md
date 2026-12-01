@@ -25,4 +25,4 @@
 - [x] 3.5 Refactor check across oxyaml_ide; verify `cargo xtask ci`.
 
 ## 4. Status
-- [ ] 4.1 Parity per category, bench numbers and token use; verify STATUS.md updated with numbers from `node tools/parity/run.mjs` and `node tools/bench/drive.mjs`.
+- [x] 4.1 Parity per category, bench numbers and token use; verify STATUS.md updated with numbers from `node tools/parity/run.mjs` and `node tools/bench/drive.mjs`.

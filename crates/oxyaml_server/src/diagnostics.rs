@@ -35,13 +35,15 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
     let unit = session.position_encoding.column_unit();
     let sender = session.outgoing.sender();
     let token = document.token();
+    let run = document.diagnostics_token();
     let uri = uri.clone();
     session.spawn(Box::new(move || {
-        if token.is_cancelled() {
+        let cancelled = || token.is_cancelled() || run.is_cancelled();
+        if cancelled() {
             return;
         }
         let published = compute(&document, &settings, unit);
-        if token.is_cancelled() {
+        if cancelled() {
             return;
         }
         publish(&sender, &uri, &published);
