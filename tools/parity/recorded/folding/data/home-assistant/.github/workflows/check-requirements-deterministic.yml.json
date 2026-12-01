@@ -3,7 +3,9 @@
   "default": "n=27 b=1809 sha256=4c8314d5c771acc7dedae815748b7af6c95c6c453516cb198682a96444a98319",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "check-requirements-deterministic.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=b316a056edf1c397f744b7bc9ec8bf965a3a8bd178a68e9934f61fad605a1a33"
   }
 }

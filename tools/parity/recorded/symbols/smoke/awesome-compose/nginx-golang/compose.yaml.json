@@ -254,7 +254,9 @@
     }
   ],
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "compose.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "containerName": "",
@@ -881,7 +883,9 @@
     }
   ],
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "compose.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [

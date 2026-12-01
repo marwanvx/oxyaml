@@ -1,12 +1,16 @@
 {
   "flat": "n=18 b=4720 sha256=656b0322dd45e23da62e49255f22d37655b5a2ceb67765dfdb241332bb986af0",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "networkpolicy-multiport-egress.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2567 sha256=ac9e3a73d138e5438efafa41d8dcb9b914ea33683a7dc4466695b9fe93789279"
   },
   "hierarchical": "n=4 b=4628 sha256=60442692054bbf9103e472d040ef3b8f4afe82b3c28a5c44a6051652c8e91aa5",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "networkpolicy-multiport-egress.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2122 sha256=4dea99efb3177a1ac4e3bf4f11d188542dd8ab36288f2af2410b6735509d65df"
   },
   "limit": 10

@@ -1,12 +1,16 @@
 {
   "flat": "n=14 b=3277 sha256=4e4bff0539dba38b16b57d0784d2ac8065f23c39de12add1bea5881ae521344d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-output-docker.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2311 sha256=23f16bfb340401daccbb1bf8207f2f9822bc43dacb63757fe5d3f3c1c06a3013"
   },
   "hierarchical": "n=3 b=3556 sha256=da318da8d47e83b35bec412e4ac8872ef5861d78ce72ae14918f7cd725ce8631",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-output-docker.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2075 sha256=bd5d4205594ea8a87732e723c0cf246990067e12d77ae85a1969c9bf8a17686a"
   },
   "limit": 10

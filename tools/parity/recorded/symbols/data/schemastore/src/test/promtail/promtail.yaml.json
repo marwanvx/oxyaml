@@ -1,12 +1,16 @@
 {
   "flat": "n=14 b=3147 sha256=b80e9f59c599de1ac4766d111c90b5ea2b3f0c494440c72dd9b66abc3c6c20fc",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "promtail.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2178 sha256=6c3ac72b948e87f5ca839ef426362f80f5e4c5aeeb9f87e7ccbb616d0a7fc5e5"
   },
   "hierarchical": "n=4 b=3828 sha256=4713d8f58ab36cb7dab96d79b952ee2ec9c97aa07baef935564c732b9d895751",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "promtail.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2132 sha256=2ab84c82557769eee78718893d24bef3506d8dfa60a5c66ad04fe1620231eb36"
   },
   "limit": 10

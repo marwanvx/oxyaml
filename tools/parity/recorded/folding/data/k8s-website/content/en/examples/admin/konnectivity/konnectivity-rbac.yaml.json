@@ -3,7 +3,9 @@
   "default": "n=9 b=598 sha256=9f6b90eb7447b879b6a225a24cc7e19d03800f50c455b27e9e3e22d4f7a5b75a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "konnectivity-rbac.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=4d7522fda9c7905cdc608391fa9174e1a9b4fd1568f4f96064519d50950e967f"
   }
 }

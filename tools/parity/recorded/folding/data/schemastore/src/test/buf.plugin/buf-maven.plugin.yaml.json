@@ -3,7 +3,9 @@
   "default": "n=12 b=804 sha256=fee37fdb0a65d736907c7330ac4ffc099e3ded734bae7c7628167709a3ddfcc3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "buf-maven.plugin.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=2bc956c30c389d8577654c4bfd25dba7e09461222623e2aa5012ba7d1b457109"
   }
 }

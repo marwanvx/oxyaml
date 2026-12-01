@@ -3,7 +3,9 @@
   "default": "n=41 b=2783 sha256=6704034e22ab47b5436a7e4b75e29446b4a32363ebe461574378618634bb82dc",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "hostendpoints-crd.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=6223e5b08318fcc966262581bea040a5a1355801ab6d276999d4644ced26224e"
   }
 }

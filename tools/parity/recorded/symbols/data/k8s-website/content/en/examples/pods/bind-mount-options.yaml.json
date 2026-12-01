@@ -1,12 +1,16 @@
 {
   "flat": "n=16 b=3810 sha256=af10938127e004502777b4ecff4d98012050dbf187513286aab68bb7015bc098",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bind-mount-options.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2312 sha256=472a2cac4dc7e56dc84b3fd55f44d96e52b6de3d8cae0291613e679402719eb5"
   },
   "hierarchical": "n=4 b=4820 sha256=f90ed7c4ed6b5a92ff8b56a713bb96e552574e4c6fd7d52a27cd51eb5d184e32",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bind-mount-options.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2092 sha256=aad5f8ab5065802bec80445ae6687959d0bae02bda4ede4175dd2ca90da86bb4"
   },
   "limit": 10

@@ -1,12 +1,16 @@
 {
   "flat": "n=15 b=3893 sha256=88e5069d48f3c6885842bb528538c9a0381cd8be636d9762eea17105c52e501d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-notifications-controller-rolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2531 sha256=f1dd7d1b5e3bae82300c858e53f14070284ab2df931f19b65e729b083e967291"
   },
   "hierarchical": "n=5 b=3635 sha256=ddcad0747c93ed66987a1917a390431cd527d1bae04aa6265e7ca9ac370c7159",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-notifications-controller-rolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2212 sha256=a2cf9650cff2940c8cd51e9ab59063a41881835c8484ab2f76e688cd61b08fd2"
   },
   "limit": 10

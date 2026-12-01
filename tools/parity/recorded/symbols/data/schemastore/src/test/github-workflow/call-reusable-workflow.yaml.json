@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=3 b=2382 sha256=9fd3851d9196f1f92f4a9e2d6599ad7e52e3290d5621a5d12057203c78d194e7",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "call-reusable-workflow.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2139 sha256=cec8ae1cef4e8e090f53cc4e209d027ca3a4951c1fbd87df44f1c42648973e01"
   },
   "limit": 10

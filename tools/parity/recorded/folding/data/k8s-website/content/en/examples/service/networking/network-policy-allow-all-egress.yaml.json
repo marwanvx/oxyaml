@@ -3,7 +3,9 @@
   "default": "n=6 b=391 sha256=cad7b703dab99b79e3f3b97685eaf7b95638938bf2bee77b03bcd39c00055e52",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "network-policy-allow-all-egress.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=325 sha256=4163bd51fb80e2319eca8690705d6e1ad61d2184dca7017ac8b4fcc20684db30"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=62 b=14343 sha256=d0c2f4628f6349048d5954a7d99f6ca8502c7904500bc569057f0de9efd33af7",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "lang.aurora.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2202 sha256=5871007cbddd2ab9c93e1fa907ec7e0a8c7ae0d8715646b4c8030dc0d25c24ec"
   },
   "hierarchical": "n=11 b=16681 sha256=3ba65af6647473996d3ea466d8231d32caf1883ee4ced308b6f4b27e01433518",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "lang.aurora.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2234 sha256=03ebc7590d2a064b59af393f5fa04954f18d205038f71817fe24d888408b77c7"
   },
   "limit": 10

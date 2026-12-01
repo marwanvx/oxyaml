@@ -1,12 +1,16 @@
 {
   "flat": "n=77 b=17702 sha256=e9d1649651eea6b8d2bb050170fdd200f536edad100a390f8b4d9cf1c5fc3351",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "monika.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2253 sha256=a2d70955f673445b2a859ff5833b1a5a9519865e7019e13827a4aa1ecfe93ce2"
   },
   "hierarchical": "n=1 b=20750 sha256=8da97f210e54c5ab2476068493ece48a1362959677b4ad169e9730a4aa00e148",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "monika.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2009 sha256=5908cc002787755df15f248edecf5b27c7c5716cc9b2a15db79a0682ae9b202a"
   },
   "limit": 10

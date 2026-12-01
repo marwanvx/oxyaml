@@ -3,7 +3,9 @@
   "default": "n=57 b=3837 sha256=f8564c86f98804593397c30489f98478f53d8abdf75d86bb618f443b3710d828",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "parallel-steps.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=19383937a23cfd0c66b167c488d872478470500b33e779159bb9c6b79cf33318"
   }
 }

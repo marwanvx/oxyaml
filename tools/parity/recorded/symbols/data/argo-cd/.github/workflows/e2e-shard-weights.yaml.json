@@ -1,12 +1,16 @@
 {
   "flat": "n=65 b=14974 sha256=b7484ea52085112f5a65066d09c082372b88aec46d69dda03e03a48697773e55",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "e2e-shard-weights.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2181 sha256=9ae3ee487c8bcc8f576e0d6446f93b870145675dcd5ffe350ac3ebbfecbfa24d"
   },
   "hierarchical": "n=6 b=18955 sha256=1a96d90a306e13b62dffc17cc6dc0b9c98dc0a0034e9bd99b397c66ec03125b5",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "e2e-shard-weights.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2181 sha256=997a1d1adaa0c2b2eb29f78b34737814b63cce80ccb76da58407acf3f84689a2"
   },
   "limit": 10

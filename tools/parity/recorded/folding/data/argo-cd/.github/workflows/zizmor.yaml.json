@@ -3,7 +3,9 @@
   "default": "n=14 b=927 sha256=06cca67e25e1a997a084e4c45391c16dd235dcd3309ef88e675ee65230abb055",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "zizmor.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=37a7bea5047eab0aa2daf8cb73b2560e258f474c5d91e5b8c484c336aaf90140"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=11 b=733 sha256=b0bffd931ab8030893f4742c6a8ebea530d8ca606dc1cbb86404c14418d1d47c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "lifecycle-events.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=6c17bd441afe3b895cc7b8fb86d095aefe1edacc17878224dffd2aa059ed8fb7"
   }
 }

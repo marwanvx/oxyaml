@@ -154,7 +154,9 @@
   ],
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "test-internet.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": [
       {
         "endCharacter": 24,

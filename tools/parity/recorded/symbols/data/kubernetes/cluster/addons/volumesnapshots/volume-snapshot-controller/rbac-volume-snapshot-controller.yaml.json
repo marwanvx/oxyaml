@@ -1,12 +1,16 @@
 {
   "flat": "n=97 b=27152 sha256=84654b39f77caa79ee4c09045eed08058007b4f394d6bf6eabb259532f480b0c",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "rbac-volume-snapshot-controller.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=48 b=13416 sha256=c1c8c78167b3d850f0093823200ceabd2f378b1a2f3c730d795be78f9219c381"
   },
   "hierarchical": "n=21 b=41296 sha256=8d13a06298e10e0861aa95b012d963ae5817287cc81afb607dbd8207e069a87c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "rbac-volume-snapshot-controller.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=21 b=10552 sha256=fe9a5119f4c2cef51d6d0141ec2b176cd27670b7e835440741f053f350b8e40f"
   },
   "limit": 10

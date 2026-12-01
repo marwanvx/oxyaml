@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2519 sha256=d6f336278bde1dab1b88fd3e14b593942913de9b484c60aba6658d1c115ca63f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bamboo-spec-tag.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2116 sha256=3cc211355dae476bddf0f12805f2849c4688e8e273c3fb76c32d3ee510737146"
   },
   "limit": 10

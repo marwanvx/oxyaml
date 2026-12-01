@@ -3,7 +3,9 @@
   "default": "n=7 b=456 sha256=d644c89f0e29b2ea57f22b75e589d216842e294a0c32ba18119c3f51cf6897fe",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "typha-horizontal-autoscaler-clusterrole.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=571ef01ffe72f91de2c15a49e1598734919475cd2c7730513c24c44f6da312b5"
   }
 }

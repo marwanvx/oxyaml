@@ -3,7 +3,9 @@
   "default": "n=7 b=458 sha256=f4acb2a877dbf08801128c77237f34d7d066699cf465c36525c2b8c7c2fea5da",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "kubelet-api-admin-role.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=325 sha256=e101ef445f7dcf2e5394ba5bdbe212ff89ebee597d9260dcd38e60d321b3cf44"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=8 b=531 sha256=5c1258384e3a4447ea66bbffb8654ba6d648c175b74a31fcddd56c042899ba24",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-stages-singe-stage-no-steps.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=56033b0525040bd210c12a4bd26f60358c87b87216de7c09f438fe23da8d84e0"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=14 b=3493 sha256=03e94ead666b793680c765b4795a4cc0051ed97305917245f1d1ffb84feadafe",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-parallel-stages.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2403 sha256=bdb278c5c25c4e04ac05e79cc78b5c1cd5b64fe145e1c15d48fb5927816de2ce"
   },
   "hierarchical": "n=2 b=3497 sha256=d54a8ad9df699c23fc80e7c597f94b67bedf1c4a9fbbeb382740e4bc91a55033",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-parallel-stages.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2040 sha256=796df5b4e47bd1081c44a7d6cdc9d76b4003996fea57478203befc44b5e437f9"
   },
   "limit": 10

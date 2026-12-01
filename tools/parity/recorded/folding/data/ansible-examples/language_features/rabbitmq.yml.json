@@ -3,7 +3,9 @@
   "default": "n=18 b=1201 sha256=a00aafc521a31dba5f68c9b507aaac23be92dfbd802f662972b1c7325499d875",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rabbitmq.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=0562f6c768b1685629431a7a634db1cc3f591b7007b98608b91a9c6c63312f69"
   }
 }

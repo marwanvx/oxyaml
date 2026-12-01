@@ -1,12 +1,16 @@
 {
   "flat": "n=18 b=4690 sha256=50bc979bdc3f7a9529202cebc46d50072903b4f3dc390d54abba8e28388d7506",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "acme-tls-challenge-boolean.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2544 sha256=278a8fa703b6b6a04ca511aadcc08d72f01865973999608a1a5101dae34411d9"
   },
   "hierarchical": "n=1 b=3881 sha256=07084cd1865097ea7cb45e33cc28b3030a97c67f0453eac23bb646061c066b59",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "acme-tls-challenge-boolean.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2082 sha256=5e8cb27fa6cf6df1ffbc359efcc54a796b75a3b46d49f8120866f433bd4ca698"
   },
   "limit": 10

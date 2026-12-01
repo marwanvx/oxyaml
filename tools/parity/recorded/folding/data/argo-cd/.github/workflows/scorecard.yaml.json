@@ -3,7 +3,9 @@
   "default": "n=21 b=1397 sha256=56cf0091ffe7b4e1866131c4caca99dbfcf5f592d452caf8d930e96f5e98a49e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "scorecard.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=b9305ca68bb919df4dcb995a3e0a3bb634cd6f7825c69c020c2055967e60b776"
   }
 }

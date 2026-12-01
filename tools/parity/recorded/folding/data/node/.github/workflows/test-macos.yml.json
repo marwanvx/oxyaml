@@ -3,7 +3,9 @@
   "default": "n=33 b=2237 sha256=a9b5219cc2364371f091f19da3f6ccc630b409518718a97ffd2b954e424442b7",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "test-macos.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=d3dbd3c08d0136d4aa51b26dc3e87faf73a84d25df584c5d88c6d876e5bc8e08"
   }
 }

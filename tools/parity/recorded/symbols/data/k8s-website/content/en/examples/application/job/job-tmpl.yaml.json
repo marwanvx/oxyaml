@@ -1,12 +1,16 @@
 {
   "flat": "n=18 b=4342 sha256=9d08e971b554bf32e9f9478ab9a9471b903184a2327c8f73b96cd1e81130b6af",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-tmpl.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2318 sha256=d1b02bddc854e97dd76cecc2f184a9acbe6e848251e3b3222f55c040c1fa6942"
   },
   "hierarchical": "n=4 b=4623 sha256=a4ff836ecaa6559b0998a6ffd7e6acd5e6bfa7a1db7eb6f835b21e32d2ad2f69",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-tmpl.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2086 sha256=0081879811c6d2a4061a0ced8834392d79cb3666616190d762c3822f52dba685"
   },
   "limit": 10

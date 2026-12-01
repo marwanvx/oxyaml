@@ -1,12 +1,16 @@
 {
   "flat": "n=55 b=12340 sha256=5ed74e0590605f0c3362a4b1cce541d5fe0a4fac9e4d11a73e5102c9534dbda4",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "test-linux-quic.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2126 sha256=3df9791bf21493e36c676d7ce52d7f840883948199003b5623742ae5cb44fe1b"
   },
   "hierarchical": "n=6 b=19541 sha256=cb93cd5715ec217edb37a847e8c6a3d277ae94fb6d5e7769acdecb83fc8faa9e",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "test-linux-quic.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2185 sha256=d6e7079a33d321e01023fba8317d2099c2212fb1c27a85a2a7de8aac46d61ca8"
   },
   "limit": 10

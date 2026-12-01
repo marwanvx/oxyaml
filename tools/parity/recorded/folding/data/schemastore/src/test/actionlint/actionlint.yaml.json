@@ -3,7 +3,9 @@
   "default": "n=8 b=531 sha256=1c227b649b620248e57872fa775d4fb8b2d352b671e7e10bbdc2845f5086698f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "actionlint.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=de9be1d671c0278dd4cc73156d1d3b729ade5d2d472743da1069fc21f3016ef6"
   }
 }

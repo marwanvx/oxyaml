@@ -3,7 +3,9 @@
   "default": "n=52 b=3501 sha256=ff8e9810d8a684bf2435b68169b7eb4f68992c44bd994eeecc30be7e3b7bfabb",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "cassandra-statefulset.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=9873b943fcfab38478c6d23fce034b42fad95bbcbadbcaaa080def82b5ce235a"
   }
 }

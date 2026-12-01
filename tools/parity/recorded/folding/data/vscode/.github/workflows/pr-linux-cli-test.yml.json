@@ -3,7 +3,9 @@
   "default": "n=44 b=2948 sha256=1f4cb401db80cd5d889a00cabf04316665af56ca8c0eed49677b68330d9181a0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-linux-cli-test.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=1ea69aed8c5e621faad4f7f8d455b89979d09e52b89292b89ccce43e639dfcaf"
   }
 }

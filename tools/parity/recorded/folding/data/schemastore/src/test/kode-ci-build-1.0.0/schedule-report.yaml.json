@@ -3,7 +3,9 @@
   "default": "n=8 b=529 sha256=af2dfb489fd1c8d21fef384bdc5891da15fe79a87f9f57b2f4cd08d5225c7d85",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "schedule-report.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=273f25dad409e80553786a8f448e81ef1e5b35970d38967bc8785b0d1ca82a07"
   }
 }

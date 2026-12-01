@@ -3,7 +3,9 @@
   "default": "n=7 b=469 sha256=42bdecb98bed7550ae7465fac3a21d63605cb0e47144557142e951c3ab219e3a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "invalid-index-type.aurora.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=a41833e106994681472add51ac4692f1589d894d7070dc76747bf20bc3d25f05"
   }
 }

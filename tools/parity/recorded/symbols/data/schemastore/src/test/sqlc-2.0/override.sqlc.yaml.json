@@ -1,12 +1,16 @@
 {
   "flat": "n=16 b=3620 sha256=6717124fe1d7a30f2c620e20c2a863006c06b47ca183af19f03a559e12ad3426",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "override.sqlc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2172 sha256=b3ab2a903dfbb3a486623025d77794817f7980a923450dd38cfd93160a7771cb"
   },
   "hierarchical": "n=2 b=3852 sha256=4c50778b42e8b0a9e44cbb13b2dee638c8ebf0ada7064381583e82e6ce5ee51c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "override.sqlc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2126 sha256=0d8215e1ee5983369377c9a72f1af982f52422f31bd46c5d02ca8610e66dcf25"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=23 b=1537 sha256=f0b2e06b48686546330d983e978aa04a9458121fb00fa7dcd879e795a7ea3562",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "konnectivity-server.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=9f0332452fae111bc7310f3d42711f9bcbb6b4a18deb46a9518ccd640235212e"
   }
 }

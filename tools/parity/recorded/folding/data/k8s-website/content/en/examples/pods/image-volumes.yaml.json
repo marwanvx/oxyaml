@@ -3,7 +3,9 @@
   "default": "n=10 b=663 sha256=1646a62ec2e5103d50820193aad9bc7a0610beccec72167d365a38042425e1ef",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "image-volumes.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=d6273ed9aa13604c0eac2dafeb2e09d3641c610a349c36ad6e191b06f2ce3128"
   }
 }

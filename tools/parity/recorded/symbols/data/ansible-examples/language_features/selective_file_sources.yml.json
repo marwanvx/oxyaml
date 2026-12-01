@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2304 sha256=ad38495003c4366be9913fa64d67af1250f9316f50936bc2ffdd861ae9c85d2c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "selective_file_sources.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2104 sha256=2744c6c06562cbd7d6880af48918c4887ce38844335025730302df128526b795"
   },
   "limit": 10

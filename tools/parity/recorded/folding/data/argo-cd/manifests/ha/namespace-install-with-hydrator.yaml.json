@@ -3,7 +3,9 @@
   "default": "n=1985 b=141423 sha256=54c773b804c8b481892a39928cc6367222647c1d920d3b68b55f9ca95ce91cf8",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "namespace-install-with-hydrator.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=b1e3a2ebf7f881f0532bad2578e7afa7dcab208ef6f30134885c3cf0eb2cff08"
   }
 }

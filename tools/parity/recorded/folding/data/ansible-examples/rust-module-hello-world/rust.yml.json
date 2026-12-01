@@ -3,7 +3,9 @@
   "default": "n=25 b=1664 sha256=4ac33f267bff14163bb580b2ef0d395fc7ed687342190f832a009486d5a4e70c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rust.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=df00cd5a2b2cf77c9f30a4bb2dbe24529442c284345d184a923d823a257a7030"
   }
 }

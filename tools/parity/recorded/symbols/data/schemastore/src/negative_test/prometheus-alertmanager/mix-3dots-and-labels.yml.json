@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2182 sha256=767622d2604bdd77935e998a7a523047a42b3f7fad429774f0e75c1d8af985e8",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "mix-3dots-and-labels.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=1984 sha256=6b450135c48c510ed6f61065a79ed8bf1c2d3ed3590355c557e66eec442bfa3b"
   },
   "limit": 10

@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2668 sha256=8d48aa6e8a0a8ac8bc51e70cf88a2a3049cd51f8b572b6067a56f3bfab4c6948",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "macos-build.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2034 sha256=56ebc6cfaf33f7232a6d5cf2d57311a0e201527919c587169362b2e15dbdd070"
   },
   "limit": 10

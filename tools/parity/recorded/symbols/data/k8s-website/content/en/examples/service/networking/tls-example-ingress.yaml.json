@@ -1,12 +1,16 @@
 {
   "flat": "n=19 b=4838 sha256=896e91ea41b60d0cc5f207c4dbb7568dd87997e58733592099869cdadd39d8cc",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "tls-example-ingress.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2437 sha256=1c40ee6525319fc69f478ab87f1ab9b100f654d44200fb484391cc32ed514767"
   },
   "hierarchical": "n=4 b=4813 sha256=cdaced5f29089e9e9a04136bbdd66ee069b6a3a4b967e7975dc3fa8b240eb7fe",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "tls-example-ingress.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2059 sha256=699db9ff084aa4322b012e7d213a40791646d4e2853c3db09ba5476dcec6a308"
   },
   "limit": 10

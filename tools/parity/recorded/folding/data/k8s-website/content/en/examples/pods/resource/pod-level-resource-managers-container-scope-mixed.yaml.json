@@ -3,7 +3,9 @@
   "default": "n=14 b=936 sha256=19f33d9f11124e9efb58251d25e66bfef4a0bb0c84606009bb070f8a65dd41a3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-level-resource-managers-container-scope-mixed.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=5eecca132e309994e058f7c1de19402de4f47d7ea08452d7e47f987c55997511"
   }
 }

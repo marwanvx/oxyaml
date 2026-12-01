@@ -3,7 +3,9 @@
   "default": "n=6 b=391 sha256=54e1a852ff6bd67b5776c0e032f30168e033709e8cbdb2fee7156b879a40c898",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "mix-3dots-and-labels.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=9eb5a1a453d7b7bdaf580be6d0509ab9cd0b720c4645e96f4512157b5c386ae9"
   }
 }

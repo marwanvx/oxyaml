@@ -1,12 +1,16 @@
 {
   "flat": "n=72 b=16569 sha256=4c03605c8e5fcc0a6c2876a95d234033392507555ee273cb053604ed47df2e43",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "update-snyk.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2124 sha256=b3e5ad86c0beb9264b98270fec458a6fb6eac03591771996ef44e7aa4f93c64e"
   },
   "hierarchical": "n=5 b=19357 sha256=eb282db4510de1105cd9d9424ccff9fa25b09c601037a1766828e2083f5aeb1c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "update-snyk.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2145 sha256=5c834e148ec06bcf368d09c982a0d11ed3b689e57dc6b40f01ce337366dbc2d9"
   },
   "limit": 10

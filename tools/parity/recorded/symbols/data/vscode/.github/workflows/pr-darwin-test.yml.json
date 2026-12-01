@@ -1,12 +1,16 @@
 {
   "flat": "n=1517 b=358209 sha256=55d2f050806444a41c5cf8b8aebe7d7e96ecfa9980b3d62816bb1f3fda41f90f",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-darwin-test.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2149 sha256=56e6176d84c60925c1890b3976254cd9624c4bdc59a1884c3dce2bc9fa4548b1"
   },
   "hierarchical": "n=4 b=454394 sha256=139065b9ae0e2e6e696394b14885c5104e2b61cfa70094add239c89861658c35",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-darwin-test.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2125 sha256=4cfe1ca9ccc4f5c98025829a31d5bb39bd65fa3ea78d65decbbdb40b36e7a9f1"
   },
   "limit": 10

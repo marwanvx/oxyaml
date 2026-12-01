@@ -3,7 +3,9 @@
   "default": "n=44 b=2990 sha256=c278ba4087166ba52b9cdc1e767ede65d8eb228a28bf68abff35c5ee66554beb",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "decap-options.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=4ae1dc0a0096e66414e0b37e950979f8958a65eab1a4a55d8a714d862b8187ae"
   }
 }

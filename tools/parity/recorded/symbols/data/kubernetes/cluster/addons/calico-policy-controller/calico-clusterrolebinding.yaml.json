@@ -1,12 +1,16 @@
 {
   "flat": "n=14 b=3550 sha256=cec91cf7f806370b6fff7bf5a45a9a6a7950707b416e7e2cd695c7672deaa90b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "calico-clusterrolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2497 sha256=ed9427d14dd80e2396d095d0ad2784f173c0b84c8c9f7e756ca6f250b947c9c3"
   },
   "hierarchical": "n=5 b=3288 sha256=b02a96270eade33d6729754f3db0663f05f89890c4b561fea9423f590e1fc26b",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "calico-clusterrolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2168 sha256=e61b367e4a264b0de967604c4182b16a647a4e7ba820e5f4fc33b27142367696"
   },
   "limit": 10

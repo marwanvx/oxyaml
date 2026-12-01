@@ -3,7 +3,9 @@
   "default": "n=18 b=1201 sha256=1aaff0b3512db125a26e4442f68600ef47f1b24d5e293fb66930ba30daab374f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "cloud-node-controller-binding.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=a5ec412a2c12e1c885c08d9acd03473a22593c9c1f25d67eb0b02beef3225e7a"
   }
 }

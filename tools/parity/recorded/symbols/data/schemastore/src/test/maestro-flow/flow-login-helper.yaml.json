@@ -1,12 +1,16 @@
 {
   "flat": "n=39 b=9035 sha256=7fbd787e8b2f06708f24719bc58508d48070a428e72ceb1f5f0e0d9da89607fd",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "flow-login-helper.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2238 sha256=4e416438706047ba810c8b9e6206e439a44521a7a09c2e5c6bcca12a11a44c05"
   },
   "hierarchical": "n=13 b=11353 sha256=a17a1ef9e185ca6e646c6ab39da05ad61ef6c9cef09c2085a0397ef1b00ed2f1",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "flow-login-helper.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=1961 sha256=e75cb98674dcc4e4039905c41d28f881426cb0746720f8fd974f503bd78e7c02"
   },
   "limit": 10

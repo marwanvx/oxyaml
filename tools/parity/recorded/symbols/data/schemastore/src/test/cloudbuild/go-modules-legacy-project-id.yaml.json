@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2631 sha256=0d343ccbbf7aef1e5cd49ad76339ed37c5e1ac6929be0a53b6619ed9c8145b8e",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "go-modules-legacy-project-id.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2167 sha256=97d34bb9a9eb56a4a0df0d7ec77a342d2e01e79c89c44661cf8a0c2fce59f343"
   },
   "limit": 10

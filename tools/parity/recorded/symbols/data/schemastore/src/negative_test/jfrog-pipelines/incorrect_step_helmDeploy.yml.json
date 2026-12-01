@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2489 sha256=579534facfa2a9e88ad1870a228e368d2edea0307e27274ae6be16a5e536c6ca",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "incorrect_step_helmDeploy.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2085 sha256=99c9d13f67fa34760c17466fe36debecc2b8c2a6458924989f090deaa81a4f72"
   },
   "limit": 10

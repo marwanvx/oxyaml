@@ -3,7 +3,9 @@
   "default": "n=17 b=1132 sha256=69531c0b5b47f5f7f3c8b74114d6e1387745eeda4c6d7d3c8ecabf8e12869b40",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rbac.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=37c6681739ef85de1d253826bd1f1af87c981c5ffb29c7114802050158373b29"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=7 b=461 sha256=12c4fc9cc3455487c6de6ef849ae39748ff0f08892475fd2eddf5e4e417ade6a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "alter.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=901a4657bee768b3826bd5bdc6277019f8560a81db4275b1fb6327257fe9e39d"
   }
 }

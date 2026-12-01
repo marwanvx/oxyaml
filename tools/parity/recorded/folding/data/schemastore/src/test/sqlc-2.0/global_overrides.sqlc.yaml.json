@@ -3,7 +3,9 @@
   "default": "n=13 b=866 sha256=01ba51ddb330e526f4188515aba014f5be7b0e566fa6bf75fc036787f7313a16",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "global_overrides.sqlc.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=164ca74d3bc3262c2a204862cdb7e2b970c9f46c419cd0ca3e8481ea6486ab58"
   }
 }

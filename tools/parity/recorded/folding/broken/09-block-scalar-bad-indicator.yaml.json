@@ -46,7 +46,9 @@
   ],
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "09-block-scalar-bad-indicator.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": [
       {
         "endCharacter": 20,

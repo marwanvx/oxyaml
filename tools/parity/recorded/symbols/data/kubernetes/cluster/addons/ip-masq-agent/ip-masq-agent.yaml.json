@@ -1,12 +1,16 @@
 {
   "flat": "n=59 b=14708 sha256=7f574f0bc43b511d77260133c355230ab950e3ab85f38419d573effef7f6e7b0",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ip-masq-agent.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=19 b=4446 sha256=f1a9f8866a4f17f55e7daac1e97e605a636fcf85f18168ace6ed5f984497777e"
   },
   "hierarchical": "n=7 b=14809 sha256=eb981526d9c0f4628077e8127b95a1150ab13d489b21093282f0fe2b2156946c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ip-masq-agent.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=7 b=4177 sha256=0ed0d10d9862fa180e2beda131512334f9c0a7d9f0652ea702ca12a54ac097da"
   },
   "limit": 10

@@ -1,12 +1,16 @@
 {
   "flat": "n=26 b=6570 sha256=43e155869d8eeee3f4ec0b26f1b8a64085695d0485a426c1756e514d4b2ff18a",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "metadata-agent-rbac.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=20 b=5002 sha256=f45593c332e4f1c0cc7a2beaf1d3cc5796afb160ba2ea1461eb6081adecd3266"
   },
   "hierarchical": "n=9 b=7192 sha256=dba61fb1b7d7d0cc5d40947e21a8fe06fe081e5ffaa1062a99548e0efaaa3030",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "metadata-agent-rbac.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=9 b=4424 sha256=2b4392d024d5f7d111ee0260d8b0c48c9dac59107c390a3de83cacbb7d9f3e88"
   },
   "limit": 10

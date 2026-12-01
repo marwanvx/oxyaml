@@ -3,7 +3,9 @@
   "default": "n=76 b=5228 sha256=c87e884466581f43f2f50dddc2ba78774eafdbcdf9dcd5897989ecac8650576f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "appveyor2.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=ddd911643a251113b4a84269b481388e2796aa366cda3224d6f30e12700e62eb"
   }
 }

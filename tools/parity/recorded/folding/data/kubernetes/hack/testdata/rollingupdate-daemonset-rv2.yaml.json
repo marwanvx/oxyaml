@@ -3,7 +3,9 @@
   "default": "n=23 b=1540 sha256=6609fdf27131900619786606e27a3fa67b7338073d38b9a8fc5484fed3d8e1f1",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rollingupdate-daemonset-rv2.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=3077dd6266c631551db7d86ac256e375a2deb68603a837a4f958cd995ad465e2"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=55 b=3681 sha256=79dd19f2fefb80107b4e22e038636679220e7a73b84750d0623376b1f7cfba0e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "tasks-with-inputs.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=73fc29a220035279b6295fcb8a15385103901b7c5e753ab7151e0bb841954434"
   }
 }

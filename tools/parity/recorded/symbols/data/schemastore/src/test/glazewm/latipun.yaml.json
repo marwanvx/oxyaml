@@ -1,12 +1,16 @@
 {
   "flat": "n=296 b=68491 sha256=9bb0b472512586a46b9e8aa43903b5a3e56291a1cc010e47b51cfe30be8a48a4",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "latipun.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2149 sha256=e469a9ed2d7909ddbbf2e080a94a8a333347cab0ed8b75f54b609cf01bedb3b4"
   },
   "hierarchical": "n=8 b=110274 sha256=fbddf05ced12e550be89f5faf8bf858e85290b41724fe1e88a9acaf7abe329c3",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "latipun.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=8 b=2136 sha256=0fb39e623cdddc2a2a134bfc4d7c49993349b5b9db0c8d61548dd1ccccfad709"
   },
   "limit": 10

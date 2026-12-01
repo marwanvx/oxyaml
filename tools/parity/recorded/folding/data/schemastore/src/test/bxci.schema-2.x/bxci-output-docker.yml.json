@@ -3,7 +3,9 @@
   "default": "n=9 b=595 sha256=83edb041c238f146c50bfcdfc244b6cbc4a1b3404c4bf4909de91cf15b2fea0c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-output-docker.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=8cd69034e66b5ef1889783ca7fe060bc23f0cf97e352d3021fe208ce3d824726"
   }
 }

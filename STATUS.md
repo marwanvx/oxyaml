@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 2.3 publishing details (cancellation, stale versions, pull diagnostics, `yaml.validate`).
+Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.5 fuzz (agent running), then 1.7 flat CST layout, 1.8/2.4/3.5 refactor checks, 4.1 status.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

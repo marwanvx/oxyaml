@@ -3,7 +3,9 @@
   "default": "n=13 b=866 sha256=afecb93c0515b62160f7826099e46d5b3ac11823440d020bd7d1a77f88336de9",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "load-balancer-example.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=1489f6f17547021b56f849e95c250a9df5b8c7046f60da45cb1c2f5265b837ee"
   }
 }

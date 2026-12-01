@@ -1,12 +1,16 @@
 {
   "flat": "n=94 b=21140 sha256=5b546fdfa348ca7fa42527fa98fcb24e6b0184d024fe71a3ac27a3d33cdda934",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "typo3.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2069 sha256=2c8cdadd8922d5cbca717c58febda4b4f02b48925be012e26635d676f6414a23"
   },
   "hierarchical": "n=9 b=23370 sha256=f1fd9a9cc1ad790cbcc29f42ecd68a14730400dca9b95c560871fc33391baf1d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "typo3.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=9 b=2084 sha256=a84ca70ebbbe643759a5ce580b55196d549adc816722dacefa81749665c573ad"
   },
   "limit": 10

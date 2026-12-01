@@ -3,7 +3,9 @@
   "default": "n=11 b=734 sha256=c04f9a523c553a7665a8dd34cd9112c33ac5ccc836d661980a9c471a30d40ad0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "resourceclaimtemplate.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=9abade807f858a0de2ff1d7bf02d415976d9a927f83958afdd35097430c68c73"
   }
 }

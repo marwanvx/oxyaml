@@ -1,12 +1,16 @@
 {
   "flat": "n=78 b=21373 sha256=774234e35012eeb48dc6bef19a415399db9c19e68be295f6da29e1a0fc3414aa",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "success.1.2.vhwdebugger-binding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2583 sha256=c1e38e8d9693345645438c1f0ce28ba38cdd6d957ac5587645dc61db03fca355"
   },
   "hierarchical": "n=3 b=18435 sha256=a27c2867a7f828b0ead7c7449a9d6ef5f8dce661a79eaeac1c0febf2d96e266b",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "success.1.2.vhwdebugger-binding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2086 sha256=1a5ab56a9ca47aadb759cc2d1269738842ea6e68ee79f5d75dccfa29fd8e865f"
   },
   "limit": 10

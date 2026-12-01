@@ -1,12 +1,16 @@
 {
   "flat": "n=27 b=5903 sha256=adec920126ab27862868a3cdb48328c082d1f4cf0597ebfc5efd09c34651fad6",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cliff.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2143 sha256=03039ae1674f36d2317c9fe9126cadbbb0b364a87d5f0e2a159e5d890debf600"
   },
   "hierarchical": "n=4 b=6853 sha256=e6acad6c8aa5c1d2e545a3beaaef4a92cb4c0f026f988517bb9c74756f18eb7e",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cliff.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2231 sha256=b402da1f018706efb4543d856e51016bc557fe6afe3deebd2f51f349c664e4b2"
   },
   "limit": 10

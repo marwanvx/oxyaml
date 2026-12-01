@@ -3,7 +3,9 @@
   "default": "n=12 b=798 sha256=61926cd44d5b93a5e55ad2d1da758360d884d6d4b3800c23e27a1bbd09e6ca9e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "vap-min-replicas.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=208c6695c038b5986cfc9221fd2585a95afe54136787147ff9b639f82a2977c9"
   }
 }

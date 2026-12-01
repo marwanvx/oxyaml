@@ -1,12 +1,16 @@
 {
   "flat": "n=22 b=4756 sha256=9f90d49e7bca80c192ef2125853955d40e02b05d4f96c6ce8c6c772a7bd6c202",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "loki.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2086 sha256=d86554687570246295e9430b34460ffe60fb74aea65a59be8858717e7bcc5366"
   },
   "hierarchical": "n=5 b=4959 sha256=f435c6e3106df772c6a4335b624a63bf181fa3c6a8335729aa56c9975b0e4d08",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "loki.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2129 sha256=23b929a78d13bd2ce42ebf9beadcd9beb3ad6fa5ab5e103866e73cb8db289b67"
   },
   "limit": 10

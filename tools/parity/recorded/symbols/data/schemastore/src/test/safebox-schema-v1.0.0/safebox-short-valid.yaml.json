@@ -1,12 +1,16 @@
 {
   "flat": "n=15 b=3644 sha256=44ff1a4d39f4d8e3f2357530e122d45c71862f6ea01840e5ff9dbc79a0719e6f",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "safebox-short-valid.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2396 sha256=2f9db837baf471fdb7a218d4d8c18e0ff1c0169463d86674ccc5f245e508c762"
   },
   "hierarchical": "n=4 b=3296 sha256=673a93a473fc583ff89213d62a02d38572d367aa0a833ff8aed749345b5feab6",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "safebox-short-valid.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2133 sha256=cb7218380ad8e243941f4fd1473e0e352f68d42eeb6aa7328c32784c6b084d03"
   },
   "limit": 10

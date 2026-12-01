@@ -1,12 +1,16 @@
 {
   "flat": "n=70 b=16634 sha256=67464bb678c315e6d3871792ad555c672c946646f3993e8363a67ff721c0fc06",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "openutau-character.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2322 sha256=aed6e3847128e67f562c3a7b7881d6d9acab88fc7e23885e5eff34ce69a8b574"
   },
   "hierarchical": "n=13 b=20829 sha256=8d6a97b1ca68faf41107e42eda106251510d8de4b065b1e481fb9cff4be507ff",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "openutau-character.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2225 sha256=93c31253b192565f616a38629ae430dfabfeca0d194b173eede99e9256e91143"
   },
   "limit": 10

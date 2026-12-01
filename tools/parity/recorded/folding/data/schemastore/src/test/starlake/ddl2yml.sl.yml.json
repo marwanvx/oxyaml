@@ -3,7 +3,9 @@
   "default": "n=10 b=663 sha256=164b2a58040fb8be7e5d08f9912f3c7c8e989430ce4f199766655d155d6a0909",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "ddl2yml.sl.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=e0c06e8235a74a09cfc58cffe831f89384dd338bb860c9e9d0c060b1a5fa9b3f"
   }
 }

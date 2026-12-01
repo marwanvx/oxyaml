@@ -1,12 +1,16 @@
 {
   "flat": "n=12 b=3079 sha256=5797c12ee5c55a68a8018f905dfad6a14f40eb09ecf30705280222ba3be57c11",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bamboo-spec-7.2.10-12.1.2-plan-permissions.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2550 sha256=244b6acd8a1c81b0ecc65b8c5284f688152dc3257eb3e1b238f57cf5fd401dd9"
   },
   "hierarchical": "n=4 b=6070 sha256=1c84557b72733be36067d3837d65a0f49b86fd4bc55efe593c480083369c8e67",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bamboo-spec-7.2.10-12.1.2-plan-permissions.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2058 sha256=52c262198a330493b2d59c3300ec07ead1365c0fdb29c5acf1daf86f3be3d22f"
   },
   "limit": 10

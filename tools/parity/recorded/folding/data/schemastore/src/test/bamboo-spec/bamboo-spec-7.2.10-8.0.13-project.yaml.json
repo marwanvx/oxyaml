@@ -3,7 +3,9 @@
   "default": "n=88 b=5969 sha256=dc45405f4ec5c28b886b38b501b15b16c310c93246bad34fa17d72f99359f14d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bamboo-spec-7.2.10-8.0.13-project.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=29959179990af9361da0161aebd19036cb52869252fa73ec5d090131aabbde90"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=6 b=403 sha256=d4a50276b5ba57093cfb13ff405454a2b23b2bd41e532442149d2009990642c2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "testsharding.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=472eec3b3b5b157d24d56b4d3a10b6876ce447d77a56140560e60324b0cd5271"
   }
 }

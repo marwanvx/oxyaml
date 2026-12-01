@@ -3,7 +3,9 @@
   "default": "n=12 b=797 sha256=1856703b6bccde82e75c38cbe2c6eb34f159218a76c9082badc35444e4f0b940",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "daemonset-label-selector.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=7505b5919250fe18db28cb9a1340a7a5a9c53c5e0330e575d59627ea7038c533"
   }
 }

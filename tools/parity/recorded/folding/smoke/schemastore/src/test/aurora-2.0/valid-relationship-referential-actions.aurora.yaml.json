@@ -58,7 +58,9 @@
   ],
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "valid-relationship-referential-actions.aurora.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": [
       {
         "endCharacter": 18,

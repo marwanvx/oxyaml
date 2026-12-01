@@ -1,12 +1,16 @@
 {
   "flat": "n=62 b=15732 sha256=29ac7b33e00aee1f658588199dda7cc385cb0d1b57e21bba20406ba3055bdac6",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "blood_pressure.map.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2362 sha256=b739e40293aa38ad58bacb325684fa58d9908637d6f3ff71a76c5c4005808617"
   },
   "hierarchical": "n=1 b=17367 sha256=d0cd12a57a0e83afc08a140916690211ca1912aa4b3969f12355cb620e018349",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "blood_pressure.map.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2024 sha256=19de7439528b28e4aa1dbc3b6c9117356093621a3ae8335e143bdc146dd3f400"
   },
   "limit": 10

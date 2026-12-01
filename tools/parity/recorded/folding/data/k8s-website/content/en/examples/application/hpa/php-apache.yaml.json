@@ -3,7 +3,9 @@
   "default": "n=7 b=465 sha256=37f6a20bd6c6d94ad285f92785b1a138a8263b5d7c4ede7a728f220b9e4749f0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "php-apache.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=8ef5501031ff03b67af75731624a9d565b5ed7a952b3e722fa356ccda7d17a66"
   }
 }

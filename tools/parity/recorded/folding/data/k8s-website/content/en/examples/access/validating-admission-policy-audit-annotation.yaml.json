@@ -3,7 +3,9 @@
   "default": "n=13 b=862 sha256=3eec561831e2c249c1e3be20ef37f5e076f619792e54a5d72fa91dea37377a3d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "validating-admission-policy-audit-annotation.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=5f0c60cd9e4c492687953dd94a470d8356703cbba05dba03280b935dfce34268"
   }
 }

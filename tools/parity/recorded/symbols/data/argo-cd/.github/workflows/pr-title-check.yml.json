@@ -1,12 +1,16 @@
 {
   "flat": "n=27 b=6065 sha256=bb9df6200344dddaeac5649b26229a08637dc9379a3f21007476e9529658865e",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-title-check.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2155 sha256=99e761802f59ed2a7e4edf5f1b17fa111a37e21a17dd6416884f0a76660b2325"
   },
   "hierarchical": "n=6 b=7335 sha256=b1d531779dca90ccd4e9234edfbe7fb58bd5ea6bbe43bb997fd3596e3cb6e345",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-title-check.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2201 sha256=19a8044757f08e47d4105c6a39878c9da49d8c12cc79837670e3696b0bc88eec"
   },
   "limit": 10

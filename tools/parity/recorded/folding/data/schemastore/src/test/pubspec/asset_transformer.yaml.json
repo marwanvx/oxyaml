@@ -3,7 +3,9 @@
   "default": "n=14 b=938 sha256=2f1d2ad7b14c2bc7df3563e91f3f9284bb17ab38ce1031894699795e7d8fbdee",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "asset_transformer.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=3da9dddc1fc7330904c23f330f0723680d38b117bda4baec7db42fa4b26cc0fc"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=23 b=1548 sha256=5e6cd133fa8a4e139a2dee5c90ac6b30118be5513c1e814e089acc3ee0ac8328",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "uds-bundle-exported-vars.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=b989f5825d83607935a451a277c4745afe404224a0308d87ed63a237abc66c09"
   }
 }

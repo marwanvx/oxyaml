@@ -3,7 +3,9 @@
   "default": "n=18 b=1206 sha256=b39c677a8447c67b86f166249e559f4043fc544023bc7e821d83da26be55af0c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "book.aurora.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=fe80402cf72d52da86190b22b3a482347114f812cbf976ab60067298e562f3fa"
   }
 }

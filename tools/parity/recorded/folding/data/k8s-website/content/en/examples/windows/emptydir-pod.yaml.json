@@ -3,7 +3,9 @@
   "default": "n=13 b=865 sha256=a4e51406492897f842dbf57bb055b45f7fec6b56c0c5abd09d43997a49b8b7ca",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "emptydir-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=d2b6dd5afc8dc5f7f1ea505c0d6af6237d89f0bbeae3cc394a2c06b7955e43f6"
   }
 }

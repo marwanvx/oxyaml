@@ -3,7 +3,9 @@
   "default": "n=7 b=470 sha256=2415c52869c5b4da75183c2998149da7b7983cad017d92920db6043864849f32",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "hcp.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=89de54daf53b1f362b3643ac07886d591a6158107808b4c43fde42988725a9fe"
   }
 }

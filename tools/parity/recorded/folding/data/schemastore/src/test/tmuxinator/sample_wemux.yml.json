@@ -3,7 +3,9 @@
   "default": "n=17 b=1136 sha256=a8c2377643cd68598f985b92d0767357cc0b9c093ea37663aebe06f8accd5d9c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "sample_wemux.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=b16ec49504f1170fb8ac0008e305be34f4ec8380374fd3a91bb29cdb916eb45b"
   }
 }

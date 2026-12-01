@@ -3,7 +3,9 @@
   "default": "n=6 b=395 sha256=b530a8a83ecae741269976ce3e680c793be030cb012644fbc4142278014dd4e3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-wrong-commit-threshold.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=bea20c953d47730d19a6e687ac79b3a42d6c7edfead17555807def06bd217b7a"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=44 b=2979 sha256=6d7e61ffb0270d0d96f94fac5613dcb5243074a5584fba8a76c2699d0716f2ba",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "css-order-scan.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=b7fbe2ed69c2982f3980bafcc55ccb85bce636e7eee2236ef5216f060ff0577a"
   }
 }

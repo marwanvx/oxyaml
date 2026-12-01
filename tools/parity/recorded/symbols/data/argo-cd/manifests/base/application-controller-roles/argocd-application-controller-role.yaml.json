@@ -1,12 +1,16 @@
 {
   "flat": "n=21 b=5582 sha256=7ee29fef2e1a7f9fe197c32593b82849d912f4c14c3a9f774102cc36172ecbed",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-application-controller-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2683 sha256=14a0a8530700aaba1e433156280d01eb0a1aecd4e5bc9d7e047746c1ea608218"
   },
   "hierarchical": "n=4 b=10448 sha256=c712b1e797e6031ee59df4fab3785a77012b65183e9d7187ad4f3ae2f88e3f38",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-application-controller-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2080 sha256=5571d16f7cb38c875103ee793d487f95304735eb3c6f9539218b25cfecee990b"
   },
   "limit": 10

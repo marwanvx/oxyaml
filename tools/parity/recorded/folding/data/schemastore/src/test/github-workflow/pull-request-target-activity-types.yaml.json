@@ -3,7 +3,9 @@
   "default": "n=7 b=463 sha256=0ab5bf1f1804fa76dffff6f5440184cdcdb26accf005b9aa8b1ed222a381127a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pull-request-target-activity-types.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=3cd215ce7a0c4c7cd41540d0b0d776a8373841e794789a2cd7602c126450292d"
   }
 }

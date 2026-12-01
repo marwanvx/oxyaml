@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=3 b=2514 sha256=4b4c4e8bfc3265680b2104a75c5b415ea4bcc83822f1063cf43bf04556ca4055",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "container-entrypoint-is-invalid.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2091 sha256=c1491d31ea09f3ea15073d8f85a82eecaa919c6881d6c6bfe7d2ed3b16b200be"
   },
   "limit": 10

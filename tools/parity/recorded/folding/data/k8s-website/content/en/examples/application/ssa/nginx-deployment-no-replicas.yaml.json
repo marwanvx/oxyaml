@@ -3,7 +3,9 @@
   "default": "n=11 b=729 sha256=4a47cfe450aa725fffb265e104a838354dd54b75f96245c314a364765fc4c7f7",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "nginx-deployment-no-replicas.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=31daf61372d915d5ae6ffce420936a79e67010ccafbdbd074fa141101b04095d"
   }
 }

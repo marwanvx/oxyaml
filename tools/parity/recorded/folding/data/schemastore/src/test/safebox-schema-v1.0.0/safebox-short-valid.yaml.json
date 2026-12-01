@@ -3,7 +3,9 @@
   "default": "n=6 b=400 sha256=b112bc6db323df4798716564335953ac3f3e3ce36385a2ae1190a288c7123cb5",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "safebox-short-valid.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=b60e08f36dd17c55ded46799e121c88773a957f78d64c8cc3593ca32838d6b17"
   }
 }

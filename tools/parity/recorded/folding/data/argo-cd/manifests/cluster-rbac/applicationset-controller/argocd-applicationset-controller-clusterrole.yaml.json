@@ -3,7 +3,9 @@
   "default": "n=32 b=2138 sha256=8b5b34d1a2d03cbbefc993a9c2bc2230ed423a86d32575ea0b6153a0589fd1fd",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-applicationset-controller-clusterrole.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=ebc50dcd07e83d6a7c546703698cb3e4f7265df11d1387cebbcfd64b2430e145"
   }
 }

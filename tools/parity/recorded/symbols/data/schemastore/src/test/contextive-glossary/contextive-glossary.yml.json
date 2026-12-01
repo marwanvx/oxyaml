@@ -1,12 +1,16 @@
 {
   "flat": "n=20 b=4884 sha256=2a3f85a8711a723d6bd4dd8b07375623e189a042fe7af52f28f2e42a5ac1721c",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "contextive-glossary.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2426 sha256=6b30a32c4acaa406b1db8136e66575d7b71460483b062b648f2fcde02eeff441"
   },
   "hierarchical": "n=1 b=7702 sha256=de66823a7dfb5daf1f1a28a9f81a8007062d86e6e6c983d128e6e535f57c4d62",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "contextive-glossary.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2075 sha256=4fec1193267b00479c2c082af47454c9647a20e95b8ed67bff03cc40879df915"
   },
   "limit": 10

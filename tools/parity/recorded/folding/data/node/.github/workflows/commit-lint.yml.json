@@ -3,7 +3,9 @@
   "default": "n=14 b=932 sha256=ead7196e8bef0d2492466645202085b6dbed959c2f45085b38c3bf8b5e5cff45",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "commit-lint.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=573e16d8454e76e6a75ed7d081a4e21d31c36b535b7a248264d3c5a4503501a2"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=13 b=866 sha256=f18acf70fa13ffe55dadb97611a3f212a35ee3bd03d0ba8851dcff4316a1657d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "kube-scheduler.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=52aa4162cdf3ed4de888f70d6e9097b92ed3d67b2e3e38e637d317c915638fed"
   }
 }

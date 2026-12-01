@@ -3,7 +3,9 @@
   "default": "n=1867 b=132997 sha256=247dabe66cd7116f67cd54454ba11d364dfb09e93d4281d4fd56b5ce4318d36a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "namespace-install.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=b1e3a2ebf7f881f0532bad2578e7afa7dcab208ef6f30134885c3cf0eb2cff08"
   }
 }

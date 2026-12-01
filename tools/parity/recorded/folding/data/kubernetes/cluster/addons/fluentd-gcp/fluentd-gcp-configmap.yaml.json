@@ -3,7 +3,9 @@
   "default": "n=7 b=480 sha256=a7ddd6e5866066b488751a1f0ebefbc6976b63de9dc601a2b8a2f92301369256",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "fluentd-gcp-configmap.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=342 sha256=961801e5cf94cbb3df517a9fb04fb492da79f7cb1d461e637aeb05b473879589"
   }
 }

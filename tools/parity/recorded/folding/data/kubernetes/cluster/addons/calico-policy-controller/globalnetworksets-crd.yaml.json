@@ -3,7 +3,9 @@
   "default": "n=24 b=1615 sha256=1550f03b9f098d628539660f2284c7e2ead6178294f764bd382d5016277548e7",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "globalnetworksets-crd.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=b41a2b4c22c3dc335df40be717b5df39bbd2d830da8e7c06fc20bd6c793a503b"
   }
 }

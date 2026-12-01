@@ -1,12 +1,16 @@
 {
   "flat": "n=27 b=7058 sha256=95cfa3547ba85a6ff08f2803147c93468a8bbf4e31859231119093a7271425c8",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kube-scheduler.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2475 sha256=4be64ff10a47ddcafaced326f4b0e486c87ce7b026eef12996e3cb5c2bbc2ee7"
   },
   "hierarchical": "n=4 b=7366 sha256=e7daf17369cc770ac87968c3020a3e8defb9e150b42409cb2af3e3a9e01f5704",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kube-scheduler.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2072 sha256=a897a3c8cee162e6e16cd69e8f9374f6f8b12ba649984891fab3a383058f6477"
   },
   "limit": 10

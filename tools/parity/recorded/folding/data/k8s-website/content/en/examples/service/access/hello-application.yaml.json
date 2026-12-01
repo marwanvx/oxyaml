@@ -3,7 +3,9 @@
   "default": "n=12 b=800 sha256=d4f18ef9d1d6ee47b32b386090700fccdd3707f364ad50afcf4eb3e6d6ff5ea6",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "hello-application.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=706627a09c04a6f070cfdb5ba8a39bdb6fb9052f67c8b8331b5a9723a43016d4"
   }
 }

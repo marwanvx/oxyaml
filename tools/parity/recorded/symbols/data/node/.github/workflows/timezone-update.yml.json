@@ -1,12 +1,16 @@
 {
   "flat": "n=50 b=11621 sha256=e3874fe35123b00415ef781be037e46131fafc4af6d01ba0fc7a531e5db47bc0",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "timezone-update.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2151 sha256=507def421cc96b180d8a55a62c00ee14926c50eb87ea5803a0db2fb4d1059333"
   },
   "hierarchical": "n=4 b=14052 sha256=b5d077a6aec9e7709307c5b76b94a0e5b934eb26a3b3f0579678d119a18d4332",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "timezone-update.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2083 sha256=2e67dfb0eb5bd5a815d5221eeb52ed076457108abbb2f21e374c2da5eaf72bbf"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=18 b=1201 sha256=375407f3f5abe8c41c3920e4a7cef878b381d90a329643dfbf64cbf9c6094b35",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "two-files-counter-pod-agent-sidecar.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=f7a5af0ecd4d288fd6a590c33ae89c1f132634d357b62f7f40cb5fda3a609ca3"
   }
 }

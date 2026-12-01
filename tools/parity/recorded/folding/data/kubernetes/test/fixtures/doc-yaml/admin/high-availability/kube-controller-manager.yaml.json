@@ -3,7 +3,9 @@
   "default": "n=39 b=2608 sha256=fa040804097fddd3bd4ed98acd165f2e6e07c21fd0e939001e8fa1198baab3a5",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "kube-controller-manager.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=04b61fe35c7d3f9e3bb52ef1400e7f9f090cdb82fc4d922fb9ac9563ccda9524"
   }
 }

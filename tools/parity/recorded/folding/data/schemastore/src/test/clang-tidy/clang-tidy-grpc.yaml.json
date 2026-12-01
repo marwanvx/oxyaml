@@ -3,7 +3,9 @@
   "default": "n=7 b=483 sha256=d9916f0fcb2faecd098afcbc552672b68e979cdea4f4b971785474c9bd40eb96",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "clang-tidy-grpc.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=345 sha256=2057bf5845e88e450f3486559fbc8a84be5c8d6334f40f3a816cf4e3351996e1"
   }
 }

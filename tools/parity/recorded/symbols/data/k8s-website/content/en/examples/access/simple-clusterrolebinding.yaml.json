@@ -1,12 +1,16 @@
 {
   "flat": "n=12 b=2865 sha256=672de180b4c512d30978c09fd6b5a6aafa73b23de419dfce3a526a8ae21f6036",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "simple-clusterrolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2381 sha256=ca478bf4b2e2a6b54acba6d2e58da69771e31204314f1a12c42ebad393ae7636"
   },
   "hierarchical": "n=5 b=2861 sha256=c1ef261d754c3db46edcc67d7c9e76d6e2f085334a88d44c9feecdd51eb8af21",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "simple-clusterrolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2190 sha256=bfaa17d657e430acbf3e997815376a6589de0caf2faf2378fa6c084cbf78ae51"
   },
   "limit": 10

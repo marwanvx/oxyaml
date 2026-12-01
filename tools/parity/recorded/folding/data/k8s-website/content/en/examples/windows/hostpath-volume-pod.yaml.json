@@ -3,7 +3,9 @@
   "default": "n=10 b=664 sha256=b5c9da221333a93bd9fdc1c26d059adadb158fca8ced0fccef256b2b4b6de6bd",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "hostpath-volume-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=bd88e138d7069176962989df6e31f3dfc5172863dbd189051ca9d2b2810736b6"
   }
 }

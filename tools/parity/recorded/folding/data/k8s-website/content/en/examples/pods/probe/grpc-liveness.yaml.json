@@ -3,7 +3,9 @@
   "default": "n=9 b=597 sha256=4c1c62a2e5c0af8c784ae414516ac9b7557fc6fedc2e2d9f00c82d908752bb75",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "grpc-liveness.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=61274a58f8b2bf4423e614e75c6714c943a70cd49c7ce2f9823252c17e040e02"
   }
 }

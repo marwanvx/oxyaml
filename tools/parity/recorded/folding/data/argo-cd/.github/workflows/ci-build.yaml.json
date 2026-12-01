@@ -3,7 +3,9 @@
   "default": "n=329 b=22685 sha256=7489ed6ecc2a8af87fcd39569f7c3f42c2a41abc6f4a19909c14fe89920dc67d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "ci-build.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=d0ea838ad430b112ca417163ef5f362a3a29ed46f49529e480030d9af3a2d30c"
   }
 }

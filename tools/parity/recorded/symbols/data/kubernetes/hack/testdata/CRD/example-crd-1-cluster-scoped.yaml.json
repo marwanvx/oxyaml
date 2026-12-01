@@ -1,12 +1,16 @@
 {
   "flat": "n=24 b=5952 sha256=4162cdded7c15a2abc1bbc5772d9f0596865a43858983f2c530741e923ac1bce",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "example-crd-1-cluster-scoped.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2303 sha256=fd8a4a7dbff3f240c57b31deb4a38e33b6651c2c13bc5514548ad9de06ac6e92"
   },
   "hierarchical": "n=4 b=5356 sha256=74792b420349adbce8c2f145909aa57e9c10f9c63d467e3c254e3c73c951814c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "example-crd-1-cluster-scoped.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2132 sha256=651a8c31c3b9d67cec435a1123c29001e7cd871fc292f73c2b1d522a71c84e9c"
   },
   "limit": 10

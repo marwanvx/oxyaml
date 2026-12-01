@@ -3,7 +3,9 @@
   "default": "n=7 b=465 sha256=809523a95f053934ec403b2988bc7b9d4803151ff6e22796945cd5df07e99b99",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "qos-pod-4.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=c19eed1bdb28814e015bdecb6a8e7083980fc46d4e7fd6c67ddad24cdaacb463"
   }
 }

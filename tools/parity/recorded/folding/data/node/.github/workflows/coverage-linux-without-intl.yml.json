@@ -3,7 +3,9 @@
   "default": "n=30 b=2009 sha256=73662166c2e7025050bedc7d7ed17b3b51313f03db4c67f53b152fc21a6512e2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "coverage-linux-without-intl.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=e6a46545ab1d890677566a1cd1ec77a0f9bc363170d770aa02ea596beded565c"
   }
 }

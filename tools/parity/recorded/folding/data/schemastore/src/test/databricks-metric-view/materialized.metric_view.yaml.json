@@ -3,7 +3,9 @@
   "default": "n=24 b=1603 sha256=58794d409bd5981f231c559a7f0c97277c1eebd63c385979bdc501e652bbd7d2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "materialized.metric_view.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=dee1f3d9e8f63f15f4b1bb87681d6495107248903c33f6454d6e13a52af1a053"
   }
 }

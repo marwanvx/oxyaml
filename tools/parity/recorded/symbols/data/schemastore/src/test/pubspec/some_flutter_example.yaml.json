@@ -1,12 +1,16 @@
 {
   "flat": "n=31 b=7249 sha256=09704ab0871a514bbc1426f28e1658342e349707d6ed7bffaa35752d83331819",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "some_flutter_example.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2241 sha256=2d79654782657f61de320c4a056dc2f963ad4754ba4f124fe86ec24366186f50"
   },
   "hierarchical": "n=8 b=8399 sha256=63fd0e4f5ae083401cc426b9ac897aabbc88ce3281a32fa2df63dad0a3141126",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "some_flutter_example.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=8 b=2145 sha256=9ae5c413a461d88ccb82ed0744108e38ef22dd093866e874038e5fd38258cd64"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=21 b=1403 sha256=10fa13431d0f732f1d08e75cf0c53011941639b78c88003e93332f75c45a4791",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=98d078f9e91fac60e2eb6898de0cbc308c573e1f42d76296214809e13f6ae72f"
   }
 }

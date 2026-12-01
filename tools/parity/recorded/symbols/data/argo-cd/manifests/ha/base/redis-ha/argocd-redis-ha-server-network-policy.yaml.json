@@ -1,12 +1,16 @@
 {
   "flat": "n=41 b=10755 sha256=0f2e849805d6d29c94ca5e021f885e007408ee7404d587154cf354c1d5fc206d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-redis-ha-server-network-policy.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2461 sha256=1d395db47ac314dc22a71d2f407a31e13994c468edf62a18e903eace82f128fe"
   },
   "hierarchical": "n=4 b=11690 sha256=2b4c7cfdfc12017556ee84b0ec85c731af275c706dff016fbdc9a88c53f431a0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-redis-ha-server-network-policy.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2122 sha256=838efdc612e1578eb432245263560a123558f49b9a5d9f9af5f47ad767d864b6"
   },
   "limit": 10

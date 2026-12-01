@@ -3,7 +3,9 @@
   "default": "n=32 b=2149 sha256=48f4c1e8fcb5739600497d4b9277eba5230ad35703d756bbfda0177d9fec5027",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "stress-test.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=de8aa6d14650e4a4a676ac4ddcf3c0555dd2d979a9342d32c8ccf197e42f7bed"
   }
 }

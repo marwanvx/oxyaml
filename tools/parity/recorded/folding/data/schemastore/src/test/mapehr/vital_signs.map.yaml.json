@@ -3,7 +3,9 @@
   "default": "n=33 b=2225 sha256=ca02b26824036213a251b26907b181d7260c51dc764e8654041b8d94e565794f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "vital_signs.map.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=232137da30518268fd3e3bf1d04f0f85a965fbee6d7e5ef7c9cb19a5a853b048"
   }
 }

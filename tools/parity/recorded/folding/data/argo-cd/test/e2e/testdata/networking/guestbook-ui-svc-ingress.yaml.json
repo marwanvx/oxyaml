@@ -3,7 +3,9 @@
   "default": "n=20 b=1337 sha256=d3e2dd8b6189555543baf76e850a1417a3515f1d88f7f1db2938521502a69eae",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "guestbook-ui-svc-ingress.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=c4c05a4eec7e5edf56cebe3d09806f2ecc58166f34a5935fd158f7c9d75a6312"
   }
 }

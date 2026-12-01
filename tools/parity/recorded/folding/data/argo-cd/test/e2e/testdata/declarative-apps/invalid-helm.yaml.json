@@ -3,7 +3,9 @@
   "default": "n=12 b=793 sha256=9d6e319f66c428c90cf363f647045aed2b3397f6faeda3b4aec66ea01a4d70af",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "invalid-helm.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=75cc7bf1d4c6c0f7975bccbccb2b2054cab14bbac52fb05c4c888751c108ab09"
   }
 }

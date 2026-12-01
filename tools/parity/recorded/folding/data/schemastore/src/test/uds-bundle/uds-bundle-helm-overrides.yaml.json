@@ -3,7 +3,9 @@
   "default": "n=26 b=1760 sha256=b05c312bd7852dadd50cab618939cff1ed4cd79b6828c93b6484aeeeb6d24a33",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "uds-bundle-helm-overrides.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=15ea4401417fe57c8da3ca0357fdcbc166c43c6dc347a803f9e0f0e87b3c6cc8"
   }
 }

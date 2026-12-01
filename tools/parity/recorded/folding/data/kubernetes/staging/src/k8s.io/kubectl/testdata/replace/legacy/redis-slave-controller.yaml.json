@@ -3,7 +3,9 @@
   "default": "n=16 b=1071 sha256=1f752b0f1a87143347cba15e6ec31ddcb68891ab3e27749431489cb8f39cd56f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-slave-controller.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=ee8cc319a46d5bd3b26dcd150803469f20289d2d52854496be81b0cef601a7b5"
   }
 }

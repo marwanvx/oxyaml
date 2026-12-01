@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2282 sha256=640c82826a5e408276c3c2baee4ccad98d860ad07787cc855d24be4bd4a1fffb",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-stages-parallel-stage-no-stages.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2060 sha256=51d0552afedec28cefb13e253ac15a35b03952e98eee3f3619d515fbf035b921"
   },
   "limit": 10

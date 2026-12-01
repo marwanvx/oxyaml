@@ -1,12 +1,16 @@
 {
   "flat": "n=39 b=10228 sha256=bc64950c45cdaa808a1f209dc8e3ed2efbcf5924ca9536f079e81f616893f4b5",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "dapi-envars-container.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2419 sha256=0881faf4807c494f618f16becf9dd9156500278b10420fd2b5b7bbed471b84fb"
   },
   "hierarchical": "n=4 b=10140 sha256=2435f310efe646b208c51b2117c6ec017821963b1b919f4aede8a438fd722dd2",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "dapi-envars-container.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2159 sha256=ae504b907e252e654e9b15a2dd40404933fd8c5ed6df9bcc897fa3ab798dc31d"
   },
   "limit": 10

@@ -88,7 +88,9 @@
   ],
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "projected-podcertificate.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": [
       {
         "endCharacter": 26,

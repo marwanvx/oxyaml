@@ -3,7 +3,9 @@
   "default": "n=26 b=1736 sha256=5773636502458b4400457d2ce762f33a6e9500630c9467e1b8acc7c36412f942",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-ecosystem-groups.commit-message-variations.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=591c49fa081aa768b69ab63c3859c51048f81e4bed495d96e5e73dca2abbd329"
   }
 }

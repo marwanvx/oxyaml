@@ -3,7 +3,9 @@
   "default": "n=11 b=733 sha256=c3161d74777250401bf9a4fa87ac7ae3b887b4d2866f843bbf7002835baa60c0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-pod-failure-policy-config-issue.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=33d957ef09951ecf00b8688b99650d61c3ac2834f0d8b282e629b625bbd79b10"
   }
 }

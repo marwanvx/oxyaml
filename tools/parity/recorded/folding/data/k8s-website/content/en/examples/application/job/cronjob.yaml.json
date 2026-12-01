@@ -3,7 +3,9 @@
   "default": "n=9 b=600 sha256=321dac9cc2b19062f266f5db81a1b5b23997dbb64e3ef1c0f1fe79250a10dd70",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "cronjob.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=5ed276027829bd20ed30a941fbfc3cd935cb90f742a958d7253823d99970a221"
   }
 }

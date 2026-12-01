@@ -1,12 +1,16 @@
 {
   "flat": "n=73 b=21087 sha256=217fdede4f1790bf93a97f253d09dc9c8899e1a4534acc7680decce324d42acd",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "hostendpoints-crd.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2405 sha256=bd501b63b8ad24362cdb671fcfff054b132cce9f99693dfff8fca1b94b802c7c"
   },
   "hierarchical": "n=5 b=19662 sha256=de4c53e0d2c339f967d2778a4ade3fcf1c25653bc3ecbaeabc3439cdccd3f69b",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "hostendpoints-crd.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2172 sha256=f95f1e18e5fe8d888d23a7dea3b88d057713de849836201f0d764ca4b64a54b3"
   },
   "limit": 10

@@ -812,7 +812,9 @@
     }
   ],
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-ecosystem-groups.full-featured.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "containerName": "",
@@ -2647,7 +2649,9 @@
     }
   ],
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-ecosystem-groups.full-featured.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [],

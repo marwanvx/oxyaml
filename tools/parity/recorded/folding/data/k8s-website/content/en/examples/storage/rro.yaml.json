@@ -3,7 +3,9 @@
   "default": "n=12 b=799 sha256=0573935b2e187f12b986a81da972fc666159d69df7c5467c35e6e1a4c9ce6559",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rro.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=7ca52f89006a9fca67f5066866a644bc0168d4c96dde8c16ffefb43c8c75c5dc"
   }
 }

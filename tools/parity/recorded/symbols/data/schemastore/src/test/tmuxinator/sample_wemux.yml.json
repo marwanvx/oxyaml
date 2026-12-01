@@ -1,12 +1,16 @@
 {
   "flat": "n=22 b=4858 sha256=498d204e51d8f613a6836ffafb0ddb982840c6aba83121a534a091f57e9bc244",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "sample_wemux.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2162 sha256=dc66f156e46de2c23d8fee30255f1a401952be5295042c0b21c4ead39d02ac85"
   },
   "hierarchical": "n=7 b=9019 sha256=edc7ea1b55cd1d2c66160eb879f2e671ca9baa830bd2a70f661b2721c8027958",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "sample_wemux.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=7 b=2164 sha256=23128addf2022cdcdb2bf2b33c0b104bc2969f263bd54cc98fd2f5c9aec80d17"
   },
   "limit": 10

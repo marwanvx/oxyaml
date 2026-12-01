@@ -3,7 +3,9 @@
   "default": "n=67 b=4521 sha256=4ba512a802d4fa1c4dedd6a18e660315a24b9489abbdc932f3b08fdb25be7b3f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rc-managedfields-lastapplied.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=722d5efbc6d3a5cbc8831f571892baac6fd010a679173ddc5e8efc48d96a2fc4"
   }
 }

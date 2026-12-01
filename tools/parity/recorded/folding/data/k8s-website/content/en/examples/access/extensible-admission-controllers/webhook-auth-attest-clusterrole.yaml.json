@@ -3,7 +3,9 @@
   "default": "n=13 b=856 sha256=09d283022301f4b9b1f0b0a0c29dd8a346340d466b1108734806b8675a8bd441",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "webhook-auth-attest-clusterrole.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=225036b2167f80b52d583add85ad3bfc66a0c701da7901e255ec10e6521393f7"
   }
 }

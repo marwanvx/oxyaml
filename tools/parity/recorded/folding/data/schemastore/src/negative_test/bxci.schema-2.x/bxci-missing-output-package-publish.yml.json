@@ -3,7 +3,9 @@
   "default": "n=7 b=462 sha256=5c926e467e09e3a9c4180f4598b047069745cfbf7e046795f5488cb286488290",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-missing-output-package-publish.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=c6a34659684402fd9c1b44d7aa63f89d3d1451c5ecd2451226f655e4907c3d2e"
   }
 }

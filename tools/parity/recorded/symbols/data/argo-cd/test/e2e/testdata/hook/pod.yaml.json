@@ -1,12 +1,16 @@
 {
   "flat": "n=11 b=2337 sha256=cd45c9ee0b05c898ad7962704a938c766f011ba17fb99bc94b14af53f9552331",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2117 sha256=659524cd32417e185f32ca244b6ba25fbfd22c8a0b0ee8fdb56b8cca2ebc0629"
   },
   "hierarchical": "n=4 b=2776 sha256=e79f452fc7fc92d6eed27351da1b1f1bd9de1d1d217dfaf71854ad1ef6a4239b",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2139 sha256=97aa9d1218b82e37d8f9ee5e7c1e9ebb6c96edf903824ffc5fa12a24eaefe98c"
   },
   "limit": 10

@@ -1324,7 +1324,9 @@
   ],
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "openapi.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": [
       {
         "endCharacter": 50,

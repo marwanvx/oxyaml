@@ -1,12 +1,16 @@
 {
   "flat": "n=65 b=16362 sha256=245efa9bb4d5d8aeab94f3cf8511538f8ea0e40630b3c32cec7ad320f0c55a45",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cluster-autoscaler-rbac.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=20 b=4989 sha256=af862b469ac5e3e8e31c98a1ff3264ea8d3ac68d67ae78de89183c21a69e9baf"
   },
   "hierarchical": "n=9 b=31815 sha256=a4fd8b73bd61a4aa68d2c143cbd30d43bdc0a4d3751396a8554e7758f554dfb0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cluster-autoscaler-rbac.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=9 b=4254 sha256=10e9bccb13b6ccfd39d2cf93f7c4364bc1bfae0155988acf499a70a92471dda6"
   },
   "limit": 10

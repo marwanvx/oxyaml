@@ -3,7 +3,9 @@
   "default": "n=17 b=1143 sha256=74062fdec31315470a053fe79091e21aecec99efdc08060345ca996da8e0180a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-sidecar.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=a62d2964443ef1077e7ad7604c5280d29dee8171e75a1b12a5f32abdf41bb3c5"
   }
 }

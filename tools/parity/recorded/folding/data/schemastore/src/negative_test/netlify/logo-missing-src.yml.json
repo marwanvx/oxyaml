@@ -3,7 +3,9 @@
   "default": "n=6 b=397 sha256=7a9cc323bc22b9b0e65c4adda314184cb815b79d3cdbd8eb67079d6eb6010a77",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "logo-missing-src.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=0fbc3e0dbd0ae07374889efb719fe88a6ad6ad63deb95fdaf818ba4e336b92a3"
   }
 }

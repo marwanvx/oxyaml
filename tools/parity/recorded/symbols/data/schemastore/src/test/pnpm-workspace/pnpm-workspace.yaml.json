@@ -1,12 +1,16 @@
 {
   "flat": "n=99 b=23446 sha256=73493be46982638c59f0da7960dcd946392770b5a79f3b55aff89c22cd8b0f70",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pnpm-workspace.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2274 sha256=8ee72fc790b68323b1b357a2b143e29aa2de44a9d2ede6aaf6991b927a7f6fe6"
   },
   "hierarchical": "n=35 b=27423 sha256=bc70c1ea05b486ee6f71ac9a30f6bafd94239740279aef14b08e9af01b3626ce",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pnpm-workspace.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2192 sha256=4718c6ae5227e4862c88a9ff45b36a3fdf8a9fad5170e804c3e529c4d284488f"
   },
   "limit": 10

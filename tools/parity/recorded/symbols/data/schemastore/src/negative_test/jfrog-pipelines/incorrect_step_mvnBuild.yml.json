@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2279 sha256=e7cdec3cd198bf8504ba88a40fa5b7414bd15ade189206555e78bee76d3a270f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "incorrect_step_mvnBuild.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2082 sha256=b5bc04cc34ee1d53b144980feb51055dc9ca6a844002beaab09986254c0c57cd"
   },
   "limit": 10

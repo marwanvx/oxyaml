@@ -3,7 +3,9 @@
   "default": "n=69 b=4706 sha256=19182eb6db1b9130c13ea73446d8c6b7ab95e6df31dd7bba442ab22f7e553a01",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "wheels.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=c2392758a957a9da6f06d3f6a186b4415000008ccf099079b19a59a2f50b9822"
   }
 }

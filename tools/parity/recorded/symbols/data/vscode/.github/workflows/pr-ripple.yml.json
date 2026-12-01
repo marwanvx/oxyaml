@@ -1,12 +1,16 @@
 {
   "flat": "n=42 b=9163 sha256=626fd39b677bf88cb89f6c5f14821dd7b877f2d4f1858971983234af876478e1",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-ripple.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2090 sha256=77d7b5623a64c2d93fb74b4dcbb5ecb0c9f79d87429b6638d9732a3942c7a1ec"
   },
   "hierarchical": "n=5 b=11464 sha256=324c5a75c0a04604c0b54ffa44ae9b510f2125edf21b69819d6677bff1119011",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-ripple.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2177 sha256=ddbe4253e1e9df6a2b98ce61070b9c7a84ddc01cc58f9d8cff419180311d8d9e"
   },
   "limit": 10

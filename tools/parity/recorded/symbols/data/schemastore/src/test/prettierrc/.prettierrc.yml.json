@@ -1,12 +1,16 @@
 {
   "flat": "n=11 b=2422 sha256=c3604089ca0222efbdae2cf903cde244f2efab51499f604f5bf0af1c6b22e47d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      ".prettierrc.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2189 sha256=e157db001212705502c8ab3fac408a2308f3e8ec20443f52b1533527b99114be"
   },
   "hierarchical": "n=5 b=3131 sha256=c1378086367fb275cb3f77df30dca07c4af4d5dfcf16c55f2fec8aea135e7ca3",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      ".prettierrc.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2091 sha256=445d9696d205c70143304c93815cdf92a8536acc17e7d983e5cfaf1e383ab162"
   },
   "limit": 10

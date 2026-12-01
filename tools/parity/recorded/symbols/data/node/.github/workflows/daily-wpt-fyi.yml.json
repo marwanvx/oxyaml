@@ -1,12 +1,16 @@
 {
   "flat": "n=106 b=23841 sha256=16908d151065083df089f7f519d94f9a63cb1ce7eb4aa8281cb3770bc39b21e0",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "daily-wpt-fyi.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2104 sha256=aba29c8dd60dbcc6db35598e1f6f656f57e9f7ba0e67ddd213dd888a8dd465c0"
   },
   "hierarchical": "n=5 b=30809 sha256=db3c6aef489df1b816c1e16c86d07f7d018179d797450acd0f61c225c8c232ad",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "daily-wpt-fyi.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2122 sha256=57c4d758e3ec52a1bc04b82b2b4044703556a62af4905485bc1ce15f5d396ad3"
   },
   "limit": 10

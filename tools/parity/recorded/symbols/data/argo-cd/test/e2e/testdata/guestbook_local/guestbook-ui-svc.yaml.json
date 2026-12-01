@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2296 sha256=aea3519b0cbafd75df9db4ac4f0bb5b0837e9eb604090ca62c01856b0642a05a",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "guestbook-ui-svc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2077 sha256=ac7cd63ea1ad272240e6fd582f04b4095b53995b20fc5a28d502ea0e4f6fded1"
   },
   "limit": 10

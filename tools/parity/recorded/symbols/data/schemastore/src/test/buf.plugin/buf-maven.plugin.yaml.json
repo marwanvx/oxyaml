@@ -1,12 +1,16 @@
 {
   "flat": "n=21 b=4839 sha256=ed8a8b21e9e5a31b1f6575e45083986e33bee2fa58b94baa74e5667c0ab473e8",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "buf-maven.plugin.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2239 sha256=adac293c60bc37631d192418f4ee484b8a967cbd69701e2f7fc44ee9681c92b6"
   },
   "hierarchical": "n=11 b=6732 sha256=48c353209020a67d5029bb78e4f6780ff80a2ec6c572c81010e271e334dd648c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "buf-maven.plugin.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2412 sha256=da0780853f3265b22498bd2b4179a1814ca9f21cb8234a1136792909aa51e676"
   },
   "limit": 10

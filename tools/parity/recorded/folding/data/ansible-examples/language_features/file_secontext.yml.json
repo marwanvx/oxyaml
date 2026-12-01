@@ -3,7 +3,9 @@
   "default": "n=9 b=597 sha256=9cdcd0d1a49fbfe65982bf44afb1d9ee955748cdf3877f79835fce499379a65a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "file_secontext.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=d6077570be61ae30c21f492fe090095515c96464f1534c4670626be6d1bd7932"
   }
 }

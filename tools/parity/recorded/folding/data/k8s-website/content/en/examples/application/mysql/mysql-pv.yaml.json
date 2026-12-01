@@ -3,7 +3,9 @@
   "default": "n=13 b=864 sha256=05e258821a84c9f6950c634da8e04e7c5dbf26a1620cd9b5f803056bc2aba047",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "mysql-pv.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=4dc58743acd0ff237a5fe4536ca01535e7f6765737ba2a27907085cde46e715c"
   }
 }

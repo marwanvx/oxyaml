@@ -3,7 +3,9 @@
   "default": "n=15 b=1004 sha256=77be653e7012c03a8a41400dda036ac4e25f41cb5eb121194ba786e406dfb554",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "lefthook-2.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=96ce476315a10367bd6917370c061fcad8f06b5c49281146eb63e8fde48089dd"
   }
 }

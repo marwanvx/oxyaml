@@ -1,12 +1,16 @@
 {
   "flat": "n=26 b=7628 sha256=b4862b937b3cad284d3f73c12ecda9608188d614546434ce5d9a56d5762de50f",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "drupal-services-decoration.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2843 sha256=75ae25b3ba92c8a5c4df665387c741c9b1024b4fec87e1594986a9cd003e2310"
   },
   "hierarchical": "n=1 b=6626 sha256=d02035ff0ae16472c8bc8b20da4cd932a5233e442d158dc7014c89f2164c6299",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "drupal-services-decoration.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2308 sha256=ea1d519fade214c326a09a84c04876c3d047dc7256d3c71950560500a314989f"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=20 b=1344 sha256=97be9de3823756def76af88a940f78f35a8955180e92324da0e1bad4ed0fc069",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-server-deployment.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=905f1a75ce79d03e11e07cc566faa894efcf3ef76107c20caeac05d49e840818"
   }
 }

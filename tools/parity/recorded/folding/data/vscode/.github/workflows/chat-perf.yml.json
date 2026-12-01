@@ -3,7 +3,9 @@
   "default": "n=132 b=9066 sha256=38332dca9977ee7d9fb8034aaf63d1873abde248fd8c54357677762146bd8a35",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "chat-perf.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=fc0164949dbd85d073de7aa97543b7e18e5238fd2e5b796ad5a1522428e33504"
   }
 }

@@ -200,7 +200,9 @@
     }
   ],
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "Chart.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "containerName": "",
@@ -725,7 +727,9 @@
     }
   ],
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "Chart.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [],

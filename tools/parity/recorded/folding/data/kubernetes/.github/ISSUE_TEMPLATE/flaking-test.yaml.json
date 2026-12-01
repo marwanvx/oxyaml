@@ -3,7 +3,9 @@
   "default": "n=19 b=1272 sha256=a14c8e40ec8de89a0cc4e1c3919d10caefcb8359706b43277d87ee29c9f668c7",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "flaking-test.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=ebbc6f3e5e8807dc3b08071e8e357324e32bed05fc38bc5f7095461c47f901a9"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=198 b=13779 sha256=afd45d488a76694a7f946e3a3b51d01ba6ab9f029e28c0b7b489c79b7bae9982",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "appproject-crd.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=804c018f5923ff8aea8ace6212fe13277e689d96d00ab2a8b31747dd0578702c"
   }
 }

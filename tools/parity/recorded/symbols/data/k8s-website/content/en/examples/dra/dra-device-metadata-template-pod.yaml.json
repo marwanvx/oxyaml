@@ -1,12 +1,16 @@
 {
   "flat": "n=28 b=7061 sha256=7ea8692768027a4a442dc0d9409d52d8ec2852113dc7e87a9e7276931fc5f99e",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "dra-device-metadata-template-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=20 b=4952 sha256=b5156c8bebbdd6e396622f23169805e1c664fe530493c8d91336d5367ccbb3c1"
   },
   "hierarchical": "n=8 b=7428 sha256=c8da559b71fdd2e452956a545298075d81387cc3542d870c28cc24b1dad2bc8a",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "dra-device-metadata-template-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=8 b=4220 sha256=574b0642d10d2d89170a278d6dd8344a9e082ef9fb1c896f07917fe2bd4741c5"
   },
   "limit": 10

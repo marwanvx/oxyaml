@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2325 sha256=76c9d6970debacd6d3e395635c41899c3d4ddaff645eb087a4b1a24ee4e25008",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "quota-objects-pvc-2.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2105 sha256=676977cbe0cefc6d4f3797df4275dac2fd2c25f0d815875175690237e847ef13"
   },
   "limit": 10

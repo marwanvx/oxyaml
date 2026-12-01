@@ -3,7 +3,9 @@
   "default": "n=10 b=658 sha256=7dee65f9d1f98e81e388aeccde72248764b7d05490683d3dbeb3ca0876d5c40f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "runs-on-interpolated.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=c277d14698b391e7ff744324069c9eff947f475d773500efd45159ff4e89154c"
   }
 }

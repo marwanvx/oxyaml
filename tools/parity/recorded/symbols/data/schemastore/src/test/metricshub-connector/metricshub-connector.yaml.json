@@ -1,12 +1,16 @@
 {
   "flat": "n=801 b=222020 sha256=230c99b8606c92458eb932a8e9d4ea2b5d7a4179a5aafd7aee709e0ac2db8ad5",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "metricshub-connector.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2364 sha256=a1d67390b2ddf48579007297c649505666a1a229f63006ee92d9933fd3ee4a51"
   },
   "hierarchical": "n=9 b=203555 sha256=aaf86775bd682c91416d5021f2ea6c3568ae29ed2dfffecacececc34de1e1d0d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "metricshub-connector.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=9 b=2039 sha256=c531196a670f7ae91ce0935ee9ca060fceab2334ae499ad02649519348cffe79"
   },
   "limit": 10

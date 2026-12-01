@@ -1,12 +1,16 @@
 {
   "flat": "n=23 b=6704 sha256=2035c3f4ddb063cdf74e22fa8c67dab07a6d31c8e68f0a13c200f0e5e571714d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "volume-snapshot-controller-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2811 sha256=0ee8efc6c680ff8a96070981250711c6d1ab6ec74448fa91f2a5473d71b332e8"
   },
   "hierarchical": "n=4 b=6102 sha256=82fa7c72f53c2548b52fbdd2de8edbffea7708cdd6571930541e38911f9edbb8",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "volume-snapshot-controller-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2180 sha256=16ad54fc1ac151025b62d783e5f8e008a3413b617458fe9c93bef75f49a4df26"
   },
   "limit": 10

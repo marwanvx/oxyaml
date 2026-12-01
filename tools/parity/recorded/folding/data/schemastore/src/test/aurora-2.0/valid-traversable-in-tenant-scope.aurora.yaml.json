@@ -3,7 +3,9 @@
   "default": "n=9 b=603 sha256=6b8bc08c186a6d51a64c605b76a2a0db383ffaf8d83ab028e6130edda684fce4",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "valid-traversable-in-tenant-scope.aurora.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=996dc53c73e8c042b7a7b2a5655805d997504a959186e5f010af853605858508"
   }
 }

@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2322 sha256=8199e7dfa9e4fc82bd1725133e68517401a36292d28d9440697fdbaacacc7e3c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pv-claim.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2102 sha256=08c165e83e9687b03bb770fefe034ce612f6d79881bb71f58d1f3e68dd8afec8"
   },
   "limit": 10

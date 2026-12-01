@@ -1,12 +1,16 @@
 {
   "flat": "n=47 b=12571 sha256=061a20929966d61115f513370e844d91329a5c64a4549a1dbbeef5fa835af378",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ipamhandle-crd.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2372 sha256=d247149a1c932bae1a13e20ee1f4191855f8611cd24d1aaf1461820b6168fe7f"
   },
   "hierarchical": "n=5 b=11457 sha256=7b96ca466accbabd954953fb82651e453563735468b82bf7bf801280d5d5ef61",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ipamhandle-crd.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2165 sha256=c96ebecedbc4a35376fa0743d27876e7584c3d7c6691658a870443acba9d7036"
   },
   "limit": 10

@@ -1,12 +1,16 @@
 {
   "flat": "n=67 b=18275 sha256=38c52a7bd953d3241c9ea3d18fd771ddad58f29c6285d9df7a36788133364dee",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "homeblog.erpn.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2496 sha256=3d13963d8b3a30fc9e858af0a683d26ae212707673cf36bb008d34f0b62653e1"
   },
   "hierarchical": "n=2 b=20042 sha256=f14dc7327bff96ee600a7a6afadc99ea25eede56ba8cec24cf01939ea49aed7b",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "homeblog.erpn.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2122 sha256=302c633002955737c780759c6f926c1f66f790a8e9934b019b2a9296804fe288"
   },
   "limit": 10

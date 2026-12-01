@@ -3,7 +3,9 @@
   "default": "n=46 b=3096 sha256=d605ada56995044f5831e30a198d6438f5f245592493d1bbf899b61938294f98",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "accelerator-full-valid.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=3ca08a7004c580c0befd662cc979d679cf03b741c5507eb1a3f2a1efb9ed20d4"
   }
 }

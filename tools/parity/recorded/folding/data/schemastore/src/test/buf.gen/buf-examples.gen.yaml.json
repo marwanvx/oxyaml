@@ -3,7 +3,9 @@
   "default": "n=10 b=670 sha256=59a33331ae86679bcac9bbfd6682ca338b8e4b2a5481d20b74eb3af66363f1a5",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "buf-examples.gen.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=90782e70f8386b911fb2ce466a1605dc615ce9e88703790205cf0787e2f1dbd5"
   }
 }

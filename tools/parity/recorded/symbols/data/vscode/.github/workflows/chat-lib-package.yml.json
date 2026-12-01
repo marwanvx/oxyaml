@@ -1,12 +1,16 @@
 {
   "flat": "n=24 b=5339 sha256=13173111aecb234f2691ae8cd847370676793e5f25366b5e3e8436b44cc2a359",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "chat-lib-package.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2165 sha256=0b4b958d780d43f72ede1e72a9b25bfd3b5b6e00cdf3d4f385c843f62a4dd983"
   },
   "hierarchical": "n=5 b=6338 sha256=03120a959767c12fb9f0c39eb40e8cbdb31e4eb3d24127fce5ed276ddf8131a4",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "chat-lib-package.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2187 sha256=6b6f6abb4ded4f7bef0e3b3a788ff2e046dc9b548faeb1b14cd64f5962908c0d"
   },
   "limit": 10

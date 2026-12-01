@@ -3,7 +3,9 @@
   "default": "n=38 b=2553 sha256=b37ffe8b8244c4c683043054b9acb7abdd15651e7ce80749cf9799885e066a4b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "e2e-tests.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=8cbc4df4b341f810b68a43477c518cb9be97c55ff921f5835dd804974a3f3885"
   }
 }

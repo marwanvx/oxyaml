@@ -3,7 +3,9 @@
   "default": "n=9 b=601 sha256=eb66fd039494ec9059a55abbcd1a3fda78ec3f38ef85399be2f89a6bac4f4833",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "admission-configuration.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=a032094c59d2ae63a31f7aaa3a89b2220a7c2b2ae7d135b025f22ab888961888"
   }
 }

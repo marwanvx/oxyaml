@@ -3,7 +3,9 @@
   "default": "n=8 b=525 sha256=41c3b6d6e06e55ea85f0bf244af5cf0b1ea66f9ef66e273defb6ecddd1493a78",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "base-passwd.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=28446cfc4380dd30febc1740223b989ca12ad4fa9e26fd1611560f52c1047138"
   }
 }

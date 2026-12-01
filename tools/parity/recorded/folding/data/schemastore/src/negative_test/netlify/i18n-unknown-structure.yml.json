@@ -3,7 +3,9 @@
   "default": "n=7 b=462 sha256=6691933604c727acd12bd714ed30cabb11abe425828642d263514ef7f8e22cf0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "i18n-unknown-structure.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=17015e168b89c8fd259110d051128cd0205b98b12bf3f4afc8c3376a9a1b9a87"
   }
 }

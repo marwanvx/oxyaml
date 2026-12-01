@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2499 sha256=2476509b42436b9120f789bcf35a8f0742b99775383848a47670857c0a962c2f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "accelerator-invalid-engine-strategy.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2068 sha256=63925ed598529d0af07fca74b5c5ccfc1b21586aacdc66d2e378428d4c2a359c"
   },
   "limit": 10

@@ -1,12 +1,16 @@
 {
   "flat": "n=12 b=2672 sha256=e5f30cf54d6efb6f4d0e573a172a769895f940516f33e7c5bac01f8831a70f9b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "buf-cmake.plugin.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2224 sha256=f2479520672b578b50e3367f4e5dbf37a9dafa9f274f86e9bf2c26d93ab0f719"
   },
   "hierarchical": "n=10 b=3166 sha256=047c4e8176e71e0f8b7617e59abc85a15555d88f8a0ae7226f4d8b4a27e6b5fa",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "buf-cmake.plugin.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2315 sha256=a3e67d6c442958048c6ed291fd8d5395748963631f841a3572c22639ae74ef30"
   },
   "limit": 10

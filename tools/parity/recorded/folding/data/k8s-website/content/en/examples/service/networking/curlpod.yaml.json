@@ -3,7 +3,9 @@
   "default": "n=16 b=1066 sha256=11836ef06ec37059cf842272f0fe195bfd0fd36598bdd78fe1737d7e72c7e1f1",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "curlpod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=770089ca38f00950cf9a345a00803049cf94956136b30e32d6171b16d034b4ab"
   }
 }

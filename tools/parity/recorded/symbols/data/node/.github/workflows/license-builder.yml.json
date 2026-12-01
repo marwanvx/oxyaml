@@ -1,12 +1,16 @@
 {
   "flat": "n=29 b=6634 sha256=434e57b61ea2b75a69745395551cb1a2d68dad93fbe95e0091ccfeb7cac8524f",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "license-builder.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2148 sha256=3fcf755d72c6243266ffefd13473e3c17c379bfe425370a430631a325c80d41d"
   },
   "hierarchical": "n=4 b=7540 sha256=7a4a7a8daec51f1498b622a6e53bf576157a27320fd2089942d415cf470e62fb",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "license-builder.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2081 sha256=22db8cb1bd0c8340e64440fb2815aa80bf0d4be56701247aa7cb09001b71f409"
   },
   "limit": 10

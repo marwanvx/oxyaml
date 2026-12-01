@@ -3,7 +3,9 @@
   "default": "n=7 b=461 sha256=1c6b692a596bf030c108ed699f4c2b4a8917be7d697803af6259760e2884257c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "dual-stack-ipfamilies-ipv6.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=3427284dd20acce5a9efa8beabd8cfe757d9b43f3f37696007b43aa338024ebb"
   }
 }

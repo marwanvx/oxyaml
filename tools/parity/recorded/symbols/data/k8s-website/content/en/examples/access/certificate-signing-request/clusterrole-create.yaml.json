@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=3067 sha256=a5fd5c0bf15732098c56d4ed3a483efc738c2191de19f01acddc808064b8e73d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "clusterrole-create.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2079 sha256=070520895463fda505139e6039997aa4636ecfad58c343547dc16fd0411ad1e5"
   },
   "limit": 10

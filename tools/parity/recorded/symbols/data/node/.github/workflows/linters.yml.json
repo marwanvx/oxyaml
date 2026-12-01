@@ -1,12 +1,16 @@
 {
   "flat": "n=181 b=40462 sha256=484d688726cb7093c5e9f2c19ab840958e5356baf00a733eef63066c095db84b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "linters.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2032 sha256=d2f40ace75685a436c78c7803f37e57a6329f196f9cb7dd362c685342f15ad07"
   },
   "hierarchical": "n=6 b=53249 sha256=6de7e6c9cfe349cde213fc72242e2adaf940695274bc3ca654660e52243ffe8c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "linters.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2139 sha256=9d89b9fe5e24ced51dff945993bb9afe8c4e11cf6c7e1d95f588f30280511bbe"
   },
   "limit": 10

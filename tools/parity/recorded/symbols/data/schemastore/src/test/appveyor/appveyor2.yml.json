@@ -1,12 +1,16 @@
 {
   "flat": "n=213 b=47603 sha256=b9cc445fc2c32589594cb3693f8fd10911a857b6bbe66e4b6abb299b05eb8059",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "appveyor2.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2131 sha256=05884cce3e523255dffca207f2cb2c83e897eaf56dc51b262051f924e35f1235"
   },
   "hierarchical": "n=34 b=59989 sha256=7a6f459c3b896bf2df22d1ce507805b3c2ed1d65a3b623509e52dd76cb490a3f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "appveyor2.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2189 sha256=b8a6c963af253fee6d38733e151a9dbe66147e2df5b2af1a402671dfe70b8b8c"
   },
   "limit": 10

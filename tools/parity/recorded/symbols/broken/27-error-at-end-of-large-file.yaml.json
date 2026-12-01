@@ -13574,7 +13574,9 @@
     }
   ],
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "27-error-at-end-of-large-file.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "containerName": "",
@@ -13760,7 +13762,9 @@
   },
   "hierarchical": "n=151 b=284358 sha256=69d7de81d6b4e5da9f285d035ffab2bef23ea1423a08277d39226ab5bbb771c1",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "27-error-at-end-of-large-file.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [],

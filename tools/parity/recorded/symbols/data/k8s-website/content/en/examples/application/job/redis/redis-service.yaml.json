@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2287 sha256=898675cb7687992602b8a737540585acb418bdb0247babd7bc5be5ae4b999c31",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-service.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2066 sha256=32ba1bcabc256f48f53d2a2bcdec9e09bd6903daa7c93a4c6078799432290a48"
   },
   "limit": 10

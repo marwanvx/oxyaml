@@ -1,12 +1,16 @@
 {
   "flat": "n=18 b=4006 sha256=8b0ed804cd4f08c077b053592ec91c1b07f6bb30e30821398456c4b175e024da",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "python.sqlc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2144 sha256=92352849900f4e20794206f4b98a66de58d8ed23e82398b0569f3d399b134af8"
   },
   "hierarchical": "n=3 b=4637 sha256=e20ec96c604f0f2ff73bc33476453feb253db0b2ec45dcb8502ff51bfb650005",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "python.sqlc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2077 sha256=027fc91f60b598525c08e2823715c6ae1da82bd0da688f83bb033f8d39b8fc0f"
   },
   "limit": 10

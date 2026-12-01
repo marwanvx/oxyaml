@@ -3,7 +3,9 @@
   "default": "n=12 b=793 sha256=f5a00882a7a40a335390164a5d43b6d74950b431ec68b837c3973d97180767a6",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-rs.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=69427553f4178644e312e337ae9aa8a2137a93500a4ea3224be7362501e7a1f9"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=6 b=392 sha256=3bb4b082f512184d4b2f73194e7d35fcf2278493a0c6cc72c869379d420e81bb",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "incorrect_step_mvnBuild.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=f1021be2ecd6ef7a4c76a93cac540fe53de5d4e9db93dce0ab3c35fc83b5622d"
   }
 }

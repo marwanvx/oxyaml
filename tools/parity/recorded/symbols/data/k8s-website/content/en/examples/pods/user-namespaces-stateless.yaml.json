@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2691 sha256=6dd851148aca8bfdc9839c8a393d421d8dc779df99e49c35664a6299dcc33e37",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "user-namespaces-stateless.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2079 sha256=c4d1b6e6009ca7cf36645a40ef406621c8d484367558347b78a8e778a44d31f2"
   },
   "limit": 10

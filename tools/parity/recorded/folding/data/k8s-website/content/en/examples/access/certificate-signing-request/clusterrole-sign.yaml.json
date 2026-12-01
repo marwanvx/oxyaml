@@ -3,7 +3,9 @@
   "default": "n=15 b=993 sha256=3dd00a048cfa397b71a301a30b18d3c5c86c49ae7d38ecd532440d0b6774478d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "clusterrole-sign.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=70df90c17e9393e4296302d2d6720c50fb772856d4a1a18ee106ddd86c69a51f"
   }
 }

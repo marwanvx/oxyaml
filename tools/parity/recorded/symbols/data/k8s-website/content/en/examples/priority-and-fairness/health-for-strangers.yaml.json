@@ -1,12 +1,16 @@
 {
   "flat": "n=16 b=4142 sha256=5797d8c02e63e7b7393a7b2acdd56f2283cd221c69621dc133efc70f469f696e",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "health-for-strangers.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2536 sha256=13dfedec808543857b16ce8c81f4333bffed07ff9a1671a114f3f87c18ac0980"
   },
   "hierarchical": "n=4 b=4844 sha256=b844c32b3e3e1c030357b69c61154be374b5485981187e38dccb90fbab28c3d6",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "health-for-strangers.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2150 sha256=5d05f947fd7b4f3124768733bceb9998b628ef41c9b341401f11a201dde3a969"
   },
   "limit": 10

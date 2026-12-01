@@ -1,12 +1,16 @@
 {
   "flat": "n=50 b=13235 sha256=5d2efac9ebebca0fb4eff1e82c59a85a5ad625a726fcc453f045c10e8f3e07e2",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "fluentd-daemonset-update.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2426 sha256=4088da2406273c82eaa6010995cd6bcaa5f65d6e494db1adcc78fd5e0ba77ce6"
   },
   "hierarchical": "n=4 b=12404 sha256=71729648b4d3e3b26f3cbcbee801905469d736bf24c8b93a25ebbf7abd0818c0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "fluentd-daemonset-update.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2113 sha256=73d3bc4521e84e84710cdfe79aa4baa812d9807173c821034305ccc66478e80e"
   },
   "limit": 10

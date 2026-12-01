@@ -1,12 +1,16 @@
 {
   "flat": "n=50 b=12070 sha256=e6269f607910f348ec1cbf0621edc8917915229d1536ec246d2b2dab6923903c",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ccm-example.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=25 b=5766 sha256=047edbd387b2a6f651f627a9ab2882bead17e5f2911c2f1dfc7f64e3fcf8cb6f"
   },
   "hierarchical": "n=12 b=13629 sha256=252e1be3cf5f4fe83f0057a492b352f1fb2a4202bb286953f0ae21946eaaac06",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ccm-example.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=12 b=5512 sha256=0807180e632d18250eda72a8d080d878511884e972f82dc8e60ac1408c4cfc20"
   },
   "limit": 10

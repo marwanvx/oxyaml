@@ -3,7 +3,9 @@
   "default": "n=17 b=1145 sha256=4652f77cc47efd829e6ad4d2af926a46ca5bf7852ef19a9697927558593ab2d0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "device_name.map.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=39cd547fb989026875a043ff59201d47c4ce5f949e739520aa0a775b6f69159f"
   }
 }

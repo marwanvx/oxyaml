@@ -3,7 +3,9 @@
   "default": "n=10 b=663 sha256=f65d42b542372b5cdad324f39c3f86e940c20836d2dc62d35e15992e30154541",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-configmap-volume.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=9f764919d6cea47c56300cc7db6a2754310f1a706d655aab00dd007e764c15b5"
   }
 }

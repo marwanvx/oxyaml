@@ -1,12 +1,16 @@
 {
   "flat": "n=105 b=26921 sha256=8730afaac46cd86c0e12ec2615f59e63ce7bccd22800fa038c3d9af9fc3317b8",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cloud-node-controller-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=40 b=10300 sha256=e450e62ed112234bbb06869f8a0da32c90d5c6d841874e43444bf4fc7a467c45"
   },
   "hierarchical": "n=16 b=47976 sha256=0dcacdd13edb09cc154772533ff70d16f7334bea651d94246e247ef804e1ddc5",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cloud-node-controller-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=16 b=8733 sha256=d958efa26a47ffde74bf00f7941ab29ed36df7e54452f2961827a948e285ed01"
   },
   "limit": 10

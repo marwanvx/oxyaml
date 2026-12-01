@@ -3,7 +3,9 @@
   "default": "n=6 b=396 sha256=a94854300dffdbb296f2a99f1c02d9b75d1137840900b6b820c874b7ff01f339",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "collection-filter-missing-value.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=7e17c1e81a2fc289d4ed3d52bf262d1791aefa1a32634fef73fe21b152eca348"
   }
 }

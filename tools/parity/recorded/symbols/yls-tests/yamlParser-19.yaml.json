@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=389195 sha256=9eb4725a311ec96d3fb7d55b2d52976f98440c6d59c7a5c46416f13a47e6cbf0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "yamlParser-19.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [],

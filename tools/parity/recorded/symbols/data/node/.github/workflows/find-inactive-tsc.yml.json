@@ -1,12 +1,16 @@
 {
   "flat": "n=44 b=9909 sha256=28a18ec4275122083d5d6d7001b0b8cebf1a6e1eeaa79b6e62e7bede2dc50fbf",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "find-inactive-tsc.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2127 sha256=d89fb9992aeec52055855dad6f376f14a2e9b66ed0cedd5155415b60e19f06f1"
   },
   "hierarchical": "n=5 b=11514 sha256=523259a767bf3bd7c6e4d671d760d669e0086715afce18c27e90d9caf4c47308",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "find-inactive-tsc.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2119 sha256=a33ab9032ff1001d437f391cfa85852e4910933ba8ee99cca171e572e47c5ad3"
   },
   "limit": 10

@@ -470,7 +470,9 @@
     }
   ],
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "projected-podcertificate.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "containerName": "",
@@ -1487,7 +1489,9 @@
     }
   ],
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "projected-podcertificate.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [],

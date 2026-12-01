@@ -1,12 +1,16 @@
 {
   "flat": "n=29 b=8174 sha256=5ec6f5562018c7ad8466b4c8f717cc97d1970a0599ecab3fcb6f9fcba726d855",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "deployment-with-immutable-configmap-as-volume.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2655 sha256=e07f09a2cacb09037d6690b98050cd283f3110c4db99e41e6b3221e66c26052f"
   },
   "hierarchical": "n=4 b=7744 sha256=4ff2ab3b9e0c344b61815015c79a73a964c9d9928f0a80e97cda0fabe7b925a4",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "deployment-with-immutable-configmap-as-volume.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2156 sha256=4a9c529f341ad6ab12cdf45d068c49e2273d5f9cea802248ff980d13e099de5e"
   },
   "limit": 10

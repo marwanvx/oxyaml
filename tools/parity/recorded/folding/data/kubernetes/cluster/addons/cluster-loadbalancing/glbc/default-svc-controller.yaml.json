@@ -3,7 +3,9 @@
   "default": "n=20 b=1341 sha256=83b8d7d1dfcf4b89a6d38f24bb440096a5f5b79b0be646e85799547b0ef89956",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "default-svc-controller.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=ce6ae6495a9c15a8c67efa1e4e05694dcaeb4816ec7641b6576504315fa0be9d"
   }
 }

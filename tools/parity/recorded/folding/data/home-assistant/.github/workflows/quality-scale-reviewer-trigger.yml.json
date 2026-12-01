@@ -3,7 +3,9 @@
   "default": "n=13 b=872 sha256=ae7e8518010708ac31f47cf6f6bb2db529bb7d9d6eed87f696be47bd7cd1b316",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "quality-scale-reviewer-trigger.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=3addfd0a49c18984a5f94698c071309a40349106667204f0dee5d76a403bc3a0"
   }
 }

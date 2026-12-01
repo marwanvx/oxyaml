@@ -1,12 +1,16 @@
 {
   "flat": "n=20 b=4905 sha256=0bf8e4ff8c5487f4fcbe17269517b9d1bd0c9b48a5db8688dff450afdc8e0ad5",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "prometheus.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2395 sha256=8dc0e7bd7b51eff50aaa017a44a23185056b61bff66ab976b6a605fff4829a97"
   },
   "hierarchical": "n=3 b=5351 sha256=d947030b4d2e39e2242b1b3bb0956d5bb193d2cee5ec7adb5ca59b7c29e3af62",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "prometheus.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2122 sha256=f26a2e7f2a0cd22f0a40edd8fec7feea71b4bc10b37633fccfe952663a0cd0f5"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=1595 b=112473 sha256=2c2bfd1a12505ddcf7ac5b2584e91c8b396e9432733ea69915a1b6095d643f29",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "openapi.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=74b9c3e9238a43e417e437d88946b745849ca63b7c72dc8fcdf0c17b6f479ffc"
   }
 }

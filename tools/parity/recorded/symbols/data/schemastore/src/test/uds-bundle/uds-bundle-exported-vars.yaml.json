@@ -1,12 +1,16 @@
 {
   "flat": "n=41 b=10613 sha256=bad01536b96518379351d417d6fb609f13ed5ba70155ecb443a72fd41740110d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "uds-bundle-exported-vars.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2323 sha256=0a149bb805c040a08f7917463ea603b4689f2d007a70254a28a7821952719c33"
   },
   "hierarchical": "n=3 b=11688 sha256=6168b3ff071c40445fd87b2f8712926142e289c67bd59e775d36ccf0ce53effe",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "uds-bundle-exported-vars.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2201 sha256=76ed00ef6400e71be7f7f477212c9c67b68070a6c0676612ec6d4716bd025820"
   },
   "limit": 10

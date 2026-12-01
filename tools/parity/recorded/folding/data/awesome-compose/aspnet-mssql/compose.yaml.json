@@ -3,7 +3,9 @@
   "default": "n=7 b=463 sha256=6c4170b979c2d2e5c15dcb1803ad0ba1bbf2d8c840670bb85fde6e9157bf4855",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "compose.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=8ef84e0154e32d1bb03b9be93685a7a61f7e1cbab50290563cb89dac50cb1f98"
   }
 }

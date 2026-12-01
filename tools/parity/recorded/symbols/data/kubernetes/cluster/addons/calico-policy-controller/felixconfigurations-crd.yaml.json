@@ -1,12 +1,16 @@
 {
   "flat": "n=327 b=105788 sha256=09e7630eb1d9858ae34b98f68d272262ea25c6279da9fa749313ff6775ac535a",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "felixconfigurations-crd.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2465 sha256=f96c7acabf33e5f9a8177a4a3f0d04396c632f6580bfac18a4c23b5880f4db4e"
   },
   "hierarchical": "n=5 b=91836 sha256=47ff784b479b7f2b394be6f4207f8a2c676f8018eb9ddcbd2a57e5348cd200c1",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "felixconfigurations-crd.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2178 sha256=76cd9c6eb7816e4b5175bf069ab9b878a296814afbc22bda18912845a0a9e255"
   },
   "limit": 10

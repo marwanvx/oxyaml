@@ -3,7 +3,9 @@
   "default": "n=18 b=1201 sha256=987ae817ae29d9f16484e8e97f111b2b5dda7b57b0431becc3bc5283c063e32f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "two-files-counter-pod-streaming-sidecar.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=6c6715a006f52ead1de3fa6c8474341bddcabda57cc6d677e5dbc20615ee2384"
   }
 }

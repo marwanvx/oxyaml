@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=3432 sha256=d3ad1fcd55501116abc1241e5c6dbdc0af21e73dde7e86449d636f3eed131364",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "workflow-job-requires.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2007 sha256=e3089a4791d4171f700f2433269216d96c01fc9497a5b50fda3772203dc531b8"
   },
   "limit": 10

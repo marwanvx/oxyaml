@@ -1,12 +1,16 @@
 {
   "flat": "n=17 b=4254 sha256=25ce3ac3c081b26db4bfeb29915a8b78583cd0d64612687ce4823a3e56b8a78e",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "quota-pod-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2422 sha256=8276741159385ad1e893285a5d3d6fff4120097102b3ad2c3e092e5727e6a825"
   },
   "hierarchical": "n=4 b=3794 sha256=549414c27b965032f851a2718acd6de2703fc1d55f76c1910b04a834fb5d75ec",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "quota-pod-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2090 sha256=621a7f51d35c0003417bc2f4203b22c161206bc679213d076ebad6dd3eb0ebf2"
   },
   "limit": 10

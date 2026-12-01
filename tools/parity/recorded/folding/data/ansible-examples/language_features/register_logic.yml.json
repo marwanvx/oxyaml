@@ -3,7 +3,9 @@
   "default": "n=8 b=535 sha256=715ba3fd233e0e774329ca933b79053ce8ba0081d4c3f818207df8ade6e8339e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "register_logic.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=eecd8895d65449cf971bc9fcf2003307ea02045345b41840b4f53f3806b42c73"
   }
 }

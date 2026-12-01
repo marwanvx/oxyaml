@@ -3,7 +3,9 @@
   "default": "n=17 b=1137 sha256=c17dbb38fc62effcca5229165c33b3ceb25cd22f3b3f91361199f02e66dff347",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-level-resource-managers-empty-shared-pool.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=d14097a664a9975cdf1a1bf660b4b5e28085cea0bd9213a05cfbfd6a800067df"
   }
 }

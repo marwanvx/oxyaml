@@ -1,12 +1,16 @@
 {
   "flat": "n=281 b=72087 sha256=d17c5954a07e1906ccbe5756c3fedbe32e7b0efe86318954ae4f9c1e5d8e626b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "Microsoft.clang-format.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2492 sha256=999c944c446978614b6034f1905b8e880d1b559f50f8eae9b0d8b61afb1cf8dd"
   },
   "hierarchical": "n=166 b=69522 sha256=a99df3cdc4d2b22ccdf5afbeaf1142e911e1f0cae7e30dd595b5b0a5e95ec5b8",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "Microsoft.clang-format.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2273 sha256=c5dc817f11569becf28a6c004ae5ac13a8d8fbf00aa5db0070ef250ead42897a"
   },
   "limit": 10

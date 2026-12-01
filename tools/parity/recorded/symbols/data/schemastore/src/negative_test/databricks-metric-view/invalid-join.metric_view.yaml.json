@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2352 sha256=a75f1a3d3062a4331a6f97e2b88ccd3030b08c44ff4e0a4e22d055c597ac92bd",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "invalid-join.metric_view.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2134 sha256=025055a9aa1f5c0c8fb52fc4d91db4258836528b27f6bfdad4d46046af647df8"
   },
   "limit": 10

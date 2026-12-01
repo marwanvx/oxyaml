@@ -3,7 +3,9 @@
   "default": "n=20 b=1339 sha256=efb3f8615a1ed7967797f17157fed1dc800b1a3434bc9f6849242a065223b4db",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-with-pod-affinity.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=6469b070855082218e998f1db7d64c7f1d7a01bc941651f082712e045214c27e"
   }
 }

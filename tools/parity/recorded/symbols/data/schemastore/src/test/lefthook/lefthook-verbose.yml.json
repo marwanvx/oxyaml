@@ -1,12 +1,16 @@
 {
   "flat": "n=20 b=4730 sha256=e847418b081df3783fd4904bb5a772c9fea7e39f48449f7c790f916fb14a0a5f",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "lefthook-verbose.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2299 sha256=e1a7bdb8f36333961fb53ee39e95d5a5d6b48296271bb100f0698cfb5188e2c4"
   },
   "hierarchical": "n=2 b=4889 sha256=240c02fc4708fa4b7fab3423e2a80ac0b36d31a8e5e8a3a05bae8fe1e0884dbb",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "lefthook-verbose.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2075 sha256=b73adaece18b1aa6ef59cd5b4712d23c09bae2c8a03fed9d6b4a1c4ed631813e"
   },
   "limit": 10

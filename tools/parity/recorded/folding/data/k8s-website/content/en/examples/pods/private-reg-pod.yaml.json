@@ -3,7 +3,9 @@
   "default": "n=6 b=391 sha256=202887c979b5737d349a3fc2e7ab984899b044a2adcdd294f06ae1d7495c56a1",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "private-reg-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=a0f125e29897d44673bdd8aae9abcd116ec46ab8d108dc99fa9b8a33a4a62117"
   }
 }

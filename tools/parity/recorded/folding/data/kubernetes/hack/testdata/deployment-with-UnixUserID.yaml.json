@@ -3,7 +3,9 @@
   "default": "n=12 b=798 sha256=a85b52c919af19dca91148caa57ee03d58e9f6a0e31cefa886937fa99df9d543",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "deployment-with-UnixUserID.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=cbf1136825f0fd4e1e03580ae9ec6f6af454ea505cf0e5f91a0ab81705b9c9c8"
   }
 }

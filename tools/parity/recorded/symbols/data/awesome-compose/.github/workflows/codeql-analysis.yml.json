@@ -1,12 +1,16 @@
 {
   "flat": "n=23 b=5331 sha256=3c1ce98caaaecf65210a100b13736ca844e0b0e5f6d76ccb9eda8ea2ecda6174",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "codeql-analysis.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2230 sha256=ae191378beafe66656eebcf76e3955c02fda53a4d1c9058342e31d36e75ce065"
   },
   "hierarchical": "n=3 b=6765 sha256=d6573dc20cb052414ee8b1f944c1a864f677ceebb0dd9a5faa5792b3de8f57af",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "codeql-analysis.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2054 sha256=fc0284cc4eb0a4db6be569e038c277bb6991e095c9a7cace84d4cd27586fc6dc"
   },
   "limit": 10

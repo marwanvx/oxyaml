@@ -3,7 +3,9 @@
   "default": "n=12 b=795 sha256=e887894efdec56b1b96474844693214d31c34863052a5896d834432fe34943fa",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      ".sourcery-docs.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=c38dfe3ae9f4854e913062fa7692ae9a69428a8c1a9ddf512e75e8a2eab09eb1"
   }
 }

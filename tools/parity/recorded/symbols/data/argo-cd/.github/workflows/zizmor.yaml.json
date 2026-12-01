@@ -1,12 +1,16 @@
 {
   "flat": "n=26 b=5633 sha256=560c6dfa4803b2e14b9cbc8f2e11677fac2110265214c3b2ffd6e62266d1c463",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "zizmor.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2060 sha256=188f086a929778a81e1565a3ce5bc3eb483d5ef6a7d1ec76b77d05b08e7c31d0"
   },
   "hierarchical": "n=4 b=6519 sha256=586a1c13ecc7219b446ecf8bd1ee673459c1126c843276ade10db15ab51d4435",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "zizmor.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2080 sha256=06213eea301a9d2da85f0f3585df015bec71b082439787084aba05e785cdebe5"
   },
   "limit": 10

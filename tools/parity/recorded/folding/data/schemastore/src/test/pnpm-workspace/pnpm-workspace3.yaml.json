@@ -3,7 +3,9 @@
   "default": "n=9 b=599 sha256=4fa8a5c3c626d3c9068cfff5e2d6b2160fa02a51c23aab63ecd2ea3d014b394a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pnpm-workspace3.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=a08a0fbd8f61eafb855e66b04b649eac6435873a9ee769c5a39b79a552396426"
   }
 }

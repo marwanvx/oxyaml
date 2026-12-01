@@ -3,7 +3,9 @@
   "default": "n=58 b=3919 sha256=70b8d1b302b6e7d66263ce522b54b576b370dae4f88b4f4ce4dce533fbe1fcaf",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "metadata-agent.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=d7cabd2f2651974142cb0c727e38eb7d3fed30d273d954f3fd1a540f17d1d7c3"
   }
 }

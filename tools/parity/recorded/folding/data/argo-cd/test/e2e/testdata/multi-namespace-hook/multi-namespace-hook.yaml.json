@@ -3,7 +3,9 @@
   "default": "n=30 b=2006 sha256=80ec85cb55e2621eb7798b8df403dbd9323f30d8344a157befc7fe24fdee5c23",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-namespace-hook.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=68183fe3f5ba1722334a03a47c4e64aecec024cf78f77350071a2e7762f3f65e"
   }
 }

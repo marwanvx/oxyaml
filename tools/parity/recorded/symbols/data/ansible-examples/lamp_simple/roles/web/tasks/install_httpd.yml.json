@@ -1,12 +1,16 @@
 {
   "flat": "n=25 b=5817 sha256=708dc160ce0d2690e278d15ee1a507b1ebe515291ea3449a0928c9142e620b9a",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "install_httpd.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2278 sha256=01659409877e19d2fe178dad79421389457a708f158ab945042cb719c023e67e"
   },
   "hierarchical": "n=4 b=7624 sha256=7d442840c12b8485479e5ec6b2e4954f2a08072f45f2dcbebb76f3aedc5e69f2",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "install_httpd.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2102 sha256=6cadd44731a09c874c88f7ae09fe1ed7e8af0f37e07deef957b0134889178635"
   },
   "limit": 10

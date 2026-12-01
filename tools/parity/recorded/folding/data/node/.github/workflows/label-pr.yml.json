@@ -3,7 +3,9 @@
   "default": "n=9 b=595 sha256=971af298ef323e53001e8bf74b20c0506fb01d1c7d51b759c07759e1a4bbb592",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "label-pr.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=1e6f96a2c657e0c1175c2f54a7da59f8b5a89e618af1eb74f02d2fa8044dff28"
   }
 }

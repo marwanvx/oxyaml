@@ -3,7 +3,9 @@
   "default": "n=6 b=402 sha256=07a13550cd7025d936d51522707d8b7aca7306be884f3006b4d7fcc3eff631c0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "drupal-links-menu.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=47f46f3362c51b6c875cc3ddf0575d2b4e031d612b232d9b0167202ab80e7b28"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=9 b=591 sha256=f8ec2734fa92470eb5cae63053f42d3337391f37c7ceaf7d9a243bdba86c891d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "shirt-resources.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=d1a64dcf749f5fc4bffc8588c777e347b887e41bc76bd88c8162ef415cd9a3c2"
   }
 }

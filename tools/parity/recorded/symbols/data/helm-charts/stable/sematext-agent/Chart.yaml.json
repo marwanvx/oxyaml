@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=9 b=3285 sha256=a553dae85c8d6813b1857c5527a9b30bf31438ffc9096e667ff28e428af99613",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "Chart.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=9 b=2299 sha256=624f95a9b27140af443d3c6233164f383d1cc0614ab04e4337c9ac3ade298d4c"
   },
   "limit": 10

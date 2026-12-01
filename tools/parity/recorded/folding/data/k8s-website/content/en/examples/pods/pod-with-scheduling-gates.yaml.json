@@ -3,7 +3,9 @@
   "default": "n=7 b=459 sha256=bc6e3694b5c492752b6cc3f7f04511b57b1acde76d42e15dd983c040bed9d60d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-with-scheduling-gates.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=bf605a2dcbd0a3e4c13b5c3732de2565a1a9a8e5e8996ebd002744c2bf25029a"
   }
 }

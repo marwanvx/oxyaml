@@ -3,7 +3,9 @@
   "default": "n=34 b=2301 sha256=9354b9fbcf3fa91926e1de9a780fcadba3b1a7c64bf16633161ee91f338d83f3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "blood_pressure.map.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=f8d4a8223a4f1195146afc70e8eb36428065396a4bc64c121523f2705b34b41a"
   }
 }

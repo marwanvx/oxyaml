@@ -3,7 +3,9 @@
   "default": "n=6 b=398 sha256=b1fb3e32fee28b5cad7869e09505e8a969301a48bd7e2d3959a957c76dbba006",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "typha-service.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=fc9f8ba37c735b40af4ed17d068ab9d39b5cadd28cdbb9f6131fc04a20236796"
   }
 }

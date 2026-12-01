@@ -3,7 +3,9 @@
   "default": "n=9 b=603 sha256=b7cf9a0cf6ac1d37dc759709902dd692380a107109030505578dcbb0836d6fb9",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "prompts.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=4e762495f37936a9eb8fce08856bfa1dd04f60a91f594abeff56cdd7eee0d97d"
   }
 }

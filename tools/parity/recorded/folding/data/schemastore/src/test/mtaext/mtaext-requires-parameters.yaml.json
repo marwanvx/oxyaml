@@ -3,7 +3,9 @@
   "default": "n=10 b=671 sha256=8826ff284813121e036540f301df467227739b37ca93c242ddfee1f87f51db3d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "mtaext-requires-parameters.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=4fe637e5a0fa99588d6eef0a1af1c83f27ceef438545e58b93275441ce8163cd"
   }
 }

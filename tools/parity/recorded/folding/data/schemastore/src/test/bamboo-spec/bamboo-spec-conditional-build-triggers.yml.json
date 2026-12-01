@@ -3,7 +3,9 @@
   "default": "n=6 b=393 sha256=ef8e689204723b29bd17c272f9c0510f89242128b71551946a6461a6b3b7f8af",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bamboo-spec-conditional-build-triggers.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=db49363d8ab3c5f5a41b2ad96320e1f1c0005f7f3c704ab920f79fc4c42edf8c"
   }
 }

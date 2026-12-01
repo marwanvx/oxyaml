@@ -1,12 +1,16 @@
 {
   "flat": "n=12 b=2898 sha256=b989148cdea362e2058371e13d3e12bc8976522c8e33923933eed5bccfc27656",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "fluentd-gcp-configmap.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2386 sha256=a00e0420f2439e7592263f5fbf4220dcd2da86cc8d49d389da03cc068695aa2e"
   },
   "hierarchical": "n=4 b=19530 sha256=b98271505bd60d042fa16a1d29fa890f5d559629a93b3bb89fccec9634d1d8e3",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "fluentd-gcp-configmap.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=19070 sha256=895462f55be6d7d40ebdc6a38b2229dced39735026014633d63e9567e85e3b85"
   },
   "limit": 10

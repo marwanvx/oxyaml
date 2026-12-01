@@ -1,12 +1,16 @@
 {
   "flat": "n=13 b=3217 sha256=50a37340d1e92eeccb3e888b99feb88e1b4519c81d0a342600b1d88ee64bbc3b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pvl-controller-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2474 sha256=5cdd452b2878584416e112e5d9897467d765ad71ad812ce8625b93f0d43606f4"
   },
   "hierarchical": "n=4 b=5145 sha256=5328a377ebc9059ee56c73fb3d7e5766d49fadbcde7c0420efe37d1e9151f732",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pvl-controller-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2144 sha256=78ae4b0bed71bfec3ce1ae96d3a5528af040315b0ecaf0af6111e2d9f07b2ca8"
   },
   "limit": 10

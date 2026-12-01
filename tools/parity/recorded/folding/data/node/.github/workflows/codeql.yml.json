@@ -3,7 +3,9 @@
   "default": "n=18 b=1198 sha256=582345aae565d6fae39c2a8f2a831afbce3bd9d3dc9d3e656d40b6a2cdd9c965",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "codeql.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=614271c776e2c3725a87c9b9f3c93382406a78104f486ce6e3eb6fb4b12bfd67"
   }
 }

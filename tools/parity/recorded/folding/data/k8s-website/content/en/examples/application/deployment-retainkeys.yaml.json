@@ -3,7 +3,9 @@
   "default": "n=12 b=796 sha256=a60e88b844d49bc41e0cbab0c0b2ed1ca6b3e990d692be12e138614fc2ca3935",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "deployment-retainkeys.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=0aa7b5920a14873793f119c250de169d282be2b2a0548b14df2026bc781ff8e2"
   }
 }

@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=3 b=3474 sha256=5d1faffb8d9f5b2671729a4dedc9673e9bfa46543adf8574ea0693638ad880e8",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      ".sourcery-init.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2021 sha256=ed3b4131dafcbdd20d702047768a0d39929ff0d8b113fa47459496dd520adad9"
   },
   "limit": 10

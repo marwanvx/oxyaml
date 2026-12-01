@@ -3,7 +3,9 @@
   "default": "n=68 b=4674 sha256=fed769984e97e460512786a6d285de8c12f1e13820c5cf334c88e3883987520c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "nodelocaldns.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=89726e8ace36e849fa81615ef102c5c82f718f302e937488f3892fa5f95390b3"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=15 b=3507 sha256=9db5577b8ebb484226510de4cd8585cebd4dfe31355a0edb5bab1b4b5dbd719c",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-redis-rolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2275 sha256=8a4ec14fa8c07ed0fc736ca35b045548ebdfe32a885cba426a4ac6df90829e5a"
   },
   "hierarchical": "n=5 b=3546 sha256=029aff949fd5233331e9c74e8d3fa179bb27212b10a2d0b9750f64267ec5b4e0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-redis-rolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2178 sha256=57f33586bd8584105c47dd1129e3890b961a4728503e4f9f2eae4e4c025825aa"
   },
   "limit": 10

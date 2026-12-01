@@ -3,7 +3,9 @@
   "default": "n=18 b=1200 sha256=4dc9310ceba24017633ce933edfefca91a130c15fd19ff7dcc6da4eb91c3a193",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rollingupdate-statefulset-rv2.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=2acf2a833cd4a4dfa5ef40579d58185d333982af26cd372738b20bd28d22eef4"
   }
 }

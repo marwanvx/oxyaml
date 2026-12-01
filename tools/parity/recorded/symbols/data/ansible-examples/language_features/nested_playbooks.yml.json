@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2389 sha256=0a99dc08f37c0720b0006fd53b93eca6e37ffe3f579ae259983f3f109060a06f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "nested_playbooks.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2160 sha256=2cd6264eb55051fd8620fca1038df32907a523380302a244eb3e87a1f3e0898b"
   },
   "limit": 10

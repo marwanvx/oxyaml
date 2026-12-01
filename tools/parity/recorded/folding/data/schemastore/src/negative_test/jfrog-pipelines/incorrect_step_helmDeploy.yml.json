@@ -3,7 +3,9 @@
   "default": "n=7 b=463 sha256=8421b85a25d0aa354c457b920076957d1d40ba2fa5fea13afa0dcac34b97f8d8",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "incorrect_step_helmDeploy.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=f90bba6136d1d06db559d3864b171ca25f0362853315ce5cc01ea55a7e7dc09d"
   }
 }

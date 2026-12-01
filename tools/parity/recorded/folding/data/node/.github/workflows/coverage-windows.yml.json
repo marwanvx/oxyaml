@@ -3,7 +3,9 @@
   "default": "n=29 b=1951 sha256=c83b572c2984a000aade92747c6bb576eb6afc7d382dabab1e60e848e2df2d71",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "coverage-windows.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=51a9e1efdd582578f297aea7748fe09fc51ce27ee497358b4baab30d9aaa3450"
   }
 }

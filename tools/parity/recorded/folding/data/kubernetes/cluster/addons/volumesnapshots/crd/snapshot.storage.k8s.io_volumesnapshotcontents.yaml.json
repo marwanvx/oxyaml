@@ -3,7 +3,9 @@
   "default": "n=156 b=10815 sha256=6a5d6ed49b2bed526e60298230982d324f95fd582bf7ee327cf85e98eb13ec3b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "snapshot.storage.k8s.io_volumesnapshotcontents.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=fd36a8e27fba18e8e67afe8c3f89bdca919d9ab35291e3433a21c2ba2361aff0"
   }
 }

@@ -416,7 +416,9 @@
     }
   ],
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "yamlValidation-5.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": [
       {
         "children": [],

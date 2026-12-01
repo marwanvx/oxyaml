@@ -3,7 +3,9 @@
   "default": "n=6 b=397 sha256=865d9602880e3fca50111f22308cdda0803e6f5ad3d7a2fad30e544a7efcb835",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-master-service.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=cd0a16c44ef966708dcc2a071697c7b3e279e0248e6fc7e89b8bf330d611c44d"
   }
 }

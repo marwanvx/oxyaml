@@ -3,7 +3,9 @@
   "default": "n=9 b=608 sha256=3c1239cbbb97a8daf728ed273e4ee2c640950ddfd64c39cc2c2c3aa5a60bf45e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "ansible_pull.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=338 sha256=5cdc47687260045049cfde2eeeee76ed76ed12df721e10302a5a104292bb77b2"
   }
 }

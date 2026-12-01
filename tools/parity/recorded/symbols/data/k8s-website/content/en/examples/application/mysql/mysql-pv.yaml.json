@@ -1,12 +1,16 @@
 {
   "flat": "n=23 b=5420 sha256=05182c977e5faf7566f72bea9dd112d3dc0439f96e4870f0d76864d589a59b19",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "mysql-pv.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=20 b=4696 sha256=ac760df4f1f0db67f969eb74272de65c19ceacfdd463e5b5197170dd7299a3d3"
   },
   "hierarchical": "n=8 b=5321 sha256=0e0522c20d60d94a82cc4563625961618f6165136cc4a3849841eeb3678166f1",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "mysql-pv.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=8 b=4248 sha256=8f91b91a3812b135078c8e20e48de860489a28d4d9388a5c0f605f7d25d172c2"
   },
   "limit": 10

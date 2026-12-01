@@ -1,12 +1,16 @@
 {
   "flat": "n=14 b=3961 sha256=d5332c10c7e93c1d28d315080a713176a76e6ce37add8d20548aab57bbfa2ceb",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "full-wrong-additional-root.silkit-registry.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2815 sha256=6236f605c47b7c01c48f8da48f2dfed3fa47982681f656dae438f18f00cdbbdd"
   },
   "hierarchical": "n=5 b=3719 sha256=0796adcf4e20b679b326d518701b27b05742cde70fe6707bcd22efae32cbe728",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "full-wrong-additional-root.silkit-registry.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2186 sha256=0137c8dca3b043bb6f1b05599be009b742155c65f42d3b6c4a82ab35a2b37bbb"
   },
   "limit": 10

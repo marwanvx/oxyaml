@@ -3,7 +3,9 @@
   "default": "n=11 b=730 sha256=f62e1458b34b2b8e96ebcd277f1736a0921125863d578f41959d5e2fecbd2919",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "workflow-job-override.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=663f44df57a2bf4ea5773e0855fd9609be36d8fbecc2c12bb63e6969496bcb77"
   }
 }

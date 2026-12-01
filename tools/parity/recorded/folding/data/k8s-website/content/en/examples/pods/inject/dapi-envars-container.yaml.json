@@ -3,7 +3,9 @@
   "default": "n=22 b=1479 sha256=f10ce263aba57003dd9dc6b761cfc84dbcef68289c64b1176a97c3a79b0e9bd2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "dapi-envars-container.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=610b89e890a5f1bde5c9de1588d7349f69706d3a339cf036a95fa50bc6e1588d"
   }
 }

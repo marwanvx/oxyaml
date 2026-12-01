@@ -3,7 +3,9 @@
   "default": "n=7 b=463 sha256=73f10d3c443f4f007bfc66bc879f06f1fd19ecd8de3739ff5ae718b7795d1d86",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "quota-mem-cpu-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=134b21519fe496b40c1eb17ca729ee7146301d13945e2b77fbde0eed1183b752"
   }
 }

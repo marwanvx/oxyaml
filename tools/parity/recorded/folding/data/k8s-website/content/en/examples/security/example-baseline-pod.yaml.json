@@ -3,7 +3,9 @@
   "default": "n=6 b=392 sha256=ee4b360ab0760ca08e5d9aa735e7f7c5b0aa5e482d73f13d979e2d2bdb547b7e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "example-baseline-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=0881e97a8666b8e712ae9b367a72adc13a0e070e26be192c24d03bb6c6d80e99"
   }
 }

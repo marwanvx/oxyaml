@@ -3,7 +3,9 @@
   "default": "n=12 b=805 sha256=94498fd8e5c02c64a7e3a1090c4f030e846a4ffabd9ffc7bc875d19feafd9d28",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "party_relationship.map.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=0e896258c84abdab9d5ef6a9a312fe95505470b08d17b43a277f1fe0bb009c86"
   }
 }

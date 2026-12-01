@@ -3,7 +3,9 @@
   "default": "n=10 b=666 sha256=0bdedcba73aefbc9baa9fadfd9646a54c9461daac36e46a728ccd1bb5edf2891",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "loki.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=d34d33a7396b2677e47c7f0e3a6f1f71f4dc90d2a48e2326021921be0962fe07"
   }
 }

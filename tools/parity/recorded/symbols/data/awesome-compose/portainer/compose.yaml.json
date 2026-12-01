@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2762 sha256=f0318647b2f14446c4d1c50ad846ce38ebf7c85d78434402e655efee423795b4",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "compose.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2176 sha256=f93d203351e93b60094df45e930ebe787d625c1aa77de0d65240362fc40cf066"
   },
   "limit": 10

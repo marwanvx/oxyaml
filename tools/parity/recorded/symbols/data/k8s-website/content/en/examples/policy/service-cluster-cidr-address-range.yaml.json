@@ -1,12 +1,16 @@
 {
   "flat": "n=31 b=8040 sha256=15a3f341fe52d5bcdaa67c81a64b564434a522efa64011801931c3696aa69d4d",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "service-cluster-cidr-address-range.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=19 b=4780 sha256=c533039d28c11dfc5bb9d392990c6911b576ccc2dd0705cfdb8b1b79b87a6d34"
   },
   "hierarchical": "n=8 b=9940 sha256=b18e7a5a22f5618082fc99f943144b207d0ff83b62e0520e329b837db54b877a",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "service-cluster-cidr-address-range.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=8 b=4683 sha256=8f1e666040ae5d6212e1d6b47039a28624f5ea9f87c03f8a43a96ff9137a6989"
   },
   "limit": 10

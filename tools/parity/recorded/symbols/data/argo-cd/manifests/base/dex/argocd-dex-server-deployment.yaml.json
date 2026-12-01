@@ -1,12 +1,16 @@
 {
   "flat": "n=119 b=32203 sha256=df4aa1c1f1fa5dd199d0000b6e23ccc2187c59cf1c8b217177129fbeec39fc25",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-dex-server-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2345 sha256=e8827c037547e7e175fe96167a5eaee7b4e847d8df1f576adb99eb6e722d4f7b"
   },
   "hierarchical": "n=4 b=32733 sha256=7b519edb8632c548044837ded25d1df6aa41fc38acec3b430e06e99a2bccb049",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-dex-server-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2162 sha256=37f2ff5e48d361444fe9cac159c51868ebd34d315f3b8871d3650549d540718a"
   },
   "limit": 10

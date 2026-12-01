@@ -1,12 +1,16 @@
 {
   "flat": "n=20 b=5085 sha256=6aa4039bb142db8de15e5f69c54ecb0d70d033d798fb3dea15a157bb5f56aec4",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-configmap-volume-specific-key.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2459 sha256=433c3e419b872e6c10464c72764967c7a87ff23f9fd649f3dddd5685af60495e"
   },
   "hierarchical": "n=4 b=5711 sha256=c2ec7157fda661ce17593031a9b14a2f2fc0ba3abadca27ffcdebea4e374a5f9",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-configmap-volume-specific-key.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2078 sha256=b0d4235562da7435bdaf59abae543c751ffccfa0b7b7fc58f1d9f6e749398462"
   },
   "limit": 10

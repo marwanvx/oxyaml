@@ -1,12 +1,16 @@
 {
   "flat": "n=35 b=8157 sha256=f3eb50b358e137545d471f42de1a0e8daaf0067236a6ea9078c9419960f4496b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "find-inactive-collaborators.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2227 sha256=346218d0f57ac4c3a34d0da0b3690d4200d8661e760124890be339f815500d00"
   },
   "hierarchical": "n=5 b=9356 sha256=23f28d44ecd1f2021967d69780be8a989fc28d01b9f0ff2b9b45b641ad305f8f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "find-inactive-collaborators.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2114 sha256=5362883124810c9e64ff6f5ea8a25bdb3907e39488c783c1564721c58b8ec8b3"
   },
   "limit": 10

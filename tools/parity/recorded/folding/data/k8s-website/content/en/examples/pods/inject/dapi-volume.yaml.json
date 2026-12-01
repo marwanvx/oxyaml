@@ -3,7 +3,9 @@
   "default": "n=18 b=1208 sha256=58521fd7e1541b0ec666aa3d85d94bb8a3132df791636bc3fce9bdbdf0475600",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "dapi-volume.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=332 sha256=625e5b310405db167e9043ad350e5a7745cf039ba5cbd5bb303bc54603605876"
   }
 }

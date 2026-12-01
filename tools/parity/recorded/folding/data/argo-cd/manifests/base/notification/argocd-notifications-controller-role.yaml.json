@@ -3,7 +3,9 @@
   "default": "n=21 b=1389 sha256=215502e70e85d1e644985c8acb62212e58052a0f2e336f302635cb4e23245e32",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-notifications-controller-role.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=e8d40f3bcaf329bb9c335f8b3ad7bb340ca07af2e1fd5a399f799b9c6f5f5db6"
   }
 }

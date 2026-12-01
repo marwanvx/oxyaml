@@ -3,7 +3,9 @@
   "default": "n=21 b=1406 sha256=9cdd88a100eca5002bb5fa86960b7f0ff40ee95843cfc1383b2b1be6a68f0b2c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "renovate.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=106ab30034ce88c99b63d5b42083101572b52f8112f3e37bcaba14ad32d21c64"
   }
 }

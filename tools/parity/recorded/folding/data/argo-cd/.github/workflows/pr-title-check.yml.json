@@ -3,7 +3,9 @@
   "default": "n=14 b=930 sha256=c38e9860a15b093746e3d5fc6d74d4ad618845b7642476d43ec71b5f58681f22",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-title-check.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=de402e04e124fb3c3ce491aaed2e652d31e8911d2cc28f3026f1b40e5401f0f3"
   }
 }

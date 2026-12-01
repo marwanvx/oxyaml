@@ -66,12 +66,21 @@ export async function withDocument(client, input, fn) {
  * that sends the notification without exceeding the limit is therefore not caught here.
  */
 export async function limitedRequest(ctx, client, input, method, params, { unlimited, expectLimit }) {
+  // yls's notification names only the basename (it keys warnings per URI), so files sharing a basename in flight at
+  // once could take each other's notification. Each limited run opens its file under a unique basename instead and
+  // maps the text back; symbols and folding do not depend on the file name.
   const base = input.rel.split('/').pop();
-  return withDocument(client, input, async () => {
+  const unique = crypto.createHash('sha256').update(input.rel).digest('hex').slice(0, 12) + '-' + base;
+  const uri = input.uri.slice(0, input.uri.lastIndexOf('/') + 1) + encodeURIComponent(unique);
+  const doc = { ...input, uri };
+  params = { ...params, textDocument: { ...params.textDocument, uri } };
+  return withDocument(client, doc, async () => {
     const since = client.notifications.length;
     const res = await client.request(method, params);
-    const result = outcome(res);
-    const note = await client.waitNotification('yaml/resultLimitReached', (p) => typeof p === 'string' && p.startsWith(base + ': '), { since, timeoutMs: expectLimit ? LIMIT_WAIT_MS : 0, claim: true });
-    return { result: JSON.stringify(result) === JSON.stringify(unlimited) ? 'same-as-unlimited' : compact(ctx, result), limitReached: note };
+    const result = JSON.parse(JSON.stringify(outcome(res) ?? null).split(JSON.stringify(uri).slice(1, -1)).join(JSON.stringify(input.uri).slice(1, -1)));
+    const note = await client.waitNotification('yaml/resultLimitReached', (p) => { const s = Array.isArray(p) ? p[0] : p; return typeof s === 'string' && s.startsWith(unique + ': '); }, { since, timeoutMs: expectLimit ? LIMIT_WAIT_MS : 0, claim: true });
+    const text = (s) => (typeof s === 'string' && s.startsWith(unique + ': ') ? base + s.slice(unique.length) : s);
+    const limitReached = note == null ? note : Array.isArray(note) ? note.map(text) : text(note);
+    return { result: JSON.stringify(result) === JSON.stringify(unlimited) ? 'same-as-unlimited' : compact(ctx, result), limitReached };
   });
 }

@@ -3,7 +3,9 @@
   "default": "n=86 b=5926 sha256=c511b5083d4cfb23bbcad135abf7f009861c8998a912774cb0c0bced74dfff39",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "medication_order.map.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=8c85741d8ef802eef7cba2144073f43439b7aea4df572bb1c79de94687219054"
   }
 }

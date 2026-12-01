@@ -3,7 +3,9 @@
   "default": "n=6 b=397 sha256=da35e920cc7a0af535dbf416b34be3bad71aa671467a65abebfb5ee922bef799",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "install-msi.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=35f30998a664cf0febb52793e8fcaeecb0fd8169202f89ce5d7cd2e8a52a68ab"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=14 b=3099 sha256=36485a1ce55d12c2d984929a9d6d3adfc2b8bd912adfeaeed9807320b7d5166b",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "tunnelhub.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2188 sha256=affb9e8b65c6c8d199997b1637dc8a4acb5a72b5ea6c85dc18f7a0d2fdfa5c74"
   },
   "hierarchical": "n=3 b=3087 sha256=58309e9b0f8d84d535e3a8640cf545c3bc820605708399a52b899961d784fc3d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "tunnelhub.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2217 sha256=b66cec8ef60c27a15bbad8da4513c861c244c66a98dd3dbe8e5dc4150b3d0b73"
   },
   "limit": 10

@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2385 sha256=ae7996fc286a116d39d09232d74be9c98b9db33a1c9efd091ea8a6deb0f2fbe7",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "act3.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2138 sha256=6de335eba0ea39bd82d2a0a09d61d30ce113e59f8c9b50198d591e41df9b3402"
   },
   "limit": 10

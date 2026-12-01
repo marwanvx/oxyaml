@@ -3,7 +3,9 @@
   "default": "n=12 b=799 sha256=e1f61ef97660bd4f033afdf7fe365604fc84c867f81c90b4015b7ce1b6ff7dbf",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "user-rolebindings.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=0adf167634166165a95ee1b971c1818252530958c31525aad495569459644764"
   }
 }

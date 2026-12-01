@@ -3,7 +3,9 @@
   "default": "n=47 b=3185 sha256=7af6d1551b8ae654adcb22d7cdaa6bf4e0ff89141cbe7c9b5500f1e48e6b047c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "daily-wpt-fyi.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=9b848425abd156827008b1c96fd9e3cbd9e863a9b2039e962b0412c2c9fe7842"
   }
 }

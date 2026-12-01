@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=3085 sha256=036250449095e4b076de1e71c91f784ce480ea0562c928fec2d777e908f3c96f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "simple-role.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2098 sha256=6dd78ab99e1748ae286735c96dd20131acc6d4d8d537b987be71ef38c709a698"
   },
   "limit": 10

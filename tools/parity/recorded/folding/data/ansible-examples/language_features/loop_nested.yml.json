@@ -3,7 +3,9 @@
   "default": "n=10 b=661 sha256=b976c523239153d949dff37f992040a3348ee32ab1f968fa2c0ed06e256b9ea0",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "loop_nested.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=ba743afa997fda2630d1f7db2b110ceb2294efd1f8729415839f35f9b9e5f1fe"
   }
 }

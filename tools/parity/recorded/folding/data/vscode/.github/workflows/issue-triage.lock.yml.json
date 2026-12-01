@@ -3,7 +3,9 @@
   "default": "n=395 b=27823 sha256=79390001caf614b7c90251bb3f7a653b357818581bb3cf275210bb02460ba637",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "issue-triage.lock.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=638565effe336412b78ca71a14dc89ca1459b5bbc3a9874cc6a270cbb2f35542"
   }
 }

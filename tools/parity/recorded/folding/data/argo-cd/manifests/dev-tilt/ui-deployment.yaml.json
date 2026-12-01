@@ -3,7 +3,9 @@
   "default": "n=15 b=1003 sha256=5b8c1c3c7fdfc4b1abf4ea380f0d949f7b996db7a54da4d777fa285bf1cb368d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "ui-deployment.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=6e55217f5f53acdd0c80f244db95bb66ff7843a40128da41911ba587ac4a6b62"
   }
 }

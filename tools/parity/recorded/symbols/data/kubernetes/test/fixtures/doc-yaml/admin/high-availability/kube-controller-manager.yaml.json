@@ -1,12 +1,16 @@
 {
   "flat": "n=78 b=21275 sha256=d20277af8af79d440f0f8dea2996f9df8626a52959015055206996450160e103",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kube-controller-manager.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2572 sha256=61a93e5a9b9d24bc8c4ba9df77987371c3436a3455f1de330c8d5fcd9be16ae2"
   },
   "hierarchical": "n=4 b=22014 sha256=275a4bd7394acf58a21bcfa90374a22d2b93e104e87016596f1b893071965c7d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kube-controller-manager.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2085 sha256=c3a77f91f128fe2710f5af91f14ce96beb9703be891f4f26109a7dd77a9d2580"
   },
   "limit": 10

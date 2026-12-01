@@ -3,7 +3,9 @@
   "default": "n=6 b=395 sha256=eb62117c1c5529dd3aa7697d7b31c2ef15c9d27bfed177b2f7edd414d3360ee6",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "busybox.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=c17c288ea56064cc0a4ed8fd54c52e8e2d34d7c8f933f1da9c0751c3606c8376"
   }
 }

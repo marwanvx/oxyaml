@@ -3,7 +3,9 @@
   "default": "n=6 b=396 sha256=da5dc1690539ccf4b7e325e03ca6bdbe036e3b6d44c5c1e13202ef025be40ce3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "dual-stack-preferred-svc.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=27fa034bba165c2f4ffb212b20d990b72386993f8beff9d13f559d3cbf726363"
   }
 }

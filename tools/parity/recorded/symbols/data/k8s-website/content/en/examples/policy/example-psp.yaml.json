@@ -1,12 +1,16 @@
 {
   "flat": "n=15 b=3409 sha256=8f02eba786091199680c67021f4a3baa36bcd822f165559a110e193f79500cc8",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "example-psp.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2244 sha256=9b8ce530d67d4db5c1fd57ba3be1afb1a8c252895fd0b5fdf89b256d71ed9835"
   },
   "hierarchical": "n=4 b=3394 sha256=a17295cdff9942f6c49042c6bf12ea1aab32f9651189eebfe55064c5c87488ec",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "example-psp.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2113 sha256=c5b8173f82bd2e0efe4c8f5603791905a0eb14ef3ca8fd382f0f9051e47733f0"
   },
   "limit": 10

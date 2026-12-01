@@ -3,7 +3,9 @@
   "default": "n=6 b=392 sha256=7f868f7ed3e7d8d039f3e6d37cbeec3000d22a6334d02790260bb2d3d92a678b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "wait-network-missing-protocol.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=8acbc810daaa9c711fd72250add30661c23106acf9f0ef905200abca788a13ec"
   }
 }

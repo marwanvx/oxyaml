@@ -3,7 +3,9 @@
   "default": "n=33 b=2214 sha256=ab1a467d3db057192a339e40d11e0a459e4529e5789ca256af8167c6dbce4e72",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "full.silkit.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=d89267404d771712c672f9f8fe5c15ae905ad86dd39a9b72b49d8b43760de024"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=14 b=934 sha256=064f04d11627b898c705caa3ab05801f75380dae781234589bb578a901d4d3ba",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "zarf-init-config.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=70c011497902a3d1480e7981b3845bdb3ce403c8207eb2dee0d86e454b03839e"
   }
 }

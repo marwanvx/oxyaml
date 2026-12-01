@@ -1,12 +1,16 @@
 {
   "flat": "n=27 b=6981 sha256=bf1ccdb4c8522b6b6c7672d78e4c35e296946b8bf13683a253b9b480b60977e7",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "vap-servicecidr-default.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=17 b=4251 sha256=98364760162d40a41718595cab38bbdbed463d06a6764e588757e0389edf46f7"
   },
   "hierarchical": "n=8 b=8288 sha256=8ff594f855860c9fceca92ea0ce252fa32d61a774c971525e74e38d15c4c7c3e",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "vap-servicecidr-default.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=8 b=4174 sha256=0f4cac2a95554d6884bfe8177381d8297399c5b0bf0033fde749241999b34594"
   },
   "limit": 10

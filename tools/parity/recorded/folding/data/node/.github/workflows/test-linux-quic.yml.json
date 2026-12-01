@@ -3,7 +3,9 @@
   "default": "n=23 b=1540 sha256=051a864f3e09fe32e56e826a2ae324106bcd8c336a84125bb1616310465b0fc8",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "test-linux-quic.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=4eacc9843fa53a7f7440ae530b3797def8b0ce066c9d79f20666a4a825c56f24"
   }
 }

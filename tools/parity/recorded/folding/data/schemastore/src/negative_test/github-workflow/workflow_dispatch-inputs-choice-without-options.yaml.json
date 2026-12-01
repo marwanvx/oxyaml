@@ -3,7 +3,9 @@
   "default": "n=8 b=528 sha256=35f320722b7a9e91e6dedfb3beda18579d815c3653738d15ee64a6d02fa38380",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "workflow_dispatch-inputs-choice-without-options.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=a3546b8790ecdab645ead56d50134a34bbf68db0f88a232c07663e0d0a5f708a"
   }
 }

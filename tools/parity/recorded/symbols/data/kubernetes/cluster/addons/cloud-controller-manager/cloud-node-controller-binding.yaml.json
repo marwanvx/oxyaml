@@ -1,12 +1,16 @@
 {
   "flat": "n=43 b=11116 sha256=602ca5ac95670fd96fe9c242d83dff27960fec04ac1fcf36a936b3e789098412",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cloud-node-controller-binding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=30 b=7649 sha256=e02c90d16c8fcd675cc81500d477da14cec156e4d41e322b023003871e293a1a"
   },
   "hierarchical": "n=15 b=10416 sha256=06b1702f4e1545e6d406811106641dbc0ea9e834f5bd506961fc5968be7c8932",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cloud-node-controller-binding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=15 b=6726 sha256=f5d3470350793257874f0db9193bbde1e0298e08ffd9d18c616eb457ad6e6cd9"
   },
   "limit": 10

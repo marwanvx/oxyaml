@@ -1,12 +1,16 @@
 {
   "flat": "n=45 b=10197 sha256=c461dceeaa0bc4c87a37813680ed4139f46bb0720759fd93d6260f98c44993d7",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cherry-pick.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2132 sha256=15a2441e47a7950bf4eb59d750fa8b252f25602762b873d97131e143ca466c8f"
   },
   "hierarchical": "n=5 b=12268 sha256=d1a03dbf2d8136a028000d9814df5c1ff45a64ee611665a2a19c48d2c1f5d3cc",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "cherry-pick.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2131 sha256=6dc508ef8a70673f8bc0a441e5e3b06d43107559e73889d3e17026ac96b36dbd"
   },
   "limit": 10

@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2613 sha256=d0f4f75a040beb6dfedd0e3e46f6c3a6eb19080f9317ddd5b7bc3b657ca3e9b0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      ".samtrc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2146 sha256=bb3dba4bbf9f8287add293bedc15cba719bb45a5933e1825ba27f91bb2df1cda"
   },
   "limit": 10

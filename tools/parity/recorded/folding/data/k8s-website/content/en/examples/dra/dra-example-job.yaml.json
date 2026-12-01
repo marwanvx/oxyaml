@@ -3,7 +3,9 @@
   "default": "n=23 b=1543 sha256=0243681512dfec1fe64004ab4b0add8447aa0a5edc2cdcd65a710f7aa9a89335",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "dra-example-job.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=ef6e88c98e806ed19b6269f2d51ed26b328eca56ea0feba6f6fe4c7c4084d722"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=21 b=5509 sha256=8777470fb1e419c27205f7ad461eb4129b27574794886a1b9c3ae7f4ec778704",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-multiple-configmap-env-variable.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2489 sha256=0775f05b10bcd0627dd531b6ea965b140fd04b87acd1f815cc16a5603691c240"
   },
   "hierarchical": "n=4 b=5741 sha256=d93d7c4aa334085b923532abce0aa6dcd504e1a266cd8517d932da126d3d6ae5",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-multiple-configmap-env-variable.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2144 sha256=b9af41b742bb377e69a4613cf6170e717b18f0cd8c7e9e0b380a834879eb90c3"
   },
   "limit": 10

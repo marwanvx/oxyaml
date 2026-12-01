@@ -3,7 +3,9 @@
   "default": "n=9 b=597 sha256=7d9ee8f189b93fcb99b1959b8849acf96612a288c1e10f0f2db2cf201a198682",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "fine-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=5b0c2c8703ff55cb065a2891dee71e45722b919bb466763f23d79a6a5a5141b3"
   }
 }

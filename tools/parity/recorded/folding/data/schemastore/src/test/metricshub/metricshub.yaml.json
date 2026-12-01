@@ -3,7 +3,9 @@
   "default": "n=166 b=11520 sha256=0609c476889f6c7aad9f9835ccc7f243b5af0e7b9cb7c70652f59c1f40a5d8d2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "metricshub.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=1361be1e6c80c2c05b0e05f6b64eb518dbc63e03ed980456973dde72f4d2fd77"
   }
 }

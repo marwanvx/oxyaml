@@ -1,12 +1,16 @@
 {
   "flat": "n=561 b=198807 sha256=5f284e58b34aedc029182b92bdbfe815465fdb2986f5e271d56ddb18800c4716",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "groupsnapshot.storage.k8s.io_volumegroupsnapshotcontents.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2759 sha256=8bed462bb0dbb624a756991ec911b9a633d834861a5a351a41f81016f67e3c79"
   },
   "hierarchical": "n=4 b=168519 sha256=b61b6dcbd2f221a0cf3c286efdf3ae25cfa385b3ce1b21c53295b0619bf3162d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "groupsnapshot.storage.k8s.io_volumegroupsnapshotcontents.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2209 sha256=ef870664418d30ef5ad7c0d44fc31af582baef175df966b8b7e8a5971e307fd8"
   },
   "limit": 10

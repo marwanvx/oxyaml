@@ -3,7 +3,9 @@
   "default": "n=57 b=3874 sha256=d543a50361abdbf623e5812939873d8d97f119d4b1bd1f7e48753dac71799057",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "mysql-statefulset.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=e021d7c1ab13f26204c51af3a24ca1ba6325117de2546b64cc68b6adddc09129"
   }
 }

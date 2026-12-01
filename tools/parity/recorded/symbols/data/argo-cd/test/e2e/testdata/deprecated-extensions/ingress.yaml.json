@@ -1,12 +1,16 @@
 {
   "flat": "n=13 b=3079 sha256=941a39a35ed0fede302f787894f14a4a035d106d4eb95ad29857a6ecace2fdb4",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ingress.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2309 sha256=cb537bfb4981c7ba6ab306b42a2a6d807ad1751bfb5fda2d0fd7cabc144e7434"
   },
   "hierarchical": "n=4 b=3173 sha256=e1436f75a42430ac6d96d0772f333e82f88afe32c82abbe10b138f6ef5e88e3e",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "ingress.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2094 sha256=64d1461126acd101c679da302a57ec327a1006f79649e10d04c7fea818a0c824"
   },
   "limit": 10

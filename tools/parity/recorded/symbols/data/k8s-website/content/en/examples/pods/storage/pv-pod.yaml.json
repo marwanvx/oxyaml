@@ -1,12 +1,16 @@
 {
   "flat": "n=18 b=4251 sha256=635f6c036b3ece440253b53dc4a656628a68fc4b2249070284434f02fa545073",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pv-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2277 sha256=2f952057c5448831cc2b8f49d354a4f207be5c82135fd927243a85926cb2f0cb"
   },
   "hierarchical": "n=4 b=4698 sha256=95c857f0d66a0530007755777afad25ba9aa09315be310e3762112dd3d5f6511",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pv-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2066 sha256=206e271ce365a66f3477d4a427f303f31fab1685eff5a62b3b5ebb8ceadaf180"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=29 b=1936 sha256=35171df3a19e0091851d1021fefdec721375c62deb3cd7fce209e1ba9154ed31",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "web-parallel.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=4a0b16641d15176db04f9a8d0c7ac790fda5027417eb0cc5cadecdd911c9b23e"
   }
 }

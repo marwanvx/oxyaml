@@ -3,7 +3,9 @@
   "default": "n=28 b=1873 sha256=860f07f1c4b6a8544cd833412caad546810a82e16d0c5a7ba750f069d1d4a7b7",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-no-jenkins.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=fe412e3dc21e7a53b9690ee952c2ece197edf11b7cf6171a1b621ac5355b4aaf"
   }
 }

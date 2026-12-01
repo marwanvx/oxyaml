@@ -1,12 +1,16 @@
 {
   "flat": "n=18 b=4442 sha256=7ee2fd206d9224bde131ea26817c5cc211c829c19c952a8ce3acdd49ae106b9f",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "update_deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2366 sha256=3fc4d16ae42a11a0de587f61a3b5862ef4f71e11a67c6b23e40f8918cd0a94fe"
   },
   "hierarchical": "n=4 b=4184 sha256=91ea7a532fdcbcaa393f71bbd85d02d0f12535944211811eeb34cb91769c1cc2",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "update_deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2073 sha256=7ace976cda30305e209dd149cf479ce89282b3b9bbbed2d36ddf7b26dfe1a79f"
   },
   "limit": 10

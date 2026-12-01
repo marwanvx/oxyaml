@@ -19,9 +19,9 @@
 
 ## 3. Structure features
 - [x] 3.1 Parity categories `symbols` (hierarchical and flat), `folding` (with and without `rangeLimit`) and `selection` (deterministic position sampling), multi-document files included, recorded for all and full; verify yls-vs-yls is 100%.
-- [ ] 3.2 Document symbols with `yaml.maxItemsComputed` and `yaml/resultLimitReached`; verify the symbols parity category meets its gate.
-- [ ] 3.3 Folding ranges; verify the folding parity category meets its gate.
-- [ ] 3.4 Selection ranges; verify the selection parity category meets its gate.
+- [x] 3.2 Document symbols with `yaml.maxItemsComputed` and `yaml/resultLimitReached`; verify the symbols parity category meets its gate.
+- [x] 3.3 Folding ranges; verify the folding parity category meets its gate.
+- [x] 3.4 Selection ranges; verify the selection parity category meets its gate.
 - [ ] 3.5 Refactor check across oxyaml_ide; verify `cargo xtask ci`.
 
 ## 4. Status

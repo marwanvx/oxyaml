@@ -3,7 +3,9 @@
   "default": "n=10 b=668 sha256=56eb79ba182fde507ab4b00996765020084721ae799455bfd02087bcce6febf4",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "example-ingress.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=1c4c827162671a533c2ae8848a29525843617edbbb4a28b5fc8c06e1024f198c"
   }
 }

@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=3343 sha256=fd2a22fa06e802c803aa7cd327b5e1fdebe8dabb1d4d385bb6f0cc26ce99390d",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kustomization.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2059 sha256=628412c0a52fc0fa7af657ab560a84c270ee03256e5d271446ceed8ec28c48ab"
   },
   "limit": 10

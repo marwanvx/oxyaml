@@ -3,7 +3,9 @@
   "default": "n=7 b=460 sha256=cdcc990fb94241d4b9266d7e43e7975acf1b30dfa73588eeaff8d5a6209d8a15",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "services.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=6fc47589d463227352d89b8765cbed6f83bb391418fc38231fd90b85a89e0fa5"
   }
 }

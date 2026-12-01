@@ -1,12 +1,16 @@
 {
   "flat": "n=17 b=4009 sha256=d1206178c0c078ba69ca8417a52ef32d7c773b43bf28da1076edf613db2a8615",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "sigrid.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2334 sha256=2015f45e57c6c0fd3a3412e834b44bd0d46bec3791f1881bca440a836c9a40b0"
   },
   "hierarchical": "n=6 b=5082 sha256=951ad580f7608d397980785d839019fc208c060f03282322fdaa8376abf3c80a",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "sigrid.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2050 sha256=a5e9b4dd578969086a4ce1410d53f4cb3a4a485252ea5dc8ee2f4a3efc14570c"
   },
   "limit": 10

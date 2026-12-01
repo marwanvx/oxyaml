@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=3583 sha256=e5ed1a1c547c66a778d57099f4217412a9584131d7a73a895789452c20cd79f8",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "lefthook-remotes.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2165 sha256=460af5294007f6e529fe6bbb38470a4a28841cd70c5b83a79f358cb0337001ad"
   },
   "limit": 10

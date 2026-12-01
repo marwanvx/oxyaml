@@ -3,7 +3,9 @@
   "default": "n=7 b=466 sha256=a7449f65a885080bbda7ca8854e533217ef665a7c62941af71145ee3fc01ad50",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "guestbook-deployment.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=7216757eaab7e55860196ff5227549bffa46bf9c18a6af9b52ac4016ec61408c"
   }
 }

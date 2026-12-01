@@ -1,12 +1,16 @@
 {
   "flat": "n=60 b=14366 sha256=feaf31a612bca43900bb019a897148f88e498be9cd236819db5de65d7d49b3e8",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bump-major-version.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2226 sha256=137174bbe6528092e98f3d4d9a683807be0b4617c8eb0f7a4d39c5a1b638115c"
   },
   "hierarchical": "n=5 b=18128 sha256=bc98c87e89e64363b7aab7420b4afcc0bcb66a1b1b4cae253becc7c1db69291b",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bump-major-version.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2195 sha256=5a85d341022a9bfe4315c1cdd62fb9d05ad9b4de02f029797e4c8f660b02b8eb"
   },
   "limit": 10

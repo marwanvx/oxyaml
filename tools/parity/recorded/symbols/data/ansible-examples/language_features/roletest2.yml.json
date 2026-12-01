@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2396 sha256=de81df6d8241fe22af346bf4613a93c5cd527cefc8468bbb451f41c975c85691",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "roletest2.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2152 sha256=0f97a965167d5b38c7e3e8b395e55eda30cb17c2b287379f1e039e79a4d164ad"
   },
   "limit": 10

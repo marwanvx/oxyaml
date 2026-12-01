@@ -1,12 +1,16 @@
 {
   "flat": "n=5000 b=1231699 sha256=3b61d661e6ca5c43877661de51a4b0c64481be90f9713245c64c8436622719a2",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bulaomeng.ustx.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2218 sha256=bb024ca311eebd4cc034c4af81e37822283e11ebbe21737c92ae22af5f021d7b"
   },
   "hierarchical": "n=19 b=1122911 sha256=8352ed9e06f67be8716a96ab4fdf20f1998488bb7717bba4f26a2d8d87b10cb4",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bulaomeng.ustx.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2168 sha256=4bef64bca65b619f32475b599d81255c0ec58e242a38de2273b9cb96ddc7969f"
   },
   "limit": 10

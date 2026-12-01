@@ -3,7 +3,9 @@
   "default": "n=11 b=724 sha256=4c548ac140a43f66895c74ca254b86b8ceb978a2780ff6416b9b007e87894695",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pvl-controller-role.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=580745f4f1042a3a95baf7a222570a82a56eb6b07952fb2d111ee12ef51539b3"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=23 b=6057 sha256=85cff69b352f18ad02c2a5847188427ff0b08960996aa1904dc6e8555fcf0320",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-pod-failure-policy-failjob.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2494 sha256=9dbf9d4978d529b73abf41502db7c85e3e677dc5c872db65b57d855dae2c684f"
   },
   "hierarchical": "n=4 b=6128 sha256=70be956f55d0020745fcfc0c449e27b952d442d8b85971df58c81283d78a13e0",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-pod-failure-policy-failjob.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2150 sha256=3849129ad4b887e637bf32fe9e5f2d75cf97e501a54dee09e13a1bd698800014"
   },
   "limit": 10

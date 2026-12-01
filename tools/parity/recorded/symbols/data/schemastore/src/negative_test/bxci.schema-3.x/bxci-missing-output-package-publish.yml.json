@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=3 b=2248 sha256=879b07563af4e4bccd34e2e95b1e11ef548257ec715a0518b8bc81a99c6435c9",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-missing-output-package-publish.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2025 sha256=f7d69c32e3a17fea96b22ca53d9e8510f4eca1fa6646724e0ab17edc4d7f85ba"
   },
   "limit": 10

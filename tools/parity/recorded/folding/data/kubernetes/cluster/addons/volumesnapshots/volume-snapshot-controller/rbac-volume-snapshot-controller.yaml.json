@@ -3,7 +3,9 @@
   "default": "n=79 b=5298 sha256=f1cec1453e00fa02c9bbe1f3a0812be9e1db39d003c3256f1f567b11067f361a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "rbac-volume-snapshot-controller.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=c17b8ce73d1fcaa98776395c0b7d0f6130fa4f0e8614f1e783d4925bc0f500b8"
   }
 }

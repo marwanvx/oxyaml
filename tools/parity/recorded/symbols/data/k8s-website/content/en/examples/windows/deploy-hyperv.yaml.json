@@ -1,12 +1,16 @@
 {
   "flat": "n=21 b=5080 sha256=12410beb5e3219cfb8260a9e3f56858f486aaa7129c2dbc93fe4501251756280",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "deploy-hyperv.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2282 sha256=001e3522e725a89c5f6aa4f4f9d1dd2f894b60568d7641c5f803709389daaeca"
   },
   "hierarchical": "n=4 b=4858 sha256=5afc6cee27668eb3ad8068fb59b35269cc6e4d9fddf6bca522811848fdaa08e2",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "deploy-hyperv.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2079 sha256=070f781ee8151899acf77a08efbe24ca0675b4208c6f27fabbad74a8c9222ad6"
   },
   "limit": 10

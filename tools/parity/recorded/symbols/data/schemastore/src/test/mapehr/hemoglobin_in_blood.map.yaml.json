@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2315 sha256=3671563743f60db8207d0b8ec20656f862d4ec8259a5254fee7ff51740af02ab",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "hemoglobin_in_blood.map.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2096 sha256=fc262053764a8fecfafe04d78fa66768d5a5ede34ad9f56ec2744df9236be06d"
   },
   "limit": 10

@@ -1,12 +1,16 @@
 {
   "flat": "n=15 b=4072 sha256=533943064d3a71b6241fefa640015039d70ae81868ea18244768cec1babed599",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "vap-min-replicas.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2627 sha256=a40fb8c78f77711a27752627973ba9159681c64fbd20b7ff78d6d0aa4dedaaf2"
   },
   "hierarchical": "n=4 b=4720 sha256=36cc7394c0dc895b4020c8e8e5aa47d24295c47bb4f901ff049598a35b67569f",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "vap-min-replicas.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2243 sha256=af021ca0adbad0ef2b9a93cd8a5748165b3f2c46d05390875d3b82991bd3dabe"
   },
   "limit": 10

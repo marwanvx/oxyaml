@@ -3,7 +3,9 @@
   "default": "n=14 b=924 sha256=138b96005a530b3002dbb827db02d89e6a5940bfe1e2e9a66a808368c52ad629",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "metadata-agent-rbac.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=41535b974ad31374b104d89d7b3a3a6540a83e53dfe4a603b69b600421a13767"
   }
 }

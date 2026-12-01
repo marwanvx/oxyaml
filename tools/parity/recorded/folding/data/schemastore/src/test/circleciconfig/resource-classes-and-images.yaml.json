@@ -3,7 +3,9 @@
   "default": "n=28 b=1865 sha256=3b200b24d6cc21e71db41a0ea99e97dc7e135c8c0883c73b1d411519dcd1364d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "resource-classes-and-images.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=bb59e091e2fad73d6f1783e2dbc4e01cac3e12e4b10921baf653de10ec7f89ba"
   }
 }

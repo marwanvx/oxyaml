@@ -3,7 +3,9 @@
   "default": "n=9 b=597 sha256=f82887d00f4dd6441ebfc37c2e209d076264e04cf8c5386df1a9831ae4e62b4d",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "incorrect_step_createReleaseBundle.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=030683b4ff3abddbb2c99a4f42f1c9187fcf701b34bb7e419e86ebbf3d0f43ed"
   }
 }

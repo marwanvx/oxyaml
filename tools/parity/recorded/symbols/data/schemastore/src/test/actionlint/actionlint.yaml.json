@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=3 b=3256 sha256=2247dbc4c2537a1daf19e88c42eccf1f7e79f583a39912a5128b4731f8d51c73",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "actionlint.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2060 sha256=51edc0164c412b2d9d0cf3d737a522c679054f4b327a066ae9a9b232f242570b"
   },
   "limit": 10

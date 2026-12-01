@@ -1,12 +1,16 @@
 {
   "flat": "n=11 b=2531 sha256=cb85958d2be661ae9e7005a4cc52a6508149b00951cc78c4b05e0193700403d9",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "gold-vac-pvc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2286 sha256=2cef76af00d82a4b113fd8e4249c033bc3aba492338cb214952d70cbac606fd9"
   },
   "hierarchical": "n=4 b=2559 sha256=bf08422b28eda993b4107698750bbd5772ec43c51d9038869bc53c53bc6ad396",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "gold-vac-pvc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2142 sha256=7ede9d31c1042ce322bd465e7f49807fe354b07da0d24388a7530dde3d98c14b"
   },
   "limit": 10

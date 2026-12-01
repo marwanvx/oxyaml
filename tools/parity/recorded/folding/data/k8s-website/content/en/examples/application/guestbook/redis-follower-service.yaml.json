@@ -3,7 +3,9 @@
   "default": "n=6 b=398 sha256=7a75c436441358eb2d470420c3a4ae54b6b79962ac2c0ca465cae752c173b916",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-follower-service.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=274e92fff899fbf100d4874b4a0268b23b3d2353ea59fa4e761ec948aae49179"
   }
 }

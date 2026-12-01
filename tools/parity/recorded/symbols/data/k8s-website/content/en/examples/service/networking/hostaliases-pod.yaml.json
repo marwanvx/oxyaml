@@ -1,12 +1,16 @@
 {
   "flat": "n=16 b=3937 sha256=7b1651ab7478c618da91ebfbedea723eff1d432d053e765bb7c094b259748260",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "hostaliases-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2425 sha256=ba5ca12238193dcbaa612a232b77c03f923b3fd91a6f075f1615ecbeb759035b"
   },
   "hierarchical": "n=4 b=5169 sha256=b8ead8b11e2909afefbd0b39ce26f5de4d3fb3a857ed030530854b727256c971",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "hostaliases-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2082 sha256=ba50d57fd213261078628ef78655dba0c108ce13d7e2322af71249bc3bf91ac9"
   },
   "limit": 10

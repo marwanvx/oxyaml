@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=2 b=2425 sha256=5612eccefce177fadfdc1b4409a21622f792ebf58ed2149ba5ff5200631cf0ef",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "plugins.sqlc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2204 sha256=1b3c447817bfc7d3e25f18109f7f195204435c6f0692cd871262c7e5cef308b3"
   },
   "limit": 10

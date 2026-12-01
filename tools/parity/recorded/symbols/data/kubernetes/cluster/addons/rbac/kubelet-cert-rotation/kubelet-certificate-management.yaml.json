@@ -1,12 +1,16 @@
 {
   "flat": "n=48 b=12550 sha256=93e4321cb9d2fda7c954fbd6a84ca5deb6de4f0ca41b3b07fdeaa62a06c67965",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kubelet-certificate-management.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=40 b=10388 sha256=9ec6839f3f5978d1b6d07f7fc5deafe16bbb13c011a6f5a8deb063e86f9f261a"
   },
   "hierarchical": "n=18 b=12935 sha256=0103362702d54094f1e6ff0d667d14e6c02a36f7b014450f954869e37f0fd990",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kubelet-certificate-management.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=18 b=8879 sha256=58b32e6e8f9b0d26eec3bc92b14c03cc3c56d2b569964b6881acd242fc728e62"
   },
   "limit": 10

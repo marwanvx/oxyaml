@@ -3,7 +3,9 @@
   "default": "n=16 b=1068 sha256=fa949518d05aebac8de353067a4b6adc0512e73aa2e64797e0e9f9b1c2198bdd",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "mongo-deployment.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=d327199d5f90510acf9b137df06b1ca4d8507a30be33795ea4bae95d6e1e24b0"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=287 b=19955 sha256=56fad90ecd42e7dc74a1fc899e154bbfe57020fb82ef8c47699b1d5e477ad667",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-application-controller-statefulset.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=5dc2b8355e69b7a6b69d10762206bce1a9ef55f0d0654a05a07c0841af8d7aa7"
   }
 }

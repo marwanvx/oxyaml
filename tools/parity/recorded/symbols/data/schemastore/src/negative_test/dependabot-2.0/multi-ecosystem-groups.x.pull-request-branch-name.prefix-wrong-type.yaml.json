@@ -1,12 +1,16 @@
 {
   "flat": "n=12 b=3683 sha256=4571e55caf4f4fd2dade04184668b00b6acdf48d6c860d588b970e4d945bd749",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-ecosystem-groups.x.pull-request-branch-name.prefix-wrong-type.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=3013 sha256=e1baba5cba4d153ba10b6d515f174f6487a300fcd240ff224c860b74cadfc29c"
   },
   "hierarchical": "n=3 b=2976 sha256=cb47ce4eac57cd9ed23d349c0a2a8be77bcb90c4349dcd6d0d7dcb7458413503",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-ecosystem-groups.x.pull-request-branch-name.prefix-wrong-type.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=2137 sha256=68c62b01eaac86d83f920a678fa3fe14db28847782f9027e93e529e428722ab5"
   },
   "limit": 10

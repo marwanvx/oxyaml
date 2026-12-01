@@ -3,7 +3,9 @@
   "default": "n=106 b=7286 sha256=630b0c4fa298a2c889b19593b59d77cfa6a43f1793f68125e521847032055d03",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "drupal-recipe.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=ce994c2b63620e21fddcb43ca89f1c9033b0a121de06de5cf9193cd22942ac1d"
   }
 }

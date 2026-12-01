@@ -3,7 +3,9 @@
   "default": "n=10 b=663 sha256=9f7a7dca3104a866c85b23cb85a77e62147e447d15206bb82b82614c74ec14af",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "promtail.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=f67e42a1b13dc01ea470a21a9af41bf50546ba74e8feb2cd52c65410f95e32c9"
   }
 }

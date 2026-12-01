@@ -1,12 +1,16 @@
 {
   "flat": "n=15 b=3882 sha256=b620da9ec1838d1608cf13c243108608f61866ea5037071bff16828a278710ea",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "dual-stack-prefer-ipv6-lb-svc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2542 sha256=f18b629aaf0c4783a5c8342509dc3be8beaa18a30baaa30906956e93bc0146d0"
   },
   "hierarchical": "n=4 b=3621 sha256=b4c3a6d525b50e5f59fbc90ba84e71f99611a9b81fd31568009e29799ae1acc3",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "dual-stack-prefer-ipv6-lb-svc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2122 sha256=dcf530e62fd6c34e814f9cd986e4482ef9fdd31e3482e4f90d4bf6d0d1073c95"
   },
   "limit": 10

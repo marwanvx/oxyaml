@@ -1,12 +1,16 @@
 {
   "flat": "n=16 b=4523 sha256=641e4721e478e5968cce48759f06327a260aea9013c08dd82a1ecc87255ddb21",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-application-controller-clusterrolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2761 sha256=0bc865fd52944869e2f22eed88dc0584fbf925fdc7b28de30f8dbab31612532a"
   },
   "hierarchical": "n=5 b=3865 sha256=5e77763a86bbfcc47a29ce37ff52f90989bf1924a1f8d52c10c3a81a6184b41a",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-application-controller-clusterrolebinding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2222 sha256=96e708d7cdf5fa5dc2c1abf806ebbf366c567f364714dbc025378314d3694ced"
   },
   "limit": 10

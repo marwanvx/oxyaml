@@ -1,12 +1,16 @@
 {
   "flat": "n=31 b=8611 sha256=e5365f020339f537fb491e7089ea399cd622f1c3ec93b15fd1b30d349a0bc284",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "typha-vertical-autoscaler-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2611 sha256=33aa9f26cf6053492e9b3e820e8f321beda47bafdd2b593603f214ec40f2ad4b"
   },
   "hierarchical": "n=4 b=8849 sha256=c2eb3e4feb47db93cb60f6c7dabfa0dc1f53dfba5b7667a176019c84fc8b919c",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "typha-vertical-autoscaler-deployment.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2133 sha256=5891648f9ca65f19ae7dbb1cf0752cfea10192407fb22f241fc0c0c3966cf165"
   },
   "limit": 10

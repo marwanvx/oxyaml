@@ -3,7 +3,9 @@
   "default": "n=79 b=5442 sha256=384050ad7d880c30c632e5563c2332f29e80f2669e647f64f8ae79cd5ca85765",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "calico-node-daemonset.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=ad1503194fbfc4070082bd0d8608a72f20f4582c9f79c85bb6a6eae4049c9b88"
   }
 }

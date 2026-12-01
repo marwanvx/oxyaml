@@ -3,7 +3,9 @@
   "default": "n=8 b=521 sha256=ea634767f9b471cc3660025cb87bb449b7947640b7992e37779feb9493e9b5ef",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "drupal-libraries.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=baa6d275a6179916bd57b0dc48f3c595151e9c9d1029c7fc2a4391dc101212ba"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=7 b=467 sha256=b3491f5868b923f1fef4807a40234d63e7492f23698ae4bb2cb36c44af7a4a30",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "job-backoff-limit-per-index-example.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=b3ada66dc2cbffcd95c139800b0004f3cb7e6bf84333ab9772fc17a88a755e77"
   }
 }

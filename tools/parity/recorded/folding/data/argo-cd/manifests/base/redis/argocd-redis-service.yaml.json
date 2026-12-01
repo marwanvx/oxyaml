@@ -3,7 +3,9 @@
   "default": "n=6 b=397 sha256=56729b208fd694982be8eeb69973087110deb2e485ec495e2c921b350777fc88",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "argocd-redis-service.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=e2f023716010d84f4df7ce15686fc2f6b07d4b74fbff7c2566a227da0501adbe"
   }
 }

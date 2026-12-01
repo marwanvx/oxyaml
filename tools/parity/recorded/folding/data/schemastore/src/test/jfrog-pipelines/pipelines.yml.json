@@ -3,7 +3,9 @@
   "default": "n=372 b=25803 sha256=353e4901269d4042bfdbed76631fc8dd2de3de1a7c509905278d9de1c3512672",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pipelines.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=56653f5bd05c1495fbf2b9774180e78a62abf90b7fd86fd37dd7dcfcb9c8cb9a"
   }
 }

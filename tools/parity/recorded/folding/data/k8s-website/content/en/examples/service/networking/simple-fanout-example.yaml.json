@@ -3,7 +3,9 @@
   "default": "n=14 b=935 sha256=cf380a40ed264c170f71191444cf1f7c1770f4e48a3e8f2c972adfc75035e3f2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "simple-fanout-example.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=f533c349b98c2007856618c0ab0f53902f3034a3715d9d5a26115aa3c5a374fd"
   }
 }

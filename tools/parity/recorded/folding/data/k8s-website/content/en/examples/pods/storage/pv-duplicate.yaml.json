@@ -3,7 +3,9 @@
   "default": "n=10 b=667 sha256=372f00acbd30a98dffe740da883823b32b955070ce6f5542e3484daef992057a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pv-duplicate.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=696208639c2956914fc6f701393792f59fa8fab0bcb39e3bdc3bb63f4ffdcb56"
   }
 }

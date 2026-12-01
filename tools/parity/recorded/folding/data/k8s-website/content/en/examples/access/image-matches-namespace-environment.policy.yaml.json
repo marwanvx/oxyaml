@@ -3,7 +3,9 @@
   "default": "n=16 b=1074 sha256=ee140a0ca68c0193eddf2006990b0c5cf5530ebc12995538441e3007faa01bbc",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "image-matches-namespace-environment.policy.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=efc1d8ee7cabbc886d521125fe1def98175f5e666c229816007dd134f96a25ee"
   }
 }

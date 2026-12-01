@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=5 b=2256 sha256=c10d5ff2e5150854cbc8086aa0b02cb4b32600cc3bc59652c5e9173868c3e1ed",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "complex.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2057 sha256=ac56e06004b48088505272cf98e924cf97db719c623de8b77f88492c69a03978"
   },
   "limit": 10

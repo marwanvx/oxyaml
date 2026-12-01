@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2292 sha256=26e5f9df53d3604c3b73b0ba3cacb6c225441c07f07018529cf8f8b798208ab2",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "limit-mem-cpu-pod.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2076 sha256=2ad1aae3fa9d1ee64cc95ff22d0d580f8dd4b730fb99656b0820c2e2e0668101"
   },
   "limit": 10

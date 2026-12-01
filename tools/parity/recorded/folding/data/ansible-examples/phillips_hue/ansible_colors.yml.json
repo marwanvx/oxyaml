@@ -3,7 +3,9 @@
   "default": "n=19 b=1267 sha256=bb65facb4eda1c2fbb9de50e983b57de810992a1d75a5eb6808dfdd4753fa7cd",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "ansible_colors.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=eb7f071d8d9527453795d772d5bbb5494627e9754e89956ff90bfe955cddaadc"
   }
 }

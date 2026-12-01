@@ -3,7 +3,9 @@
   "default": "n=6 b=400 sha256=f034846900a860ce5bfbd90b615e28df4816ff449b8679a03af338921a1aade6",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "success.1.0.vhwdebugger-binding.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=333 sha256=274257c4990675bb18fc728bc5b2d448cde687d24b54e2f63bd828acebda78a5"
   }
 }

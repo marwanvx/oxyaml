@@ -1,12 +1,16 @@
 {
   "flat": "n=23 b=5115 sha256=886eadda6cdf04354e9c5f603bee340978928b01c9c496b4d9ce2da8a91479a7",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "values.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2194 sha256=b44bf6d3d646fc0f46c6aa473ab3f1639d5a0b9844e7a9ff45d9ba6124e50186"
   },
   "hierarchical": "n=2 b=5086 sha256=294e0173a9afab9e9e1b1739dba895d81b2a95e297a097cfb8684263d20e6850",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "values.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2153 sha256=c0d7e9512abc670817c7ce108b67330038a9e61e7930edbb4961d864179b6f33"
   },
   "limit": 10

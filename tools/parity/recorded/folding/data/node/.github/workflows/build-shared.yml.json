@@ -3,7 +3,9 @@
   "default": "n=32 b=2147 sha256=884dbe1f1d362f75cd76556ccbeae88a7a1d8111646df09a0d29e0e1ff04554b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "build-shared.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=bae372d26b8b6f9f454d88743dfc4b65b014e9d1810e88479bdd5c26d16f15a7"
   }
 }

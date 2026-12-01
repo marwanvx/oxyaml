@@ -3,7 +3,9 @@
   "default": "n=92 b=6296 sha256=ebc97dc28f0799b3d835280df81f9634ebe264c37dc27334f271fa523628f219",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "alertmanager-sample-generated.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=b5c62cfbfa2e79b4a1cfacd939e8dd1b3184eeba22d2a4d522a3b701d1c8d172"
   }
 }

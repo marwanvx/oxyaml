@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=1 b=2259 sha256=1d2022f8ddb4b331c86d5e452e85c3db5dd3bd8d4c5249f169de7c526fd65fe5",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "appvyor.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=1 b=2046 sha256=5d9d8049b34c6930d368308840a69f877b54d08a6b12ed1a4368e78acb22f594"
   },
   "limit": 10

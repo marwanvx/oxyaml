@@ -3,7 +3,9 @@
   "default": "n=281 b=19359 sha256=da01aa41dc0704b9fa419a8a37f683fd02bebb68cb482e494f53dcb6e9418672",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "jreleaser.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=56d71645608dff42db432634f1be647fa429f4ace6b6739f366d3248df3badd0"
   }
 }

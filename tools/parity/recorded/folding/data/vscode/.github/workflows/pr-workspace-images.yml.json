@@ -3,7 +3,9 @@
   "default": "n=88 b=6038 sha256=12fb92adf0f3496a4a737f7376ab6af7cfddfe6dcdb2fe5032dcc6d77fea8c1b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-workspace-images.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=c54206af6ad77e86a9883a51a677a8ef7e72b8a8a8d04e19472458c5490ed6c4"
   }
 }

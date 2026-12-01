@@ -3,7 +3,9 @@
   "default": "n=10 b=663 sha256=b36c41bbc7675711772b7e7959dcc233d38d6d40dda34e2b7e862c6163338a2e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bxci-output-docker-image-missing-properties.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=59080a3867a61854c630f8fce6929472c4c0a138e221c93d99a195abbacc9497"
   }
 }

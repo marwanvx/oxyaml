@@ -3,7 +3,9 @@
   "default": "n=9 b=603 sha256=946e22bcbe4b66c21232a6121e17df809da9ed7e9e4a26c2bf98ff17fcdcdc02",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "invalid-relationship-on-delete.aurora.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=29127eb9566996d26d35548196259b5ce71e4df9e3b55084d8dfc448a7095605"
   }
 }

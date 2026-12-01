@@ -3,7 +3,9 @@
   "default": "n=24 b=1607 sha256=e761d8ef51eeffd19efa816565bede65bb686fc64f1403a0ce06443928ca47a2",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "name-virtual-host-ingress-no-third-host.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=89b1d7d587661af7592a8c0f56be85cff5a08bff47953c66fc69fb668551dc78"
   }
 }

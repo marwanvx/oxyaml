@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=6 b=2561 sha256=59c71bf12f4a97fadf000aaaff9485946ae52252269bf1fe0fcab209e9b7a0de",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "test.dofigen.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2122 sha256=b927928ffa0afa0cfcf4565f9d94ca9237070a45c3bd87261f3c03e0e0dd49fd"
   },
   "limit": 10

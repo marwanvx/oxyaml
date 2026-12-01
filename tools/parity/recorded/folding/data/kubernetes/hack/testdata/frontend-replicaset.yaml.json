@@ -3,7 +3,9 @@
   "default": "n=17 b=1138 sha256=ef1d2e3a08513734ad5082498311f6b4e13f44ee8c4937fa4b2bac8bb411a17f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "frontend-replicaset.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=1dbdf10090d0fcf244aa78b2d1f986a46fa27649f70fa594519fc2153c37fefd"
   }
 }

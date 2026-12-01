@@ -3,7 +3,9 @@
   "default": "n=24 b=1616 sha256=5b4df6875f7395e01f3824ab84de22be612ccc9b3400364ea66499bb59030838",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "ipamconfig-crd.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=e484c1591eadc0592efe4f6ee732ce69464f597f4ce519098f1a8b93c01b4f84"
   }
 }

@@ -1,12 +1,16 @@
 {
   "flat": "n=23 b=5145 sha256=1ed08a9be25ef4a1e0c8b193d58e120a521c4158480d1cc25e19eb83654f7466",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kubernetes_volumes.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2170 sha256=f9adfc2ea09351b7e0e5f9c14e6a969fa84b5b6091b23011f22353638dfe2f78"
   },
   "hierarchical": "n=5 b=6384 sha256=30bdf6d557461eda3496724e914b733e54cb88b17731a10c6752b288c23838b9",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "kubernetes_volumes.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=5 b=2075 sha256=f44d0f7dbda19f27f500d138a8b15ee501223993377e8f171bf26ea08302f4d3"
   },
   "limit": 10

@@ -3,7 +3,9 @@
   "default": "n=7 b=463 sha256=e4ad0a0e74c6e6b7b2e6f5f82ee7178fc8fec99f0e12efcb2c89493a946f6e8b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "grammar.tmlanguage.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=329 sha256=546a1c061b45c08464228edfb22f1fbffae6d003af1f4ec9e42cb95381b04530"
   }
 }

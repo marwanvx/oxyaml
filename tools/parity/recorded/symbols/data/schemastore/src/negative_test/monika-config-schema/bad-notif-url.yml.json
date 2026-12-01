@@ -1,12 +1,16 @@
 {
   "flat": "n=21 b=5137 sha256=7c326e7128379a1871eaec8278caac539c65a4a72f35f39012e91918e91ca0dd",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bad-notif-url.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2417 sha256=cfe1b21ffa25bf21e16662abf0c202f4e7e8f431a903af7d1dba1a328c569182"
   },
   "hierarchical": "n=2 b=5598 sha256=248b639c025c16f28b2bee9570bb520ca5ec6070e0983d263cdd93a74bdff7ca",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "bad-notif-url.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2084 sha256=a9f1844ad9716f65edc2f88d0b65ab87b2e55467ffc065983e40ca46cb198014"
   },
   "limit": 10

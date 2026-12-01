@@ -3,7 +3,9 @@
   "default": "n=7 b=460 sha256=456ee281b56b2917ede884abfb5c5fa691e2415a314041bac972fe45da9ba5e3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "multi-ecosystem-groups.x.pull-request-branch-name.prefix-empty-string.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=1152f0a21de79c66ec99483c46a4ddf3913654f77e9d2859abde42a3306d087a"
   }
 }

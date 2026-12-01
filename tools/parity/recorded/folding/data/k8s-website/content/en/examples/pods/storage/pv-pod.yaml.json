@@ -3,7 +3,9 @@
   "default": "n=11 b=730 sha256=a6dbb2a3e0f126ecb1629d72d6237a30a0b03e27ff9a4ab91299737c46d447e4",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pv-pod.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=327 sha256=963ee751ec37d907d44b3bf793a25b40fb6e8fded502579ca50745041dd966aa"
   }
 }

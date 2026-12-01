@@ -3,7 +3,9 @@
   "default": "n=10 b=665 sha256=1d0ea2bed93765f03aa1ffeaf2639188c8ce0b79a333b22f7f7ed0f11feac23e",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "bad-notif-url.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=9ac2312b8cc323fea0f6b7cb51da4373855eab888adcdcae84f1b75d2cdc1c1d"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=21 b=1433 sha256=7f3b4cec805605e0564b1eb8d2f9bc15c2ab0b78d740bd636f7169221a181993",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "LLVM.clang-format.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=8701ff59b6f4bdc24aea40807fb50097df792886b4097150feb088e0c13a6bd2"
   }
 }

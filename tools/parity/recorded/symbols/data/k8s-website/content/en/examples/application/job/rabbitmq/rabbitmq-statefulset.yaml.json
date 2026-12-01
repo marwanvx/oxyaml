@@ -1,12 +1,16 @@
 {
   "flat": "n=36 b=9822 sha256=6bda01136acb51b8df1ff6a7317d2b7f72fe18341f02dbae60902361b0cbf1b1",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "rabbitmq-statefulset.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2508 sha256=a2ec3245524466722e1372b2f033d1c9c556f937d22eaa3f7285f4046852e846"
   },
   "hierarchical": "n=4 b=8609 sha256=f0e3aa20ab27cb56f8f05e5e2e3348de96c32eb2e4ab736c762f5c4c9fa9b5e9",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "rabbitmq-statefulset.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2114 sha256=f0118a7b3f99fc24596a5c1d6526be7521e5e9da8be0e6ff43c83f461367a4b7"
   },
   "limit": 10

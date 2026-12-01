@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=2331 sha256=3b00dad2cab83c637c79da2167e15a1e762e7776a2562f2d4cdc276e23b33e10",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "pod-apply.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2092 sha256=ff7820d291fea723083dcfbd57b68841399f42dea9ee29fbe182664c5f1573a2"
   },
   "limit": 10

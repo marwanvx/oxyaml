@@ -3,7 +3,9 @@
   "default": "n=7 b=470 sha256=eeb1825a83d82487a72d3a0930469d4e4fb5c591581c1a73e095f3e198b21784",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "cloudformation.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=9187914b0b2aae683d1ae591d7092b39e67b5a120336528775bae0931dfe7b67"
   }
 }

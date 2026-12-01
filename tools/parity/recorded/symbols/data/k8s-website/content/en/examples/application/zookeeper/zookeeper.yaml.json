@@ -1,12 +1,16 @@
 {
   "flat": "n=103 b=26917 sha256=8e9db3d35d4d3889766b8b3011c93bb1ff070b77bdeded8687d68e76d41a3c6a",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "zookeeper.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=39 b=9334 sha256=480e5ed7e007c0d1ee12403d804001e8546668b05225bc5e0bfb7c64b1aae937"
   },
   "hierarchical": "n=16 b=26741 sha256=5fa25d5b3b40682dca18949463b9c069c2dd16d4c5965499fa56a1bab33702a8",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "zookeeper.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=16 b=8281 sha256=c149ad4f40051a3694a0527ca54ea91644b288c4a22f42445adc9484ec5c8e28"
   },
   "limit": 10

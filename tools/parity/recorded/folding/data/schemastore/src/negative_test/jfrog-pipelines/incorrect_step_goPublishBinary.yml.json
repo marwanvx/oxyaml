@@ -3,7 +3,9 @@
   "default": "n=7 b=458 sha256=151fa1581a78dda536046ce0acb8a9d09f2d3006f9cd762c2b5147cbf7e07ee4",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "incorrect_step_goPublishBinary.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=5d826ecae6f612900ddaec50dfaea291443f894058ce85c658c9f1f766ebc367"
   }
 }

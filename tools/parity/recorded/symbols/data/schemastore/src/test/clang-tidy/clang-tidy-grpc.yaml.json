@@ -1,12 +1,16 @@
 {
   "flat": "n=13 b=2988 sha256=6c7cbd173df219c77778003fe5727707ae5c5755e44eaaa34f0f312d0cee651e",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "clang-tidy-grpc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2294 sha256=52aaeae8af735f8a21eb29264a0255940bc4ddaa7f889a0792670865b42ea4b3"
   },
   "hierarchical": "n=3 b=6868 sha256=6d46041c6a86a0305c686e6919230c80f00944046b7d3792fea18839488f6b17",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "clang-tidy-grpc.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=3 b=4889 sha256=abd48c834b976ac4014273223e6af4be49968528ca15ce4f4f4b222b9a4b91f7"
   },
   "limit": 10

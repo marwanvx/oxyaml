@@ -1,12 +1,16 @@
 {
   "flat": "n=35 b=9048 sha256=888e2130d039812814bbab3fb6ede483d45a5a7e91dec0574c1343e4d76232da",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-slave.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2414 sha256=8dfacfc14a881fb16299319dd5a33dfe504d2af911e643e122b2db6eb4d56c24"
   },
   "hierarchical": "n=4 b=8902 sha256=4d1ce31d1fbfaf13c842dfe2f9fb4624e54826487850a3e46de84451ebb88a75",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "redis-slave.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2102 sha256=0748184d8ae67b44f2118cab8c9ba153fbd92ec79be30d48686a36f3437c327b"
   },
   "limit": 10

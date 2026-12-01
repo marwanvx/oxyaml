@@ -1,12 +1,16 @@
 {
   "flat": "n=41 b=9207 sha256=af3a1ed63813393499b97589d6abc8ec3ff838e1792507d15f9921ba4602d282",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "flaking-test.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2186 sha256=95ab9a9fd133b2bd14fc75cdda916ce00ed662f8f53ce45dd843477c2087485f"
   },
   "hierarchical": "n=4 b=10888 sha256=62c28196a3b2ac03f44e7a730ebcf0f1c3e810d9524774bcc6cb21c8e8a86213",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "flaking-test.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2083 sha256=2d3d83dd598564710552a35fc875239ae4bac43473a828a0878b60913a4a97d6"
   },
   "limit": 10

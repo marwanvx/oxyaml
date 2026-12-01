@@ -3,7 +3,9 @@
   "default": "n=8 b=531 sha256=c5cc3d51bd04ce9323e5068cb0699aee933dc84b7b38b667b6abc5e399905a7a",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "replacement-transformer.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=43097984c6d0387238e0058cc3d73925cfa3fbe170ccef2738f74479178a1de6"
   }
 }

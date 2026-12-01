@@ -3,7 +3,9 @@
   "default": "n=191 b=13167 sha256=28cf2cab024a00d3f6b3204aaee17338204c1a574186852c4de802843774a473",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "architectfx.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=334 sha256=5d98573704aa52817ffd0a3771f62c61777ba9efb90aa0fae1209d346d5f6a66"
   }
 }

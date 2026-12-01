@@ -3,7 +3,9 @@
   "default": "n=29 b=1936 sha256=cdef51b1c6bbc494e41360fd326d0c0a90e7d170234ce6056941ac106df39d58",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "statefulset.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=328 sha256=4a0b16641d15176db04f9a8d0c7ac790fda5027417eb0cc5cadecdd911c9b23e"
   }
 }

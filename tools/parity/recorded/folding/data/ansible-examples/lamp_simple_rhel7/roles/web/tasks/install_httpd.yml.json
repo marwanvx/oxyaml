@@ -3,7 +3,9 @@
   "default": "n=8 b=531 sha256=44bd24086fd413fa12f5da559a2e8860f7eef2733ef6a32222f6f8566861e06c",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "install_httpd.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=330 sha256=bdb8e48ba08f6d96ea65821e6759413b007c76933600aff84c5cdf2a47660485"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=409 b=28791 sha256=2096f5814a6e53d999fe3951ab4b80e6b71d96ba6f3bab3ea7b55659a0d5563b",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-reviewer.lock.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=336 sha256=cbcee958ca86236ef348118edd7c0cec74deb10b4fb9be61be933870d813bbf6"
   }
 }

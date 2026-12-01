@@ -1,12 +1,16 @@
 {
   "flat": "n=11 b=3268 sha256=231f0e4729050a33e92e5be1197c0add9dcd2e16bca915a0044f1e7f044034a6",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "segger_node_port_and_serial.vhwdebugger-binding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2950 sha256=eb98913a52463ce2e532275260daa444c8460a517216f4be95bdbffdeff2e387"
   },
   "hierarchical": "n=2 b=2410 sha256=e2cf8e149ef781323b59154d3cd6ee4075f954edcd2401176e41120a72ec7f11",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "segger_node_port_and_serial.vhwdebugger-binding.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=2 b=2180 sha256=dd5130e1789634c36de5a01278d4ab697442f51603b5e6ce0ebbf3b7d66a9037"
   },
   "limit": 10

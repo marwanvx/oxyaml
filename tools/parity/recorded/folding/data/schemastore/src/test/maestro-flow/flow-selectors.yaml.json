@@ -3,7 +3,9 @@
   "default": "n=24 b=1595 sha256=b938bc8052569c5a8457d34dac41b2eee39e90ddc500e1aeed08a7484eefe184",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "flow-selectors.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=eac701e94f306c282d654ed8dab858a4cd94e845456c815ff6bc441e9305aea2"
   }
 }

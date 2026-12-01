@@ -6,7 +6,9 @@
   },
   "hierarchical": "n=4 b=3118 sha256=4bb3c62501036feb2164cf38253352d454cfb614a54aba3a4555aa35040a047a",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "typha-horizontal-autoscaler-clusterrole.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2130 sha256=576953cf336716d34a2ac9dfd3a957d023c804ef3a19ae5547d15d7d5b30af3e"
   },
   "limit": 10

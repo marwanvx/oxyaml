@@ -1,12 +1,16 @@
 {
   "flat": "n=3150 b=828565 sha256=df7ad86432bac5fb1e471fda1f034047da25cdc242683a29bed2a7967be3a8b4",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "namespace-install-with-hydrator.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=525 b=122140 sha256=f6234e1aa2b9ce524d1eb9a38fb78d927a1e6640bed433e20c69dfd9bd321720"
   },
   "hierarchical": "n=217 b=887159 sha256=31db0bd2ec9bfe773b230d03216784a37493f8190df304a3ad24385992f53e93",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "namespace-install-with-hydrator.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=217 b=125742 sha256=87d924766688069c2ad6a18f1b1d764d4bcbf8d6dd79ad90a96e5218bab6e0b1"
   },
   "limit": 10

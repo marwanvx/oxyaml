@@ -3,7 +3,9 @@
   "default": "n=20 b=1336 sha256=dd5cc8b18a17ab0f48bffa21ebcbe2c5c8e89d25751f834397d43fab9f33660f",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "pr-ripple.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=b50a9aa59c057d66955e470e760acf17db5c029513c8273331244ae7c803579d"
   }
 }

@@ -3,7 +3,9 @@
   "default": "n=15 b=994 sha256=c80c3c43dfa5a6f0ed73ae1a71b537c7a83832c2399b7310deb4994efd3e6cf6",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "reusable-workflow-input-must-declare-type.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=326 sha256=dd816baeb4ff9c7892da7e62529ab7a3a7f3f73a7183d88bbcbf31367a773d98"
   }
 }

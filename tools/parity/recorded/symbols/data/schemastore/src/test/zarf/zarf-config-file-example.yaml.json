@@ -1,12 +1,16 @@
 {
   "flat": "n=22 b=5084 sha256=36540a5b715e01c06fc271dcbb57e314418b67f95429c7e954cef9315ad2c3ff",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "zarf-config-file-example.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2249 sha256=adc6fe76a98956cd110a768d561d8fbe576057718f4dd213e2bbd00ce7f5c7a7"
   },
   "hierarchical": "n=6 b=6224 sha256=428121d2d05bd8bb42507b19a3dae93f12aaf0ea4e942c7b288e93035d3ece63",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "zarf-config-file-example.yaml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=6 b=2166 sha256=0074a9087c551b6fa0304b643a9dcab99f4e53f7ce72a3d048893dc528b4c559"
   },
   "limit": 10

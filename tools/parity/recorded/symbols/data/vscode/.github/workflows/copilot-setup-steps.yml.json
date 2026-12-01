@@ -1,12 +1,16 @@
 {
   "flat": "n=65 b=15797 sha256=7c98abaf04aa5211622f48ca0a3a4576d4aaee0b36d3847047314c3f41da98d4",
   "flatLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "copilot-setup-steps.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=10 b=2188 sha256=047dbea0bc58900f63b3610e8bee4a9e4be2f03baaa715158cbce66d8b836277"
   },
   "hierarchical": "n=4 b=19703 sha256=c7233e57863b9a4fc6391adabe6ad1e0654db4a968db45dce47d728bd00f3848",
   "hierarchicalLimited": {
-    "limitReached": null,
+    "limitReached": [
+      "copilot-setup-steps.yml: For performance reasons, document symbols have been limited to 10 items."
+    ],
     "result": "n=4 b=2096 sha256=0b9590411e98823c807de4278fe402f612770cf0c41196450701cc08e812d56c"
   },
   "limit": 10

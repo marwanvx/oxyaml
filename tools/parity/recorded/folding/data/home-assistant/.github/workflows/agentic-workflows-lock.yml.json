@@ -3,7 +3,9 @@
   "default": "n=22 b=1470 sha256=4d37fb5928912d9c3103c7a42b70b4016044195da5c97129e40703fb2b1b90c3",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "agentic-workflows-lock.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=1afc3c8b9494e44db64e77f34db2a1b2c83021f6e997d5a4d8d3af671da35f08"
   }
 }

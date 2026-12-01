@@ -3,7 +3,9 @@
   "default": "n=33 b=2256 sha256=053164c9e09fa0094e9a402123ac6b0c8b59541333459214fa5be398e3c28ba8",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "Google.clang-format.yml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=335 sha256=e33f7fd392471a8b76497f7588c5de41d636bd4477ceb2a8bafdef5812010b5b"
   }
 }

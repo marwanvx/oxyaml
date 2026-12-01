@@ -3,7 +3,9 @@
   "default": "n=17 b=1139 sha256=751f26534a233003eedd8148a39b192b743bf88a73d54d40f0c1ffdf1cf03943",
   "limit": 5,
   "limited": {
-    "limitReached": null,
+    "limitReached": [
+      "scaler-deployment.yaml: For performance reasons, folding ranges have been limited to 5 items."
+    ],
     "result": "n=5 b=331 sha256=69e2dbe949282b10d70a9c35188d6e98affb6250f7975e1b36e8d2ba0cc1f3bd"
   }
 }
