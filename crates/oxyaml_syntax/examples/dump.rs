@@ -555,7 +555,8 @@ fn main() {
                     println!("null");
                     continue;
                 };
-                let r = cst::parse(&src, false);
+                let bump = bumpalo::Bump::new();
+                let r = cst::parse(&src, false, &bump);
                 let mut out = String::new();
                 tokens(&mut out, &r.tokens);
                 println!("{out}");
@@ -611,8 +612,30 @@ fn main() {
             let Some(src) = args.get(1).and_then(|p| read(p)) else {
                 return;
             };
-            let r = cst::parse(&src, true);
-            println!("{} top-level tokens", r.tokens.len());
+            // median of 5 runs per stage: CST only, then the whole `parse_with` (CST, compose, AST)
+            let median = |f: &dyn Fn()| {
+                let mut t: Vec<_> = (0..5)
+                    .map(|_| {
+                        let s = std::time::Instant::now();
+                        f();
+                        s.elapsed()
+                    })
+                    .collect();
+                t.sort();
+                t[2]
+            };
+            let cst_t = median(&|| {
+                let bump = bumpalo::Bump::new();
+                drop(std::hint::black_box(cst::parse(&src, true, &bump)));
+            });
+            let all_t = median(&|| {
+                drop(std::hint::black_box(oxyaml_syntax::parse_with(
+                    &src,
+                    &ParseOptions::default(),
+                    None,
+                )));
+            });
+            println!("cst {cst_t:?}, parse_with {all_t:?}");
         }
         _ => eprintln!("usage: dump cst|doc|ast FILE... | run FILE"),
     }

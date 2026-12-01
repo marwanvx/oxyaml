@@ -76,12 +76,21 @@ pub fn parse(text: &str, options: &ParseOptions) -> ParsedFile {
 pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) -> ParsedFile {
     // yls: `isLastLineEmpty ? new Parser() : new Parser(lineCounter.addNewLine)`
     let count_lines = !document.is_some_and(ast::is_last_line_empty);
-    let tokens = cst::parse(text, count_lines);
-    let mut documents = compose::compose(text, &tokens.tokens, true, text.len(), options);
-    let mut headers = doc::header_comments::document_header_comments(&tokens.tokens).into_iter();
+    // the CST (and its arena) is freed before the AST is built, so the two are never in memory together
+    let (mut documents, line_starts) = {
+        let bump = bumpalo::Bump::new();
+        let tokens = cst::parse(text, count_lines, &bump);
+        let mut documents =
+            compose::compose(text, count_lines, &tokens.tokens, true, text.len(), options);
+        let mut headers =
+            doc::header_comments::document_header_comments(&tokens.tokens).into_iter();
+        for d in &mut documents {
+            d.header_comments = headers.next().unwrap_or_default();
+        }
+        (documents, tokens.line_starts)
+    };
     for d in &mut documents {
-        d.header_comments = headers.next().unwrap_or_default();
-        d.ast = ast::convert_document(d, text, tokens.line_starts.as_deref());
+        d.ast = ast::convert_document(d, text, line_starts.as_deref());
     }
     ParsedFile { documents }
 }

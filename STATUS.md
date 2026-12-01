@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.7 parse speed — resume from branch `wip/m1-1.7-parse-perf` (unfinished, does not build) or restart it; then 1.8/2.4/3.5 refactor checks (add a parse cache per document version), 4.1 status.
+Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.8/2.4/3.5 refactor checks (add a parse cache per document version), then 4.1 status
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
@@ -31,6 +31,21 @@ Chosen: a Rust port of eemeli/yaml 2.8.3 (the oracle's parser); table and reason
 | Rust port (lexer + parser) | 42 ms (+21 ms tree drop) | 0.42 ms | 55 MB | 4,316 / 4,316 files |
 
 The parse budget is 20 ms (docs/PLAN.md); M1 moves the CST to a flat arena layout to meet it.
+
+## Parse speed (M1 1.7)
+2026-12-01, bench big.yaml (1.16 MB, 50k lines). Wall time: `cargo build --release -p oxyaml_syntax --example dump && target/release/examples/dump run tools/bench/results/big.yaml` (median of 5 per stage, 3 runs).
+Instructions: `cargo bench -p oxyaml_benchmark` (`oxyaml_syntax::parse`: CST, compose, AST, drop).
+
+| | CST build + drop | whole parse | Ir small / big | peak RSS (`dump run`) |
+|---|---|---|---|---|
+| before 1.7 (heap CST) | 57–62 ms | 178–181 ms | 7.85M / 795.5M | 142 MB |
+| after 1.7 (arena CST) | 57–62 ms | 144–150 ms | 6.43M / 653.4M | 139 MB |
+
+Before 1.7 the whole parse split as CST build 39 ms, compose 61 ms, AST 34 ms, CST drop 18 ms, then dropping the documents.
+The CST build is instruction-bound: callgrind gives 221M Ir for it on big.yaml (~190 Ir per byte) at about 1 IPC, so the
+20 ms budget needs fewer instructions in the lexer/parser hot paths (`Parser::step`/`next`, `token_type` string matching,
+the lexer's line slicing), not a different layout. jemalloc via `LD_PRELOAD` was slower than glibc malloc. The unfinished
+branch `wip/m1-1.7-parse-perf` (streamed compose, boxed node extras, Fx hashing) targets compose and is not merged.
 
 ## Fuzzing (M1 1.5)
 `fuzz/seed.sh && RUSTC_BOOTSTRAP=1 cargo fuzz run fuzz_parse -- -max_total_time=3600 -dict=fuzz/yaml.dict -timeout=10 -rss_limit_mb=2048`

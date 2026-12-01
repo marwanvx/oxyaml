@@ -78,7 +78,7 @@ pub(crate) fn compose_node(
         }
         _ => {
             let message = if let cst::Node::Error { message, .. } = token {
-                message.clone()
+                message.to_string()
             } else {
                 errors::unsupported_token(super::node_type(token))
             };

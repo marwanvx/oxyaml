@@ -279,7 +279,11 @@ fn parse_block_scalar_header(
             },
             Prop::Node(n) => {
                 if let crate::cst::Node::Error { message, .. } = &**n {
-                    sink.error(Pos::node(n), ErrorCode::UnexpectedToken, message.clone());
+                    sink.error(
+                        Pos::node(n),
+                        ErrorCode::UnexpectedToken,
+                        message.to_string(),
+                    );
                 } else {
                     sink.error(
                         Pos::node(n),

@@ -59,9 +59,9 @@ struct Composer<'t, 'o> {
 }
 
 /// `new Composer(options).compose(tokens, forceDoc, endOffset)`.
-pub(crate) fn compose(
-    text: &str,
-    tokens: &[cst::Node<'_>],
+pub(crate) fn compose<'t>(
+    text: &'t str,
+    tokens: &[cst::Node<'t>],
     force_doc: bool,
     end_offset: usize,
     options: &ParseOptions,

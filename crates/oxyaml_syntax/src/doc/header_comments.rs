@@ -41,7 +41,8 @@ mod tests {
     use super::*;
 
     fn headers(src: &str) -> Vec<Vec<String>> {
-        document_header_comments(&cst::parse(src, false).tokens)
+        let bump = bumpalo::Bump::new();
+        document_header_comments(&cst::parse(src, false, &bump).tokens)
     }
 
     #[test]

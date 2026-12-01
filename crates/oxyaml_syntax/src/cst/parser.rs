@@ -7,6 +7,7 @@
 
 use super::lexer::Lexer;
 use super::tokens::*;
+use bumpalo::Bump;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
@@ -39,7 +40,7 @@ fn find_non_empty_index(list: &[Tok<'_>]) -> Option<usize> {
 }
 
 /// getPrevProps(parent)
-fn prev_props<'b, 'a>(parent: Option<&'b mut Node<'a>>) -> Option<&'b mut Vec<Tok<'a>>> {
+fn prev_props<'b, 'a>(parent: Option<&'b mut Node<'a>>) -> Option<&'b mut BVec<'a, Tok<'a>>> {
     match parent? {
         Node::Document(d) => Some(&mut d.start),
         Node::BlockMap(c) => {
@@ -56,10 +57,15 @@ fn prev_props<'b, 'a>(parent: Option<&'b mut Node<'a>>) -> Option<&'b mut Vec<To
 }
 
 /// getFirstKeyStartProps(prev): note, may modify the input array (splices the tail out).
-fn first_key_start_props<'a>(prev: Option<&mut Vec<Tok<'a>>>) -> Vec<Tok<'a>> {
-    let Some(prev) = prev else { return Vec::new() };
+fn first_key_start_props<'a>(
+    prev: Option<&mut BVec<'a, Tok<'a>>>,
+    bump: &'a Bump,
+) -> BVec<'a, Tok<'a>> {
+    let Some(prev) = prev else {
+        return BVec::new_in(bump);
+    };
     if prev.is_empty() {
-        return Vec::new();
+        return BVec::new_in(bump);
     }
     let mut i = prev.len() as isize;
     loop {
@@ -83,7 +89,7 @@ fn first_key_start_props<'a>(prev: Option<&mut Vec<Tok<'a>>>) -> Vec<Tok<'a>> {
     prev.split_off(i.min(prev.len()))
 }
 
-fn fix_flow_seq_items(fc: &mut FlowCollection<'_>) {
+fn fix_flow_seq_items<'a>(fc: &mut FlowCollection<'a>, bump: &'a Bump) {
     if fc.start.ty != Ty::FlowSeqStart {
         return;
     }
@@ -93,7 +99,7 @@ fn fix_flow_seq_items(fc: &mut FlowCollection<'_>) {
             && !includes_token(&it.start, Ty::ExplicitKeyInd)
             && !includes_token(sep, Ty::MapValueInd)
         {
-            let sep = it.sep.take().unwrap_or_default();
+            let sep = it.sep.take().unwrap_or_else(|| BVec::new_in(bump));
             // if (it.key) it.value = it.key; delete it.key
             if let Key::Node(k) = std::mem::replace(&mut it.key, Key::Absent) {
                 it.value = Some(k);
@@ -111,6 +117,7 @@ fn fix_flow_seq_items(fc: &mut FlowCollection<'_>) {
 }
 
 struct Parser<'a> {
+    bump: &'a Bump,
     at_new_line: bool,
     at_scalar: bool,
     indent: usize,
@@ -130,8 +137,9 @@ pub struct ParseResult<'a> {
 }
 
 /// Parse a whole YAML stream (the equivalent of `[...new Parser(lc.addNewLine).parse(src)]`).
-pub fn parse(src: &str, count_lines: bool) -> ParseResult<'_> {
+pub fn parse<'a>(src: &'a str, count_lines: bool, bump: &'a Bump) -> ParseResult<'a> {
     let mut p = Parser {
+        bump,
         at_new_line: true,
         at_scalar: false,
         indent: 0,
@@ -202,7 +210,7 @@ impl<'a> Parser<'a> {
             return;
         }
         let Some(ty) = token_type(source) else {
-            let message = format!("Not a YAML token: {source}");
+            let message = &*self.bump.alloc_str(&format!("Not a YAML token: {source}"));
             self.pop(Some(Node::Error {
                 offset: self.offset,
                 message,
@@ -283,6 +291,7 @@ impl<'a> Parser<'a> {
     }
 
     fn pop(&mut self, error: Option<Node<'a>>) {
+        let bump = self.bump;
         let token = match error {
             Some(e) => e,
             None => {
@@ -291,7 +300,7 @@ impl<'a> Parser<'a> {
                 } else {
                     self.out.push(Node::Error {
                         offset: self.offset,
-                        message: "Tried to pop an empty stack".to_string(),
+                        message: "Tried to pop an empty stack",
                         source: "",
                     });
                     return;
@@ -315,7 +324,7 @@ impl<'a> Parser<'a> {
                     // Ignore all indent for top-level flow collections
                     fc.indent = 0;
                 }
-                fix_flow_seq_items(fc);
+                fix_flow_seq_items(fc, bump);
             }
             _ => {}
         }
@@ -324,23 +333,23 @@ impl<'a> Parser<'a> {
             return;
         };
         match top {
-            Node::Document(d) => d.value = Some(Box::new(token)),
-            Node::BlockScalar(b) => b.props.push(Prop::Node(Box::new(token))), // error
+            Node::Document(d) => d.value = Some(bump.alloc(token)),
+            Node::BlockScalar(b) => b.props.push(Prop::Node(bump.alloc(token))), // error
             Node::BlockMap(c) => {
                 let Some(it) = c.items.last_mut() else { return };
                 if it.value.is_some() {
                     c.items.push(Item::pair(
-                        Vec::new(),
-                        Key::Node(Box::new(token)),
-                        Vec::new(),
+                        BVec::new_in(bump),
+                        Key::Node(bump.alloc(token)),
+                        BVec::new_in(bump),
                     ));
                     self.on_key_line = true;
                     return;
                 } else if it.sep.is_some() {
-                    it.value = Some(Box::new(token));
+                    it.value = Some(bump.alloc(token));
                 } else {
-                    it.key = Key::Node(Box::new(token));
-                    it.sep = Some(Vec::new());
+                    it.key = Key::Node(bump.alloc(token));
+                    it.sep = Some(BVec::new_in(bump));
                     self.on_key_line = !it.explicit_key;
                     return;
                 }
@@ -348,27 +357,27 @@ impl<'a> Parser<'a> {
             Node::BlockSeq(c) => {
                 let Some(it) = c.items.last_mut() else { return };
                 if it.value.is_some() {
-                    let mut ni = Item::new(Vec::new());
-                    ni.value = Some(Box::new(token));
+                    let mut ni = Item::new(BVec::new_in(bump));
+                    ni.value = Some(bump.alloc(token));
                     c.items.push(ni);
                 } else {
-                    it.value = Some(Box::new(token));
+                    it.value = Some(bump.alloc(token));
                 }
             }
             Node::Flow(f) => {
                 match f.items.last_mut() {
                     Some(it) if it.value.is_none() => {
                         if it.sep.is_some() {
-                            it.value = Some(Box::new(token));
+                            it.value = Some(bump.alloc(token));
                         } else {
-                            it.key = Key::Node(Box::new(token));
-                            it.sep = Some(Vec::new());
+                            it.key = Key::Node(bump.alloc(token));
+                            it.sep = Some(BVec::new_in(bump));
                         }
                     }
                     _ => f.items.push(Item::pair(
-                        Vec::new(),
-                        Key::Node(Box::new(token)),
-                        Vec::new(),
+                        BVec::new_in(bump),
+                        Key::Node(bump.alloc(token)),
+                        BVec::new_in(bump),
                     )),
                 }
                 return;
@@ -387,7 +396,7 @@ impl<'a> Parser<'a> {
         let Some(top) = self.stack.last_mut() else {
             return;
         };
-        let taken: Option<Vec<Tok<'a>>> = {
+        let taken: Option<BVec<'a, Tok<'a>>> = {
             let placed: Option<&mut Node<'a>> = match top {
                 Node::Document(d) => d.value.as_deref_mut(),
                 Node::BlockMap(c) | Node::BlockSeq(c) => {
@@ -428,6 +437,7 @@ impl<'a> Parser<'a> {
     }
 
     fn stream(&mut self) {
+        let bump = self.bump;
         match self.ty {
             Ty::DirectiveLine => self.out.push(Node::Directive {
                 offset: self.offset,
@@ -440,7 +450,7 @@ impl<'a> Parser<'a> {
             Ty::DocMode | Ty::DocStart => {
                 let mut doc = Document {
                     offset: self.offset,
-                    start: Vec::new(),
+                    start: BVec::new_in(bump),
                     value: None,
                     end: None,
                 };
@@ -450,7 +460,10 @@ impl<'a> Parser<'a> {
                 self.stack.push(Node::Document(doc));
             }
             _ => {
-                let message = format!("Unexpected {} token in YAML stream", self.ty.as_str());
+                let message = &*self.bump.alloc_str(&format!(
+                    "Unexpected {} token in YAML stream",
+                    self.ty.as_str()
+                ));
                 self.out.push(Node::Error {
                     offset: self.offset,
                     message,
@@ -487,7 +500,10 @@ impl<'a> Parser<'a> {
         if let Some(bv) = self.start_block_value() {
             self.stack.push(bv);
         } else {
-            let message = format!("Unexpected {} token in YAML document", self.ty.as_str());
+            let message = &*self.bump.alloc_str(&format!(
+                "Unexpected {} token in YAML document",
+                self.ty.as_str()
+            ));
             self.out.push(Node::Error {
                 offset: self.offset,
                 message,
@@ -497,25 +513,25 @@ impl<'a> Parser<'a> {
     }
 
     fn scalar(&mut self) {
+        let bump = self.bump;
         if self.ty == Ty::MapValueInd {
             let st = self.source_token();
             let Some(Node::Scalar(mut scalar)) = self.stack.pop() else {
                 return;
             };
-            let start = first_key_start_props(prev_props(self.stack.last_mut()));
-            let sep = match scalar.end.take() {
-                Some(mut e) => {
-                    e.push(st);
-                    e
-                }
-                None => vec![st],
+            let start = first_key_start_props(prev_props(self.stack.last_mut()), bump);
+            let sep = if let Some(mut e) = scalar.end.take() {
+                e.push(st);
+                e
+            } else {
+                bumpalo::vec![in bump; st]
             };
             let map = Collection {
                 offset: scalar.offset,
                 indent: scalar.indent,
-                items: vec![Item::pair(
+                items: bumpalo::vec![in bump; Item::pair(
                     start,
-                    Key::Node(Box::new(Node::Scalar(scalar))),
+                    Key::Node(bump.alloc(Node::Scalar(scalar))),
                     sep,
                 )],
             };
@@ -565,6 +581,7 @@ impl<'a> Parser<'a> {
     }
 
     fn block_map(&mut self) {
+        let bump = self.bump;
         let st = self.source_token();
         let ty = self.ty;
         let cur_indent = self.indent;
@@ -604,7 +621,7 @@ impl<'a> Parser<'a> {
                             e.push(st);
                         }
                     } else {
-                        map.items.push(Item::new(vec![st]));
+                        map.items.push(Item::new(bumpalo::vec![in bump; st]));
                     }
                 } else if let Some(sep) = it.sep.as_mut() {
                     sep.push(st);
@@ -618,7 +635,7 @@ impl<'a> Parser<'a> {
                 return;
             };
             if it.value.is_some() {
-                map.items.push(Item::new(vec![st]));
+                map.items.push(Item::new(bumpalo::vec![in bump; st]));
             } else if let Some(sep) = it.sep.as_mut() {
                 sep.push(st);
             } else {
@@ -662,7 +679,7 @@ impl<'a> Parser<'a> {
             };
             let at_map_indent = !self.on_key_line && cur_indent == map_indent;
             let mut pending: Option<Node<'a>> = None;
-            let default_start: Option<Vec<Tok<'a>>>;
+            let default_start: Option<BVec<'a, Tok<'a>>>;
             {
                 let Some(Node::BlockMap(map)) = self.stack.last_mut() else {
                     return;
@@ -673,7 +690,7 @@ impl<'a> Parser<'a> {
                 let at_next_item =
                     at_map_indent && (it.sep.is_some() || it.explicit_key) && ty != Ty::SeqItemInd;
                 // For empty nodes, assign newline-separated not indented empty tokens to following node
-                let mut start: Vec<Tok<'a>> = Vec::new();
+                let mut start: BVec<'a, Tok<'a>> = BVec::new_in(bump);
                 if at_next_item
                     && it.value.is_none()
                     && let Some(sep) = it.sep.as_mut()
@@ -718,12 +735,12 @@ impl<'a> Parser<'a> {
                             ni.explicit_key = true;
                             map.items.push(ni);
                         } else {
-                            let mut ni = Item::new(vec![st]);
+                            let mut ni = Item::new(bumpalo::vec![in bump; st]);
                             ni.explicit_key = true;
                             pending = Some(Node::BlockMap(Collection {
                                 offset: cur_offset,
                                 indent: cur_indent,
-                                items: vec![ni],
+                                items: bumpalo::vec![in bump; ni],
                             }));
                         }
                         self.on_key_line = true;
@@ -733,24 +750,28 @@ impl<'a> Parser<'a> {
                         return;
                     }
                     Ty::MapValueInd => {
-                        let mk = |start: Vec<Tok<'a>>| {
+                        let mk = |start: BVec<'a, Tok<'a>>| {
                             Node::BlockMap(Collection {
                                 offset: cur_offset,
                                 indent: cur_indent,
-                                items: vec![Item::pair(start, Key::Null, vec![st])],
+                                items: bumpalo::vec![in bump; Item::pair(start, Key::Null, bumpalo::vec![in bump; st])],
                             })
                         };
                         if it.explicit_key {
                             if it.sep.is_none() {
                                 if includes_token(&it.start, Ty::Newline) {
                                     it.key = Key::Null;
-                                    it.sep = Some(vec![st]);
+                                    it.sep = Some(bumpalo::vec![in bump; st]);
                                 } else {
-                                    let s2 = first_key_start_props(Some(&mut it.start));
+                                    let s2 = first_key_start_props(Some(&mut it.start), bump);
                                     pending = Some(mk(s2));
                                 }
                             } else if it.value.is_some() {
-                                map.items.push(Item::pair(Vec::new(), Key::Null, vec![st]));
+                                map.items.push(Item::pair(
+                                    BVec::new_in(bump),
+                                    Key::Null,
+                                    bumpalo::vec![in bump; st],
+                                ));
                             } else if it
                                 .sep
                                 .as_deref()
@@ -763,14 +784,14 @@ impl<'a> Parser<'a> {
                                     .as_deref()
                                     .is_some_and(|s| includes_token(s, Ty::Newline))
                             {
-                                let s2 = first_key_start_props(Some(&mut it.start));
+                                let s2 = first_key_start_props(Some(&mut it.start), bump);
                                 let key = std::mem::replace(&mut it.key, Key::Absent);
-                                let mut sep = it.sep.take().unwrap_or_default();
+                                let mut sep = it.sep.take().unwrap_or_else(|| BVec::new_in(bump));
                                 sep.push(st);
                                 pending = Some(Node::BlockMap(Collection {
                                     offset: cur_offset,
                                     indent: cur_indent,
-                                    items: vec![Item::pair(s2, key, sep)],
+                                    items: bumpalo::vec![in bump; Item::pair(s2, key, sep)],
                                 }));
                             } else if !start.is_empty() {
                                 // Not actually at next item
@@ -783,15 +804,19 @@ impl<'a> Parser<'a> {
                             }
                         } else if it.sep.is_none() {
                             it.key = Key::Null;
-                            it.sep = Some(vec![st]);
+                            it.sep = Some(bumpalo::vec![in bump; st]);
                         } else if it.value.is_some() || at_next_item {
-                            map.items.push(Item::pair(start, Key::Null, vec![st]));
+                            map.items.push(Item::pair(
+                                start,
+                                Key::Null,
+                                bumpalo::vec![in bump; st],
+                            ));
                         } else if it
                             .sep
                             .as_deref()
                             .is_some_and(|s| includes_token(s, Ty::MapValueInd))
                         {
-                            pending = Some(mk(Vec::new()));
+                            pending = Some(mk(BVec::new_in(bump)));
                         } else if let Some(sep) = it.sep.as_mut() {
                             sep.push(st);
                         }
@@ -804,14 +829,17 @@ impl<'a> Parser<'a> {
                     Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar => {
                         let Some(fs) = fs else { return };
                         if at_next_item || it.value.is_some() {
-                            map.items
-                                .push(Item::pair(start, Key::Node(Box::new(fs)), Vec::new()));
+                            map.items.push(Item::pair(
+                                start,
+                                Key::Node(bump.alloc(fs)),
+                                BVec::new_in(bump),
+                            ));
                             self.on_key_line = true;
                         } else if it.sep.is_some() {
                             self.stack.push(fs);
                         } else {
-                            it.key = Key::Node(Box::new(fs));
-                            it.sep = Some(Vec::new());
+                            it.key = Key::Node(bump.alloc(fs));
+                            it.sep = Some(BVec::new_in(bump));
                             self.on_key_line = true;
                         }
                         return;
@@ -837,7 +865,7 @@ impl<'a> Parser<'a> {
                     if err {
                         self.pop(Some(Node::Error {
                             offset: self.offset,
-                            message: "Unexpected block-seq-ind on same line with key".to_string(),
+                            message: "Unexpected block-seq-ind on same line with key",
                             source: self.source,
                         }));
                         return;
@@ -854,6 +882,7 @@ impl<'a> Parser<'a> {
     }
 
     fn block_sequence(&mut self) {
+        let bump = self.bump;
         let st = self.source_token();
         let ty = self.ty;
         let cur_indent = self.indent;
@@ -889,7 +918,7 @@ impl<'a> Parser<'a> {
                                 e.push(st);
                             }
                         } else {
-                            seq.items.push(Item::new(vec![st]));
+                            seq.items.push(Item::new(bumpalo::vec![in bump; st]));
                         }
                     } else {
                         it.start.push(st);
@@ -898,7 +927,7 @@ impl<'a> Parser<'a> {
                 }
                 Ty::Space | Ty::Comment => {
                     if it.value.is_some() {
-                        seq.items.push(Item::new(vec![st]));
+                        seq.items.push(Item::new(bumpalo::vec![in bump; st]));
                     } else {
                         if indented_comment {
                             let n = seq.items.len();
@@ -940,7 +969,7 @@ impl<'a> Parser<'a> {
                         break 'sw;
                     }
                     if it.value.is_some() || includes_token(&it.start, Ty::SeqItemInd) {
-                        seq.items.push(Item::new(vec![st]));
+                        seq.items.push(Item::new(bumpalo::vec![in bump; st]));
                     } else {
                         it.start.push(st);
                     }
@@ -960,6 +989,7 @@ impl<'a> Parser<'a> {
     }
 
     fn flow_collection(&mut self) {
+        let bump = self.bump;
         let st = self.source_token();
         let ty = self.ty;
         if ty == Ty::FlowErrorEnd {
@@ -994,7 +1024,7 @@ impl<'a> Parser<'a> {
                     Ty::Comma | Ty::ExplicitKeyInd => {
                         match fc.items.last_mut() {
                             Some(it) if it.sep.is_none() => it.start.push(st),
-                            _ => fc.items.push(Item::new(vec![st])),
+                            _ => fc.items.push(Item::new(bumpalo::vec![in bump; st])),
                         }
                         return;
                     }
@@ -1005,10 +1035,14 @@ impl<'a> Parser<'a> {
                                     sep.push(st);
                                 } else {
                                     it.key = Key::Null;
-                                    it.sep = Some(vec![st]);
+                                    it.sep = Some(bumpalo::vec![in bump; st]);
                                 }
                             }
-                            _ => fc.items.push(Item::pair(Vec::new(), Key::Null, vec![st])),
+                            _ => fc.items.push(Item::pair(
+                                BVec::new_in(bump),
+                                Key::Null,
+                                bumpalo::vec![in bump; st],
+                            )),
                         }
                         return;
                     }
@@ -1021,7 +1055,7 @@ impl<'a> Parser<'a> {
                                     it.start.push(st);
                                 }
                             }
-                            _ => fc.items.push(Item::new(vec![st])),
+                            _ => fc.items.push(Item::new(bumpalo::vec![in bump; st])),
                         }
                         return;
                     }
@@ -1032,14 +1066,14 @@ impl<'a> Parser<'a> {
                                 if it.sep.is_some() {
                                     push_fs = Some(fs);
                                 } else {
-                                    it.key = Key::Node(Box::new(fs));
-                                    it.sep = Some(Vec::new());
+                                    it.key = Key::Node(bump.alloc(fs));
+                                    it.sep = Some(BVec::new_in(bump));
                                 }
                             }
                             _ => fc.items.push(Item::pair(
-                                Vec::new(),
-                                Key::Node(Box::new(fs)),
-                                Vec::new(),
+                                BVec::new_in(bump),
+                                Key::Node(bump.alloc(fs)),
+                                BVec::new_in(bump),
                             )),
                         }
                     }
@@ -1096,18 +1130,18 @@ impl<'a> Parser<'a> {
                 let Some(Node::Flow(mut fc)) = self.stack.pop() else {
                     return;
                 };
-                let start = first_key_start_props(prev_props(self.stack.last_mut()));
-                fix_flow_seq_items(&mut fc);
+                let start = first_key_start_props(prev_props(self.stack.last_mut()), bump);
+                fix_flow_seq_items(&mut fc, bump);
                 let mut sep = if fc.end.len() > 1 {
                     fc.end.split_off(1)
                 } else {
-                    Vec::new()
+                    BVec::new_in(bump)
                 };
                 sep.push(st);
                 let map = Collection {
                     offset: fc.offset,
                     indent: fc.indent,
-                    items: vec![Item::pair(start, Key::Node(Box::new(Node::Flow(fc))), sep)],
+                    items: bumpalo::vec![in bump; Item::pair(start, Key::Node(bump.alloc(Node::Flow(fc))), sep)],
                 };
                 self.on_key_line = true;
                 self.stack.push(Node::BlockMap(map));
@@ -1130,6 +1164,7 @@ impl<'a> Parser<'a> {
     }
 
     fn start_block_value(&mut self) -> Option<Node<'a>> {
+        let bump = self.bump;
         let st = self.source_token();
         match self.ty {
             Ty::Alias | Ty::Scalar | Ty::SingleQuotedScalar | Ty::DoubleQuotedScalar => {
@@ -1138,40 +1173,40 @@ impl<'a> Parser<'a> {
             Ty::BlockScalarHeader => Some(Node::BlockScalar(BlockScalar {
                 offset: self.offset,
                 indent: self.indent,
-                props: vec![Prop::Tok(st)],
+                props: bumpalo::vec![in bump; Prop::Tok(st)],
                 source: "",
             })),
             Ty::FlowMapStart | Ty::FlowSeqStart => Some(Node::Flow(FlowCollection {
                 offset: self.offset,
                 indent: self.indent,
                 start: st,
-                items: Vec::new(),
-                end: Vec::new(),
+                items: BVec::new_in(bump),
+                end: BVec::new_in(bump),
             })),
             Ty::SeqItemInd => Some(Node::BlockSeq(Collection {
                 offset: self.offset,
                 indent: self.indent,
-                items: vec![Item::new(vec![st])],
+                items: bumpalo::vec![in bump; Item::new(bumpalo::vec![in bump; st])],
             })),
             Ty::ExplicitKeyInd => {
                 self.on_key_line = true;
-                let mut start = first_key_start_props(prev_props(self.stack.last_mut()));
+                let mut start = first_key_start_props(prev_props(self.stack.last_mut()), bump);
                 start.push(st);
                 let mut it = Item::new(start);
                 it.explicit_key = true;
                 Some(Node::BlockMap(Collection {
                     offset: self.offset,
                     indent: self.indent,
-                    items: vec![it],
+                    items: bumpalo::vec![in bump; it],
                 }))
             }
             Ty::MapValueInd => {
                 self.on_key_line = true;
-                let start = first_key_start_props(prev_props(self.stack.last_mut()));
+                let start = first_key_start_props(prev_props(self.stack.last_mut()), bump);
                 Some(Node::BlockMap(Collection {
                     offset: self.offset,
                     indent: self.indent,
-                    items: vec![Item::pair(start, Key::Null, vec![st])],
+                    items: bumpalo::vec![in bump; Item::pair(start, Key::Null, bumpalo::vec![in bump; st])],
                 }))
             }
             _ => None,
@@ -1179,10 +1214,11 @@ impl<'a> Parser<'a> {
     }
 
     fn document_end(&mut self) {
+        let bump = self.bump;
         if self.ty != Ty::DocMode {
             let st = self.source_token();
             if let Some(Node::DocEnd(d)) = self.stack.last_mut() {
-                d.end.get_or_insert_with(Vec::new).push(st);
+                d.end.get_or_insert_with(|| BVec::new_in(bump)).push(st);
             }
             if self.ty == Ty::Newline {
                 self.pop(None);
@@ -1191,6 +1227,7 @@ impl<'a> Parser<'a> {
     }
 
     fn line_end(&mut self) {
+        let bump = self.bump;
         let st = self.source_token();
         match self.ty {
             Ty::Comma
@@ -1208,10 +1245,16 @@ impl<'a> Parser<'a> {
                 }
                 // all other values are errors
                 match self.stack.last_mut() {
-                    Some(Node::Scalar(s)) => s.end.get_or_insert_with(Vec::new).push(st),
-                    Some(Node::Document(d)) => d.end.get_or_insert_with(Vec::new).push(st),
+                    Some(Node::Scalar(s)) => {
+                        s.end.get_or_insert_with(|| BVec::new_in(bump)).push(st);
+                    }
+                    Some(Node::Document(d)) => {
+                        d.end.get_or_insert_with(|| BVec::new_in(bump)).push(st);
+                    }
                     Some(Node::Flow(f)) => f.end.push(st),
-                    Some(Node::DocEnd(d)) => d.end.get_or_insert_with(Vec::new).push(st),
+                    Some(Node::DocEnd(d)) => {
+                        d.end.get_or_insert_with(|| BVec::new_in(bump)).push(st);
+                    }
                     _ => {}
                 }
                 if self.ty == Ty::Newline {

@@ -2,6 +2,9 @@
 
 use super::lexer::{BOM, DOCUMENT, FLOW_END, SCALAR};
 
+/// Arena-backed list: building a CST does no per-node malloc and dropping it is free.
+pub use bumpalo::collections::Vec as BVec;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Ty {
     ByteOrderMark,
@@ -110,14 +113,14 @@ pub struct Scalar<'a> {
     pub offset: usize,
     pub indent: usize,
     pub source: &'a str,
-    pub end: Option<Vec<Tok<'a>>>,
+    pub end: Option<BVec<'a, Tok<'a>>>,
 }
 
 #[derive(Debug)]
 pub struct BlockScalar<'a> {
     pub offset: usize,
     pub indent: usize,
-    pub props: Vec<Prop<'a>>,
+    pub props: BVec<'a, Prop<'a>>,
     pub source: &'a str,
 }
 
@@ -125,29 +128,29 @@ pub struct BlockScalar<'a> {
 #[derive(Debug)]
 pub enum Prop<'a> {
     Tok(Tok<'a>),
-    Node(Box<Node<'a>>),
+    Node(&'a mut Node<'a>),
 }
 
 #[derive(Debug)]
 pub struct Document<'a> {
     pub offset: usize,
-    pub start: Vec<Tok<'a>>,
-    pub value: Option<Box<Node<'a>>>,
-    pub end: Option<Vec<Tok<'a>>>,
+    pub start: BVec<'a, Tok<'a>>,
+    pub value: Option<&'a mut Node<'a>>,
+    pub end: Option<BVec<'a, Tok<'a>>>,
 }
 
 #[derive(Debug)]
 pub struct DocEnd<'a> {
     pub offset: usize,
     pub source: &'a str,
-    pub end: Option<Vec<Tok<'a>>>,
+    pub end: Option<BVec<'a, Tok<'a>>>,
 }
 
 #[derive(Debug)]
 pub struct Collection<'a> {
     pub offset: usize,
     pub indent: usize,
-    pub items: Vec<Item<'a>>,
+    pub items: BVec<'a, Item<'a>>,
 }
 
 #[derive(Debug)]
@@ -155,8 +158,8 @@ pub struct FlowCollection<'a> {
     pub offset: usize,
     pub indent: usize,
     pub start: Tok<'a>,
-    pub items: Vec<Item<'a>>,
-    pub end: Vec<Tok<'a>>,
+    pub items: BVec<'a, Item<'a>>,
+    pub end: BVec<'a, Tok<'a>>,
 }
 
 /// JS distinguishes an absent `key`, `key: null` and a node.
@@ -164,20 +167,20 @@ pub struct FlowCollection<'a> {
 pub enum Key<'a> {
     Absent,
     Null,
-    Node(Box<Node<'a>>),
+    Node(&'a mut Node<'a>),
 }
 
 #[derive(Debug)]
 pub struct Item<'a> {
-    pub start: Vec<Tok<'a>>,
+    pub start: BVec<'a, Tok<'a>>,
     pub key: Key<'a>,
-    pub sep: Option<Vec<Tok<'a>>>,
-    pub value: Option<Box<Node<'a>>>,
+    pub sep: Option<BVec<'a, Tok<'a>>>,
+    pub value: Option<&'a mut Node<'a>>,
     pub explicit_key: bool,
 }
 
 impl<'a> Item<'a> {
-    pub fn new(start: Vec<Tok<'a>>) -> Self {
+    pub fn new(start: BVec<'a, Tok<'a>>) -> Self {
         Item {
             start,
             key: Key::Absent,
@@ -186,7 +189,7 @@ impl<'a> Item<'a> {
             explicit_key: false,
         }
     }
-    pub fn pair(start: Vec<Tok<'a>>, key: Key<'a>, sep: Vec<Tok<'a>>) -> Self {
+    pub fn pair(start: BVec<'a, Tok<'a>>, key: Key<'a>, sep: BVec<'a, Tok<'a>>) -> Self {
         Item {
             start,
             key,
@@ -207,7 +210,7 @@ pub enum Node<'a> {
     },
     Error {
         offset: usize,
-        message: String,
+        message: &'a str,
         source: &'a str,
     },
     Document(Document<'a>),
@@ -235,7 +238,7 @@ impl<'a> Node<'a> {
         matches!(self, Node::Scalar(_) | Node::Flow(_))
     }
     /// `node.end` when it is an array.
-    pub fn end_mut(&mut self) -> Option<&mut Vec<Tok<'a>>> {
+    pub fn end_mut(&mut self) -> Option<&mut BVec<'a, Tok<'a>>> {
         match self {
             Node::Scalar(s) => s.end.as_mut(),
             Node::Flow(f) => Some(&mut f.end),
@@ -248,66 +251,4 @@ impl<'a> Node<'a> {
 
 pub fn includes_token(list: &[Tok<'_>], ty: Ty) -> bool {
     list.iter().any(|t| t.ty == ty)
-}
-
-// ---- iterative drop -------------------------------------------------------------------------------------
-// A derived drop recurses once per nesting level; "- - - - ..." (100k levels) overflows the 8 MiB stack.
-// These Drop impls dismantle nested nodes with an explicit worklist instead.
-
-fn take_children<'a>(items: Vec<Item<'a>>, work: &mut Vec<Node<'a>>) {
-    for it in items {
-        if let Key::Node(k) = it.key {
-            work.push(*k);
-        }
-        if let Some(v) = it.value {
-            work.push(*v);
-        }
-    }
-}
-
-fn drain(mut work: Vec<Node<'_>>) {
-    while let Some(n) = work.pop() {
-        match n {
-            Node::BlockMap(mut c) | Node::BlockSeq(mut c) => {
-                take_children(std::mem::take(&mut c.items), &mut work);
-            }
-            Node::Flow(mut f) => take_children(std::mem::take(&mut f.items), &mut work),
-            Node::Document(mut d) => {
-                if let Some(v) = d.value.take() {
-                    work.push(*v);
-                }
-            }
-            _ => {}
-        }
-    }
-}
-
-impl Drop for Collection<'_> {
-    fn drop(&mut self) {
-        if self.items.is_empty() {
-            return;
-        }
-        let mut work = Vec::new();
-        take_children(std::mem::take(&mut self.items), &mut work);
-        drain(work);
-    }
-}
-
-impl Drop for FlowCollection<'_> {
-    fn drop(&mut self) {
-        if self.items.is_empty() {
-            return;
-        }
-        let mut work = Vec::new();
-        take_children(std::mem::take(&mut self.items), &mut work);
-        drain(work);
-    }
-}
-
-impl Drop for Document<'_> {
-    fn drop(&mut self) {
-        if let Some(v) = self.value.take() {
-            drain(vec![*v]);
-        }
-    }
 }

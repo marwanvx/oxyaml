@@ -94,3 +94,6 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
   with `&a &b x` it reports the first anchor; a whitespace-only file is parsed as `{<text>}` but positioned in the original.
 - 2026-12-01: a parity percentage over a corpus that changed since recording counts files without an oracle result as
   failures; classify the report (`no oracle result`, schema-only, other) before reading the number.
+- 2026-12-01: the CST build is instruction-bound (~190 Ir per input byte, about 1 IPC); moving it into an arena cut the whole
+  parse 18% but left the CST time unchanged, and jemalloc was slower than glibc. Before a layout change, divide callgrind Ir by
+  wall time: about 1 IPC means work, not memory. `perf` is blocked here (`perf_event_paranoid` = 4): use callgrind.

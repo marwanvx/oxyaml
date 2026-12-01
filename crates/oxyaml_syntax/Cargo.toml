@@ -12,6 +12,7 @@ publish = false
 workspace = true
 
 [dependencies]
+bumpalo.workspace = true
 text-size.workspace = true
 
 [dev-dependencies]

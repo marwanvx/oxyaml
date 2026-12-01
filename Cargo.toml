@@ -16,6 +16,7 @@ repository = "https://github.com/marwanvx/oxyaml"
 # the intended graph is in docs/ARCHITECTURE.md. External dependencies are added by the milestone
 # that first needs them, with the version chosen in docs/ARCHITECTURE.md "Dependencies".
 [workspace.dependencies]
+bumpalo = { version = "3.20", features = ["collections"] }
 anyhow = "1"
 crossbeam-channel = "0.5"
 gen-lsp-types = { version = "0.11", features = ["url"] }

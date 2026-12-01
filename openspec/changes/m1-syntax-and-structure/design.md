@@ -38,8 +38,11 @@ syntax diagnostics and structure features at parity; no panics; parse time measu
    threads with a large stack and a nesting limit returns a diagnostic beyond it (listed in docs/DIFFERENCES.md with a test
    if the oracle behaves otherwise). Fuzzing covers it.
 7. **Performance after correctness.** The faithful CST misses the parse budget about 2× (spike). Once the differential
-   harness is green, the CST moves to a flat layout (token buffer, `u32` offsets, no per-item `Vec`s) with the harness as
-   the safety net; budgets are recorded, gates only at M5 (docs/PLAN.md).
+   harness is green, the CST stops allocating per item: done in 1.7 as a `bumpalo` arena (children are `&'a mut Node`,
+   lists are arena `Vec`s, freed before the AST is built), which keeps the parser port line for line. Result: parse -18%
+   instructions and wall time, but the CST alone did not get faster: it is instruction-bound (~190 Ir per input byte at
+   about 1 IPC), so the 20 ms budget needs work on the lexer/parser hot paths, not on layout (STATUS.md). Budgets are
+   recorded, gates only at M5 (docs/PLAN.md).
 8. **Full reparse per version** (docs/ARCHITECTURE.md); incremental parsing only if the numbers demand it.
 9. **Fuzzing:** `cargo-fuzz` target `fuzz_parse` in `fuzz/` (outside the workspace, nightly): arbitrary bytes through
    parse → compose → AST → symbols/folding/selection; scheduled Linux CI job.

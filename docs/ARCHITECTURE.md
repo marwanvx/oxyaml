@@ -71,6 +71,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
 | `url` | 2 (through `gen-lsp-types` feature `url`) | `Url` as the document identity instead of a bare string | `fluent-uri`, plain `String` |
+| `bumpalo` | 3.20 | arena for the CST: building it does no per-node malloc and dropping it is free | hand-written index-based flat token buffer |
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |
 | YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; decision and numbers: `m0-foundation` design, Decision 3 | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
 | `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |

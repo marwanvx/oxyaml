@@ -57,9 +57,13 @@ const INLINE_DEPTH: usize = 48;
 const DEEP_STACK: usize = 96 << 20;
 
 /// `new Composer(options).compose(tokens, forceDoc, endOffset)` with the nesting limit.
-pub(crate) fn compose(
-    text: &str,
-    tokens: &[cst::Node<'_>],
+///
+/// The CST lives in a single-threaded arena and cannot cross threads, so a deeply nested document is parsed
+/// again inside the big-stack thread (rare; ordinary files compose inline from `tokens`).
+pub(crate) fn compose<'t>(
+    text: &'t str,
+    count_lines: bool,
+    tokens: &[cst::Node<'t>],
     force_doc: bool,
     end_offset: usize,
     options: &crate::ParseOptions,
@@ -72,7 +76,16 @@ pub(crate) fn compose(
             .name("oxyaml-compose".to_owned())
             .stack_size(DEEP_STACK)
             .spawn_scoped(s, || {
-                composer::compose(text, tokens, force_doc, end_offset, options, MAX_DEPTH)
+                let bump = bumpalo::Bump::new();
+                let again = cst::parse(text, count_lines, &bump);
+                composer::compose(
+                    text,
+                    &again.tokens,
+                    force_doc,
+                    end_offset,
+                    options,
+                    MAX_DEPTH,
+                )
             });
         match spawned {
             Ok(handle) => handle

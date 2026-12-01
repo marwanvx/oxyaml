@@ -28,7 +28,8 @@ mod tests {
     use super::*;
 
     fn top_types(src: &str) -> Vec<&'static str> {
-        parse(src, false)
+        let bump = bumpalo::Bump::new();
+        parse(src, false, &bump)
             .tokens
             .iter()
             .map(|n| match n {
@@ -47,7 +48,8 @@ mod tests {
             "[".repeat(100_000),
             "a:\n".to_string() + &" - ".repeat(100_000),
         ] {
-            let r = parse(&src, false);
+            let bump = bumpalo::Bump::new();
+            let r = parse(&src, false, &bump);
             assert!(!r.tokens.is_empty());
             drop(r);
         }
@@ -55,7 +57,8 @@ mod tests {
 
     #[test]
     fn bom_is_a_stream_level_token_and_offsets_are_bytes() {
-        let r = parse("\u{FEFF}a: é\nb: 1\n", false);
+        let bump = bumpalo::Bump::new();
+        let r = parse("\u{FEFF}a: é\nb: 1\n", false, &bump);
         assert!(
             matches!(r.tokens.first(), Some(Node::Source(t)) if t.ty == Ty::ByteOrderMark && t.source.len() == 3)
         );
@@ -74,7 +77,8 @@ mod tests {
 
     #[test]
     fn crlf_is_one_newline_token_and_line_starts_follow_it() {
-        let r = parse("a: 1\r\nb: 2\r\n", true);
+        let bump = bumpalo::Bump::new();
+        let r = parse("a: 1\r\nb: 2\r\n", true, &bump);
         assert_eq!(r.line_starts, Some(vec![0, 6, 12]));
         assert_eq!(line_pos(&[0, 6, 12], 7), (2, 2));
         assert!(top_types("a: 1\r\n").contains(&"document"));
@@ -96,7 +100,8 @@ mod tests {
             "- \u{1F600}: \u{FEFF}",
             "a: |\n\t \n",
         ] {
-            let _ = parse(src, true);
+            let bump = bumpalo::Bump::new();
+            let _ = parse(src, true, &bump);
         }
     }
 }
