@@ -1,10 +1,35 @@
 {
   "sets": {
     "all": {
+      "diagnostics": {
+        "passed": 758,
+        "total": 793,
+        "percent": 95.6
+      },
+      "syntax-diagnostics": {
+        "passed": 754,
+        "total": 754,
+        "percent": 100
+      },
+      "folding": {
+        "passed": 0,
+        "total": 793,
+        "percent": 0
+      },
       "lifecycle": {
         "passed": 3,
         "total": 3,
         "percent": 100
+      },
+      "selection": {
+        "passed": 0,
+        "total": 793,
+        "percent": 0
+      },
+      "symbols": {
+        "passed": 0,
+        "total": 793,
+        "percent": 0
       }
     }
   },

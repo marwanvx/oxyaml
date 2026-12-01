@@ -13,6 +13,7 @@ node tools/parity/run.mjs [--set smoke|broken|unicode|yls|full|all] [--category 
 - `--live -- <cmd>`: runs the oracle and the candidate side by side, no recordings.
 - `--set` (default `smoke`): smoke = tools/corpus/smoke, broken, unicode, yls = tools/corpus/yls-tests (YAML inputs harvested from yls's own test suite, ~650 files), full = tools/corpus/data (yaml/yml, no
   yaml-test-suite out.yaml), all = smoke + broken + unicode + yls. Per-file categories run over the set.
+- `syntax-diagnostics` is a derived line of the `diagnostics` category: the same results limited to files with no schema association (no `$schema` modeline, no top-level `$schema` key). It is the M1 gate (docs/PLAN.md); `diagnostics` as a whole is the M2 gate.
 - `--check`: compare with `baseline.json` (the candidate's passed/total/percent per set and category); exit 1 and print `REGRESSION ...` if a category's passed count or percent drops, or a category disappears. Without it the exit code is 0.
 - `--write-baseline` (replay only): store the current numbers for `--set`; `cargo xtask parity-baseline` does this for `all` with target/debug/oxyaml.
 

@@ -196,8 +196,22 @@ function compare(oracle, candidate) {
       if (d.length) mismatches.push({ key, diff: d, applied });
     }
     summary.push({ category: cat.name, total: keys.length, passed: keys.length - mismatches.length, mismatches });
+    if (cat.name === 'diagnostics') {
+      // M1 gate (docs/PLAN.md "syntax-diagnostic parity"): the same results, limited to files no schema applies to.
+      // Schema store is off and there are no yaml.schemas, so only a $schema modeline or a root $schema key associates one.
+      const schemaFree = keys.filter((k) => !hasSchemaAssociation(k));
+      const bad = mismatches.filter((m) => schemaFree.includes(m.key));
+      summary.push({ category: 'syntax-diagnostics', derived: true, total: schemaFree.length, passed: schemaFree.length - bad.length, mismatches: [] });
+    }
   }
   return summary;
+}
+
+/** True when yls would associate a schema with the file without settings: a modeline or a top-level $schema key. */
+function hasSchemaAssociation(rel) {
+  let text;
+  try { text = fs.readFileSync(path.join(corpusRoot, rel), 'utf8'); } catch { return false; }
+  return /yaml-language-server:\s*\$schema=/.test(text) || /^["']?\$schema["']?\s*:/m.test(text);
 }
 
 function report(summary, header) {
