@@ -46,8 +46,11 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 ## Token discipline (from the M0 review, 2026-12-01)
 - One fresh subagent per task with a short handoff (files, decisions, test names), not one agent resumed
   across tasks: a resumed agent carries its whole history into every new task.
-- Ask subagents for reports of at most 15 lines (numbers, decisions, files); details stay in files.
-- Review with `git diff --stat` plus targeted reads of risky spots, not whole files pasted into the chat.
+- Ask subagents for reports of at most 15 lines (numbers, decisions, files), but every deviation from the
+  spec, every surprising oracle behaviour and every open risk is always listed in full; details stay in files.
+- Review core logic in full (parser, validator, scheduler, anything concurrent or matching yls quirks);
+  review glue and tests with `git diff --stat` plus targeted reads. Quality gates never shrink:
+  `cargo xtask ci`, parity check and a fresh-context review before every tick.
 - Fewer, bigger orchestrator turns: gather everything a decision needs in one script; wait with one
   blocking call, not repeated polls.
 - Size a measurement to the decision: a spike whose result follows from first principles gets the
