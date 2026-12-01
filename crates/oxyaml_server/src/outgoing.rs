@@ -7,8 +7,6 @@ use gen_lsp_types::LspRequestMethod;
 use lsp_server::{Message, Request, RequestId};
 use serde::Serialize;
 
-use crate::log;
-
 /// What to do with the answer to an outgoing request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Purpose {
@@ -47,7 +45,7 @@ impl Outgoing {
         if self.sender.send(request.into()).is_ok() {
             self.pending.insert(id, purpose);
         } else {
-            log::error("the client is gone; dropped a request to it");
+            tracing::warn!("the client is gone; dropped a request to it");
         }
     }
 

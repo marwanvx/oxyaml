@@ -12,7 +12,6 @@ use serde::Deserialize;
 use serde_json::Value;
 
 use crate::documents::Document;
-use crate::log;
 use crate::session::Session;
 
 /// `didOpen`: the sent text replaces any document already open under the uri.
@@ -39,7 +38,7 @@ pub(crate) fn did_change(session: &mut Session, params: &Value) {
     let uri = params.text_document.text_document_identifier.uri;
     let version = params.text_document.version;
     let Some(current) = session.documents.get(&uri) else {
-        log::error(&format!("didChange for a document that is not open: {uri}"));
+        tracing::warn!(%uri, "didChange for a document that is not open");
         return;
     };
     if version < current.version() {
@@ -63,7 +62,7 @@ fn parse<'a, T: Deserialize<'a>>(method: &str, params: &'a Value) -> Option<T> {
     match T::deserialize(params) {
         Ok(parsed) => Some(parsed),
         Err(error) => {
-            log::error(&format!("invalid {method} params: {error}"));
+            tracing::error!(%method, %error, "invalid notification params");
             None
         }
     }

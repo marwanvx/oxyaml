@@ -26,6 +26,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 text-size = "1.1"
 thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 # Internal crates
 oxyaml_syntax = { path = "crates/oxyaml_syntax" }

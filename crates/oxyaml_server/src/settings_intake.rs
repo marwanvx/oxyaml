@@ -10,7 +10,6 @@ use gen_lsp_types::{
 use lsp_server::Response;
 use serde_json::{Value, json};
 
-use crate::log;
 use crate::outgoing::Purpose;
 use crate::session::Session;
 use oxyaml_settings::{Sections, Settings};
@@ -62,10 +61,10 @@ pub(crate) fn response(session: &mut Session, response: Response) {
     match (purpose, response.response_result) {
         (Purpose::PullSettings, Ok(result)) => apply(session, &Sections::from_pull(&result)),
         (Purpose::PullSettings, Err(error)) => {
-            log::error(&format!("settings pull failed: {}", error.message));
+            tracing::error!(error = %error.message, "settings pull failed");
         }
         (Purpose::Register, Err(error)) => {
-            log::error(&format!("registration failed: {}", error.message));
+            tracing::error!(error = %error.message, "registration failed");
         }
         (Purpose::Register, Ok(_)) => {}
     }

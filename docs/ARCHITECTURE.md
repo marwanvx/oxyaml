@@ -79,7 +79,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `ureq` | 3, feature `platform-verifier` | blocking HTTP; OS trust store works behind TLS-inspecting corporate proxies | `reqwest` (pulls tokio) |
 | `etcetera` | 0.11 | OS cache dir (as ruff) | `dirs` |
 | `globset` | 0.4 | `yaml.schemas` glob matching | `glob` |
-| `tracing`, `tracing-subscriber` | 0.1, 0.3 | logging to stderr and `window/logMessage` | `log` + `env_logger` |
+| `tracing`, `tracing-subscriber` | 0.1, 0.3 (feature `env-filter`) | logging to stderr and `window/logMessage`; `env-filter` gives `OXYAML_LOG` the `RUST_LOG` syntax | `log` + `env_logger` |
 | `clap` | 4 | CLI parsing | `lexopt` |
 | `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
 | `serde-sarif` | 0.8 | SARIF output; or hand-written types, decided in M4 | hand-written |

@@ -13,6 +13,7 @@ use lsp_server::{Connection, ErrorCode, Message, Response};
 
 use crate::capabilities::initialize_result;
 use crate::error::ServerError;
+use crate::logging::{self, ClientLog};
 use crate::scheduler::{self, Scheduler};
 use crate::session::{ClientSupport, Session};
 use crate::settings_intake;
@@ -42,23 +43,27 @@ impl ExitStatus {
 /// # Errors
 /// Returns an error when a worker or transport thread fails.
 pub fn serve_stdio() -> Result<ExitStatus, ServerError> {
+    let client_log = logging::init();
     let (connection, io_threads) = Connection::stdio();
-    let status = serve(&connection);
+    let status = serve(&connection, &client_log);
     // The writer thread ends when the connection's sender is dropped.
     drop(connection);
     io_threads.join()?;
     status
 }
 
-/// Serves one client connection until it ends the session.
+/// Serves one client connection until it ends the session. Log events reach the client through
+/// `client_log` from the moment `initialize` is answered.
 ///
 /// # Errors
 /// Returns an error when the worker threads cannot be started.
-pub fn serve(connection: &Connection) -> Result<ExitStatus, ServerError> {
+pub fn serve(connection: &Connection, client_log: &ClientLog) -> Result<ExitStatus, ServerError> {
     let Some(mut session) = initialize(connection) else {
         return Ok(ExitStatus::Unclean);
     };
     let scheduler = Scheduler::new(connection.sender.clone())?;
+    client_log.arm(connection.sender.clone());
+    tracing::info!(version = env!("CARGO_PKG_VERSION"), "oxyaml initialized");
     let mut phase = Phase::Running;
     let status = loop {
         let Ok(message) = connection.receiver.recv() else {
@@ -109,6 +114,9 @@ pub fn serve(connection: &Connection) -> Result<ExitStatus, ServerError> {
         }
     };
     scheduler.stop();
+    // The writer thread only ends once every sender is gone, this one included.
+    client_log.disarm();
+    tracing::debug!(?status, "server stopped");
     Ok(status)
 }
 

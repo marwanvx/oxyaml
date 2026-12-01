@@ -15,6 +15,7 @@ use std::io;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::thread::{self, JoinHandle};
+use std::time::Instant;
 
 use crossbeam_channel::{Receiver, Sender, unbounded};
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
@@ -22,7 +23,6 @@ use lsp_server::{ErrorCode, Message, Notification, Request, RequestId, Response,
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
-use crate::log;
 use crate::routes::{HandlerResult, RequestRoute, notification_route, request_route};
 use crate::session::Session;
 use crate::settings_intake;
@@ -62,6 +62,7 @@ impl Responder {
         let token = self.pending().remove(id);
         if let Some(token) = token {
             token.cancel();
+            tracing::debug!(%id, "request cancelled");
             self.send(Response {
                 id: id.clone(),
                 response_result: Err(error(ErrorCode::RequestCanceled, "Request cancelled.")),
@@ -154,6 +155,7 @@ impl Scheduler {
     pub(crate) fn request(&self, session: &mut Session, request: Request) {
         let Request { id, method, params } = request;
         let Some(route) = request_route(LspRequestMethod::from(method.as_str())) else {
+            tracing::debug!(%method, "request has no handler");
             let message = format!("Unhandled method {method}");
             self.responder.send(Response {
                 id,
@@ -164,7 +166,7 @@ impl Scheduler {
         let token = self.responder.register(id.clone());
         match route {
             RequestRoute::Local(handler) => {
-                let result = guarded(&method, || handler(session, params));
+                let result = guarded(&method, &id, || handler(session, params));
                 self.responder.respond(id, result);
             }
             RequestRoute::Background(handler) => {
@@ -175,7 +177,7 @@ impl Scheduler {
                     if token.is_cancelled() {
                         return;
                     }
-                    let result = guarded(&method, || handler(&snapshot, &token, params));
+                    let result = guarded(&method, &id, || handler(&snapshot, &token, params));
                     responder.respond(id, result);
                 }));
             }
@@ -192,8 +194,10 @@ impl Scheduler {
             return;
         }
         if let Some(handler) = notification_route(method_kind) {
-            // A panic is logged by `guarded`; a notification has nobody to answer.
+            // A panic is logged by `catch_handler`; a notification has nobody to answer.
+            let started = Instant::now();
             let _ = catch_handler(&method, || handler(session, &params));
+            tracing::debug!(%method, elapsed = ?started.elapsed(), "notification handled");
         }
     }
 
@@ -225,13 +229,16 @@ fn request_id(params: &Value) -> Option<RequestId> {
 }
 
 /// Runs a request handler; a panic becomes an `InternalError` answer.
-fn guarded(method: &str, handler: impl FnOnce() -> HandlerResult) -> HandlerResult {
-    catch_handler(method, handler).unwrap_or_else(|| {
+fn guarded(method: &str, id: &RequestId, handler: impl FnOnce() -> HandlerResult) -> HandlerResult {
+    let started = Instant::now();
+    let result = catch_handler(method, handler).unwrap_or_else(|| {
         Err(error(
             ErrorCode::InternalError,
             "Internal error: the handler panicked.",
         ))
-    })
+    });
+    tracing::debug!(%method, %id, ok = result.is_ok(), elapsed = ?started.elapsed(), "request handled");
+    result
 }
 
 /// Runs a handler, logging a panic instead of unwinding into the server.
@@ -244,7 +251,7 @@ fn catch_handler<T>(method: &str, handler: impl FnOnce() -> T) -> Option<T> {
                 .copied()
                 .or_else(|| payload.downcast_ref::<String>().map(String::as_str))
                 .unwrap_or("non-string panic payload");
-            log::error(&format!("handler for {method} panicked: {reason}"));
+            tracing::error!(%method, %reason, "handler panicked");
             None
         }
     }

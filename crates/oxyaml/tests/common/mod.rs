@@ -33,7 +33,15 @@ pub struct Client {
 
 impl Client {
     pub fn spawn(args: &[&str]) -> Self {
+        Self::spawn_with_env(args, &[])
+    }
+
+    /// Spawns with extra environment variables; `OXYAML_LOG` is cleared unless given, so the
+    /// developer's own setting never changes a test.
+    pub fn spawn_with_env(args: &[&str], env: &[(&str, &str)]) -> Self {
         let mut child = Command::new(env!("CARGO_BIN_EXE_oxyaml"))
+            .env_remove("OXYAML_LOG")
+            .envs(env.iter().copied())
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
