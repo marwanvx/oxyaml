@@ -1,0 +1,1761 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "tasks"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 14
+          },
+          "start": {
+            "character": 2,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "serial"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 27
+          },
+          "start": {
+            "character": 2,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "pre_tasks"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 2,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "roles"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 48
+          },
+          "start": {
+            "character": 2,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "post_tasks"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 63,
+            "line": 18
+          },
+          "start": {
+            "character": 4,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 84,
+            "line": 19
+          },
+          "start": {
+            "character": 4,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "nagios"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 20
+          },
+          "start": {
+            "character": 4,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "delegate_to"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 59,
+            "line": 21
+          },
+          "start": {
+            "character": 4,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "with_items"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 23
+          },
+          "start": {
+            "character": 4,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 105,
+            "line": 24
+          },
+          "start": {
+            "character": 4,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "haproxy"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 25
+          },
+          "start": {
+            "character": 4,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "delegate_to"
+    },
+    {
+      "containerName": "pre_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 58,
+            "line": 26
+          },
+          "start": {
+            "character": 4,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "with_items"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 36
+          },
+          "start": {
+            "character": 4,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 78,
+            "line": 37
+          },
+          "start": {
+            "character": 4,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "wait_for"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 38,
+            "line": 39
+          },
+          "start": {
+            "character": 4,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 104,
+            "line": 40
+          },
+          "start": {
+            "character": 4,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "haproxy"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 41
+          },
+          "start": {
+            "character": 4,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "delegate_to"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 58,
+            "line": 42
+          },
+          "start": {
+            "character": 4,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "with_items"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 44
+          },
+          "start": {
+            "character": 4,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 83,
+            "line": 45
+          },
+          "start": {
+            "character": 4,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "nagios"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 46
+          },
+          "start": {
+            "character": 4,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "delegate_to"
+    },
+    {
+      "containerName": "post_tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 59,
+            "line": 47
+          },
+          "start": {
+            "character": 4,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+      },
+      "name": "with_items"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "hosts"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "tasks"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "hosts"
+      },
+      {
+        "containerName": "",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "serial"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "pre_tasks"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 30
+            },
+            "start": {
+              "character": 2,
+              "line": 28
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "roles"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 48
+            },
+            "start": {
+              "character": 2,
+              "line": 35
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "post_tasks"
+      },
+      {
+        "containerName": "pre_tasks",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 63,
+              "line": 18
+            },
+            "start": {
+              "character": 4,
+              "line": 18
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "pre_tasks",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 84,
+              "line": 19
+            },
+            "start": {
+              "character": 4,
+              "line": 19
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "nagios"
+      },
+      {
+        "containerName": "pre_tasks",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 20
+            },
+            "start": {
+              "character": 4,
+              "line": 20
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml"
+        },
+        "name": "delegate_to"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "tag_ansible_group_monitoring",
+          "kind": 15,
+          "name": "hosts",
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "[]",
+          "kind": 18,
+          "name": "tasks",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 12
+        },
+        "start": {
+          "character": 2,
+          "line": 10
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 12
+        },
+        "start": {
+          "character": 2,
+          "line": 10
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "tag_ansible_group_webservers",
+          "kind": 15,
+          "name": "hosts",
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "1",
+          "kind": 16,
+          "name": "serial",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "disable nagios alerts for this host webserver service",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 63,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "action=disable_alerts host={{ inventory_hostname }} services=webserver",
+                  "kind": 15,
+                  "name": "nagios",
+                  "range": {
+                    "end": {
+                      "character": 84,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 19
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ item }}",
+                  "kind": 15,
+                  "name": "delegate_to",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 20
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 20
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ groups.tag_ansible_group_monitoring }}",
+                  "kind": 15,
+                  "name": "with_items",
+                  "range": {
+                    "end": {
+                      "character": 59,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 21
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 21
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 22
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 22
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "disable the server in haproxy",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 39,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 23
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 23
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "state=disabled backend=myapplb host={{ inventory_hostname }} socket=/var/lib/haproxy/stats",
+                  "kind": 15,
+                  "name": "haproxy",
+                  "range": {
+                    "end": {
+                      "character": 105,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 24
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ item }}",
+                  "kind": 15,
+                  "name": "delegate_to",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 25
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ groups.tag_ansible_group_lbservers }}",
+                  "kind": 15,
+                  "name": "with_items",
+                  "range": {
+                    "end": {
+                      "character": 58,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 26
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "1",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 27
+                },
+                "start": {
+                  "character": 4,
+                  "line": 23
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 27
+                },
+                "start": {
+                  "character": 4,
+                  "line": 23
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "pre_tasks",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 11,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 7,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 29
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 7,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 29
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "roles",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 30
+            },
+            "start": {
+              "character": 2,
+              "line": 28
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 28
+            },
+            "start": {
+              "character": 2,
+              "line": 28
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "wait for webserver to come up",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 39,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 36
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 36
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "host={{ inventory_hostname }} port=80 state=started timeout=80",
+                  "kind": 15,
+                  "name": "wait_for",
+                  "range": {
+                    "end": {
+                      "character": 78,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 37
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 37
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 36
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 36
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "enable the server in haproxy",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 38,
+                      "line": 39
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 39
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 39
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 39
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "state=enabled backend=myapplb host={{ inventory_hostname }} socket=/var/lib/haproxy/stats",
+                  "kind": 15,
+                  "name": "haproxy",
+                  "range": {
+                    "end": {
+                      "character": 104,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 40
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 40
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ item }}",
+                  "kind": 15,
+                  "name": "delegate_to",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 41
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 41
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ groups.tag_ansible_group_lbservers }}",
+                  "kind": 15,
+                  "name": "with_items",
+                  "range": {
+                    "end": {
+                      "character": 58,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 42
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 42
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "1",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 43
+                },
+                "start": {
+                  "character": 4,
+                  "line": 39
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 43
+                },
+                "start": {
+                  "character": 4,
+                  "line": 39
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "re-enable nagios alerts",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 33,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 44
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 44
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "action=enable_alerts host={{ inventory_hostname }} services=webserver",
+                  "kind": 15,
+                  "name": "nagios",
+                  "range": {
+                    "end": {
+                      "character": 83,
+                      "line": 45
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 45
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 45
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 45
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ item }}",
+                  "kind": 15,
+                  "name": "delegate_to",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 46
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 46
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "{{ groups.tag_ansible_group_monitoring }}",
+                  "kind": 15,
+                  "name": "with_items",
+                  "range": {
+                    "end": {
+                      "character": 59,
+                      "line": 47
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 47
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 47
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 47
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "2",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 48
+                },
+                "start": {
+                  "character": 4,
+                  "line": 44
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 48
+                },
+                "start": {
+                  "character": 4,
+                  "line": 44
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "post_tasks",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 48
+            },
+            "start": {
+              "character": 2,
+              "line": 35
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 35
+            },
+            "start": {
+              "character": 2,
+              "line": 35
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "1",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 48
+        },
+        "start": {
+          "character": 2,
+          "line": 13
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 48
+        },
+        "start": {
+          "character": 2,
+          "line": 13
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "tag_ansible_group_monitoring",
+            "kind": 15,
+            "name": "hosts",
+            "range": {
+              "end": {
+                "character": 37,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 10
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 10
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "[]",
+            "kind": 18,
+            "name": "tasks",
+            "range": {
+              "end": {
+                "character": 11,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 11
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 11
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "0",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 10
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 10
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "tag_ansible_group_webservers",
+            "kind": 15,
+            "name": "hosts",
+            "range": {
+              "end": {
+                "character": 37,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "1",
+            "kind": 16,
+            "name": "serial",
+            "range": {
+              "end": {
+                "character": 11,
+                "line": 14
+              },
+              "start": {
+                "character": 2,
+                "line": 14
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 14
+              },
+              "start": {
+                "character": 2,
+                "line": 14
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "0",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 0,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                }
+              }
+            ],
+            "kind": 18,
+            "name": "pre_tasks",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 27
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 11,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "roles",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 30
+              },
+              "start": {
+                "character": 2,
+                "line": 28
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 28
+              },
+              "start": {
+                "character": 2,
+                "line": 28
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "post_tasks",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 48
+              },
+              "start": {
+                "character": 2,
+                "line": 35
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 12,
+                "line": 35
+              },
+              "start": {
+                "character": 2,
+                "line": 35
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "1",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 48
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 0,
+            "line": 48
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

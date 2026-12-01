@@ -1,0 +1,197 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/14-anchor-on-nothing.yaml"
+      },
+      "name": "base"
+    },
+    {
+      "containerName": "",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 8,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/broken/14-anchor-on-nothing.yaml"
+      },
+      "name": "other"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/broken/14-anchor-on-nothing.yaml"
+      },
+      "name": "list"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "null",
+      "kind": 13,
+      "name": "base",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "null",
+      "kind": 13,
+      "name": "other",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 13,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 7,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 7,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 13,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 7,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 7,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "list",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

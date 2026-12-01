@@ -1,0 +1,235 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/unicode/04-combining-marks.yaml"
+      },
+      "name": "café"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/unicode/04-combining-marks.yaml"
+      },
+      "name": "ñ"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/unicode/04-combining-marks.yaml"
+      },
+      "name": "zalgo"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/unicode/04-combining-marks.yaml"
+      },
+      "name": "dev"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/unicode/04-combining-marks.yaml"
+      },
+      "name": "flag"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "crème brûlée",
+      "kind": 15,
+      "name": "café",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "mañana",
+      "kind": 15,
+      "name": "ñ",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "z͜͡a̴l̶g̸o",
+      "kind": 15,
+      "name": "zalgo",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "नमस्ते",
+      "kind": 15,
+      "name": "dev",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "🇫🇷 and 👨‍👩‍👧‍👦 and 👍🏽",
+      "kind": 15,
+      "name": "flag",
+      "range": {
+        "end": {
+          "character": 35,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

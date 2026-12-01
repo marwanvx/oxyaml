@@ -1,0 +1,993 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 55,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "dependencies"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 78,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "repository"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 79,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "repository"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "dependencies",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+      },
+      "name": "alias"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 55,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 2
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "version"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 10
+            },
+            "start": {
+              "character": 0,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "dependencies"
+      },
+      {
+        "containerName": "dependencies",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "dependencies",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 78,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "repository"
+      },
+      {
+        "containerName": "dependencies",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "version"
+      },
+      {
+        "containerName": "dependencies",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "dependencies",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 79,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "repository"
+      },
+      {
+        "containerName": "dependencies",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 9
+            },
+            "start": {
+              "character": 4,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/helm-with-multiple-dependencies-permission-denied/Chart.yaml"
+        },
+        "name": "version"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v2",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "helm-with-multiple-dependencies-permission-denied",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 55,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "v1.0.0",
+      "kind": 15,
+      "name": "version",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "helm",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "https://localhost:9443/argo-e2e/testdata.git/helm-repo/local",
+              "kind": 15,
+              "name": "repository",
+              "range": {
+                "end": {
+                  "character": 78,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "v1.0.0",
+              "kind": 15,
+              "name": "version",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "helm",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "https://localhost:9443/argo-e2e/testdata.git/helm-repo/local2",
+              "kind": 15,
+              "name": "repository",
+              "range": {
+                "end": {
+                  "character": 79,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "v1.0.0",
+              "kind": 15,
+              "name": "version",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "helm2",
+              "kind": 15,
+              "name": "alias",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "dependencies",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v2",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "helm-with-multiple-dependencies-permission-denied",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 55,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "v1.0.0",
+        "kind": 15,
+        "name": "version",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "helm",
+                "kind": 15,
+                "name": "name",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 8,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "https://localhost:9443/argo-e2e/testdata.git/helm-repo/local",
+                "kind": 15,
+                "name": "repository",
+                "range": {
+                  "end": {
+                    "character": 78,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 14,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "v1.0.0",
+                "kind": 15,
+                "name": "version",
+                "range": {
+                  "end": {
+                    "character": 19,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "0",
+            "range": {
+              "end": {
+                "character": 19,
+                "line": 6
+              },
+              "start": {
+                "character": 4,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 19,
+                "line": 6
+              },
+              "start": {
+                "character": 4,
+                "line": 4
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "helm",
+                "kind": 15,
+                "name": "name",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 8,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "1",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 10
+              },
+              "start": {
+                "character": 4,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 16,
+                "line": 10
+              },
+              "start": {
+                "character": 4,
+                "line": 7
+              }
+            }
+          }
+        ],
+        "kind": 18,
+        "name": "dependencies",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

@@ -1,0 +1,129 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 2,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/yaml-test-suite/LQZ7/in.yaml"
+      },
+      "name": "implicit block key"
+    },
+    {
+      "containerName": "implicit block key",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/yaml-test-suite/LQZ7/in.yaml"
+      },
+      "name": "implicit flow key"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "value",
+              "kind": 15,
+              "name": "implicit flow key",
+              "range": {
+                "end": {
+                  "character": 29,
+                  "line": 1
+                },
+                "start": {
+                  "character": 2,
+                  "line": 1
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 21,
+                  "line": 1
+                },
+                "start": {
+                  "character": 2,
+                  "line": 1
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 29,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "implicit block key",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 20,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

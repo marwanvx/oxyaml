@@ -1,0 +1,453 @@
+{
+  "flat": "n=3592 b=864047 sha256=5e84598aeb964ca50066461f427041a9056e6a2528dcc83da89be10d118b73fe",
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 55
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "on"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 59
+            },
+            "start": {
+              "character": 0,
+              "line": 56
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "permissions"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 64
+            },
+            "start": {
+              "character": 0,
+              "line": 60
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "env"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 840
+            },
+            "start": {
+              "character": 0,
+              "line": 81
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "jobs"
+      },
+      {
+        "containerName": "on",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 55
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "workflow_call"
+      },
+      {
+        "containerName": "permissions",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 57
+            },
+            "start": {
+              "character": 2,
+              "line": 57
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "contents"
+      },
+      {
+        "containerName": "permissions",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 58
+            },
+            "start": {
+              "character": 2,
+              "line": 58
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "actions"
+      },
+      {
+        "containerName": "env",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 61
+            },
+            "start": {
+              "character": 2,
+              "line": 61
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "NPM_ARCH"
+      },
+      {
+        "containerName": "env",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 62
+            },
+            "start": {
+              "character": 2,
+              "line": 62
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "VSCODE_ARCH"
+      },
+      {
+        "containerName": "env",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 28,
+              "line": 63
+            },
+            "start": {
+              "character": 2,
+              "line": 63
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml"
+        },
+        "name": "VSCODE_SKIP_PRELAUNCH"
+      }
+    ]
+  },
+  "hierarchical": "n=4 b=1162010 sha256=7acbb78420e13fc63f835cde8cb7af699c1c9541a8c24438561ffe0563ccccaf",
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "workflow_call",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 55
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 15,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "on",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 55
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 2,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "read",
+            "kind": 15,
+            "name": "contents",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 57
+              },
+              "start": {
+                "character": 2,
+                "line": 57
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 57
+              },
+              "start": {
+                "character": 2,
+                "line": 57
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "read",
+            "kind": 15,
+            "name": "actions",
+            "range": {
+              "end": {
+                "character": 15,
+                "line": 58
+              },
+              "start": {
+                "character": 2,
+                "line": 58
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 58
+              },
+              "start": {
+                "character": 2,
+                "line": 58
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "permissions",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 0,
+            "line": 56
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 56
+          },
+          "start": {
+            "character": 0,
+            "line": 56
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "x64",
+            "kind": 15,
+            "name": "NPM_ARCH",
+            "range": {
+              "end": {
+                "character": 15,
+                "line": 61
+              },
+              "start": {
+                "character": 2,
+                "line": 61
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 61
+              },
+              "start": {
+                "character": 2,
+                "line": 61
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "x64",
+            "kind": 15,
+            "name": "VSCODE_ARCH",
+            "range": {
+              "end": {
+                "character": 18,
+                "line": 62
+              },
+              "start": {
+                "character": 2,
+                "line": 62
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 13,
+                "line": 62
+              },
+              "start": {
+                "character": 2,
+                "line": 62
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "1",
+            "kind": 15,
+            "name": "VSCODE_SKIP_PRELAUNCH",
+            "range": {
+              "end": {
+                "character": 28,
+                "line": 63
+              },
+              "start": {
+                "character": 2,
+                "line": 63
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 23,
+                "line": 63
+              },
+              "start": {
+                "character": 2,
+                "line": 63
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "env",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 64
+          },
+          "start": {
+            "character": 0,
+            "line": 60
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 3,
+            "line": 60
+          },
+          "start": {
+            "character": 0,
+            "line": 60
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "jobs",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 840
+          },
+          "start": {
+            "character": 0,
+            "line": 81
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 81
+          },
+          "start": {
+            "character": 0,
+            "line": 81
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

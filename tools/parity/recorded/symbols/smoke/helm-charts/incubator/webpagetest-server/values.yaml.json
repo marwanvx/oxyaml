@@ -1,0 +1,2232 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "replicaCount"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "service"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 31
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "ingress"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 46
+          },
+          "start": {
+            "character": 0,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "agentIngress"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 63
+          },
+          "start": {
+            "character": 0,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "persistence"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 64
+          },
+          "start": {
+            "character": 0,
+            "line": 64
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 88
+          },
+          "start": {
+            "character": 0,
+            "line": 77
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "ec2Locations"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "repository"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "tag"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "pullPolicy"
+    },
+    {
+      "containerName": "service",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "service",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "service",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "externalPort"
+    },
+    {
+      "containerName": "service",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "internalPort"
+    },
+    {
+      "containerName": "ingress",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 16
+          },
+          "start": {
+            "character": 2,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "enabled"
+    },
+    {
+      "containerName": "ingress",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 20
+          },
+          "start": {
+            "character": 2,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "ingress",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 21
+          },
+          "start": {
+            "character": 2,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "annotations"
+    },
+    {
+      "containerName": "ingress",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 31
+          },
+          "start": {
+            "character": 2,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "tls"
+    },
+    {
+      "containerName": "agentIngress",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 34
+          },
+          "start": {
+            "character": 2,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "enabled"
+    },
+    {
+      "containerName": "agentIngress",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 38
+          },
+          "start": {
+            "character": 2,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "agentIngress",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 38
+          },
+          "start": {
+            "character": 2,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "annotations"
+    },
+    {
+      "containerName": "agentIngress",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 46
+          },
+          "start": {
+            "character": 2,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "tls"
+    },
+    {
+      "containerName": "persistence",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 51
+          },
+          "start": {
+            "character": 2,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "enabled"
+    },
+    {
+      "containerName": "persistence",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 61
+          },
+          "start": {
+            "character": 2,
+            "line": 61
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "accessMode"
+    },
+    {
+      "containerName": "persistence",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 62
+          },
+          "start": {
+            "character": 2,
+            "line": 62
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "size"
+    },
+    {
+      "containerName": "ec2Locations",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 79
+          },
+          "start": {
+            "character": 2,
+            "line": 79
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "enabled"
+    },
+    {
+      "containerName": "ec2Locations",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 81
+          },
+          "start": {
+            "character": 2,
+            "line": 81
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "customUserDataSecret"
+    },
+    {
+      "containerName": "ec2Locations",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 88
+          },
+          "start": {
+            "character": 2,
+            "line": 83
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "userData"
+    },
+    {
+      "containerName": "ec2Locations.userData",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 84
+          },
+          "start": {
+            "character": 4,
+            "line": 84
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "ec2_key"
+    },
+    {
+      "containerName": "ec2Locations.userData",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 85
+          },
+          "start": {
+            "character": 4,
+            "line": 85
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "ec2_secret"
+    },
+    {
+      "containerName": "ec2Locations.userData",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 86
+          },
+          "start": {
+            "character": 4,
+            "line": 86
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "headless"
+    },
+    {
+      "containerName": "ec2Locations.userData",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 87
+          },
+          "start": {
+            "character": 4,
+            "line": 87
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "EC2.default"
+    },
+    {
+      "containerName": "ingress.tls",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 28
+          },
+          "start": {
+            "character": 6,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "secretName"
+    },
+    {
+      "containerName": "ingress.tls",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 31
+          },
+          "start": {
+            "character": 6,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "agentIngress.tls",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 43
+          },
+          "start": {
+            "character": 6,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "secretName"
+    },
+    {
+      "containerName": "agentIngress.tls",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 46
+          },
+          "start": {
+            "character": 6,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+      },
+      "name": "hosts"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 3
+            },
+            "start": {
+              "character": 0,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "replicaCount"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "image"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 0,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "service"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 31
+            },
+            "start": {
+              "character": 0,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "ingress"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 46
+            },
+            "start": {
+              "character": 0,
+              "line": 33
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "agentIngress"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 63
+            },
+            "start": {
+              "character": 0,
+              "line": 50
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "persistence"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 64
+            },
+            "start": {
+              "character": 0,
+              "line": 64
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "resources"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 88
+            },
+            "start": {
+              "character": 0,
+              "line": 77
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "ec2Locations"
+      },
+      {
+        "containerName": "image",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "repository"
+      },
+      {
+        "containerName": "image",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml"
+        },
+        "name": "tag"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "1",
+      "kind": 16,
+      "name": "replicaCount",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "timothyclarke/wptserver",
+          "kind": 15,
+          "name": "repository",
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "2018-03-08",
+          "kind": 15,
+          "name": "tag",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "IfNotPresent",
+          "kind": 15,
+          "name": "pullPolicy",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "image",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "webpagetest-server",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "ClusterIP",
+          "kind": 15,
+          "name": "type",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "80",
+          "kind": 16,
+          "name": "externalPort",
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "80",
+          "kind": 16,
+          "name": "internalPort",
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "service",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 13
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "enabled",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 19
+                },
+                "start": {
+                  "character": 6,
+                  "line": 19
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 25,
+                  "line": 19
+                },
+                "start": {
+                  "character": 6,
+                  "line": 19
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "hosts",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 20
+            },
+            "start": {
+              "character": 2,
+              "line": 18
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 18
+            },
+            "start": {
+              "character": 2,
+              "line": 18
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "null",
+          "kind": 13,
+          "name": "annotations",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 21
+            },
+            "start": {
+              "character": 2,
+              "line": 21
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 21
+            },
+            "start": {
+              "character": 2,
+              "line": 21
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "web-page-test.local-tls",
+                  "kind": 15,
+                  "name": "secretName",
+                  "range": {
+                    "end": {
+                      "character": 41,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 29,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 30
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 29,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 30
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "hosts",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 31
+                },
+                "start": {
+                  "character": 6,
+                  "line": 28
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 31
+                },
+                "start": {
+                  "character": 6,
+                  "line": 28
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "tls",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 31
+            },
+            "start": {
+              "character": 2,
+              "line": 26
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 26
+            },
+            "start": {
+              "character": 2,
+              "line": 26
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "ingress",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 31
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 15
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "enabled",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 34
+            },
+            "start": {
+              "character": 2,
+              "line": 34
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 34
+            },
+            "start": {
+              "character": 2,
+              "line": 34
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 31,
+                  "line": 37
+                },
+                "start": {
+                  "character": 6,
+                  "line": 37
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 31,
+                  "line": 37
+                },
+                "start": {
+                  "character": 6,
+                  "line": 37
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "hosts",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 36
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "null",
+          "kind": 13,
+          "name": "annotations",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 38
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 38
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "agent-web-page-test.local-tls",
+                  "kind": 15,
+                  "name": "secretName",
+                  "range": {
+                    "end": {
+                      "character": 47,
+                      "line": 43
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 43
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 43
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 43
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 35,
+                          "line": 45
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 45
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 35,
+                          "line": 45
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 45
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "hosts",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 44
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 44
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 46
+                },
+                "start": {
+                  "character": 6,
+                  "line": 43
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 46
+                },
+                "start": {
+                  "character": 6,
+                  "line": 43
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "tls",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 46
+            },
+            "start": {
+              "character": 2,
+              "line": 41
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 41
+            },
+            "start": {
+              "character": 2,
+              "line": 41
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "agentIngress",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 46
+        },
+        "start": {
+          "character": 0,
+          "line": 33
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 33
+        },
+        "start": {
+          "character": 0,
+          "line": 33
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "enabled",
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 51
+            },
+            "start": {
+              "character": 2,
+              "line": 51
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 51
+            },
+            "start": {
+              "character": 2,
+              "line": 51
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "ReadWriteOnce",
+          "kind": 15,
+          "name": "accessMode",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 61
+            },
+            "start": {
+              "character": 2,
+              "line": 61
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 61
+            },
+            "start": {
+              "character": 2,
+              "line": 61
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "10Gi",
+          "kind": 15,
+          "name": "size",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 62
+            },
+            "start": {
+              "character": 2,
+              "line": 62
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 62
+            },
+            "start": {
+              "character": 2,
+              "line": 62
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "persistence",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 63
+        },
+        "start": {
+          "character": 0,
+          "line": 50
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 50
+        },
+        "start": {
+          "character": 0,
+          "line": 50
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "resources",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 64
+        },
+        "start": {
+          "character": 0,
+          "line": 64
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 64
+        },
+        "start": {
+          "character": 0,
+          "line": 64
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "enabled",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 79
+            },
+            "start": {
+              "character": 2,
+              "line": 79
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 79
+            },
+            "start": {
+              "character": 2,
+              "line": 79
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "customUserDataSecret",
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 81
+            },
+            "start": {
+              "character": 2,
+              "line": 81
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 22,
+              "line": 81
+            },
+            "start": {
+              "character": 2,
+              "line": 81
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "",
+              "kind": 15,
+              "name": "ec2_key",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 84
+                },
+                "start": {
+                  "character": 4,
+                  "line": 84
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 84
+                },
+                "start": {
+                  "character": 4,
+                  "line": 84
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "",
+              "kind": 15,
+              "name": "ec2_secret",
+              "range": {
+                "end": {
+                  "character": 18,
+                  "line": 85
+                },
+                "start": {
+                  "character": 4,
+                  "line": 85
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 85
+                },
+                "start": {
+                  "character": 4,
+                  "line": 85
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "0",
+              "kind": 16,
+              "name": "headless",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 86
+                },
+                "start": {
+                  "character": 4,
+                  "line": 86
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 86
+                },
+                "start": {
+                  "character": 4,
+                  "line": 86
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "eu-west-1",
+              "kind": 15,
+              "name": "EC2.default",
+              "range": {
+                "end": {
+                  "character": 30,
+                  "line": 87
+                },
+                "start": {
+                  "character": 4,
+                  "line": 87
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 17,
+                  "line": 87
+                },
+                "start": {
+                  "character": 4,
+                  "line": 87
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "userData",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 88
+            },
+            "start": {
+              "character": 2,
+              "line": 83
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 83
+            },
+            "start": {
+              "character": 2,
+              "line": 83
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "ec2Locations",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 88
+        },
+        "start": {
+          "character": 0,
+          "line": 77
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 77
+        },
+        "start": {
+          "character": 0,
+          "line": 77
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "1",
+        "kind": 16,
+        "name": "replicaCount",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "timothyclarke/wptserver",
+            "kind": 15,
+            "name": "repository",
+            "range": {
+              "end": {
+                "character": 37,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 12,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "2018-03-08",
+            "kind": 15,
+            "name": "tag",
+            "range": {
+              "end": {
+                "character": 19,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 5,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "image",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 5,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "service",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "ingress",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 31
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 15
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "agentIngress",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 46
+          },
+          "start": {
+            "character": 0,
+            "line": 33
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 33
+          },
+          "start": {
+            "character": 0,
+            "line": 33
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "persistence",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 63
+          },
+          "start": {
+            "character": 0,
+            "line": 50
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 50
+          },
+          "start": {
+            "character": 0,
+            "line": 50
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "{}",
+        "kind": 2,
+        "name": "resources",
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 64
+          },
+          "start": {
+            "character": 0,
+            "line": 64
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 9,
+            "line": 64
+          },
+          "start": {
+            "character": 0,
+            "line": 64
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "ec2Locations",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 88
+          },
+          "start": {
+            "character": 0,
+            "line": 77
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 77
+          },
+          "start": {
+            "character": 0,
+            "line": 77
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

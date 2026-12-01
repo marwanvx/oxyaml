@@ -1,0 +1,1745 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "on"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "permissions"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "jobs"
+    },
+    {
+      "containerName": "on",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "pull_request_target"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 64,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "STEP_SECURITY_HARDEN_RUNNER"
+    },
+    {
+      "containerName": "jobs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 2,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "assign-author"
+    },
+    {
+      "containerName": "on.pull_request_target",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "types"
+    },
+    {
+      "containerName": "jobs.assign-author",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 19
+          },
+          "start": {
+            "character": 4,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "permissions"
+    },
+    {
+      "containerName": "jobs.assign-author",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 19
+          },
+          "start": {
+            "character": 4,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.assign-author",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 52,
+            "line": 21
+          },
+          "start": {
+            "character": 4,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "if"
+    },
+    {
+      "containerName": "jobs.assign-author",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 22
+          },
+          "start": {
+            "character": 4,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "runs-on"
+    },
+    {
+      "containerName": "jobs.assign-author",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 4,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "jobs.assign-author.permissions",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 18
+          },
+          "start": {
+            "character": 6,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "pull-requests"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 58,
+            "line": 24
+          },
+          "start": {
+            "character": 8,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 55,
+            "line": 25
+          },
+          "start": {
+            "character": 8,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "if"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 82,
+            "line": 26
+          },
+          "start": {
+            "character": 8,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 8,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 30
+          },
+          "start": {
+            "character": 8,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 36
+          },
+          "start": {
+            "character": 8,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "jobs.assign-author.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 8,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.assign-author.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 28
+          },
+          "start": {
+            "character": 10,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "egress-policy"
+    },
+    {
+      "containerName": "jobs.assign-author.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 32
+          },
+          "start": {
+            "character": 10,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "GH_TOKEN"
+    },
+    {
+      "containerName": "jobs.assign-author.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 33
+          },
+          "start": {
+            "character": 10,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "REPO"
+    },
+    {
+      "containerName": "jobs.assign-author.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 60,
+            "line": 34
+          },
+          "start": {
+            "character": 10,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "PR_NUMBER"
+    },
+    {
+      "containerName": "jobs.assign-author.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 64,
+            "line": 35
+          },
+          "start": {
+            "character": 10,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+      },
+      "name": "PR_AUTHOR"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "on"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 9
+            },
+            "start": {
+              "character": 0,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "permissions"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 0,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "env"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 44
+            },
+            "start": {
+              "character": 0,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "jobs"
+      },
+      {
+        "containerName": "on",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "pull_request_target"
+      },
+      {
+        "containerName": "env",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 64,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "STEP_SECURITY_HARDEN_RUNNER"
+      },
+      {
+        "containerName": "jobs",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 44
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "assign-author"
+      },
+      {
+        "containerName": "on.pull_request_target",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "types"
+      },
+      {
+        "containerName": "jobs.assign-author",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 19
+            },
+            "start": {
+              "character": 4,
+              "line": 17
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml"
+        },
+        "name": "permissions"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "Auto Assign PR Author",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 12,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 12,
+                      "line": 7
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 28,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 20,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 28,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 20,
+                      "line": 7
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "types",
+              "range": {
+                "end": {
+                  "character": 29,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "pull_request_target",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "on",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "permissions",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "${{ vars.disable_harden_runner }}",
+          "kind": 15,
+          "name": "STEP_SECURITY_HARDEN_RUNNER",
+          "range": {
+            "end": {
+              "character": 64,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 29,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "env",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 14
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "write",
+                  "kind": 15,
+                  "name": "pull-requests",
+                  "range": {
+                    "end": {
+                      "character": 26,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 18
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "permissions",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Assign PR Author",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 19
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 19
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "github.event.pull_request.user.type != 'Bot'",
+              "kind": 15,
+              "name": "if",
+              "range": {
+                "end": {
+                  "character": 52,
+                  "line": 21
+                },
+                "start": {
+                  "character": 4,
+                  "line": 21
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 21
+                },
+                "start": {
+                  "character": 4,
+                  "line": 21
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "ubuntu-24.04",
+              "kind": 15,
+              "name": "runs-on",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 22
+                },
+                "start": {
+                  "character": 4,
+                  "line": 22
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 22
+                },
+                "start": {
+                  "character": 4,
+                  "line": 22
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Harden the runner (Audit all outbound calls)",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 58,
+                          "line": 24
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 24
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 24
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 24
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "${{ vars.disable_harden_runner != 'true' }}",
+                      "kind": 15,
+                      "name": "if",
+                      "range": {
+                        "end": {
+                          "character": 55,
+                          "line": 25
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 25
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 25
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 25
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 82,
+                          "line": 26
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 26
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 26
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 26
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "audit",
+                          "kind": 15,
+                          "name": "egress-policy",
+                          "range": {
+                            "end": {
+                              "character": 30,
+                              "line": 28
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 28
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 23,
+                              "line": 28
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 28
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 29
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 27
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 27
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 27
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 24
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Assign PR author",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 30,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 30
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 30
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "${{ secrets.GITHUB_TOKEN }}",
+                          "kind": 15,
+                          "name": "GH_TOKEN",
+                          "range": {
+                            "end": {
+                              "character": 47,
+                              "line": 32
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 32
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 18,
+                              "line": 32
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 32
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "${{ github.repository }}",
+                          "kind": 15,
+                          "name": "REPO",
+                          "range": {
+                            "end": {
+                              "character": 40,
+                              "line": 33
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 33
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 14,
+                              "line": 33
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 33
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "${{ github.event.pull_request.number }}",
+                          "kind": 15,
+                          "name": "PR_NUMBER",
+                          "range": {
+                            "end": {
+                              "character": 60,
+                              "line": 34
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 34
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 19,
+                              "line": 34
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 34
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "${{ github.event.pull_request.user.login }}",
+                          "kind": 15,
+                          "name": "PR_AUTHOR",
+                          "range": {
+                            "end": {
+                              "character": 64,
+                              "line": 35
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 35
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 19,
+                              "line": 35
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 35
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "env",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 36
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 31
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 31
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 31
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n  -f \"assignees[]=${PR_AUTHOR}\" \\\n  --jq '.assignees[].login' > assignees.txt\n# The API silently drops users who cannot be assigned, so check the result.\nif ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n  echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\nfi\n",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 44
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 36
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 36
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 36
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 30
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 30
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 44
+                },
+                "start": {
+                  "character": 4,
+                  "line": 23
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 23
+                },
+                "start": {
+                  "character": 4,
+                  "line": 23
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "assign-author",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 44
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "jobs",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 44
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 15
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "Auto Assign PR Author",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 18,
+                "name": "types",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "pull_request_target",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 21,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "on",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 2,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "{}",
+        "kind": 2,
+        "name": "permissions",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 9
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 9
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "${{ vars.disable_harden_runner }}",
+            "kind": 15,
+            "name": "STEP_SECURITY_HARDEN_RUNNER",
+            "range": {
+              "end": {
+                "character": 64,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 29,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "env",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 3,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "permissions",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 17
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 15,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 17
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "assign-author",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 44
+              },
+              "start": {
+                "character": 2,
+                "line": 16
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 15,
+                "line": 16
+              },
+              "start": {
+                "character": 2,
+                "line": 16
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "jobs",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 15
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

@@ -1,0 +1,242 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/21-nested-sequence-indent.yaml"
+      },
+      "name": "matrix"
+    },
+    {
+      "containerName": "matrix",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 3,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/broken/21-nested-sequence-indent.yaml"
+      },
+      "name": "include"
+    },
+    {
+      "containerName": "matrix.include",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 2
+          },
+          "start": {
+            "character": 6,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/broken/21-nested-sequence-indent.yaml"
+      },
+      "name": "os"
+    },
+    {
+      "containerName": "matrix.include",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 6,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/broken/21-nested-sequence-indent.yaml"
+      },
+      "name": "versions"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "linux",
+                  "kind": 15,
+                  "name": "os",
+                  "range": {
+                    "end": {
+                      "character": 15,
+                      "line": 2
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 2
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 2
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 2
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 16,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 11,
+                          "line": 4
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 4
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 4
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 4
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "versions",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 3
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 3,
+                  "line": 6
+                },
+                "start": {
+                  "character": 6,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 3,
+                  "line": 6
+                },
+                "start": {
+                  "character": 6,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "include",
+          "range": {
+            "end": {
+              "character": 3,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "matrix",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

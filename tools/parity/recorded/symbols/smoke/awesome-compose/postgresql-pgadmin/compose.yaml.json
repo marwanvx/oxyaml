@@ -1,0 +1,1202 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "services"
+    },
+    {
+      "containerName": "services",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "postgres"
+    },
+    {
+      "containerName": "services",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "pgadmin"
+    },
+    {
+      "containerName": "services.postgres",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 2
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "container_name"
+    },
+    {
+      "containerName": "services.postgres",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 3
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "services.postgres",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "environment"
+    },
+    {
+      "containerName": "services.postgres",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "ports"
+    },
+    {
+      "containerName": "services.postgres",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "restart"
+    },
+    {
+      "containerName": "services.pgadmin",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 13
+          },
+          "start": {
+            "character": 4,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "container_name"
+    },
+    {
+      "containerName": "services.pgadmin",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 32,
+            "line": 14
+          },
+          "start": {
+            "character": 4,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "services.pgadmin",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 18
+          },
+          "start": {
+            "character": 4,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "environment"
+    },
+    {
+      "containerName": "services.pgadmin",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 20
+          },
+          "start": {
+            "character": 4,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "ports"
+    },
+    {
+      "containerName": "services.pgadmin",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 20
+          },
+          "start": {
+            "character": 4,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+      },
+      "name": "restart"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 21
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "services"
+      },
+      {
+        "containerName": "services",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "postgres"
+      },
+      {
+        "containerName": "services",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 21
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "pgadmin"
+      },
+      {
+        "containerName": "services.postgres",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 28,
+              "line": 2
+            },
+            "start": {
+              "character": 4,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "container_name"
+      },
+      {
+        "containerName": "services.postgres",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "image"
+      },
+      {
+        "containerName": "services.postgres",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "environment"
+      },
+      {
+        "containerName": "services.postgres",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "ports"
+      },
+      {
+        "containerName": "services.postgres",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "restart"
+      },
+      {
+        "containerName": "services.pgadmin",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 13
+            },
+            "start": {
+              "character": 4,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "container_name"
+      },
+      {
+        "containerName": "services.pgadmin",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 32,
+              "line": 14
+            },
+            "start": {
+              "character": 4,
+              "line": 14
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml"
+        },
+        "name": "image"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "postgres",
+              "kind": 15,
+              "name": "container_name",
+              "range": {
+                "end": {
+                  "character": 28,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 18,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "postgres:alpine",
+              "kind": 15,
+              "name": "image",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 38,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 5
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 38,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 5
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 40,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 40,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 34,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 34,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 7
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "environment",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 9
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "ports",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "always",
+              "kind": 15,
+              "name": "restart",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "postgres",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "pgadmin",
+              "kind": 15,
+              "name": "container_name",
+              "range": {
+                "end": {
+                  "character": 27,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 13
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 18,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 13
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "dpage/pgadmin4:latest",
+              "kind": 15,
+              "name": "image",
+              "range": {
+                "end": {
+                  "character": 32,
+                  "line": 14
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 14
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 45,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 45,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 16
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 46,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 17
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 46,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 17
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "environment",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 18
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 15
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 19
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "ports",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 20
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 18
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "always",
+              "kind": 15,
+              "name": "restart",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 20
+                },
+                "start": {
+                  "character": 4,
+                  "line": 20
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 20
+                },
+                "start": {
+                  "character": 4,
+                  "line": 20
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "pgadmin",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 21
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "services",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 21
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "postgres",
+                "kind": 15,
+                "name": "container_name",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 18,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "postgres:alpine",
+                "kind": 15,
+                "name": "image",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 18,
+                "name": "environment",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 15,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 18,
+                "name": "ports",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "always",
+                "kind": 15,
+                "name": "restart",
+                "range": {
+                  "end": {
+                    "character": 19,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "postgres",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "pgadmin",
+                "kind": 15,
+                "name": "container_name",
+                "range": {
+                  "end": {
+                    "character": 27,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 13
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 18,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 13
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "dpage/pgadmin4:latest",
+                "kind": 15,
+                "name": "image",
+                "range": {
+                  "end": {
+                    "character": 32,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "pgadmin",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 21
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "services",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

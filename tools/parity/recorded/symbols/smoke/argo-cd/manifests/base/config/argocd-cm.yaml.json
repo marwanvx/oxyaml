@@ -1,0 +1,1204 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 120
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "data"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 15
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.all"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 25
+          },
+          "start": {
+            "character": 2,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Application"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 28
+          },
+          "start": {
+            "character": 2,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Rollout"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 35
+          },
+          "start": {
+            "character": 2,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.autoscaling_HorizontalPodAutoscaler"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 42
+          },
+          "start": {
+            "character": 2,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.ConfigMap"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 48
+          },
+          "start": {
+            "character": 2,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.apps_ReplicaSet"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 54
+          },
+          "start": {
+            "character": 2,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.discovery.k8s.io_EndpointSlice"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 2,
+            "line": 55
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.customizations.ignoreResourceUpdates.Endpoints"
+    },
+    {
+      "containerName": "data",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 120
+          },
+          "start": {
+            "character": 2,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "resource.exclusions"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "app.kubernetes.io/name"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+      },
+      "name": "app.kubernetes.io/part-of"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 120
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "data"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "labels"
+      },
+      {
+        "containerName": "data",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "resource.customizations.ignoreResourceUpdates.all"
+      },
+      {
+        "containerName": "data",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 25
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Application"
+      },
+      {
+        "containerName": "data",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 28
+            },
+            "start": {
+              "character": 2,
+              "line": 25
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Rollout"
+      },
+      {
+        "containerName": "data",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 35
+            },
+            "start": {
+              "character": 2,
+              "line": 29
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/manifests/base/config/argocd-cm.yaml"
+        },
+        "name": "resource.customizations.ignoreResourceUpdates.autoscaling_HorizontalPodAutoscaler"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "ConfigMap",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "argocd-cm",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "argocd-cm",
+              "kind": 15,
+              "name": "app.kubernetes.io/name",
+              "range": {
+                "end": {
+                  "character": 37,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 26,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "argocd",
+              "kind": 15,
+              "name": "app.kubernetes.io/part-of",
+              "range": {
+                "end": {
+                  "character": 37,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 29,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "jsonPointers:\n  - /status\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.all",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 51,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"notified.notifications.argoproj.io\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/refresh\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/refresh-timestamp\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/hydrate\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/hydrate-timestamp\"'\n  - '.operation'\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Application",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 25
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 71,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"notified.notifications.argoproj.io\"'\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Rollout",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 28
+            },
+            "start": {
+              "character": 2,
+              "line": 25
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 67,
+              "line": 25
+            },
+            "start": {
+              "character": 2,
+              "line": 25
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/behavior\"'\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/conditions\"'\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/metrics\"'\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/current-metrics\"'\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.autoscaling_HorizontalPodAutoscaler",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 35
+            },
+            "start": {
+              "character": 2,
+              "line": 29
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 83,
+              "line": 29
+            },
+            "start": {
+              "character": 2,
+              "line": 29
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jqPathExpressions:\n  # Ignore the cluster-autoscaler status\n  - '.metadata.annotations.\"cluster-autoscaler.kubernetes.io/last-updated\"'\n  # Ignore the annotation of the legacy Leases election\n  - '.metadata.annotations.\"control-plane.alpha.kubernetes.io/leader\"'\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.ConfigMap",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 57,
+              "line": 36
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"deployment.kubernetes.io/desired-replicas\"'\n  - '.metadata.annotations.\"deployment.kubernetes.io/max-replicas\"'\n  - '.metadata.annotations.\"rollout.argoproj.io/desired-replicas\"'\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.apps_ReplicaSet",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 48
+            },
+            "start": {
+              "character": 2,
+              "line": 43
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 63,
+              "line": 43
+            },
+            "start": {
+              "character": 2,
+              "line": 43
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jsonPointers:\n  - /metadata\n  - /endpoints\n  - /ports\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.discovery.k8s.io_EndpointSlice",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 54
+            },
+            "start": {
+              "character": 2,
+              "line": 49
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 78,
+              "line": 49
+            },
+            "start": {
+              "character": 2,
+              "line": 49
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "jsonPointers:\n  - /metadata\n  - /subsets\n",
+          "kind": 15,
+          "name": "resource.customizations.ignoreResourceUpdates.Endpoints",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 59
+            },
+            "start": {
+              "character": 2,
+              "line": 55
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 57,
+              "line": 55
+            },
+            "start": {
+              "character": 2,
+              "line": 55
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "### Network resources created by the Kubernetes control plane and excluded to reduce the number of watched events and UI clutter\n- apiGroups:\n  - ''\n  - discovery.k8s.io\n  kinds:\n  - Endpoints\n  - EndpointSlice\n### Internal Kubernetes resources excluded reduce the number of watched events\n- apiGroups:\n  - coordination.k8s.io\n  kinds:\n  - Lease\n### Internal Kubernetes Authz/Authn resources excluded reduce the number of watched events\n- apiGroups:\n  - authentication.k8s.io\n  - authorization.k8s.io\n  kinds:\n  - SelfSubjectReview\n  - TokenReview\n  - LocalSubjectAccessReview\n  - SelfSubjectAccessReview\n  - SelfSubjectRulesReview\n  - SubjectAccessReview\n### Intermediate Certificate Request excluded reduce the number of watched events\n- apiGroups:\n  - certificates.k8s.io\n  kinds:\n  - CertificateSigningRequest\n- apiGroups:\n  - cert-manager.io\n  kinds:\n  - CertificateRequest\n### Cilium internal resources excluded reduce the number of watched events and UI Clutter\n- apiGroups:\n  - cilium.io\n  kinds:\n  - CiliumIdentity\n  - CiliumEndpoint\n  - CiliumEndpointSlice\n### Kyverno intermediate and reporting resources excluded reduce the number of watched events and improve performance\n- apiGroups:\n  - kyverno.io\n  - reports.kyverno.io\n  - wgpolicyk8s.io\n  kinds:\n  - PolicyReport\n  - ClusterPolicyReport\n  - EphemeralReport\n  - ClusterEphemeralReport\n  - AdmissionReport\n  - ClusterAdmissionReport\n  - BackgroundScanReport\n  - ClusterBackgroundScanReport\n  - UpdateRequest\n",
+          "kind": 15,
+          "name": "resource.exclusions",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 120
+            },
+            "start": {
+              "character": 2,
+              "line": 65
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 65
+            },
+            "start": {
+              "character": 2,
+              "line": 65
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "data",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 120
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "ConfigMap",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "argocd-cm",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 17,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "labels",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "jsonPointers:\n  - /status\n",
+            "kind": 15,
+            "name": "resource.customizations.ignoreResourceUpdates.all",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 15
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 51,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"notified.notifications.argoproj.io\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/refresh\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/refresh-timestamp\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/hydrate\"'\n  - '.metadata.annotations.\"argocd.argoproj.io/hydrate-timestamp\"'\n  - '.operation'\n",
+            "kind": 15,
+            "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Application",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 25
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 71,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"notified.notifications.argoproj.io\"'\n",
+            "kind": 15,
+            "name": "resource.customizations.ignoreResourceUpdates.argoproj.io_Rollout",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 28
+              },
+              "start": {
+                "character": 2,
+                "line": 25
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 67,
+                "line": 25
+              },
+              "start": {
+                "character": 2,
+                "line": 25
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "jqPathExpressions:\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/behavior\"'\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/conditions\"'\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/metrics\"'\n  - '.metadata.annotations.\"autoscaling.alpha.kubernetes.io/current-metrics\"'\n",
+            "kind": 15,
+            "name": "resource.customizations.ignoreResourceUpdates.autoscaling_HorizontalPodAutoscaler",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 35
+              },
+              "start": {
+                "character": 2,
+                "line": 29
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 83,
+                "line": 29
+              },
+              "start": {
+                "character": 2,
+                "line": 29
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "data",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 120
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

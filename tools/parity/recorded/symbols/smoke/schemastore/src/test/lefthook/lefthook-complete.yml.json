@@ -1,0 +1,1948 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "commit-msg"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 20
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "pre-commit"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 0,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "pre-push"
+    },
+    {
+      "containerName": "commit-msg",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "scripts"
+    },
+    {
+      "containerName": "pre-commit",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "commands"
+    },
+    {
+      "containerName": "pre-commit",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 20
+          },
+          "start": {
+            "character": 2,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "scripts"
+    },
+    {
+      "containerName": "pre-push",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 22
+          },
+          "start": {
+            "character": 2,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "parallel"
+    },
+    {
+      "containerName": "pre-push",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 2,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "commands"
+    },
+    {
+      "containerName": "pre-push",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 2,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "scripts"
+    },
+    {
+      "containerName": "commit-msg.scripts",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "template_checker"
+    },
+    {
+      "containerName": "pre-commit.commands",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "stylelint"
+    },
+    {
+      "containerName": "pre-commit.commands",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "rubocop"
+    },
+    {
+      "containerName": "pre-commit.scripts",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 20
+          },
+          "start": {
+            "character": 4,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "good_job.js"
+    },
+    {
+      "containerName": "pre-push.commands",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 4,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "stylelint"
+    },
+    {
+      "containerName": "pre-push.commands",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 4,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "rubocop"
+    },
+    {
+      "containerName": "pre-push.scripts",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 4,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "verify"
+    },
+    {
+      "containerName": "commit-msg.scripts.template_checker",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 4
+          },
+          "start": {
+            "character": 6,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "runner"
+    },
+    {
+      "containerName": "pre-commit.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 9
+          },
+          "start": {
+            "character": 6,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "tags"
+    },
+    {
+      "containerName": "pre-commit.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 10
+          },
+          "start": {
+            "character": 6,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "glob"
+    },
+    {
+      "containerName": "pre-commit.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 11
+          },
+          "start": {
+            "character": 6,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "pre-commit.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 13
+          },
+          "start": {
+            "character": 6,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "tags"
+    },
+    {
+      "containerName": "pre-commit.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 14
+          },
+          "start": {
+            "character": 6,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "glob"
+    },
+    {
+      "containerName": "pre-commit.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "exclude"
+    },
+    {
+      "containerName": "pre-commit.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 60,
+            "line": 16
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "pre-commit.scripts.good_job.js",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 19
+          },
+          "start": {
+            "character": 6,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "runner"
+    },
+    {
+      "containerName": "pre-push.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 25
+          },
+          "start": {
+            "character": 6,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "tags"
+    },
+    {
+      "containerName": "pre-push.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 26
+          },
+          "start": {
+            "character": 6,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "files"
+    },
+    {
+      "containerName": "pre-push.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 27
+          },
+          "start": {
+            "character": 6,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "glob"
+    },
+    {
+      "containerName": "pre-push.commands.stylelint",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 28
+          },
+          "start": {
+            "character": 6,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "pre-push.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 30
+          },
+          "start": {
+            "character": 6,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "tags"
+    },
+    {
+      "containerName": "pre-push.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 31
+          },
+          "start": {
+            "character": 6,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "files"
+    },
+    {
+      "containerName": "pre-push.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 32
+          },
+          "start": {
+            "character": 6,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "glob"
+    },
+    {
+      "containerName": "pre-push.commands.rubocop",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 56,
+            "line": 33
+          },
+          "start": {
+            "character": 6,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "pre-push.scripts.verify",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 36
+          },
+          "start": {
+            "character": 6,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+      },
+      "name": "runner"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "commit-msg"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 20
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "pre-commit"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 37
+            },
+            "start": {
+              "character": 0,
+              "line": 21
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "pre-push"
+      },
+      {
+        "containerName": "commit-msg",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "scripts"
+      },
+      {
+        "containerName": "pre-commit",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "commands"
+      },
+      {
+        "containerName": "pre-commit",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 20
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "scripts"
+      },
+      {
+        "containerName": "pre-push",
+        "kind": 17,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 22
+            },
+            "start": {
+              "character": 2,
+              "line": 22
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "parallel"
+      },
+      {
+        "containerName": "pre-push",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 34
+            },
+            "start": {
+              "character": 2,
+              "line": 23
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "commands"
+      },
+      {
+        "containerName": "pre-push",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 34
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "scripts"
+      },
+      {
+        "containerName": "commit-msg.scripts",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml"
+        },
+        "name": "template_checker"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "bash",
+                  "kind": 15,
+                  "name": "runner",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 4
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "template_checker",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 22,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "scripts",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "commit-msg",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "frontend style",
+                  "kind": 15,
+                  "name": "tags",
+                  "range": {
+                    "end": {
+                      "character": 26,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 9
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "*.js",
+                  "kind": 15,
+                  "name": "glob",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 10
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "yarn stylelint {staged_files}",
+                  "kind": 15,
+                  "name": "run",
+                  "range": {
+                    "end": {
+                      "character": 40,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 11
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "stylelint",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 13,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "backend style",
+                  "kind": 15,
+                  "name": "tags",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "*.rb",
+                  "kind": 15,
+                  "name": "glob",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "application.rb|routes.rb",
+                  "kind": 15,
+                  "name": "exclude",
+                  "range": {
+                    "end": {
+                      "character": 41,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 15
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "bundle exec rubocop --force-exclusion {all_files}",
+                  "kind": 15,
+                  "name": "run",
+                  "range": {
+                    "end": {
+                      "character": 60,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "rubocop",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "commands",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "node",
+                  "kind": 15,
+                  "name": "runner",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 19
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "good_job.js",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 20
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 17,
+                  "line": 18
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "scripts",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 20
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "pre-commit",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 20
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "parallel",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 22
+            },
+            "start": {
+              "character": 2,
+              "line": 22
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 22
+            },
+            "start": {
+              "character": 2,
+              "line": 22
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "frontend style",
+                  "kind": 15,
+                  "name": "tags",
+                  "range": {
+                    "end": {
+                      "character": 26,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 25
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "git diff --name-only master",
+                  "kind": 15,
+                  "name": "files",
+                  "range": {
+                    "end": {
+                      "character": 40,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 26
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "*.js",
+                  "kind": 15,
+                  "name": "glob",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 27
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 27
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "yarn stylelint {files}",
+                  "kind": 15,
+                  "name": "run",
+                  "range": {
+                    "end": {
+                      "character": 33,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "stylelint",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 24
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 13,
+                  "line": 24
+                },
+                "start": {
+                  "character": 4,
+                  "line": 24
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "backend style",
+                  "kind": 15,
+                  "name": "tags",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 30
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 30
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 30
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 30
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "git diff --name-only master",
+                  "kind": 15,
+                  "name": "files",
+                  "range": {
+                    "end": {
+                      "character": 40,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 31
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 31
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "*.rb",
+                  "kind": 15,
+                  "name": "glob",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 32
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 32
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "bundle exec rubocop --force-exclusion {files}",
+                  "kind": 15,
+                  "name": "run",
+                  "range": {
+                    "end": {
+                      "character": 56,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 33
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 33
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "rubocop",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 34
+                },
+                "start": {
+                  "character": 4,
+                  "line": 29
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 29
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "commands",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 34
+            },
+            "start": {
+              "character": 2,
+              "line": 23
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 23
+            },
+            "start": {
+              "character": 2,
+              "line": 23
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "sh",
+                  "kind": 15,
+                  "name": "runner",
+                  "range": {
+                    "end": {
+                      "character": 16,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 36
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 36
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "verify",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 37
+                },
+                "start": {
+                  "character": 4,
+                  "line": 35
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 35
+                },
+                "start": {
+                  "character": 4,
+                  "line": 35
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "scripts",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 34
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 34
+            },
+            "start": {
+              "character": 2,
+              "line": 34
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "pre-push",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 37
+        },
+        "start": {
+          "character": 0,
+          "line": 21
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 21
+        },
+        "start": {
+          "character": 0,
+          "line": 21
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "template_checker",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 22,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "scripts",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 2
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "commit-msg",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "commands",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "scripts",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 20
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "pre-commit",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 20
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "true",
+            "kind": 17,
+            "name": "parallel",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 22
+              },
+              "start": {
+                "character": 2,
+                "line": 22
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 22
+              },
+              "start": {
+                "character": 2,
+                "line": 22
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "commands",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 34
+              },
+              "start": {
+                "character": 2,
+                "line": 23
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 23
+              },
+              "start": {
+                "character": 2,
+                "line": 23
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "scripts",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 37
+              },
+              "start": {
+                "character": 2,
+                "line": 34
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 34
+              },
+              "start": {
+                "character": 2,
+                "line": 34
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "pre-push",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 0,
+            "line": 21
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 21
+          },
+          "start": {
+            "character": 0,
+            "line": 21
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

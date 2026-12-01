@@ -1,0 +1,2387 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "replicaCount"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 18
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "service"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 22
+          },
+          "start": {
+            "character": 0,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "serviceMonitor"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 33
+          },
+          "start": {
+            "character": 0,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 50
+          },
+          "start": {
+            "character": 0,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "rbac"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 7,
+            "line": 55
+          },
+          "start": {
+            "character": 0,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "serviceAccount"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 57
+          },
+          "start": {
+            "character": 0,
+            "line": 57
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "securityContext"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 295
+          },
+          "start": {
+            "character": 0,
+            "line": 61
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "config"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 296
+          },
+          "start": {
+            "character": 0,
+            "line": 296
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "nodeSelector"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 298
+          },
+          "start": {
+            "character": 0,
+            "line": 298
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "tolerations"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 300
+          },
+          "start": {
+            "character": 0,
+            "line": 300
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "affinity"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 302
+          },
+          "start": {
+            "character": 0,
+            "line": 302
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "annotations"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 304
+          },
+          "start": {
+            "character": 0,
+            "line": 304
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "podLabels"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 309
+          },
+          "start": {
+            "character": 0,
+            "line": 307
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "extraContainers"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 311
+          },
+          "start": {
+            "character": 0,
+            "line": 310
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "extraVolumes"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "repository"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "tag"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "pullPolicy"
+    },
+    {
+      "containerName": "service",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "service",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "port"
+    },
+    {
+      "containerName": "service",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 14
+          },
+          "start": {
+            "character": 2,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "targetPort"
+    },
+    {
+      "containerName": "service",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 15
+          },
+          "start": {
+            "character": 2,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "service",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 16
+          },
+          "start": {
+            "character": 2,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "service",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 17
+          },
+          "start": {
+            "character": 2,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "annotations"
+    },
+    {
+      "containerName": "serviceMonitor",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 21
+          },
+          "start": {
+            "character": 2,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "enabled"
+    },
+    {
+      "containerName": "rbac",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 47
+          },
+          "start": {
+            "character": 2,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "create"
+    },
+    {
+      "containerName": "rbac",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 49
+          },
+          "start": {
+            "character": 2,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "pspEnabled"
+    },
+    {
+      "containerName": "serviceAccount",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 52
+          },
+          "start": {
+            "character": 2,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "create"
+    },
+    {
+      "containerName": "serviceAccount",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 7,
+            "line": 55
+          },
+          "start": {
+            "character": 2,
+            "line": 55
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "config",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 77
+          },
+          "start": {
+            "character": 2,
+            "line": 62
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "datasource"
+    },
+    {
+      "containerName": "config",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 77
+          },
+          "start": {
+            "character": 2,
+            "line": 77
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "datasourceSecret"
+    },
+    {
+      "containerName": "config",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 84
+          },
+          "start": {
+            "character": 2,
+            "line": 84
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "disableDefaultMetrics"
+    },
+    {
+      "containerName": "config",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 85
+          },
+          "start": {
+            "character": 2,
+            "line": 85
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "disableSettingsMetrics"
+    },
+    {
+      "containerName": "config",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 86
+          },
+          "start": {
+            "character": 2,
+            "line": 86
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "autoDiscoverDatabases"
+    },
+    {
+      "containerName": "config",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 87
+          },
+          "start": {
+            "character": 2,
+            "line": 87
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "excludeDatabases"
+    },
+    {
+      "containerName": "config",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 295
+          },
+          "start": {
+            "character": 2,
+            "line": 89
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "queries"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 64
+          },
+          "start": {
+            "character": 4,
+            "line": 64
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "host"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 65
+          },
+          "start": {
+            "character": 4,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "user"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 67
+          },
+          "start": {
+            "character": 4,
+            "line": 67
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "password"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 69
+          },
+          "start": {
+            "character": 4,
+            "line": 69
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "passwordSecret"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 74
+          },
+          "start": {
+            "character": 4,
+            "line": 74
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "port"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 75
+          },
+          "start": {
+            "character": 4,
+            "line": 75
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "database"
+    },
+    {
+      "containerName": "config.datasource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 76
+          },
+          "start": {
+            "character": 4,
+            "line": 76
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+      },
+      "name": "sslmode"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "replicaCount"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 10
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "image"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "service"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 22
+            },
+            "start": {
+              "character": 0,
+              "line": 19
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "serviceMonitor"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 33
+            },
+            "start": {
+              "character": 0,
+              "line": 33
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "resources"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 50
+            },
+            "start": {
+              "character": 0,
+              "line": 45
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "rbac"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 55
+            },
+            "start": {
+              "character": 0,
+              "line": 50
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "serviceAccount"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 57
+            },
+            "start": {
+              "character": 0,
+              "line": 57
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "securityContext"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 295
+            },
+            "start": {
+              "character": 0,
+              "line": 61
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "config"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 296
+            },
+            "start": {
+              "character": 0,
+              "line": 296
+            }
+          },
+          "uri": "file://<corpus>/smoke/helm-charts/stable/prometheus-postgres-exporter/values.yaml"
+        },
+        "name": "nodeSelector"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "1",
+      "kind": 16,
+      "name": "replicaCount",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "wrouesnel/postgres_exporter",
+          "kind": 15,
+          "name": "repository",
+          "range": {
+            "end": {
+              "character": 41,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "v0.8.0",
+          "kind": 15,
+          "name": "tag",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "IfNotPresent",
+          "kind": 15,
+          "name": "pullPolicy",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "image",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "ClusterIP",
+          "kind": 15,
+          "name": "type",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "80",
+          "kind": 16,
+          "name": "port",
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "9187",
+          "kind": 16,
+          "name": "targetPort",
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "http",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 15
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 15
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "{}",
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "{}",
+          "kind": 2,
+          "name": "annotations",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "service",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 18
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "enabled",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 21
+            },
+            "start": {
+              "character": 2,
+              "line": 21
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 21
+            },
+            "start": {
+              "character": 2,
+              "line": 21
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "serviceMonitor",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 22
+        },
+        "start": {
+          "character": 0,
+          "line": 19
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 19
+        },
+        "start": {
+          "character": 0,
+          "line": 19
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "resources",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 33
+        },
+        "start": {
+          "character": 0,
+          "line": 33
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 33
+        },
+        "start": {
+          "character": 0,
+          "line": 33
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "create",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 47
+            },
+            "start": {
+              "character": 2,
+              "line": 47
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 47
+            },
+            "start": {
+              "character": 2,
+              "line": 47
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "pspEnabled",
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 49
+            },
+            "start": {
+              "character": 2,
+              "line": 49
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 49
+            },
+            "start": {
+              "character": 2,
+              "line": 49
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "rbac",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 50
+        },
+        "start": {
+          "character": 0,
+          "line": 45
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 45
+        },
+        "start": {
+          "character": 0,
+          "line": 45
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "create",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 52
+            },
+            "start": {
+              "character": 2,
+              "line": 52
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 52
+            },
+            "start": {
+              "character": 2,
+              "line": 52
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "null",
+          "kind": 13,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 55
+            },
+            "start": {
+              "character": 2,
+              "line": 55
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 55
+            },
+            "start": {
+              "character": 2,
+              "line": 55
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "serviceAccount",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 55
+        },
+        "start": {
+          "character": 0,
+          "line": 50
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 50
+        },
+        "start": {
+          "character": 0,
+          "line": 50
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "securityContext",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 57
+        },
+        "start": {
+          "character": 0,
+          "line": 57
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 15,
+          "line": 57
+        },
+        "start": {
+          "character": 0,
+          "line": 57
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "null",
+              "kind": 13,
+              "name": "host",
+              "range": {
+                "end": {
+                  "character": 9,
+                  "line": 64
+                },
+                "start": {
+                  "character": 4,
+                  "line": 64
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 64
+                },
+                "start": {
+                  "character": 4,
+                  "line": 64
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "postgres",
+              "kind": 15,
+              "name": "user",
+              "range": {
+                "end": {
+                  "character": 18,
+                  "line": 65
+                },
+                "start": {
+                  "character": 4,
+                  "line": 65
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 65
+                },
+                "start": {
+                  "character": 4,
+                  "line": 65
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "somepassword",
+              "kind": 15,
+              "name": "password",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 67
+                },
+                "start": {
+                  "character": 4,
+                  "line": 67
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 67
+                },
+                "start": {
+                  "character": 4,
+                  "line": 67
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "{}",
+              "kind": 2,
+              "name": "passwordSecret",
+              "range": {
+                "end": {
+                  "character": 22,
+                  "line": 69
+                },
+                "start": {
+                  "character": 4,
+                  "line": 69
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 18,
+                  "line": 69
+                },
+                "start": {
+                  "character": 4,
+                  "line": 69
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "5432",
+              "kind": 15,
+              "name": "port",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 74
+                },
+                "start": {
+                  "character": 4,
+                  "line": 74
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 74
+                },
+                "start": {
+                  "character": 4,
+                  "line": 74
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "",
+              "kind": 15,
+              "name": "database",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 75
+                },
+                "start": {
+                  "character": 4,
+                  "line": 75
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 75
+                },
+                "start": {
+                  "character": 4,
+                  "line": 75
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "disable",
+              "kind": 15,
+              "name": "sslmode",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 76
+                },
+                "start": {
+                  "character": 4,
+                  "line": 76
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 76
+                },
+                "start": {
+                  "character": 4,
+                  "line": 76
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "datasource",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 77
+            },
+            "start": {
+              "character": 2,
+              "line": 62
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 62
+            },
+            "start": {
+              "character": 2,
+              "line": 62
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "{}",
+          "kind": 2,
+          "name": "datasourceSecret",
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 77
+            },
+            "start": {
+              "character": 2,
+              "line": 77
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 18,
+              "line": 77
+            },
+            "start": {
+              "character": 2,
+              "line": 77
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "disableDefaultMetrics",
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 84
+            },
+            "start": {
+              "character": 2,
+              "line": 84
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 23,
+              "line": 84
+            },
+            "start": {
+              "character": 2,
+              "line": 84
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "disableSettingsMetrics",
+          "range": {
+            "end": {
+              "character": 31,
+              "line": 85
+            },
+            "start": {
+              "character": 2,
+              "line": 85
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 24,
+              "line": 85
+            },
+            "start": {
+              "character": 2,
+              "line": 85
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "false",
+          "kind": 17,
+          "name": "autoDiscoverDatabases",
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 86
+            },
+            "start": {
+              "character": 2,
+              "line": 86
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 23,
+              "line": 86
+            },
+            "start": {
+              "character": 2,
+              "line": 86
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "[]",
+          "kind": 18,
+          "name": "excludeDatabases",
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 87
+            },
+            "start": {
+              "character": 2,
+              "line": 87
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 18,
+              "line": 87
+            },
+            "start": {
+              "character": 2,
+              "line": 87
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "pg_replication:\n  query: \"SELECT EXTRACT(EPOCH FROM (now() - pg_last_xact_replay_timestamp())) as lag\"\n  master: true\n  metrics:\n    - lag:\n        usage: \"GAUGE\"\n        description: \"Replication lag behind master in seconds\"\n\npg_postmaster:\n  query: \"SELECT pg_postmaster_start_time as start_time_seconds from pg_postmaster_start_time()\"\n  master: true\n  metrics:\n    - start_time_seconds:\n        usage: \"GAUGE\"\n        description: \"Time at which postmaster started\"\n\npg_stat_user_tables:\n  query: \"SELECT current_database() datname, schemaname, relname, seq_scan, seq_tup_read, idx_scan, idx_tup_fetch, n_tup_ins, n_tup_upd, n_tup_del, n_tup_hot_upd, n_live_tup, n_dead_tup, n_mod_since_analyze, COALESCE(last_vacuum, '1970-01-01Z'), COALESCE(last_vacuum, '1970-01-01Z') as last_vacuum, COALESCE(last_autovacuum, '1970-01-01Z') as last_autovacuum, COALESCE(last_analyze, '1970-01-01Z') as last_analyze, COALESCE(last_autoanalyze, '1970-01-01Z') as last_autoanalyze, vacuum_count, autovacuum_count, analyze_count, autoanalyze_count FROM pg_stat_user_tables\"\n  metrics:\n    - datname:\n        usage: \"LABEL\"\n        description: \"Name of current database\"\n    - schemaname:\n        usage: \"LABEL\"\n        description: \"Name of the schema that this table is in\"\n    - relname:\n        usage: \"LABEL\"\n        description: \"Name of this table\"\n    - seq_scan:\n        usage: \"COUNTER\"\n        description: \"Number of sequential scans initiated on this table\"\n    - seq_tup_read:\n        usage: \"COUNTER\"\n        description: \"Number of live rows fetched by sequential scans\"\n    - idx_scan:\n        usage: \"COUNTER\"\n        description: \"Number of index scans initiated on this table\"\n    - idx_tup_fetch:\n        usage: \"COUNTER\"\n        description: \"Number of live rows fetched by index scans\"\n    - n_tup_ins:\n        usage: \"COUNTER\"\n        description: \"Number of rows inserted\"\n    - n_tup_upd:\n        usage: \"COUNTER\"\n        description: \"Number of rows updated\"\n    - n_tup_del:\n        usage: \"COUNTER\"\n        description: \"Number of rows deleted\"\n    - n_tup_hot_upd:\n        usage: \"COUNTER\"\n        description: \"Number of rows HOT updated (i.e., with no separate index update required)\"\n    - n_live_tup:\n        usage: \"GAUGE\"\n        description: \"Estimated number of live rows\"\n    - n_dead_tup:\n        usage: \"GAUGE\"\n        description: \"Estimated number of dead rows\"\n    - n_mod_since_analyze:\n        usage: \"GAUGE\"\n        description: \"Estimated number of rows changed since last analyze\"\n    - last_vacuum:\n        usage: \"GAUGE\"\n        description: \"Last time at which this table was manually vacuumed (not counting VACUUM FULL)\"\n    - last_autovacuum:\n        usage: \"GAUGE\"\n        description: \"Last time at which this table was vacuumed by the autovacuum daemon\"\n    - last_analyze:\n        usage: \"GAUGE\"\n        description: \"Last time at which this table was manually analyzed\"\n    - last_autoanalyze:\n        usage: \"GAUGE\"\n        description: \"Last time at which this table was analyzed by the autovacuum daemon\"\n    - vacuum_count:\n        usage: \"COUNTER\"\n        description: \"Number of times this table has been manually vacuumed (not counting VACUUM FULL)\"\n    - autovacuum_count:\n        usage: \"COUNTER\"\n        description: \"Number of times this table has been vacuumed by the autovacuum daemon\"\n    - analyze_count:\n        usage: \"COUNTER\"\n        description: \"Number of times this table has been manually analyzed\"\n    - autoanalyze_count:\n        usage: \"COUNTER\"\n        description: \"Number of times this table has been analyzed by the autovacuum daemon\"\n\npg_statio_user_tables:\n  query: \"SELECT current_database() datname, schemaname, relname, heap_blks_read, heap_blks_hit, idx_blks_read, idx_blks_hit, toast_blks_read, toast_blks_hit, tidx_blks_read, tidx_blks_hit FROM pg_statio_user_tables\"\n  metrics:\n    - datname:\n        usage: \"LABEL\"\n        description: \"Name of current database\"\n    - schemaname:\n        usage: \"LABEL\"\n        description: \"Name of the schema that this table is in\"\n    - relname:\n        usage: \"LABEL\"\n        description: \"Name of this table\"\n    - heap_blks_read:\n        usage: \"COUNTER\"\n        description: \"Number of disk blocks read from this table\"\n    - heap_blks_hit:\n        usage: \"COUNTER\"\n        description: \"Number of buffer hits in this table\"\n    - idx_blks_read:\n        usage: \"COUNTER\"\n        description: \"Number of disk blocks read from all indexes on this table\"\n    - idx_blks_hit:\n        usage: \"COUNTER\"\n        description: \"Number of buffer hits in all indexes on this table\"\n    - toast_blks_read:\n        usage: \"COUNTER\"\n        description: \"Number of disk blocks read from this table's TOAST table (if any)\"\n    - toast_blks_hit:\n        usage: \"COUNTER\"\n        description: \"Number of buffer hits in this table's TOAST table (if any)\"\n    - tidx_blks_read:\n        usage: \"COUNTER\"\n        description: \"Number of disk blocks read from this table's TOAST table indexes (if any)\"\n    - tidx_blks_hit:\n        usage: \"COUNTER\"\n        description: \"Number of buffer hits in this table's TOAST table indexes (if any)\"\n\npg_database:\n  query: \"SELECT pg_database.datname, pg_database_size(pg_database.datname) as size FROM pg_database\"\n  master: true\n  cache_seconds: 30\n  metrics:\n    - datname:\n        usage: \"LABEL\"\n        description: \"Name of the database\"\n    - size_bytes:\n        usage: \"GAUGE\"\n        description: \"Disk space used by the database\"\n\npg_stat_statements:\n  query: \"SELECT t2.rolname, t3.datname, queryid, calls, total_time / 1000 as total_time_seconds, min_time / 1000 as min_time_seconds, max_time / 1000 as max_time_seconds, mean_time / 1000 as mean_time_seconds, stddev_time / 1000 as stddev_time_seconds, rows, shared_blks_hit, shared_blks_read, shared_blks_dirtied, shared_blks_written, local_blks_hit, local_blks_read, local_blks_dirtied, local_blks_written, temp_blks_read, temp_blks_written, blk_read_time / 1000 as blk_read_time_seconds, blk_write_time / 1000 as blk_write_time_seconds FROM pg_stat_statements t1 join pg_roles t2 on (t1.userid=t2.oid) join pg_database t3 on (t1.dbid=t3.oid)\"\n  master: true\n  metrics:\n    - rolname:\n        usage: \"LABEL\"\n        description: \"Name of user\"\n    - datname:\n        usage: \"LABEL\"\n        description: \"Name of database\"\n    - queryid:\n        usage: \"LABEL\"\n        description: \"Query ID\"\n    - calls:\n        usage: \"COUNTER\"\n        description: \"Number of times executed\"\n    - total_time_seconds:\n        usage: \"COUNTER\"\n        description: \"Total time spent in the statement, in milliseconds\"\n    - min_time_seconds:\n        usage: \"GAUGE\"\n        description: \"Minimum time spent in the statement, in milliseconds\"\n    - max_time_seconds:\n        usage: \"GAUGE\"\n        description: \"Maximum time spent in the statement, in milliseconds\"\n    - mean_time_seconds:\n        usage: \"GAUGE\"\n        description: \"Mean time spent in the statement, in milliseconds\"\n    - stddev_time_seconds:\n        usage: \"GAUGE\"\n        description: \"Population standard deviation of time spent in the statement, in milliseconds\"\n    - rows:\n        usage: \"COUNTER\"\n        description: \"Total number of rows retrieved or affected by the statement\"\n    - shared_blks_hit:\n        usage: \"COUNTER\"\n        description: \"Total number of shared block cache hits by the statement\"\n    - shared_blks_read:\n        usage: \"COUNTER\"\n        description: \"Total number of shared blocks read by the statement\"\n    - shared_blks_dirtied:\n        usage: \"COUNTER\"\n        description: \"Total number of shared blocks dirtied by the statement\"\n    - shared_blks_written:\n        usage: \"COUNTER\"\n        description: \"Total number of shared blocks written by the statement\"\n    - local_blks_hit:\n        usage: \"COUNTER\"\n        description: \"Total number of local block cache hits by the statement\"\n    - local_blks_read:\n        usage: \"COUNTER\"\n        description: \"Total number of local blocks read by the statement\"\n    - local_blks_dirtied:\n        usage: \"COUNTER\"\n        description: \"Total number of local blocks dirtied by the statement\"\n    - local_blks_written:\n        usage: \"COUNTER\"\n        description: \"Total number of local blocks written by the statement\"\n    - temp_blks_read:\n        usage: \"COUNTER\"\n        description: \"Total number of temp blocks read by the statement\"\n    - temp_blks_written:\n        usage: \"COUNTER\"\n        description: \"Total number of temp blocks written by the statement\"\n    - blk_read_time_seconds:\n        usage: \"COUNTER\"\n        description: \"Total time the statement spent reading blocks, in milliseconds (if track_io_timing is enabled, otherwise zero)\"\n    - blk_write_time_seconds:\n        usage: \"COUNTER\"\n        description: \"Total time the statement spent writing blocks, in milliseconds (if track_io_timing is enabled, otherwise zero)\"",
+          "kind": 15,
+          "name": "queries",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 295
+            },
+            "start": {
+              "character": 2,
+              "line": 89
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 89
+            },
+            "start": {
+              "character": 2,
+              "line": 89
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "config",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 295
+        },
+        "start": {
+          "character": 0,
+          "line": 61
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 61
+        },
+        "start": {
+          "character": 0,
+          "line": 61
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "nodeSelector",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 296
+        },
+        "start": {
+          "character": 0,
+          "line": 296
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 296
+        },
+        "start": {
+          "character": 0,
+          "line": 296
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "[]",
+      "kind": 18,
+      "name": "tolerations",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 298
+        },
+        "start": {
+          "character": 0,
+          "line": 298
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 298
+        },
+        "start": {
+          "character": 0,
+          "line": 298
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "affinity",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 300
+        },
+        "start": {
+          "character": 0,
+          "line": 300
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 300
+        },
+        "start": {
+          "character": 0,
+          "line": 300
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "annotations",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 302
+        },
+        "start": {
+          "character": 0,
+          "line": 302
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 302
+        },
+        "start": {
+          "character": 0,
+          "line": 302
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "podLabels",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 304
+        },
+        "start": {
+          "character": 0,
+          "line": 304
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 304
+        },
+        "start": {
+          "character": 0,
+          "line": 304
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "",
+      "kind": 15,
+      "name": "extraContainers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 309
+        },
+        "start": {
+          "character": 0,
+          "line": 307
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 15,
+          "line": 307
+        },
+        "start": {
+          "character": 0,
+          "line": 307
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "",
+      "kind": 15,
+      "name": "extraVolumes",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 311
+        },
+        "start": {
+          "character": 0,
+          "line": 310
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 310
+        },
+        "start": {
+          "character": 0,
+          "line": 310
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "1",
+        "kind": 16,
+        "name": "replicaCount",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "image",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 5,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "service",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 18
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "serviceMonitor",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 22
+          },
+          "start": {
+            "character": 0,
+            "line": 19
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 14,
+            "line": 19
+          },
+          "start": {
+            "character": 0,
+            "line": 19
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "{}",
+        "kind": 2,
+        "name": "resources",
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 33
+          },
+          "start": {
+            "character": 0,
+            "line": 33
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 9,
+            "line": 33
+          },
+          "start": {
+            "character": 0,
+            "line": 33
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "rbac",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 50
+          },
+          "start": {
+            "character": 0,
+            "line": 45
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 45
+          },
+          "start": {
+            "character": 0,
+            "line": 45
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "serviceAccount",
+        "range": {
+          "end": {
+            "character": 7,
+            "line": 55
+          },
+          "start": {
+            "character": 0,
+            "line": 50
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 14,
+            "line": 50
+          },
+          "start": {
+            "character": 0,
+            "line": 50
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "{}",
+        "kind": 2,
+        "name": "securityContext",
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 57
+          },
+          "start": {
+            "character": 0,
+            "line": 57
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 15,
+            "line": 57
+          },
+          "start": {
+            "character": 0,
+            "line": 57
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "config",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 295
+          },
+          "start": {
+            "character": 0,
+            "line": 61
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 6,
+            "line": 61
+          },
+          "start": {
+            "character": 0,
+            "line": 61
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "{}",
+        "kind": 2,
+        "name": "nodeSelector",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 296
+          },
+          "start": {
+            "character": 0,
+            "line": 296
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 296
+          },
+          "start": {
+            "character": 0,
+            "line": 296
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

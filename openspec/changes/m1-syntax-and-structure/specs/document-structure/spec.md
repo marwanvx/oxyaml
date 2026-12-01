@@ -16,7 +16,11 @@ The server SHALL return hierarchical document symbols (or flat symbol informatio
 - **AND** the server sends the `yaml/resultLimitReached` notification with the oracle's message
 
 ### Requirement: Folding ranges
-The server SHALL return folding ranges for multi-line mappings, sequences, block scalars and comment blocks equal to the oracle, honouring the client's `rangeLimit` and `lineFoldingOnly`.
+The server SHALL return folding ranges for multi-line mappings, sequences, block scalars and comment blocks equal to the oracle, limited to `yaml.maxItemsComputed` like the oracle (which never applies the client's `rangeLimit` because the setting always has a value, and ignores `lineFoldingOnly`).
+
+#### Scenario: Limit applies to folding
+- **WHEN** `yaml.maxItemsComputed` is 5 and a file has more than 5 foldable regions
+- **THEN** the first 5 ranges of the oracle's result are returned, whatever `rangeLimit` the client sent
 
 #### Scenario: Fold a sequence
 - **WHEN** a multi-line sequence spans lines 4–9

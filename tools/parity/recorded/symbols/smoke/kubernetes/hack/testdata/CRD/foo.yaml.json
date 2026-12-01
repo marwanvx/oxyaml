@@ -1,0 +1,940 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "someField"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "otherField"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "nestedField"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "nestedField",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "someSubfield"
+    },
+    {
+      "containerName": "nestedField",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "otherSubfield"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+      },
+      "name": "pruneGroup"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "someField"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "otherField"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 0,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "nestedField"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "labels"
+      },
+      {
+        "containerName": "nestedField",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "someSubfield"
+      },
+      {
+        "containerName": "nestedField",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/hack/testdata/CRD/foo.yaml"
+        },
+        "name": "otherSubfield"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "Foo",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "company.com/v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "test",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "true",
+              "kind": 15,
+              "name": "pruneGroup",
+              "range": {
+                "end": {
+                  "character": 22,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "field1",
+      "kind": 15,
+      "name": "someField",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "field2",
+      "kind": 15,
+      "name": "otherField",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "subfield1",
+          "kind": 15,
+          "name": "someSubfield",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "subfield2",
+          "kind": 15,
+          "name": "otherSubfield",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "nestedField",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "Foo",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "company.com/v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "test",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "labels",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "field1",
+        "kind": 15,
+        "name": "someField",
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 9,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "field2",
+        "kind": 15,
+        "name": "otherField",
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "subfield1",
+            "kind": 15,
+            "name": "someSubfield",
+            "range": {
+              "end": {
+                "character": 25,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 14,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "subfield2",
+            "kind": 15,
+            "name": "otherSubfield",
+            "range": {
+              "end": {
+                "character": 26,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 10
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 15,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 10
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "nestedField",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

@@ -1,0 +1,77 @@
+// Shared helpers of the structure categories (symbols, folding, selection). Not a category itself.
+import crypto from 'node:crypto';
+import { normalize } from './normalize.mjs';
+import { defaultSettings } from '../lsp/client.mjs';
+import { vscodeCapabilities } from '../lsp/capabilities.mjs';
+
+const READABLE_MAX_BYTES = 200_000; // outside set full a result stays readable up to this size (a few workflow files give 5 MB)
+export const LIMIT_WAIT_MS = 4500; // yls sends yaml/resultLimitReached 2000 ms after the first exceeded feature
+
+/**
+ * A second, initialized server for a variant of the client (capabilities and/or settings). Cached in ctx.state by key;
+ * the runner kills it at the end (ctx.extraClients). Variants exist because yls reads these once, not per request.
+ */
+export function variantClient(ctx, key, { caps = (c) => c, yaml = {} } = {}) {
+  const st = (ctx.state ??= {});
+  st.clients ??= new Map();
+  if (!st.clients.has(key)) {
+    st.clients.set(key, (async () => {
+      const base = defaultSettings();
+      const settings = { ...base, yaml: { ...base.yaml, ...yaml } };
+      const client = ctx.spawn(settings);
+      ctx.extraClients.push(client);
+      await client.request('initialize', { processId: process.pid, rootUri: null, capabilities: caps(vscodeCapabilities()), initializationOptions: ctx.initializationOptions });
+      client.notify('initialized', {});
+      client.notify('workspace/didChangeConfiguration', { settings });
+      return client;
+    })());
+  }
+  return st.clients.get(key);
+}
+
+/**
+ * Set full has ~4000 files and the full results are hundreds of MB, so there a result is recorded as a digest string
+ * "n=<top-level items> b=<bytes> sha256=<hex>" of its normalized JSON (same normalization as the recordings, so it is machine independent).
+ * Sets smoke, broken and unicode (set all) keep readable results, except a result over 200 kB of JSON (digest too). Errors and null stay as they are.
+ * To see a difference in a full file, run the same category live on a set that contains it or call the server by hand.
+ */
+export function compact(ctx, v) {
+  if (v == null || typeof v !== 'object' || v.error) return v;
+  const json = JSON.stringify(normalize(v, { corpusRoot: ctx.corpusRoot }));
+  if (ctx.set !== 'full' && json.length <= READABLE_MAX_BYTES) return v;
+  return 'n=' + (Array.isArray(v) ? v.length : Object.keys(v).length) + ' b=' + json.length + ' sha256=' + crypto.createHash('sha256').update(json).digest('hex');
+}
+
+/** A response as a recordable value: the result (null stays null) or the error code and message. */
+export const outcome = (res) => (res.error ? { error: { code: res.error.code, message: res.error.message } } : res.result);
+
+/** Opens the document, runs fn(client), closes it. */
+export async function withDocument(client, input, fn) {
+  client.notify('textDocument/didOpen', { textDocument: { uri: input.uri, languageId: 'yaml', version: 1, text: input.text } });
+  try {
+    return await fn(client);
+  } finally {
+    client.notify('textDocument/didClose', { textDocument: { uri: input.uri } });
+  }
+}
+
+/**
+ * One limited request (the notification carries only the file's basename, so it is matched by text, one notification to one waiter: two
+ * files with the same basename get the same text, which is the same answer; a notification that no waiter expected is not noticed):
+ *  opens the document on a client whose limit is small, sends the request, and, when the caller knows the
+ * limit is exceeded (expectLimit), waits for the yaml/resultLimitReached of this file. Records { result, limitReached },
+ * limitReached = the notification text or null. result is the string "same-as-unlimited" when it equals unlimited
+ * (keeps the recordings small and still fails a candidate that truncates wrongly).
+ * Not waiting when the limit is not exceeded keeps a full run at a few minutes (the wait is 2 s per exceeding file); a candidate
+ * that sends the notification without exceeding the limit is therefore not caught here.
+ */
+export async function limitedRequest(ctx, client, input, method, params, { unlimited, expectLimit }) {
+  const base = input.rel.split('/').pop();
+  return withDocument(client, input, async () => {
+    const since = client.notifications.length;
+    const res = await client.request(method, params);
+    const result = outcome(res);
+    const note = await client.waitNotification('yaml/resultLimitReached', (p) => typeof p === 'string' && p.startsWith(base + ': '), { since, timeoutMs: expectLimit ? LIMIT_WAIT_MS : 0, claim: true });
+    return { result: JSON.stringify(result) === JSON.stringify(unlimited) ? 'same-as-unlimited' : compact(ctx, result), limitReached: note };
+  });
+}

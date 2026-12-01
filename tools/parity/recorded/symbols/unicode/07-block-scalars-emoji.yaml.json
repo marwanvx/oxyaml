@@ -1,0 +1,191 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/unicode/07-block-scalars-emoji.yaml"
+      },
+      "name": "literal"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/unicode/07-block-scalars-emoji.yaml"
+      },
+      "name": "folded"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/unicode/07-block-scalars-emoji.yaml"
+      },
+      "name": "keep"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/unicode/07-block-scalars-emoji.yaml"
+      },
+      "name": "after"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "line one 🎉\nline two 🌈\n  indented 🔥\n",
+      "kind": 15,
+      "name": "literal",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "folded 😀 text that continues here ✨\n",
+      "kind": 15,
+      "name": "folded",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "trailing 🚀\n\n",
+      "kind": 15,
+      "name": "keep",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "ok",
+      "kind": 15,
+      "name": "after",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,1145 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "services"
+    },
+    {
+      "containerName": "services",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "proxy"
+    },
+    {
+      "containerName": "services",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "backend"
+    },
+    {
+      "containerName": "services.proxy",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 2
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "services.proxy",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "volumes"
+    },
+    {
+      "containerName": "services.proxy",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "ports"
+    },
+    {
+      "containerName": "services.proxy",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "depends_on"
+    },
+    {
+      "containerName": "services.backend",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 4,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "build"
+    },
+    {
+      "containerName": "services.backend.build",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "context"
+    },
+    {
+      "containerName": "services.backend.build",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 16
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "target"
+    },
+    {
+      "containerName": "services.proxy.volumes",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 4
+          },
+          "start": {
+            "character": 8,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "services.proxy.volumes",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 5
+          },
+          "start": {
+            "character": 8,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "source"
+    },
+    {
+      "containerName": "services.proxy.volumes",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 6
+          },
+          "start": {
+            "character": 8,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "target"
+    },
+    {
+      "containerName": "services.proxy.volumes",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 7
+          },
+          "start": {
+            "character": 8,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+      },
+      "name": "read_only"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "services"
+      },
+      {
+        "containerName": "services",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "proxy"
+      },
+      {
+        "containerName": "services",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "backend"
+      },
+      {
+        "containerName": "services.proxy",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 23,
+              "line": 2
+            },
+            "start": {
+              "character": 4,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "image"
+      },
+      {
+        "containerName": "services.proxy",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "volumes"
+      },
+      {
+        "containerName": "services.proxy",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "ports"
+      },
+      {
+        "containerName": "services.proxy",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 12
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "depends_on"
+      },
+      {
+        "containerName": "services.backend",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 4,
+              "line": 14
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "build"
+      },
+      {
+        "containerName": "services.backend.build",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 15
+            },
+            "start": {
+              "character": 6,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "context"
+      },
+      {
+        "containerName": "services.backend.build",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 16
+            },
+            "start": {
+              "character": 6,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/awesome-compose/nginx-golang/compose.yaml"
+        },
+        "name": "target"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "nginx:alpine",
+              "kind": 15,
+              "name": "image",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "bind",
+                      "kind": 15,
+                      "name": "type",
+                      "range": {
+                        "end": {
+                          "character": 18,
+                          "line": 4
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 4
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 4
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 4
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "./proxy/nginx.conf",
+                      "kind": 15,
+                      "name": "source",
+                      "range": {
+                        "end": {
+                          "character": 34,
+                          "line": 5
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 5
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 14,
+                          "line": 5
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 5
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "/etc/nginx/conf.d/default.conf",
+                      "kind": 15,
+                      "name": "target",
+                      "range": {
+                        "end": {
+                          "character": 46,
+                          "line": 6
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 6
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 14,
+                          "line": 6
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 6
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "true",
+                      "kind": 17,
+                      "name": "read_only",
+                      "range": {
+                        "end": {
+                          "character": 23,
+                          "line": 7
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 7
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 17,
+                          "line": 7
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 7
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 4
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "volumes",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 13,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 9
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "ports",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 15,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "depends_on",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "proxy",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "backend",
+                  "kind": 15,
+                  "name": "context",
+                  "range": {
+                    "end": {
+                      "character": 22,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 15
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "builder",
+                  "kind": 15,
+                  "name": "target",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "build",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 14
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "backend",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "services",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 17
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "nginx:alpine",
+                "kind": 15,
+                "name": "image",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "0",
+                    "range": {
+                      "end": {
+                        "character": 0,
+                        "line": 8
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 4
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 0,
+                        "line": 8
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 4
+                      }
+                    }
+                  }
+                ],
+                "kind": 18,
+                "name": "volumes",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                }
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 15,
+                    "name": "0",
+                    "range": {
+                      "end": {
+                        "character": 13,
+                        "line": 9
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 9
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 13,
+                        "line": 9
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 9
+                      }
+                    }
+                  }
+                ],
+                "kind": 18,
+                "name": "ports",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 18,
+                "name": "depends_on",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 14,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "proxy",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "build",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "backend",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "services",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

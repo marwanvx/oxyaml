@@ -1,0 +1,191 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/30-seq-in-mapping-and-misplaced-items.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/broken/30-seq-in-mapping-and-misplaced-items.yaml"
+      },
+      "name": "key"
+    },
+    {
+      "containerName": "key",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 3
+          },
+          "start": {
+            "character": 5,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/broken/30-seq-in-mapping-and-misplaced-items.yaml"
+      },
+      "name": "value stray"
+    },
+    {
+      "containerName": "key",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/broken/30-seq-in-mapping-and-misplaced-items.yaml"
+      },
+      "name": "second"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "demo",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "more",
+          "kind": 15,
+          "name": "value stray",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 3
+            },
+            "start": {
+              "character": 5,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 5,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "2 - x",
+          "kind": 15,
+          "name": "second",
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 5
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "key",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,375 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "a"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 7,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "b"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "c"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "d"
+    },
+    {
+      "containerName": "b",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 2
+          },
+          "start": {
+            "character": 4,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "key"
+    },
+    {
+      "containerName": "a",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 8,
+            "line": 0
+          },
+          "start": {
+            "character": 5,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "[]"
+    },
+    {
+      "containerName": "a",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 0
+          },
+          "start": {
+            "character": 10,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/29-block-in-flow-and-bad-scalar-start.yaml"
+      },
+      "name": "[]"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "x",
+              "kind": 15,
+              "name": "[]",
+              "range": {
+                "end": {
+                  "character": 8,
+                  "line": 0
+                },
+                "start": {
+                  "character": 5,
+                  "line": 0
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 7,
+                  "line": 0
+                },
+                "start": {
+                  "character": 5,
+                  "line": 0
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 8,
+              "line": 0
+            },
+            "start": {
+              "character": 5,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 0
+            },
+            "start": {
+              "character": 5,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "y",
+              "kind": 15,
+              "name": "[]",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 0
+                },
+                "start": {
+                  "character": 10,
+                  "line": 0
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 0
+                },
+                "start": {
+                  "character": 10,
+                  "line": 0
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 0
+            },
+            "start": {
+              "character": 10,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 0
+            },
+            "start": {
+              "character": 10,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "a",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 1,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "| text",
+          "kind": 15,
+          "name": "key",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 2
+            },
+            "start": {
+              "character": 4,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 1
+            },
+            "start": {
+              "character": 4,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "b",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "@reserved",
+      "kind": 15,
+      "name": "c",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 1,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "`backtick",
+      "kind": 15,
+      "name": "d",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 1,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

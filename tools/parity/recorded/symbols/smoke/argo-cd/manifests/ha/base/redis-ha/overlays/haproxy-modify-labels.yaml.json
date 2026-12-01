@@ -1,0 +1,305 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 0
+          },
+          "start": {
+            "character": 2,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/ha/base/redis-ha/overlays/haproxy-modify-labels.yaml"
+      },
+      "name": "op"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/ha/base/redis-ha/overlays/haproxy-modify-labels.yaml"
+      },
+      "name": "path"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/ha/base/redis-ha/overlays/haproxy-modify-labels.yaml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "value",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 3
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/ha/base/redis-ha/overlays/haproxy-modify-labels.yaml"
+      },
+      "name": "app.kubernetes.io/name"
+    },
+    {
+      "containerName": "value",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 38,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/ha/base/redis-ha/overlays/haproxy-modify-labels.yaml"
+      },
+      "name": "app.kubernetes.io/component"
+    },
+    {
+      "containerName": "value",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/manifests/ha/base/redis-ha/overlays/haproxy-modify-labels.yaml"
+      },
+      "name": "app.kubernetes.io/part-of"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "replace",
+          "kind": 15,
+          "name": "op",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 0
+            },
+            "start": {
+              "character": 2,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 4,
+              "line": 0
+            },
+            "start": {
+              "character": 2,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "/metadata/labels",
+          "kind": 15,
+          "name": "path",
+          "range": {
+            "end": {
+              "character": 24,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "argocd-redis-ha-haproxy",
+              "kind": 15,
+              "name": "app.kubernetes.io/name",
+              "range": {
+                "end": {
+                  "character": 51,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 26,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "redis",
+              "kind": 15,
+              "name": "app.kubernetes.io/component",
+              "range": {
+                "end": {
+                  "character": 38,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 31,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "argocd",
+              "kind": 15,
+              "name": "app.kubernetes.io/part-of",
+              "range": {
+                "end": {
+                  "character": 37,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 29,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "value",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

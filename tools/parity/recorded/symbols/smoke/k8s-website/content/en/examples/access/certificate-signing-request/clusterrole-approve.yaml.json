@@ -1,0 +1,1491 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 27
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "rules"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "apiGroups"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "verbs"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 15
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "apiGroups"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 2,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 19
+          },
+          "start": {
+            "character": 2,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "verbs"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 2,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "apiGroups"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 2,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 25
+          },
+          "start": {
+            "character": 2,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "resourceNames"
+    },
+    {
+      "containerName": "rules",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 27
+          },
+          "start": {
+            "character": 2,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+      },
+      "name": "verbs"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 40,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "rules"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "rules",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "apiGroups"
+      },
+      {
+        "containerName": "rules",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "resources"
+      },
+      {
+        "containerName": "rules",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "verbs"
+      },
+      {
+        "containerName": "rules",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "apiGroups"
+      },
+      {
+        "containerName": "rules",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml"
+        },
+        "name": "resources"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "rbac.authorization.k8s.io/v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "ClusterRole",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "csr-approver",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 6
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 23,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 6
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "apiGroups",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 7
+                },
+                "start": {
+                  "character": 2,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 5
+                },
+                "start": {
+                  "character": 2,
+                  "line": 5
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 30,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 8
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "resources",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 9
+                },
+                "start": {
+                  "character": 2,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 7
+                },
+                "start": {
+                  "character": 2,
+                  "line": 7
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 7,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 7,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 10
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 8,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 9,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 12
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 12
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "verbs",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 13
+                },
+                "start": {
+                  "character": 2,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 7,
+                  "line": 9
+                },
+                "start": {
+                  "character": 2,
+                  "line": 9
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 23,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "apiGroups",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 15
+                },
+                "start": {
+                  "character": 2,
+                  "line": 13
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 13
+                },
+                "start": {
+                  "character": 2,
+                  "line": 13
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 39,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 39,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 16
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "resources",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 17
+                },
+                "start": {
+                  "character": 2,
+                  "line": 15
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 15
+                },
+                "start": {
+                  "character": 2,
+                  "line": 15
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 10,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "verbs",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 19
+                },
+                "start": {
+                  "character": 2,
+                  "line": 17
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 7,
+                  "line": 17
+                },
+                "start": {
+                  "character": 2,
+                  "line": 17
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 19
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 19
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 20
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 23,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 20
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "apiGroups",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 21
+                },
+                "start": {
+                  "character": 2,
+                  "line": 19
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 19
+                },
+                "start": {
+                  "character": 2,
+                  "line": 19
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 11,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 22
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 22
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "resources",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 23
+                },
+                "start": {
+                  "character": 2,
+                  "line": 21
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 21
+                },
+                "start": {
+                  "character": 2,
+                  "line": 21
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 30,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 24
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "resourceNames",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 25
+                },
+                "start": {
+                  "character": 2,
+                  "line": 23
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 23
+                },
+                "start": {
+                  "character": 2,
+                  "line": 23
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 11,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 26
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "verbs",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 27
+                },
+                "start": {
+                  "character": 2,
+                  "line": 25
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 7,
+                  "line": 25
+                },
+                "start": {
+                  "character": 2,
+                  "line": 25
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 19
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 19
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "rules",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 27
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "rbac.authorization.k8s.io/v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "ClusterRole",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "csr-approver",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 18,
+                "name": "apiGroups",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 18,
+                "name": "resources",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "0",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 0,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "1",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 19
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 0,
+                "line": 19
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "2",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 27
+              },
+              "start": {
+                "character": 2,
+                "line": 19
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 0,
+                "line": 27
+              },
+              "start": {
+                "character": 2,
+                "line": 19
+              }
+            }
+          }
+        ],
+        "kind": 18,
+        "name": "rules",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 27
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 5,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

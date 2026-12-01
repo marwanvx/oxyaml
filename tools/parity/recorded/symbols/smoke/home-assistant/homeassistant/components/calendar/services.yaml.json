@@ -1,0 +1,2808 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 37
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "create_event"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 53
+          },
+          "start": {
+            "character": 0,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "get_events"
+    },
+    {
+      "containerName": "create_event",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "target"
+    },
+    {
+      "containerName": "create_event",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 37
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "fields"
+    },
+    {
+      "containerName": "get_events",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 42
+          },
+          "start": {
+            "character": 2,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "target"
+    },
+    {
+      "containerName": "get_events",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 53
+          },
+          "start": {
+            "character": 2,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "fields"
+    },
+    {
+      "containerName": "create_event.target",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "entity"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 11
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "summary"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 15
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 19
+          },
+          "start": {
+            "character": 4,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "start_date_time"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 23
+          },
+          "start": {
+            "character": 4,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "end_date_time"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 27
+          },
+          "start": {
+            "character": 4,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "start_date"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 31
+          },
+          "start": {
+            "character": 4,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "end_date"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 4,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "in"
+    },
+    {
+      "containerName": "create_event.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 37
+          },
+          "start": {
+            "character": 4,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "location"
+    },
+    {
+      "containerName": "get_events.target",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 42
+          },
+          "start": {
+            "character": 4,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "entity"
+    },
+    {
+      "containerName": "get_events.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 46
+          },
+          "start": {
+            "character": 4,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "start_date_time"
+    },
+    {
+      "containerName": "get_events.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 50
+          },
+          "start": {
+            "character": 4,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "end_date_time"
+    },
+    {
+      "containerName": "get_events.fields",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 53
+          },
+          "start": {
+            "character": 4,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "duration"
+    },
+    {
+      "containerName": "create_event.target.entity",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 3
+          },
+          "start": {
+            "character": 6,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "domain"
+    },
+    {
+      "containerName": "create_event.target.entity",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 6,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "supported_features"
+    },
+    {
+      "containerName": "create_event.fields.summary",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 8
+          },
+          "start": {
+            "character": 6,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "required"
+    },
+    {
+      "containerName": "create_event.fields.summary",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 9
+          },
+          "start": {
+            "character": 6,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.summary",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 11
+          },
+          "start": {
+            "character": 6,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.description",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 74,
+            "line": 13
+          },
+          "start": {
+            "character": 6,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.description",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.start_date_time",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 17
+          },
+          "start": {
+            "character": 6,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.start_date_time",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 19
+          },
+          "start": {
+            "character": 6,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.end_date_time",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 21
+          },
+          "start": {
+            "character": 6,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.end_date_time",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 23
+          },
+          "start": {
+            "character": 6,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.start_date",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 25
+          },
+          "start": {
+            "character": 6,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.start_date",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 27
+          },
+          "start": {
+            "character": 6,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.end_date",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 29
+          },
+          "start": {
+            "character": 6,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.end_date",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 31
+          },
+          "start": {
+            "character": 6,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.in",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 44,
+            "line": 33
+          },
+          "start": {
+            "character": 6,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.location",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 50,
+            "line": 35
+          },
+          "start": {
+            "character": 6,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "create_event.fields.location",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 37
+          },
+          "start": {
+            "character": 6,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "get_events.target.entity",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 41
+          },
+          "start": {
+            "character": 6,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "domain"
+    },
+    {
+      "containerName": "get_events.fields.start_date_time",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 44
+          },
+          "start": {
+            "character": 6,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "get_events.fields.start_date_time",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 46
+          },
+          "start": {
+            "character": 6,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "get_events.fields.end_date_time",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 48
+          },
+          "start": {
+            "character": 6,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "example"
+    },
+    {
+      "containerName": "get_events.fields.end_date_time",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 50
+          },
+          "start": {
+            "character": 6,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "get_events.fields.duration",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 53
+          },
+          "start": {
+            "character": 6,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "create_event.fields.summary.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 11
+          },
+          "start": {
+            "character": 8,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "text"
+    },
+    {
+      "containerName": "create_event.fields.description.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 15
+          },
+          "start": {
+            "character": 8,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "text"
+    },
+    {
+      "containerName": "create_event.fields.start_date_time.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 19
+          },
+          "start": {
+            "character": 8,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "datetime"
+    },
+    {
+      "containerName": "create_event.fields.end_date_time.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 23
+          },
+          "start": {
+            "character": 8,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "datetime"
+    },
+    {
+      "containerName": "create_event.fields.start_date.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 27
+          },
+          "start": {
+            "character": 8,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "date"
+    },
+    {
+      "containerName": "create_event.fields.end_date.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 31
+          },
+          "start": {
+            "character": 8,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "date"
+    },
+    {
+      "containerName": "create_event.fields.location.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 37
+          },
+          "start": {
+            "character": 8,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "text"
+    },
+    {
+      "containerName": "get_events.fields.start_date_time.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 46
+          },
+          "start": {
+            "character": 8,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "datetime"
+    },
+    {
+      "containerName": "get_events.fields.end_date_time.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 50
+          },
+          "start": {
+            "character": 8,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "datetime"
+    },
+    {
+      "containerName": "get_events.fields.duration.selector",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 53
+          },
+          "start": {
+            "character": 8,
+            "line": 53
+          }
+        },
+        "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+      },
+      "name": "duration"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 37
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "create_event"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 53
+            },
+            "start": {
+              "character": 0,
+              "line": 38
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "get_events"
+      },
+      {
+        "containerName": "create_event",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "target"
+      },
+      {
+        "containerName": "create_event",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "fields"
+      },
+      {
+        "containerName": "get_events",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "target"
+      },
+      {
+        "containerName": "get_events",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 53
+            },
+            "start": {
+              "character": 2,
+              "line": 42
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "fields"
+      },
+      {
+        "containerName": "create_event.target",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "entity"
+      },
+      {
+        "containerName": "create_event.fields",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 11
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "summary"
+      },
+      {
+        "containerName": "create_event.fields",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 15
+            },
+            "start": {
+              "character": 4,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "description"
+      },
+      {
+        "containerName": "create_event.fields",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 19
+            },
+            "start": {
+              "character": 4,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml"
+        },
+        "name": "start_date_time"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "calendar",
+                  "kind": 15,
+                  "name": "domain",
+                  "range": {
+                    "end": {
+                      "character": 22,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 3
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 53,
+                          "line": 5
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 5
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 53,
+                          "line": 5
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 5
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "supported_features",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 24,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 4
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "entity",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "target",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "true",
+                  "kind": 17,
+                  "name": "required",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 8
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Department Party",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 33,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 9
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "text",
+                      "range": {
+                        "end": {
+                          "character": 13,
+                          "line": 11
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 11
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 11
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 11
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 13,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 10
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "summary",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Meeting to provide technical review for 'Phoenix' design.",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 74,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "text",
+                      "range": {
+                        "end": {
+                          "character": 13,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 15
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 15
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 13,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "description",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 15
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2022-03-22 20:00:00",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 36,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 17
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 17
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "datetime",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 19
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 19
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 19
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 19
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 18
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "start_date_time",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 16
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 19,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 16
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2022-03-22 22:00:00",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 36,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 21
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 21
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "datetime",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 23
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 23
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 23
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 23
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 22
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 22
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "end_date_time",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 23
+                },
+                "start": {
+                  "character": 4,
+                  "line": 20
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 17,
+                  "line": 20
+                },
+                "start": {
+                  "character": 4,
+                  "line": 20
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2022-03-22",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 25
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "date",
+                      "range": {
+                        "end": {
+                          "character": 13,
+                          "line": 27
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 27
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 27
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 27
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 13,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 26
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "start_date",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 27
+                },
+                "start": {
+                  "character": 4,
+                  "line": 24
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 24
+                },
+                "start": {
+                  "character": 4,
+                  "line": 24
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2022-03-23",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "date",
+                      "range": {
+                        "end": {
+                          "character": 13,
+                          "line": 31
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 31
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 31
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 31
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 13,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 30
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 30
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 30
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "end_date",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 31
+                },
+                "start": {
+                  "character": 4,
+                  "line": 28
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 28
+                },
+                "start": {
+                  "character": 4,
+                  "line": 28
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "{\"days\": 2} or {\"weeks\": 2}",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 44,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 33
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 33
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "in",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 34
+                },
+                "start": {
+                  "character": 4,
+                  "line": 32
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 32
+                },
+                "start": {
+                  "character": 4,
+                  "line": 32
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Conference Room - F123, Bldg. 002",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 50,
+                      "line": 35
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 35
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 35
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 35
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "text",
+                      "range": {
+                        "end": {
+                          "character": 13,
+                          "line": 37
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 37
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 37
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 37
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 13,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 36
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 36
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "location",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 37
+                },
+                "start": {
+                  "character": 4,
+                  "line": 34
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 34
+                },
+                "start": {
+                  "character": 4,
+                  "line": 34
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "fields",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "create_event",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 37
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "calendar",
+                  "kind": 15,
+                  "name": "domain",
+                  "range": {
+                    "end": {
+                      "character": 22,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 41
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 41
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "entity",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 42
+                },
+                "start": {
+                  "character": 4,
+                  "line": 40
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 40
+                },
+                "start": {
+                  "character": 4,
+                  "line": 40
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "target",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 39
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2022-03-22 20:00:00",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 36,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 44
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 44
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "datetime",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 46
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 46
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 46
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 46
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 45
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 45
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 45
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "start_date_time",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 46
+                },
+                "start": {
+                  "character": 4,
+                  "line": 43
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 19,
+                  "line": 43
+                },
+                "start": {
+                  "character": 4,
+                  "line": 43
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2022-03-22 22:00:00",
+                  "kind": 15,
+                  "name": "example",
+                  "range": {
+                    "end": {
+                      "character": 36,
+                      "line": 48
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 48
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 48
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 48
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "datetime",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 50
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 50
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 50
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 50
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 50
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 49
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 49
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 49
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "end_date_time",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 50
+                },
+                "start": {
+                  "character": 4,
+                  "line": 47
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 17,
+                  "line": 47
+                },
+                "start": {
+                  "character": 4,
+                  "line": 47
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "null",
+                      "kind": 13,
+                      "name": "duration",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 53
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 53
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 53
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 53
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "selector",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 53
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 52
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 52
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 52
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "duration",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 53
+                },
+                "start": {
+                  "character": 4,
+                  "line": 51
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 51
+                },
+                "start": {
+                  "character": 4,
+                  "line": 51
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "fields",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 53
+            },
+            "start": {
+              "character": 2,
+              "line": 42
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 42
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "get_events",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 53
+        },
+        "start": {
+          "character": 0,
+          "line": 38
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 38
+        },
+        "start": {
+          "character": 0,
+          "line": 38
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "entity",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 10,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "target",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "summary",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 2,
+                "name": "description",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 12
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 15,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 12
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 2,
+                "name": "start_date_time",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 16
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 19,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 16
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "fields",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 37
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "create_event",
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 37
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 12,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "target",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 42
+              },
+              "start": {
+                "character": 2,
+                "line": 39
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 39
+              },
+              "start": {
+                "character": 2,
+                "line": 39
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "fields",
+            "range": {
+              "end": {
+                "character": 17,
+                "line": 53
+              },
+              "start": {
+                "character": 2,
+                "line": 42
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 42
+              },
+              "start": {
+                "character": 2,
+                "line": 42
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "get_events",
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 53
+          },
+          "start": {
+            "character": 0,
+            "line": 38
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 38
+          },
+          "start": {
+            "character": 0,
+            "line": 38
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

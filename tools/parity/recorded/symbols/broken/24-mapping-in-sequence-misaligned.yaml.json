@@ -1,0 +1,269 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/24-mapping-in-sequence-misaligned.yaml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 1
+          },
+          "start": {
+            "character": 4,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/broken/24-mapping-in-sequence-misaligned.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 2
+          },
+          "start": {
+            "character": 3,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/broken/24-mapping-in-sequence-misaligned.yaml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/broken/24-mapping-in-sequence-misaligned.yaml"
+      },
+      "name": "name"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "build",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 2
+            },
+            "start": {
+              "character": 4,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 2
+            },
+            "start": {
+              "character": 4,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "make",
+              "kind": 15,
+              "name": "run",
+              "range": {
+                "end": {
+                  "character": 12,
+                  "line": 2
+                },
+                "start": {
+                  "character": 3,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 2
+                },
+                "start": {
+                  "character": 3,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 3
+            },
+            "start": {
+              "character": 3,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 3
+            },
+            "start": {
+              "character": 3,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "test",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "steps",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

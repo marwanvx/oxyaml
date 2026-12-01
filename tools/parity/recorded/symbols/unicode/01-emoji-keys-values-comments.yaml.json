@@ -1,0 +1,330 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/unicode/01-emoji-keys-values-comments.yaml"
+      },
+      "name": "🔑"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/unicode/01-emoji-keys-values-comments.yaml"
+      },
+      "name": "list"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/unicode/01-emoji-keys-values-comments.yaml"
+      },
+      "name": "nested"
+    },
+    {
+      "containerName": "nested",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/unicode/01-emoji-keys-values-comments.yaml"
+      },
+      "name": "🐍"
+    },
+    {
+      "containerName": "list",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/unicode/01-emoji-keys-values-comments.yaml"
+      },
+      "name": "key 🧪"
+    },
+    {
+      "containerName": "nested.🐍",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/unicode/01-emoji-keys-values-comments.yaml"
+      },
+      "name": "🦀"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "🌍 world",
+      "kind": 15,
+      "name": "🔑",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "value 🔥",
+              "kind": 15,
+              "name": "key 🧪",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "list",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "rust",
+              "kind": 15,
+              "name": "🦀",
+              "range": {
+                "end": {
+                  "character": 12,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "🐍",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 4,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "nested",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

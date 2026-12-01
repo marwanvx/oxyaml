@@ -1,0 +1,5012 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 125
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 131
+          },
+          "start": {
+            "character": 0,
+            "line": 125
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "status"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "group"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "names"
+    },
+    {
+      "containerName": "spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "scope"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 125
+          },
+          "start": {
+            "character": 2,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "versions"
+    },
+    {
+      "containerName": "status",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 129
+          },
+          "start": {
+            "character": 2,
+            "line": 126
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "acceptedNames"
+    },
+    {
+      "containerName": "status",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 129
+          },
+          "start": {
+            "character": 2,
+            "line": 129
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "conditions"
+    },
+    {
+      "containerName": "status",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 130
+          },
+          "start": {
+            "character": 2,
+            "line": 130
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "storedVersions"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "addonmanager.kubernetes.io/mode"
+    },
+    {
+      "containerName": "spec.names",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "spec.names",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "listKind"
+    },
+    {
+      "containerName": "spec.names",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 11
+          },
+          "start": {
+            "character": 4,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "plural"
+    },
+    {
+      "containerName": "spec.names",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "singular"
+    },
+    {
+      "containerName": "status.acceptedNames",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 127
+          },
+          "start": {
+            "character": 4,
+            "line": 127
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "status.acceptedNames",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 128
+          },
+          "start": {
+            "character": 4,
+            "line": 128
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "plural"
+    },
+    {
+      "containerName": "spec.versions",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 15
+          },
+          "start": {
+            "character": 4,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.versions",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 123
+          },
+          "start": {
+            "character": 4,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "schema"
+    },
+    {
+      "containerName": "spec.versions",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 123
+          },
+          "start": {
+            "character": 4,
+            "line": 123
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "served"
+    },
+    {
+      "containerName": "spec.versions",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 124
+          },
+          "start": {
+            "character": 4,
+            "line": 124
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "storage"
+    },
+    {
+      "containerName": "spec.versions.schema",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 123
+          },
+          "start": {
+            "character": 6,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "openAPIV3Schema"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 85,
+            "line": 18
+          },
+          "start": {
+            "character": 8,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 122
+          },
+          "start": {
+            "character": 8,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 122
+          },
+          "start": {
+            "character": 8,
+            "line": 122
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 25
+          },
+          "start": {
+            "character": 10,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 10,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 32
+          },
+          "start": {
+            "character": 10,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 122
+          },
+          "start": {
+            "character": 10,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.apiVersion",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 171,
+            "line": 23
+          },
+          "start": {
+            "character": 12,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.apiVersion",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 24
+          },
+          "start": {
+            "character": 12,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 175,
+            "line": 28
+          },
+          "start": {
+            "character": 12,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 29
+          },
+          "start": {
+            "character": 12,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 31
+          },
+          "start": {
+            "character": 12,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 91,
+            "line": 33
+          },
+          "start": {
+            "character": 12,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 121
+          },
+          "start": {
+            "character": 12,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 121
+          },
+          "start": {
+            "character": 12,
+            "line": 121
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 40
+          },
+          "start": {
+            "character": 14,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "asNumber"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 60
+          },
+          "start": {
+            "character": 14,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "communities"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 66
+          },
+          "start": {
+            "character": 14,
+            "line": 60
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "listenPort"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 70
+          },
+          "start": {
+            "character": 14,
+            "line": 66
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "logSeverityScreen"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 74
+          },
+          "start": {
+            "character": 14,
+            "line": 70
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "nodeToNodeMeshEnabled"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 97
+          },
+          "start": {
+            "character": 14,
+            "line": 74
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "prefixAdvertisements"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 109
+          },
+          "start": {
+            "character": 14,
+            "line": 97
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "serviceClusterIPs"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 121
+          },
+          "start": {
+            "character": 14,
+            "line": 109
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "serviceExternalIPs"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.asNumber",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 37
+          },
+          "start": {
+            "character": 16,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.asNumber",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 38
+          },
+          "start": {
+            "character": 16,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "format"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.asNumber",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 39
+          },
+          "start": {
+            "character": 16,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 53,
+            "line": 42
+          },
+          "start": {
+            "character": 16,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 16,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 59
+          },
+          "start": {
+            "character": 16,
+            "line": 59
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.listenPort",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 62
+          },
+          "start": {
+            "character": 16,
+            "line": 61
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.listenPort",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 63
+          },
+          "start": {
+            "character": 16,
+            "line": 63
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "maximum"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.listenPort",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 64
+          },
+          "start": {
+            "character": 16,
+            "line": 64
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "minimum"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.listenPort",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 65
+          },
+          "start": {
+            "character": 16,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.logSeverityScreen",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 58,
+            "line": 68
+          },
+          "start": {
+            "character": 16,
+            "line": 67
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.logSeverityScreen",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 69
+          },
+          "start": {
+            "character": 16,
+            "line": 69
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.nodeToNodeMeshEnabled",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 55,
+            "line": 72
+          },
+          "start": {
+            "character": 16,
+            "line": 71
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.nodeToNodeMeshEnabled",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 73
+          },
+          "start": {
+            "character": 16,
+            "line": 73
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 32,
+            "line": 76
+          },
+          "start": {
+            "character": 16,
+            "line": 75
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 96
+          },
+          "start": {
+            "character": 16,
+            "line": 77
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 96
+          },
+          "start": {
+            "character": 16,
+            "line": 96
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 65,
+            "line": 100
+          },
+          "start": {
+            "character": 16,
+            "line": 98
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 108
+          },
+          "start": {
+            "character": 16,
+            "line": 101
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 108
+          },
+          "start": {
+            "character": 16,
+            "line": 108
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 68,
+            "line": 112
+          },
+          "start": {
+            "character": 16,
+            "line": 110
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 120
+          },
+          "start": {
+            "character": 16,
+            "line": 113
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 120
+          },
+          "start": {
+            "character": 16,
+            "line": 120
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 45
+          },
+          "start": {
+            "character": 18,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 58
+          },
+          "start": {
+            "character": 18,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 58
+          },
+          "start": {
+            "character": 18,
+            "line": 58
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 79
+          },
+          "start": {
+            "character": 18,
+            "line": 78
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 95
+          },
+          "start": {
+            "character": 18,
+            "line": 80
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 95
+          },
+          "start": {
+            "character": 18,
+            "line": 95
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 103
+          },
+          "start": {
+            "character": 18,
+            "line": 102
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs.items",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 107
+          },
+          "start": {
+            "character": 18,
+            "line": 104
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 107
+          },
+          "start": {
+            "character": 18,
+            "line": 107
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 115
+          },
+          "start": {
+            "character": 18,
+            "line": 114
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs.items",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 119
+          },
+          "start": {
+            "character": 18,
+            "line": 116
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 119
+          },
+          "start": {
+            "character": 18,
+            "line": 119
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 50
+          },
+          "start": {
+            "character": 20,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 58
+          },
+          "start": {
+            "character": 20,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 84
+          },
+          "start": {
+            "character": 20,
+            "line": 81
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "cidr"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 95
+          },
+          "start": {
+            "character": 20,
+            "line": 84
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "communities"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs.items.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 107
+          },
+          "start": {
+            "character": 20,
+            "line": 105
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "cidr"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs.items.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 119
+          },
+          "start": {
+            "character": 20,
+            "line": 117
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "cidr"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties.name",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 65,
+            "line": 48
+          },
+          "start": {
+            "character": 22,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties.name",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 49
+          },
+          "start": {
+            "character": 22,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties.value",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 82,
+            "line": 55
+          },
+          "start": {
+            "character": 22,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties.value",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 64,
+            "line": 56
+          },
+          "start": {
+            "character": 22,
+            "line": 56
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "pattern"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.communities.items.properties.value",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 57
+          },
+          "start": {
+            "character": 22,
+            "line": 57
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties.cidr",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 82,
+            "line": 82
+          },
+          "start": {
+            "character": 22,
+            "line": 82
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties.cidr",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 83
+          },
+          "start": {
+            "character": 22,
+            "line": 83
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties.communities",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 91
+          },
+          "start": {
+            "character": 22,
+            "line": 85
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties.communities",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 94
+          },
+          "start": {
+            "character": 22,
+            "line": 92
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties.communities",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 94
+          },
+          "start": {
+            "character": 22,
+            "line": 94
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceClusterIPs.items.properties.cidr",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 106
+          },
+          "start": {
+            "character": 22,
+            "line": 106
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.serviceExternalIPs.items.properties.cidr",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 118
+          },
+          "start": {
+            "character": 22,
+            "line": 118
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.versions.schema.openAPIV3Schema.properties.spec.properties.prefixAdvertisements.items.properties.communities.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 93
+          },
+          "start": {
+            "character": 24,
+            "line": 93
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+      },
+      "name": "type"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 35,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 125
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 131
+            },
+            "start": {
+              "character": 0,
+              "line": 125
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "status"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "labels"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 47,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "spec",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "group"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "names"
+      },
+      {
+        "containerName": "spec",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml"
+        },
+        "name": "scope"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "apiextensions.k8s.io/v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 35,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "CustomResourceDefinition",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 30,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "Reconcile",
+              "kind": 15,
+              "name": "addonmanager.kubernetes.io/mode",
+              "range": {
+                "end": {
+                  "character": 46,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 35,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "bgpconfigurations.crd.projectcalico.org",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 47,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "crd.projectcalico.org",
+          "kind": 15,
+          "name": "group",
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "BGPConfiguration",
+              "kind": 15,
+              "name": "kind",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "BGPConfigurationList",
+              "kind": 15,
+              "name": "listKind",
+              "range": {
+                "end": {
+                  "character": 34,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "bgpconfigurations",
+              "kind": 15,
+              "name": "plural",
+              "range": {
+                "end": {
+                  "character": 29,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "bgpconfiguration",
+              "kind": 15,
+              "name": "singular",
+              "range": {
+                "end": {
+                  "character": 30,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "names",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "Cluster",
+          "kind": 15,
+          "name": "scope",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "v1",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 12,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 15
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "BGPConfiguration contains the configuration for any BGP routing.",
+                          "kind": 15,
+                          "name": "description",
+                          "range": {
+                            "end": {
+                              "character": 85,
+                              "line": 18
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 18
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 19,
+                              "line": 18
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 18
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+                                  "kind": 15,
+                                  "name": "description",
+                                  "range": {
+                                    "end": {
+                                      "character": 171,
+                                      "line": 23
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 21
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 21
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 21
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "string",
+                                  "kind": 15,
+                                  "name": "type",
+                                  "range": {
+                                    "end": {
+                                      "character": 24,
+                                      "line": 24
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 24
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 16,
+                                      "line": 24
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 24
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "apiVersion",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 25
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 20
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 20,
+                                  "line": 20
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 20
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+                                  "kind": 15,
+                                  "name": "description",
+                                  "range": {
+                                    "end": {
+                                      "character": 175,
+                                      "line": 28
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 26
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 26
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 26
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "string",
+                                  "kind": 15,
+                                  "name": "type",
+                                  "range": {
+                                    "end": {
+                                      "character": 24,
+                                      "line": 29
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 29
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 16,
+                                      "line": 29
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 29
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "kind",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 30
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 25
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 14,
+                                  "line": 25
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 25
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "object",
+                                  "kind": 15,
+                                  "name": "type",
+                                  "range": {
+                                    "end": {
+                                      "character": 24,
+                                      "line": 31
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 31
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 16,
+                                      "line": 31
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 31
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "metadata",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 32
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 30
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 18,
+                                  "line": 30
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 30
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "BGPConfigurationSpec contains the values of the BGP configuration.",
+                                  "kind": 15,
+                                  "name": "description",
+                                  "range": {
+                                    "end": {
+                                      "character": 91,
+                                      "line": 33
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 33
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 33
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 33
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "ASNumber is the default AS number used by a node. [Default: 64512]",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 25,
+                                              "line": 37
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 36
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 36
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 36
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "int32",
+                                          "kind": 15,
+                                          "name": "format",
+                                          "range": {
+                                            "end": {
+                                              "character": 29,
+                                              "line": 38
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 38
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 22,
+                                              "line": 38
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 38
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "integer",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 29,
+                                              "line": 39
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 39
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 39
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 39
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "asNumber",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 40
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 35
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 22,
+                                          "line": 35
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 35
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "Communities is a list of BGP community values and their arbitrary names for tagging routes.",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 53,
+                                              "line": 42
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 41
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 41
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 41
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [
+                                            {
+                                              "children": [],
+                                              "detail": "Community contains standard or large community value and its name.",
+                                              "kind": 15,
+                                              "name": "description",
+                                              "range": {
+                                                "end": {
+                                                  "character": 33,
+                                                  "line": 45
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 44
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 29,
+                                                  "line": 44
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 44
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [
+                                                {
+                                                  "children": [
+                                                    {
+                                                      "children": [],
+                                                      "detail": "Name given to community value.",
+                                                      "kind": 15,
+                                                      "name": "description",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 65,
+                                                          "line": 48
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 48
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 33,
+                                                          "line": 48
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 48
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "children": [],
+                                                      "detail": "string",
+                                                      "kind": 15,
+                                                      "name": "type",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 34,
+                                                          "line": 49
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 49
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 26,
+                                                          "line": 49
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 49
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "kind": 2,
+                                                  "name": "name",
+                                                  "range": {
+                                                    "end": {
+                                                      "character": 0,
+                                                      "line": 50
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 47
+                                                    }
+                                                  },
+                                                  "selectionRange": {
+                                                    "end": {
+                                                      "character": 24,
+                                                      "line": 47
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 47
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "children": [
+                                                    {
+                                                      "children": [],
+                                                      "detail": "Value must be of format `aa:nn` or `aa:nn:mm`. For standard community use `aa:nn` format, where `aa` and `nn` are 16 bit number. For large community use `aa:nn:mm` format, where `aa`, `nn` and `mm` are 32 bit number. Where, `aa` is an AS Number, `nn` and `mm` are per-AS identifier.",
+                                                      "kind": 15,
+                                                      "name": "description",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 82,
+                                                          "line": 55
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 51
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 33,
+                                                          "line": 51
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 51
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "children": [],
+                                                      "detail": "^(\\d+):(\\d+)$|^(\\d+):(\\d+):(\\d+)$",
+                                                      "kind": 15,
+                                                      "name": "pattern",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 64,
+                                                          "line": 56
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 56
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 29,
+                                                          "line": 56
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 56
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "children": [],
+                                                      "detail": "string",
+                                                      "kind": 15,
+                                                      "name": "type",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 34,
+                                                          "line": 57
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 57
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 26,
+                                                          "line": 57
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 57
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "kind": 2,
+                                                  "name": "value",
+                                                  "range": {
+                                                    "end": {
+                                                      "character": 0,
+                                                      "line": 58
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 50
+                                                    }
+                                                  },
+                                                  "selectionRange": {
+                                                    "end": {
+                                                      "character": 25,
+                                                      "line": 50
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 50
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "kind": 2,
+                                              "name": "properties",
+                                              "range": {
+                                                "end": {
+                                                  "character": 0,
+                                                  "line": 58
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 46
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 28,
+                                                  "line": 46
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 46
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [],
+                                              "detail": "object",
+                                              "kind": 15,
+                                              "name": "type",
+                                              "range": {
+                                                "end": {
+                                                  "character": 30,
+                                                  "line": 58
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 58
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 22,
+                                                  "line": 58
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 58
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "kind": 2,
+                                          "name": "items",
+                                          "range": {
+                                            "end": {
+                                              "character": 0,
+                                              "line": 59
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 43
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 21,
+                                              "line": 43
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 43
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "array",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 59
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 59
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 59
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 59
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "communities",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 60
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 40
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 25,
+                                          "line": 40
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 40
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "ListenPort is the port where BGP protocol should listen. Defaults to 179",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 33,
+                                              "line": 62
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 61
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 61
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 61
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "65535",
+                                          "kind": 16,
+                                          "name": "maximum",
+                                          "range": {
+                                            "end": {
+                                              "character": 30,
+                                              "line": 63
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 63
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 23,
+                                              "line": 63
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 63
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "1",
+                                          "kind": 16,
+                                          "name": "minimum",
+                                          "range": {
+                                            "end": {
+                                              "character": 26,
+                                              "line": 64
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 64
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 23,
+                                              "line": 64
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 64
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "integer",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 29,
+                                              "line": 65
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 65
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 65
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 65
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "listenPort",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 66
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 60
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 24,
+                                          "line": 60
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 60
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "LogSeverityScreen is the log severity above which logs are sent to the stdout. [Default: INFO]",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 58,
+                                              "line": 68
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 67
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 67
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 67
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "string",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 28,
+                                              "line": 69
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 69
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 69
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 69
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "logSeverityScreen",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 70
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 66
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 31,
+                                          "line": 66
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 66
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "NodeToNodeMeshEnabled sets whether full node to node BGP mesh is enabled. [Default: true]",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 55,
+                                              "line": 72
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 71
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 71
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 71
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "boolean",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 29,
+                                              "line": 73
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 73
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 73
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 73
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "nodeToNodeMeshEnabled",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 74
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 70
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 35,
+                                          "line": 70
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 70
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "PrefixAdvertisements contains per-prefix advertisement configuration.",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 32,
+                                              "line": 76
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 75
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 75
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 75
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [
+                                            {
+                                              "children": [],
+                                              "detail": "PrefixAdvertisement configures advertisement properties for the specified CIDR.",
+                                              "kind": 15,
+                                              "name": "description",
+                                              "range": {
+                                                "end": {
+                                                  "character": 43,
+                                                  "line": 79
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 78
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 29,
+                                                  "line": 78
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 78
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [
+                                                {
+                                                  "children": [
+                                                    {
+                                                      "children": [],
+                                                      "detail": "CIDR for which properties should be advertised.",
+                                                      "kind": 15,
+                                                      "name": "description",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 82,
+                                                          "line": 82
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 82
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 33,
+                                                          "line": 82
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 82
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "children": [],
+                                                      "detail": "string",
+                                                      "kind": 15,
+                                                      "name": "type",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 34,
+                                                          "line": 83
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 83
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 26,
+                                                          "line": 83
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 83
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "kind": 2,
+                                                  "name": "cidr",
+                                                  "range": {
+                                                    "end": {
+                                                      "character": 0,
+                                                      "line": 84
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 81
+                                                    }
+                                                  },
+                                                  "selectionRange": {
+                                                    "end": {
+                                                      "character": 24,
+                                                      "line": 81
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 81
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "children": [
+                                                    {
+                                                      "children": [],
+                                                      "detail": "Communities can be list of either community names already defined in `Specs.Communities` or community value of format `aa:nn` or `aa:nn:mm`. For standard community use `aa:nn` format, where `aa` and `nn` are 16 bit number. For large community use `aa:nn:mm` format, where `aa`, `nn` and `mm` are 32 bit number. Where,`aa` is an AS Number, `nn` and `mm` are per-AS identifier.",
+                                                      "kind": 15,
+                                                      "name": "description",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 51,
+                                                          "line": 91
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 85
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 33,
+                                                          "line": 85
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 85
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "children": [
+                                                        {
+                                                          "children": [],
+                                                          "detail": "string",
+                                                          "kind": 15,
+                                                          "name": "type",
+                                                          "range": {
+                                                            "end": {
+                                                              "character": 36,
+                                                              "line": 93
+                                                            },
+                                                            "start": {
+                                                              "character": 24,
+                                                              "line": 93
+                                                            }
+                                                          },
+                                                          "selectionRange": {
+                                                            "end": {
+                                                              "character": 28,
+                                                              "line": 93
+                                                            },
+                                                            "start": {
+                                                              "character": 24,
+                                                              "line": 93
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "kind": 2,
+                                                      "name": "items",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 0,
+                                                          "line": 94
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 92
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 27,
+                                                          "line": 92
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 92
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "children": [],
+                                                      "detail": "array",
+                                                      "kind": 15,
+                                                      "name": "type",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 33,
+                                                          "line": 94
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 94
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 26,
+                                                          "line": 94
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 94
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "kind": 2,
+                                                  "name": "communities",
+                                                  "range": {
+                                                    "end": {
+                                                      "character": 0,
+                                                      "line": 95
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 84
+                                                    }
+                                                  },
+                                                  "selectionRange": {
+                                                    "end": {
+                                                      "character": 31,
+                                                      "line": 84
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 84
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "kind": 2,
+                                              "name": "properties",
+                                              "range": {
+                                                "end": {
+                                                  "character": 0,
+                                                  "line": 95
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 80
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 28,
+                                                  "line": 80
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 80
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [],
+                                              "detail": "object",
+                                              "kind": 15,
+                                              "name": "type",
+                                              "range": {
+                                                "end": {
+                                                  "character": 30,
+                                                  "line": 95
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 95
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 22,
+                                                  "line": 95
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 95
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "kind": 2,
+                                          "name": "items",
+                                          "range": {
+                                            "end": {
+                                              "character": 0,
+                                              "line": 96
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 77
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 21,
+                                              "line": 77
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 77
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "array",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 96
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 96
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 96
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 96
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "prefixAdvertisements",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 97
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 74
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 34,
+                                          "line": 74
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 74
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "ServiceClusterIPs are the CIDR blocks from which service cluster IPs are allocated. If specified, Calico will advertise these blocks, as well as any cluster IPs within them.",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 65,
+                                              "line": 100
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 98
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 98
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 98
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [
+                                            {
+                                              "children": [],
+                                              "detail": "ServiceClusterIPBlock represents a single allowed ClusterIP CIDR block.",
+                                              "kind": 15,
+                                              "name": "description",
+                                              "range": {
+                                                "end": {
+                                                  "character": 31,
+                                                  "line": 103
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 102
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 29,
+                                                  "line": 102
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 102
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [
+                                                {
+                                                  "children": [
+                                                    {
+                                                      "children": [],
+                                                      "detail": "string",
+                                                      "kind": 15,
+                                                      "name": "type",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 34,
+                                                          "line": 106
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 106
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 26,
+                                                          "line": 106
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 106
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "kind": 2,
+                                                  "name": "cidr",
+                                                  "range": {
+                                                    "end": {
+                                                      "character": 0,
+                                                      "line": 107
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 105
+                                                    }
+                                                  },
+                                                  "selectionRange": {
+                                                    "end": {
+                                                      "character": 24,
+                                                      "line": 105
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 105
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "kind": 2,
+                                              "name": "properties",
+                                              "range": {
+                                                "end": {
+                                                  "character": 0,
+                                                  "line": 107
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 104
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 28,
+                                                  "line": 104
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 104
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [],
+                                              "detail": "object",
+                                              "kind": 15,
+                                              "name": "type",
+                                              "range": {
+                                                "end": {
+                                                  "character": 30,
+                                                  "line": 107
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 107
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 22,
+                                                  "line": 107
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 107
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "kind": 2,
+                                          "name": "items",
+                                          "range": {
+                                            "end": {
+                                              "character": 0,
+                                              "line": 108
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 101
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 21,
+                                              "line": 101
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 101
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "array",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 108
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 108
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 108
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 108
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "serviceClusterIPs",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 109
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 97
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 31,
+                                          "line": 97
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 97
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "ServiceExternalIPs are the CIDR blocks for Kubernetes Service External IPs. Kubernetes Service ExternalIPs will only be advertised if they are within one of these blocks.",
+                                          "kind": 15,
+                                          "name": "description",
+                                          "range": {
+                                            "end": {
+                                              "character": 68,
+                                              "line": 112
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 110
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 110
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 110
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [
+                                            {
+                                              "children": [],
+                                              "detail": "ServiceExternalIPBlock represents a single allowed External IP CIDR block.",
+                                              "kind": 15,
+                                              "name": "description",
+                                              "range": {
+                                                "end": {
+                                                  "character": 43,
+                                                  "line": 115
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 114
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 29,
+                                                  "line": 114
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 114
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [
+                                                {
+                                                  "children": [
+                                                    {
+                                                      "children": [],
+                                                      "detail": "string",
+                                                      "kind": 15,
+                                                      "name": "type",
+                                                      "range": {
+                                                        "end": {
+                                                          "character": 34,
+                                                          "line": 118
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 118
+                                                        }
+                                                      },
+                                                      "selectionRange": {
+                                                        "end": {
+                                                          "character": 26,
+                                                          "line": 118
+                                                        },
+                                                        "start": {
+                                                          "character": 22,
+                                                          "line": 118
+                                                        }
+                                                      }
+                                                    }
+                                                  ],
+                                                  "kind": 2,
+                                                  "name": "cidr",
+                                                  "range": {
+                                                    "end": {
+                                                      "character": 0,
+                                                      "line": 119
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 117
+                                                    }
+                                                  },
+                                                  "selectionRange": {
+                                                    "end": {
+                                                      "character": 24,
+                                                      "line": 117
+                                                    },
+                                                    "start": {
+                                                      "character": 20,
+                                                      "line": 117
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "kind": 2,
+                                              "name": "properties",
+                                              "range": {
+                                                "end": {
+                                                  "character": 0,
+                                                  "line": 119
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 116
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 28,
+                                                  "line": 116
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 116
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "children": [],
+                                              "detail": "object",
+                                              "kind": 15,
+                                              "name": "type",
+                                              "range": {
+                                                "end": {
+                                                  "character": 30,
+                                                  "line": 119
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 119
+                                                }
+                                              },
+                                              "selectionRange": {
+                                                "end": {
+                                                  "character": 22,
+                                                  "line": 119
+                                                },
+                                                "start": {
+                                                  "character": 18,
+                                                  "line": 119
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "kind": 2,
+                                          "name": "items",
+                                          "range": {
+                                            "end": {
+                                              "character": 0,
+                                              "line": 120
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 113
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 21,
+                                              "line": 113
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 113
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "children": [],
+                                          "detail": "array",
+                                          "kind": 15,
+                                          "name": "type",
+                                          "range": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 120
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 120
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 20,
+                                              "line": 120
+                                            },
+                                            "start": {
+                                              "character": 16,
+                                              "line": 120
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "serviceExternalIPs",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 121
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 109
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 32,
+                                          "line": 109
+                                        },
+                                        "start": {
+                                          "character": 14,
+                                          "line": 109
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "kind": 2,
+                                  "name": "properties",
+                                  "range": {
+                                    "end": {
+                                      "character": 0,
+                                      "line": 121
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 34
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 22,
+                                      "line": 34
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 34
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "object",
+                                  "kind": 15,
+                                  "name": "type",
+                                  "range": {
+                                    "end": {
+                                      "character": 24,
+                                      "line": 121
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 121
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 16,
+                                      "line": 121
+                                    },
+                                    "start": {
+                                      "character": 12,
+                                      "line": 121
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "spec",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 122
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 32
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 14,
+                                  "line": 32
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 32
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "properties",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 122
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 19
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 18,
+                              "line": 19
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 19
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "object",
+                          "kind": 15,
+                          "name": "type",
+                          "range": {
+                            "end": {
+                              "character": 20,
+                              "line": 122
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 122
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 12,
+                              "line": 122
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 122
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "openAPIV3Schema",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 123
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 17
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 21,
+                          "line": 17
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 17
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "schema",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 123
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 16
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "true",
+                  "kind": 17,
+                  "name": "served",
+                  "range": {
+                    "end": {
+                      "character": 16,
+                      "line": 123
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 123
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 123
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 123
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "true",
+                  "kind": 17,
+                  "name": "storage",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 124
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 124
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 124
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 124
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 125
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 125
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "versions",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 125
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 125
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "",
+              "kind": 15,
+              "name": "kind",
+              "range": {
+                "end": {
+                  "character": 12,
+                  "line": 127
+                },
+                "start": {
+                  "character": 4,
+                  "line": 127
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 127
+                },
+                "start": {
+                  "character": 4,
+                  "line": 127
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "",
+              "kind": 15,
+              "name": "plural",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 128
+                },
+                "start": {
+                  "character": 4,
+                  "line": 128
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 128
+                },
+                "start": {
+                  "character": 4,
+                  "line": 128
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "acceptedNames",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 129
+            },
+            "start": {
+              "character": 2,
+              "line": 126
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 126
+            },
+            "start": {
+              "character": 2,
+              "line": 126
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "[]",
+          "kind": 18,
+          "name": "conditions",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 129
+            },
+            "start": {
+              "character": 2,
+              "line": 129
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 129
+            },
+            "start": {
+              "character": 2,
+              "line": 129
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "[]",
+          "kind": 18,
+          "name": "storedVersions",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 130
+            },
+            "start": {
+              "character": 2,
+              "line": 130
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 130
+            },
+            "start": {
+              "character": 2,
+              "line": 130
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "status",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 131
+        },
+        "start": {
+          "character": 0,
+          "line": 125
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 125
+        },
+        "start": {
+          "character": 0,
+          "line": 125
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "apiextensions.k8s.io/v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "CustomResourceDefinition",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "labels",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "bgpconfigurations.crd.projectcalico.org",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 47,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "crd.projectcalico.org",
+            "kind": 15,
+            "name": "group",
+            "range": {
+              "end": {
+                "character": 30,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "names",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "Cluster",
+            "kind": 15,
+            "name": "scope",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 125
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "status",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 131
+          },
+          "start": {
+            "character": 0,
+            "line": 125
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 6,
+            "line": 125
+          },
+          "start": {
+            "character": 0,
+            "line": 125
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

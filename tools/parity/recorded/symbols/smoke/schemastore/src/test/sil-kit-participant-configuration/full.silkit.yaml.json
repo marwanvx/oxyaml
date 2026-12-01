@@ -1,0 +1,5396 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "$schema"
+    },
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "schemaVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 62,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Description"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "ParticipantName"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "CanControllers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "EthernetControllers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 70
+          },
+          "start": {
+            "character": 0,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "FlexrayControllers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 73
+          },
+          "start": {
+            "character": 0,
+            "line": 70
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "LinControllers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 76
+          },
+          "start": {
+            "character": 0,
+            "line": 73
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "DataPublishers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 79
+          },
+          "start": {
+            "character": 0,
+            "line": 76
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "DataSubscribers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 82
+          },
+          "start": {
+            "character": 0,
+            "line": 79
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "RpcServers"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 85
+          },
+          "start": {
+            "character": 0,
+            "line": 82
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "RpcClients"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 90
+          },
+          "start": {
+            "character": 0,
+            "line": 85
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Includes"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 94
+          },
+          "start": {
+            "character": 0,
+            "line": 90
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Tracing"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 105
+          },
+          "start": {
+            "character": 0,
+            "line": 94
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Logging"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 108
+          },
+          "start": {
+            "character": 0,
+            "line": 105
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "HealthCheck"
+    },
+    {
+      "containerName": "Includes",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 88
+          },
+          "start": {
+            "character": 2,
+            "line": 86
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "SearchPathHints"
+    },
+    {
+      "containerName": "Includes",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 90
+          },
+          "start": {
+            "character": 2,
+            "line": 88
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Files"
+    },
+    {
+      "containerName": "Tracing",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 94
+          },
+          "start": {
+            "character": 2,
+            "line": 91
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "TraceSinks"
+    },
+    {
+      "containerName": "Logging",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 103
+          },
+          "start": {
+            "character": 2,
+            "line": 95
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Sinks"
+    },
+    {
+      "containerName": "Logging",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 103
+          },
+          "start": {
+            "character": 2,
+            "line": 103
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "LogFromRemotes"
+    },
+    {
+      "containerName": "Logging",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 104
+          },
+          "start": {
+            "character": 2,
+            "line": 104
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "FlushLevel"
+    },
+    {
+      "containerName": "HealthCheck",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 106
+          },
+          "start": {
+            "character": 2,
+            "line": 106
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "HardResponseTimeout"
+    },
+    {
+      "containerName": "HealthCheck",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 107
+          },
+          "start": {
+            "character": 2,
+            "line": 107
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "SoftResponseTimeout"
+    },
+    {
+      "containerName": "CanControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "CanControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Network"
+    },
+    {
+      "containerName": "EthernetControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "EthernetControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 11
+          },
+          "start": {
+            "character": 4,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Network"
+    },
+    {
+      "containerName": "EthernetControllers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "UseTraceSinks"
+    },
+    {
+      "containerName": "FlexrayControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 15
+          },
+          "start": {
+            "character": 4,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "FlexrayControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 16
+          },
+          "start": {
+            "character": 4,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Network"
+    },
+    {
+      "containerName": "FlexrayControllers",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 38
+          },
+          "start": {
+            "character": 4,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "ClusterParameters"
+    },
+    {
+      "containerName": "FlexrayControllers",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 62
+          },
+          "start": {
+            "character": 4,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "NodeParameters"
+    },
+    {
+      "containerName": "FlexrayControllers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 70
+          },
+          "start": {
+            "character": 4,
+            "line": 62
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "TxBufferConfigurations"
+    },
+    {
+      "containerName": "LinControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 71
+          },
+          "start": {
+            "character": 4,
+            "line": 71
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "LinControllers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 72
+          },
+          "start": {
+            "character": 4,
+            "line": 72
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Network"
+    },
+    {
+      "containerName": "DataPublishers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 74
+          },
+          "start": {
+            "character": 4,
+            "line": 74
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "DataPublishers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 75
+          },
+          "start": {
+            "character": 4,
+            "line": 75
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Topic"
+    },
+    {
+      "containerName": "DataSubscribers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 77
+          },
+          "start": {
+            "character": 4,
+            "line": 77
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "DataSubscribers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 78
+          },
+          "start": {
+            "character": 4,
+            "line": 78
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Topic"
+    },
+    {
+      "containerName": "RpcServers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 80
+          },
+          "start": {
+            "character": 4,
+            "line": 80
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "RpcServers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 81
+          },
+          "start": {
+            "character": 4,
+            "line": 81
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "FunctionName"
+    },
+    {
+      "containerName": "RpcClients",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 83
+          },
+          "start": {
+            "character": 4,
+            "line": 83
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "RpcClients",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 84
+          },
+          "start": {
+            "character": 4,
+            "line": 84
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "FunctionName"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 18
+          },
+          "start": {
+            "character": 6,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gColdstartAttempts"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 19
+          },
+          "start": {
+            "character": 6,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gCycleCountMax"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 20
+          },
+          "start": {
+            "character": 6,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdActionPointOffset"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 21
+          },
+          "start": {
+            "character": 6,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdDynamicSlotIdlePhase"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 22
+          },
+          "start": {
+            "character": 6,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdMiniSlot"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 23
+          },
+          "start": {
+            "character": 6,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdMiniSlotActionPointOffset"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 24
+          },
+          "start": {
+            "character": 6,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdStaticSlot"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 25
+          },
+          "start": {
+            "character": 6,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdSymbolWindow"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 26
+          },
+          "start": {
+            "character": 6,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdSymbolWindowActionPointOffset"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 27
+          },
+          "start": {
+            "character": 6,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdTSSTransmitter"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 28
+          },
+          "start": {
+            "character": 6,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdWakeupTxActive"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 29
+          },
+          "start": {
+            "character": 6,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gdWakeupTxIdle"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 30
+          },
+          "start": {
+            "character": 6,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gListenNoise"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 31
+          },
+          "start": {
+            "character": 6,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gMacroPerCycle"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 32
+          },
+          "start": {
+            "character": 6,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gMaxWithoutClockCorrectionFatal"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 42,
+            "line": 33
+          },
+          "start": {
+            "character": 6,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gMaxWithoutClockCorrectionPassive"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 34
+          },
+          "start": {
+            "character": 6,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gNumberOfMiniSlots"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 35
+          },
+          "start": {
+            "character": 6,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gNumberOfStaticSlots"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 36
+          },
+          "start": {
+            "character": 6,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gPayloadLengthStatic"
+    },
+    {
+      "containerName": "FlexrayControllers.ClusterParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 37
+          },
+          "start": {
+            "character": 6,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "gSyncFrameIDCountMax"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 39
+          },
+          "start": {
+            "character": 6,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pAllowHaltDueToClock"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 40
+          },
+          "start": {
+            "character": 6,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pAllowPassiveToActive"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 41
+          },
+          "start": {
+            "character": 6,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pChannels"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 42
+          },
+          "start": {
+            "character": 6,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pClusterDriftDamping"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 32,
+            "line": 43
+          },
+          "start": {
+            "character": 6,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pdAcceptedStartupRange"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 44
+          },
+          "start": {
+            "character": 6,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pdListenTimeout"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 45
+          },
+          "start": {
+            "character": 6,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pdMicrotick"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 46
+          },
+          "start": {
+            "character": 6,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pKeySlotId"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 47
+          },
+          "start": {
+            "character": 6,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pKeySlotOnlyEnabled"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 48
+          },
+          "start": {
+            "character": 6,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pKeySlotUsedForStartup"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 49
+          },
+          "start": {
+            "character": 6,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pKeySlotUsedForSync"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 50
+          },
+          "start": {
+            "character": 6,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pLatestTx"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 51
+          },
+          "start": {
+            "character": 6,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pMacroInitialOffsetA"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 52
+          },
+          "start": {
+            "character": 6,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pMacroInitialOffsetB"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 53
+          },
+          "start": {
+            "character": 6,
+            "line": 53
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pMicroInitialOffsetA"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 54
+          },
+          "start": {
+            "character": 6,
+            "line": 54
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pMicroInitialOffsetB"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 55
+          },
+          "start": {
+            "character": 6,
+            "line": 55
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pMicroPerCycle"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 56
+          },
+          "start": {
+            "character": 6,
+            "line": 56
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pOffsetCorrectionOut"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 57
+          },
+          "start": {
+            "character": 6,
+            "line": 57
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pOffsetCorrectionStart"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 58
+          },
+          "start": {
+            "character": 6,
+            "line": 58
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pRateCorrectionOut"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 59
+          },
+          "start": {
+            "character": 6,
+            "line": 59
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pSamplesPerMicrotick"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 60
+          },
+          "start": {
+            "character": 6,
+            "line": 60
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pWakeupChannel"
+    },
+    {
+      "containerName": "FlexrayControllers.NodeParameters",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 61
+          },
+          "start": {
+            "character": 6,
+            "line": 61
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "pWakeupPattern"
+    },
+    {
+      "containerName": "Tracing.TraceSinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 92
+          },
+          "start": {
+            "character": 6,
+            "line": 92
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Name"
+    },
+    {
+      "containerName": "Tracing.TraceSinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 93
+          },
+          "start": {
+            "character": 6,
+            "line": 93
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "OutputPath"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 96
+          },
+          "start": {
+            "character": 6,
+            "line": 96
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Level"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 97
+          },
+          "start": {
+            "character": 6,
+            "line": 97
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "LogName"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 98
+          },
+          "start": {
+            "character": 6,
+            "line": 98
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Type"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 99
+          },
+          "start": {
+            "character": 6,
+            "line": 99
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Level"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 100
+          },
+          "start": {
+            "character": 6,
+            "line": 100
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Type"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 101
+          },
+          "start": {
+            "character": 6,
+            "line": 101
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Level"
+    },
+    {
+      "containerName": "Logging.Sinks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 102
+          },
+          "start": {
+            "character": 6,
+            "line": 102
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "Type"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 63
+          },
+          "start": {
+            "character": 8,
+            "line": 63
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "channels"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 64
+          },
+          "start": {
+            "character": 8,
+            "line": 64
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "headerCrc"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 65
+          },
+          "start": {
+            "character": 8,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "offset"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 66
+          },
+          "start": {
+            "character": 8,
+            "line": 66
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "PPindicator"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 67
+          },
+          "start": {
+            "character": 8,
+            "line": 67
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "repetition"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 68
+          },
+          "start": {
+            "character": 8,
+            "line": 68
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "slotId"
+    },
+    {
+      "containerName": "FlexrayControllers.TxBufferConfigurations",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 69
+          },
+          "start": {
+            "character": 8,
+            "line": 69
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+      },
+      "name": "transmissionMode"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 47,
+              "line": 2
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "$schema"
+      },
+      {
+        "containerName": "",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 3
+            },
+            "start": {
+              "character": 0,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "schemaVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 62,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "Description"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 5
+            },
+            "start": {
+              "character": 0,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "ParticipantName"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "CanControllers"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 0,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "EthernetControllers"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 70
+            },
+            "start": {
+              "character": 0,
+              "line": 14
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "FlexrayControllers"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 73
+            },
+            "start": {
+              "character": 0,
+              "line": 70
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "LinControllers"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 76
+            },
+            "start": {
+              "character": 0,
+              "line": 73
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "DataPublishers"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 79
+            },
+            "start": {
+              "character": 0,
+              "line": 76
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml"
+        },
+        "name": "DataSubscribers"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "ParticipantConfiguration.schema.json",
+      "kind": 15,
+      "name": "$schema",
+      "range": {
+        "end": {
+          "character": 47,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "1",
+      "kind": 16,
+      "name": "schemaVersion",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 13,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "Sample Participant Configuration using all fields",
+      "kind": 15,
+      "name": "Description",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "Participant1",
+      "kind": 15,
+      "name": "ParticipantName",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 15,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "CanController1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 24,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Can1",
+              "kind": 15,
+              "name": "Network",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "CanControllers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "EthernetController1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 29,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Ethernet1",
+              "kind": 15,
+              "name": "Network",
+              "range": {
+                "end": {
+                  "character": 22,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 13
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "UseTraceSinks",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 14
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 17,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "EthernetControllers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 14
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 19,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "FlexrayController1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 28,
+                  "line": 15
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 15
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Flexray1",
+              "kind": 15,
+              "name": "Network",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 16
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 16
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "gColdstartAttempts",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 24,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 18
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "7",
+                  "kind": 16,
+                  "name": "gCycleCountMax",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 19
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "gdActionPointOffset",
+                  "range": {
+                    "end": {
+                      "character": 28,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 20
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 25,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 20
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "gdDynamicSlotIdlePhase",
+                  "range": {
+                    "end": {
+                      "character": 31,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 21
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 28,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 21
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "gdMiniSlot",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 22
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 22
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "gdMiniSlotActionPointOffset",
+                  "range": {
+                    "end": {
+                      "character": 36,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 23
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 33,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 23
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "3",
+                  "kind": 16,
+                  "name": "gdStaticSlot",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 24
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "gdSymbolWindow",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 25
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "gdSymbolWindowActionPointOffset",
+                  "range": {
+                    "end": {
+                      "character": 40,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 37,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 26
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "gdTSSTransmitter",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 27
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 22,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 27
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "15",
+                  "kind": 16,
+                  "name": "gdWakeupTxActive",
+                  "range": {
+                    "end": {
+                      "character": 26,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 22,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "45",
+                  "kind": 16,
+                  "name": "gdWakeupTxIdle",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "gListenNoise",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 30
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 30
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 30
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 30
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "8",
+                  "kind": 16,
+                  "name": "gMacroPerCycle",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 31
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 31
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "gMaxWithoutClockCorrectionFatal",
+                  "range": {
+                    "end": {
+                      "character": 40,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 32
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 37,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 32
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "gMaxWithoutClockCorrectionPassive",
+                  "range": {
+                    "end": {
+                      "character": 42,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 33
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 39,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 33
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "gNumberOfMiniSlots",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 34
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 34
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 24,
+                      "line": 34
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 34
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "gNumberOfStaticSlots",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 35
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 35
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 35
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 35
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "gPayloadLengthStatic",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 36
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 36
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "gSyncFrameIDCountMax",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 37
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 37
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "ClusterParameters",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 21,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pAllowHaltDueToClock",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 39
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 39
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 39
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 39
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pAllowPassiveToActive",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 40
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 27,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 40
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "A",
+                  "kind": 15,
+                  "name": "pChannels",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 41
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 41
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pClusterDriftDamping",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 42
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 42
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "29",
+                  "kind": 16,
+                  "name": "pdAcceptedStartupRange",
+                  "range": {
+                    "end": {
+                      "character": 32,
+                      "line": 43
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 43
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 28,
+                      "line": 43
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 43
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1926",
+                  "kind": 16,
+                  "name": "pdListenTimeout",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 44
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 44
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "12.5ns",
+                  "kind": 15,
+                  "name": "pdMicrotick",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 45
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 45
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 45
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 45
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pKeySlotId",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 46
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 46
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pKeySlotOnlyEnabled",
+                  "range": {
+                    "end": {
+                      "character": 28,
+                      "line": 47
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 47
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 25,
+                      "line": 47
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 47
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pKeySlotUsedForStartup",
+                  "range": {
+                    "end": {
+                      "character": 31,
+                      "line": 48
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 48
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 28,
+                      "line": 48
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 48
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pKeySlotUsedForSync",
+                  "range": {
+                    "end": {
+                      "character": 28,
+                      "line": 49
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 49
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 25,
+                      "line": 49
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 49
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pLatestTx",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 50
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 50
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 50
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 50
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "pMacroInitialOffsetA",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 51
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 51
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 51
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 51
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "2",
+                  "kind": 16,
+                  "name": "pMacroInitialOffsetB",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 52
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 52
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 52
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 52
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pMicroInitialOffsetA",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 53
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 53
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 53
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 53
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pMicroInitialOffsetB",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 54
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 54
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 54
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 54
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "960",
+                  "kind": 16,
+                  "name": "pMicroPerCycle",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 55
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 55
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 55
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 55
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "15",
+                  "kind": 16,
+                  "name": "pOffsetCorrectionOut",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 56
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 56
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 56
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 56
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "7",
+                  "kind": 16,
+                  "name": "pOffsetCorrectionStart",
+                  "range": {
+                    "end": {
+                      "character": 31,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 57
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 28,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 57
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "3",
+                  "kind": 16,
+                  "name": "pRateCorrectionOut",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 58
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 58
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 24,
+                      "line": 58
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 58
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "pSamplesPerMicrotick",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 59
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 59
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 26,
+                      "line": 59
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 59
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "A",
+                  "kind": 15,
+                  "name": "pWakeupChannel",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 60
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 60
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 60
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 60
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "0",
+                  "kind": 16,
+                  "name": "pWakeupPattern",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 61
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 61
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 61
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 61
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "NodeParameters",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 62
+                },
+                "start": {
+                  "character": 4,
+                  "line": 38
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 18,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 38
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "A",
+                      "kind": 15,
+                      "name": "channels",
+                      "range": {
+                        "end": {
+                          "character": 19,
+                          "line": 63
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 63
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 63
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 63
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "0",
+                      "kind": 16,
+                      "name": "headerCrc",
+                      "range": {
+                        "end": {
+                          "character": 20,
+                          "line": 64
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 64
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 17,
+                          "line": 64
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 64
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "0",
+                      "kind": 16,
+                      "name": "offset",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 65
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 14,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 65
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "true",
+                      "kind": 17,
+                      "name": "PPindicator",
+                      "range": {
+                        "end": {
+                          "character": 25,
+                          "line": 66
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 66
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 19,
+                          "line": 66
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 66
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "0",
+                      "kind": 16,
+                      "name": "repetition",
+                      "range": {
+                        "end": {
+                          "character": 21,
+                          "line": 67
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 67
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 18,
+                          "line": 67
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 67
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "0",
+                      "kind": 16,
+                      "name": "slotId",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 68
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 68
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 14,
+                          "line": 68
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 68
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "Continuous",
+                      "kind": 15,
+                      "name": "transmissionMode",
+                      "range": {
+                        "end": {
+                          "character": 36,
+                          "line": 69
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 69
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 24,
+                          "line": 69
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 69
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 70
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 63
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 70
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 63
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "TxBufferConfigurations",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 70
+                },
+                "start": {
+                  "character": 4,
+                  "line": 62
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 26,
+                  "line": 62
+                },
+                "start": {
+                  "character": 4,
+                  "line": 62
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 70
+            },
+            "start": {
+              "character": 4,
+              "line": 15
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 70
+            },
+            "start": {
+              "character": 4,
+              "line": 15
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "FlexrayControllers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 70
+        },
+        "start": {
+          "character": 0,
+          "line": 14
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 18,
+          "line": 14
+        },
+        "start": {
+          "character": 0,
+          "line": 14
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "LinController1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 24,
+                  "line": 71
+                },
+                "start": {
+                  "character": 4,
+                  "line": 71
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 71
+                },
+                "start": {
+                  "character": 4,
+                  "line": 71
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Lin1",
+              "kind": 15,
+              "name": "Network",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 72
+                },
+                "start": {
+                  "character": 4,
+                  "line": 72
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 72
+                },
+                "start": {
+                  "character": 4,
+                  "line": 72
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 73
+            },
+            "start": {
+              "character": 4,
+              "line": 71
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 73
+            },
+            "start": {
+              "character": 4,
+              "line": 71
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "LinControllers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 73
+        },
+        "start": {
+          "character": 0,
+          "line": 70
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 70
+        },
+        "start": {
+          "character": 0,
+          "line": 70
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "DataPublisher1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 24,
+                  "line": 74
+                },
+                "start": {
+                  "character": 4,
+                  "line": 74
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 74
+                },
+                "start": {
+                  "character": 4,
+                  "line": 74
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Topic1",
+              "kind": 15,
+              "name": "Topic",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 75
+                },
+                "start": {
+                  "character": 4,
+                  "line": 75
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 75
+                },
+                "start": {
+                  "character": 4,
+                  "line": 75
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 76
+            },
+            "start": {
+              "character": 4,
+              "line": 74
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 76
+            },
+            "start": {
+              "character": 4,
+              "line": 74
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "DataPublishers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 76
+        },
+        "start": {
+          "character": 0,
+          "line": 73
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 73
+        },
+        "start": {
+          "character": 0,
+          "line": 73
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "DataSubscriber1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 77
+                },
+                "start": {
+                  "character": 4,
+                  "line": 77
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 77
+                },
+                "start": {
+                  "character": 4,
+                  "line": 77
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Topic2",
+              "kind": 15,
+              "name": "Topic",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 78
+                },
+                "start": {
+                  "character": 4,
+                  "line": 78
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 78
+                },
+                "start": {
+                  "character": 4,
+                  "line": 78
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 79
+            },
+            "start": {
+              "character": 4,
+              "line": 77
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 79
+            },
+            "start": {
+              "character": 4,
+              "line": 77
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "DataSubscribers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 79
+        },
+        "start": {
+          "character": 0,
+          "line": 76
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 15,
+          "line": 76
+        },
+        "start": {
+          "character": 0,
+          "line": 76
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "RpcServer1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 80
+                },
+                "start": {
+                  "character": 4,
+                  "line": 80
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 80
+                },
+                "start": {
+                  "character": 4,
+                  "line": 80
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "ServerFunction1",
+              "kind": 15,
+              "name": "FunctionName",
+              "range": {
+                "end": {
+                  "character": 33,
+                  "line": 81
+                },
+                "start": {
+                  "character": 4,
+                  "line": 81
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 81
+                },
+                "start": {
+                  "character": 4,
+                  "line": 81
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 82
+            },
+            "start": {
+              "character": 4,
+              "line": 80
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 82
+            },
+            "start": {
+              "character": 4,
+              "line": 80
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "RpcServers",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 82
+        },
+        "start": {
+          "character": 0,
+          "line": 79
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 79
+        },
+        "start": {
+          "character": 0,
+          "line": 79
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "RpcClient1",
+              "kind": 15,
+              "name": "Name",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 83
+                },
+                "start": {
+                  "character": 4,
+                  "line": 83
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 83
+                },
+                "start": {
+                  "character": 4,
+                  "line": 83
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "ServerFunction1",
+              "kind": 15,
+              "name": "FunctionName",
+              "range": {
+                "end": {
+                  "character": 33,
+                  "line": 84
+                },
+                "start": {
+                  "character": 4,
+                  "line": 84
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 84
+                },
+                "start": {
+                  "character": 4,
+                  "line": 84
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 85
+            },
+            "start": {
+              "character": 4,
+              "line": 83
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 85
+            },
+            "start": {
+              "character": 4,
+              "line": 83
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "RpcClients",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 85
+        },
+        "start": {
+          "character": 0,
+          "line": 82
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 82
+        },
+        "start": {
+          "character": 0,
+          "line": 82
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 87
+                },
+                "start": {
+                  "character": 6,
+                  "line": 87
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 21,
+                  "line": 87
+                },
+                "start": {
+                  "character": 6,
+                  "line": 87
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "SearchPathHints",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 88
+            },
+            "start": {
+              "character": 2,
+              "line": 86
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 17,
+              "line": 86
+            },
+            "start": {
+              "character": 2,
+              "line": 86
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 27,
+                  "line": 89
+                },
+                "start": {
+                  "character": 6,
+                  "line": 89
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 27,
+                  "line": 89
+                },
+                "start": {
+                  "character": 6,
+                  "line": 89
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "Files",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 90
+            },
+            "start": {
+              "character": 2,
+              "line": 88
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 88
+            },
+            "start": {
+              "character": 2,
+              "line": 88
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "Includes",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 90
+        },
+        "start": {
+          "character": 0,
+          "line": 85
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 85
+        },
+        "start": {
+          "character": 0,
+          "line": 85
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "TraceSink1",
+                  "kind": 15,
+                  "name": "Name",
+                  "range": {
+                    "end": {
+                      "character": 22,
+                      "line": 92
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 92
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 92
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 92
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Sink1",
+                  "kind": 15,
+                  "name": "OutputPath",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 93
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 93
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 93
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 93
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 94
+                },
+                "start": {
+                  "character": 6,
+                  "line": 92
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 94
+                },
+                "start": {
+                  "character": 6,
+                  "line": 92
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "TraceSinks",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 94
+            },
+            "start": {
+              "character": 2,
+              "line": 91
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 91
+            },
+            "start": {
+              "character": 2,
+              "line": 91
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "Tracing",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 94
+        },
+        "start": {
+          "character": 0,
+          "line": 90
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 90
+        },
+        "start": {
+          "character": 0,
+          "line": 90
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Trace",
+                  "kind": 15,
+                  "name": "Level",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 96
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 96
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 96
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 96
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Trace",
+                  "kind": 15,
+                  "name": "LogName",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 97
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 97
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 97
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 97
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "File",
+                  "kind": 15,
+                  "name": "Type",
+                  "range": {
+                    "end": {
+                      "character": 16,
+                      "line": 98
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 98
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 98
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 98
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 99
+                },
+                "start": {
+                  "character": 6,
+                  "line": 96
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 99
+                },
+                "start": {
+                  "character": 6,
+                  "line": 96
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Info",
+                  "kind": 15,
+                  "name": "Level",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 99
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 99
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 99
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 99
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Stdout",
+                  "kind": 15,
+                  "name": "Type",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 100
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 100
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 100
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 100
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "1",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 101
+                },
+                "start": {
+                  "character": 6,
+                  "line": 99
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 101
+                },
+                "start": {
+                  "character": 6,
+                  "line": 99
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Error",
+                  "kind": 15,
+                  "name": "Level",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 101
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 101
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 101
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 101
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Remote",
+                  "kind": 15,
+                  "name": "Type",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 102
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 102
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 102
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 102
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "2",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 103
+                },
+                "start": {
+                  "character": 6,
+                  "line": 101
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 103
+                },
+                "start": {
+                  "character": 6,
+                  "line": 101
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "Sinks",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 103
+            },
+            "start": {
+              "character": 2,
+              "line": 95
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 95
+            },
+            "start": {
+              "character": 2,
+              "line": 95
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "LogFromRemotes",
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 103
+            },
+            "start": {
+              "character": 2,
+              "line": 103
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 103
+            },
+            "start": {
+              "character": 2,
+              "line": 103
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "Warn",
+          "kind": 15,
+          "name": "FlushLevel",
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 104
+            },
+            "start": {
+              "character": 2,
+              "line": 104
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 104
+            },
+            "start": {
+              "character": 2,
+              "line": 104
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "Logging",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 105
+        },
+        "start": {
+          "character": 0,
+          "line": 94
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 94
+        },
+        "start": {
+          "character": 0,
+          "line": 94
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "3000",
+          "kind": 16,
+          "name": "HardResponseTimeout",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 106
+            },
+            "start": {
+              "character": 2,
+              "line": 106
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 106
+            },
+            "start": {
+              "character": 2,
+              "line": 106
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "1000",
+          "kind": 16,
+          "name": "SoftResponseTimeout",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 107
+            },
+            "start": {
+              "character": 2,
+              "line": 107
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 107
+            },
+            "start": {
+              "character": 2,
+              "line": 107
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "HealthCheck",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 108
+        },
+        "start": {
+          "character": 0,
+          "line": 105
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 105
+        },
+        "start": {
+          "character": 0,
+          "line": 105
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "ParticipantConfiguration.schema.json",
+        "kind": 15,
+        "name": "$schema",
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 9,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "1",
+        "kind": 16,
+        "name": "schemaVersion",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 13,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "Sample Participant Configuration using all fields",
+        "kind": 15,
+        "name": "Description",
+        "range": {
+          "end": {
+            "character": 62,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "Participant1",
+        "kind": 15,
+        "name": "ParticipantName",
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 15,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "CanControllers",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 14,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "EthernetControllers",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 9
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 19,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 9
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "FlexrayControllers",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 70
+          },
+          "start": {
+            "character": 0,
+            "line": 14
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 18,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 14
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "LinControllers",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 73
+          },
+          "start": {
+            "character": 0,
+            "line": 70
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 14,
+            "line": 70
+          },
+          "start": {
+            "character": 0,
+            "line": 70
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "DataPublishers",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 76
+          },
+          "start": {
+            "character": 0,
+            "line": 73
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 14,
+            "line": 73
+          },
+          "start": {
+            "character": 0,
+            "line": 73
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "DataSubscribers",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 79
+          },
+          "start": {
+            "character": 0,
+            "line": 76
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 15,
+            "line": 76
+          },
+          "start": {
+            "character": 0,
+            "line": 76
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

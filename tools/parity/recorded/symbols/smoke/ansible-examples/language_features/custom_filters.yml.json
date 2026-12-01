@@ -1,0 +1,243 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/custom_filters.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/custom_filters.yml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/custom_filters.yml"
+      },
+      "name": "tasks"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 74,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/custom_filters.yml"
+      },
+      "name": "template"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "Demonstrate custom jinja2 filters",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 41,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "all",
+          "kind": 15,
+          "name": "hosts",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "src=templates/custom-filters.j2 dest=/tmp/custom-filters.txt",
+                  "kind": 15,
+                  "name": "template",
+                  "range": {
+                    "end": {
+                      "character": 74,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 5
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 5
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "tasks",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,3726 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 15
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "on"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "permissions"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 147
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "jobs"
+    },
+    {
+      "containerName": "on",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "workflow_dispatch"
+    },
+    {
+      "containerName": "on",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "push"
+    },
+    {
+      "containerName": "on",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 15
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "pull_request"
+    },
+    {
+      "containerName": "jobs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 147
+          },
+          "start": {
+            "character": 2,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "copilot-setup-steps"
+    },
+    {
+      "containerName": "on.push",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "paths"
+    },
+    {
+      "containerName": "on.pull_request",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "branches"
+    },
+    {
+      "containerName": "on.pull_request",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 15
+          },
+          "start": {
+            "character": 4,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "paths"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 21
+          },
+          "start": {
+            "character": 4,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "runs-on"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 28
+          },
+          "start": {
+            "character": 4,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "permissions"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 147
+          },
+          "start": {
+            "character": 4,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.permissions",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 27
+          },
+          "start": {
+            "character": 6,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "contents"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 32
+          },
+          "start": {
+            "character": 8,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 71,
+            "line": 33
+          },
+          "start": {
+            "character": 8,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 36
+          },
+          "start": {
+            "character": 8,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 37
+          },
+          "start": {
+            "character": 8,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 73,
+            "line": 38
+          },
+          "start": {
+            "character": 8,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 41
+          },
+          "start": {
+            "character": 8,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 42
+          },
+          "start": {
+            "character": 8,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 42,
+            "line": 43
+          },
+          "start": {
+            "character": 8,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 45
+          },
+          "start": {
+            "character": 8,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 61
+          },
+          "start": {
+            "character": 8,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 38,
+            "line": 62
+          },
+          "start": {
+            "character": 8,
+            "line": 62
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 76,
+            "line": 65
+          },
+          "start": {
+            "character": 8,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "if"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 50,
+            "line": 66
+          },
+          "start": {
+            "character": 8,
+            "line": 66
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 69
+          },
+          "start": {
+            "character": 8,
+            "line": 67
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 70
+          },
+          "start": {
+            "character": 8,
+            "line": 70
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 32,
+            "line": 71
+          },
+          "start": {
+            "character": 8,
+            "line": 71
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "working-directory"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 83
+          },
+          "start": {
+            "character": 8,
+            "line": 72
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 85
+          },
+          "start": {
+            "character": 8,
+            "line": 83
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 86
+          },
+          "start": {
+            "character": 8,
+            "line": 86
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 100
+          },
+          "start": {
+            "character": 8,
+            "line": 87
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 106
+          },
+          "start": {
+            "character": 8,
+            "line": 100
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 107
+          },
+          "start": {
+            "character": 8,
+            "line": 107
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 108
+          },
+          "start": {
+            "character": 8,
+            "line": 108
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 110
+          },
+          "start": {
+            "character": 8,
+            "line": 110
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 101,
+            "line": 111
+          },
+          "start": {
+            "character": 8,
+            "line": 111
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 113
+          },
+          "start": {
+            "character": 8,
+            "line": 113
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 114
+          },
+          "start": {
+            "character": 8,
+            "line": 114
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "id"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 76,
+            "line": 115
+          },
+          "start": {
+            "character": 8,
+            "line": 115
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 120
+          },
+          "start": {
+            "character": 8,
+            "line": 116
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 42,
+            "line": 121
+          },
+          "start": {
+            "character": 8,
+            "line": 121
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 70,
+            "line": 122
+          },
+          "start": {
+            "character": 8,
+            "line": 122
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "if"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 48,
+            "line": 123
+          },
+          "start": {
+            "character": 8,
+            "line": 123
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 126
+          },
+          "start": {
+            "character": 8,
+            "line": 124
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 127
+          },
+          "start": {
+            "character": 8,
+            "line": 127
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 145
+          },
+          "start": {
+            "character": 8,
+            "line": 128
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 147
+          },
+          "start": {
+            "character": 8,
+            "line": 145
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.with",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 35
+          },
+          "start": {
+            "character": 10,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "persist-credentials"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 40
+          },
+          "start": {
+            "character": 10,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "node-version-file"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 38,
+            "line": 68
+          },
+          "start": {
+            "character": 10,
+            "line": 68
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "key-prefix"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 84
+          },
+          "start": {
+            "character": 10,
+            "line": 84
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "GITHUB_TOKEN"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 101
+          },
+          "start": {
+            "character": 10,
+            "line": 101
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "npm_config_arch"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 102
+          },
+          "start": {
+            "character": 10,
+            "line": 102
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "VSCODE_ARCH"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 42,
+            "line": 103
+          },
+          "start": {
+            "character": 10,
+            "line": 103
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "ELECTRON_SKIP_BINARY_DOWNLOAD"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 104
+          },
+          "start": {
+            "character": 10,
+            "line": 104
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 105
+          },
+          "start": {
+            "character": 10,
+            "line": 105
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "GITHUB_TOKEN"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.with",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 117
+          },
+          "start": {
+            "character": 10,
+            "line": 117
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "enableCrossOsArchive"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 118
+          },
+          "start": {
+            "character": 10,
+            "line": 118
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "path"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 78,
+            "line": 119
+          },
+          "start": {
+            "character": 10,
+            "line": 119
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "key"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 125
+          },
+          "start": {
+            "character": 10,
+            "line": 125
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "GITHUB_TOKEN"
+    },
+    {
+      "containerName": "jobs.copilot-setup-steps.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 146
+          },
+          "start": {
+            "character": 10,
+            "line": 146
+          }
+        },
+        "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+      },
+      "name": "GITHUB_TOKEN"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 15
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "on"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "permissions"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 147
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "jobs"
+      },
+      {
+        "containerName": "on",
+        "kind": 13,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "workflow_dispatch"
+      },
+      {
+        "containerName": "on",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "push"
+      },
+      {
+        "containerName": "on",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "pull_request"
+      },
+      {
+        "containerName": "jobs",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 147
+            },
+            "start": {
+              "character": 2,
+              "line": 20
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "copilot-setup-steps"
+      },
+      {
+        "containerName": "on.push",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "paths"
+      },
+      {
+        "containerName": "on.pull_request",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml"
+        },
+        "name": "branches"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "Copilot Setup Steps",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "null",
+          "kind": 13,
+          "name": "workflow_dispatch",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 49,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 49,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 8
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "paths",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "push",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 12,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 12
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 12
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "branches",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 49,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 49,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 14
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "paths",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 15
+                },
+                "start": {
+                  "character": 4,
+                  "line": 13
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 13
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "pull_request",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "on",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 15
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "permissions",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "vscode-large-runners-ubuntu-8-core",
+              "kind": 15,
+              "name": "runs-on",
+              "range": {
+                "end": {
+                  "character": 47,
+                  "line": 21
+                },
+                "start": {
+                  "character": 4,
+                  "line": 21
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 21
+                },
+                "start": {
+                  "character": 4,
+                  "line": 21
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "read",
+                  "kind": 15,
+                  "name": "contents",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 27
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 27
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "permissions",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 28
+                },
+                "start": {
+                  "character": 4,
+                  "line": 25
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 25
+                },
+                "start": {
+                  "character": 4,
+                  "line": 25
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Checkout microsoft/vscode",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 39,
+                          "line": 32
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 32
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 32
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 32
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 71,
+                          "line": 33
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 33
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 33
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 33
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "false",
+                          "kind": 17,
+                          "name": "persist-credentials",
+                          "range": {
+                            "end": {
+                              "character": 36,
+                              "line": 35
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 35
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 29,
+                              "line": 35
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 35
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 36
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 34
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 34
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 34
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 32
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 32
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Setup Node.js",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 27,
+                          "line": 37
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 37
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 37
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 37
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 73,
+                          "line": 38
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 38
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 38
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 38
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": ".nvmrc",
+                          "kind": 15,
+                          "name": "node-version-file",
+                          "range": {
+                            "end": {
+                              "character": 35,
+                              "line": 40
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 40
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 27,
+                              "line": 40
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 40
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 41
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 39
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 39
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 39
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 37
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 37
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Setup pnpm",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 24,
+                          "line": 42
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 42
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 42
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 42
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "./.github/actions/setup-pnpm",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 42,
+                          "line": 43
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 43
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 43
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 43
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 42
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 44
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 42
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Setup system services",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 35,
+                          "line": 45
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 45
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 45
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 45
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "set -e\n# Start X server\n./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update\n./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config \\\n  xvfb \\\n  libgtk-3-0 \\\n  libxkbfile-dev \\\n  libkrb5-dev \\\n  libgbm1 \\\n  rpm\nsudo cp build/azure-pipelines/linux/xvfb.init /etc/init.d/xvfb\nsudo chmod +x /etc/init.d/xvfb\nsudo update-rc.d xvfb defaults\nsudo service xvfb start\n",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 61
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 46
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 46
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 46
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "3",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 61
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 45
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 61
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 45
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Restore pnpm store cache",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 38,
+                          "line": 62
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 62
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 62
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 62
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''",
+                      "kind": 15,
+                      "name": "if",
+                      "range": {
+                        "end": {
+                          "character": 76,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 65
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 65
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "./.github/actions/restore-pnpm-store",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 50,
+                          "line": 66
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 66
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 66
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 66
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "pnpm-store-linux",
+                          "kind": 15,
+                          "name": "key-prefix",
+                          "range": {
+                            "end": {
+                              "character": 38,
+                              "line": 68
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 68
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 20,
+                              "line": 68
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 68
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 69
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 67
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 67
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 67
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "4",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 69
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 62
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 69
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 62
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Install build dependencies",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 40,
+                          "line": 70
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 70
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 70
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 70
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "build",
+                      "kind": 15,
+                      "name": "working-directory",
+                      "range": {
+                        "end": {
+                          "character": 32,
+                          "line": 71
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 71
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 25,
+                          "line": 71
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 71
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "set -e\n\nfor i in {1..5}; do # try 5 times\n  pnpm install --frozen-lockfile && break\n  if [ $i -eq 5 ]; then\n    echo \"pnpm install failed too many times\" >&2\n    exit 1\n  fi\n  echo \"pnpm install failed $i, trying again...\"\ndone\n",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 83
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 72
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 72
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 72
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "${{ secrets.GITHUB_TOKEN }}",
+                          "kind": 15,
+                          "name": "GITHUB_TOKEN",
+                          "range": {
+                            "end": {
+                              "character": 51,
+                              "line": 84
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 84
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 22,
+                              "line": 84
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 84
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "env",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 85
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 83
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 83
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 83
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "5",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 85
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 70
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 85
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 70
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Install dependencies",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 34,
+                          "line": 86
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 86
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 86
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 86
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "set -e\n\nsource ./build/azure-pipelines/linux/setup-env.sh\n\nfor i in {1..5}; do # try 5 times\n  pnpm install --frozen-lockfile && break\n  if [ $i -eq 5 ]; then\n    echo \"pnpm install failed too many times\" >&2\n    exit 1\n  fi\n  echo \"pnpm install failed $i, trying again...\"\ndone\n",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 100
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 87
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 87
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 87
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "x64",
+                          "kind": 15,
+                          "name": "npm_config_arch",
+                          "range": {
+                            "end": {
+                              "character": 30,
+                              "line": 101
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 101
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 25,
+                              "line": 101
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 101
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "x64",
+                          "kind": 15,
+                          "name": "VSCODE_ARCH",
+                          "range": {
+                            "end": {
+                              "character": 26,
+                              "line": 102
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 102
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 21,
+                              "line": 102
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 102
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "1",
+                          "kind": 16,
+                          "name": "ELECTRON_SKIP_BINARY_DOWNLOAD",
+                          "range": {
+                            "end": {
+                              "character": 42,
+                              "line": 103
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 103
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 39,
+                              "line": 103
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 103
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "1",
+                          "kind": 16,
+                          "name": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD",
+                          "range": {
+                            "end": {
+                              "character": 45,
+                              "line": 104
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 104
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 42,
+                              "line": 104
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 104
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "${{ secrets.GITHUB_TOKEN }}",
+                          "kind": 15,
+                          "name": "GITHUB_TOKEN",
+                          "range": {
+                            "end": {
+                              "character": 51,
+                              "line": 105
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 105
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 22,
+                              "line": 105
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 105
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "env",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 106
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 100
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 100
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 100
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "6",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 106
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 86
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 106
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 86
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Create .build folder",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 34,
+                          "line": 107
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 107
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 107
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 107
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "mkdir -p .build",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 28,
+                          "line": 108
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 108
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 108
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 108
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "7",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 109
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 107
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 109
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 107
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Prepare built-in extensions cache key",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 51,
+                          "line": 110
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 110
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 110
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 110
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "node build/azure-pipelines/common/computeBuiltInDepsCacheKey.ts > .build/builtindepshash",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 101,
+                          "line": 111
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 111
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 111
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 111
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "8",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 112
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 110
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 112
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 110
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Restore built-in extensions cache",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 47,
+                          "line": 113
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 113
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 113
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 113
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "cache-builtin-extensions",
+                      "kind": 15,
+                      "name": "id",
+                      "range": {
+                        "end": {
+                          "character": 36,
+                          "line": 114
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 114
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 114
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 114
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 76,
+                          "line": 115
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 115
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 115
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 115
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "true",
+                          "kind": 17,
+                          "name": "enableCrossOsArchive",
+                          "range": {
+                            "end": {
+                              "character": 36,
+                              "line": 117
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 117
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 30,
+                              "line": 117
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 117
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": ".build/builtInExtensions",
+                          "kind": 15,
+                          "name": "path",
+                          "range": {
+                            "end": {
+                              "character": 40,
+                              "line": 118
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 118
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 14,
+                              "line": 118
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 118
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "builtin-extensions-${{ hashFiles('.build/builtindepshash') }}",
+                          "kind": 15,
+                          "name": "key",
+                          "range": {
+                            "end": {
+                              "character": 78,
+                              "line": 119
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 119
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 13,
+                              "line": 119
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 119
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 120
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 116
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 116
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 116
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "9",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 120
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 113
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 120
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 113
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Download built-in extensions",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 42,
+                          "line": 121
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 121
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 121
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 121
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "steps.cache-builtin-extensions.outputs.cache-hit != 'true'",
+                      "kind": 15,
+                      "name": "if",
+                      "range": {
+                        "end": {
+                          "character": 70,
+                          "line": 122
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 122
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 122
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 122
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "node build/lib/builtInExtensions.ts",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 48,
+                          "line": 123
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 123
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 123
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 123
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "${{ secrets.GITHUB_TOKEN }}",
+                          "kind": 15,
+                          "name": "GITHUB_TOKEN",
+                          "range": {
+                            "end": {
+                              "character": 51,
+                              "line": 125
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 125
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 22,
+                              "line": 125
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 125
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "env",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 126
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 124
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 124
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 124
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "10",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 126
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 121
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 126
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 121
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Download Electron and Playwright",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 46,
+                          "line": 127
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 127
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 127
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 127
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "set -e\n\nfor i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n  if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n    echo \"Download successful on attempt $i\"\n    break\n  fi\n\n  if [ $i -eq 3 ]; then\n    echo \"Download failed after 3 attempts\" >&2\n    exit 1\n  fi\n\n  echo \"Download failed on attempt $i, retrying...\"\n  sleep 5 # optional: add a small delay between retries\ndone\n",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 145
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 128
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 128
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 128
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "${{ secrets.GITHUB_TOKEN }}",
+                          "kind": 15,
+                          "name": "GITHUB_TOKEN",
+                          "range": {
+                            "end": {
+                              "character": 51,
+                              "line": 146
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 146
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 22,
+                              "line": 146
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 146
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "env",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 147
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 145
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 145
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 145
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "11",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 147
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 127
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 147
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 127
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 147
+                },
+                "start": {
+                  "character": 4,
+                  "line": 31
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 31
+                },
+                "start": {
+                  "character": 4,
+                  "line": 31
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "copilot-setup-steps",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 147
+            },
+            "start": {
+              "character": 2,
+              "line": 20
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 20
+            },
+            "start": {
+              "character": 2,
+              "line": 20
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "jobs",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 147
+        },
+        "start": {
+          "character": 0,
+          "line": 18
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 18
+        },
+        "start": {
+          "character": 0,
+          "line": 18
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "Copilot Setup Steps",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "null",
+            "kind": 13,
+            "name": "workflow_dispatch",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 19,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 18,
+                "name": "paths",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "push",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 18,
+                "name": "branches",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 12,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "pull_request",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 15
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 14,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "on",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 15
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 2,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "{}",
+        "kind": 2,
+        "name": "permissions",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "copilot-setup-steps",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 147
+              },
+              "start": {
+                "character": 2,
+                "line": 20
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 21,
+                "line": 20
+              },
+              "start": {
+                "character": 2,
+                "line": 20
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "jobs",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 147
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 18
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

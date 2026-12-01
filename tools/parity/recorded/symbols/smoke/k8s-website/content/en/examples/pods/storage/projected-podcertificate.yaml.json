@@ -1,0 +1,1753 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "namespace"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "serviceAccountName"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 2,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "containers"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 2,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "volumes"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 11
+          },
+          "start": {
+            "character": 4,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 13
+          },
+          "start": {
+            "character": 4,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "command"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 4,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "volumeMounts"
+    },
+    {
+      "containerName": "spec.volumes",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 18
+          },
+          "start": {
+            "character": 4,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.volumes",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 4,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "projected"
+    },
+    {
+      "containerName": "spec.volumes.projected",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 20
+          },
+          "start": {
+            "character": 6,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "defaultMode"
+    },
+    {
+      "containerName": "spec.volumes.projected",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 6,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "sources"
+    },
+    {
+      "containerName": "spec.containers.volumeMounts",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.containers.volumeMounts",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 16
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "mountPath"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 8,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "podCertificate"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources.podCertificate",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 23
+          },
+          "start": {
+            "character": 10,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "keyType"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources.podCertificate",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 24
+          },
+          "start": {
+            "character": 10,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "signerName"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources.podCertificate",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 52,
+            "line": 25
+          },
+          "start": {
+            "character": 10,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "credentialBundlePath"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources.podCertificate",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 10,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "userAnnotations"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources.podCertificate.userAnnotations",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 27
+          },
+          "start": {
+            "character": 12,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "example.com/annotation1"
+    },
+    {
+      "containerName": "spec.volumes.projected.sources.podCertificate.userAnnotations",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 28
+          },
+          "start": {
+            "character": 12,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+      },
+      "name": "example.com/annotation2"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 3
+            },
+            "start": {
+              "character": 0,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 0,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 29
+            },
+            "start": {
+              "character": 0,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "namespace"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "spec",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "serviceAccountName"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "containers"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 29
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "volumes"
+      },
+      {
+        "containerName": "spec.containers",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 11
+            },
+            "start": {
+              "character": 4,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml"
+        },
+        "name": "image"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "Pod",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "default",
+          "kind": 15,
+          "name": "namespace",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 11,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "podcertificate-pod",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "default",
+          "kind": 15,
+          "name": "serviceAccountName",
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 20,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "debian",
+                  "kind": 15,
+                  "name": "image",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "main",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 14,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 12
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 12
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 21,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 14,
+                          "line": 13
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 21,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 14,
+                          "line": 13
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "1",
+                      "range": {
+                        "end": {
+                          "character": 33,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 23,
+                          "line": 13
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 33,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 23,
+                          "line": 13
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "command",
+                  "range": {
+                    "end": {
+                      "character": 34,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 13
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "my-x509-credentials",
+                          "kind": 15,
+                          "name": "name",
+                          "range": {
+                            "end": {
+                              "character": 31,
+                              "line": 15
+                            },
+                            "start": {
+                              "character": 6,
+                              "line": 15
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 10,
+                              "line": 15
+                            },
+                            "start": {
+                              "character": 6,
+                              "line": 15
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "/var/run/my-x509-credentials",
+                          "kind": 15,
+                          "name": "mountPath",
+                          "range": {
+                            "end": {
+                              "character": 45,
+                              "line": 16
+                            },
+                            "start": {
+                              "character": 6,
+                              "line": 16
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 15,
+                              "line": 16
+                            },
+                            "start": {
+                              "character": 6,
+                              "line": 16
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 17
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 15
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 0,
+                          "line": 17
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 15
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "volumeMounts",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "containers",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 10
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "my-x509-credentials",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 29,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "644",
+                      "kind": 16,
+                      "name": "defaultMode",
+                      "range": {
+                        "end": {
+                          "character": 23,
+                          "line": 20
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 20
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 17,
+                          "line": 20
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 20
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "ED25519",
+                                  "kind": 15,
+                                  "name": "keyType",
+                                  "range": {
+                                    "end": {
+                                      "character": 26,
+                                      "line": 23
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 23
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 17,
+                                      "line": 23
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 23
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "coolcert.example.com/foo",
+                                  "kind": 15,
+                                  "name": "signerName",
+                                  "range": {
+                                    "end": {
+                                      "character": 46,
+                                      "line": 24
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 24
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 20,
+                                      "line": 24
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 24
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "credentialbundle.pem",
+                                  "kind": 15,
+                                  "name": "credentialBundlePath",
+                                  "range": {
+                                    "end": {
+                                      "character": 52,
+                                      "line": 25
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 25
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 30,
+                                      "line": 25
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 25
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [
+                                    {
+                                      "children": [],
+                                      "detail": "value1",
+                                      "kind": 15,
+                                      "name": "example.com/annotation1",
+                                      "range": {
+                                        "end": {
+                                          "character": 45,
+                                          "line": 27
+                                        },
+                                        "start": {
+                                          "character": 12,
+                                          "line": 27
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 35,
+                                          "line": 27
+                                        },
+                                        "start": {
+                                          "character": 12,
+                                          "line": 27
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "children": [],
+                                      "detail": "value2",
+                                      "kind": 15,
+                                      "name": "example.com/annotation2",
+                                      "range": {
+                                        "end": {
+                                          "character": 45,
+                                          "line": 28
+                                        },
+                                        "start": {
+                                          "character": 12,
+                                          "line": 28
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 35,
+                                          "line": 28
+                                        },
+                                        "start": {
+                                          "character": 12,
+                                          "line": 28
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "kind": 2,
+                                  "name": "userAnnotations",
+                                  "range": {
+                                    "end": {
+                                      "character": 0,
+                                      "line": 29
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 26
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 25,
+                                      "line": 26
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 26
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "podCertificate",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 29
+                                },
+                                "start": {
+                                  "character": 8,
+                                  "line": 22
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 22,
+                                  "line": 22
+                                },
+                                "start": {
+                                  "character": 8,
+                                  "line": 22
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "0",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 29
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 22
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 0,
+                              "line": 29
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 22
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 18,
+                      "name": "sources",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 29
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 21
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 13,
+                          "line": 21
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 21
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "projected",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 19
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "volumes",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 29
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 17
+            },
+            "start": {
+              "character": 2,
+              "line": 17
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 29
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "Pod",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "default",
+            "kind": 15,
+            "name": "namespace",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 11,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "podcertificate-pod",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 26,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "default",
+            "kind": 15,
+            "name": "serviceAccountName",
+            "range": {
+              "end": {
+                "character": 29,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 20,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "0",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ],
+            "kind": 18,
+            "name": "containers",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 10
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 12,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 10
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "volumes",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 29
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 17
+              },
+              "start": {
+                "character": 2,
+                "line": 17
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

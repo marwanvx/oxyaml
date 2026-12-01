@@ -1,0 +1,765 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "appVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "kubeVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 74,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "home"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "sources"
+    },
+    {
+      "containerName": "",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "deprecated"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml"
+      },
+      "name": "engine"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "cosbench",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "1.0.3",
+      "kind": 15,
+      "name": "version",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "0.0.6",
+      "kind": 15,
+      "name": "appVersion",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "^1.8.0-0",
+      "kind": 15,
+      "name": "kubeVersion",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "DEPRECATED A benchmark tool for cloud object storage services",
+      "kind": 15,
+      "name": "description",
+      "range": {
+        "end": {
+          "character": 74,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "https://github.com/intel-cloud/cosbench",
+      "kind": 15,
+      "name": "home",
+      "range": {
+        "end": {
+          "character": 45,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 41,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 41,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 43,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 43,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "sources",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "true",
+      "kind": 17,
+      "name": "deprecated",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "gotpl",
+      "kind": 15,
+      "name": "engine",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "cosbench",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "1.0.3",
+        "kind": 15,
+        "name": "version",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "0.0.6",
+        "kind": 15,
+        "name": "appVersion",
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "^1.8.0-0",
+        "kind": 15,
+        "name": "kubeVersion",
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "DEPRECATED A benchmark tool for cloud object storage services",
+        "kind": 15,
+        "name": "description",
+        "range": {
+          "end": {
+            "character": 74,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "https://github.com/intel-cloud/cosbench",
+        "kind": 15,
+        "name": "home",
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "sources",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "true",
+        "kind": 17,
+        "name": "deprecated",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "gotpl",
+        "kind": 15,
+        "name": "engine",
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 6,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

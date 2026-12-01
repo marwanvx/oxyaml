@@ -1,0 +1,310 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/broken/04-unclosed-flow-sequence.yaml"
+      },
+      "name": "services"
+    },
+    {
+      "containerName": "services",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/broken/04-unclosed-flow-sequence.yaml"
+      },
+      "name": "web"
+    },
+    {
+      "containerName": "services.web",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 2
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/broken/04-unclosed-flow-sequence.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "services.web",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/broken/04-unclosed-flow-sequence.yaml"
+      },
+      "name": "command"
+    },
+    {
+      "containerName": "services.web",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/broken/04-unclosed-flow-sequence.yaml"
+      },
+      "name": "restart"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "nginx",
+              "kind": 15,
+              "name": "image",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 14,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 14,
+                      "line": 3
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 23,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 27,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 23,
+                      "line": 3
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 42,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 29,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 42,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 29,
+                      "line": 3
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "command",
+              "range": {
+                "end": {
+                  "character": 4,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "always",
+              "kind": 15,
+              "name": "restart",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "web",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "services",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,2628 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "project"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "services"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "environment"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "jenkinsEnvironment"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "archive"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 0,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "stages"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 0,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "output"
+    },
+    {
+      "containerName": "project",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "project",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "environment",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "my_env_var"
+    },
+    {
+      "containerName": "environment",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "ANOTHER_VAR"
+    },
+    {
+      "containerName": "environment",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "__CFBundleIdentifier"
+    },
+    {
+      "containerName": "stages",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 2,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "my stage"
+    },
+    {
+      "containerName": "stages",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 2,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "another"
+    },
+    {
+      "containerName": "stages",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 2,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "Another step"
+    },
+    {
+      "containerName": "output",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 43
+          },
+          "start": {
+            "character": 2,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "docker"
+    },
+    {
+      "containerName": "output",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 2,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "helm"
+    },
+    {
+      "containerName": "stages.my stage",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 4,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "stages.another",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 29
+          },
+          "start": {
+            "character": 4,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "stages.Another step",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 32
+          },
+          "start": {
+            "character": 4,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "when"
+    },
+    {
+      "containerName": "stages.Another step",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 4,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "output.docker",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 37
+          },
+          "start": {
+            "character": 4,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "dockerfile"
+    },
+    {
+      "containerName": "output.docker",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 38
+          },
+          "start": {
+            "character": 4,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "image_name"
+    },
+    {
+      "containerName": "output.docker",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 43
+          },
+          "start": {
+            "character": 4,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "publish"
+    },
+    {
+      "containerName": "output.helm",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 45
+          },
+          "start": {
+            "character": 4,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "path"
+    },
+    {
+      "containerName": "output.helm",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 55
+          },
+          "start": {
+            "character": 4,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "updates"
+    },
+    {
+      "containerName": "output.helm",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 4,
+            "line": 55
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "publish"
+    },
+    {
+      "containerName": "stages.Another step.when",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 31
+          },
+          "start": {
+            "character": 6,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "branch"
+    },
+    {
+      "containerName": "output.docker.publish",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 40
+          },
+          "start": {
+            "character": 6,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "branch"
+    },
+    {
+      "containerName": "output.docker.publish",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 41
+          },
+          "start": {
+            "character": 6,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "registry"
+    },
+    {
+      "containerName": "output.docker.publish",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 42
+          },
+          "start": {
+            "character": 6,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "credentials"
+    },
+    {
+      "containerName": "output.helm.publish",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 56
+          },
+          "start": {
+            "character": 6,
+            "line": 56
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "branch"
+    },
+    {
+      "containerName": "output.helm.publish",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 55,
+            "line": 57
+          },
+          "start": {
+            "character": 6,
+            "line": 57
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "repository"
+    },
+    {
+      "containerName": "output.helm.publish",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 58
+          },
+          "start": {
+            "character": 6,
+            "line": 58
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "credentials"
+    },
+    {
+      "containerName": "output.helm.updates",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 47
+          },
+          "start": {
+            "character": 8,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "file"
+    },
+    {
+      "containerName": "output.helm.updates",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 51
+          },
+          "start": {
+            "character": 8,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "output.helm.updates",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 51
+          },
+          "start": {
+            "character": 8,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "file"
+    },
+    {
+      "containerName": "output.helm.updates",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 55
+          },
+          "start": {
+            "character": 8,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "output.helm.updates.properties",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 49
+          },
+          "start": {
+            "character": 12,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "key"
+    },
+    {
+      "containerName": "output.helm.updates.properties",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 50
+          },
+          "start": {
+            "character": 12,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "output.helm.updates.properties",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 53
+          },
+          "start": {
+            "character": 12,
+            "line": 53
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "key"
+    },
+    {
+      "containerName": "output.helm.updates.properties",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 54
+          },
+          "start": {
+            "character": 12,
+            "line": 54
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+      },
+      "name": "env"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "project"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 0,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "services"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 0,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "environment"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "jenkinsEnvironment"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 21
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "archive"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 34
+            },
+            "start": {
+              "character": 0,
+              "line": 22
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "stages"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 59
+            },
+            "start": {
+              "character": 0,
+              "line": 35
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "output"
+      },
+      {
+        "containerName": "project",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "project",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "type"
+      },
+      {
+        "containerName": "environment",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml"
+        },
+        "name": "my_env_var"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "some-project",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "npm",
+          "kind": 15,
+          "name": "type",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "project",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 17,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "services",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "value",
+          "kind": 15,
+          "name": "my_env_var",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "value",
+          "kind": 15,
+          "name": "ANOTHER_VAR",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "some value",
+          "kind": 15,
+          "name": "__CFBundleIdentifier",
+          "range": {
+            "end": {
+              "character": 34,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 22,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "environment",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 14
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 16
+            },
+            "start": {
+              "character": 4,
+              "line": 16
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 20,
+              "line": 16
+            },
+            "start": {
+              "character": 4,
+              "line": 16
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "jenkinsEnvironment",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 17
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 18,
+          "line": 15
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 19
+            },
+            "start": {
+              "character": 4,
+              "line": 19
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 17,
+              "line": 19
+            },
+            "start": {
+              "character": 4,
+              "line": 19
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 20
+            },
+            "start": {
+              "character": 4,
+              "line": 20
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 20
+            },
+            "start": {
+              "character": 4,
+              "line": 20
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "archive",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 21
+        },
+        "start": {
+          "character": 0,
+          "line": 18
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 18
+        },
+        "start": {
+          "character": 0,
+          "line": 18
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 25
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 26
+                },
+                "start": {
+                  "character": 4,
+                  "line": 24
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 24
+                },
+                "start": {
+                  "character": 4,
+                  "line": 24
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "my stage",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 26
+            },
+            "start": {
+              "character": 2,
+              "line": 23
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 23
+            },
+            "start": {
+              "character": 2,
+              "line": 23
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 28
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 29
+                },
+                "start": {
+                  "character": 4,
+                  "line": 27
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 27
+                },
+                "start": {
+                  "character": 4,
+                  "line": 27
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "another",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 29
+            },
+            "start": {
+              "character": 2,
+              "line": 26
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 26
+            },
+            "start": {
+              "character": 2,
+              "line": 26
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "^master$",
+                  "kind": 15,
+                  "name": "branch",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 31
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 31
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 31
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "when",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 32
+                },
+                "start": {
+                  "character": 4,
+                  "line": 30
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 30
+                },
+                "start": {
+                  "character": 4,
+                  "line": 30
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 17,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 33
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 33
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 34
+                },
+                "start": {
+                  "character": 4,
+                  "line": 32
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 32
+                },
+                "start": {
+                  "character": 4,
+                  "line": 32
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "Another step",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 34
+            },
+            "start": {
+              "character": 2,
+              "line": 29
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 29
+            },
+            "start": {
+              "character": 2,
+              "line": 29
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "stages",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 34
+        },
+        "start": {
+          "character": 0,
+          "line": 22
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 22
+        },
+        "start": {
+          "character": 0,
+          "line": 22
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "path/to/Dockerfile",
+              "kind": 15,
+              "name": "dockerfile",
+              "range": {
+                "end": {
+                  "character": 34,
+                  "line": 37
+                },
+                "start": {
+                  "character": 4,
+                  "line": 37
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 37
+                },
+                "start": {
+                  "character": 4,
+                  "line": 37
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "my-image",
+              "kind": 15,
+              "name": "image_name",
+              "range": {
+                "end": {
+                  "character": 24,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 38
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 38
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "^master$",
+                  "kind": 15,
+                  "name": "branch",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 40
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 40
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "http://my-docker-registry.com",
+                  "kind": 15,
+                  "name": "registry",
+                  "range": {
+                    "end": {
+                      "character": 45,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 41
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 41
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "SECRET",
+                  "kind": 15,
+                  "name": "credentials",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 42
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 42
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "publish",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 43
+                },
+                "start": {
+                  "character": 4,
+                  "line": 39
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 39
+                },
+                "start": {
+                  "character": 4,
+                  "line": 39
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "docker",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 43
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 36
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "k8s/project-name",
+              "kind": 15,
+              "name": "path",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 45
+                },
+                "start": {
+                  "character": 4,
+                  "line": 45
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 45
+                },
+                "start": {
+                  "character": 4,
+                  "line": 45
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Chart.yaml",
+                      "kind": 15,
+                      "name": "file",
+                      "range": {
+                        "end": {
+                          "character": 24,
+                          "line": 47
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 47
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 47
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 47
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [],
+                              "detail": "chartVersion",
+                              "kind": 15,
+                              "name": "key",
+                              "range": {
+                                "end": {
+                                  "character": 29,
+                                  "line": 49
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 49
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 15,
+                                  "line": 49
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 49
+                                }
+                              }
+                            },
+                            {
+                              "children": [],
+                              "detail": "asdf",
+                              "kind": 15,
+                              "name": "value",
+                              "range": {
+                                "end": {
+                                  "character": 23,
+                                  "line": 50
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 50
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 17,
+                                  "line": 50
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 50
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "0",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 51
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 49
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 0,
+                              "line": 51
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 49
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 18,
+                      "name": "properties",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 51
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 48
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 18,
+                          "line": 48
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 48
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 51
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 47
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 51
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 47
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Another.yaml",
+                      "kind": 15,
+                      "name": "file",
+                      "range": {
+                        "end": {
+                          "character": 26,
+                          "line": 51
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 51
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 51
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 51
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [],
+                              "detail": "something",
+                              "kind": 15,
+                              "name": "key",
+                              "range": {
+                                "end": {
+                                  "character": 26,
+                                  "line": 53
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 53
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 15,
+                                  "line": 53
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 53
+                                }
+                              }
+                            },
+                            {
+                              "children": [],
+                              "detail": "SOME_VALID_VALUE",
+                              "kind": 15,
+                              "name": "env",
+                              "range": {
+                                "end": {
+                                  "character": 33,
+                                  "line": 54
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 54
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 15,
+                                  "line": 54
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 54
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "0",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 55
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 53
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 0,
+                              "line": 55
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 53
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 18,
+                      "name": "properties",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 55
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 52
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 18,
+                          "line": 52
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 52
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 55
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 51
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 55
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 51
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "updates",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 55
+                },
+                "start": {
+                  "character": 4,
+                  "line": 46
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 46
+                },
+                "start": {
+                  "character": 4,
+                  "line": 46
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "^master$|^release/.+$",
+                  "kind": 15,
+                  "name": "branch",
+                  "range": {
+                    "end": {
+                      "character": 37,
+                      "line": 56
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 56
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 56
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 56
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "http://remote-host.com/image-name:tag",
+                  "kind": 15,
+                  "name": "repository",
+                  "range": {
+                    "end": {
+                      "character": 55,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 57
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 57
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "SECRET",
+                  "kind": 15,
+                  "name": "credentials",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 58
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 58
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 58
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 58
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "publish",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 59
+                },
+                "start": {
+                  "character": 4,
+                  "line": 55
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 55
+                },
+                "start": {
+                  "character": 4,
+                  "line": 55
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "helm",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 59
+            },
+            "start": {
+              "character": 2,
+              "line": 44
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 44
+            },
+            "start": {
+              "character": 2,
+              "line": 44
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "output",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 59
+        },
+        "start": {
+          "character": 0,
+          "line": 35
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 35
+        },
+        "start": {
+          "character": 0,
+          "line": 35
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "some-project",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 2
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 2
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "npm",
+            "kind": 15,
+            "name": "type",
+            "range": {
+              "end": {
+                "character": 11,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "project",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 15,
+            "name": "0",
+            "range": {
+              "end": {
+                "character": 17,
+                "line": 6
+              },
+              "start": {
+                "character": 4,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 17,
+                "line": 6
+              },
+              "start": {
+                "character": 4,
+                "line": 6
+              }
+            }
+          }
+        ],
+        "kind": 18,
+        "name": "services",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "environment",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "jenkinsEnvironment",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 18,
+            "line": 15
+          },
+          "start": {
+            "character": 0,
+            "line": 15
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "archive",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 18
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "stages",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 0,
+            "line": 22
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 6,
+            "line": 22
+          },
+          "start": {
+            "character": 0,
+            "line": 22
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "output",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 59
+          },
+          "start": {
+            "character": 0,
+            "line": 35
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 6,
+            "line": 35
+          },
+          "start": {
+            "character": 0,
+            "line": 35
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

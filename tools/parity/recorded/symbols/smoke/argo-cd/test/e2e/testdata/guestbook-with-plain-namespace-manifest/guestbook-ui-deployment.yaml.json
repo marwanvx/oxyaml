@@ -1,0 +1,1518 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "spec",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "replicas"
+    },
+    {
+      "containerName": "spec",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "revisionHistoryLimit"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "selector"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "template"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "test"
+    },
+    {
+      "containerName": "spec.selector",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "matchLabels"
+    },
+    {
+      "containerName": "spec.template",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 16
+          },
+          "start": {
+            "character": 4,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "spec.template",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 4,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "spec.selector.matchLabels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 11
+          },
+          "start": {
+            "character": 6,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "app"
+    },
+    {
+      "containerName": "spec.template.metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 16
+          },
+          "start": {
+            "character": 6,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "spec.template.spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 6,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "containers"
+    },
+    {
+      "containerName": "spec.template.metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 15
+          },
+          "start": {
+            "character": 8,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "app"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 60,
+            "line": 18
+          },
+          "start": {
+            "character": 8,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 19
+          },
+          "start": {
+            "character": 8,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "imagePullPolicy"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 20
+          },
+          "start": {
+            "character": 8,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 8,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "ports"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 22
+          },
+          "start": {
+            "character": 10,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+      },
+      "name": "containerPort"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 23
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "labels"
+      },
+      {
+        "containerName": "spec",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "replicas"
+      },
+      {
+        "containerName": "spec",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "revisionHistoryLimit"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "selector"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 23
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/smoke/argo-cd/test/e2e/testdata/guestbook-with-plain-namespace-manifest/guestbook-ui-deployment.yaml"
+        },
+        "name": "template"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "apps/v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "Deployment",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "guestbook-ui",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "true",
+              "kind": 15,
+              "name": "test",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "0",
+          "kind": 16,
+          "name": "replicas",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "3",
+          "kind": 16,
+          "name": "revisionHistoryLimit",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 22,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "guestbook-ui",
+                  "kind": 15,
+                  "name": "app",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 9,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 11
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "matchLabels",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "selector",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "guestbook-ui",
+                      "kind": 15,
+                      "name": "app",
+                      "range": {
+                        "end": {
+                          "character": 25,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 15
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 15
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "labels",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "metadata",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 13
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 13
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "quay.io/argoprojlabs/argocd-e2e-container:0.2",
+                          "kind": 15,
+                          "name": "image",
+                          "range": {
+                            "end": {
+                              "character": 60,
+                              "line": 18
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 18
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 13,
+                              "line": 18
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 18
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "IfNotPresent",
+                          "kind": 15,
+                          "name": "imagePullPolicy",
+                          "range": {
+                            "end": {
+                              "character": 37,
+                              "line": 19
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 19
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 23,
+                              "line": 19
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 19
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "guestbook-ui",
+                          "kind": 15,
+                          "name": "name",
+                          "range": {
+                            "end": {
+                              "character": 26,
+                              "line": 20
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 20
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 12,
+                              "line": 20
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 20
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "80",
+                                  "kind": 16,
+                                  "name": "containerPort",
+                                  "range": {
+                                    "end": {
+                                      "character": 27,
+                                      "line": 22
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 22
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 22
+                                    },
+                                    "start": {
+                                      "character": 10,
+                                      "line": 22
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "0",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 23
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 22
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 23
+                                },
+                                "start": {
+                                  "character": 10,
+                                  "line": 22
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 18,
+                          "name": "ports",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 23
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 21
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 13,
+                              "line": 21
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 21
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 23
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 18
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 0,
+                          "line": 23
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 18
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "containers",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 17
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 17
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "spec",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 23
+                },
+                "start": {
+                  "character": 4,
+                  "line": 16
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 16
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "template",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 23
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 23
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "apps/v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "Deployment",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "guestbook-ui",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "labels",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "0",
+            "kind": 16,
+            "name": "replicas",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "3",
+            "kind": 16,
+            "name": "revisionHistoryLimit",
+            "range": {
+              "end": {
+                "character": 25,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 22,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "selector",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "template",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 23
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

@@ -1,0 +1,1007 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "capacity"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "accessModes"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 2,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "hostPath"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.capacity",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "storage"
+    },
+    {
+      "containerName": "spec.hostPath",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+      },
+      "name": "path"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "labels"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "capacity"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "accessModes"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "hostPath"
+      },
+      {
+        "containerName": "metadata.labels",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml"
+        },
+        "name": "type"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "PersistentVolume",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "pv0001",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "local",
+              "kind": 15,
+              "name": "type",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "10Gi",
+              "kind": 15,
+              "name": "storage",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "capacity",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 10
+                },
+                "start": {
+                  "character": 6,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 19,
+                  "line": 10
+                },
+                "start": {
+                  "character": 6,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "accessModes",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "/somepath/data01",
+              "kind": 15,
+              "name": "path",
+              "range": {
+                "end": {
+                  "character": 28,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "hostPath",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 13
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "PersistentVolume",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "pv0001",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 14,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "local",
+                "kind": 15,
+                "name": "type",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 8,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "labels",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "capacity",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "accessModes",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 13,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "hostPath",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 11
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 11
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

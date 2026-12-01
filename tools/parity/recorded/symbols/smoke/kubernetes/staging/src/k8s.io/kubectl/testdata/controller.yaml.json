@@ -1,0 +1,2904 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 57
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 9
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "replicas"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 57
+          },
+          "start": {
+            "character": 2,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "template"
+    },
+    {
+      "containerName": "spec.template",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 18
+          },
+          "start": {
+            "character": 4,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "spec.template",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 57
+          },
+          "start": {
+            "character": 4,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "spec.template.metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 18
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "spec.template.spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 54
+          },
+          "start": {
+            "character": 6,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "containers"
+    },
+    {
+      "containerName": "spec.template.spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 57
+          },
+          "start": {
+            "character": 6,
+            "line": 54
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "volumes"
+    },
+    {
+      "containerName": "spec.template.metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 17
+          },
+          "start": {
+            "character": 8,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "app"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 22
+          },
+          "start": {
+            "character": 10,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "command"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 25
+          },
+          "start": {
+            "character": 10,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 40
+          },
+          "start": {
+            "character": 10,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 52,
+            "line": 40
+          },
+          "start": {
+            "character": 10,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 41
+          },
+          "start": {
+            "character": 10,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 51
+          },
+          "start": {
+            "character": 10,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "ports"
+    },
+    {
+      "containerName": "spec.template.spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 54
+          },
+          "start": {
+            "character": 10,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "volumeMounts"
+    },
+    {
+      "containerName": "spec.template.spec.volumes",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 55
+          },
+          "start": {
+            "character": 10,
+            "line": 55
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.volumes",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 56
+          },
+          "start": {
+            "character": 10,
+            "line": 56
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "emptyDir"
+    },
+    {
+      "containerName": "spec.template.spec.containers.resources",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 25
+          },
+          "start": {
+            "character": 12,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "limits"
+    },
+    {
+      "containerName": "spec.template.spec.containers.resources.limits",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 24
+          },
+          "start": {
+            "character": 14,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "cpu"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 26
+          },
+          "start": {
+            "character": 14,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 27
+          },
+          "start": {
+            "character": 14,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 32,
+            "line": 28
+          },
+          "start": {
+            "character": 14,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 29
+          },
+          "start": {
+            "character": 14,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 30
+          },
+          "start": {
+            "character": 14,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 62,
+            "line": 31
+          },
+          "start": {
+            "character": 14,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 32
+          },
+          "start": {
+            "character": 14,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 36
+          },
+          "start": {
+            "character": 14,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "valueFrom"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 36
+          },
+          "start": {
+            "character": 14,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 40
+          },
+          "start": {
+            "character": 14,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "valueFrom"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 43
+          },
+          "start": {
+            "character": 14,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "containerPort"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 44
+          },
+          "start": {
+            "character": 14,
+            "line": 44
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 45
+          },
+          "start": {
+            "character": 14,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "containerPort"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 46
+          },
+          "start": {
+            "character": 14,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 47
+          },
+          "start": {
+            "character": 14,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "containerPort"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 48
+          },
+          "start": {
+            "character": 14,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 49
+          },
+          "start": {
+            "character": 14,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "containerPort"
+    },
+    {
+      "containerName": "spec.template.spec.containers.ports",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 50
+          },
+          "start": {
+            "character": 14,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.volumeMounts",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 52
+          },
+          "start": {
+            "character": 14,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "mountPath"
+    },
+    {
+      "containerName": "spec.template.spec.containers.volumeMounts",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 53
+          },
+          "start": {
+            "character": 14,
+            "line": 53
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env.valueFrom",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 36
+          },
+          "start": {
+            "character": 16,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "fieldRef"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env.valueFrom",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 40
+          },
+          "start": {
+            "character": 16,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "fieldRef"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env.valueFrom.fieldRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 47,
+            "line": 35
+          },
+          "start": {
+            "character": 18,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "fieldPath"
+    },
+    {
+      "containerName": "spec.template.spec.containers.env.valueFrom.fieldRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 39
+          },
+          "start": {
+            "character": 18,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+      },
+      "name": "fieldPath"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 57
+            },
+            "start": {
+              "character": 0,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "spec",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "replicas"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 57
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "template"
+      },
+      {
+        "containerName": "spec.template",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 18
+            },
+            "start": {
+              "character": 4,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "spec.template",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 57
+            },
+            "start": {
+              "character": 4,
+              "line": 18
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "spec.template.metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 18
+            },
+            "start": {
+              "character": 6,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml"
+        },
+        "name": "labels"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "ReplicationController",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "cassandra",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "2",
+          "kind": 16,
+          "name": "replicas",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "cassandra",
+                      "kind": 15,
+                      "name": "app",
+                      "range": {
+                        "end": {
+                          "character": 22,
+                          "line": 17
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 17
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 17
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 17
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "labels",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "metadata",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 18
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 15
+                },
+                "start": {
+                  "character": 4,
+                  "line": 15
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [],
+                              "kind": 15,
+                              "name": "0",
+                              "range": {
+                                "end": {
+                                  "character": 21,
+                                  "line": 21
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 21
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 21,
+                                  "line": 21
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 21
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 18,
+                          "name": "command",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 22
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 20
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 17,
+                              "line": 20
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 20
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "0.5",
+                                  "kind": 16,
+                                  "name": "cpu",
+                                  "range": {
+                                    "end": {
+                                      "character": 22,
+                                      "line": 24
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 24
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 17,
+                                      "line": 24
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 24
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "limits",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 25
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 23
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 18,
+                                  "line": 23
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 23
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "resources",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 25
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 22
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 19,
+                              "line": 22
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 22
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "MAX_HEAP_SIZE",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 33,
+                                      "line": 26
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 26
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 26
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 26
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "512M",
+                                  "kind": 15,
+                                  "name": "value",
+                                  "range": {
+                                    "end": {
+                                      "character": 25,
+                                      "line": 27
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 27
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 19,
+                                      "line": 27
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 27
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "0",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 28
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 26
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 28
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 26
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "HEAP_NEWSIZE",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 32,
+                                      "line": 28
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 28
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 28
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 28
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "100M",
+                                  "kind": 15,
+                                  "name": "value",
+                                  "range": {
+                                    "end": {
+                                      "character": 25,
+                                      "line": 29
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 29
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 19,
+                                      "line": 29
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 29
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "1",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 30
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 28
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 30
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 28
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "CASSANDRA_SEED_PROVIDER",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 43,
+                                      "line": 30
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 30
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 30
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 30
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "io.k8s.cassandra.KubernetesSeedProvider",
+                                  "kind": 15,
+                                  "name": "value",
+                                  "range": {
+                                    "end": {
+                                      "character": 62,
+                                      "line": 31
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 31
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 19,
+                                      "line": 31
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 31
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "2",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 32
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 30
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 32
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 30
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "POD_NAMESPACE",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 33,
+                                      "line": 32
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 32
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 32
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 32
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "metadata.namespace",
+                                          "kind": 15,
+                                          "name": "fieldPath",
+                                          "range": {
+                                            "end": {
+                                              "character": 47,
+                                              "line": 35
+                                            },
+                                            "start": {
+                                              "character": 18,
+                                              "line": 35
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 35
+                                            },
+                                            "start": {
+                                              "character": 18,
+                                              "line": 35
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "fieldRef",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 36
+                                        },
+                                        "start": {
+                                          "character": 16,
+                                          "line": 34
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 24,
+                                          "line": 34
+                                        },
+                                        "start": {
+                                          "character": 16,
+                                          "line": 34
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "kind": 2,
+                                  "name": "valueFrom",
+                                  "range": {
+                                    "end": {
+                                      "character": 0,
+                                      "line": 36
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 33
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 33
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 33
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "3",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 36
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 32
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 36
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 32
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "POD_IP",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 26,
+                                      "line": 36
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 36
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 36
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 36
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "detail": "status.podIP",
+                                          "kind": 15,
+                                          "name": "fieldPath",
+                                          "range": {
+                                            "end": {
+                                              "character": 41,
+                                              "line": 39
+                                            },
+                                            "start": {
+                                              "character": 18,
+                                              "line": 39
+                                            }
+                                          },
+                                          "selectionRange": {
+                                            "end": {
+                                              "character": 27,
+                                              "line": 39
+                                            },
+                                            "start": {
+                                              "character": 18,
+                                              "line": 39
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "kind": 2,
+                                      "name": "fieldRef",
+                                      "range": {
+                                        "end": {
+                                          "character": 0,
+                                          "line": 40
+                                        },
+                                        "start": {
+                                          "character": 16,
+                                          "line": 38
+                                        }
+                                      },
+                                      "selectionRange": {
+                                        "end": {
+                                          "character": 24,
+                                          "line": 38
+                                        },
+                                        "start": {
+                                          "character": 16,
+                                          "line": 38
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "kind": 2,
+                                  "name": "valueFrom",
+                                  "range": {
+                                    "end": {
+                                      "character": 0,
+                                      "line": 40
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 37
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 37
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 37
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "4",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 40
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 36
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 40
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 36
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 18,
+                          "name": "env",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 40
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 25
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 13,
+                              "line": 25
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 25
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "gcr.io/google-samples/cassandra:v13",
+                          "kind": 15,
+                          "name": "image",
+                          "range": {
+                            "end": {
+                              "character": 52,
+                              "line": 40
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 40
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 15,
+                              "line": 40
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 40
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "cassandra",
+                          "kind": 15,
+                          "name": "name",
+                          "range": {
+                            "end": {
+                              "character": 25,
+                              "line": 41
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 41
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 14,
+                              "line": 41
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 41
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "7000",
+                                  "kind": 16,
+                                  "name": "containerPort",
+                                  "range": {
+                                    "end": {
+                                      "character": 33,
+                                      "line": 43
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 43
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 27,
+                                      "line": 43
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 43
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "intra-node",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 30,
+                                      "line": 44
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 44
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 44
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 44
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "0",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 45
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 43
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 45
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 43
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "7001",
+                                  "kind": 16,
+                                  "name": "containerPort",
+                                  "range": {
+                                    "end": {
+                                      "character": 33,
+                                      "line": 45
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 45
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 27,
+                                      "line": 45
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 45
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "tls-intra-node",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 34,
+                                      "line": 46
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 46
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 46
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 46
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "1",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 47
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 45
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 47
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 45
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "7199",
+                                  "kind": 16,
+                                  "name": "containerPort",
+                                  "range": {
+                                    "end": {
+                                      "character": 33,
+                                      "line": 47
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 47
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 27,
+                                      "line": 47
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 47
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "jmx",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 48
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 48
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 48
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 48
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "2",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 49
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 47
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 49
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 47
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "9042",
+                                  "kind": 16,
+                                  "name": "containerPort",
+                                  "range": {
+                                    "end": {
+                                      "character": 33,
+                                      "line": 49
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 49
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 27,
+                                      "line": 49
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 49
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "cql",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 50
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 50
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 50
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 50
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "3",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 51
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 49
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 51
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 49
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 18,
+                          "name": "ports",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 51
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 42
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 15,
+                              "line": 42
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 42
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "/cassandra_data",
+                                  "kind": 15,
+                                  "name": "mountPath",
+                                  "range": {
+                                    "end": {
+                                      "character": 40,
+                                      "line": 52
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 52
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 52
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 52
+                                    }
+                                  }
+                                },
+                                {
+                                  "children": [],
+                                  "detail": "data",
+                                  "kind": 15,
+                                  "name": "name",
+                                  "range": {
+                                    "end": {
+                                      "character": 24,
+                                      "line": 53
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 53
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 18,
+                                      "line": 53
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 53
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "0",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 54
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 52
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 54
+                                },
+                                "start": {
+                                  "character": 14,
+                                  "line": 52
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 18,
+                          "name": "volumeMounts",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 54
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 51
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 22,
+                              "line": 51
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 51
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 54
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 20
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 0,
+                          "line": 54
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 20
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "containers",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 54
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 19
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "data",
+                          "kind": 15,
+                          "name": "name",
+                          "range": {
+                            "end": {
+                              "character": 20,
+                              "line": 55
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 55
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 14,
+                              "line": 55
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 55
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "{}",
+                          "kind": 2,
+                          "name": "emptyDir",
+                          "range": {
+                            "end": {
+                              "character": 22,
+                              "line": 56
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 56
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 18,
+                              "line": 56
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 56
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 57
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 55
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 0,
+                          "line": 57
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 55
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "volumes",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 54
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 54
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 54
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "spec",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 57
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 18
+                },
+                "start": {
+                  "character": 4,
+                  "line": 18
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "template",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 57
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 57
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "ReplicationController",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "cassandra",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 17,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "2",
+            "kind": 16,
+            "name": "replicas",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 9
+              },
+              "start": {
+                "character": 2,
+                "line": 9
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "labels",
+                    "range": {
+                      "end": {
+                        "character": 0,
+                        "line": 18
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 16
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 12,
+                        "line": 16
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 16
+                      }
+                    }
+                  }
+                ],
+                "kind": 2,
+                "name": "metadata",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 15
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 12,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 15
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 2,
+                "name": "spec",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 57
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 8,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "template",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 57
+              },
+              "start": {
+                "character": 2,
+                "line": 14
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 14
+              },
+              "start": {
+                "character": 2,
+                "line": 14
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 57
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

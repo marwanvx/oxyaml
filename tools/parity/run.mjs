@@ -98,7 +98,7 @@ const normCtx = { corpusRoot, repoRoot };
 async function runServer(command, label) {
   const results = {}; // category -> { inputKey: normalized result }
   for (const cat of categories) {
-    const ctx = { mode: opts.mode, role: label, spawn: () => new LspClient(command, { settings, sampleRss: false }), settings, initializationOptions, corpusRoot };
+    const ctx = { mode: opts.mode, role: label, set: opts.set, extraClients: [], spawn: (s = settings) => new LspClient(command, { settings: s, sampleRss: false }), settings, initializationOptions, corpusRoot };
     const inputs = cat.perFile ? files : cat.inputs;
     results[cat.name] = {};
     try {
@@ -130,6 +130,7 @@ async function runServer(command, label) {
       results[cat.name] = Object.fromEntries(inputs.map((k) => [k, results[cat.name][k]]));
     } finally {
       ctx.client?.kill();
+      for (const c of ctx.extraClients) c.kill(); // clients a category started itself (tools/parity/structure.mjs)
     }
   }
   return results;

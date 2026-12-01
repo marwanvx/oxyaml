@@ -27,6 +27,8 @@ export class LspClient {
     this._nextId = 0;
     this._pending = new Map();
     this._diagWaiters = [];
+    this.notifications = []; // other server notifications ({ method, params }), in arrival order
+    this._noteWaiters = [];
     this._closed = false;
     this.server = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], cwd });
     this.exited = new Promise((resolve) => {
@@ -98,6 +100,12 @@ export class LspClient {
       }
     } else if (msg.method === 'window/logMessage') {
       this.logs.push(msg.params);
+    } else if (msg.method && msg.id === undefined) {
+      this.notifications.push({ method: msg.method, params: msg.params });
+      for (let i = this._noteWaiters.length - 1; i >= 0; i--) {
+        const w = this._noteWaiters[i];
+        if (w.test(msg)) { this._noteWaiters.splice(i, 1); w.resolve(msg.params); if (w.claim) { this.notifications[this.notifications.length - 1].claimed = true; break; } }
+      }
     } else if (msg.id !== undefined && msg.method) {
       // Server-to-client request. workspace/configuration is answered from settings; the rest
       // (client/registerCapability, window/workDoneProgress/create, ...) with null.
@@ -143,6 +151,22 @@ export class LspClient {
         }, timeoutMs);
       }
       this._diagWaiters.push(w);
+    });
+  }
+
+  /**
+   * Resolves with the params of the first notification of `method` that satisfies `pred(params)`, looking at the ones
+   * already received from index `since` of this.notifications on, then at new ones. null after timeoutMs.
+   * With claim, a notification goes to one waiter only (equal notifications, such as the same text for two files, are matched one to one).
+   */
+  waitNotification(method, pred, { since = 0, timeoutMs = 5000, claim = false } = {}) {
+    const old = this.notifications.slice(since).find((n) => !n.claimed && n.method === method && pred(n.params));
+    if (old) { if (claim) old.claimed = true; return Promise.resolve(old.params); }
+    return new Promise((resolve) => {
+      const w = { claim, test: (m) => m.method === method && pred(m.params) };
+      const timer = setTimeout(() => { const i = this._noteWaiters.indexOf(w); if (i >= 0) this._noteWaiters.splice(i, 1); resolve(null); }, timeoutMs);
+      w.resolve = (p) => { clearTimeout(timer); resolve(p); };
+      this._noteWaiters.push(w);
     });
   }
 

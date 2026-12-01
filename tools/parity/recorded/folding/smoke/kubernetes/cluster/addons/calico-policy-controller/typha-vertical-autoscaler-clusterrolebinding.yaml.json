@@ -1,0 +1,40 @@
+{
+  "capsLimit": "same-as-default",
+  "default": [
+    {
+      "endCharacter": 46,
+      "endLine": 5,
+      "startCharacter": 0,
+      "startLine": 2
+    },
+    {
+      "endCharacter": 46,
+      "endLine": 5,
+      "startCharacter": 2,
+      "startLine": 4
+    },
+    {
+      "endCharacter": 18,
+      "endLine": 9,
+      "startCharacter": 0,
+      "startLine": 6
+    },
+    {
+      "endCharacter": 26,
+      "endLine": 13,
+      "startCharacter": 0,
+      "startLine": 10
+    },
+    {
+      "endCharacter": 26,
+      "endLine": 13,
+      "startCharacter": 4,
+      "startLine": 11
+    }
+  ],
+  "limit": 5,
+  "limited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  }
+}

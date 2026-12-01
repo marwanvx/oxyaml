@@ -1,0 +1,965 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "limits"
+    },
+    {
+      "containerName": "spec.limits",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "max"
+    },
+    {
+      "containerName": "spec.limits",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "min"
+    },
+    {
+      "containerName": "spec.limits",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.limits.max",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 7
+          },
+          "start": {
+            "character": 6,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "cpu"
+    },
+    {
+      "containerName": "spec.limits.min",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 9
+          },
+          "start": {
+            "character": 6,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+      },
+      "name": "cpu"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "limits"
+      },
+      {
+        "containerName": "spec.limits",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "max"
+      },
+      {
+        "containerName": "spec.limits",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "min"
+      },
+      {
+        "containerName": "spec.limits",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "type"
+      },
+      {
+        "containerName": "spec.limits.max",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 7
+            },
+            "start": {
+              "character": 6,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/admin/resource/cpu-constraints.yaml"
+        },
+        "name": "cpu"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "LimitRange",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "cpu-min-max-demo-lr",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "800m",
+                      "kind": 15,
+                      "name": "cpu",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 7
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 7
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 9,
+                          "line": 7
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 7
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "max",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 6
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 7,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 6
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "200m",
+                      "kind": 15,
+                      "name": "cpu",
+                      "range": {
+                        "end": {
+                          "character": 17,
+                          "line": 9
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 9
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 9,
+                          "line": 9
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 9
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "min",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 7,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 8
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Container",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 10
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "limits",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "LimitRange",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "cpu-min-max-demo-lr",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 27,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "max",
+                    "range": {
+                      "end": {
+                        "character": 0,
+                        "line": 8
+                      },
+                      "start": {
+                        "character": 4,
+                        "line": 6
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 7,
+                        "line": 6
+                      },
+                      "start": {
+                        "character": 4,
+                        "line": 6
+                      }
+                    }
+                  },
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "min",
+                    "range": {
+                      "end": {
+                        "character": 0,
+                        "line": 10
+                      },
+                      "start": {
+                        "character": 4,
+                        "line": 8
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 7,
+                        "line": 8
+                      },
+                      "start": {
+                        "character": 4,
+                        "line": 8
+                      }
+                    }
+                  },
+                  {
+                    "children": [],
+                    "detail": "Container",
+                    "kind": 15,
+                    "name": "type",
+                    "range": {
+                      "end": {
+                        "character": 19,
+                        "line": 10
+                      },
+                      "start": {
+                        "character": 4,
+                        "line": 10
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 8,
+                        "line": 10
+                      },
+                      "start": {
+                        "character": 4,
+                        "line": 10
+                      }
+                    }
+                  }
+                ],
+                "kind": 2,
+                "name": "0",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ],
+            "kind": 18,
+            "name": "limits",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

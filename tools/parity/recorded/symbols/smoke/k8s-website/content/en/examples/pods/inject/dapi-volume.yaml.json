@@ -1,0 +1,1979 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "labels"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "annotations"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 27
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "containers"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 2,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "volumes"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "zone"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "cluster"
+    },
+    {
+      "containerName": "metadata.labels",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "rack"
+    },
+    {
+      "containerName": "metadata.annotations",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "build"
+    },
+    {
+      "containerName": "metadata.annotations",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "builder"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 13
+          },
+          "start": {
+            "character": 6,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 14
+          },
+          "start": {
+            "character": 6,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "command"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 24
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "args"
+    },
+    {
+      "containerName": "spec.containers",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 27
+          },
+          "start": {
+            "character": 6,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "volumeMounts"
+    },
+    {
+      "containerName": "spec.volumes",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 28
+          },
+          "start": {
+            "character": 6,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.volumes",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 6,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "downwardAPI"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 8,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "spec.containers.volumeMounts",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 25
+          },
+          "start": {
+            "character": 10,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.containers.volumeMounts",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 26
+          },
+          "start": {
+            "character": 10,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "mountPath"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 31
+          },
+          "start": {
+            "character": 12,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "path"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI.items",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 12,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "fieldRef"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 34
+          },
+          "start": {
+            "character": 12,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "path"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI.items",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 12,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "fieldRef"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI.items.fieldRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 33
+          },
+          "start": {
+            "character": 14,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "fieldPath"
+    },
+    {
+      "containerName": "spec.volumes.downwardAPI.items.fieldRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 36
+          },
+          "start": {
+            "character": 14,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+      },
+      "name": "fieldPath"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 37
+            },
+            "start": {
+              "character": 0,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 45,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "labels"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "annotations"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "containers"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 27
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "volumes"
+      },
+      {
+        "containerName": "metadata.labels",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml"
+        },
+        "name": "zone"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "Pod",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "kubernetes-downwardapi-volume-example",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 45,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "us-est-coast",
+              "kind": 15,
+              "name": "zone",
+              "range": {
+                "end": {
+                  "character": 22,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "test-cluster1",
+              "kind": 15,
+              "name": "cluster",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "rack-22",
+              "kind": 15,
+              "name": "rack",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "labels",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "two",
+              "kind": 15,
+              "name": "build",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "john-doe",
+              "kind": 15,
+              "name": "builder",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "annotations",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "client-container",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 28,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "registry.k8s.io/busybox:1.27.2",
+                  "kind": 15,
+                  "name": "image",
+                  "range": {
+                    "end": {
+                      "character": 43,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 14
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 20,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 16,
+                          "line": 15
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 20,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 16,
+                          "line": 15
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "1",
+                      "range": {
+                        "end": {
+                          "character": 26,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 22,
+                          "line": 15
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 26,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 22,
+                          "line": 15
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "command",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 15
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 13,
+                          "line": 23
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 17
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 13,
+                          "line": 23
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 17
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "args",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 16
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 16
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "podinfo",
+                          "kind": 15,
+                          "name": "name",
+                          "range": {
+                            "end": {
+                              "character": 23,
+                              "line": 25
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 25
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 14,
+                              "line": 25
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 25
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "/etc/podinfo",
+                          "kind": 15,
+                          "name": "mountPath",
+                          "range": {
+                            "end": {
+                              "character": 33,
+                              "line": 26
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 26
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 19,
+                              "line": 26
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 26
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 27
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 25
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 0,
+                          "line": 27
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 25
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "volumeMounts",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 24
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 27
+                },
+                "start": {
+                  "character": 6,
+                  "line": 13
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 27
+                },
+                "start": {
+                  "character": 6,
+                  "line": 13
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "containers",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "podinfo",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 28
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [],
+                              "detail": "labels",
+                              "kind": 15,
+                              "name": "path",
+                              "range": {
+                                "end": {
+                                  "character": 26,
+                                  "line": 31
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 31
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 16,
+                                  "line": 31
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 31
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "metadata.labels",
+                                  "kind": 15,
+                                  "name": "fieldPath",
+                                  "range": {
+                                    "end": {
+                                      "character": 40,
+                                      "line": 33
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 33
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 33
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 33
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "fieldRef",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 34
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 32
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 20,
+                                  "line": 32
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 32
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "0",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 34
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 31
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 0,
+                              "line": 34
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 31
+                            }
+                          }
+                        },
+                        {
+                          "children": [
+                            {
+                              "children": [],
+                              "detail": "annotations",
+                              "kind": 15,
+                              "name": "path",
+                              "range": {
+                                "end": {
+                                  "character": 31,
+                                  "line": 34
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 34
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 16,
+                                  "line": 34
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 34
+                                }
+                              }
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "detail": "metadata.annotations",
+                                  "kind": 15,
+                                  "name": "fieldPath",
+                                  "range": {
+                                    "end": {
+                                      "character": 45,
+                                      "line": 36
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 36
+                                    }
+                                  },
+                                  "selectionRange": {
+                                    "end": {
+                                      "character": 23,
+                                      "line": 36
+                                    },
+                                    "start": {
+                                      "character": 14,
+                                      "line": 36
+                                    }
+                                  }
+                                }
+                              ],
+                              "kind": 2,
+                              "name": "fieldRef",
+                              "range": {
+                                "end": {
+                                  "character": 0,
+                                  "line": 37
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 35
+                                }
+                              },
+                              "selectionRange": {
+                                "end": {
+                                  "character": 20,
+                                  "line": 35
+                                },
+                                "start": {
+                                  "character": 12,
+                                  "line": 35
+                                }
+                              }
+                            }
+                          ],
+                          "kind": 2,
+                          "name": "1",
+                          "range": {
+                            "end": {
+                              "character": 0,
+                              "line": 37
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 34
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 0,
+                              "line": 37
+                            },
+                            "start": {
+                              "character": 12,
+                              "line": 34
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 18,
+                      "name": "items",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 37
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 30
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 13,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 30
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "downwardAPI",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 29
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 37
+                },
+                "start": {
+                  "character": 6,
+                  "line": 28
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 37
+                },
+                "start": {
+                  "character": 6,
+                  "line": 28
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "volumes",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 27
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 27
+            },
+            "start": {
+              "character": 2,
+              "line": 27
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 37
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "Pod",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "kubernetes-downwardapi-volume-example",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 45,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "us-est-coast",
+                "kind": 15,
+                "name": "zone",
+                "range": {
+                  "end": {
+                    "character": 22,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 8,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "labels",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "annotations",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 13,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 18,
+            "name": "containers",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 27
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 12,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "volumes",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 37
+              },
+              "start": {
+                "character": 2,
+                "line": 27
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 27
+              },
+              "start": {
+                "character": 2,
+                "line": 27
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 37
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

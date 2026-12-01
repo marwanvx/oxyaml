@@ -1,0 +1,243 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 37,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_simple_rhel7/roles/web/tasks/copy_code.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 48,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_simple_rhel7/roles/web/tasks/copy_code.yml"
+      },
+      "name": "git"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 34,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_simple_rhel7/roles/web/tasks/copy_code.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 57,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/lamp_simple_rhel7/roles/web/tasks/copy_code.yml"
+      },
+      "name": "template"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "Copy the code from repository",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 37,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "repo={{ repository }} dest=/var/www/html/",
+          "kind": 15,
+          "name": "git",
+          "range": {
+            "end": {
+              "character": 48,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "Creates the index.php file",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 34,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "src=index.php.j2 dest=/var/www/html/index.php",
+          "kind": 15,
+          "name": "template",
+          "range": {
+            "end": {
+              "character": 57,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "1",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 9
+        },
+        "start": {
+          "character": 2,
+          "line": 7
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 9
+        },
+        "start": {
+          "character": 2,
+          "line": 7
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

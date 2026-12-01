@@ -1,0 +1,455 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "extraArgs"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "image"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 12
+          },
+          "start": {
+            "character": 0,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "nodeSelector"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "podAnnotations"
+    },
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 18
+          },
+          "start": {
+            "character": 0,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "replicaCount"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 23
+          },
+          "start": {
+            "character": 0,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 8,
+            "line": 34
+          },
+          "start": {
+            "character": 0,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "uuid"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "repository"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "tag"
+    },
+    {
+      "containerName": "image",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml"
+      },
+      "name": "pullPolicy"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "extraArgs",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "k8s.gcr.io/spartakus-amd64",
+          "kind": 15,
+          "name": "repository",
+          "range": {
+            "end": {
+              "character": 40,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "v1.0.0",
+          "kind": 15,
+          "name": "tag",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "IfNotPresent",
+          "kind": 15,
+          "name": "pullPolicy",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "image",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "nodeSelector",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 12
+        },
+        "start": {
+          "character": 0,
+          "line": 12
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 12
+        },
+        "start": {
+          "character": 0,
+          "line": 12
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "podAnnotations",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "1",
+      "kind": 16,
+      "name": "replicaCount",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 18
+        },
+        "start": {
+          "character": 0,
+          "line": 18
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 18
+        },
+        "start": {
+          "character": 0,
+          "line": 18
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "{}",
+      "kind": 2,
+      "name": "resources",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 23
+        },
+        "start": {
+          "character": 0,
+          "line": 23
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 23
+        },
+        "start": {
+          "character": 0,
+          "line": 23
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "",
+      "kind": 15,
+      "name": "uuid",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 34
+        },
+        "start": {
+          "character": 0,
+          "line": 34
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 34
+        },
+        "start": {
+          "character": 0,
+          "line": 34
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

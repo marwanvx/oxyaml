@@ -1,0 +1,1034 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "multi-ecosystem-groups"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "updates"
+    },
+    {
+      "containerName": "multi-ecosystem-groups",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "dependencies"
+    },
+    {
+      "containerName": "multi-ecosystem-groups.dependencies",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "schedule"
+    },
+    {
+      "containerName": "multi-ecosystem-groups.dependencies",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "pull-request-branch-name"
+    },
+    {
+      "containerName": "updates",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "package-ecosystem"
+    },
+    {
+      "containerName": "updates",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "directory"
+    },
+    {
+      "containerName": "updates",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 11
+          },
+          "start": {
+            "character": 4,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "multi-ecosystem-group"
+    },
+    {
+      "containerName": "updates",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "patterns"
+    },
+    {
+      "containerName": "multi-ecosystem-groups.dependencies.schedule",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 5
+          },
+          "start": {
+            "character": 6,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "interval"
+    },
+    {
+      "containerName": "multi-ecosystem-groups.dependencies.pull-request-branch-name",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 7
+          },
+          "start": {
+            "character": 6,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+      },
+      "name": "branch-name-case"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "version"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "multi-ecosystem-groups"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 0,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "updates"
+      },
+      {
+        "containerName": "multi-ecosystem-groups",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "dependencies"
+      },
+      {
+        "containerName": "multi-ecosystem-groups.dependencies",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "schedule"
+      },
+      {
+        "containerName": "multi-ecosystem-groups.dependencies",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "pull-request-branch-name"
+      },
+      {
+        "containerName": "updates",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 9
+            },
+            "start": {
+              "character": 4,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "package-ecosystem"
+      },
+      {
+        "containerName": "updates",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 10
+            },
+            "start": {
+              "character": 4,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "directory"
+      },
+      {
+        "containerName": "updates",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 39,
+              "line": 11
+            },
+            "start": {
+              "character": 4,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "multi-ecosystem-group"
+      },
+      {
+        "containerName": "updates",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 4,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml"
+        },
+        "name": "patterns"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "2",
+      "kind": 16,
+      "name": "version",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "daily",
+                  "kind": 15,
+                  "name": "interval",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 5
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 5
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "schedule",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "titlecase",
+                  "kind": 15,
+                  "name": "branch-name-case",
+                  "range": {
+                    "end": {
+                      "character": 33,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 22,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 7
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "pull-request-branch-name",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 28,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "dependencies",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "multi-ecosystem-groups",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 22,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "npm",
+              "kind": 15,
+              "name": "package-ecosystem",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 21,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "/",
+              "kind": 15,
+              "name": "directory",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 13,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "dependencies",
+              "kind": 15,
+              "name": "multi-ecosystem-group",
+              "range": {
+                "end": {
+                  "character": 39,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 25,
+                  "line": 11
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 11,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 13
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "patterns",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 14
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 12
+                },
+                "start": {
+                  "character": 4,
+                  "line": 12
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 4,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 0,
+              "line": 14
+            },
+            "start": {
+              "character": 4,
+              "line": 9
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "updates",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 14
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "2",
+        "kind": 16,
+        "name": "version",
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "schedule",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 12,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 2,
+                "name": "pull-request-branch-name",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 28,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "dependencies",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 14,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "multi-ecosystem-groups",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 22,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "npm",
+                "kind": 15,
+                "name": "package-ecosystem",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 21,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "/",
+                "kind": 15,
+                "name": "directory",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 13,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              },
+              {
+                "children": [],
+                "detail": "dependencies",
+                "kind": 15,
+                "name": "multi-ecosystem-group",
+                "range": {
+                  "end": {
+                    "character": 39,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 25,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "0",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 14
+              },
+              "start": {
+                "character": 4,
+                "line": 9
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 0,
+                "line": 14
+              },
+              "start": {
+                "character": 4,
+                "line": 9
+              }
+            }
+          }
+        ],
+        "kind": 18,
+        "name": "updates",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 14
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

@@ -1,0 +1,13 @@
+{
+  "flat": "n=10 b=2083 sha256=b67e2fc1b48f07d75cb3088b1eefaba3b959fbf6770a1dcf0866527ded575222",
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": "n=10 b=3303 sha256=c8cc5f3b44ee05ae3433f543488f731683cbf9ee0c29141dead0eda6db75b20d",
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "n=10 b=2321 sha256=c66869ca41b6bfee548b95e96161e6dc8f4083d8a77a306cedd1453387621e87"
+  },
+  "limit": 10
+}

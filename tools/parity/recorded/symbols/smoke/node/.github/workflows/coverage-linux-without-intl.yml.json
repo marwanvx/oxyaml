@@ -1,0 +1,4091 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "on"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 0,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "concurrency"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 0,
+            "line": 35
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 47
+          },
+          "start": {
+            "character": 0,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "permissions"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 91
+          },
+          "start": {
+            "character": 0,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "jobs"
+    },
+    {
+      "containerName": "on",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 16
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "pull_request"
+    },
+    {
+      "containerName": "on",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 2,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "push"
+    },
+    {
+      "containerName": "concurrency",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 71,
+            "line": 32
+          },
+          "start": {
+            "character": 2,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "group"
+    },
+    {
+      "containerName": "concurrency",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 33
+          },
+          "start": {
+            "character": 2,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "cancel-in-progress"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 36
+          },
+          "start": {
+            "character": 2,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "PYTHON_VERSION"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 37
+          },
+          "start": {
+            "character": 2,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "FLAKY_TESTS"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 38
+          },
+          "start": {
+            "character": 2,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "CLANG_VERSION"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 97,
+            "line": 39
+          },
+          "start": {
+            "character": 2,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "CC"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 100,
+            "line": 40
+          },
+          "start": {
+            "character": 2,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "CXX"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 84,
+            "line": 41
+          },
+          "start": {
+            "character": 2,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "SCCACHE_GHA_ENABLED"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 42
+          },
+          "start": {
+            "character": 2,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "SCCACHE_IDLE_TIMEOUT"
+    },
+    {
+      "containerName": "env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 111,
+            "line": 43
+          },
+          "start": {
+            "character": 2,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "CARGO_BUILD_RUSTC_WRAPPER"
+    },
+    {
+      "containerName": "permissions",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 46
+          },
+          "start": {
+            "character": 2,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "contents"
+    },
+    {
+      "containerName": "jobs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 91
+          },
+          "start": {
+            "character": 2,
+            "line": 49
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "coverage-linux-without-intl"
+    },
+    {
+      "containerName": "on.pull_request",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 60,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "types"
+    },
+    {
+      "containerName": "on.pull_request",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 16
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "paths"
+    },
+    {
+      "containerName": "on.push",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 19
+          },
+          "start": {
+            "character": 4,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "branches"
+    },
+    {
+      "containerName": "on.push",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 4,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "paths"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 48,
+            "line": 50
+          },
+          "start": {
+            "character": 4,
+            "line": 50
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "if"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 51
+          },
+          "start": {
+            "character": 4,
+            "line": 51
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "runs-on"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 91
+          },
+          "start": {
+            "character": 4,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 71,
+            "line": 53
+          },
+          "start": {
+            "character": 8,
+            "line": 53
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 56
+          },
+          "start": {
+            "character": 8,
+            "line": 54
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 52,
+            "line": 56
+          },
+          "start": {
+            "character": 8,
+            "line": 56
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 45,
+            "line": 57
+          },
+          "start": {
+            "character": 8,
+            "line": 57
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 60
+          },
+          "start": {
+            "character": 8,
+            "line": 58
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 53,
+            "line": 60
+          },
+          "start": {
+            "character": 8,
+            "line": 60
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 75,
+            "line": 61
+          },
+          "start": {
+            "character": 8,
+            "line": 61
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 65
+          },
+          "start": {
+            "character": 8,
+            "line": 62
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 65
+          },
+          "start": {
+            "character": 8,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 66,
+            "line": 66
+          },
+          "start": {
+            "character": 8,
+            "line": 66
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "if"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 85,
+            "line": 67
+          },
+          "start": {
+            "character": 8,
+            "line": 67
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 70
+          },
+          "start": {
+            "character": 8,
+            "line": 68
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 70
+          },
+          "start": {
+            "character": 8,
+            "line": 70
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 71
+          },
+          "start": {
+            "character": 8,
+            "line": 71
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 72
+          },
+          "start": {
+            "character": 8,
+            "line": 72
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 76,
+            "line": 73
+          },
+          "start": {
+            "character": 8,
+            "line": 73
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 76
+          },
+          "start": {
+            "character": 8,
+            "line": 76
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 120,
+            "line": 77
+          },
+          "start": {
+            "character": 8,
+            "line": 77
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 78
+          },
+          "start": {
+            "character": 8,
+            "line": 78
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 79
+          },
+          "start": {
+            "character": 8,
+            "line": 79
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 82
+          },
+          "start": {
+            "character": 8,
+            "line": 80
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "env"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 82
+          },
+          "start": {
+            "character": 8,
+            "line": 82
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 141,
+            "line": 83
+          },
+          "start": {
+            "character": 8,
+            "line": 83
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 85
+          },
+          "start": {
+            "character": 8,
+            "line": 85
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 86
+          },
+          "start": {
+            "character": 8,
+            "line": 86
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "run"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 87
+          },
+          "start": {
+            "character": 8,
+            "line": 87
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 77,
+            "line": 88
+          },
+          "start": {
+            "character": 8,
+            "line": 88
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 91
+          },
+          "start": {
+            "character": 8,
+            "line": 89
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.with",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 36,
+            "line": 55
+          },
+          "start": {
+            "character": 10,
+            "line": 55
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "persist-credentials"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 49,
+            "line": 59
+          },
+          "start": {
+            "character": 10,
+            "line": 59
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "clang-version"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 63
+          },
+          "start": {
+            "character": 10,
+            "line": 63
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "python-version"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.with",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 64
+          },
+          "start": {
+            "character": 10,
+            "line": 64
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "allow-prereleases"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 69
+          },
+          "start": {
+            "character": 10,
+            "line": 69
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.env",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 49,
+            "line": 81
+          },
+          "start": {
+            "character": 10,
+            "line": 81
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "NODE_OPTIONS"
+    },
+    {
+      "containerName": "jobs.coverage-linux-without-intl.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 90
+          },
+          "start": {
+            "character": 10,
+            "line": 90
+          }
+        },
+        "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+      },
+      "name": "directory"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 35,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 30
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "on"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 34
+            },
+            "start": {
+              "character": 0,
+              "line": 31
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "concurrency"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 44
+            },
+            "start": {
+              "character": 0,
+              "line": 35
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "env"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 47
+            },
+            "start": {
+              "character": 0,
+              "line": 45
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "permissions"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 91
+            },
+            "start": {
+              "character": 0,
+              "line": 48
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "jobs"
+      },
+      {
+        "containerName": "on",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "pull_request"
+      },
+      {
+        "containerName": "on",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 30
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "push"
+      },
+      {
+        "containerName": "concurrency",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 71,
+              "line": 32
+            },
+            "start": {
+              "character": 2,
+              "line": 32
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "group"
+      },
+      {
+        "containerName": "concurrency",
+        "kind": 17,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 33
+            },
+            "start": {
+              "character": 2,
+              "line": 33
+            }
+          },
+          "uri": "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml"
+        },
+        "name": "cancel-in-progress"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "Coverage Linux (without intl)",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 35,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 12,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 12,
+                      "line": 4
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 31,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 20,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 31,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 20,
+                      "line": 4
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 41,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 33,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 41,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 33,
+                      "line": 4
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "3",
+                  "range": {
+                    "end": {
+                      "character": 59,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 43,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 59,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 43,
+                      "line": 4
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "types",
+              "range": {
+                "end": {
+                  "character": 60,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 16,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 7
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 8
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "3",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 9
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "4",
+                  "range": {
+                    "end": {
+                      "character": 15,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 10
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "5",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "6",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 12
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 12
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "7",
+                  "range": {
+                    "end": {
+                      "character": 57,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 57,
+                      "line": 13
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 13
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "8",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 14
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "9",
+                  "range": {
+                    "end": {
+                      "character": 14,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 15
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "paths",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "pull_request",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 12,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 18
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "branches",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 17
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 20
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 20
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 20
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 16,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 21
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 16,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 21
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 22
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 22
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "3",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 23
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 23
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "4",
+                  "range": {
+                    "end": {
+                      "character": 15,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 24
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "5",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 25
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "6",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 26
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "7",
+                  "range": {
+                    "end": {
+                      "character": 57,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 27
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 57,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 27
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "8",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 28
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "9",
+                  "range": {
+                    "end": {
+                      "character": 14,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 29
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 29
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "paths",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 30
+                },
+                "start": {
+                  "character": 4,
+                  "line": 19
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 19
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "push",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 30
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 16
+            },
+            "start": {
+              "character": 2,
+              "line": 16
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "on",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 30
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "${{ github.workflow }}-${{ github.head_ref || github.run_id }}",
+          "kind": 15,
+          "name": "group",
+          "range": {
+            "end": {
+              "character": 71,
+              "line": 32
+            },
+            "start": {
+              "character": 2,
+              "line": 32
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 32
+            },
+            "start": {
+              "character": 2,
+              "line": 32
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "cancel-in-progress",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 33
+            },
+            "start": {
+              "character": 2,
+              "line": 33
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 20,
+              "line": 33
+            },
+            "start": {
+              "character": 2,
+              "line": 33
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "concurrency",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 34
+        },
+        "start": {
+          "character": 0,
+          "line": 31
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 31
+        },
+        "start": {
+          "character": 0,
+          "line": 31
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "3.15",
+          "kind": 15,
+          "name": "PYTHON_VERSION",
+          "range": {
+            "end": {
+              "character": 24,
+              "line": 36
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 36
+            },
+            "start": {
+              "character": 2,
+              "line": 36
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "keep_retrying",
+          "kind": 15,
+          "name": "FLAKY_TESTS",
+          "range": {
+            "end": {
+              "character": 28,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 37
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 37
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "19",
+          "kind": 15,
+          "name": "CLANG_VERSION",
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 38
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 38
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19",
+          "kind": 15,
+          "name": "CC",
+          "range": {
+            "end": {
+              "character": 97,
+              "line": 39
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 4,
+              "line": 39
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19",
+          "kind": 15,
+          "name": "CXX",
+          "range": {
+            "end": {
+              "character": 100,
+              "line": 40
+            },
+            "start": {
+              "character": 2,
+              "line": 40
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 40
+            },
+            "start": {
+              "character": 2,
+              "line": 40
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "${{ github.base_ref == 'main' || github.ref_name == 'main' }}",
+          "kind": 15,
+          "name": "SCCACHE_GHA_ENABLED",
+          "range": {
+            "end": {
+              "character": 84,
+              "line": 41
+            },
+            "start": {
+              "character": 2,
+              "line": 41
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 41
+            },
+            "start": {
+              "character": 2,
+              "line": 41
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "0",
+          "kind": 15,
+          "name": "SCCACHE_IDLE_TIMEOUT",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 42
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 22,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 42
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}",
+          "kind": 15,
+          "name": "CARGO_BUILD_RUSTC_WRAPPER",
+          "range": {
+            "end": {
+              "character": 111,
+              "line": 43
+            },
+            "start": {
+              "character": 2,
+              "line": 43
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 27,
+              "line": 43
+            },
+            "start": {
+              "character": 2,
+              "line": 43
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "env",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 44
+        },
+        "start": {
+          "character": 0,
+          "line": 35
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 35
+        },
+        "start": {
+          "character": 0,
+          "line": 35
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "read",
+          "kind": 15,
+          "name": "contents",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 46
+            },
+            "start": {
+              "character": 2,
+              "line": 46
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 46
+            },
+            "start": {
+              "character": 2,
+              "line": 46
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "permissions",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 47
+        },
+        "start": {
+          "character": 0,
+          "line": 45
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 45
+        },
+        "start": {
+          "character": 0,
+          "line": 45
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "github.event.pull_request.draft == false",
+              "kind": 15,
+              "name": "if",
+              "range": {
+                "end": {
+                  "character": 48,
+                  "line": 50
+                },
+                "start": {
+                  "character": 4,
+                  "line": 50
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 50
+                },
+                "start": {
+                  "character": 4,
+                  "line": 50
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "ubuntu-24.04",
+              "kind": 15,
+              "name": "runs-on",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 51
+                },
+                "start": {
+                  "character": 4,
+                  "line": 51
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 51
+                },
+                "start": {
+                  "character": 4,
+                  "line": 51
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 71,
+                          "line": 53
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 53
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 53
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 53
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "false",
+                          "kind": 17,
+                          "name": "persist-credentials",
+                          "range": {
+                            "end": {
+                              "character": 36,
+                              "line": 55
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 55
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 29,
+                              "line": 55
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 55
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 56
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 54
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 54
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 54
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 56
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 53
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 56
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 53
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Install Clang ${{ env.CLANG_VERSION }}",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 52,
+                          "line": 56
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 56
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 56
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 56
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "$/.github/actions/install-clang",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 45,
+                          "line": 57
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 57
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 57
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 57
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "${{ env.CLANG_VERSION }}",
+                          "kind": 15,
+                          "name": "clang-version",
+                          "range": {
+                            "end": {
+                              "character": 49,
+                              "line": 59
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 59
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 23,
+                              "line": 59
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 59
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 60
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 58
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 58
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 58
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 60
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 56
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 60
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 56
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Set up Python ${{ env.PYTHON_VERSION }}",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 53,
+                          "line": 60
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 60
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 60
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 60
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 75,
+                          "line": 61
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 61
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 61
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 61
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "${{ env.PYTHON_VERSION }}",
+                          "kind": 15,
+                          "name": "python-version",
+                          "range": {
+                            "end": {
+                              "character": 51,
+                              "line": 63
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 63
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 24,
+                              "line": 63
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 63
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "true",
+                          "kind": 17,
+                          "name": "allow-prereleases",
+                          "range": {
+                            "end": {
+                              "character": 33,
+                              "line": 64
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 64
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 27,
+                              "line": 64
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 64
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 62
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 62
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 62
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "2",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 65
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 60
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 65
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 60
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Set up sccache",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 28,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 65
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 65
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 65
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "github.base_ref == 'main' || github.ref_name == 'main'",
+                      "kind": 15,
+                      "name": "if",
+                      "range": {
+                        "end": {
+                          "character": 66,
+                          "line": 66
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 66
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 66
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 66
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 85,
+                          "line": 67
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 67
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 67
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 67
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "v0.19.0",
+                          "kind": 15,
+                          "name": "version",
+                          "range": {
+                            "end": {
+                              "character": 26,
+                              "line": 69
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 69
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 17,
+                              "line": 69
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 69
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 70
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 68
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 68
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 68
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "3",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 70
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 65
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 70
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 65
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Install gcovr",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 27,
+                          "line": 70
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 70
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 70
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 70
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "pip install gcovr==7.2",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 35,
+                          "line": 71
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 71
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 71
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 71
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "4",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 72
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 70
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 72
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 70
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Configure",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 23,
+                          "line": 72
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 72
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 72
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 72
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "./configure --verbose --error-on-warn --coverage --without-intl",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 76,
+                          "line": 73
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 73
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 73
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 73
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "5",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 74
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 72
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 74
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 72
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Build and test",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 28,
+                          "line": 76
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 76
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 76
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 76
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "NODE_V8_COVERAGE=coverage/tmp make test-cov -j4 V=1 TEST_CI_ARGS=\"-p dots  --measure-flakiness 9\" || exit 0",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 120,
+                          "line": 77
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 77
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 77
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 77
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "6",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 78
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 76
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 78
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 76
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Report JS",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 23,
+                          "line": 78
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 78
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 78
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 78
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "npx c8 report --check-coverage",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 43,
+                          "line": 79
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 79
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 79
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 79
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "--max-old-space-size=8192",
+                          "kind": 15,
+                          "name": "NODE_OPTIONS",
+                          "range": {
+                            "end": {
+                              "character": 49,
+                              "line": 81
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 81
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 22,
+                              "line": 81
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 81
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "env",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 82
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 80
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 80
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 80
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "7",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 82
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 78
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 82
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 78
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Report C++",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 24,
+                          "line": 82
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 82
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 82
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 82
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "gcovr --object-directory=out -v --filter src --xml -o ./coverage/coverage-cxx.xml --root=./ --gcov-executable=\"llvm-cov-18 gcov\"",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 141,
+                          "line": 83
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 83
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 83
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 83
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "8",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 84
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 82
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 84
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 82
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Clean tmp",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 23,
+                          "line": 85
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 85
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 85
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 85
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "rm -rf coverage/tmp && rm -rf out",
+                      "kind": 15,
+                      "name": "run",
+                      "range": {
+                        "end": {
+                          "character": 46,
+                          "line": 86
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 86
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 11,
+                          "line": 86
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 86
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "9",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 87
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 85
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 87
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 85
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Upload",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 20,
+                          "line": 87
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 87
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 87
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 87
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 77,
+                          "line": 88
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 88
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 88
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 88
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "./coverage",
+                          "kind": 15,
+                          "name": "directory",
+                          "range": {
+                            "end": {
+                              "character": 31,
+                              "line": 90
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 90
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 19,
+                              "line": 90
+                            },
+                            "start": {
+                              "character": 10,
+                              "line": 90
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 91
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 89
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 89
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 89
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "10",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 91
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 87
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 91
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 87
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 91
+                },
+                "start": {
+                  "character": 4,
+                  "line": 52
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 52
+                },
+                "start": {
+                  "character": 4,
+                  "line": 52
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "coverage-linux-without-intl",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 91
+            },
+            "start": {
+              "character": 2,
+              "line": 49
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 29,
+              "line": 49
+            },
+            "start": {
+              "character": 2,
+              "line": 49
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "jobs",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 91
+        },
+        "start": {
+          "character": 0,
+          "line": 48
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 48
+        },
+        "start": {
+          "character": 0,
+          "line": 48
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "Coverage Linux (without intl)",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 2,
+            "name": "pull_request",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 16
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 14,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "push",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 30
+              },
+              "start": {
+                "character": 2,
+                "line": 16
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 16
+              },
+              "start": {
+                "character": 2,
+                "line": 16
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "on",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 2,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "${{ github.workflow }}-${{ github.head_ref || github.run_id }}",
+            "kind": 15,
+            "name": "group",
+            "range": {
+              "end": {
+                "character": 71,
+                "line": 32
+              },
+              "start": {
+                "character": 2,
+                "line": 32
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 32
+              },
+              "start": {
+                "character": 2,
+                "line": 32
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "true",
+            "kind": 17,
+            "name": "cancel-in-progress",
+            "range": {
+              "end": {
+                "character": 26,
+                "line": 33
+              },
+              "start": {
+                "character": 2,
+                "line": 33
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 20,
+                "line": 33
+              },
+              "start": {
+                "character": 2,
+                "line": 33
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "concurrency",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 34
+          },
+          "start": {
+            "character": 0,
+            "line": 31
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 31
+          },
+          "start": {
+            "character": 0,
+            "line": 31
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "env",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 44
+          },
+          "start": {
+            "character": 0,
+            "line": 35
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 3,
+            "line": 35
+          },
+          "start": {
+            "character": 0,
+            "line": 35
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "permissions",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 47
+          },
+          "start": {
+            "character": 0,
+            "line": 45
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 45
+          },
+          "start": {
+            "character": 0,
+            "line": 45
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "jobs",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 91
+          },
+          "start": {
+            "character": 0,
+            "line": 48
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 48
+          },
+          "start": {
+            "character": 0,
+            "line": 48
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

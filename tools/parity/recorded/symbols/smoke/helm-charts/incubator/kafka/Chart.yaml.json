@@ -1,0 +1,889 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "appVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "keywords"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "home"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "sources"
+    },
+    {
+      "containerName": "",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "deprecated"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml"
+      },
+      "name": "icon"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "DEPRECATED Apache Kafka is publish-subscribe messaging rethought as a distributed commit log.",
+      "kind": 15,
+      "name": "description",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "kafka",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "0.21.5",
+      "kind": 15,
+      "name": "version",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "5.0.1",
+      "kind": 15,
+      "name": "appVersion",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 11,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "keywords",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "https://kafka.apache.org/",
+      "kind": 15,
+      "name": "home",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 70,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 70,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 44,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 44,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 50,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 50,
+              "line": 14
+            },
+            "start": {
+              "character": 2,
+              "line": 14
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "3",
+          "range": {
+            "end": {
+              "character": 33,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 15
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 33,
+              "line": 15
+            },
+            "start": {
+              "character": 2,
+              "line": 15
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "sources",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 11
+        },
+        "start": {
+          "character": 0,
+          "line": 11
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "true",
+      "kind": 17,
+      "name": "deprecated",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "https://kafka.apache.org/images/logo.png",
+      "kind": 15,
+      "name": "icon",
+      "range": {
+        "end": {
+          "character": 46,
+          "line": 17
+        },
+        "start": {
+          "character": 0,
+          "line": 17
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 17
+        },
+        "start": {
+          "character": 0,
+          "line": 17
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "v1",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "DEPRECATED Apache Kafka is publish-subscribe messaging rethought as a distributed commit log.",
+        "kind": 15,
+        "name": "description",
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "kafka",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "0.21.5",
+        "kind": 15,
+        "name": "version",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "5.0.1",
+        "kind": 15,
+        "name": "appVersion",
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "keywords",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 6
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "https://kafka.apache.org/",
+        "kind": 15,
+        "name": "home",
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 18,
+        "name": "sources",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 11
+          },
+          "start": {
+            "character": 0,
+            "line": 11
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "true",
+        "kind": 17,
+        "name": "deprecated",
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 16
+          },
+          "start": {
+            "character": 0,
+            "line": 16
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "https://kafka.apache.org/images/logo.png",
+        "kind": 15,
+        "name": "icon",
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 17
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 17
+          },
+          "start": {
+            "character": 0,
+            "line": 17
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

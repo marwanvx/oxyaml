@@ -1,0 +1,1039 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "on"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "jobs"
+    },
+    {
+      "containerName": "jobs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 2,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "build"
+    },
+    {
+      "containerName": "jobs.build",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "runs-on"
+    },
+    {
+      "containerName": "jobs.build",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "steps"
+    },
+    {
+      "containerName": "jobs.build.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 31,
+            "line": 11
+          },
+          "start": {
+            "character": 6,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.build.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 13
+          },
+          "start": {
+            "character": 6,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "jobs.build.steps",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "jobs.build.steps",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "with"
+    },
+    {
+      "containerName": "jobs.build.steps.with",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 25
+          },
+          "start": {
+            "character": 8,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+      },
+      "name": "targets"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 18,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 24,
+              "line": 2
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "on"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 26
+            },
+            "start": {
+              "character": 0,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "jobs"
+      },
+      {
+        "containerName": "jobs",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 26
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "build"
+      },
+      {
+        "containerName": "jobs.build",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "runs-on"
+      },
+      {
+        "containerName": "jobs.build",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 26
+            },
+            "start": {
+              "character": 4,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "steps"
+      },
+      {
+        "containerName": "jobs.build.steps",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 31,
+              "line": 11
+            },
+            "start": {
+              "character": 6,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "uses"
+      },
+      {
+        "containerName": "jobs.build.steps",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 33,
+              "line": 13
+            },
+            "start": {
+              "character": 6,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "jobs.build.steps",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 46,
+              "line": 15
+            },
+            "start": {
+              "character": 6,
+              "line": 15
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "uses"
+      },
+      {
+        "containerName": "jobs.build.steps",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 26
+            },
+            "start": {
+              "character": 6,
+              "line": 16
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml"
+        },
+        "name": "with"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "Ansible Lint",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 2
+            },
+            "start": {
+              "character": 5,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 2
+            },
+            "start": {
+              "character": 5,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 23,
+              "line": 2
+            },
+            "start": {
+              "character": 11,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 23,
+              "line": 2
+            },
+            "start": {
+              "character": 11,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "on",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "ubuntu-latest",
+              "kind": 15,
+              "name": "runs-on",
+              "range": {
+                "end": {
+                  "character": 26,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "actions/checkout@v2",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 31,
+                          "line": 11
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 11
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 11
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 11
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "Lint Ansible Playbook",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 33,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 13
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 13
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "ansible/ansible-lint-action@master",
+                      "kind": 15,
+                      "name": "uses",
+                      "range": {
+                        "end": {
+                          "character": 46,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 15
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 15
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 15
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "wordpress-nginx/site.yml",
+                          "kind": 15,
+                          "name": "targets",
+                          "range": {
+                            "end": {
+                              "character": 41,
+                              "line": 25
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 25
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 15,
+                              "line": 25
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 25
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "with",
+                      "range": {
+                        "end": {
+                          "character": 0,
+                          "line": 26
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 16
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 16
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 16
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 0,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 13
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "steps",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 26
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "build",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 26
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "jobs",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 26
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "Ansible Lint",
+        "kind": 15,
+        "name": "name",
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 15,
+            "name": "0",
+            "range": {
+              "end": {
+                "character": 9,
+                "line": 2
+              },
+              "start": {
+                "character": 5,
+                "line": 2
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 2
+              },
+              "start": {
+                "character": 5,
+                "line": 2
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 15,
+            "name": "1",
+            "range": {
+              "end": {
+                "character": 23,
+                "line": 2
+              },
+              "start": {
+                "character": 11,
+                "line": 2
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 23,
+                "line": 2
+              },
+              "start": {
+                "character": 11,
+                "line": 2
+              }
+            }
+          }
+        ],
+        "kind": 18,
+        "name": "on",
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 2,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "ubuntu-latest",
+                "kind": 15,
+                "name": "runs-on",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 11,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              },
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "0",
+                    "range": {
+                      "end": {
+                        "character": 0,
+                        "line": 12
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 11
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 0,
+                        "line": 12
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 11
+                      }
+                    }
+                  },
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "1",
+                    "range": {
+                      "end": {
+                        "character": 0,
+                        "line": 26
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 13
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 0,
+                        "line": 26
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 13
+                      }
+                    }
+                  }
+                ],
+                "kind": 18,
+                "name": "steps",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 9,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "build",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 26
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 2,
+                "line": 5
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "jobs",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

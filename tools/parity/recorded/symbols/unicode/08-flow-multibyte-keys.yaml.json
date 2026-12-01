@@ -1,0 +1,774 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "map"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "seq"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "inline"
+    },
+    {
+      "containerName": "map",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 0
+          },
+          "start": {
+            "character": 6,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "名前"
+    },
+    {
+      "containerName": "map",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 0
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "🔑"
+    },
+    {
+      "containerName": "map",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 38,
+            "line": 0
+          },
+          "start": {
+            "character": 22,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "ключ"
+    },
+    {
+      "containerName": "inline",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 2
+          },
+          "start": {
+            "character": 9,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "a"
+    },
+    {
+      "containerName": "inline.a",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 2
+          },
+          "start": {
+            "character": 18,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/unicode/08-flow-multibyte-keys.yaml"
+      },
+      "name": "🔥"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "太郎",
+          "kind": 15,
+          "name": "名前",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 0
+            },
+            "start": {
+              "character": 6,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 0
+            },
+            "start": {
+              "character": 6,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "🌍",
+          "kind": 15,
+          "name": "🔑",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 0
+            },
+            "start": {
+              "character": 14,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 0
+            },
+            "start": {
+              "character": 14,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "значение",
+          "kind": 15,
+          "name": "ключ",
+          "range": {
+            "end": {
+              "character": 38,
+              "line": 0
+            },
+            "start": {
+              "character": 22,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 28,
+              "line": 0
+            },
+            "start": {
+              "character": 22,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "map",
+      "range": {
+        "end": {
+          "character": 39,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 8,
+              "line": 1
+            },
+            "start": {
+              "character": 6,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 1
+            },
+            "start": {
+              "character": 6,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 1
+            },
+            "start": {
+              "character": 10,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 1
+            },
+            "start": {
+              "character": 10,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 1
+            },
+            "start": {
+              "character": 14,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 1
+            },
+            "start": {
+              "character": 14,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "3",
+          "range": {
+            "end": {
+              "character": 28,
+              "line": 1
+            },
+            "start": {
+              "character": 21,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 28,
+              "line": 1
+            },
+            "start": {
+              "character": 21,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "seq",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 2
+                },
+                "start": {
+                  "character": 13,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 2
+                },
+                "start": {
+                  "character": 13,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "1",
+                  "kind": 16,
+                  "name": "🔥",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 2
+                    },
+                    "start": {
+                      "character": 18,
+                      "line": 2
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 2
+                    },
+                    "start": {
+                      "character": 18,
+                      "line": 2
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "1",
+              "range": {
+                "end": {
+                  "character": 24,
+                  "line": 2
+                },
+                "start": {
+                  "character": 17,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 24,
+                  "line": 2
+                },
+                "start": {
+                  "character": 17,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "a",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 2
+            },
+            "start": {
+              "character": 9,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 2
+            },
+            "start": {
+              "character": 9,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "inline",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "太郎",
+            "kind": 15,
+            "name": "名前",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 0
+              },
+              "start": {
+                "character": 6,
+                "line": 0
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 0
+              },
+              "start": {
+                "character": 6,
+                "line": 0
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "🌍",
+            "kind": 15,
+            "name": "🔑",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 0
+              },
+              "start": {
+                "character": 14,
+                "line": 0
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 16,
+                "line": 0
+              },
+              "start": {
+                "character": 14,
+                "line": 0
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "значение",
+            "kind": 15,
+            "name": "ключ",
+            "range": {
+              "end": {
+                "character": 38,
+                "line": 0
+              },
+              "start": {
+                "character": 22,
+                "line": 0
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 28,
+                "line": 0
+              },
+              "start": {
+                "character": 22,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "map",
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 3,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "kind": 15,
+            "name": "0",
+            "range": {
+              "end": {
+                "character": 8,
+                "line": 1
+              },
+              "start": {
+                "character": 6,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 1
+              },
+              "start": {
+                "character": 6,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 15,
+            "name": "1",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 1
+              },
+              "start": {
+                "character": 10,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 12,
+                "line": 1
+              },
+              "start": {
+                "character": 10,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 15,
+            "name": "2",
+            "range": {
+              "end": {
+                "character": 19,
+                "line": 1
+              },
+              "start": {
+                "character": 14,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 19,
+                "line": 1
+              },
+              "start": {
+                "character": 14,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 15,
+            "name": "3",
+            "range": {
+              "end": {
+                "character": 28,
+                "line": 1
+              },
+              "start": {
+                "character": 21,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 28,
+                "line": 1
+              },
+              "start": {
+                "character": 21,
+                "line": 1
+              }
+            }
+          }
+        ],
+        "kind": 18,
+        "name": "seq",
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 3,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [],
+        "kind": 2,
+        "name": "inline",
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 6,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

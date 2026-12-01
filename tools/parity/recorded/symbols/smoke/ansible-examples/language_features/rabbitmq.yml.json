@@ -1,0 +1,2224 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "hosts"
+    },
+    {
+      "containerName": "",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "become"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "become_method"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "vars"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 38
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "tasks"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 42
+          },
+          "start": {
+            "character": 2,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "handlers"
+    },
+    {
+      "containerName": "vars",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "rabbitmq_version"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 56,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 55,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "apt"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 46,
+            "line": 11
+          },
+          "start": {
+            "character": 4,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 89,
+            "line": 12
+          },
+          "start": {
+            "character": 4,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "apt_repository"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 14
+          },
+          "start": {
+            "character": 4,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 87,
+            "line": 15
+          },
+          "start": {
+            "character": 4,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "apt_key"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 17
+          },
+          "start": {
+            "character": 4,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 57,
+            "line": 18
+          },
+          "start": {
+            "character": 4,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "apt"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 21
+          },
+          "start": {
+            "character": 4,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "with_items"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 22
+          },
+          "start": {
+            "character": 4,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 97,
+            "line": 23
+          },
+          "start": {
+            "character": 4,
+            "line": 23
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "rabbitmq_plugin"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 26
+          },
+          "start": {
+            "character": 4,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "notify"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 27
+          },
+          "start": {
+            "character": 4,
+            "line": 27
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 172,
+            "line": 28
+          },
+          "start": {
+            "character": 4,
+            "line": 28
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "rabbitmq_user"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 32
+          },
+          "start": {
+            "character": 4,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "with_items"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 35,
+            "line": 33
+          },
+          "start": {
+            "character": 4,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 42,
+            "line": 34
+          },
+          "start": {
+            "character": 4,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "rabbitmq_user"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 36
+          },
+          "start": {
+            "character": 4,
+            "line": 36
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "tasks",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 44,
+            "line": 37
+          },
+          "start": {
+            "character": 4,
+            "line": 37
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "rabbitmq_vhost"
+    },
+    {
+      "containerName": "handlers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 40
+          },
+          "start": {
+            "character": 4,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "handlers",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 49,
+            "line": 41
+          },
+          "start": {
+            "character": 4,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "service"
+    },
+    {
+      "containerName": "tasks.with_items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 30
+          },
+          "start": {
+            "character": 8,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "username"
+    },
+    {
+      "containerName": "tasks.with_items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 30
+          },
+          "start": {
+            "character": 25,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "password"
+    },
+    {
+      "containerName": "tasks.with_items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 31
+          },
+          "start": {
+            "character": 8,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "username"
+    },
+    {
+      "containerName": "tasks.with_items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 43,
+            "line": 31
+          },
+          "start": {
+            "character": 25,
+            "line": 31
+          }
+        },
+        "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+      },
+      "name": "password"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "hosts"
+      },
+      {
+        "containerName": "",
+        "kind": 17,
+        "location": {
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "become"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "become_method"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "vars"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "tasks"
+      },
+      {
+        "containerName": "",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "handlers"
+      },
+      {
+        "containerName": "vars",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "rabbitmq_version"
+      },
+      {
+        "containerName": "tasks",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 56,
+              "line": 8
+            },
+            "start": {
+              "character": 4,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "tasks",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 55,
+              "line": 9
+            },
+            "start": {
+              "character": 4,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "apt"
+      },
+      {
+        "containerName": "tasks",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 46,
+              "line": 11
+            },
+            "start": {
+              "character": 4,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml"
+        },
+        "name": "name"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "rabbitmq",
+          "kind": 15,
+          "name": "hosts",
+          "range": {
+            "end": {
+              "character": 17,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "become",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "sudo",
+          "kind": 15,
+          "name": "become_method",
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "3.0.2-1",
+              "kind": 15,
+              "name": "rabbitmq_version",
+              "range": {
+                "end": {
+                  "character": 29,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 20,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "vars",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "ensure python-software-properties is installed",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 56,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 8
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "pkg=python-software-properties state=installed",
+                  "kind": 15,
+                  "name": "apt",
+                  "range": {
+                    "end": {
+                      "character": 55,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 7,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 9
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "add rabbitmq official apt repository",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 46,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "repo='deb http://www.rabbitmq.com/debian/ testing main' state=present",
+                  "kind": 15,
+                  "name": "apt_repository",
+                  "range": {
+                    "end": {
+                      "character": 89,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 12
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 12
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "1",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 13
+                },
+                "start": {
+                  "character": 4,
+                  "line": 11
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "add trusted key",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "url=https://www.rabbitmq.com/rabbitmq-signing-key-public.asc state=present",
+                  "kind": 15,
+                  "name": "apt_key",
+                  "range": {
+                    "end": {
+                      "character": 87,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 15
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "2",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 16
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "install package",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 25,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 17
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 17
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "name={{ item }} update_cache=yes state=installed",
+                  "kind": 15,
+                  "name": "apt",
+                  "range": {
+                    "end": {
+                      "character": 57,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 7,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 18
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 23,
+                          "line": 20
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 20
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 23,
+                          "line": 20
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 20
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "with_items",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 19
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 19
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "3",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 21
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 21
+                },
+                "start": {
+                  "character": 4,
+                  "line": 17
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "enable rabbitmq plugins",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 33,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 22
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 22
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "names=rabbitmq_management,rabbitmq_tracing,rabbitmq_federation state=enabled",
+                  "kind": 15,
+                  "name": "rabbitmq_plugin",
+                  "range": {
+                    "end": {
+                      "character": 97,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 23
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 19,
+                      "line": 23
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 23
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 22,
+                          "line": 25
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 25
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 22,
+                          "line": 25
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 25
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "notify",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 24
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 24
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 24
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "4",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 26
+                },
+                "start": {
+                  "character": 4,
+                  "line": 22
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 26
+                },
+                "start": {
+                  "character": 4,
+                  "line": 22
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "add users",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 27
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 27
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 27
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "user={{item.username}} password={{item.password}} tags=administrator,{{item.username}} vhost=/ configure_priv=.* write_priv=.* read_priv=.* state=present",
+                  "kind": 15,
+                  "name": "rabbitmq_user",
+                  "range": {
+                    "end": {
+                      "character": 172,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 28
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 28
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 28
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "user1",
+                          "kind": 15,
+                          "name": "username",
+                          "range": {
+                            "end": {
+                              "character": 23,
+                              "line": 30
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 30
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 16,
+                              "line": 30
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 30
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "changeme",
+                          "kind": 15,
+                          "name": "password",
+                          "range": {
+                            "end": {
+                              "character": 43,
+                              "line": 30
+                            },
+                            "start": {
+                              "character": 25,
+                              "line": 30
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 33,
+                              "line": 30
+                            },
+                            "start": {
+                              "character": 25,
+                              "line": 30
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 45,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 30
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 45,
+                          "line": 30
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 30
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "user2",
+                          "kind": 15,
+                          "name": "username",
+                          "range": {
+                            "end": {
+                              "character": 23,
+                              "line": 31
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 31
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 16,
+                              "line": 31
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 31
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "changeme",
+                          "kind": 15,
+                          "name": "password",
+                          "range": {
+                            "end": {
+                              "character": 43,
+                              "line": 31
+                            },
+                            "start": {
+                              "character": 25,
+                              "line": 31
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 33,
+                              "line": 31
+                            },
+                            "start": {
+                              "character": 25,
+                              "line": 31
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "1",
+                      "range": {
+                        "end": {
+                          "character": 45,
+                          "line": 31
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 31
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 45,
+                          "line": 31
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 31
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "with_items",
+                  "range": {
+                    "end": {
+                      "character": 0,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 29
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 29
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 29
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "5",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 32
+                },
+                "start": {
+                  "character": 4,
+                  "line": 27
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 32
+                },
+                "start": {
+                  "character": 4,
+                  "line": 27
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "remove default guest user",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 35,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 33
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 33
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "user=guest state=absent",
+                  "kind": 15,
+                  "name": "rabbitmq_user",
+                  "range": {
+                    "end": {
+                      "character": 42,
+                      "line": 34
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 34
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 34
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 34
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "6",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 35
+                },
+                "start": {
+                  "character": 4,
+                  "line": 33
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 35
+                },
+                "start": {
+                  "character": 4,
+                  "line": 33
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "ensure vhost /test is present",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 39,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 36
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 36
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 36
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "name=/test state=present",
+                  "kind": 15,
+                  "name": "rabbitmq_vhost",
+                  "range": {
+                    "end": {
+                      "character": 44,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 37
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 18,
+                      "line": 37
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 37
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "7",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 36
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 38
+                },
+                "start": {
+                  "character": 4,
+                  "line": 36
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "tasks",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 38
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "restart rabbitmq",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 26,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 40
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 40
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 40
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "name=rabbitmq-server state=restarted",
+                  "kind": 15,
+                  "name": "service",
+                  "range": {
+                    "end": {
+                      "character": 49,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 41
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 41
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 41
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 42
+                },
+                "start": {
+                  "character": 4,
+                  "line": 40
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 0,
+                  "line": 42
+                },
+                "start": {
+                  "character": 4,
+                  "line": 40
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "handlers",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 42
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 39
+            },
+            "start": {
+              "character": 2,
+              "line": 39
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 42
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 42
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "rabbitmq",
+            "kind": 15,
+            "name": "hosts",
+            "range": {
+              "end": {
+                "character": 17,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "true",
+            "kind": 17,
+            "name": "become",
+            "range": {
+              "end": {
+                "character": 14,
+                "line": 2
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 2
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "sudo",
+            "kind": 15,
+            "name": "become_method",
+            "range": {
+              "end": {
+                "character": 21,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 15,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "3.0.2-1",
+                "kind": 15,
+                "name": "rabbitmq_version",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 20,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "vars",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "kind": 2,
+                "name": "0",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              },
+              {
+                "children": [],
+                "kind": 2,
+                "name": "1",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ],
+            "kind": 18,
+            "name": "tasks",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 38
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "handlers",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 42
+              },
+              "start": {
+                "character": 2,
+                "line": 39
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 39
+              },
+              "start": {
+                "character": 2,
+                "line": 39
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "0",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 42
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 0,
+            "line": 42
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}
