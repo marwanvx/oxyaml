@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'oxyaml: this chat was just compacted. Per the /oxyaml skill \"Chat boundaries\": finish or cleanly stop the current task, tick it, update STATUS.md (next action, numbers, token use), commit and push, then end with: Next: open a new chat and type /oxyaml.'"
+          }
+        ]
+      }
+    ]
+  }
+}

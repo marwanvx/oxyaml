@@ -29,6 +29,8 @@ In every other file, `openspec` means the OpenSpec command above.
   `openspec-apply-change` skill; tick a task only when its verification command passed.
 - M2–M5 `design.md` and `tasks.md` are drafts. At milestone start, re-plan them against the
   archived specs in `openspec/specs/` and the M0 parser decision, then remove the draft line.
+- One chat per milestone: after every task, tick it, update STATUS.md "Next action", commit and push. When a
+  milestone closes or the chat gets compacted, save and stop; the next chat starts with `/oxyaml`.
 - Archive as `openspec/config.yaml` (`archive` guidance) says, so `openspec/specs/` always describes what is built.
 
 ## Agents and cost
