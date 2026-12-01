@@ -1,0 +1,22 @@
+[package]
+name = "oxyaml-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+oxyaml_syntax = { path = "../crates/oxyaml_syntax" }
+
+# Not part of the root workspace (the root Cargo.toml excludes `fuzz`).
+[workspace]
+
+[[bin]]
+name = "fuzz_parse"
+path = "fuzz_targets/fuzz_parse.rs"
+test = false
+doc = false
+bench = false

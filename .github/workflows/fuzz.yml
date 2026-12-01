@@ -1,0 +1,58 @@
+name: Fuzz
+# Scheduled fuzzing of the syntax core (docs/ARCHITECTURE.md, fuzz/): `fuzz_parse` feeds arbitrary bytes through
+# parse -> compose -> AST. Needs nightly (libFuzzer sanitizer flags). A crash fails the job and uploads the input.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Fuzzing time in seconds
+        default: "1200"
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  fuzz_parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The stable toolchain pinned in rust-toolchain.toml builds xtask (corpus fetch); the fuzz build uses nightly.
+      - run: rustup toolchain install
+      - run: rustup toolchain install nightly --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            fuzz
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tools/corpus/data
+          key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
+      - run: cargo xtask corpus
+      - id: cargo-fuzz
+        run: echo "version=$(cargo search cargo-fuzz --limit 1 | awk -F'"' 'NR==1 {print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cargo-fuzz-cache
+        with:
+          path: ~/.cargo/bin/cargo-fuzz
+          key: cargo-fuzz-${{ steps.cargo-fuzz.outputs.version }}
+      - if: steps.cargo-fuzz-cache.outputs.cache-hit != 'true'
+        run: cargo install cargo-fuzz --locked
+      # The evolved corpus is kept between runs, so each night continues where the last one stopped.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fuzz/corpus/fuzz_parse
+          key: fuzz-corpus-${{ github.run_id }}
+          restore-keys: fuzz-corpus-
+      - run: fuzz/seed.sh
+      - run: >-
+          cargo +nightly fuzz run fuzz_parse --
+          -max_total_time=${{ inputs.seconds || '1200' }} -dict=fuzz/yaml.dict -timeout=10 -rss_limit_mb=2048
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-parse-crashes
+          path: fuzz/artifacts/fuzz_parse

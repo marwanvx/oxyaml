@@ -94,4 +94,4 @@ jobs:
           # A new branch or a first push has no usable "before" commit: compare with the parent.
           git cat-file -e "$base^{commit}" 2>/dev/null || base=HEAD~1
           tools/bench/compare.sh "$base"
-  # M1 adds a scheduled fuzz job.
+  # The scheduled fuzz job is in fuzz.yml.

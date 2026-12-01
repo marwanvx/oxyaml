@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.5 fuzz (agent running), then 1.7 flat CST layout, 1.8/2.4/3.5 refactor checks, 4.1 status.
+Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.7 parse speed — resume from branch `wip/m1-1.7-parse-perf` (unfinished, does not build) or restart it; then 1.8/2.4/3.5 refactor checks (add a parse cache per document version), 4.1 status.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
@@ -32,7 +32,13 @@ Chosen: a Rust port of eemeli/yaml 2.8.3 (the oracle's parser); table and reason
 
 The parse budget is 20 ms (docs/PLAN.md); M1 moves the CST to a flat arena layout to meet it.
 
+## Fuzzing (M1 1.5)
+`fuzz/seed.sh && RUSTC_BOOTSTRAP=1 cargo fuzz run fuzz_parse -- -max_total_time=3600 -dict=fuzz/yaml.dict -timeout=10 -rss_limit_mb=2048`
+(2026-12-01): 1 hour, 266,579 execs (74/s), 0 crashes, corpus 137 seeds → 3,509 units. Run on stable with RUSTC_BOOTSTRAP (nightly install failed: disk full); the scheduled CI job (fuzz.yml, nightly) has not run yet. Slow alias-heavy inputs (4–6 ms for <1 KB) still to examine.
+
 ## Parity
+M1 (2026-12-01, `node tools/parity/run.mjs --set all|full --replay -- target/debug/oxyaml --stdio`): syntax-diagnostics 754/754 (all), 2,860/2,860 (full); symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 95.6% / 88.0% (the rest is M2 schema work).
+
 Command: `cargo build && node tools/parity/run.mjs --set all --replay --check -- target/debug/oxyaml --stdio`
 (set all = smoke 100 + broken 30 + unicode 10 files; recordings of yls 2.0.0 in `tools/parity/recorded/`).
 
