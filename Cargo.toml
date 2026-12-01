@@ -18,15 +18,17 @@ repository = "https://github.com/marwanvx/oxyaml"
 [workspace.dependencies]
 anyhow = "1"
 crossbeam-channel = "0.5"
-gen-lsp-types = "0.11"
+gen-lsp-types = { version = "0.11", features = ["url"] }
 insta = { version = "1.49", features = ["json"] }
 lsp-server = "0.10"
 serde = { version = "1", features = ["derive"] }
 # preserve_order: object keys keep the client's order, which `yaml.schemas` priority depends on.
 serde_json = { version = "1", features = ["preserve_order"] }
+text-size = "1.1"
 thiserror = "2"
 
 # Internal crates
+oxyaml_syntax = { path = "crates/oxyaml_syntax" }
 oxyaml_server = { path = "crates/oxyaml_server" }
 oxyaml_settings = { path = "crates/oxyaml_settings" }
 

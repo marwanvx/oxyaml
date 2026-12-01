@@ -46,10 +46,9 @@ impl CancelToken {
 
 /// A counter whose advance cancels every token issued before it (one per document in 5.4).
 #[derive(Debug, Clone, Default)]
-#[allow(dead_code, reason = "first used by document sync (task 5.4)")]
 pub struct Generation(Arc<AtomicU64>);
 
-#[allow(dead_code, reason = "first used by document sync (task 5.4)")]
+#[allow(dead_code, reason = "`token` is first used when M1 starts diagnostics")]
 impl Generation {
     /// Cancels every token issued so far.
     pub fn advance(&self) {

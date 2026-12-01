@@ -8,6 +8,7 @@ use lsp_server::Message;
 use oxyaml_settings::Settings;
 
 use crate::capabilities::PositionEncoding;
+use crate::documents::Documents;
 use crate::outgoing::Outgoing;
 
 /// The client capabilities the server's own behaviour depends on.
@@ -50,6 +51,8 @@ pub(crate) struct Session {
     pub(crate) settings: Arc<Settings>,
     /// Requests the server sent to the client and has not seen answered.
     pub(crate) outgoing: Outgoing,
+    /// The open documents.
+    pub(crate) documents: Documents,
 }
 
 impl Session {
@@ -63,6 +66,7 @@ impl Session {
             client,
             settings: Arc::new(Settings::default()),
             outgoing: Outgoing::new(sender),
+            documents: Documents::default(),
         }
     }
 
@@ -72,6 +76,7 @@ impl Session {
         Snapshot {
             position_encoding: self.position_encoding,
             settings: Arc::clone(&self.settings),
+            documents: self.documents.clone(),
         }
     }
 }
@@ -82,4 +87,5 @@ impl Session {
 pub(crate) struct Snapshot {
     pub(crate) position_encoding: PositionEncoding,
     pub(crate) settings: Arc<Settings>,
+    pub(crate) documents: Documents,
 }

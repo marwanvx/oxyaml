@@ -23,7 +23,7 @@
 - [x] 5.1 Implement launch flags, initialize/initialized, shutdown/exit, serverInfo and per-milestone capabilities; verify the server-lifecycle scenarios with integration tests that spawn the binary, and lifecycle parity equal to the oracle except DIFFERENCES.md entries.
 - [x] 5.2 Implement the scheduler (local vs background tasks, Arc snapshots, cancellation) with `catch_unwind` around every handler; verify the cancellation and panic-isolation scenario tests (a test-only request that blocks, one that panics).
 - [x] 5.3 Implement settings intake with yls defaults (`Settings` in oxyaml_settings); verify snapshot tests of defaults and of a pulled configuration.
-- [ ] 5.4 Implement document sync with `LineIndex` and position-encoding negotiation; verify the document-sync scenarios with tests that compare the server's document text after full and incremental edits.
+- [x] 5.4 Implement document sync with `LineIndex` and position-encoding negotiation; verify the document-sync scenarios with tests that compare the server's document text after full and incremental edits.
 - [ ] 5.5 Logging with `tracing` to stderr and `window/logMessage`, level from `OXYAML_LOG`; verify the logging scenario test.
 - [ ] 5.6 Write the tests named in docs/DIFFERENCES.md entries 1, 3, 4 and 5; verify they pass and the entries name them.
 - [ ] 5.7 Refactor check across oxyaml_server; verify `cargo xtask ci` and no stringly-typed positions or URIs.

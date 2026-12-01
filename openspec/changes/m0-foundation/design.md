@@ -12,7 +12,7 @@ See proposal.md. Architecture, domain concepts and dependency versions: docs/ARC
    a sync main loop avoids the ordering races of async LSP frameworks and gives full control over scheduling.
    `gen-lsp-types` is generated from the LSP 3.18 metamodel and maintained. The scheduler has local tasks with
    `&mut Session` and background tasks on a pool with `Arc` snapshots.
-2. **Positions:** `LineIndex` (`line-index`) lives in oxyaml_syntax so the server edge and the CLI share it;
+2. **Positions:** `LineIndex` (own code, because the `line-index` crate breaks lines at `\n` only while yls also breaks at `\r\n` and lone `\r`) lives in oxyaml_syntax so the server edge and the CLI share it;
    everything inside uses `text-size` byte ranges.
 3. **Parser bake-off (task 3).** Candidates: `yaml_parser` 0.3 (rowan lossless CST; its sibling `pretty_yaml` is a
    Prettier-style formatter for M4), `saphyr-parser` 0.4 (event parser with markers), `rlsp-yaml-parser` 0.11

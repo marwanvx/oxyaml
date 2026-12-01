@@ -4,6 +4,7 @@ use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
+use crate::document_sync;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
 
@@ -48,6 +49,9 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
 pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<LocalNotification> {
     match method {
         LspNotificationMethod::Initialized => Some(settings_intake::initialized),
+        LspNotificationMethod::TextDocumentDidOpen => Some(document_sync::did_open),
+        LspNotificationMethod::TextDocumentDidChange => Some(document_sync::did_change),
+        LspNotificationMethod::TextDocumentDidClose => Some(document_sync::did_close),
         LspNotificationMethod::WorkspaceDidChangeConfiguration => {
             Some(settings_intake::did_change_configuration)
         }

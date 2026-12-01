@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 5.4 (document sync, in review soon), then 5.5.
+Current milestone: **M0 foundation** (in progress). Next action: task 5.5 (logging, in progress), then 5.6 and 5.7.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

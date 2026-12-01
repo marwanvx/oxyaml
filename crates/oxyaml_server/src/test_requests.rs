@@ -10,8 +10,9 @@
 
 use std::time::{Duration, Instant};
 
-use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
+use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
 use lsp_server::{ErrorCode, ResponseError};
+use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::cancel::CancelToken;
@@ -20,6 +21,7 @@ use crate::session::{Session, Snapshot};
 
 const ECHO: &str = "oxyaml/test/echo";
 const BLOCK: &str = "oxyaml/test/block";
+const DOCUMENT: &str = "oxyaml/test/document";
 const SETTINGS: &str = "oxyaml/test/settings";
 const PANIC: &str = "oxyaml/test/panic";
 const PANIC_IN_BACKGROUND: &str = "oxyaml/test/panicInBackground";
@@ -31,6 +33,7 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     };
     match name {
         ECHO => Some(RequestRoute::Local(echo)),
+        DOCUMENT => Some(RequestRoute::Local(document)),
         SETTINGS => Some(RequestRoute::Local(settings)),
         PANIC => Some(RequestRoute::Local(panic_local)),
         BLOCK => Some(RequestRoute::Background(block)),
@@ -44,6 +47,19 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
         LspNotificationMethod::Custom(PANIC_NOTIFICATION) => Some(panic_notification),
         _ => None,
     }
+}
+
+/// `{text, version}` of the open document `params.uri`, or null.
+fn document(session: &mut Session, params: Value) -> HandlerResult {
+    let uri = Uri::deserialize(&params["uri"]).map_err(|error| ResponseError {
+        code: ErrorCode::InvalidParams as i32,
+        message: error.to_string(),
+        data: None,
+    })?;
+    Ok(session.documents.get(&uri).map_or(
+        Value::Null,
+        |document| json!({"text": document.text(), "version": document.version()}),
+    ))
 }
 
 /// The effective settings as JSON.

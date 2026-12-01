@@ -55,3 +55,5 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 - 2026-12-01: yls does not show every eemeli/yaml parser error: it drops `KEY_OVER_1024_CHARS` and the
   `MISSING_CHAR` for a comment glued to a quoted value (`"x"#c`), and reports undefined aliases nowhere.
   Expected syntax diagnostics come from yls's LSP output, never from the yaml package alone.
+- 2026-12-01: the `line-index` crate breaks lines at `\n` only; yls (vscode TextDocument) also breaks at `\r\n`
+  and a lone `\r`. oxyaml_syntax has its own `LineIndex`, tested against a port of the oracle's `offsetAt`/`positionAt`.

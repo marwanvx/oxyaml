@@ -4,6 +4,7 @@ use gen_lsp_types::{
     ClientCapabilities, InitializeResult, PositionEncodingKind, ServerCapabilities, ServerInfo,
     TextDocumentSyncKind,
 };
+use oxyaml_syntax::ColumnUnit;
 
 /// How a client counts the `character` of a position (LSP 3.17 position encodings).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,6 +26,14 @@ impl PositionEncoding {
             .and_then(|general| general.position_encodings.as_ref())
             .is_some_and(|offered| offered.contains(&PositionEncodingKind::UTF8));
         if offers_utf8 { Self::Utf8 } else { Self::Utf16 }
+    }
+
+    /// What one `character` of a position counts.
+    pub(crate) const fn column_unit(self) -> ColumnUnit {
+        match self {
+            Self::Utf16 => ColumnUnit::Utf16,
+            Self::Utf8 => ColumnUnit::Utf8,
+        }
     }
 
     /// The value for `ServerCapabilities.positionEncoding`. UTF-16 is left out because it is the

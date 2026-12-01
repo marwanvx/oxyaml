@@ -44,8 +44,8 @@ This graph is the target. A crate declares a dependency on another only once its
 | Concept | Type | Home |
 |---|---|---|
 | byte offset / range | `TextSize`, `TextRange` (`text-size`) | oxyaml_syntax |
-| line/column and UTF-16 position conversion | `LineIndex` (`line-index`) | oxyaml_syntax (used at the server edge and by CLI output) |
-| document identity | `Url` | everywhere |
+| line/column and UTF-8/UTF-16 position conversion | `LineIndex`, `LineCol`, `ColumnUnit` (own code: yls breaks lines at `\n`, `\r\n` and lone `\r`) | oxyaml_syntax (used at the server edge and by CLI output) |
+| document identity | `Url` (`url::Url`, which is `gen_lsp_types::Uri` through its `url` feature) | everywhere |
 | one YAML document in a file | `YamlDocument` | oxyaml_syntax |
 | tree node | `Node` = Mapping / Sequence / Scalar / Alias, with range, tag, anchor | oxyaml_syntax |
 | path inside a document | `KeyPath` (also renders as JSON Pointer) | oxyaml_syntax |
@@ -70,7 +70,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
-| `line-index` | 0.1.2 | UTF-16/UTF-8 line index from rust-analyzer | own implementation |
+| `url` | 2 (through `gen-lsp-types` feature `url`) | `Url` as the document identity instead of a bare string | `fluent-uri`, plain `String` |
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |
 | YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; decision and numbers: `m0-foundation` design, Decision 3 | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
 | `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |
