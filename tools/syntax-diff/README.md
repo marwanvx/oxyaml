@@ -1,0 +1,16 @@
+# syntax-diff
+
+Compares oxyaml's parser output with the oracle library's (eemeli/yaml, pinned in `tools/oracle/package.json`) over the corpus.
+
+```
+node tools/syntax-diff/compare.mjs --mode cst --set full            # whole fetched corpus (tools/corpus/data)
+node tools/syntax-diff/compare.mjs --mode cst --set all             # smoke + broken + unicode
+node tools/syntax-diff/compare.mjs --mode cst --set full --fuzz 20000 [--seed 7]
+node tools/syntax-diff/compare.mjs --mode cst --files a.yaml b.yaml
+```
+
+- Needs `npm ci --prefix tools/oracle`; `--set full` also needs `cargo xtask corpus`. File sets are defined once in `tools/corpus/sets.mjs` (shared with `tools/parity`).
+- It builds the cargo example of `oxyaml_syntax` itself (`--no-build` skips that), runs it on batches of 200 files and compares its JSON line per file with the oracle's, key-order independent. Oracle offsets (UTF-16) are converted to UTF-8 bytes.
+- `--fuzz N` mutates corpus files under 6 KB of the selected set (line delete/duplicate/re-indent/tab, truncation, YAML-significant fragments, non-ASCII, BOM, CR/CRLF) with a seeded PRNG and compares the mutants.
+- Output: `<mode>: <equal>/<total> = <pct>%`; mismatches and crashes go to `tools/syntax-diff/out/` (git-ignored; fuzz inputs in `out/fuzz/`). Exit 1 on any mismatch or crash. A file on which the oracle itself throws is skipped and counted.
+- Modes are modules in `modes/` exporting `name`, `example`, `args`, `oracle(text)`. Mode `cst` compares `oxyaml_syntax::cst` (example `dump`, `cst FILE...`) with `new Parser().parse(text)`. Modes for the document model and the AST are added as further modules.

@@ -20,6 +20,7 @@ dependencies) before touching code.
 | Release build for numbers | `cargo build --release` (profiles: `Cargo.toml`; `profiling` for flame graphs) |
 | Oracle install | `npm ci --prefix tools/oracle` |
 | Corpus fetch | `cargo xtask corpus` (built in M0) |
+| Parser vs eemeli/yaml | `node tools/syntax-diff/compare.mjs --mode cst --set full` |
 | Parity vs oracle | `node tools/parity/run.mjs` (built in M0) |
 | End-to-end timings | see `tools/bench/README.md` |
 | OpenSpec | `OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.2.0 <list\|validate --all --strict\|archive <change>>` |

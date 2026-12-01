@@ -12,6 +12,7 @@ import { vscodeCapabilities } from '../lsp/capabilities.mjs';
 import { normalize } from './normalize.mjs';
 import { applyDifferences } from './differences.mjs';
 import { diff, formatDiff } from './diff.mjs';
+import { SETS, selectFiles } from '../corpus/sets.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
@@ -20,7 +21,6 @@ const recordedDir = path.join(here, 'recorded');
 const outDir = path.join(here, 'out');
 const oraclePkg = path.join(repoRoot, 'tools/oracle/node_modules/yaml-language-server');
 const ORACLE_CMD = ['node', path.join(oraclePkg, 'bin/yaml-language-server'), '--stdio'];
-const SETS = ['smoke', 'broken', 'unicode', 'full', 'all'];
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
@@ -61,22 +61,12 @@ for (const n of opts.categories) if (!allCats.some((c) => c.name === n)) usage('
 const categories = allCats.filter((c) => !opts.categories.length || opts.categories.includes(c.name));
 
 // ---- input sets
-function walk(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const p = path.join(dir, e.name);
-    return e.isDirectory() ? walk(p) : [p];
-  });
-}
-function selectFiles(set) {
-  const roots = { smoke: ['smoke'], broken: ['broken'], unicode: ['unicode'], full: ['data'], all: ['smoke', 'broken', 'unicode'] }[set];
-  const files = roots.flatMap((r) => walk(path.join(corpusRoot, r)))
-    .filter((p) => /\.ya?ml$/.test(p) && !(set === 'full' && path.basename(p) === 'out.yaml'))
-    .map((p) => path.relative(corpusRoot, p).split(path.sep).join('/'));
+function selectFilesChecked(set) {
+  const files = selectFiles(set);
   if (set === 'full' && !files.length) usage('tools/corpus/data is empty; run cargo xtask corpus first');
-  return files.sort();
+  return files;
 }
-const files = selectFiles(opts.set);
+const files = selectFilesChecked(opts.set);
 function corpusHash() {
   const h = crypto.createHash('sha256');
   for (const rel of [...files, 'manifest.txt'].sort()) {

@@ -1,7 +1,7 @@
 # Tasks
 
 ## 1. Parser and tree
-- [ ] 1.1 Move the spike's lexer and CST parser into oxyaml_syntax (`cst`), add the `dump` example and `tools/syntax-diff` (mode `cst`); verify `node tools/syntax-diff/compare.mjs --mode cst --set full` reports 100% and `cargo xtask ci` passes.
+- [x] 1.1 Move the spike's lexer and CST parser into oxyaml_syntax (`cst`), add the `dump` example and `tools/syntax-diff` (mode `cst`); verify `node tools/syntax-diff/compare.mjs --mode cst --set full` reports 100% and `cargo xtask ci` passes.
 - [ ] 1.2 Port the composer, nodes, core schema, directives, anchors and errors into `YamlDocument`/`Node`; verify `node tools/syntax-diff/compare.mjs --mode doc --set full` 100% and `--fuzz 100000` with 0 diffs.
 - [ ] 1.3 YAML 1.1 schema, `ScalarValue` and custom tags (yls tag provider incl. `!include`, the three `yaml.customTags` forms); verify `compare.mjs --mode doc --version 1.1` and `--custom-tags` 100% and unit tests for the three tag forms.
 - [ ] 1.4 Port yls's ast-converter into `AstNode` with `KeyPath`; verify `node tools/syntax-diff/compare.mjs --mode ast --set full` 100%.
