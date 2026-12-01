@@ -295,7 +295,7 @@ fn custom_tags_resolve_by_kind_and_keep_the_return_type() {
         .iter()
         .map(|p| {
             let v = p.value.as_ref().unwrap();
-            (v.tag.clone().unwrap(), v.custom_tag_return_type)
+            (v.tag().unwrap().to_owned(), v.custom_tag_return_type)
         })
         .collect();
     let want: Vec<_> = [

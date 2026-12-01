@@ -2,7 +2,7 @@
 
 use crate::doc::YamlDocument;
 use crate::nodes::{Node, NodeKind, Pair};
-use std::collections::HashMap;
+use crate::fx_hash::FxHashMap;
 
 /// Position of a composed node (or pair) in the pre-order walk of its document's contents: a node, then (for a
 /// pair) its key, then its value. A [`SourceId`] is only meaningful for the document whose [`Ast`](super::Ast) holds it.
@@ -36,12 +36,14 @@ pub(super) struct Index<'a> {
 
 impl<'a> Index<'a> {
     pub fn build(root: &'a Node) -> Self {
+        // A node takes at least a few bytes of source: reserve for the usual case, grow for the rest.
+        let guess = (root.range.end_usize() / 8).clamp(16, 1 << 20);
         let mut index = Index {
-            src: Vec::new(),
-            size: Vec::new(),
-            alias_target: Vec::new(),
+            src: Vec::with_capacity(guess),
+            size: Vec::with_capacity(guess),
+            alias_target: Vec::with_capacity(guess),
         };
-        index.node(root, &mut HashMap::new());
+        index.node(root, &mut FxHashMap::default());
         index
     }
 
@@ -59,9 +61,9 @@ impl<'a> Index<'a> {
 
     /// `Alias.resolve(doc)`: the last node with the alias's anchor among the anchored nodes and aliases that precede
     /// it in a pre-order visit (its own ancestors included). `anchors` holds that last node per name.
-    fn node(&mut self, n: &'a Node, anchors: &mut HashMap<&'a str, u32>) {
+    fn node(&mut self, n: &'a Node, anchors: &mut FxHashMap<&'a str, u32>) {
         let idx = self.push(Source::Node(n));
-        if let Some(a) = n.anchor.as_ref().filter(|a| !a.name.is_empty()) {
+        if let Some(a) = n.anchor().filter(|a| !a.name.is_empty()) {
             anchors.insert(a.name.as_str(), idx);
         }
         match &n.kind {
@@ -90,7 +92,7 @@ impl<'a> Index<'a> {
         self.finish(idx);
     }
 
-    fn pair(&mut self, p: &'a Pair, anchors: &mut HashMap<&'a str, u32>) {
+    fn pair(&mut self, p: &'a Pair, anchors: &mut FxHashMap<&'a str, u32>) {
         let idx = self.push(Source::Pair(p));
         self.node(&p.key, anchors);
         if let Some(v) = &p.value {

@@ -20,7 +20,7 @@ mod parser;
 mod tokens;
 
 pub use lexer::{BOM, DOCUMENT, FLOW_END, SCALAR};
-pub use parser::{ParseResult, line_pos, parse};
+pub use parser::{ParseResult, line_pos, parse, parse_streaming, release};
 pub use tokens::*;
 
 #[cfg(test)]

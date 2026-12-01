@@ -29,16 +29,16 @@ fn meta(out: &mut String, n: &Node) {
         usize::from(r.value_end),
         usize::from(r.end)
     );
-    if let Some(t) = &n.tag {
+    if let Some(t) = n.tag() {
         let _ = write!(out, " tag={t}");
     }
-    if let Some(a) = &n.anchor {
+    if let Some(a) = n.anchor() {
         let _ = write!(out, " &{}", a.name);
     }
-    if let Some(c) = &n.comment_before {
+    if let Some(c) = n.comment_before() {
         let _ = write!(out, " before={c:?}");
     }
-    if let Some(c) = &n.comment {
+    if let Some(c) = n.comment() {
         let _ = write!(out, " comment={c:?}");
     }
 }

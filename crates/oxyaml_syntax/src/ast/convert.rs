@@ -6,7 +6,7 @@ use crate::cst;
 use crate::doc::YamlDocument;
 use crate::js::JsString;
 use crate::nodes::{Node, NodeKind, NodeRange, Pair, ScalarValue};
-use std::collections::HashMap;
+use crate::fx_hash::FxHashMap;
 use text_size::TextSize;
 
 /// `aliasDepth.maxRefCount`: how many aliases may be open (expanding) at once; deeper aliases are not converted.
@@ -102,7 +102,7 @@ pub(crate) fn convert_document(doc: &YamlDocument, text: &str, lines: Option<&[u
         },
         depth: 0,
         levels: 0,
-        cache: HashMap::new(),
+        cache: FxHashMap::default(),
     };
     let root = conv.convert_ast(None, 0);
     conv.ast.root = root;
@@ -118,7 +118,7 @@ struct Converter<'a, 't> {
     depth: u32,
     levels: u32,
     /// `aliasResolutionCache`, by the alias's index; the value may be `undefined` upstream too.
-    cache: HashMap<u32, Option<AstId>>,
+    cache: FxHashMap<u32, Option<AstId>>,
 }
 
 impl<'a> Converter<'a, '_> {

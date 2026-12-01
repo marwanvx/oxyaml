@@ -21,7 +21,7 @@ pub(crate) fn compose_scalar(
     tag_token: Option<&Tok<'_>>,
     sink: &mut Sink<'_>,
 ) -> Res<Node> {
-    let (resolved, token_pos, is_plain) = match token {
+    let (mut resolved, token_pos, is_plain) = match token {
         ScalarTok::Block(b) => (
             resolve_block_scalar(ctx, b, sink)?,
             Pos::Units(b.offset, b.source.encode_utf16().count()),
@@ -52,7 +52,8 @@ pub(crate) fn compose_scalar(
     let value = match tag.resolve_scalar(&resolved.value, &mut |msg| {
         sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
     }) {
-        Ok(v) => v,
+        Ok(Some(v)) => v,
+        Ok(None) => std::mem::replace(&mut resolved.value, JsString::Valid(String::new())).into(),
         Err(msg) => {
             sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
             resolved.value.clone().into()
@@ -75,10 +76,10 @@ pub(crate) fn compose_scalar(
             source,
         }),
     );
-    node.tag = tag_name;
+    node.set_tag(tag_name);
     node.custom_tag_return_type = tag.return_type;
     if !resolved.comment.is_empty() {
-        node.comment = Some(resolved.comment);
+        node.set_comment(Some(resolved.comment));
     }
     Ok(node)
 }
@@ -141,12 +142,14 @@ fn find_scalar_tag_by_test(
     sink: &mut Sink<'_>,
 ) -> Tag {
     let lossy = value.to_lossy();
+    let first = lossy.as_bytes().first().copied();
     let tag = ctx
         .schema
         .tags
         .iter()
         .find(|t| {
             (t.default == TagDefault::Yes || (ctx.at_key && t.default == TagDefault::Key))
+                && t.first_byte_may_match(first)
                 && t.test(&lossy) == Some(true)
         })
         .cloned()
@@ -154,7 +157,11 @@ fn find_scalar_tag_by_test(
     if let Some(compat) = &ctx.schema.compat {
         let c = compat
             .iter()
-            .find(|t| t.default != TagDefault::No && t.test(&lossy) == Some(true))
+            .find(|t| {
+                t.default != TagDefault::No
+                    && t.first_byte_may_match(first)
+                    && t.test(&lossy) == Some(true)
+            })
             .cloned()
             .unwrap_or_else(Schema::scalar_tag);
         if tag.tag != c.tag {

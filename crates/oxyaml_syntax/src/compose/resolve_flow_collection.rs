@@ -30,9 +30,9 @@ pub(crate) fn resolve_flow_collection(
     let is_map = fc.start.source == "{";
     let fc_name = if is_map { "flow map" } else { "flow sequence" };
     let mut items = if is_map {
-        Items::Map(Vec::new())
+        Items::Map(Vec::with_capacity(fc.items.len()))
     } else {
-        Items::Seq(Vec::new())
+        Items::Seq(Vec::with_capacity(fc.items.len()))
     };
     let mut coll_comment: Option<String> = None;
     fn append(c: &mut Option<String>, text: &str) {
@@ -356,6 +356,6 @@ pub(crate) fn resolve_flow_collection(
         Items::Seq(items) => NodeKind::Seq(Seq { items, flow: true }),
     };
     let mut node = Node::new(range, kind);
-    node.comment = coll_comment;
+    node.set_comment(coll_comment);
     Ok(node)
 }

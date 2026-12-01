@@ -16,7 +16,7 @@ pub(crate) fn resolve_block_seq(
     _tag: Option<&Tag>,
 ) -> Res<Node> {
     let mut comment: Option<String> = None;
-    let mut items: Vec<Node> = Vec::new();
+    let mut items: Vec<Node> = Vec::with_capacity(bs.items.len());
     if ctx.at_root {
         ctx.at_root = false;
     }
@@ -77,6 +77,6 @@ pub(crate) fn resolve_block_seq(
         NodeRange::new(bs.offset, offset, comment_end.unwrap_or(offset)),
         NodeKind::Seq(Seq { items, flow: false }),
     );
-    seq.comment = comment;
+    seq.set_comment(comment);
     Ok(seq)
 }

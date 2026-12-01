@@ -56,55 +56,44 @@ pub const MAX_DEPTH: usize = 500;
 const INLINE_DEPTH: usize = 48;
 const DEEP_STACK: usize = 96 << 20;
 
-/// `new Composer(options).compose(tokens, forceDoc, endOffset)` with the nesting limit.
-pub(crate) fn compose(
-    text: &str,
-    tokens: &[cst::Node<'_>],
-    force_doc: bool,
-    end_offset: usize,
-    options: &crate::ParseOptions,
-) -> Vec<YamlDocument> {
-    if cst_depth(tokens) <= INLINE_DEPTH {
-        return composer::compose(text, tokens, force_doc, end_offset, options, MAX_DEPTH);
-    }
-    std::thread::scope(|s| {
-        let spawned = std::thread::Builder::new()
-            .name("oxyaml-compose".to_owned())
-            .stack_size(DEEP_STACK)
-            .spawn_scoped(s, || {
-                composer::compose(text, tokens, force_doc, end_offset, options, MAX_DEPTH)
-            });
-        match spawned {
-            Ok(handle) => handle
-                .join()
-                .unwrap_or_else(|panic| std::panic::resume_unwind(panic)),
-            // no thread to be had: stay within the stack we are on
-            Err(_) => composer::compose(text, tokens, force_doc, end_offset, options, INLINE_DEPTH),
-        }
-    })
+/// `new Composer(options)` with the nesting limit, fed one top-level CST node at a time (see
+/// [`cst::parse_streaming`]); a deeply nested node is composed on a thread with a big stack.
+pub(crate) struct Compose<'t, 'o> {
+    inner: composer::Composer<'t, 'o>,
 }
 
-/// The deepest nesting of collections in the CST (iterative: the CST can be far deeper than the stack).
-fn cst_depth(tokens: &[cst::Node<'_>]) -> usize {
-    let mut max = 0;
-    let mut work: Vec<(&cst::Node<'_>, usize)> = tokens.iter().map(|t| (t, 0)).collect();
-    while let Some((node, depth)) = work.pop() {
-        let (depth, items) = match node {
-            cst::Node::Document(d) => {
-                work.extend(d.value.as_deref().map(|v| (v, depth)));
-                continue;
-            }
-            cst::Node::BlockMap(c) | cst::Node::BlockSeq(c) => (depth + 1, &c.items),
-            cst::Node::Flow(f) => (depth + 1, &f.items),
-            _ => continue,
-        };
-        max = max.max(depth);
-        for it in items {
-            work.extend(key_node(it).map(|k| (k, depth)));
-            work.extend(it.value.as_deref().map(|v| (v, depth)));
+impl<'t, 'o> Compose<'t, 'o> {
+    pub(crate) fn new(text: &'t str, options: &'o crate::ParseOptions) -> Self {
+        Compose {
+            inner: composer::Composer::new(text, options, MAX_DEPTH),
         }
     }
-    max
+
+    /// Composes `node`, which nests `depth` levels deep (the parser's stack depth, never less than the collection depth).
+    pub(crate) fn push(&mut self, node: &cst::Node<'t>, depth: usize) {
+        if depth <= INLINE_DEPTH {
+            self.inner.next(node);
+            return;
+        }
+        let inner = &mut self.inner;
+        let spawned = std::thread::scope(|s| {
+            std::thread::Builder::new()
+                .name("oxyaml-compose".to_owned())
+                .stack_size(DEEP_STACK)
+                .spawn_scoped(s, || inner.next(node))
+                .map(|handle| handle.join().unwrap_or_else(|p| std::panic::resume_unwind(p)))
+        });
+        if spawned.is_err() {
+            // no thread to be had: stay within the stack we are on
+            self.inner.max_depth = INLINE_DEPTH;
+            self.inner.next(node);
+            self.inner.max_depth = MAX_DEPTH;
+        }
+    }
+
+    pub(crate) fn finish(self, force_doc: bool, end_offset: usize) -> Vec<YamlDocument> {
+        self.inner.finish(force_doc, end_offset)
+    }
 }
 
 /// A JS exception in flight (its `message`).

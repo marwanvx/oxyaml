@@ -245,13 +245,10 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
             for item in std::mem::take(&mut seq.items) {
                 let Node {
                     range,
-                    tag,
-                    anchor,
-                    comment,
-                    comment_before,
                     space_before,
                     custom_tag_return_type,
                     kind,
+                    extras,
                 } = item;
                 pairs.push(match kind {
                     NodeKind::Map(m) => {
@@ -269,34 +266,27 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                             ),
                             value: None,
                         });
+                        let (comment, comment_before) =
+                            extras.map_or((None, None), |e| (e.comment, e.comment_before));
                         if let Some(cb) = comment_before {
-                            pair.key.comment_before = Some(match pair.key.comment_before.take() {
-                                Some(k) => format!("{cb}\n{k}"),
-                                None => cb,
-                            });
+                            pair.key.prepend_comment_before(&cb);
                         }
                         if let Some(c) = comment {
                             let cn = match &mut pair.value {
                                 Some(v) => v,
                                 None => &mut pair.key,
                             };
-                            cn.comment = Some(match cn.comment.take() {
-                                Some(x) => format!("{c}\n{x}"),
-                                None => c,
-                            });
+                            cn.prepend_comment(&c);
                         }
                         pair
                     }
                     kind => Pair {
                         key: Node {
                             range,
-                            tag,
-                            anchor,
-                            comment,
-                            comment_before,
                             space_before,
                             custom_tag_return_type,
                             kind,
+                            extras,
                         },
                         value: None,
                     },
@@ -358,9 +348,9 @@ pub(crate) fn resolve_set(node: &Node, on_error: &mut dyn FnMut(&str)) {
             Some(v) => {
                 v.as_scalar()
                     .is_some_and(|s| matches!(s.value, ScalarValue::Null | ScalarValue::Undefined))
-                    && v.comment_before.is_none()
-                    && v.comment.is_none()
-                    && v.tag.is_none()
+                    && v.comment_before().is_none()
+                    && v.comment().is_none()
+                    && v.tag().is_none()
             }
         });
         if !all_null {

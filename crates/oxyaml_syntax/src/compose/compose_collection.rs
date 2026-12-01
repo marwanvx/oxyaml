@@ -44,11 +44,11 @@ fn resolve_collection(
     // If we got a tagName matching the class, or the tag name is '!',
     // then use the tagName from the node class used to create it.
     if tag_name == Some("!") || tag_name == Some(coll_tag_name) {
-        coll.tag = Some(coll_tag_name.to_owned());
+        coll.set_tag(Some(coll_tag_name.to_owned()));
         return Ok(coll);
     }
     if let Some(n) = tag_name {
-        coll.tag = Some(n.to_owned());
+        coll.set_tag(Some(n.to_owned()));
     }
     Ok(coll)
 }
@@ -153,7 +153,7 @@ pub(crate) fn compose_collection(
         Some(Resolver::Set) => yaml11::resolve_set(&node, &mut on_err),
         _ => {}
     }
-    node.tag = Some(name.to_owned());
+    node.set_tag(Some(name.to_owned()));
     node.custom_tag_return_type = tag.and_then(|t| t.return_type);
     Ok(node)
 }

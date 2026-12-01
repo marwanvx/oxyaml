@@ -47,9 +47,9 @@ fn parse_prelude(prelude: &[&str]) -> (String, bool) {
     (comment, after_empty_line)
 }
 
-struct Composer<'t, 'o> {
+pub(crate) struct Composer<'t, 'o> {
     options: &'o ParseOptions,
-    max_depth: usize,
+    pub(crate) max_depth: usize,
     directives: Directives,
     prelude: Vec<&'t str>,
     sink: Sink<'t>,
@@ -58,30 +58,26 @@ struct Composer<'t, 'o> {
     out: Vec<YamlDocument>,
 }
 
-/// `new Composer(options).compose(tokens, forceDoc, endOffset)`.
-pub(crate) fn compose(
-    text: &str,
-    tokens: &[cst::Node<'_>],
-    force_doc: bool,
-    end_offset: usize,
-    options: &ParseOptions,
-    max_depth: usize,
-) -> Vec<YamlDocument> {
-    let mut c = Composer {
-        options,
-        max_depth,
-        directives: Directives::new(options.version),
-        prelude: Vec::new(),
-        sink: Sink::new(text),
-        at_directives: false,
-        doc: None,
-        out: Vec::new(),
-    };
-    for token in tokens {
-        c.next(token);
+impl<'t, 'o> Composer<'t, 'o> {
+    /// `new Composer(options)`; feed it the top-level tokens with `next`, then call `finish`.
+    pub(crate) fn new(text: &'t str, options: &'o ParseOptions, max_depth: usize) -> Self {
+        Composer {
+            options,
+            max_depth,
+            directives: Directives::new(options.version),
+            prelude: Vec::new(),
+            sink: Sink::new(text),
+            at_directives: false,
+            doc: None,
+            out: Vec::new(),
+        }
     }
-    c.end(force_doc, end_offset);
-    c.out
+
+    /// `composer.compose(tokens, forceDoc, endOffset)` after the last token.
+    pub(crate) fn finish(mut self, force_doc: bool, end_offset: usize) -> Vec<YamlDocument> {
+        self.end(force_doc, end_offset);
+        self.out
+    }
 }
 
 impl<'t> Composer<'t, '_> {
@@ -96,12 +92,7 @@ impl<'t> Composer<'t, '_> {
             } else if after_empty_line || doc.directives.doc_start || doc.contents.is_none() {
                 doc.comment_before = Some(comment);
             } else if let Some(dc) = doc.contents.as_mut() {
-                let prepend = |n: &mut Node, comment: &str| {
-                    n.comment_before = Some(match n.comment_before.take() {
-                        Some(cb) => format!("{comment}\n{cb}"),
-                        None => comment.to_owned(),
-                    });
-                };
+                let prepend = |n: &mut Node, comment: &str| n.prepend_comment_before(comment);
                 let handled = match &mut dc.kind {
                     NodeKind::Map(m) if !m.flow && !m.items.is_empty() => {
                         prepend(&mut m.items[0].key, &comment);
@@ -128,7 +119,7 @@ impl<'t> Composer<'t, '_> {
         self.prelude.clear();
     }
 
-    fn next(&mut self, token: &cst::Node<'t>) {
+    pub(crate) fn next(&mut self, token: &cst::Node<'t>) {
         match token {
             cst::Node::Directive { offset, source } => {
                 let (offset, len) = (*offset, source.len());

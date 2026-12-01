@@ -144,6 +144,37 @@ impl Tag {
         )
     }
 
+    /// A cheap necessary condition for `test` to succeed, from the first byte of the value (`None`: empty value):
+    /// the regexes of the number, bool and null tags all start with a fixed set of characters. `true` when unsure.
+    #[must_use]
+    pub fn first_byte_may_match(&self, first: Option<u8>) -> bool {
+        let numeric = |b: Option<u8>| matches!(b, Some(b'0'..=b'9' | b'+' | b'-' | b'.'));
+        match self.resolver {
+            Resolver::Null => matches!(first, None | Some(b'~' | b'n' | b'N')),
+            Resolver::Bool => matches!(first, Some(b't' | b'T' | b'f' | b'F')),
+            Resolver::Bool11True | Resolver::Bool11False => matches!(
+                first,
+                Some(b'y' | b'Y' | b'n' | b'N' | b't' | b'T' | b'f' | b'F' | b'o' | b'O')
+            ),
+            Resolver::IntOct
+            | Resolver::Int
+            | Resolver::IntHex
+            | Resolver::FloatNaN
+            | Resolver::FloatExp
+            | Resolver::Float
+            | Resolver::Int11Bin
+            | Resolver::Int11Oct
+            | Resolver::Int11
+            | Resolver::Int11Hex
+            | Resolver::Float11
+            | Resolver::IntTime
+            | Resolver::FloatTime => numeric(first),
+            // `1.1e3` and `e5` alike: the integer and fraction parts are optional.
+            Resolver::Float11Exp => true,
+            _ => true,
+        }
+    }
+
     /// `tag.test.test(value)`; `None` when the tag has no `test`.
     #[must_use]
     pub fn test(&self, s: &str) -> Option<bool> {
@@ -209,14 +240,15 @@ impl Tag {
 
     /// `tag.resolve(value, onError, options)` for a scalar. `on_error` is upstream's `onError(msg)` callback.
     /// §Err§ is the message of an Error the upstream resolver throws.
+    /// `Ok(None)` means "the string itself", so the caller moves it instead of copying it.
     pub(crate) fn resolve_scalar(
         &self,
         value: &JsString,
         on_error: &mut dyn FnMut(&str),
-    ) -> Result<ScalarValue, String> {
+    ) -> Result<Option<ScalarValue>, String> {
         let s = value.to_lossy();
         let s: &str = &s;
-        Ok(match self.resolver {
+        Ok(Some(match self.resolver {
             Resolver::Binary => ScalarValue::Binary(yaml11::binary(value)),
             Resolver::Merge => ScalarValue::MergeKey,
             Resolver::Timestamp => {
@@ -261,7 +293,7 @@ impl Tag {
             Resolver::IntTime | Resolver::FloatTime => ScalarValue::Number(yaml11::sexagesimal(s)),
             Resolver::Include => {
                 if !value.is_empty() && !trim(s).is_empty() {
-                    value.clone().into()
+                    return Ok(None);
                 } else {
                     on_error(errors::INCLUDE_WITHOUT_VALUE);
                     ScalarValue::Undefined
@@ -274,8 +306,8 @@ impl Tag {
             | Resolver::CustomCollection
             | Resolver::Omap
             | Resolver::Pairs
-            | Resolver::Set => value.clone().into(),
-        })
+            | Resolver::Set => return Ok(None),
+        }))
     }
 }
 

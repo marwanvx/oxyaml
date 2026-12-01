@@ -26,7 +26,7 @@ pub fn anchor_names(root: &Node) -> BTreeSet<String> {
     let mut names = BTreeSet::new();
     let mut work = vec![root];
     while let Some(n) = work.pop() {
-        if let Some(a) = n.anchor.as_ref().filter(|a| !a.name.is_empty()) {
+        if let Some(a) = n.anchor().filter(|a| !a.name.is_empty()) {
             names.insert(a.name.clone());
         }
         match &n.kind {

@@ -176,34 +176,121 @@ pub enum NodeKind {
     Alias(Alias),
 }
 
+/// The parts of a [`Node`] most nodes do not have, behind one pointer so that the common node stays small (a
+/// document of 220k nodes holds as many [`Pair`]s, each of two nodes). An `Extras` that holds nothing is never kept.
+#[derive(Clone, PartialEq, Debug, Default)]
+pub(crate) struct Extras {
+    pub tag: Option<String>,
+    pub anchor: Option<Anchor>,
+    pub comment: Option<String>,
+    pub comment_before: Option<String>,
+}
+
+impl Extras {
+    fn is_empty(&self) -> bool {
+        self.tag.is_none()
+            && self.anchor.is_none()
+            && self.comment.is_none()
+            && self.comment_before.is_none()
+    }
+}
+
 #[derive(Clone, PartialEq, Debug)]
 pub struct Node {
     pub range: NodeRange,
-    /// Resolved tag name (`tag:yaml.org,2002:map`, `!local`, ...); `None` when the node has no explicit tag.
-    pub tag: Option<String>,
-    pub anchor: Option<Anchor>,
-    /// Comment after the node (`node.comment`); never empty.
-    pub comment: Option<String>,
-    /// Comment lines before the node (`node.commentBefore`); never empty.
-    pub comment_before: Option<String>,
     pub space_before: bool,
     /// The `returnType` of the yls custom tag that resolved this node (`customTagReturnType`).
     pub custom_tag_return_type: Option<CustomReturnType>,
     pub kind: NodeKind,
+    /// `tag`, `anchor`, `comment` and `commentBefore`, read with [`Node::tag`] and its siblings.
+    pub(crate) extras: Option<Box<Extras>>,
 }
 
 impl Node {
     pub(crate) fn new(range: NodeRange, kind: NodeKind) -> Self {
         Node {
             range,
-            tag: None,
-            anchor: None,
-            comment: None,
-            comment_before: None,
             space_before: false,
             custom_tag_return_type: None,
             kind,
+            extras: None,
         }
+    }
+
+    /// Resolved tag name (`tag:yaml.org,2002:map`, `!local`, ...); `None` when the node has no explicit tag.
+    #[must_use]
+    pub fn tag(&self) -> Option<&str> {
+        self.extras.as_deref()?.tag.as_deref()
+    }
+
+    /// `node.anchor`: the anchor's name (possibly empty) and where its `&name` token sits.
+    #[must_use]
+    pub fn anchor(&self) -> Option<&Anchor> {
+        self.extras.as_deref()?.anchor.as_ref()
+    }
+
+    /// Comment after the node (`node.comment`); never empty.
+    #[must_use]
+    pub fn comment(&self) -> Option<&str> {
+        self.extras.as_deref()?.comment.as_deref()
+    }
+
+    /// Comment lines before the node (`node.commentBefore`); never empty.
+    #[must_use]
+    pub fn comment_before(&self) -> Option<&str> {
+        self.extras.as_deref()?.comment_before.as_deref()
+    }
+
+    /// Runs `f` on the extras (made if need be) and drops them again when nothing is left in them.
+    fn with_extras(&mut self, f: impl FnOnce(&mut Extras)) {
+        f(self.extras.get_or_insert_with(Box::default));
+        if self.extras.as_deref().is_some_and(Extras::is_empty) {
+            self.extras = None;
+        }
+    }
+
+    pub(crate) fn set_tag(&mut self, tag: Option<String>) {
+        if tag.is_some() || self.extras.is_some() {
+            self.with_extras(|e| e.tag = tag);
+        }
+    }
+
+    pub(crate) fn set_anchor(&mut self, anchor: Option<Anchor>) {
+        if anchor.is_some() || self.extras.is_some() {
+            self.with_extras(|e| e.anchor = anchor);
+        }
+    }
+
+    pub(crate) fn set_comment(&mut self, comment: Option<String>) {
+        if comment.is_some() || self.extras.is_some() {
+            self.with_extras(|e| e.comment = comment);
+        }
+    }
+
+    pub(crate) fn set_comment_before(&mut self, comment: Option<String>) {
+        if comment.is_some() || self.extras.is_some() {
+            self.with_extras(|e| e.comment_before = comment);
+        }
+    }
+
+    /// `node.commentBefore = text + "\n" + node.commentBefore`, or just the text when there is none.
+    pub(crate) fn prepend_comment_before(&mut self, text: &str) {
+        self.with_extras(|e| {
+            e.comment_before = Some(match e.comment_before.take() {
+                Some(old) => format!("{text}\n{old}"),
+                None => text.to_owned(),
+            });
+        });
+    }
+
+    /// `node.comment = text + "\n" + node.comment`, or just the text when there is none.
+    pub(crate) fn prepend_comment(&mut self, text: &str) {
+        self.with_extras(|e| {
+            e.comment = Some(match e.comment.take() {
+                Some(old) => format!("{text}\n{old}"),
+                None => text.to_owned(),
+            });
+        });
     }
 
     /// `isCollection(node)`.
@@ -237,12 +324,12 @@ impl Node {
 
     /// Appends to `node.comment` as upstream does: `"a" + "\n" + "b"`, or just the text when there is none.
     pub(crate) fn append_comment(&mut self, text: &str) {
-        match &mut self.comment {
+        self.with_extras(|e| match &mut e.comment {
             Some(c) => {
                 c.push('\n');
                 c.push_str(text);
             }
-            None => self.comment = Some(text.to_owned()),
-        }
+            None => e.comment = Some(text.to_owned()),
+        });
     }
 }

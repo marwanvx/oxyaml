@@ -48,7 +48,7 @@ pub(super) fn validate(
     for (index, entry) in entries.iter().enumerate() {
         match entry {
             Entry::Anchored { node, .. } => {
-                if let Some(anchor) = &node.anchor {
+                if let Some(anchor) = node.anchor() {
                     latest.insert(&anchor.name, index);
                 }
             }
@@ -126,17 +126,16 @@ fn anchor_token<'a>(parent: Parent<'a>, node: &'a Node) -> Result<Option<&'a Anc
         Parent::Document | Parent::Other => Ok(None),
         Parent::Pair(pair) => Ok(pair
             .key
-            .anchor
-            .as_ref()
-            .or_else(|| pair.value.as_ref().and_then(|value| value.anchor.as_ref()))),
+            .anchor()
+            .or_else(|| pair.value.as_ref().and_then(Node::anchor))),
         Parent::BlockSeq(items) => {
             if is_empty_node(node) {
                 Ok(items
                     .iter()
-                    .find(|item| is_empty_node(item) && item.anchor.is_some())
-                    .and_then(|item| item.anchor.as_ref()))
+                    .find(|item| is_empty_node(item) && item.anchor().is_some())
+                    .and_then(|item| item.anchor()))
             } else {
-                Ok(node.anchor.as_ref())
+                Ok(node.anchor())
             }
         }
         Parent::FlowSeq => Err(Thrown),
@@ -158,7 +157,7 @@ fn visit(document: &YamlDocument) -> Vec<Entry<'_>> {
                 source: &alias.source,
             }),
             kind => {
-                if node.anchor.as_ref().is_some_and(|a| !a.name.is_empty()) {
+                if node.anchor().is_some_and(|a| !a.name.is_empty()) {
                     entries.push(Entry::Anchored { node, parent });
                 }
                 match kind {

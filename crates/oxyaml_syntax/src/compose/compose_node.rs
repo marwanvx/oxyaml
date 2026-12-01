@@ -46,7 +46,7 @@ pub(crate) fn compose_node(
             };
             let mut n = compose_scalar(ctx, tok, props.tag.as_ref(), sink)?;
             if let Some(a) = &props.anchor {
-                n.anchor = Some(anchor_of(a, props.first_anchor.as_ref()));
+                n.set_anchor(Some(anchor_of(a, props.first_anchor.as_ref())));
             }
             node = Some(n);
         }
@@ -65,7 +65,7 @@ pub(crate) fn compose_node(
                 match r {
                     Ok(mut n) => {
                         if let Some(a) = &props.anchor {
-                            n.anchor = Some(anchor_of(a, props.first_anchor.as_ref()));
+                            n.set_anchor(Some(anchor_of(a, props.first_anchor.as_ref())));
                         }
                         node = Some(n);
                     }
@@ -90,7 +90,7 @@ pub(crate) fn compose_node(
         None => compose_empty_node(ctx, super::node_offset(token), None, None, props, sink),
     };
     if let Some(a) = &props.anchor {
-        if node.anchor.as_ref().is_some_and(|x| x.name.is_empty()) {
+        if node.anchor().is_some_and(|x| x.name.is_empty()) {
             sink.error(Pos::tok(a), ErrorCode::BadAlias, errors::EMPTY_ANCHOR);
         }
     }
@@ -99,9 +99,9 @@ pub(crate) fn compose_node(
     }
     if !props.comment.is_empty() {
         if matches!(token, cst::Node::Scalar(s) if s.ty == Ty::Scalar && s.source.is_empty()) {
-            node.comment = Some(props.comment.clone());
+            node.set_comment(Some(props.comment.clone()));
         } else {
-            node.comment_before = Some(props.comment.clone());
+            node.set_comment_before(Some(props.comment.clone()));
         }
     }
     Ok(node)
@@ -138,7 +138,7 @@ pub(crate) fn compose_empty_node(
     if let Some(a) = &props.anchor {
         let anchor = anchor_of(a, props.first_anchor.as_ref());
         let empty = anchor.name.is_empty();
-        node.anchor = Some(anchor);
+        node.set_anchor(Some(anchor));
         if empty {
             sink.error(Pos::tok(a), ErrorCode::BadAlias, errors::EMPTY_ANCHOR);
         }
@@ -147,7 +147,7 @@ pub(crate) fn compose_empty_node(
         node.space_before = true;
     }
     if !props.comment.is_empty() {
-        node.comment = Some(props.comment.clone());
+        node.set_comment(Some(props.comment.clone()));
         node.range.end = text_size(props.end);
     }
     node
@@ -177,7 +177,7 @@ fn compose_alias(ctx: &Ctx, token: &cst::Scalar<'_>, sink: &mut Sink<'_>) -> Nod
         }),
     );
     if !comment.is_empty() {
-        alias.comment = Some(comment);
+        alias.set_comment(Some(comment));
     }
     alias
 }

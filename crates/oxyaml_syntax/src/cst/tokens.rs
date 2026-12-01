@@ -252,7 +252,8 @@ pub fn includes_token(list: &[Tok<'_>], ty: Ty) -> bool {
 
 // ---- iterative drop -------------------------------------------------------------------------------------
 // A derived drop recurses once per nesting level; "- - - - ..." (100k levels) overflows the 8 MiB stack.
-// These Drop impls dismantle nested nodes with an explicit worklist instead.
+// `ParseResult` therefore dismantles a deeply nested tree with an explicit worklist; a shallow tree (the usual
+// case) is dropped by the derived recursive drop, which is several times cheaper than the worklist.
 
 fn take_children<'a>(items: Vec<Item<'a>>, work: &mut Vec<Node<'a>>) {
     for it in items {
@@ -265,7 +266,9 @@ fn take_children<'a>(items: Vec<Item<'a>>, work: &mut Vec<Node<'a>>) {
     }
 }
 
-fn drain(mut work: Vec<Node<'_>>) {
+/// Drops nested nodes without recursion.
+pub(super) fn dismantle(tokens: Vec<Node<'_>>) {
+    let mut work = tokens;
     while let Some(n) = work.pop() {
         match n {
             Node::BlockMap(mut c) | Node::BlockSeq(mut c) => {
@@ -278,36 +281,6 @@ fn drain(mut work: Vec<Node<'_>>) {
                 }
             }
             _ => {}
-        }
-    }
-}
-
-impl Drop for Collection<'_> {
-    fn drop(&mut self) {
-        if self.items.is_empty() {
-            return;
-        }
-        let mut work = Vec::new();
-        take_children(std::mem::take(&mut self.items), &mut work);
-        drain(work);
-    }
-}
-
-impl Drop for FlowCollection<'_> {
-    fn drop(&mut self) {
-        if self.items.is_empty() {
-            return;
-        }
-        let mut work = Vec::new();
-        take_children(std::mem::take(&mut self.items), &mut work);
-        drain(work);
-    }
-}
-
-impl Drop for Document<'_> {
-    fn drop(&mut self) {
-        if let Some(v) = self.value.take() {
-            drain(vec![*v]);
         }
     }
 }

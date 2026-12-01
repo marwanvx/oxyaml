@@ -292,11 +292,11 @@ fn dnode(out: &mut String, n: &oxyaml_syntax::Node, src: &str) {
     out.push_str("{\"range\":");
     range3(out, n.range);
     let _ = write!(out, ",\"spaceBefore\":{}", n.space_before);
-    if let Some(t) = &n.tag {
+    if let Some(t) = n.tag() {
         out.push_str(",\"tag\":");
         s(out, t);
     }
-    if let Some(a) = &n.anchor {
+    if let Some(a) = n.anchor() {
         // the anchor token must be "&" + name in the source: the oracle cannot say where the token is
         let r = std::ops::Range::<usize>::from(a.range);
         assert_eq!(
@@ -307,11 +307,11 @@ fn dnode(out: &mut String, n: &oxyaml_syntax::Node, src: &str) {
         out.push_str(",\"anchor\":");
         s(out, &a.name);
     }
-    if let Some(c) = &n.comment {
+    if let Some(c) = n.comment() {
         out.push_str(",\"comment\":");
         s(out, c);
     }
-    if let Some(c) = &n.comment_before {
+    if let Some(c) = n.comment_before() {
         out.push_str(",\"commentBefore\":");
         s(out, c);
     }
@@ -611,8 +611,13 @@ fn main() {
             let Some(src) = args.get(1).and_then(|p| read(p)) else {
                 return;
             };
+            let t = std::time::Instant::now();
             let r = cst::parse(&src, true);
-            println!("{} top-level tokens", r.tokens.len());
+            let parsed = t.elapsed();
+            println!("{} top-level tokens, parse {parsed:?}", r.tokens.len());
+            let t = std::time::Instant::now();
+            drop(r);
+            println!("drop {:?}", t.elapsed());
         }
         _ => eprintln!("usage: dump cst|doc|ast FILE... | run FILE"),
     }

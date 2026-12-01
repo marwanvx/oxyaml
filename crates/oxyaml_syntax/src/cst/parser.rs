@@ -120,6 +120,8 @@ struct Parser<'a> {
     source: &'a str,
     ty: Ty,
     out: Vec<Node<'a>>,
+    /// The most nodes the stack held at a token (the nesting depth of the tree).
+    max_depth: usize,
     /// LineCounter.lineStarts (only when requested)
     line_starts: Option<Vec<usize>>,
 }
@@ -127,10 +129,51 @@ struct Parser<'a> {
 pub struct ParseResult<'a> {
     pub tokens: Vec<Node<'a>>,
     pub line_starts: Option<Vec<usize>>,
+    /// The tree is nested deeper than [`RECURSIVE_DROP_DEPTH`]: drop it without recursion.
+    deep: bool,
+}
+
+/// The deepest nesting the derived (recursive) drop handles; deeper trees are dismantled with a worklist.
+const RECURSIVE_DROP_DEPTH: usize = 256;
+
+impl Drop for ParseResult<'_> {
+    fn drop(&mut self) {
+        if self.deep {
+            super::tokens::dismantle(std::mem::take(&mut self.tokens));
+        }
+    }
 }
 
 /// Parse a whole YAML stream (the equivalent of `[...new Parser(lc.addNewLine).parse(src)]`).
 pub fn parse(src: &str, count_lines: bool) -> ParseResult<'_> {
+    let mut tokens = Vec::new();
+    let mut deep = false;
+    let line_starts = parse_streaming(src, count_lines, |node, depth| {
+        deep |= depth > RECURSIVE_DROP_DEPTH;
+        tokens.push(node);
+    });
+    ParseResult {
+        tokens,
+        line_starts,
+        deep,
+    }
+}
+
+/// Drops a node [`parse_streaming`] handed out, without recursion when it is nested deeply (`depth` as given).
+pub fn release(node: Node<'_>, depth: usize) {
+    if depth > RECURSIVE_DROP_DEPTH {
+        super::tokens::dismantle(vec![node]);
+    }
+}
+
+/// [`parse`] that hands each top-level node (and how deeply it nests) to `on_node` as soon as the parser has
+/// finished it, so a consumer can compose and drop one document at a time instead of holding the whole stream's
+/// tree. Returns the line starts. Pass the node to [`release`] when done with it.
+pub fn parse_streaming<'a>(
+    src: &'a str,
+    count_lines: bool,
+    mut on_node: impl FnMut(Node<'a>, usize),
+) -> Option<Vec<usize>> {
     let mut p = Parser {
         at_new_line: true,
         at_scalar: false,
@@ -141,17 +184,19 @@ pub fn parse(src: &str, count_lines: bool) -> ParseResult<'_> {
         source: "",
         ty: Ty::Scalar,
         out: Vec::new(),
+        max_depth: 0,
         line_starts: if count_lines { Some(vec![0]) } else { None },
     };
     {
-        let mut lx = Lexer::new(src, |s| p.next(s));
+        let mut lx = Lexer::new(src, |s| {
+            p.next(s);
+            p.hand_out(&mut on_node);
+        });
         lx.lex();
     }
     p.end();
-    ParseResult {
-        tokens: p.out,
-        line_starts: p.line_starts,
-    }
+    p.hand_out(&mut on_node);
+    p.line_starts
 }
 
 /// LineCounter.linePos: 1-indexed { line, col } (line 0 when before the first newline).
@@ -195,6 +240,7 @@ impl<'a> Parser<'a> {
 
     fn next(&mut self, source: &'a str) {
         self.source = source;
+        self.max_depth = self.max_depth.max(self.stack.len());
         if self.at_scalar {
             self.at_scalar = false;
             self.step();
@@ -239,6 +285,16 @@ impl<'a> Parser<'a> {
             _ => self.at_new_line = false,
         }
         self.offset += source.len();
+    }
+
+    /// Passes the finished top-level nodes on, with the deepest nesting seen since the last hand-out.
+    fn hand_out(&mut self, on_node: &mut impl FnMut(Node<'a>, usize)) {
+        if !self.out.is_empty() {
+            let depth = std::mem::replace(&mut self.max_depth, self.stack.len());
+            for node in self.out.drain(..) {
+                on_node(node, depth);
+            }
+        }
     }
 
     fn end(&mut self) {

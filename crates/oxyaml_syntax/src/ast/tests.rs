@@ -168,7 +168,7 @@ fn aliased_content_loses_its_custom_tag_return_type_like_yls() {
     let Some(Source::Node(n)) = doc.source(ast.node(b).source) else {
         panic!("node source")
     };
-    assert_eq!(n.anchor.as_ref().map(|a| a.name.as_str()), Some("x"));
+    assert_eq!(n.anchor().map(|a| a.name.as_str()), Some("x"));
 }
 
 #[test]

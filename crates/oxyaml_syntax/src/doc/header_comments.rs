@@ -5,35 +5,42 @@ use crate::cst::{self, Ty};
 /// The comments before each document of a stream: those at stream level since the previous document or `...`, then
 /// the comments of the document's own start tokens. Anything else at stream level (an error token, a stray `---`)
 /// drops the pending ones. Comments left over at the end form one more entry (upstream does the same, and
-/// `parse()` pairs entries with documents by index).
-pub(crate) fn document_header_comments(tokens: &[cst::Node<'_>]) -> Vec<Vec<String>> {
-    let mut result: Vec<Vec<String>> = Vec::new();
-    let mut pending: Vec<String> = Vec::new();
-    for token in tokens {
+/// `parse()` pairs entries with documents by index). Fed one top-level token at a time.
+#[derive(Default)]
+pub(crate) struct HeaderComments {
+    result: Vec<Vec<String>>,
+    pending: Vec<String>,
+}
+
+impl HeaderComments {
+    pub(crate) fn push(&mut self, token: &cst::Node<'_>) {
         match token {
             cst::Node::Source(t) => match t.ty {
-                Ty::Comment => pending.push(t.source.to_owned()),
+                Ty::Comment => self.pending.push(t.source.to_owned()),
                 Ty::Newline | Ty::Space | Ty::ByteOrderMark => {}
-                _ => pending.clear(),
+                _ => self.pending.clear(),
             },
             cst::Node::Directive { .. } => {}
             cst::Node::Document(d) => {
-                let mut comments = std::mem::take(&mut pending);
+                let mut comments = std::mem::take(&mut self.pending);
                 comments.extend(
                     d.start
                         .iter()
                         .filter(|t| t.ty == Ty::Comment)
                         .map(|t| t.source.to_owned()),
                 );
-                result.push(comments);
+                self.result.push(comments);
             }
-            _ => pending.clear(),
+            _ => self.pending.clear(),
         }
     }
-    if !pending.is_empty() {
-        result.push(pending);
+
+    pub(crate) fn finish(mut self) -> Vec<Vec<String>> {
+        if !self.pending.is_empty() {
+            self.result.push(self.pending);
+        }
+        self.result
     }
-    result
 }
 
 #[cfg(test)]
@@ -41,7 +48,13 @@ mod tests {
     use super::*;
 
     fn headers(src: &str) -> Vec<Vec<String>> {
-        document_header_comments(&cst::parse(src, false).tokens)
+        {
+        let mut h = HeaderComments::default();
+        for t in &cst::parse(src, false).tokens {
+            h.push(t);
+        }
+        h.finish()
+    }
     }
 
     #[test]
