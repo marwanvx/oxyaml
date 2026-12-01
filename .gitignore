@@ -7,3 +7,6 @@ node_modules/
 # Generated bench inputs and outputs
 /tools/bench/results/
 .DS_Store
+
+# Parity harness outputs
+/tools/parity/out/

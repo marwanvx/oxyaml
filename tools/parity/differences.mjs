@@ -1,0 +1,67 @@
+// Allow-list of intentional differences (docs/DIFFERENCES.md). Each entry neutralizes one
+// difference on BOTH normalized results before comparison; it must only hide what the entry
+// permits and leave everything else (including a violation of the entry) to show up as a diff.
+// neutralize(oracle, candidate, ctx) returns { oracle, candidate, notes } on clones.
+// ctx = { category, input }.
+const clone = (x) => (x === undefined ? undefined : structuredClone(x));
+const isInit = (r) => r && typeof r === 'object' && r.capabilities && typeof r.capabilities === 'object';
+
+export const differences = [
+  {
+    id: 1,
+    title: 'Position encoding',
+    applies: (r) => isInit(r.oracle) || isInit(r.candidate),
+    neutralize(o, c, ctx) {
+      // yls never advertises positionEncoding (UTF-16 only). The candidate may advertise
+      // 'utf-8' only when the scenario offered it; otherwise it must be absent or 'utf-16'.
+      const offered = ctx.input === 'initialize-utf8-offered';
+      const enc = c?.capabilities?.positionEncoding;
+      const ok = enc === undefined || enc === 'utf-16' || (offered && enc === 'utf-8');
+      if (ok && o?.capabilities) delete o.capabilities.positionEncoding;
+      if (ok && c?.capabilities) delete c.capabilities.positionEncoding;
+      return { notes: ok && enc ? ['positionEncoding=' + enc] : [] };
+    },
+  },
+  {
+    id: 3,
+    title: 'serverInfo',
+    applies: (r) => isInit(r.oracle) || isInit(r.candidate),
+    neutralize(o, c) {
+      // Candidate must still report a serverInfo with a string name and version.
+      const valid = typeof c?.serverInfo?.name === 'string' && typeof c?.serverInfo?.version === 'string';
+      if (valid && o?.serverInfo) {
+        o.serverInfo = { name: '<server>', version: '<version>' };
+        c.serverInfo = { name: '<server>', version: '<version>' };
+      }
+      return { notes: [] };
+    },
+  },
+  {
+    id: 4,
+    title: 'Capabilities not yet built',
+    applies: (r) => isInit(r.oracle) && isInit(r.candidate),
+    neutralize(o, c) {
+      // Honest rule: a capability the candidate advertises must equal yls's (compared as usual,
+      // and an extra one yls lacks stays a diff). A capability the candidate lacks is dropped
+      // from the oracle side only: it is "not built yet".
+      const dropped = [];
+      for (const k of Object.keys(o.capabilities)) {
+        if (!(k in c.capabilities)) { delete o.capabilities[k]; dropped.push(k); }
+      }
+      return { notes: dropped.length ? ['not advertised: ' + dropped.join(', ')] : [] };
+    },
+  },
+];
+
+/** Applies every applicable entry. Returns { oracle, candidate, applied: [{id,title,notes}] }. */
+export function applyDifferences(oracle, candidate, ctx) {
+  const o = clone(oracle);
+  const c = clone(candidate);
+  const applied = [];
+  for (const d of differences) {
+    if (!d.applies({ oracle: o, candidate: c })) continue;
+    const { notes } = d.neutralize(o, c, ctx);
+    applied.push({ id: d.id, title: d.title, notes });
+  }
+  return { oracle: o, candidate: c, applied };
+}

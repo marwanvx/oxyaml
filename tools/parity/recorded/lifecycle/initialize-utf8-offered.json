@@ -1,0 +1,41 @@
+{
+  "capabilities": {
+    "codeActionProvider": true,
+    "codeLensProvider": {
+      "resolveProvider": false
+    },
+    "completionProvider": {
+      "resolveProvider": false
+    },
+    "definitionProvider": true,
+    "documentFormattingProvider": false,
+    "documentLinkProvider": {},
+    "documentOnTypeFormattingProvider": {
+      "firstTriggerCharacter": "\n"
+    },
+    "documentRangeFormattingProvider": false,
+    "documentSymbolProvider": true,
+    "executeCommandProvider": {
+      "commands": [
+        "jumpToSchema"
+      ]
+    },
+    "foldingRangeProvider": true,
+    "hoverProvider": true,
+    "renameProvider": {
+      "prepareProvider": true
+    },
+    "selectionRangeProvider": true,
+    "textDocumentSync": 2,
+    "workspace": {
+      "workspaceFolders": {
+        "changeNotifications": true,
+        "supported": true
+      }
+    }
+  },
+  "serverInfo": {
+    "name": "yaml-language-server",
+    "version": "2.0.0"
+  }
+}
