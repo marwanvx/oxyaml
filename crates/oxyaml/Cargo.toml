@@ -1,0 +1,14 @@
+[package]
+name = "oxyaml"
+description = "A fast YAML language server and schema checker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+oxyaml_server.workspace = true

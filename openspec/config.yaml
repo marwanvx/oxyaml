@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  oxyaml is a Rust drop-in replacement for redhat-developer/yaml-language-server ("yls", the oracle,
+  pinned in tools/oracle/package.json). Observable behaviour must match the oracle unless listed in
+  docs/DIFFERENCES.md. Correctness is measured by the parity harness (tools/parity) per category.
+  Must work on Linux, macOS and Windows (x86-64 and arm64). No Node.js at runtime.
+  Read AGENTS.md (rules, domain concepts) and docs/ARCHITECTURE.md before designing.
+
+rules:
+  proposal:
+    - State the parity categories and performance budgets the change affects.
+    - Keep under 500 words and state what is out of scope.
+  specs:
+    - Requirements describe LSP-observable behaviour (requests, responses, diagnostics, settings), never crate or type names.
+    - Each requirement has at least one WHEN/THEN scenario that the parity harness or a test can check.
+  design:
+    - Every new dependency names its version, maintenance signal and the alternative considered.
+  tasks:
+    - Each task states its verification command (cargo test name, parity category, or bench row).
+    - Each task group ends with a refactor check (duplicated helpers, stringly-typed values, missing domain types).
+
+operations:
+  apply:
+    guidance:
+      - Fully specified tasks may be delegated to Sonnet subagents; the orchestrator reviews each result against the spec in a fresh context.
+      - Update STATUS.md numbers with the command that produced them.
+  archive:
+    guidance:
+      - Archive only when the change's exit gate in docs/PLAN.md is met; record parity numbers in STATUS.md first.
