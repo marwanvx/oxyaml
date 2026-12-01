@@ -43,6 +43,16 @@ in STATUS.md.
 Commits and PRs: no Co-Authored-By or "Generated with" lines, no AI attribution of any kind.
 Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 
+## Token discipline (from the M0 review, 2026-12-01)
+- One fresh subagent per task with a short handoff (files, decisions, test names), not one agent resumed
+  across tasks: a resumed agent carries its whole history into every new task.
+- Ask subagents for reports of at most 15 lines (numbers, decisions, files); details stay in files.
+- Review with `git diff --stat` plus targeted reads of risky spots, not whole files pasted into the chat.
+- Fewer, bigger orchestrator turns: gather everything a decision needs in one script; wait with one
+  blocking call, not repeated polls.
+- Size a measurement to the decision: a spike whose result follows from first principles gets the
+  smallest test that confirms it.
+
 ## Lessons (append the same day you learn one)
 - 2026-12-01: `rlsp-yaml` (Rust) is fast but missed a plain schema type error and reported
   180 false style warnings on a valid file. Speed without parity is worthless; parity first.
