@@ -24,7 +24,7 @@ const SETS = ['smoke', 'broken', 'unicode', 'full', 'all'];
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
-  console.error('usage: node tools/parity/run.mjs [--set ' + SETS.join('|') + '] [--category <name>...] (--record | --replay | --live) [--check] [--write-baseline] [-- <server command...>]');
+  console.error('usage: node tools/parity/run.mjs [--set ' + SETS.join('|') + '] [--category <name>...] (--record | --replay | --live) [--check] [--write-baseline] [-- <server command...>]\n       node tools/parity/run.mjs --self-test');
   process.exit(2);
 }
 
@@ -43,12 +43,13 @@ for (let i = 0; i < flags.length; i++) {
     opts.mode = f.slice(2);
   } else if (f === '--check') opts.check = true;
   else if (f === '--write-baseline') opts.writeBaseline = true;
+  else if (f === '--self-test') { opts.selfTest = true; opts.set = 'all'; }
   else usage('unknown argument ' + f);
 }
-if (!opts.mode) usage('one of --record, --replay, --live is required');
+if (!opts.mode && !opts.selfTest) usage('one of --record, --replay, --live is required');
 if (opts.writeBaseline && opts.mode !== 'replay') usage('--write-baseline needs --replay');
 if (!SETS.includes(opts.set)) usage('unknown --set ' + opts.set);
-if (opts.mode !== 'record' && !serverCmd.length) usage('--' + opts.mode + ' needs a server command after --');
+if (opts.mode !== 'record' && !opts.selfTest && !serverCmd.length) usage('--' + opts.mode + ' needs a server command after --');
 
 // ---- categories
 const catDir = path.join(here, 'categories');
@@ -87,7 +88,7 @@ function corpusHash() {
 }
 // The pinned version comes from tools/oracle/package.json, so replay works without installing yls (CI).
 const oracleVersion = JSON.parse(fs.readFileSync(path.join(repoRoot, 'tools/oracle/package.json'), 'utf8')).dependencies['yaml-language-server'];
-if (opts.mode !== 'replay') {
+if (opts.mode !== 'replay' && !opts.selfTest) {
   const installedPkg = path.join(oraclePkg, 'package.json');
   const installed = fs.existsSync(installedPkg) ? JSON.parse(fs.readFileSync(installedPkg, 'utf8')).version : null;
   if (installed !== oracleVersion) {
@@ -229,12 +230,12 @@ function writeBaseline(summary) {
 }
 
 /** Returns true when nothing regressed versus baseline.json; prints what did. */
-function checkAgainstBaseline(summary) {
-  if (!fs.existsSync(baselinePath)) { console.error('check: no baseline.json; run cargo xtask parity-baseline'); return false; }
+function checkAgainstBaseline(summary, err = console.error) {
+  if (!fs.existsSync(baselinePath)) { err('check: no baseline.json; run cargo xtask parity-baseline'); return false; }
   const base = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
-  if (base.oracleVersion !== oracleVersion) { console.error('check: baseline is for oracle ' + base.oracleVersion + ', pinned is ' + oracleVersion); return false; }
+  if (base.oracleVersion !== oracleVersion) { err('check: baseline is for oracle ' + base.oracleVersion + ', pinned is ' + oracleVersion); return false; }
   const want = base.sets[opts.set];
-  if (!want) { console.error('check: baseline.json has no set "' + opts.set + '"'); return false; }
+  if (!want) { err('check: baseline.json has no set "' + opts.set + '"'); return false; }
   const have = Object.fromEntries(summary.map((s) => [s.category, s]));
   const problems = [];
   for (const [name, b] of Object.entries(want)) {
@@ -245,13 +246,57 @@ function checkAgainstBaseline(summary) {
       problems.push(name + ': regressed from ' + b.passed + '/' + b.total + ' = ' + b.percent + '% to ' + s.passed + '/' + s.total + ' = ' + pct(s) + '%');
     }
   }
-  for (const p of problems) console.error('REGRESSION ' + p);
-  if (problems.length) console.error('see ' + path.relative(repoRoot, path.join(outDir, 'report.md')));
+  for (const p of problems) err('REGRESSION ' + p);
+  if (problems.length) err('see ' + path.relative(repoRoot, path.join(outDir, 'report.md')));
   else console.log('check: no regression versus baseline.json (set ' + opts.set + ')');
   return !problems.length;
 }
 
+// ---- self-test: no server, no yls. The recordings compared with themselves must be 100% and
+// regression-free; one changed leaf must show up as a mismatch and as a REGRESSION.
+function leafPaths(value, trail = []) {
+  if (value === null || typeof value !== 'object') return [trail];
+  return Object.entries(value).flatMap(([k, v]) => leafPaths(v, [...trail, k]));
+}
+
+function selfTest() {
+  const recorded = loadRecorded();
+  const clone = () => structuredClone(recorded);
+  const failures = [];
+  const same = compare(recorded, clone());
+  const bad = same.reduce((n, s) => n + s.mismatches.length, 0);
+  if (bad || !same.length || same.some((s) => !s.total)) failures.push('identical recordings did not match 100%');
+  if (!checkAgainstBaseline(same, (m) => failures.push('identical recordings: ' + m))) failures.push('identical recordings regressed versus baseline.json');
+
+  // Change one leaf (the first one the DIFFERENCES rules do not mask) and expect it to be caught.
+  let caught = false;
+  outer: for (const cat of Object.keys(recorded)) {
+    for (const key of Object.keys(recorded[cat])) {
+      for (const trail of leafPaths(recorded[cat][key])) {
+        if (!trail.length) continue;
+        const changed = clone();
+        let holder = changed[cat][key];
+        for (const k of trail.slice(0, -1)) holder = holder[k];
+        const last = trail[trail.length - 1];
+        holder[last] = typeof holder[last] === 'string' ? holder[last] + ' (changed)' : typeof holder[last] === 'number' ? holder[last] + 1 : !holder[last];
+        const summary = compare(recorded, changed);
+        if (!summary.some((s) => s.mismatches.length)) continue;
+        const messages = [];
+        const ok = checkAgainstBaseline(summary, (m) => messages.push(m));
+        if (ok || !messages.some((m) => m.startsWith('REGRESSION'))) failures.push('a changed value in ' + cat + '/' + key + ' was not reported as a REGRESSION');
+        caught = true;
+        break outer;
+      }
+    }
+  }
+  if (!caught) failures.push('no changed leaf produced a mismatch');
+  for (const f of failures) console.error('self-test: FAILED: ' + f);
+  if (!failures.length) console.log('self-test: ok');
+  return failures.length === 0;
+}
+
 // ---- main
+if (opts.selfTest) process.exit(selfTest() ? 0 : 1);
 if (opts.mode === 'record') {
   record(await runServer(serverCmd.length ? serverCmd : ORACLE_CMD, 'oracle'));
   process.exit(0);

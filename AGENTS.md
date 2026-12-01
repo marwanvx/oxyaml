@@ -13,7 +13,9 @@ dependencies) before touching code.
 ## Commands
 | What | Command |
 |---|---|
-| Everything CI checks (fmt, clippy `-D warnings`, tests) | `cargo xtask ci` |
+| Everything CI checks (lint, fmt, clippy `-D warnings`, tests) | `cargo xtask ci` |
+| Repo checks only (deps table, DIFFERENCES tests, LSP literals, stale change paths, pinned actions, `test-requests`, typos/deny if installed) | `cargo xtask lint` |
+| Finish a task: ci + parity replay, tick, STATUS.md, commit, push | `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]` |
 | Build / one test | `cargo build`, `cargo test -p <crate> <name>` |
 | Release build for numbers | `cargo build --release` (profiles: `Cargo.toml`; `profiling` for flame graphs) |
 | Oracle install | `npm ci --prefix tools/oracle` |
@@ -29,7 +31,7 @@ In every other file, `openspec` means the OpenSpec command above.
   `openspec-apply-change` skill; tick a task only when its verification command passed.
 - M2–M5 `design.md` and `tasks.md` are drafts. At milestone start, re-plan them against the
   archived specs in `openspec/specs/` and the M0 parser decision, then remove the draft line.
-- One chat per milestone: after every task, tick it, update STATUS.md "Next action", commit and push. When a
+- One chat per milestone: after every task run `cargo xtask done <id> -m "<message>"`, which verifies, ticks the task, updates STATUS.md "Next action", commits and pushes. It commits the whole tree (`git add -A`), so run it only when no subagent is still editing. When a
   milestone closes or the chat gets compacted, save and stop; the next chat starts with `/oxyaml`.
 - Archive as `openspec/config.yaml` (`archive` guidance) says, so `openspec/specs/` always describes what is built.
 

@@ -59,6 +59,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
+      # The harness itself: identical recordings match, a changed value is a REGRESSION.
+      - run: node tools/parity/run.mjs --self-test
+      - run: OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.2.0 validate --all --strict
       - run: cargo build --bin oxyaml
       - run: node tools/parity/run.mjs --set all --replay --check -- target/debug/oxyaml --stdio
   # M1 adds instruction-count benchmarks and a scheduled fuzz job.

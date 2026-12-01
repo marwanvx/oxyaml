@@ -1,6 +1,8 @@
 //! Repository automation. Run `cargo xtask help` for the list of tasks.
 
 mod corpus;
+mod done;
+mod lint;
 mod parity;
 
 use std::process::{Command, ExitCode};
@@ -8,7 +10,15 @@ use std::process::{Command, ExitCode};
 const TASKS: &[(&str, &str)] = &[
     (
         "ci",
-        "format check, clippy with warnings denied, tests (same as CI)",
+        "lint, format check, clippy with warnings denied, tests (same as CI)",
+    ),
+    (
+        "lint",
+        "repository checks: dependency docs, DIFFERENCES tests, LSP literals, stale paths, pinned actions",
+    ),
+    (
+        "done",
+        "<task-id> -m <msg> [--next <text>] [--no-push]: ci + parity replay, tick, STATUS.md, commit, push",
     ),
     (
         "corpus",
@@ -22,9 +32,20 @@ const TASKS: &[(&str, &str)] = &[
 ];
 
 fn main() -> ExitCode {
-    let task = std::env::args().nth(1).unwrap_or_else(|| "help".to_owned());
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let task = args.first().cloned().unwrap_or_else(|| "help".to_owned());
     if task == "ci" {
-        return ci();
+        return if ci_steps() {
+            ExitCode::SUCCESS
+        } else {
+            ExitCode::FAILURE
+        };
+    }
+    if task == "lint" {
+        return lint::run();
+    }
+    if task == "done" {
+        return done::run(&args[1..]);
     }
     if task == "corpus" {
         return corpus::run();
@@ -38,7 +59,11 @@ fn main() -> ExitCode {
     ExitCode::SUCCESS
 }
 
-fn ci() -> ExitCode {
+/// Runs lint, then the same steps as CI; true when all pass.
+fn ci_steps() -> bool {
+    if !lint::check() {
+        return false;
+    }
     let steps: &[&[&str]] = &[
         &["fmt", "--all", "--check"],
         &[
@@ -70,8 +95,8 @@ fn ci() -> ExitCode {
             .status()
             .is_ok_and(|status| status.success());
         if !ok {
-            return ExitCode::FAILURE;
+            return false;
         }
     }
-    ExitCode::SUCCESS
+    true
 }

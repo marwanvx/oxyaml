@@ -93,6 +93,7 @@ fn fetch_all(corpus: &Path) -> Result<(), String> {
 
     let mut failed = 0;
     let mut total = 0;
+    let mut counts = Vec::new();
     for (source, result) in sources.iter().zip(&results) {
         match result {
             Ok(fetched) => {
@@ -107,13 +108,32 @@ fn fetch_all(corpus: &Path) -> Result<(), String> {
     }
     println!();
     for source in &sources {
-        let count = count_yaml(&data.join(&source.name));
+        let (count, files) = count_files(&data.join(&source.name));
+        counts.push((source.name.clone(), files));
         total += count;
         println!("{:<20} {count:>6} yaml files", source.name);
     }
     println!("{:<20} {total:>6} yaml files", "total");
     if failed > 0 {
         return Err(format!("{failed} source(s) failed"));
+    }
+    check_counts(total, &counts)
+}
+
+/// Fewest YAML files the pinned corpus may hold; a silent sparse-checkout miss would shrink it.
+const MIN_YAML_FILES: usize = 3_000;
+
+/// Guards against an empty or half-fetched corpus. `counts` is (source, files of any kind).
+fn check_counts(total_yaml: usize, counts: &[(String, usize)]) -> Result<(), String> {
+    if let Some((name, _)) = counts.iter().find(|(_, files)| *files == 0) {
+        return Err(format!(
+            "tools/corpus/manifest.txt: source `{name}` fetched zero files; fix its patterns"
+        ));
+    }
+    if total_yaml < MIN_YAML_FILES {
+        return Err(format!(
+            "tools/corpus/manifest.txt: only {total_yaml} yaml files (minimum {MIN_YAML_FILES}); a source or pattern lost files"
+        ));
     }
     Ok(())
 }
@@ -180,8 +200,10 @@ fn git(dir: &Path, args: &[&str]) -> Result<String, String> {
     }
 }
 
-fn count_yaml(dir: &Path) -> usize {
+/// Returns (YAML files, all files) below `dir`, ignoring `.git`.
+fn count_files(dir: &Path) -> (usize, usize) {
     let mut count = 0;
+    let mut all = 0;
     let mut stack: Vec<PathBuf> = vec![dir.to_path_buf()];
     while let Some(current) = stack.pop() {
         let Ok(entries) = fs::read_dir(&current) else {
@@ -196,11 +218,30 @@ fn count_yaml(dir: &Path) -> usize {
                 if entry.file_name() != ".git" {
                     stack.push(path);
                 }
-            } else if kind.is_file() && path.extension().is_some_and(|e| e == "yaml" || e == "yml")
-            {
-                count += 1;
+            } else if kind.is_file() {
+                all += 1;
+                if path.extension().is_some_and(|e| e == "yaml" || e == "yml") {
+                    count += 1;
+                }
             }
         }
     }
-    count
+    (count, all)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::check_counts;
+
+    #[test]
+    fn guard_accepts_a_healthy_corpus() {
+        assert!(check_counts(4_000, &[("a".to_owned(), 5)]).is_ok());
+    }
+
+    #[test]
+    fn guard_rejects_an_empty_source_and_a_small_total() {
+        let empty = check_counts(4_000, &[("a".to_owned(), 5), ("b".to_owned(), 0)]);
+        assert!(empty.is_err_and(|e| e.contains("`b`")));
+        assert!(check_counts(2_999, &[("a".to_owned(), 5)]).is_err());
+    }
 }
