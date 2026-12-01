@@ -103,3 +103,6 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 - 2026-12-01: the server's peak RSS on big.yaml was 903 MB while one parse peaks at 139 MB: glibc keeps one malloc arena per worker
   thread and none gives freed memory back. Measure memory once more with `MALLOC_ARENA_MAX=1` to split live data from allocator
   retention before optimising either. Also: requests on one document version must share one parse (open ran two side by side).
+- 2026-12-01: CI parity failed with "Maximum call stack size exceeded" in the harness itself: yls answers selection ranges of an alias
+  cycle (`&a [ 1, *a ]`) with 3 MB of nested JSON, and the recursive normalize passed locally at Node's default stack but not on the
+  runner (fails locally at `--stack-size=700`). The harness now re-runs itself with a 4 MB stack. Test harness margins, not only results.

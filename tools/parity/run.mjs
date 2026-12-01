@@ -13,6 +13,15 @@ import { normalize } from './normalize.mjs';
 import { applyDifferences } from './differences.mjs';
 import { diff, formatDiff } from './diff.mjs';
 import { SETS, selectFiles } from '../corpus/sets.mjs';
+import { spawnSync } from 'node:child_process';
+
+// Selection ranges of an alias cycle nest thousands of levels (`&a [ 1, *a ]`: 3 MB of JSON) and the recursive normalize
+// overflows Node's default ~1 MB JS stack on some machines, so the harness re-runs itself with 4 MB (Linux/macOS main
+// threads have 8 MB). shortcut: Windows keeps the default (1 MB thread stack), make normalize iterative if it must run there.
+if (process.platform !== 'win32' && !process.execArgv.some((a) => a.startsWith('--stack-size'))) {
+  const r = spawnSync(process.execPath, ['--stack-size=4000', ...process.execArgv, ...process.argv.slice(1)], { stdio: 'inherit' });
+  process.exit(r.status ?? 1);
+}
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
