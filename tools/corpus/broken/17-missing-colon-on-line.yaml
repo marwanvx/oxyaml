@@ -1,0 +1,4 @@
+name: build
+run: make
+env test
+retries: 3

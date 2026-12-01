@@ -1,0 +1,7 @@
+matrix:
+  include:
+    - os: linux
+      versions:
+        - 1
+       - 2
+   - os: mac

@@ -1,0 +1,5 @@
+base: &anchor
+other: &
+list:
+  - &a1
+  - *a1 extra

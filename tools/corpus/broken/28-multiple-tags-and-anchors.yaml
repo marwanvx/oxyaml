@@ -1,0 +1,4 @@
+a: !!str !!int 1
+b: &x &y value
+c: !!map &x2 *x
+d: !!seq [1] !!str

@@ -1,0 +1,7 @@
+jobs:
+  test:
+    steps:
+      - run: |0
+          echo hello
+      - run: >9x
+          echo there

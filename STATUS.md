@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 2.2 (smoke, broken and unicode sets).
+Current milestone: **M0 foundation** (in progress). Next action: task 3.1 (parser bake-off spikes, running).
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
