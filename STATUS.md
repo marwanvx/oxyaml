@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: archive m0-foundation, then start M1 in a new chat (`/oxyaml`).
+Current milestone: **M0 foundation done** (archived 2026-12-01). Next action: M1 `m1-syntax-and-structure` — re-plan its draft design.md/tasks.md first (AGENTS.md "Work loop"), starting the parser from branch `spike/m0-parser-bakeoff`.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
@@ -22,7 +22,7 @@ Budgets these are compared against: [docs/PLAN.md](docs/PLAN.md#performance-budg
 
 ## Parser (M0 bake-off)
 Chosen: a Rust port of eemeli/yaml 2.8.3 (the oracle's parser); table and reasons in
-`openspec/changes/m0-foundation/design.md` Decision 3. Numbers from the spike on branch `spike/m0-parser-bakeoff`:
+`openspec/changes/archive/2026-12-01-m0-foundation/design.md` Decision 3. Numbers from the spike on branch `spike/m0-parser-bakeoff`:
 `cd spikes/parser-eemeli-port && cargo build --release && ./bench.sh` (timings, RSS) and `node compare.mjs --list` (CST equality).
 
 | Parser | big.yaml parse | small.yaml parse | big RSS | CST equal to the oracle's |
