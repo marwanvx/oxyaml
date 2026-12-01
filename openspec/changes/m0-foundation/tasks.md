@@ -16,7 +16,7 @@
 ## 4. Parity harness
 - [x] 4.1 Implement `tools/parity/run.mjs` with the lifecycle category, normalization, record and replay modes; verify running it on yls against itself reports 100%.
 - [x] 4.2 Create `tools/parity/baseline.json` with `cargo xtask parity-baseline` (or `run.mjs --record`); verify the file lists every category with its current number.
-- [ ] 4.3 Add a `parity` CI job (replay mode, smoke set on PRs) that fails on any regression versus the baseline; verify by introducing a deliberate difference on a branch.
+- [x] 4.3 Add a `parity` CI job (replay mode, smoke set on PRs) that fails on any regression versus the baseline; verify by introducing a deliberate difference on a branch.
 - [ ] 4.4 Refactor check: one LSP client module shared by bench and parity; verify `cargo xtask ci` and both tools run.
 
 ## 5. Server skeleton

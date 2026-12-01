@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 4.3 (parity CI job, branch proof running); 5.2 in progress; 3.2 after the eemeli-port spike.
+Current milestone: **M0 foundation** (in progress). Next action: task 4.4 (shared LSP client refactor check); 5.2 in progress; 3.2 after the eemeli-port spike.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
