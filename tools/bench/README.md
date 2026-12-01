@@ -9,7 +9,10 @@ badEdit (the schema error the server reported), editToDiagAvgMs, completionMs, h
 node tools/bench/gen.mjs                    # writes tools/bench/results/{small,big}.yaml + deployment.json
 node tools/bench/drive.mjs tools/bench/results/small.yaml tools/bench/results/deployment.json -- node tools/oracle/node_modules/yaml-language-server/bin/yaml-language-server --stdio
 node tools/bench/drive.mjs tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
+node tools/bench/drive.mjs --init-only tools/bench/results/big.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
 ```
+`--init-only` stops after `initialize` and prints only initMs and peakRssMB (for a server that has no
+diagnostics, completion or hover yet).
 
 Baseline numbers and the machine they came from are in ../../STATUS.md. Every number there names
 the command that produced it.

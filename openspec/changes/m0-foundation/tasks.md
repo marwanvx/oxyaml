@@ -29,5 +29,5 @@
 - [ ] 5.7 Refactor check across oxyaml_server; verify `cargo xtask ci` and no stringly-typed positions or URIs.
 
 ## 6. Status
-- [ ] 6.1 Run `tools/bench/drive.mjs` for oxyaml startup on small and big; verify STATUS.md updated with numbers from that command.
+- [x] 6.1 Run `tools/bench/drive.mjs` for oxyaml startup on small and big; verify STATUS.md updated with numbers from that command.
 - [ ] 6.2 Record M0 token use; verify STATUS.md updated with numbers from the session reports.

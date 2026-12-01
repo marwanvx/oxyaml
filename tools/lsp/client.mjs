@@ -46,17 +46,23 @@ export class LspClient {
     this.server.stderr.on('data', (c) => { this.stderr = (this.stderr + c).slice(-8192); });
     this.server.stdout.on('data', (c) => this._onData(c));
     if (sampleRss && process.platform === 'linux') {
-      this._sampler = setInterval(() => {
-        try {
-          const m = /VmRSS:\s+(\d+)/.exec(fs.readFileSync('/proc/' + this.server.pid + '/status', 'utf8'));
-          if (m) this.peakRssKb = Math.max(this.peakRssKb, Number(m[1]));
-        } catch {}
-      }, 10);
+      this._sampler = setInterval(() => this._sampleRss(), 10);
     }
   }
 
+  // VmHWM is the kernel's high-water mark of the resident set, so a short-lived peak between
+  // samples is not missed; the interval only keeps the last value while the process is alive.
+  _sampleRss() {
+    try {
+      const m = /VmHWM:\s+(\d+)/.exec(fs.readFileSync('/proc/' + this.server.pid + '/status', 'utf8'));
+      if (m) this.peakRssKb = Math.max(this.peakRssKb, Number(m[1]));
+    } catch {}
+  }
+
   get peakRssMB() {
-    return process.platform === 'linux' ? Number((this.peakRssKb / 1024).toFixed(1)) : null;
+    if (process.platform !== 'linux') return null;
+    this._sampleRss();
+    return Number((this.peakRssKb / 1024).toFixed(1));
   }
 
   _send(msg) {

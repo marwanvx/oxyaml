@@ -8,6 +8,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { LspClient, defaultSettings } from '../lsp/client.mjs';
 
+// --init-only: stop after the initialize round trip (for servers without diagnostics, completion or hover yet).
+const initOnly = process.argv[2] === '--init-only';
+if (initOnly) process.argv.splice(2, 1);
 const sep = process.argv.indexOf('--');
 if (sep !== 4 || process.argv.length < 6) {
   console.error('usage: node drive.mjs <file.yaml> <schema.json> -- <server command> [args...]');
@@ -39,6 +42,12 @@ await request('initialize', {
 notify('initialized', {});
 notify('workspace/didChangeConfiguration', { settings });
 out.initMs = ms(t);
+if (initOnly) {
+  out.peakRssMB = client.peakRssMB;
+  client.kill();
+  console.log(JSON.stringify(out));
+  process.exit(0);
+}
 
 t = now();
 let wait = diagnostics(uri, 1);
