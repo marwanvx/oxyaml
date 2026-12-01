@@ -5,7 +5,8 @@
 use std::sync::Arc;
 
 use gen_lsp_types::{
-    ConfigurationItem, ConfigurationParams, LspRequestMethod, Registration, RegistrationParams,
+    ConfigurationItem, ConfigurationParams, LspNotificationMethod, LspRequestMethod, Registration,
+    RegistrationParams,
 };
 use lsp_server::Response;
 use serde_json::{Value, json};
@@ -26,7 +27,9 @@ pub(crate) fn initialized(session: &mut Session, _params: &Value) {
     if session.client.registers_config_changes {
         let registration = Registration {
             id: "oxyaml-didChangeConfiguration".to_owned(),
-            method: "workspace/didChangeConfiguration".to_owned(),
+            method: LspNotificationMethod::WorkspaceDidChangeConfiguration
+                .as_str()
+                .to_owned(),
             // yls sends an empty object here.
             register_options: Some(json!({})),
         };

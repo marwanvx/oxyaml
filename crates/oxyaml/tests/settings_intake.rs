@@ -3,19 +3,8 @@
 
 mod common;
 
-use std::time::Duration;
-
-use common::{Client, configuration_capabilities};
+use common::{Client, QUIET, configuration_capabilities};
 use serde_json::{Value, json};
-
-const QUIET: Duration = Duration::from_millis(300);
-
-fn initialized_client(capabilities: &Value) -> Client {
-    let mut client = Client::spawn(&["--stdio"]);
-    client.initialize(capabilities);
-    client.notify("initialized", &json!({}));
-    client
-}
 
 fn settings(client: &mut Client) -> Value {
     client.request("oxyaml/test/settings", &json!({}))["result"].clone()
@@ -35,7 +24,7 @@ fn defaults_apply_before_any_configuration() {
 
 #[test]
 fn pull_requests_exactly_the_four_sections_after_initialized() {
-    let client = initialized_client(&configuration_capabilities());
+    let client = Client::spawn_started(&configuration_capabilities());
     let request = client.recv();
     assert_eq!(request["method"], "workspace/configuration");
     assert_eq!(request["params"], four_sections());
@@ -43,7 +32,7 @@ fn pull_requests_exactly_the_four_sections_after_initialized() {
 
 #[test]
 fn pulled_configuration_is_applied() {
-    let mut client = initialized_client(&configuration_capabilities());
+    let mut client = Client::spawn_started(&configuration_capabilities());
     let request = client.recv();
     client.respond(
         &request,
@@ -59,7 +48,7 @@ fn pulled_configuration_is_applied() {
 
 #[test]
 fn null_sections_keep_the_defaults() {
-    let mut client = initialized_client(&configuration_capabilities());
+    let mut client = Client::spawn_started(&configuration_capabilities());
     let request = client.recv();
     client.respond(&request, &json!([null, null, null, null]));
     let defaults = settings(&mut Client::spawn_initialized());
@@ -68,7 +57,7 @@ fn null_sections_keep_the_defaults() {
 
 #[test]
 fn failed_pull_keeps_the_settings_and_the_server_serving() {
-    let mut client = initialized_client(&configuration_capabilities());
+    let mut client = Client::spawn_started(&configuration_capabilities());
     let request = client.recv();
     client.respond_error(&request, "no configuration");
     assert_eq!(settings(&mut client)["validate"], true);
@@ -76,7 +65,7 @@ fn failed_pull_keeps_the_settings_and_the_server_serving() {
 
 #[test]
 fn did_change_configuration_pulls_again() {
-    let mut client = initialized_client(&configuration_capabilities());
+    let mut client = Client::spawn_started(&configuration_capabilities());
     let first = client.recv();
     client.respond(&first, &json!([{"validate": false}, null, null, null]));
     assert_eq!(settings(&mut client)["validate"], false);
@@ -94,7 +83,7 @@ fn did_change_configuration_pulls_again() {
 fn registers_for_configuration_changes_like_yls() {
     // yls registers when the client supports configuration and dynamic registration of
     // formatting, and sends an empty registerOptions object.
-    let mut client = initialized_client(&json!({
+    let mut client = Client::spawn_started(&json!({
         "workspace": {"configuration": true},
         "textDocument": {"formatting": {"dynamicRegistration": true}}
     }));
@@ -113,7 +102,7 @@ fn registers_for_configuration_changes_like_yls() {
 
 #[test]
 fn push_only_client_gets_no_request_and_uses_pushed_settings() {
-    let mut client = initialized_client(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     assert_eq!(client.recv_within(QUIET), None);
 
     client.notify(
@@ -128,7 +117,7 @@ fn push_only_client_gets_no_request_and_uses_pushed_settings() {
 
 #[test]
 fn a_pulling_client_ignores_pushed_values_and_pulls() {
-    let mut client = initialized_client(&configuration_capabilities());
+    let mut client = Client::spawn_started(&configuration_capabilities());
     let first = client.recv();
     client.respond(&first, &json!([null, null, null, null]));
     client.notify(

@@ -16,6 +16,12 @@ use serde_json::{Value, json};
 
 const TIMEOUT: Duration = Duration::from_secs(10);
 
+/// How long to wait to prove that the server sends nothing.
+pub const QUIET: Duration = Duration::from_millis(300);
+
+/// JSON-RPC `InternalError`: the answer to a request whose handler panicked.
+pub const INTERNAL_ERROR: i64 = -32603;
+
 /// How a server process ended.
 #[derive(Debug)]
 pub struct Exit {
@@ -117,7 +123,7 @@ impl Client {
         self.send(&json!({
             "jsonrpc": "2.0",
             "id": request["id"],
-            "error": {"code": -32603, "message": message}
+            "error": {"code": INTERNAL_ERROR, "message": message}
         }));
     }
 
@@ -125,6 +131,14 @@ impl Client {
     pub fn spawn_initialized() -> Self {
         let mut client = Self::spawn(&["--stdio"]);
         client.initialize(&json!({}));
+        client
+    }
+
+    /// A client that has sent `initialize` with `capabilities` and then `initialized`.
+    pub fn spawn_started(capabilities: &Value) -> Self {
+        let mut client = Self::spawn(&["--stdio"]);
+        client.initialize(capabilities);
+        client.notify("initialized", &json!({}));
         client
     }
 

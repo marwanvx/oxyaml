@@ -11,12 +11,13 @@
 use std::time::{Duration, Instant};
 
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
-use lsp_server::{ErrorCode, ResponseError};
+use lsp_server::ErrorCode;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::cancel::CancelToken;
 use crate::routes::{HandlerResult, LocalNotification, RequestRoute};
+use crate::scheduler::error;
 use crate::session::{Session, Snapshot};
 
 const ECHO: &str = "oxyaml/test/echo";
@@ -51,11 +52,8 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
 
 /// `{text, version}` of the open document `params.uri`, or null.
 fn document(session: &mut Session, params: Value) -> HandlerResult {
-    let uri = Uri::deserialize(&params["uri"]).map_err(|error| ResponseError {
-        code: ErrorCode::InvalidParams as i32,
-        message: error.to_string(),
-        data: None,
-    })?;
+    let uri = Uri::deserialize(&params["uri"])
+        .map_err(|cause| error(ErrorCode::InvalidParams, &cause.to_string()))?;
     Ok(session.documents.get(&uri).map_or(
         Value::Null,
         |document| json!({"text": document.text(), "version": document.version()}),
@@ -64,11 +62,8 @@ fn document(session: &mut Session, params: Value) -> HandlerResult {
 
 /// The effective settings as JSON.
 fn settings(session: &mut Session, _params: Value) -> HandlerResult {
-    serde_json::to_value(&*session.settings).map_err(|error| ResponseError {
-        code: ErrorCode::InternalError as i32,
-        message: error.to_string(),
-        data: None,
-    })
+    serde_json::to_value(&*session.settings)
+        .map_err(|cause| error(ErrorCode::InternalError, &cause.to_string()))
 }
 
 /// Answers with its params, on the main loop.

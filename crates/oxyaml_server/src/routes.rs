@@ -21,10 +21,7 @@ pub(crate) type LocalNotification = fn(&mut Session, &Value);
 
 #[cfg_attr(
     not(feature = "test-requests"),
-    allow(
-        dead_code,
-        reason = "the first real handlers arrive with document sync (5.4) and M1"
-    )
+    allow(dead_code, reason = "the first request handlers arrive with M1")
 )]
 pub(crate) enum RequestRoute {
     Local(LocalRequest),
@@ -33,10 +30,7 @@ pub(crate) enum RequestRoute {
 
 #[cfg_attr(
     not(feature = "test-requests"),
-    allow(
-        unused_variables,
-        reason = "the first real handlers arrive with document sync (5.4) and M1"
-    )
+    allow(unused_variables, reason = "the first request handlers arrive with M1")
 )]
 pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute> {
     #[cfg(feature = "test-requests")]

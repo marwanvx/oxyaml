@@ -1,7 +1,7 @@
 //! Cancellation tokens that background tasks poll.
 //!
 //! A token is cancelled in two ways: explicitly (`$/cancelRequest`, shutdown) or because it was
-//! issued by a [`Generation`] that has since advanced. Document sync (task 5.4) keeps one
+//! issued by a [`Generation`] that has since advanced. Document sync keeps one
 //! `Generation` per document and bumps it on every change, so diagnostics started for an older
 //! version see their token cancelled without anyone tracking them.
 
@@ -44,11 +44,10 @@ impl CancelToken {
     }
 }
 
-/// A counter whose advance cancels every token issued before it (one per document in 5.4).
+/// A counter whose advance cancels every token issued before it (one per document, see `documents`).
 #[derive(Debug, Clone, Default)]
 pub struct Generation(Arc<AtomicU64>);
 
-#[allow(dead_code, reason = "`token` is first used when M1 starts diagnostics")]
 impl Generation {
     /// Cancels every token issued so far.
     pub fn advance(&self) {
@@ -57,6 +56,10 @@ impl Generation {
 
     /// A token that is cancelled by the next [`advance`](Self::advance).
     #[must_use]
+    #[cfg_attr(
+        not(test),
+        expect(dead_code, reason = "first used when M1 starts diagnostics")
+    )]
     pub fn token(&self) -> CancelToken {
         CancelToken {
             requested: Arc::default(),

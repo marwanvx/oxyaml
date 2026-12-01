@@ -40,7 +40,7 @@ impl Outgoing {
         params: impl Serialize,
     ) {
         let id = RequestId::from(self.next_id);
-        self.next_id += 1;
+        self.next_id = self.next_id.wrapping_add(1);
         let request = Request::new(id.clone(), method.as_str().to_owned(), params);
         if self.sender.send(request.into()).is_ok() {
             self.pending.insert(id, purpose);

@@ -2,13 +2,9 @@
 
 mod common;
 
-use std::time::Duration;
-
-use common::Client;
+use common::{Client, INTERNAL_ERROR, QUIET};
 use serde_json::{Value, json};
 
-const QUIET: Duration = Duration::from_millis(300);
-const INTERNAL_ERROR: i64 = -32603;
 const ERROR: i64 = 1;
 const INFO: i64 = 3;
 

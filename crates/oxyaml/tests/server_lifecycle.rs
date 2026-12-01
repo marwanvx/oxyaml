@@ -6,14 +6,13 @@ mod common;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use common::{Client, editor_capabilities};
+use common::{Client, INTERNAL_ERROR, editor_capabilities};
 use serde_json::{Value, json};
 
 const INVALID_REQUEST: i64 = -32600;
 const METHOD_NOT_FOUND: i64 = -32601;
 const SERVER_NOT_INITIALIZED: i64 = -32002;
 const REQUEST_CANCELLED: i64 = -32800;
-const INTERNAL_ERROR: i64 = -32603;
 
 #[test]
 fn launch_flags() {

@@ -2,7 +2,7 @@
 //!
 //! [`lifecycle`] owns initialize, shutdown and exit and reads every message; everything else goes
 //! to the [`scheduler`], which runs handlers (found by `routes`) locally or on the pool.
-//! Settings and document sync plug in as handlers in later M0 tasks.
+//! Settings intake and document sync are handlers in the same table.
 
 mod cancel;
 mod capabilities;

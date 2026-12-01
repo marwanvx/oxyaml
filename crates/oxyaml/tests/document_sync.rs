@@ -8,13 +8,6 @@ use serde_json::{Value, json};
 
 const URI: &str = "file:///work/a.yaml";
 
-fn started(capabilities: &Value) -> Client {
-    let mut client = Client::spawn(&["--stdio"]);
-    client.initialize(capabilities);
-    client.notify("initialized", &json!({}));
-    client
-}
-
 fn open(client: &mut Client, text: &str, version: i32) {
     client.notify(
         "textDocument/didOpen",
@@ -52,7 +45,7 @@ fn text(client: &mut Client) -> String {
 
 #[test]
 fn open_stores_the_text_and_version() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a: 1\n", 3);
     assert_eq!(
         document(&mut client),
@@ -62,7 +55,7 @@ fn open_stores_the_text_and_version() {
 
 #[test]
 fn three_incremental_edits_leave_the_clients_text() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a: 1\nb: 2\n", 1);
     change(&mut client, 2, &json!([edit((0, 3), (0, 4), "10")]));
     change(&mut client, 3, &json!([edit((1, 0), (1, 1), "bee")]));
@@ -75,7 +68,7 @@ fn three_incremental_edits_leave_the_clients_text() {
 
 #[test]
 fn changes_in_one_notification_apply_in_order() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "abc\n", 1);
     // The second range is relative to the text after the first change.
     change(
@@ -88,7 +81,7 @@ fn changes_in_one_notification_apply_in_order() {
 
 #[test]
 fn full_content_change_replaces_the_text() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "old: 1\n", 1);
     change(&mut client, 2, &json!([{"text": "new: 2\n"}]));
     assert_eq!(
@@ -99,7 +92,7 @@ fn full_content_change_replaces_the_text() {
 
 #[test]
 fn close_forgets_the_text() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a: 1\n", 1);
     client.notify(
         "textDocument/didClose",
@@ -110,7 +103,7 @@ fn close_forgets_the_text() {
 
 #[test]
 fn edit_after_an_emoji_uses_utf16_columns() {
-    let mut client = started(&json!({"general": {"positionEncodings": ["utf-16"]}}));
+    let mut client = Client::spawn_started(&json!({"general": {"positionEncodings": ["utf-16"]}}));
     open(&mut client, "a😀b: 1\n", 1);
     // a=0, the emoji is two UTF-16 units (1..3), b=3, ':'=4, ' '=5, '1'=6.
     change(&mut client, 2, &json!([edit((0, 6), (0, 7), "2")]));
@@ -131,7 +124,7 @@ fn utf8_negotiated() {
 
 #[test]
 fn stale_change_ignored() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a: 1\n", 5);
     change(&mut client, 3, &json!([{"text": "stale\n"}]));
     assert_eq!(
@@ -142,7 +135,7 @@ fn stale_change_ignored() {
 
 #[test]
 fn a_change_with_the_same_version_is_applied() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a: 1\n", 5);
     change(&mut client, 5, &json!([{"text": "same\n"}]));
     assert_eq!(
@@ -153,7 +146,7 @@ fn a_change_with_the_same_version_is_applied() {
 
 #[test]
 fn opening_an_open_document_replaces_it() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "first\n", 7);
     open(&mut client, "second\n", 1);
     assert_eq!(
@@ -164,14 +157,14 @@ fn opening_an_open_document_replaces_it() {
 
 #[test]
 fn change_for_an_unknown_document_is_ignored_and_the_server_keeps_serving() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     change(&mut client, 1, &json!([{"text": "x"}]));
     assert_eq!(document(&mut client), Value::Null);
 }
 
 #[test]
 fn a_change_without_content_changes_is_ignored() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a\n", 1);
     change(&mut client, 9, &json!([]));
     assert_eq!(document(&mut client), json!({"text": "a\n", "version": 1}));
@@ -179,7 +172,7 @@ fn a_change_without_content_changes_is_ignored() {
 
 #[test]
 fn positions_clamp_and_reversed_ranges_are_read_the_other_way_round() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "ab\ncd\n", 1);
     // Column past the end of line 0 appends before the break.
     change(&mut client, 2, &json!([edit((0, 99), (0, 99), "!")]));
@@ -194,7 +187,7 @@ fn positions_clamp_and_reversed_ranges_are_read_the_other_way_round() {
 
 #[test]
 fn crlf_and_lone_cr_are_line_breaks() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "a\r\nb\rc\n", 1);
     change(&mut client, 2, &json!([edit((1, 0), (1, 1), "B")]));
     change(&mut client, 3, &json!([edit((2, 0), (2, 1), "C")]));
@@ -205,7 +198,7 @@ fn crlf_and_lone_cr_are_line_breaks() {
 
 #[test]
 fn a_column_inside_a_surrogate_pair_snaps_to_the_character_start() {
-    let mut client = started(&json!({}));
+    let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "😀x\n", 1);
     change(&mut client, 2, &json!([edit((0, 1), (0, 1), "<")]));
     assert_eq!(text(&mut client), "<😀x\n");

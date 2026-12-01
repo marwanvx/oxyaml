@@ -7,6 +7,7 @@
 
 use gen_lsp_types::{
     DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams,
+    LspNotificationMethod,
 };
 use serde::Deserialize;
 use serde_json::Value;
@@ -16,7 +17,9 @@ use crate::session::Session;
 
 /// `didOpen`: the sent text replaces any document already open under the uri.
 pub(crate) fn did_open(session: &mut Session, params: &Value) {
-    let Some(params) = parse::<DidOpenTextDocumentParams>("didOpen", params) else {
+    let Some(params) =
+        parse::<DidOpenTextDocumentParams>(LspNotificationMethod::TextDocumentDidOpen, params)
+    else {
         return;
     };
     let item = params.text_document;
@@ -29,7 +32,9 @@ pub(crate) fn did_open(session: &mut Session, params: &Value) {
 }
 
 pub(crate) fn did_change(session: &mut Session, params: &Value) {
-    let Some(params) = parse::<DidChangeTextDocumentParams>("didChange", params) else {
+    let Some(params) =
+        parse::<DidChangeTextDocumentParams>(LspNotificationMethod::TextDocumentDidChange, params)
+    else {
         return;
     };
     if params.content_changes.is_empty() {
@@ -50,7 +55,9 @@ pub(crate) fn did_change(session: &mut Session, params: &Value) {
 }
 
 pub(crate) fn did_close(session: &mut Session, params: &Value) {
-    let Some(params) = parse::<DidCloseTextDocumentParams>("didClose", params) else {
+    let Some(params) =
+        parse::<DidCloseTextDocumentParams>(LspNotificationMethod::TextDocumentDidClose, params)
+    else {
         return;
     };
     if let Some(document) = session.documents.remove(&params.text_document.uri) {
@@ -58,11 +65,14 @@ pub(crate) fn did_close(session: &mut Session, params: &Value) {
     }
 }
 
-fn parse<'a, T: Deserialize<'a>>(method: &str, params: &'a Value) -> Option<T> {
+fn parse<'a, T: Deserialize<'a>>(
+    method: LspNotificationMethod<'_>,
+    params: &'a Value,
+) -> Option<T> {
     match T::deserialize(params) {
         Ok(parsed) => Some(parsed),
         Err(error) => {
-            tracing::error!(%method, %error, "invalid notification params");
+            tracing::error!(method = method.as_str(), %error, "invalid notification params");
             None
         }
     }
