@@ -84,7 +84,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
 | `serde-sarif` | 0.8 | SARIF output; or hand-written types, decided in M4 | hand-written |
 | `insta` | 1.49 | snapshot tests | `expect-test` |
-| `gungraun` | 0.20 | instruction-count benchmarks, stable on CI (Linux) | `criterion` (wall time, noisy on CI) |
+| `gungraun` | 0.20 | instruction-count benchmarks, stable on CI (Linux); needs valgrind and the `gungraun-runner` binary of the same version | `criterion` (wall time, noisy on CI) |
 | `cargo-fuzz` | tool, nightly | fuzz targets in `fuzz/` | `afl.rs` |
 | `cargo-dist` | 0.34 | release binaries, installers, checksums | hand-written release workflow |
 | `maturin` | 1.16 | PyPI wheel with `bindings = "bin"` | none |

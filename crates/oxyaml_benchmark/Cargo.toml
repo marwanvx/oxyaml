@@ -1,0 +1,25 @@
+[package]
+name = "oxyaml_benchmark"
+description = "Instruction-count benchmarks (gungraun, needs valgrind) that guard performance regressions in CI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[lib]
+bench = false # nothing to bench in the library; `cargo bench` runs only benches/
+
+[dependencies]
+gungraun.workspace = true
+oxyaml_syntax.workspace = true
+
+# harness = false: gungraun provides main(). `cargo test` only builds this target; it never runs
+# it, so `cargo xtask ci` needs no valgrind.
+[[bench]]
+name = "parse"
+harness = false

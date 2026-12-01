@@ -64,4 +64,34 @@ jobs:
       - run: OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.2.0 validate --all --strict
       - run: cargo build --bin oxyaml
       - run: node tools/parity/run.mjs --set all --replay --check -- target/debug/oxyaml --stdio
-  # M1 adds instruction-count benchmarks and a scheduled fuzz job.
+  # Instruction-count regression guard (docs/PLAN.md "Performance budgets"): benchmarks the base
+  # commit, then the head, and fails when Ir of any benchmark grew by more than 5%.
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: sudo apt-get update && sudo apt-get install -y valgrind
+      # gungraun-runner must have the version of the gungraun crate in Cargo.lock.
+      - id: runner
+        run: echo "version=$(awk '/^name = "gungraun"$/ {getline; gsub(/[^0-9.]/, ""); print}' Cargo.lock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: runner-cache
+        with:
+          path: ~/.cargo/bin/gungraun-runner
+          key: gungraun-runner-${{ steps.runner.outputs.version }}
+      - if: steps.runner-cache.outputs.cache-hit != 'true'
+        run: cargo install gungraun-runner --version ${{ steps.runner.outputs.version }} --locked
+      - run: |
+          case "${{ github.event_name }}" in
+            pull_request) base="${{ github.event.pull_request.base.sha }}" ;;
+            merge_group) base="${{ github.event.merge_group.base_sha }}" ;;
+            *) base="${{ github.event.before }}" ;;
+          esac
+          # A new branch or a first push has no usable "before" commit: compare with the parent.
+          git cat-file -e "$base^{commit}" 2>/dev/null || base=HEAD~1
+          tools/bench/compare.sh "$base"
+  # M1 adds a scheduled fuzz job.

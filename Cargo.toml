@@ -19,6 +19,7 @@ repository = "https://github.com/marwanvx/oxyaml"
 anyhow = "1"
 crossbeam-channel = "0.5"
 gen-lsp-types = { version = "0.11", features = ["url"] }
+gungraun = "0.20"
 insta = { version = "1.49", features = ["json"] }
 lsp-server = "0.10"
 serde = { version = "1", features = ["derive"] }

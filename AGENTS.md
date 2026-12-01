@@ -17,6 +17,7 @@ dependencies) before touching code.
 | Repo checks only (deps table, DIFFERENCES tests, LSP literals, stale change paths, pinned actions, `test-requests`, typos/deny if installed) | `cargo xtask lint` |
 | Finish a task: ci + parity replay, tick, STATUS.md, commit, push | `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]` |
 | Build / one test | `cargo build`, `cargo test -p <crate> <name>` |
+| Instruction-count benchmarks (needs valgrind, setup: tools/bench/README.md) | `cargo bench -p oxyaml_benchmark`; regression check against a commit: `tools/bench/compare.sh <base-commit>` |
 | Release build for numbers | `cargo build --release` (profiles: `Cargo.toml`; `profiling` for flame graphs) |
 | Oracle install | `npm ci --prefix tools/oracle` |
 | Corpus fetch | `cargo xtask corpus` (built in M0) |
@@ -79,3 +80,5 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 - 2026-12-01: the first "parity job fails on a regression" proof was red for the wrong reason (replay read the
   oracle version from `node_modules`, absent in CI). A failure proof counts only when the log shows the expected
   message (`REGRESSION …`), and a check that passes locally must also be run without local-only state.
+- 2026-12-01: a base-vs-head benchmark compare that shares one target dir silently reused the base binary and reported
+  "No change" for every run; only the deliberate-slowdown proof exposed it. Every regression guard gets a failure proof.
