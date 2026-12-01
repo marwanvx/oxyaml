@@ -64,7 +64,7 @@ fn num(s: &str) -> f64 {
 }
 
 /// `parseSexagesimal(str, false)`
-fn sexagesimal(s: &str) -> f64 {
+pub(crate) fn sexagesimal(s: &str) -> f64 {
     let (sign, body) = match s.as_bytes().first() {
         Some(b'-') => (-1.0, &s[1..]),
         Some(b'+') => (1.0, &s[1..]),
@@ -250,6 +250,7 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                     comment,
                     comment_before,
                     space_before,
+                    custom_tag_return_type,
                     kind,
                 } = item;
                 pairs.push(match kind {
@@ -293,6 +294,7 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                             comment,
                             comment_before,
                             space_before,
+                            custom_tag_return_type,
                             kind,
                         },
                         value: None,

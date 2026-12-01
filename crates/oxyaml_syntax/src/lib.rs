@@ -21,7 +21,7 @@ pub use line_index::{ColumnUnit, LineCol, LineIndex};
 pub use nodes::{
     Alias, Anchor, Map, Node, NodeKind, NodeRange, Pair, Scalar, ScalarStyle, ScalarValue, Seq,
 };
-pub use schema::{CustomTag, CustomTagKind};
+pub use schema::{CustomReturnType, CustomTag, CustomTagKind};
 pub use text_size::{TextRange, TextSize};
 
 /// The options yls passes to the composer: `{ strict: false, version, keepSourceTokens: true, customTags }`.
@@ -30,6 +30,17 @@ pub use text_size::{TextRange, TextSize};
 pub struct ParseOptions {
     pub version: Version,
     pub custom_tags: Vec<CustomTag>,
+}
+
+impl ParseOptions {
+    /// Options from the raw `yaml.yamlVersion` and `yaml.customTags` settings; invalid custom tags are ignored as in yls.
+    #[must_use]
+    pub fn from_settings<S: AsRef<str>>(version: Version, custom_tags: &[S]) -> Self {
+        ParseOptions {
+            version,
+            custom_tags: CustomTag::from_settings(custom_tags),
+        }
+    }
 }
 
 impl Default for ParseOptions {

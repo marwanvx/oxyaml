@@ -1,0 +1,22 @@
+%YAML 1.1
+---
+yes: [on, off, 010, 1:20]
+...
+---
+yes: [on, off, 010, 1:20, 0o17]
+...
+%YAML 1.2
+---
+[yes, 010, 1:20, 0b101]
+---
+%YAML 1.1
+%TAG !e! tag:example.com,2000:
+--- !e!foo
+yes
+---
+%YAML 1.3
+--- yes
+---
+%YAML 1.1
+%YAML 1.1
+--- 010

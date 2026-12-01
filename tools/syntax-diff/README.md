@@ -7,7 +7,12 @@ node tools/syntax-diff/compare.mjs --mode cst --set full            # whole fetc
 node tools/syntax-diff/compare.mjs --mode cst --set all             # smoke + broken + unicode
 node tools/syntax-diff/compare.mjs --mode cst --set full --fuzz 20000 [--seed 7]
 node tools/syntax-diff/compare.mjs --mode cst --files a.yaml b.yaml
+node tools/syntax-diff/compare.mjs --mode doc --set full --version 1.1          # yaml.yamlVersion, both sides
+node tools/syntax-diff/compare.mjs --mode doc --set full --custom-tags [JSON]    # yaml.customTags (a JSON array; default: a representative list)
+node tools/syntax-diff/compare.mjs --mode doc --files tools/syntax-diff/cases/*.yaml --version 1.1 --custom-tags
 ```
+
+`--version` and `--custom-tags` apply to mode `doc`; `cases/` holds hand-written files for YAML 1.1 scalars, `%YAML` directives and custom tags (the corpus has few of them).
 
 - Needs `npm ci --prefix tools/oracle`; `--set full` also needs `cargo xtask corpus`. File sets are defined once in `tools/corpus/sets.mjs` (shared with `tools/parity`).
 - It builds the cargo example of `oxyaml_syntax` itself (`--no-build` skips that), runs it on batches of 200 files and compares its JSON line per file with the oracle's, key-order independent. Oracle offsets (UTF-16) are converted to UTF-8 bytes.

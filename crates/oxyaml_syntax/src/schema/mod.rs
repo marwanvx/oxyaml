@@ -1,11 +1,14 @@
-//! The tag lists. Port of eemeli/yaml 2.8.3 `src/schema/{Schema,tags}.js`, the core schema
-//! (`schema/core/*.js`, `schema/common/*.js`) and yaml-language-server's `!include` tag
+//! The tag lists. Port of eemeli/yaml 2.8.3 `src/schema/{Schema,tags}.js`, the core and yaml-1.1 schemas
+//! (`schema/core/*.js`, `schema/yaml-1.1/*.js`, `schema/common/*.js`) and yaml-language-server's `!include` tag
 //! (`parser/custom-tag-provider.js`).
 //!
 //! A tag is data (name, collection kind, default flag) plus a [`Resolver`] that names the upstream
 //! `test`/`resolve` pair; the regexes of `test` are hand-written matchers.
 
+mod custom_tags;
 pub(crate) mod yaml11;
+
+pub use custom_tags::{CustomReturnType, CustomTag, CustomTagKind};
 
 use crate::doc::Version;
 use crate::errors;
@@ -58,6 +61,20 @@ pub enum Resolver {
     FloatNaN,
     FloatExp,
     Float,
+    /// `yaml-1.1/bool.js`: `trueTag` and `falseTag` (`y`, `Yes`, `on`, ...).
+    Bool11True,
+    Bool11False,
+    /// `yaml-1.1/int.js`: `0b101`, `010`, `1_000`, `0xFF` (underscores allowed).
+    Int11Bin,
+    Int11Oct,
+    Int11,
+    Int11Hex,
+    /// `yaml-1.1/float.js` (`floatNaN` is the core one): `1_0e3`, `1_0.5`.
+    Float11Exp,
+    Float11,
+    /// `yaml-1.1/timestamp.js`: sexagesimal `1:20` and `1:20.5`.
+    IntTime,
+    FloatTime,
     /// yls `IncludeTag`: a non-blank string, else the error `!include without value`.
     Include,
     /// `yaml-1.1/binary.js`, `merge.js`, `timestamp.js`: scalar tags a YAML 1.2 document knows by name.
@@ -76,6 +93,8 @@ pub enum Resolver {
 
 #[derive(Clone, Debug)]
 pub struct Tag {
+    /// The `returnType` of a yls custom tag, copied to `Node::custom_tag_return_type` of the nodes it resolves.
+    pub return_type: Option<CustomReturnType>,
     pub tag: Cow<'static, str>,
     pub collection: Option<CollectionKind>,
     pub default: TagDefault,
@@ -89,6 +108,7 @@ impl Tag {
         resolver: Resolver,
     ) -> Self {
         Tag {
+            return_type: None,
             tag: Cow::Borrowed(tag),
             collection,
             default: TagDefault::Yes,
@@ -109,6 +129,18 @@ impl Tag {
                 | Resolver::FloatNaN
                 | Resolver::FloatExp
                 | Resolver::Float
+                | Resolver::Bool11True
+                | Resolver::Bool11False
+                | Resolver::Int11Bin
+                | Resolver::Int11Oct
+                | Resolver::Int11
+                | Resolver::Int11Hex
+                | Resolver::Float11Exp
+                | Resolver::Float11
+                | Resolver::IntTime
+                | Resolver::FloatTime
+                | Resolver::Merge
+                | Resolver::Timestamp
         )
     }
 
@@ -137,6 +169,40 @@ impl Tag {
             }
             Resolver::FloatExp => float_like(s, true),
             Resolver::Float => float_like(s, false),
+            Resolver::Bool11True => matches!(
+                s,
+                "Y" | "y" | "yes" | "Yes" | "YES" | "true" | "True" | "TRUE" | "on" | "On" | "ON"
+            ),
+            Resolver::Bool11False => matches!(
+                s,
+                "N" | "n"
+                    | "no"
+                    | "No"
+                    | "NO"
+                    | "false"
+                    | "False"
+                    | "FALSE"
+                    | "off"
+                    | "Off"
+                    | "OFF"
+            ),
+            Resolver::Int11Bin => radix_digits(s, "0b", |c| matches!(c, b'0' | b'1' | b'_')),
+            Resolver::Int11Oct => radix_digits(s, "0", |c| matches!(c, b'0'..=b'7' | b'_')),
+            Resolver::Int11Hex => radix_digits(s, "0x", |c| c.is_ascii_hexdigit() || c == b'_'),
+            Resolver::Int11 => {
+                let d = s.strip_prefix(['-', '+']).unwrap_or(s).as_bytes();
+                d.first().is_some_and(u8::is_ascii_digit)
+                    && d.iter().all(|c| c.is_ascii_digit() || *c == b'_')
+            }
+            Resolver::Float11 | Resolver::Float11Exp => {
+                float11_like(s, self.resolver == Resolver::Float11Exp)
+            }
+            Resolver::IntTime => time_rest(s).is_some_and(str::is_empty),
+            Resolver::FloatTime => time_rest(s)
+                .and_then(|r| r.strip_prefix('.'))
+                .is_some_and(|f| f.bytes().all(|c| c.is_ascii_digit() || c == b'_')),
+            Resolver::Merge => s == "<<",
+            Resolver::Timestamp => yaml11::timestamp(s).is_ok(),
             _ => return None,
         })
     }
@@ -183,6 +249,16 @@ impl Tag {
             Resolver::FloatExp | Resolver::Float => {
                 ScalarValue::Number(s.parse::<f64>().unwrap_or(f64::NAN))
             }
+            Resolver::Bool11True => ScalarValue::Bool(true),
+            Resolver::Bool11False => ScalarValue::Bool(false),
+            Resolver::Int11Bin => ScalarValue::Number(int11(s, 2, 2)),
+            Resolver::Int11Oct => ScalarValue::Number(int11(s, 1, 8)),
+            Resolver::Int11 => ScalarValue::Number(int11(s, 0, 10)),
+            Resolver::Int11Hex => ScalarValue::Number(int11(s, 2, 16)),
+            Resolver::Float11Exp | Resolver::Float11 => {
+                ScalarValue::Number(s.replace('_', "").parse::<f64>().unwrap_or(f64::NAN))
+            }
+            Resolver::IntTime | Resolver::FloatTime => ScalarValue::Number(yaml11::sexagesimal(s)),
             Resolver::Include => {
                 if !value.is_empty() && !trim(s).is_empty() {
                     value.clone().into()
@@ -231,18 +307,126 @@ fn float_like(s: &str, exp: bool) -> bool {
     !e.is_empty() && e.bytes().all(|c| c.is_ascii_digit())
 }
 
-/// A tag from yls's `yaml.customTags` setting (`CommonTagImpl`).
-#[derive(Clone, PartialEq, Eq, Debug)]
-pub struct CustomTag {
-    pub tag: String,
-    pub kind: CustomTagKind,
+/// `intResolve(str, offset, radix, opt)` of yaml-1.1/int.js: skip the sign and `offset` characters, drop `_`, `parseInt`.
+fn int11(s: &str, offset: usize, radix: u32) -> f64 {
+    let (neg, body) = match s.as_bytes().first() {
+        Some(b'-') => (true, &s[1..]),
+        Some(b'+') => (false, &s[1..]),
+        _ => (false, s),
+    };
+    let digits = body[offset..].replace('_', "");
+    if digits.is_empty() {
+        f64::NAN // parseInt('')
+    } else {
+        parse_int_digits(&digits, radix, neg)
+    }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum CustomTagKind {
-    Scalar,
-    Mapping,
-    Sequence,
+/// `^[-+]?<prefix>[<digits>_]+$`
+fn radix_digits(s: &str, prefix: &str, ok: fn(u8) -> bool) -> bool {
+    s.strip_prefix(['-', '+'])
+        .unwrap_or(s)
+        .strip_prefix(prefix)
+        .is_some_and(|d| !d.is_empty() && d.bytes().all(ok))
+}
+
+/// The regexes `^[-+]?(?:[0-9][0-9_]*)?\.[0-9_]*$` (`exp` false) and
+/// `^[-+]?(?:[0-9][0-9_]*)?(?:\.[0-9_]*)?[eE][-+]?[0-9]+$` (`exp` true).
+fn float11_like(s: &str, exp: bool) -> bool {
+    let s = s.strip_prefix(['-', '+']).unwrap_or(s);
+    let us = |c: &u8| c.is_ascii_digit() || *c == b'_';
+    let int = if s.as_bytes().first().is_some_and(u8::is_ascii_digit) {
+        s.bytes().take_while(us).count()
+    } else {
+        0
+    };
+    let rest = &s[int..];
+    let frac = rest
+        .strip_prefix('.')
+        .map(|f| (f, f.bytes().take_while(us).count()));
+    if !exp {
+        return frac.is_some_and(|(f, n)| n == f.len());
+    }
+    let rest = frac.map_or(rest, |(f, n)| &f[n..]);
+    rest.strip_prefix(['e', 'E']).is_some_and(|e| {
+        let e = e.strip_prefix(['-', '+']).unwrap_or(e);
+        !e.is_empty() && e.bytes().all(|c| c.is_ascii_digit())
+    })
+}
+
+/// `^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+` of the sexagesimal tags: what follows the last `:dd` group.
+fn time_rest(s: &str) -> Option<&str> {
+    let s = s.strip_prefix(['-', '+']).unwrap_or(s);
+    if !s.as_bytes().first().is_some_and(u8::is_ascii_digit) {
+        return None;
+    }
+    let mut rest = &s[s
+        .bytes()
+        .take_while(|c| c.is_ascii_digit() || *c == b'_')
+        .count()..];
+    let mut groups = 0;
+    while let Some(r) = rest.strip_prefix(':') {
+        let n = r.bytes().take_while(u8::is_ascii_digit).count();
+        if n == 0 || n > 2 || (n == 2 && r.as_bytes()[0] > b'5') {
+            return None;
+        }
+        rest = &r[n..];
+        groups += 1;
+    }
+    (groups > 0).then_some(rest)
+}
+
+/// `schema/core/schema.js`
+fn core_tags() -> Vec<Tag> {
+    const MAP: Option<CollectionKind> = Some(CollectionKind::Map);
+    const SEQ: Option<CollectionKind> = Some(CollectionKind::Seq);
+    vec![
+        Tag::core("tag:yaml.org,2002:map", MAP, Resolver::Map),
+        Tag::core("tag:yaml.org,2002:seq", SEQ, Resolver::Seq),
+        Tag::core("tag:yaml.org,2002:str", None, Resolver::Str),
+        Tag::core("tag:yaml.org,2002:null", None, Resolver::Null),
+        Tag::core("tag:yaml.org,2002:bool", None, Resolver::Bool),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::IntOct),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::Int),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::IntHex),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::FloatNaN),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::FloatExp),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::Float),
+    ]
+}
+
+/// `schema/yaml-1.1/schema.js`, in upstream's order (the order decides which test wins).
+fn yaml11_tags() -> Vec<Tag> {
+    const MAP: Option<CollectionKind> = Some(CollectionKind::Map);
+    const SEQ: Option<CollectionKind> = Some(CollectionKind::Seq);
+    let with = |tag: &'static str, collection, default, resolver| Tag {
+        default,
+        ..Tag::core(tag, collection, resolver)
+    };
+    let (no, key) = (TagDefault::No, TagDefault::Key);
+    vec![
+        Tag::core("tag:yaml.org,2002:map", MAP, Resolver::Map),
+        Tag::core("tag:yaml.org,2002:seq", SEQ, Resolver::Seq),
+        Tag::core("tag:yaml.org,2002:str", None, Resolver::Str),
+        Tag::core("tag:yaml.org,2002:null", None, Resolver::Null),
+        Tag::core("tag:yaml.org,2002:bool", None, Resolver::Bool11True),
+        Tag::core("tag:yaml.org,2002:bool", None, Resolver::Bool11False),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::Int11Bin),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::Int11Oct),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::Int11),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::Int11Hex),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::FloatNaN),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::Float11Exp),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::Float11),
+        with("tag:yaml.org,2002:binary", None, no, Resolver::Binary),
+        with("tag:yaml.org,2002:merge", None, key, Resolver::Merge),
+        with("tag:yaml.org,2002:omap", SEQ, no, Resolver::Omap),
+        with("tag:yaml.org,2002:pairs", SEQ, no, Resolver::Pairs),
+        with("tag:yaml.org,2002:set", MAP, no, Resolver::Set),
+        Tag::core("tag:yaml.org,2002:int", None, Resolver::IntTime),
+        Tag::core("tag:yaml.org,2002:float", None, Resolver::FloatTime),
+        Tag::core("tag:yaml.org,2002:timestamp", None, Resolver::Timestamp),
+    ]
 }
 
 /// `Schema` of Schema.js: the tags a document resolves with (`this.tags`), `knownTags` and `compat`.
@@ -258,28 +442,11 @@ impl Schema {
     /// `customTags` array: the schema's tags, then `custom`, then yls's `!include` (`getCustomTags`).
     #[must_use]
     pub fn new(version: Version, custom: &[CustomTag]) -> Self {
-        // The yaml-1.1 tag list is task 1.3; until then a 1.1 document resolves with the core tags.
-        let mut tags = vec![
-            Tag::core(
-                "tag:yaml.org,2002:map",
-                Some(CollectionKind::Map),
-                Resolver::Map,
-            ),
-            Tag::core(
-                "tag:yaml.org,2002:seq",
-                Some(CollectionKind::Seq),
-                Resolver::Seq,
-            ),
-            Tag::core("tag:yaml.org,2002:str", None, Resolver::Str),
-            Tag::core("tag:yaml.org,2002:null", None, Resolver::Null),
-            Tag::core("tag:yaml.org,2002:bool", None, Resolver::Bool),
-            Tag::core("tag:yaml.org,2002:int", None, Resolver::IntOct),
-            Tag::core("tag:yaml.org,2002:int", None, Resolver::Int),
-            Tag::core("tag:yaml.org,2002:int", None, Resolver::IntHex),
-            Tag::core("tag:yaml.org,2002:float", None, Resolver::FloatNaN),
-            Tag::core("tag:yaml.org,2002:float", None, Resolver::FloatExp),
-            Tag::core("tag:yaml.org,2002:float", None, Resolver::Float),
-        ];
+        let mut tags = if version == Version::V1_1 {
+            yaml11_tags()
+        } else {
+            core_tags()
+        };
         for c in custom {
             let (collection, resolver) = match c.kind {
                 CustomTagKind::Scalar => (None, Resolver::CustomScalar),
@@ -287,6 +454,7 @@ impl Schema {
                 CustomTagKind::Sequence => (Some(CollectionKind::Seq), Resolver::CustomCollection),
             };
             tags.push(Tag {
+                return_type: c.return_type,
                 tag: Cow::Owned(c.tag.clone()),
                 collection,
                 default: TagDefault::No,
@@ -294,6 +462,7 @@ impl Schema {
             });
         }
         tags.push(Tag {
+            return_type: None,
             tag: Cow::Borrowed("!include"),
             collection: None,
             default: TagDefault::No,
@@ -302,6 +471,7 @@ impl Schema {
         // resolveKnownTags: true for YAML 1.2 (coreKnownTags), false for 1.1 (whose own list has them)
         let known_tags = if version == Version::V1_2 {
             let known = |tag: &'static str, collection, default, resolver| Tag {
+                return_type: None,
                 tag: Cow::Borrowed(tag),
                 collection,
                 default,

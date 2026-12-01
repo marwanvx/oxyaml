@@ -18,12 +18,13 @@ const BATCH = 200;
 
 function usage(msg) {
   if (msg) console.error('error: ' + msg);
-  console.error('usage: node tools/syntax-diff/compare.mjs --mode ' + modes.join('|') + ' [--set ' + SETS.join('|') + '] [--fuzz N [--seed S]] [--files F...] [--no-build]');
+  console.error('usage: node tools/syntax-diff/compare.mjs --mode ' + modes.join('|') + ' [--set ' + SETS.join('|') + '] [--fuzz N [--seed S]] [--files F...] [--no-build] [--version 1.1|1.2] [--custom-tags [JSON]]');
   process.exit(2);
 }
 
 const argv = process.argv.slice(2);
-const opts = { mode: null, set: 'full', fuzz: 0, seed: 1, files: [], build: true };
+const DEFAULT_CUSTOM_TAGS = "[\"!Ref scalar\", \"!GetAtt sequence\", \"!Sub scalar:string\", \"!If sequence:array\", \"!Map mapping:object\", \"!Bad\", \"!Num scalar:number\", \"!X foo\"]";
+const opts = { mode: null, set: 'full', fuzz: 0, seed: 1, files: [], build: true, version: '1.2', customTags: [] };
 for (let i = 0; i < argv.length; i++) {
   const f = argv[i];
   if (f === '--mode') opts.mode = argv[++i];
@@ -31,14 +32,25 @@ for (let i = 0; i < argv.length; i++) {
   else if (f === '--fuzz') opts.fuzz = Number(argv[++i]);
   else if (f === '--seed') opts.seed = Number(argv[++i]);
   else if (f === '--no-build') opts.build = false;
+  else if (f === '--version') opts.version = argv[++i];
+  else if (f === '--custom-tags') {
+    // a JSON array of yaml.customTags strings; without a value, a representative list (see the README)
+    const v = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : DEFAULT_CUSTOM_TAGS;
+    try { opts.customTags = JSON.parse(v); } catch { usage('--custom-tags needs a JSON array of strings'); }
+    if (!Array.isArray(opts.customTags) || !opts.customTags.every((t) => typeof t === 'string')) usage('--custom-tags needs a JSON array of strings');
+  }
   else if (f === '--files') { while (argv[i + 1] && !argv[i + 1].startsWith('--')) opts.files.push(argv[++i]); }
   else usage('unknown argument ' + f);
 }
+if (!['1.1', '1.2'].includes(opts.version)) usage('--version is 1.1 or 1.2');
 if (!modes.includes(opts.mode)) usage('--mode is required (have: ' + modes.join(', ') + ')');
 if (!SETS.includes(opts.set)) usage('unknown --set ' + opts.set);
 if (!Number.isInteger(opts.fuzz) || opts.fuzz < 0 || !Number.isFinite(opts.seed)) usage('--fuzz and --seed must be numbers');
 if (!fs.existsSync(path.join(repoRoot, 'tools/oracle/node_modules/yaml'))) usage('the oracle is not installed; run npm ci --prefix tools/oracle');
 const mode = await import(pathToFileURL(path.join(here, 'modes', opts.mode + '.mjs')).href);
+// modes that parse with yls's options (doc) take the same version and custom tags on both sides
+mode.configure?.({ version: opts.version, customTags: opts.customTags });
+if ((opts.version !== '1.2' || opts.customTags.length) && !mode.configure) usage('--version and --custom-tags apply to mode doc only');
 
 // ---- the oxyaml side: a cargo example of oxyaml_syntax printing one JSON line per file
 if (opts.build) {
@@ -103,6 +115,7 @@ for (let i = 0; i < paths.length; i += BATCH) bad.push(...compareBatch(paths.sli
 const total = counts.equal + counts.diff + counts.crash;
 const pct = total ? ((100 * counts.equal) / total).toFixed(2) : '100.00';
 console.log(mode.name + ': ' + counts.equal + '/' + total + ' = ' + pct + '%'
+  + (opts.version !== '1.2' ? ' [version ' + opts.version + ']' : '') + (opts.customTags.length ? ' [' + opts.customTags.length + ' custom tags]' : '')
   + (opts.fuzz ? ' (fuzz ' + opts.fuzz + ', seed ' + opts.seed + ')' : ' (set ' + (opts.files.length ? 'files' : opts.set) + ')')
   + (counts.crash ? ', ' + counts.crash + ' crashes' : '') + (counts.oracleThrew ? ', ' + counts.oracleThrew + ' skipped (oracle threw)' : ''));
 fs.mkdirSync(outDir, { recursive: true });

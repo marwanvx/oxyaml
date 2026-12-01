@@ -8,7 +8,14 @@ import { repoRoot } from '../lib.mjs';
 
 export const name = 'doc';
 export const example = 'dump';
-export const args = ['doc'];
+export let args = ['doc'];
+
+let parserOptions;
+/** Sets yls's parser options (`yamlVersion`, `customTags`: the raw yaml.customTags strings) and the dump's arguments. */
+export function configure({ version, customTags }) {
+  parserOptions = { yamlVersion: version, customTags };
+  args = ['doc', '--version', version, ...customTags.flatMap((t) => ['--custom-tag', t])];
+}
 
 const require = createRequire(import.meta.url);
 const yaml = require(path.join(repoRoot, 'tools/oracle/node_modules/yaml'));
@@ -63,6 +70,8 @@ function node(n, at) {
   if (n.anchor !== undefined) o.anchor = n.anchor;
   if (n.comment !== undefined && n.comment !== null) o.comment = n.comment;
   if (n.commentBefore !== undefined && n.commentBefore !== null) o.commentBefore = n.commentBefore;
+  // yls's getCustomTagReturnType: only a string counts (a tag like `scalar:constructor` stores a function)
+  if (typeof n.customTagReturnType === 'string') o.customTagReturnType = n.customTagReturnType;
   if (yaml.isScalar(n)) {
     o.kind = 'scalar';
     if (n.type) o.type = n.type;
@@ -88,7 +97,7 @@ function node(n, at) {
 export function oracle(text) {
   const at = utf8Map(text);
   const err = (e) => ({ code: e.code, message: msg(e.message), pos: e.pos.map(at) });
-  return parse(text).documents.map(({ internalDocument: d }) => {
+  return parse(text, parserOptions).documents.map(({ internalDocument: d }) => {
     const o = {
       errors: d.errors.map(err),
       warnings: d.warnings.map(err),

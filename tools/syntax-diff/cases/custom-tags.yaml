@@ -1,0 +1,43 @@
+# custom tags of the representative list, on every node kind
+a: !Ref MyRes
+b: !GetAtt [A, B]
+c: !GetAtt A.B
+d: !Sub "${x}"
+e: !If [c, 1, 2]
+f: !Map {k: v}
+g: !Map
+  k: v
+h: !Map not a map
+i: !Num 12
+j: !Num abc
+k: !Bad x
+l: !X y
+m: !Ref
+n: !Ref {a: 1}
+o: !Ref [1, 2]
+p: !Sub [1, 2]
+q: !If x
+r: !include file.yaml
+s: !include
+t: !include   
+u: !include {a: 1}
+v: !Unknown scalar
+w: !!str !Ref x
+x: !<!Ref> y
+y: &anc !Ref z
+z: !Ref |
+  block
+aa: !Sub >
+  folded
+bb: !Map
+  ? !Ref k
+  : !Num 1
+!Ref cc: !Num 2
+dd: !Sub ""
+ee: !Sub 'single'
+ff: !If []
+gg: !If
+- 1
+- !Num 2
+hh: !Map {}
+%TAG !t! !

@@ -67,6 +67,7 @@ pub(crate) fn compose_scalar(
         }),
     );
     node.tag = tag_name;
+    node.custom_tag_return_type = tag.return_type;
     if !resolved.comment.is_empty() {
         node.comment = Some(resolved.comment);
     }

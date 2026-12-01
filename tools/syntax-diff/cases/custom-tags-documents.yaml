@@ -1,0 +1,13 @@
+--- !Ref
+--- !GetAtt
+- a
+--- !Map
+a: b
+--- !Sub
+"quoted"
+--- !!omap !Ref
+- a: 1
+--- !Num 1:20
+--- !Ref &a x
+--- !include
+--- !include   

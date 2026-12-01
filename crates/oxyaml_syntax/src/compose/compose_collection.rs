@@ -154,5 +154,6 @@ pub(crate) fn compose_collection(
         _ => {}
     }
     node.tag = Some(name.to_owned());
+    node.custom_tag_return_type = tag.and_then(|t| t.return_type);
     Ok(node)
 }

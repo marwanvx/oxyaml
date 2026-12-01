@@ -234,7 +234,14 @@ pub fn parse_int_digits(digits: &str, radix: u32, negative: bool) -> f64 {
     } else if radix == 10 {
         d.parse::<f64>().unwrap_or(f64::INFINITY)
     } else {
-        parse_pow2(d, if radix == 16 { 4 } else { 3 })
+        parse_pow2(
+            d,
+            match radix {
+                16 => 4,
+                8 => 3,
+                _ => 1,
+            },
+        )
     };
     if negative { -v } else { v }
 }

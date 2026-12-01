@@ -3,7 +3,9 @@
 //! documents in the shape of tools/syntax-diff/modes/doc.mjs; offsets in UTF-8 bytes, `null` for an unreadable
 //! file). `run FILE` does a single parse (for timing and peak memory).
 use oxyaml_syntax::cst::{self, Item, Key, Node, Prop, Tok};
-use oxyaml_syntax::{NodeKind, ParseOptions, ScalarValue, YamlDocument, YamlError};
+use oxyaml_syntax::{
+    CustomTag, NodeKind, ParseOptions, ScalarValue, Version, YamlDocument, YamlError,
+};
 use std::fmt::Write;
 
 fn s(out: &mut String, v: &str) {
@@ -311,6 +313,9 @@ fn dnode(out: &mut String, n: &oxyaml_syntax::Node, src: &str) {
         out.push_str(",\"commentBefore\":");
         s(out, c);
     }
+    if let Some(r) = n.custom_tag_return_type {
+        let _ = write!(out, ",\"customTagReturnType\":\"{}\"", r.as_str());
+    }
     match &n.kind {
         NodeKind::Scalar(sc) => {
             out.push_str(",\"kind\":\"scalar\"");
@@ -450,12 +455,25 @@ fn main() {
             }
         }
         Some("doc") => {
-            for p in args.iter().skip(1) {
+            // doc [--version 1.1|1.2] [--custom-tag STR]... FILE...
+            let mut options = ParseOptions::default();
+            let mut custom: Vec<&str> = Vec::new();
+            let mut rest = args.iter().skip(1).peekable();
+            while let Some(flag) = rest.next_if(|a| a.starts_with("--")) {
+                let value = rest.next().expect("flag value");
+                match flag.as_str() {
+                    "--version" if value == "1.1" => options.version = Version::V1_1,
+                    "--version" => {}
+                    _ => custom.push(value),
+                }
+            }
+            options.custom_tags = CustomTag::from_settings(&custom);
+            for p in rest {
                 let Some(src) = read(p) else {
                     println!("null");
                     continue;
                 };
-                let file = oxyaml_syntax::parse(&src, &ParseOptions::default());
+                let file = oxyaml_syntax::parse(&src, &options);
                 let mut out = String::from("[");
                 for (i, d) in file.documents.iter().enumerate() {
                     if i > 0 {

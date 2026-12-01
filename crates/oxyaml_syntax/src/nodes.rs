@@ -5,6 +5,7 @@
 //! `spaceBefore`. Offsets are UTF-8 byte offsets.
 
 use crate::js::JsString;
+use crate::schema::CustomReturnType;
 use text_size::{TextRange, TextSize};
 
 /// `TextSize` of a byte offset (offsets of inputs over 4 GiB saturate; the server never parses those).
@@ -179,6 +180,8 @@ pub struct Node {
     /// Comment lines before the node (`node.commentBefore`); never empty.
     pub comment_before: Option<String>,
     pub space_before: bool,
+    /// The `returnType` of the yls custom tag that resolved this node (`customTagReturnType`).
+    pub custom_tag_return_type: Option<CustomReturnType>,
     pub kind: NodeKind,
 }
 
@@ -191,6 +194,7 @@ impl Node {
             comment: None,
             comment_before: None,
             space_before: false,
+            custom_tag_return_type: None,
             kind,
         }
     }
