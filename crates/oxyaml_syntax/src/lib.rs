@@ -4,6 +4,7 @@
 //! `parse` is yaml-language-server's `parse()` (`parser/yamlParser07.js`): the eemeli/yaml 2.8.3 parser and
 //! composer with `strict: false`, `keepSourceTokens: true` and yls's tag list. Everything it returns is owned.
 
+pub mod ast;
 mod compose;
 pub mod cst;
 pub mod doc;
@@ -13,6 +14,7 @@ mod line_index;
 pub mod nodes;
 pub mod schema;
 
+pub use ast::{Ast, AstId, AstKind, AstNode, KeyPath, PathSegment, Source, SourceId};
 pub use compose::MAX_DEPTH;
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
@@ -63,8 +65,21 @@ pub struct ParsedFile {
 /// Never panics; nesting deeper than [`MAX_DEPTH`] collections gets a `RESOURCE_EXHAUSTION` error on the document.
 #[must_use]
 pub fn parse(text: &str, options: &ParseOptions) -> ParsedFile {
-    let tokens = cst::parse(text, false);
-    ParsedFile {
-        documents: compose::compose(text, &tokens.tokens, true, text.len(), options),
+    parse_with(text, options, None)
+}
+
+/// yls's `parse(text, options, document)`: [`parse`] plus the conversion of every document to its [`Ast`], which yls does
+/// when it sets `SingleYAMLDocument.internalDocument`. `document` is the text of the open document (`text` itself, or
+/// the whitespace-only original when the caller wrapped it in `{}`); when its last line is empty or blank yls's parser
+/// gets no line counter and the AST keeps the trailing line break in the lengths of multi-line nodes.
+#[must_use]
+pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) -> ParsedFile {
+    // yls: `isLastLineEmpty ? new Parser() : new Parser(lineCounter.addNewLine)`
+    let count_lines = !document.is_some_and(ast::is_last_line_empty);
+    let tokens = cst::parse(text, count_lines);
+    let mut documents = compose::compose(text, &tokens.tokens, true, text.len(), options);
+    for d in &mut documents {
+        d.ast = ast::convert_document(d, text, tokens.line_starts.as_deref());
     }
+    ParsedFile { documents }
 }

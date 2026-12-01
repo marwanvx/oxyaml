@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.4 port yls's ast-converter into `AstNode` with `KeyPath`.
+Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.5 Fuzz target `fuzz_parse` and the scheduled CI job; verify 1 hour without crash (command and corpus size in STATUS.md
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

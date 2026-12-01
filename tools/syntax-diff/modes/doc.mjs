@@ -22,7 +22,7 @@ const yaml = require(path.join(repoRoot, 'tools/oracle/node_modules/yaml'));
 const { parse } = await import(pathToFileURL(path.join(repoRoot, 'tools/oracle/node_modules/yaml-language-server/out/src/languageservice/parser/yamlParser07.js')).href);
 
 /** map(i) = UTF-8 byte offset of UTF-16 index i; past the end it keeps counting one byte per index (eemeli's [n, n + 1] ranges). */
-function utf8Map(text) {
+export function utf8Map(text) {
   const map = new Uint32Array(text.length + 1);
   let b = 0;
   for (let i = 0; i < text.length; i++) {
@@ -49,7 +49,7 @@ function num(v) {
   return new BigUint64Array(f.buffer)[0].toString(16).padStart(16, '0');
 }
 
-function value(v) {
+export function value(v) {
   if (v === null) return { t: 'null' };
   if (v === undefined) return { t: 'undef' };
   switch (typeof v) {

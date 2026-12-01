@@ -1,0 +1,17 @@
+a: !Ref x
+b: !GetAtt [q, r]
+c: !Num 1
+d: &t !Ref y
+e: *t
+f: !Sub "z"
+g: !If [1, 2]
+h: !Map {k: v}
+i: !Bad v
+j: !X foo
+k: !include
+l: !!binary |
+  R0lGODlhDAAMAIQAAP
+m: !!timestamp 2001-12-14
+n: !!null
+o: yes
+p: [No, on, Off, 0o14, 0b11, 1_000, .inf, -.INF, .nan]

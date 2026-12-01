@@ -82,3 +82,9 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
   message (`REGRESSION …`), and a check that passes locally must also be run without local-only state.
 - 2026-12-01: a base-vs-head benchmark compare that shares one target dir silently reused the base binary and reported
   "No change" for every run; only the deliberate-slowdown proof exposed it. Every regression guard gets a failure proof.
+- 2026-12-01: yls's `convertAST` caches alias results per alias node, so a billion-laughs file converts in linear time
+  (231 nodes for 9 levels × 10 aliases); only walking the result as a tree is exponential. Never recurse over `AstNode`
+  children without a visited set or a depth limit where a document can hold aliases. Hostile aliases to one big anchor are
+  quadratic in yls (93 s, 1.2 GB); oxyaml caps them (docs/DIFFERENCES.md #9).
+- 2026-12-01: most corpus files end in a line break, so yls's parser gets no line counter for them (`isLastLineEmpty`) and the
+  `toFixedOffsetLength` quirk never runs. A differential test of the AST must also run on copies with the trailing newline stripped.

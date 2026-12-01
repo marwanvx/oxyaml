@@ -6,7 +6,7 @@ use super::{Ctx, Pos, Res, Sink};
 use crate::cst::{self, Tok, Ty};
 use crate::errors::{self, ErrorCode};
 use crate::js::JsString;
-use crate::nodes::{Node, NodeKind, NodeRange, Scalar};
+use crate::nodes::{Node, NodeKind, NodeRange, Scalar, ScalarValue};
 use crate::schema::{Schema, Tag, TagDefault};
 
 /// The scalar CST tokens `composeScalar` accepts.
@@ -58,12 +58,21 @@ pub(crate) fn compose_scalar(
             resolved.value.clone().into()
         }
     };
+    let source = match value {
+        ScalarValue::Bool(_)
+        | ScalarValue::Undefined
+        | ScalarValue::Binary(_)
+        | ScalarValue::Timestamp(_)
+        | ScalarValue::MergeKey => Some(resolved.value.clone()),
+        _ => None,
+    };
     let [start, value_end, end] = resolved.range;
     let mut node = Node::new(
         NodeRange::new(start, value_end, end),
         NodeKind::Scalar(Scalar {
             value,
             style: resolved.style,
+            source,
         }),
     );
     node.tag = tag_name;

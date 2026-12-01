@@ -24,4 +24,7 @@ pub struct YamlDocument {
     pub comment: Option<String>,
     /// A comment before the document (`doc.commentBefore`); never empty.
     pub comment_before: Option<String>,
+    /// The converted tree (`SingleYAMLDocument.root`), built by [`parse`](crate::parse) as yls's parser does; empty for a
+    /// document the composer returned without it.
+    pub ast: crate::ast::Ast,
 }

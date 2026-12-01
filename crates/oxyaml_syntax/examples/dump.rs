@@ -1,11 +1,13 @@
-//! Dumps for tools/syntax-diff: `cargo run --release -p oxyaml_syntax --example dump -- cst|doc FILE...`
+//! Dumps for tools/syntax-diff: `cargo run --release -p oxyaml_syntax --example dump -- cst|doc|ast FILE...`
 //! prints one JSON line per file (`cst`: the CST token list in eemeli/yaml's shape; `doc`: the composed
 //! documents in the shape of tools/syntax-diff/modes/doc.mjs; offsets in UTF-8 bytes, `null` for an unreadable
 //! file). `run FILE` does a single parse (for timing and peak memory).
 use oxyaml_syntax::cst::{self, Item, Key, Node, Prop, Tok};
 use oxyaml_syntax::{
-    CustomTag, NodeKind, ParseOptions, ScalarValue, Version, YamlDocument, YamlError,
+    Ast, AstId, AstKind, CustomTag, NodeKind, ParseOptions, ScalarValue, Source, Version,
+    YamlDocument, YamlError,
 };
+use std::collections::HashMap;
 use std::fmt::Write;
 
 fn s(out: &mut String, v: &str) {
@@ -434,6 +436,111 @@ fn ddoc(out: &mut String, d: &YamlDocument, src: &str) {
     out.push('}');
 }
 
+// ---- ast mode: the converted trees (tools/syntax-diff/modes/ast.mjs)
+
+fn anode(
+    out: &mut String,
+    ast: &Ast,
+    id: AstId,
+    sources: &[Source<'_>],
+    ids: &mut HashMap<AstId, usize>,
+) {
+    let next = ids.len();
+    let me = *ids.entry(id).or_insert(next);
+    let n = ast.node(id);
+    let _ = write!(out, "{{\"id\":{me},\"parent\":");
+    match n.parent {
+        None => out.push_str("null"),
+        Some(p) => {
+            let _ = match ids.get(&p) {
+                Some(i) => write!(out, "{i}"),
+                None => write!(out, "-1"),
+            };
+        }
+    }
+    let _ = write!(
+        out,
+        ",\"type\":\"{}\",\"offset\":{},\"length\":{}",
+        n.type_name(),
+        u32::from(n.offset),
+        u32::from(n.length)
+    );
+    match sources.get(n.source.index()) {
+        Some(Source::Node(c)) => {
+            let kind = match c.kind {
+                NodeKind::Scalar(_) => "scalar",
+                NodeKind::Map(_) => "map",
+                NodeKind::Seq(_) | NodeKind::PairSeq(_) => "seq",
+                NodeKind::Alias(_) => "alias",
+            };
+            let _ = write!(out, ",\"src\":[\"{kind}\",{}]", u32::from(c.range.start));
+        }
+        Some(Source::Pair(p)) => {
+            let _ = write!(out, ",\"src\":[\"pair\",{}]", u32::from(p.key.range.start));
+        }
+        None => out.push_str(",\"src\":null"),
+    }
+    if let Some(r) = n.custom_tag_return_type {
+        let _ = write!(out, ",\"customTagReturnType\":\"{}\"", r.as_str());
+    }
+    match &n.kind {
+        AstKind::Object { properties: kids } | AstKind::Array { items: kids } => {
+            let name = if matches!(n.kind, AstKind::Object { .. }) {
+                "properties"
+            } else {
+                "items"
+            };
+            let _ = write!(out, ",\"{name}\":[");
+            for (i, k) in kids.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                anode(out, ast, *k, sources, ids);
+            }
+            out.push(']');
+        }
+        AstKind::Property { key, value: v } => {
+            out.push_str(",\"key\":");
+            match key {
+                Some(k) => anode(out, ast, *k, sources, ids),
+                None => out.push_str("null"),
+            }
+            out.push_str(",\"value\":");
+            match v {
+                Some(k) => anode(out, ast, *k, sources, ids),
+                None => out.push_str("null"),
+            }
+        }
+        AstKind::String(t) => {
+            out.push_str(",\"value\":");
+            value(out, &ScalarValue::from(t.clone()));
+        }
+        AstKind::Number {
+            value: v,
+            is_integer,
+        } => {
+            out.push_str(",\"value\":");
+            value(out, &ScalarValue::Number(*v));
+            let _ = write!(out, ",\"isInteger\":{is_integer}");
+        }
+        AstKind::Boolean { value: v, source } => {
+            let _ = write!(out, ",\"value\":{v},\"source\":");
+            value(out, &ScalarValue::from(source.clone()));
+        }
+        AstKind::Null => {}
+    }
+    out.push('}');
+}
+
+fn adoc(out: &mut String, d: &YamlDocument) {
+    out.push_str("{\"root\":");
+    match d.ast.root() {
+        Some(root) => anode(out, &d.ast, root, &d.sources(), &mut HashMap::new()),
+        None => out.push_str("null"),
+    }
+    out.push('}');
+}
+
 fn read(path: &str) -> Option<String> {
     let bytes = std::fs::read(path).ok()?;
     Some(String::from_utf8_lossy(&bytes).into_owned())
@@ -454,8 +561,8 @@ fn main() {
                 println!("{out}");
             }
         }
-        Some("doc") => {
-            // doc [--version 1.1|1.2] [--custom-tag STR]... FILE...
+        Some(mode @ ("doc" | "ast")) => {
+            // doc|ast [--version 1.1|1.2] [--custom-tag STR]... FILE...
             let mut options = ParseOptions::default();
             let mut custom: Vec<&str> = Vec::new();
             let mut rest = args.iter().skip(1).peekable();
@@ -473,17 +580,32 @@ fn main() {
                     println!("null");
                     continue;
                 };
-                let file = oxyaml_syntax::parse(&src, &options);
+                // ast mode builds the trees as yls's cache does: the open document is the text itself
+                let file = oxyaml_syntax::parse_with(&src, &options, Some(&src));
                 let mut out = String::from("[");
                 for (i, d) in file.documents.iter().enumerate() {
                     if i > 0 {
                         out.push(',');
                     }
-                    ddoc(&mut out, d, &src);
+                    if mode == "doc" {
+                        ddoc(&mut out, d, &src);
+                    } else {
+                        adoc(&mut out, d);
+                    }
                 }
                 out.push(']');
                 println!("{out}");
             }
+        }
+        Some("astrun") => {
+            // astrun FILE: parse and convert once; node counts and time of the conversion
+            let Some(src) = args.get(1).and_then(|p| read(p)) else {
+                return;
+            };
+            let t = std::time::Instant::now();
+            let file = oxyaml_syntax::parse_with(&src, &ParseOptions::default(), Some(&src));
+            let nodes: usize = file.documents.iter().map(|d| d.ast.len()).sum();
+            println!("{nodes} arena nodes, {:?}", t.elapsed());
         }
         Some("run") => {
             let Some(src) = args.get(1).and_then(|p| read(p)) else {
@@ -492,6 +614,6 @@ fn main() {
             let r = cst::parse(&src, true);
             println!("{} top-level tokens", r.tokens.len());
         }
-        _ => eprintln!("usage: dump cst|doc FILE... | run FILE"),
+        _ => eprintln!("usage: dump cst|doc|ast FILE... | run FILE"),
     }
 }

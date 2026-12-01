@@ -127,6 +127,7 @@ pub(crate) fn compose_empty_node(
                 NodeKind::Scalar(Scalar {
                     value: ScalarValue::from(JsString::Valid(String::new())),
                     style: None,
+                    source: None,
                 }),
             )
         });

@@ -264,6 +264,7 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                                 NodeKind::Scalar(Scalar {
                                     value: ScalarValue::Null,
                                     style: None,
+                                    source: None,
                                 }),
                             ),
                             value: None,

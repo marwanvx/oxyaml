@@ -91,5 +91,6 @@ pub(crate) fn compose_doc(
             Some(comment)
         },
         comment_before: None,
+        ast: crate::ast::Ast::default(),
     }
 }

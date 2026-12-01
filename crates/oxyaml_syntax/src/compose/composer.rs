@@ -247,6 +247,7 @@ impl<'t> Composer<'t, '_> {
                 range: NodeRange::new(0, end_offset, end_offset),
                 comment: None,
                 comment_before: None,
+                ast: crate::ast::Ast::default(),
             };
             self.decorate(&mut doc, false);
             self.out.push(doc);

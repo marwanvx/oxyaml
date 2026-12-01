@@ -123,6 +123,9 @@ pub struct Anchor {
 pub struct Scalar {
     pub value: ScalarValue,
     pub style: Option<ScalarStyle>,
+    /// upstream's `scalar.source`: the text the value was resolved from. Only kept where the AST converter reads it
+    /// (a value that is not a string, number or null: booleans, `!!binary`, `!!timestamp`, `<<`, empty `!include`).
+    pub source: Option<JsString>,
 }
 
 /// `YAMLMap`: `items` are pairs; `flow` is true for `{ }`.
