@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 5.4 (document sync, in progress); 3.2 after the eemeli-port spike.
+Current milestone: **M0 foundation** (in progress). Next action: task 3.2 (record the parser decision); 5.4 in progress.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

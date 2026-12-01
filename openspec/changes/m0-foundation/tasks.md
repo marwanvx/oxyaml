@@ -10,7 +10,7 @@
 - [x] 2.3 Install the pinned oracle; verify `npm ci --prefix tools/oracle` succeeds and `yaml-language-server --version` prints 2.0.0.
 
 ## 3. Parser bake-off
-- [ ] 3.1 Spike each candidate in `spikes/parser-<name>` (ignored by git): oracle agreement on broken files, yaml-test-suite pass rate, time and RSS on bench big.yaml, range coverage; verify the comparison table is filled in design.md Decision 3.
+- [x] 3.1 Spike each candidate in `spikes/parser-<name>` (ignored by git): oracle agreement on broken files, yaml-test-suite pass rate, time and RSS on bench big.yaml, range coverage; verify the comparison table is filled in design.md Decision 3.
 - [ ] 3.2 Choose the parser (or our own) and record the decision and numbers in design.md and STATUS.md; delete the spikes; verify STATUS.md updated with numbers from the spike commands.
 
 ## 4. Parity harness
