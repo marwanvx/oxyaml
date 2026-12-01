@@ -1,0 +1,59 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-51.yaml"
+      },
+      "name": "x"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "A",
+      "kind": 15,
+      "name": "x",
+      "range": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

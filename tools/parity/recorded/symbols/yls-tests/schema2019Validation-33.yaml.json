@@ -1,0 +1,225 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schema2019Validation-33.yaml"
+      },
+      "name": "tag"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schema2019Validation-33.yaml"
+      },
+      "name": "tag"
+    },
+    {
+      "containerName": "",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 9,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schema2019Validation-33.yaml"
+      },
+      "name": "nope"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "other",
+          "kind": 15,
+          "name": "tag",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 12,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "nope",
+          "kind": 15,
+          "name": "tag",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "1",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "1",
+          "kind": 16,
+          "name": "nope",
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "2",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

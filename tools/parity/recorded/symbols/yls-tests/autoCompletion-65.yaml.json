@@ -1,0 +1,241 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 22,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-65.yaml"
+      },
+      "name": "${1:KEY}"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-65.yaml"
+      },
+      "name": "${3:KEY2}"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-65.yaml"
+      },
+      "name": "${6:KEY3}"
+    },
+    {
+      "containerName": "${3:KEY2}",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 3
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-65.yaml"
+      },
+      "name": "${4:TEST}"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "${2:VALUE}",
+      "kind": 15,
+      "name": "${1:KEY}",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "${5:TEST2}",
+          "kind": 15,
+          "name": "${4:TEST}",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "${3:KEY2}",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 5
+            },
+            "start": {
+              "character": 6,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 5
+            },
+            "start": {
+              "character": 6,
+              "line": 5
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 6
+            },
+            "start": {
+              "character": 6,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 6
+            },
+            "start": {
+              "character": 6,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "${6:KEY3}",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 7
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

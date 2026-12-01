@@ -1,0 +1,261 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-25.yaml"
+      },
+      "name": "apple"
+    },
+    {
+      "containerName": "apple",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 1
+          },
+          "start": {
+            "character": 4,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-25.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "apple",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-25.yaml"
+      },
+      "name": "resource"
+    },
+    {
+      "containerName": "apple.resource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 3
+          },
+          "start": {
+            "character": 6,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-25.yaml"
+      },
+      "name": "prop1"
+    },
+    {
+      "containerName": "apple.resource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 4
+          },
+          "start": {
+            "character": 6,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-25.yaml"
+      },
+      "name": "prop2"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "source",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "value1",
+                  "kind": 15,
+                  "name": "prop1",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 3
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "value2",
+                  "kind": 15,
+                  "name": "prop2",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 4
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "resource",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "apple",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

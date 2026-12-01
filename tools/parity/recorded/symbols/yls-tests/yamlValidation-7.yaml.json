@@ -1,0 +1,310 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlValidation-7.yaml"
+      },
+      "name": "host"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlValidation-7.yaml"
+      },
+      "name": "datacenter"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlValidation-7.yaml"
+      },
+      "name": "animals"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 1
+          },
+          "start": {
+            "character": 13,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlValidation-7.yaml"
+      },
+      "name": "location"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 1
+          },
+          "start": {
+            "character": 32,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlValidation-7.yaml"
+      },
+      "name": "cab"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "phl-42",
+      "kind": 15,
+      "name": "host",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "canada",
+          "kind": 15,
+          "name": "location",
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 1
+            },
+            "start": {
+              "character": 13,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 1
+            },
+            "start": {
+              "character": 13,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "15",
+          "kind": 16,
+          "name": "cab",
+          "range": {
+            "end": {
+              "character": 39,
+              "line": 1
+            },
+            "start": {
+              "character": 32,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 35,
+              "line": 1
+            },
+            "start": {
+              "character": 32,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "datacenter",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 2
+            },
+            "start": {
+              "character": 10,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 2
+            },
+            "start": {
+              "character": 10,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 2
+            },
+            "start": {
+              "character": 16,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 2
+            },
+            "start": {
+              "character": 16,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 2
+            },
+            "start": {
+              "character": 22,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 27,
+              "line": 2
+            },
+            "start": {
+              "character": 22,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "animals",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

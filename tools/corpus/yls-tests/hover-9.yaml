@@ -1,0 +1,8 @@
+title: meetup
+refs:
+  place: &default_place NYC
+users:
+  - name: foo
+    place: SFC
+  - name: bar
+    |p|lace: *default_place

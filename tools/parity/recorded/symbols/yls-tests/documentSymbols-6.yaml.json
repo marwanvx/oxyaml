@@ -1,0 +1,103 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/documentSymbols-6.yaml"
+      },
+      "name": "analytics"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/documentSymbols-6.yaml"
+      },
+      "name": "json"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "true",
+      "kind": 17,
+      "name": "analytics",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "test",
+      "kind": 15,
+      "name": "json",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

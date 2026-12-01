@@ -1,0 +1,261 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 0
+          },
+          "start": {
+            "character": 2,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlCodeActions-10.yaml"
+      },
+      "name": "key 2"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlCodeActions-10.yaml"
+      },
+      "name": "key 1"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlCodeActions-10.yaml"
+      },
+      "name": "key 5"
+    },
+    {
+      "containerName": "key 5",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 2
+          },
+          "start": {
+            "character": 10,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlCodeActions-10.yaml"
+      },
+      "name": "b"
+    },
+    {
+      "containerName": "key 5",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 2
+          },
+          "start": {
+            "character": 16,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlCodeActions-10.yaml"
+      },
+      "name": "a"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "v",
+          "kind": 15,
+          "name": "key 2",
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 0
+            },
+            "start": {
+              "character": 2,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 0
+            },
+            "start": {
+              "character": 2,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "val",
+          "kind": 15,
+          "name": "key 1",
+          "range": {
+            "end": {
+              "character": 12,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "1",
+              "kind": 16,
+              "name": "b",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 2
+                },
+                "start": {
+                  "character": 10,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 2
+                },
+                "start": {
+                  "character": 10,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "2",
+              "kind": 16,
+              "name": "a",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 2
+                },
+                "start": {
+                  "character": 16,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 17,
+                  "line": 2
+                },
+                "start": {
+                  "character": 16,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "key 5",
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 0,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

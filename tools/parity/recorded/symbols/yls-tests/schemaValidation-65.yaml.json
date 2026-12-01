@@ -1,0 +1,103 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-65.yaml"
+      },
+      "name": "config"
+    },
+    {
+      "containerName": "config",
+      "kind": 17,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-65.yaml"
+      },
+      "name": "enabled"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "true",
+          "kind": 17,
+          "name": "enabled",
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "config",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,28 @@
+{
+  "capsLimit": "same-as-default",
+  "default": [
+    {
+      "endCharacter": 4,
+      "endLine": 2,
+      "startCharacter": 0,
+      "startLine": 1
+    },
+    {
+      "endCharacter": 6,
+      "endLine": 5,
+      "startCharacter": 0,
+      "startLine": 3
+    },
+    {
+      "endCharacter": 6,
+      "endLine": 5,
+      "startCharacter": 2,
+      "startLine": 4
+    }
+  ],
+  "limit": 5,
+  "limited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  }
+}

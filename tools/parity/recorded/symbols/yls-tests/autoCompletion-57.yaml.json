@@ -1,0 +1,103 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-57.yaml"
+      },
+      "name": "helm"
+    },
+    {
+      "containerName": "helm",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 1
+          },
+          "start": {
+            "character": 17,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-57.yaml"
+      },
+      "name": "name"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "null",
+          "kind": 13,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 23,
+              "line": 1
+            },
+            "start": {
+              "character": 17,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 21,
+              "line": 1
+            },
+            "start": {
+              "character": 17,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "helm",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

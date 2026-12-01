@@ -1,0 +1,84 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 3,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-87.yaml"
+      },
+      "name": "test_simpleArrayObject"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 13,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 3,
+              "line": 1
+            },
+            "start": {
+              "character": 3,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 3,
+              "line": 1
+            },
+            "start": {
+              "character": 3,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "test_simpleArrayObject",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 22,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,38 @@
+{
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '<corpus>/yls-tests/expectedUrl': No content.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file://<corpus>/yls-tests/expectedUrl"
+          },
+          "message": "Unable to load schema from '<corpus>/yls-tests/expectedUrl': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

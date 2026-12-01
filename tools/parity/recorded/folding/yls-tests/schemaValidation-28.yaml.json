@@ -1,0 +1,83 @@
+{
+  "capsLimit": "same-as-default",
+  "default": [
+    {
+      "endCharacter": 11,
+      "endLine": 3,
+      "startCharacter": 0,
+      "startLine": 2
+    },
+    {
+      "endCharacter": 30,
+      "endLine": 18,
+      "startCharacter": 0,
+      "startLine": 4
+    },
+    {
+      "endCharacter": 13,
+      "endLine": 9,
+      "startCharacter": 2,
+      "startLine": 6
+    },
+    {
+      "endCharacter": 30,
+      "endLine": 18,
+      "startCharacter": 2,
+      "startLine": 12
+    },
+    {
+      "endCharacter": 30,
+      "endLine": 18,
+      "startCharacter": 4,
+      "startLine": 13
+    },
+    {
+      "endCharacter": 30,
+      "endLine": 18,
+      "startCharacter": 4,
+      "startLine": 14
+    },
+    {
+      "endCharacter": 30,
+      "endLine": 18,
+      "startCharacter": 6,
+      "startLine": 16
+    }
+  ],
+  "limit": 5,
+  "limited": {
+    "limitReached": null,
+    "result": [
+      {
+        "endCharacter": 11,
+        "endLine": 3,
+        "startCharacter": 0,
+        "startLine": 2
+      },
+      {
+        "endCharacter": 30,
+        "endLine": 18,
+        "startCharacter": 0,
+        "startLine": 4
+      },
+      {
+        "endCharacter": 13,
+        "endLine": 9,
+        "startCharacter": 2,
+        "startLine": 6
+      },
+      {
+        "endCharacter": 30,
+        "endLine": 18,
+        "startCharacter": 2,
+        "startLine": 12
+      },
+      {
+        "endCharacter": 30,
+        "endLine": 18,
+        "startCharacter": 4,
+        "startLine": 13
+      }
+    ]
+  }
+}

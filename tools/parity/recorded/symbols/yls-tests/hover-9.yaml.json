@@ -1,0 +1,375 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "title"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "refs"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "users"
+    },
+    {
+      "containerName": "refs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 27,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "place"
+    },
+    {
+      "containerName": "users",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "users",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "place"
+    },
+    {
+      "containerName": "users",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-9.yaml"
+      },
+      "name": "name"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "meetup",
+      "kind": 15,
+      "name": "title",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "NYC",
+          "kind": 15,
+          "name": "place",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "refs",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "foo",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "SFC",
+              "kind": 15,
+              "name": "place",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 14,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "bar",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "users",
+      "range": {
+        "end": {
+          "character": 4,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -4,15 +4,15 @@ Sends the same LSP requests to the oracle (yaml-language-server, pinned in tools
 server, normalizes both results and diffs them. "The oracle decides": see CONTRIBUTING.md.
 
 ```sh
-node tools/parity/run.mjs [--set smoke|broken|unicode|full|all] [--category <name>...] (--record | --replay | --live) [--check] [-- <server command...>]
+node tools/parity/run.mjs [--set smoke|broken|unicode|yls|full|all] [--category <name>...] (--record | --replay | --live) [--check] [-- <server command...>]
 ```
 
 - `--record`: runs the oracle (default command, or the one after `--`) and writes recordings.
 - `--replay -- <cmd>`: runs the candidate and compares with the recordings. Needs Node but not yls.
   Refuses if `recorded/meta.json` `oracleVersion` differs from the pinned oracle (re-record then).
 - `--live -- <cmd>`: runs the oracle and the candidate side by side, no recordings.
-- `--set` (default `smoke`): smoke = tools/corpus/smoke, broken, unicode, full = tools/corpus/data (yaml/yml, no
-  yaml-test-suite out.yaml), all = smoke + broken + unicode. Per-file categories run over the set.
+- `--set` (default `smoke`): smoke = tools/corpus/smoke, broken, unicode, yls = tools/corpus/yls-tests (YAML inputs harvested from yls's own test suite, ~650 files), full = tools/corpus/data (yaml/yml, no
+  yaml-test-suite out.yaml), all = smoke + broken + unicode + yls. Per-file categories run over the set.
 - `--check`: compare with `baseline.json` (the candidate's passed/total/percent per set and category); exit 1 and print `REGRESSION ...` if a category's passed count or percent drops, or a category disappears. Without it the exit code is 0.
 - `--write-baseline` (replay only): store the current numbers for `--set`; `cargo xtask parity-baseline` does this for `all` with target/debug/oxyaml.
 

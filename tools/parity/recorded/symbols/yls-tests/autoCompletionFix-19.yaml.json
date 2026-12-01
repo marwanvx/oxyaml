@@ -1,0 +1,173 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-19.yaml"
+      },
+      "name": "objectWithArray"
+    },
+    {
+      "containerName": "objectWithArray",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 6,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-19.yaml"
+      },
+      "name": "item"
+    },
+    {
+      "containerName": "objectWithArray",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 2
+          },
+          "start": {
+            "character": 6,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-19.yaml"
+      },
+      "name": "item2"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "$1",
+              "kind": 15,
+              "name": "item",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 1
+                },
+                "start": {
+                  "character": 6,
+                  "line": 1
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 1
+                },
+                "start": {
+                  "character": 6,
+                  "line": 1
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "$2",
+              "kind": 15,
+              "name": "item2",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 2
+                },
+                "start": {
+                  "character": 6,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 2
+                },
+                "start": {
+                  "character": 6,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 2
+            },
+            "start": {
+              "character": 6,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 15,
+              "line": 2
+            },
+            "start": {
+              "character": 6,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "objectWithArray",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 15,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

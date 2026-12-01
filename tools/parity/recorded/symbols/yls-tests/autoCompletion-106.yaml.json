@@ -1,0 +1,147 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-106.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "type",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 2
+          },
+          "start": {
+            "character": 6,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-106.yaml"
+      },
+      "name": "typeObj1 options"
+    },
+    {
+      "containerName": "type.typeObj1 options",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 2
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-106.yaml"
+      },
+      "name": "label"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "null",
+              "kind": 13,
+              "name": "label",
+              "range": {
+                "end": {
+                  "character": 11,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "typeObj1 options",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 2
+            },
+            "start": {
+              "character": 6,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 1
+            },
+            "start": {
+              "character": 6,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "type",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,279 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-26.yaml"
+      },
+      "name": "test"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-26.yaml"
+      },
+      "name": "sample"
+    },
+    {
+      "containerName": "test",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-26.yaml"
+      },
+      "name": "prop1"
+    },
+    {
+      "containerName": "sample",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-26.yaml"
+      },
+      "name": "<<"
+    },
+    {
+      "containerName": "sample",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-26.yaml"
+      },
+      "name": "prop2"
+    },
+    {
+      "containerName": "sample.<<",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/schemaValidation-26.yaml"
+      },
+      "name": "prop1"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "hello",
+          "kind": 15,
+          "name": "prop1",
+          "range": {
+            "end": {
+              "character": 14,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "test",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "hello",
+              "kind": 15,
+              "name": "prop1",
+              "range": {
+                "end": {
+                  "character": 14,
+                  "line": 1
+                },
+                "start": {
+                  "character": 2,
+                  "line": 1
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 7,
+                  "line": 1
+                },
+                "start": {
+                  "character": 2,
+                  "line": 1
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "<<",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 4,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "another_test",
+          "kind": 15,
+          "name": "prop2",
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "sample",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

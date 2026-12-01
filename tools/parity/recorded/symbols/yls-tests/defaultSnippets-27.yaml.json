@@ -1,0 +1,103 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-27.yaml"
+      },
+      "name": "item1"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-27.yaml"
+      },
+      "name": "item2"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "$1",
+      "kind": 15,
+      "name": "item1",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "$2",
+      "kind": 15,
+      "name": "item2",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

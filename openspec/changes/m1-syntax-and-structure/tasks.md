@@ -8,6 +8,7 @@
 - [ ] 1.5 Fuzz target `fuzz_parse` and the scheduled CI job; verify 1 hour without crash (command and corpus size in STATUS.md).
 - [x] 1.6 `crates/oxyaml_benchmark` with gungraun benchmarks for parse on bench small/big, wired into CI; verify `cargo bench -p oxyaml_benchmark` runs and the CI job fails on a deliberate slowdown.
 - [ ] 1.7 Flat CST layout (design Decision 7); verify the three `compare.mjs` modes stay at 100%, and STATUS.md updated with numbers from `cargo bench -p oxyaml_benchmark` and the parse-only big.yaml time.
+- [x] 1.9 Harvest the YAML inputs of yls's own test suite (`test/*.test.ts` at the pinned tag) into `tools/corpus/yls-tests/` and the parity sets, re-record every category; verify yls-vs-yls 100% on the new set.
 - [ ] 1.8 Refactor check (no string paths/positions, one ScalarValue resolver, one message table); verify `cargo xtask ci`.
 
 ## 2. Syntax diagnostics

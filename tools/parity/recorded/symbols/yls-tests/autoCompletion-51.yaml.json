@@ -1,0 +1,349 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 1,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "id"
+    },
+    {
+      "containerName": "id",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 5,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "$1 nomination"
+    },
+    {
+      "containerName": "id.$1 nomination",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 14,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "$2 weight"
+    },
+    {
+      "containerName": "id.$1 nomination.$2 weight",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 10,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "${3:0} criteria"
+    },
+    {
+      "containerName": "id.$1 nomination.$2 weight.${3:0} criteria",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 4
+          },
+          "start": {
+            "character": 8,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "field"
+    },
+    {
+      "containerName": "id.$1 nomination.$2 weight.${3:0} criteria",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 5
+          },
+          "start": {
+            "character": 8,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "operator"
+    },
+    {
+      "containerName": "id.$1 nomination.$2 weight.${3:0} criteria",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 19,
+            "line": 6
+          },
+          "start": {
+            "character": 8,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-51.yaml"
+      },
+      "name": "operand"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "$4",
+                          "kind": 15,
+                          "name": "field",
+                          "range": {
+                            "end": {
+                              "character": 17,
+                              "line": 4
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 4
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 13,
+                              "line": 4
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 4
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "$5",
+                          "kind": 15,
+                          "name": "operator",
+                          "range": {
+                            "end": {
+                              "character": 20,
+                              "line": 5
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 5
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 16,
+                              "line": 5
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 5
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "$6",
+                          "kind": 15,
+                          "name": "operand",
+                          "range": {
+                            "end": {
+                              "character": 19,
+                              "line": 6
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 6
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 15,
+                              "line": 6
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 6
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 19,
+                          "line": 6
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 4
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 19,
+                          "line": 6
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 4
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "${3:0} criteria",
+                  "range": {
+                    "end": {
+                      "character": 19,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 10,
+                      "line": 2
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 10,
+                      "line": 2
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "$2 weight",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 6
+                },
+                "start": {
+                  "character": 14,
+                  "line": 1
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 2
+                },
+                "start": {
+                  "character": 14,
+                  "line": 1
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "$1 nomination",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 5,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 12,
+              "line": 1
+            },
+            "start": {
+              "character": 5,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "id",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 6
+        },
+        "start": {
+          "character": 1,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 3,
+          "line": 0
+        },
+        "start": {
+          "character": 1,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

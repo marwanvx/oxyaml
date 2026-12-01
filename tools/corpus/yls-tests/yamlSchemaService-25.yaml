@@ -1,0 +1,7 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: irrelevant
+spec:
+  foo2: bar
+  failurePolicy: Fail

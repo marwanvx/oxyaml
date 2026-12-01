@@ -1,0 +1,323 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "to"
+    },
+    {
+      "containerName": "spec.to",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "spec.to",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.to",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-13.yaml"
+      },
+      "name": "weight"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "route.openshift.io/v1",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "Route",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "Service",
+              "kind": 15,
+              "name": "kind",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "MyFirstService",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 24,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "100",
+              "kind": 16,
+              "name": "weight",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "to",
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 4,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

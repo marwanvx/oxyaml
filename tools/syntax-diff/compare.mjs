@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compares oxyaml_syntax's output with the oracle library's (eemeli/yaml, pinned in tools/oracle) over the corpus.
-//   node tools/syntax-diff/compare.mjs --mode cst [--set smoke|broken|unicode|full|all] [--fuzz N [--seed S]]
+//   node tools/syntax-diff/compare.mjs --mode cst [--set smoke|broken|unicode|yls|full|all] [--fuzz N [--seed S]]
 //        [--files F...] [--no-build]
 // See tools/syntax-diff/README.md.
 import { spawnSync } from 'node:child_process';

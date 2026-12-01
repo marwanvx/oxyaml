@@ -1,0 +1,147 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-1.yaml"
+      },
+      "name": "datacenter"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 0
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-1.yaml"
+      },
+      "name": "location"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 39,
+            "line": 0
+          },
+          "start": {
+            "character": 32,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-1.yaml"
+      },
+      "name": "cab"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "canada",
+          "kind": 15,
+          "name": "location",
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 0
+            },
+            "start": {
+              "character": 14,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 22,
+              "line": 0
+            },
+            "start": {
+              "character": 14,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "15",
+          "kind": 16,
+          "name": "cab",
+          "range": {
+            "end": {
+              "character": 39,
+              "line": 0
+            },
+            "start": {
+              "character": 32,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 35,
+              "line": 0
+            },
+            "start": {
+              "character": 32,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "datacenter",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

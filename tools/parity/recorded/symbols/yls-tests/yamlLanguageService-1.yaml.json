@@ -1,0 +1,84 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlLanguageService-1.yaml"
+      },
+      "name": "The person's first name.↵Source"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 22,
+              "line": 2
+            },
+            "start": {
+              "character": 9,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 22,
+              "line": 2
+            },
+            "start": {
+              "character": 9,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "The person's first name.↵Source",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,191 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-11.yaml"
+      },
+      "name": "key"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 17,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-11.yaml"
+      },
+      "name": "food"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-11.yaml"
+      },
+      "name": "airport"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 32,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-11.yaml"
+      },
+      "name": "lightened_bulb"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "value",
+      "kind": 15,
+      "name": "key",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "raisins",
+      "kind": 15,
+      "name": "food",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "YYZ",
+      "kind": 15,
+      "name": "airport",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "illuminating",
+      "kind": 15,
+      "name": "lightened_bulb",
+      "range": {
+        "end": {
+          "character": 32,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 16,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

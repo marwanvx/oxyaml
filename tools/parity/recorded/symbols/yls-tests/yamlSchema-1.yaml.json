@@ -1,0 +1,279 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchema-1.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 12,
+            "line": 7
+          },
+          "start": {
+            "character": 0,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchema-1.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchema-1.yaml"
+      },
+      "name": "fooBar"
+    },
+    {
+      "containerName": "properties.fooBar",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchema-1.yaml"
+      },
+      "name": "items"
+    },
+    {
+      "containerName": "properties.fooBar",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 6
+          },
+          "start": {
+            "character": 4,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchema-1.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "properties.fooBar.items",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 5
+          },
+          "start": {
+            "character": 6,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchema-1.yaml"
+      },
+      "name": "type"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "string",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 5
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 5
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "items",
+              "range": {
+                "end": {
+                  "character": 0,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "array",
+              "kind": 15,
+              "name": "type",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 6
+                },
+                "start": {
+                  "character": 4,
+                  "line": 6
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "fooBar",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "properties",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "object",
+      "kind": 15,
+      "name": "type",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,9 @@
+{"definitions": {"schemaArray": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "$ref": "#" }
+    },
+    "bar": {
+      "type": "string"
+    }
+  }, "properties": {"foo": {"type": "boolean"}}, "required": ["foo"]}

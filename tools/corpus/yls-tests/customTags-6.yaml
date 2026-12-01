@@ -1,0 +1,5 @@
+!test
+hello: !test
+  world
+sequence: !ref
+  - item1

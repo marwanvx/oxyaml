@@ -1,0 +1,6 @@
+---
+foo: &a 1
+bar: *a
+---
+foo: &c 1
+bar: *c

@@ -1,0 +1,2667 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 2,
+            "line": 37
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 2,
+            "line": 73
+          },
+          "start": {
+            "character": 2,
+            "line": 38
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 66,
+            "line": 3
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 28
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 29
+          },
+          "start": {
+            "character": 4,
+            "line": 29
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 36
+          },
+          "start": {
+            "character": 4,
+            "line": 30
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "x-kubernetes-group-version-kind"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 227,
+            "line": 39
+          },
+          "start": {
+            "character": 4,
+            "line": 39
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 64
+          },
+          "start": {
+            "character": 4,
+            "line": 40
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "properties"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 65
+          },
+          "start": {
+            "character": 4,
+            "line": 65
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 4,
+            "line": 72
+          },
+          "start": {
+            "character": 4,
+            "line": 66
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "x-kubernetes-group-version-kind"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 8
+          },
+          "start": {
+            "character": 6,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 15
+          },
+          "start": {
+            "character": 6,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 19
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 23
+          },
+          "start": {
+            "character": 6,
+            "line": 20
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 27
+          },
+          "start": {
+            "character": 6,
+            "line": 24
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "status"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 44
+          },
+          "start": {
+            "character": 6,
+            "line": 41
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 51
+          },
+          "start": {
+            "character": 6,
+            "line": 45
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 55
+          },
+          "start": {
+            "character": 6,
+            "line": 52
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 59
+          },
+          "start": {
+            "character": 6,
+            "line": 56
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 6,
+            "line": 63
+          },
+          "start": {
+            "character": 6,
+            "line": 60
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "status"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.apiVersion",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 314,
+            "line": 6
+          },
+          "start": {
+            "character": 8,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.apiVersion",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 7
+          },
+          "start": {
+            "character": 8,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 315,
+            "line": 10
+          },
+          "start": {
+            "character": 8,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 11
+          },
+          "start": {
+            "character": 8,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.kind",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 8,
+            "line": 14
+          },
+          "start": {
+            "character": 8,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "enum"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 79,
+            "line": 17
+          },
+          "start": {
+            "character": 8,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 154,
+            "line": 18
+          },
+          "start": {
+            "character": 8,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 85,
+            "line": 21
+          },
+          "start": {
+            "character": 8,
+            "line": 21
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 178,
+            "line": 22
+          },
+          "start": {
+            "character": 8,
+            "line": 22
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.status",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 87,
+            "line": 25
+          },
+          "start": {
+            "character": 8,
+            "line": 25
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.properties.status",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 80,
+            "line": 26
+          },
+          "start": {
+            "character": 8,
+            "line": 26
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.x-kubernetes-group-version-kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 32
+          },
+          "start": {
+            "character": 8,
+            "line": 32
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "group"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.x-kubernetes-group-version-kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 33
+          },
+          "start": {
+            "character": 8,
+            "line": 33
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler.x-kubernetes-group-version-kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 34
+          },
+          "start": {
+            "character": 8,
+            "line": 34
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "version"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.apiVersion",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 314,
+            "line": 42
+          },
+          "start": {
+            "character": 8,
+            "line": 42
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.apiVersion",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 43
+          },
+          "start": {
+            "character": 8,
+            "line": 43
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 315,
+            "line": 46
+          },
+          "start": {
+            "character": 8,
+            "line": 46
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 47
+          },
+          "start": {
+            "character": 8,
+            "line": 47
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.kind",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 8,
+            "line": 50
+          },
+          "start": {
+            "character": 8,
+            "line": 48
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "enum"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 79,
+            "line": 53
+          },
+          "start": {
+            "character": 8,
+            "line": 53
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 170,
+            "line": 54
+          },
+          "start": {
+            "character": 8,
+            "line": 54
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 85,
+            "line": 57
+          },
+          "start": {
+            "character": 8,
+            "line": 57
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 199,
+            "line": 58
+          },
+          "start": {
+            "character": 8,
+            "line": 58
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.status",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 87,
+            "line": 61
+          },
+          "start": {
+            "character": 8,
+            "line": 61
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.properties.status",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 80,
+            "line": 62
+          },
+          "start": {
+            "character": 8,
+            "line": 62
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.x-kubernetes-group-version-kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 68
+          },
+          "start": {
+            "character": 8,
+            "line": 68
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "group"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.x-kubernetes-group-version-kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 69
+          },
+          "start": {
+            "character": 8,
+            "line": 69
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler.x-kubernetes-group-version-kind",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 70
+          },
+          "start": {
+            "character": 8,
+            "line": 70
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+      },
+      "name": "version"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 2,
+              "line": 37
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 2,
+              "line": 73
+            },
+            "start": {
+              "character": 2,
+              "line": 38
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 66,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "description"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 28
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "properties"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 29
+            },
+            "start": {
+              "character": 4,
+              "line": 29
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "type"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 36
+            },
+            "start": {
+              "character": 4,
+              "line": 30
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "x-kubernetes-group-version-kind"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 227,
+              "line": 39
+            },
+            "start": {
+              "character": 4,
+              "line": 39
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "description"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 64
+            },
+            "start": {
+              "character": 4,
+              "line": 40
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "properties"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 65
+            },
+            "start": {
+              "character": 4,
+              "line": 65
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "type"
+      },
+      {
+        "containerName": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 72
+            },
+            "start": {
+              "character": 4,
+              "line": 66
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-23.yaml"
+        },
+        "name": "x-kubernetes-group-version-kind"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "configuration of a horizontal pod autoscaler.",
+          "kind": 15,
+          "name": "description",
+          "range": {
+            "end": {
+              "character": 66,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 17,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 314,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 6
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "string",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 7
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "apiVersion",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 8
+                },
+                "start": {
+                  "character": 6,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 18,
+                  "line": 5
+                },
+                "start": {
+                  "character": 6,
+                  "line": 5
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 315,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 10
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "string",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 11
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 11
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 35,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 13
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 35,
+                          "line": 13
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 13
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "enum",
+                  "range": {
+                    "end": {
+                      "character": 8,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 12
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 12
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 12
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "kind",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 15
+                },
+                "start": {
+                  "character": 6,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 9
+                },
+                "start": {
+                  "character": 6,
+                  "line": 9
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+                  "kind": 15,
+                  "name": "$ref",
+                  "range": {
+                    "end": {
+                      "character": 79,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 17
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 17
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 17
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 154,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 18
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 18
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 18
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "metadata",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 19
+                },
+                "start": {
+                  "character": 6,
+                  "line": 16
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 16
+                },
+                "start": {
+                  "character": 6,
+                  "line": 16
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "#/definitions/io.k8s.api.autoscaling.v1.HorizontalPodAutoscalerSpec",
+                  "kind": 15,
+                  "name": "$ref",
+                  "range": {
+                    "end": {
+                      "character": 85,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 21
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 21
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 21
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "spec defines the behaviour of autoscaler. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status.",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 178,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 22
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 22
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 22
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "spec",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 23
+                },
+                "start": {
+                  "character": 6,
+                  "line": 20
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 20
+                },
+                "start": {
+                  "character": 6,
+                  "line": 20
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "#/definitions/io.k8s.api.autoscaling.v1.HorizontalPodAutoscalerStatus",
+                  "kind": 15,
+                  "name": "$ref",
+                  "range": {
+                    "end": {
+                      "character": 87,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 25
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 25
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 25
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "status is the current information about the autoscaler.",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 80,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 26
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 26
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 26
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "status",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 27
+                },
+                "start": {
+                  "character": 6,
+                  "line": 24
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 24
+                },
+                "start": {
+                  "character": 6,
+                  "line": 24
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "properties",
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 28
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "object",
+          "kind": 15,
+          "name": "type",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 29
+            },
+            "start": {
+              "character": 4,
+              "line": 29
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 29
+            },
+            "start": {
+              "character": 4,
+              "line": 29
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "autoscaling",
+                  "kind": 15,
+                  "name": "group",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 32
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 32
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 32
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "HorizontalPodAutoscaler",
+                  "kind": 15,
+                  "name": "kind",
+                  "range": {
+                    "end": {
+                      "character": 41,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 33
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 33
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 33
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "v1",
+                  "kind": 15,
+                  "name": "version",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 34
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 34
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 34
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 34
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 35
+                },
+                "start": {
+                  "character": 6,
+                  "line": 31
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 35
+                },
+                "start": {
+                  "character": 6,
+                  "line": 31
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "x-kubernetes-group-version-kind",
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 36
+            },
+            "start": {
+              "character": 4,
+              "line": 30
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 37,
+              "line": 30
+            },
+            "start": {
+              "character": 4,
+              "line": 30
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 37
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 53,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "HorizontalPodAutoscaler is the configuration for a horizontal pod autoscaler, which automatically manages the replica count of any resource implementing the scale subresource based on the metrics specified.",
+          "kind": 15,
+          "name": "description",
+          "range": {
+            "end": {
+              "character": 227,
+              "line": 39
+            },
+            "start": {
+              "character": 4,
+              "line": 39
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 17,
+              "line": 39
+            },
+            "start": {
+              "character": 4,
+              "line": 39
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 314,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 42
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 42
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 42
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "string",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 43
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 43
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 43
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 43
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "apiVersion",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 44
+                },
+                "start": {
+                  "character": 6,
+                  "line": 41
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 18,
+                  "line": 41
+                },
+                "start": {
+                  "character": 6,
+                  "line": 41
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 315,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 46
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 46
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 46
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "string",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 47
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 47
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 47
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 47
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 35,
+                          "line": 49
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 49
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 35,
+                          "line": 49
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 49
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "enum",
+                  "range": {
+                    "end": {
+                      "character": 8,
+                      "line": 50
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 48
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 48
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 48
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "kind",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 51
+                },
+                "start": {
+                  "character": 6,
+                  "line": 45
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 45
+                },
+                "start": {
+                  "character": 6,
+                  "line": 45
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta",
+                  "kind": 15,
+                  "name": "$ref",
+                  "range": {
+                    "end": {
+                      "character": 79,
+                      "line": 53
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 53
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 53
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 53
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 170,
+                      "line": 54
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 54
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 54
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 54
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "metadata",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 55
+                },
+                "start": {
+                  "character": 6,
+                  "line": 52
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 52
+                },
+                "start": {
+                  "character": 6,
+                  "line": 52
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "#/definitions/io.k8s.api.autoscaling.v2.HorizontalPodAutoscalerSpec",
+                  "kind": 15,
+                  "name": "$ref",
+                  "range": {
+                    "end": {
+                      "character": 85,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 57
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 57
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 57
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "spec is the specification for the behaviour of the autoscaler. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status.",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 199,
+                      "line": 58
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 58
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 58
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 58
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "spec",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 59
+                },
+                "start": {
+                  "character": 6,
+                  "line": 56
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 56
+                },
+                "start": {
+                  "character": 6,
+                  "line": 56
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "#/definitions/io.k8s.api.autoscaling.v2.HorizontalPodAutoscalerStatus",
+                  "kind": 15,
+                  "name": "$ref",
+                  "range": {
+                    "end": {
+                      "character": 87,
+                      "line": 61
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 61
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 61
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 61
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "status is the current information about the autoscaler.",
+                  "kind": 15,
+                  "name": "description",
+                  "range": {
+                    "end": {
+                      "character": 80,
+                      "line": 62
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 62
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 62
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 62
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "status",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 63
+                },
+                "start": {
+                  "character": 6,
+                  "line": 60
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 60
+                },
+                "start": {
+                  "character": 6,
+                  "line": 60
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "properties",
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 64
+            },
+            "start": {
+              "character": 4,
+              "line": 40
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 40
+            },
+            "start": {
+              "character": 4,
+              "line": 40
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "object",
+          "kind": 15,
+          "name": "type",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 65
+            },
+            "start": {
+              "character": 4,
+              "line": 65
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 10,
+              "line": 65
+            },
+            "start": {
+              "character": 4,
+              "line": 65
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "autoscaling",
+                  "kind": 15,
+                  "name": "group",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 68
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 68
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 15,
+                      "line": 68
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 68
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "HorizontalPodAutoscaler",
+                  "kind": 15,
+                  "name": "kind",
+                  "range": {
+                    "end": {
+                      "character": 41,
+                      "line": 69
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 69
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 14,
+                      "line": 69
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 69
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "v2",
+                  "kind": 15,
+                  "name": "version",
+                  "range": {
+                    "end": {
+                      "character": 23,
+                      "line": 70
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 70
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 17,
+                      "line": 70
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 70
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 71
+                },
+                "start": {
+                  "character": 6,
+                  "line": 67
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 6,
+                  "line": 71
+                },
+                "start": {
+                  "character": 6,
+                  "line": 67
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "x-kubernetes-group-version-kind",
+          "range": {
+            "end": {
+              "character": 4,
+              "line": 72
+            },
+            "start": {
+              "character": 4,
+              "line": 66
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 37,
+              "line": 66
+            },
+            "start": {
+              "character": 4,
+              "line": 66
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 73
+        },
+        "start": {
+          "character": 2,
+          "line": 38
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 53,
+          "line": 38
+        },
+        "start": {
+          "character": 2,
+          "line": 38
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "configuration of a horizontal pod autoscaler.",
+            "kind": 15,
+            "name": "description",
+            "range": {
+              "end": {
+                "character": 66,
+                "line": 3
+              },
+              "start": {
+                "character": 4,
+                "line": 3
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 17,
+                "line": 3
+              },
+              "start": {
+                "character": 4,
+                "line": 3
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "properties",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 28
+              },
+              "start": {
+                "character": 4,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 16,
+                "line": 4
+              },
+              "start": {
+                "character": 4,
+                "line": 4
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "object",
+            "kind": 15,
+            "name": "type",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 29
+              },
+              "start": {
+                "character": 4,
+                "line": 29
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 29
+              },
+              "start": {
+                "character": 4,
+                "line": 29
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "x-kubernetes-group-version-kind",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 36
+              },
+              "start": {
+                "character": 4,
+                "line": 30
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 37,
+                "line": 30
+              },
+              "start": {
+                "character": 4,
+                "line": 30
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "io.k8s.api.autoscaling.v1.HorizontalPodAutoscaler",
+        "range": {
+          "end": {
+            "character": 2,
+            "line": 37
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 53,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "HorizontalPodAutoscaler is the configuration for a horizontal pod autoscaler, which automatically manages the replica count of any resource implementing the scale subresource based on the metrics specified.",
+            "kind": 15,
+            "name": "description",
+            "range": {
+              "end": {
+                "character": 227,
+                "line": 39
+              },
+              "start": {
+                "character": 4,
+                "line": 39
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 17,
+                "line": 39
+              },
+              "start": {
+                "character": 4,
+                "line": 39
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "properties",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 64
+              },
+              "start": {
+                "character": 4,
+                "line": 40
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 16,
+                "line": 40
+              },
+              "start": {
+                "character": 4,
+                "line": 40
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "object",
+            "kind": 15,
+            "name": "type",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 65
+              },
+              "start": {
+                "character": 4,
+                "line": 65
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 10,
+                "line": 65
+              },
+              "start": {
+                "character": 4,
+                "line": 65
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "x-kubernetes-group-version-kind",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 72
+              },
+              "start": {
+                "character": 4,
+                "line": 66
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 37,
+                "line": 66
+              },
+              "start": {
+                "character": 4,
+                "line": 66
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "io.k8s.api.autoscaling.v2.HorizontalPodAutoscaler",
+        "range": {
+          "end": {
+            "character": 2,
+            "line": 73
+          },
+          "start": {
+            "character": 2,
+            "line": 38
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 53,
+            "line": 38
+          },
+          "start": {
+            "character": 2,
+            "line": 38
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

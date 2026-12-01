@@ -1,0 +1,11 @@
+name: Check configuration schema changes
+
+on:
+  workflow_dispatch:
+    inputs:
+      sdaf:
+        
+
+jobs:
+  foo:
+    uses: repo/test.yml@main

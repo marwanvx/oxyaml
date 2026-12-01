@@ -1,0 +1,286 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 8
+          },
+          "start": {
+            "character": 1,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/settingsHandlers-2.yaml"
+      },
+      "name": "schemas"
+    },
+    {
+      "containerName": "schemas",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 48,
+            "line": 2
+          },
+          "start": {
+            "character": 10,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/settingsHandlers-2.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "schemas",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 51,
+            "line": 3
+          },
+          "start": {
+            "character": 10,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/settingsHandlers-2.yaml"
+      },
+      "name": "description"
+    },
+    {
+      "containerName": "schemas",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 6
+          },
+          "start": {
+            "character": 10,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/settingsHandlers-2.yaml"
+      },
+      "name": "fileMatch"
+    },
+    {
+      "containerName": "schemas",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 69,
+            "line": 7
+          },
+          "start": {
+            "character": 10,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/settingsHandlers-2.yaml"
+      },
+      "name": "url"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "clang-format (.clang-format)",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 48,
+                  "line": 2
+                },
+                "start": {
+                  "character": 10,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 2
+                },
+                "start": {
+                  "character": 10,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "yaml clang-format config",
+              "kind": 15,
+              "name": "description",
+              "range": {
+                "end": {
+                  "character": 51,
+                  "line": 3
+                },
+                "start": {
+                  "character": 10,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 23,
+                  "line": 3
+                },
+                "start": {
+                  "character": 10,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 12,
+                      "line": 5
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 27,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 12,
+                      "line": 5
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "fileMatch",
+              "range": {
+                "end": {
+                  "character": 10,
+                  "line": 6
+                },
+                "start": {
+                  "character": 10,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 21,
+                  "line": 4
+                },
+                "start": {
+                  "character": 10,
+                  "line": 4
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "https://www.schemastore.org/clang-format-21.x.json",
+              "kind": 15,
+              "name": "url",
+              "range": {
+                "end": {
+                  "character": 69,
+                  "line": 7
+                },
+                "start": {
+                  "character": 10,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 7
+                },
+                "start": {
+                  "character": 10,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 8
+            },
+            "start": {
+              "character": 8,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 8
+            },
+            "start": {
+              "character": 8,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "schemas",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 8
+        },
+        "start": {
+          "character": 1,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 1,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

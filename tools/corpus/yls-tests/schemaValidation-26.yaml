@@ -1,0 +1,5 @@
+test: &test
+  prop1: hello
+sample:
+  <<: *test
+  prop2: another_test

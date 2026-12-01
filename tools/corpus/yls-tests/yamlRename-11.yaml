@@ -1,0 +1,2 @@
+foo: &*anchor&name value
+ref: **anchor&name

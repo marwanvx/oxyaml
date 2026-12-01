@@ -1,0 +1,199 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 9
+          },
+          "start": {
+            "character": 10,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-18.yaml"
+      },
+      "name": "oneOf"
+    },
+    {
+      "containerName": "oneOf",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 84,
+            "line": 4
+          },
+          "start": {
+            "character": 14,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-18.yaml"
+      },
+      "name": "$ref"
+    },
+    {
+      "containerName": "oneOf",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 93,
+            "line": 7
+          },
+          "start": {
+            "character": 14,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-18.yaml"
+      },
+      "name": "$ref"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "_definitions.json#/definitions/io.k8s.api.apps.v1.Deployment",
+              "kind": 15,
+              "name": "$ref",
+              "range": {
+                "end": {
+                  "character": 84,
+                  "line": 4
+                },
+                "start": {
+                  "character": 14,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 20,
+                  "line": 4
+                },
+                "start": {
+                  "character": 14,
+                  "line": 4
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 5
+            },
+            "start": {
+              "character": 12,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 5
+            },
+            "start": {
+              "character": 12,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "_definitions.json#/definitions/io.k8s.api.apps.v1.DeploymentCondition",
+              "kind": 15,
+              "name": "$ref",
+              "range": {
+                "end": {
+                  "character": 93,
+                  "line": 7
+                },
+                "start": {
+                  "character": 14,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 20,
+                  "line": 7
+                },
+                "start": {
+                  "character": 14,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 8
+            },
+            "start": {
+              "character": 12,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 8
+            },
+            "start": {
+              "character": 12,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "oneOf",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 9
+        },
+        "start": {
+          "character": 10,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 17,
+          "line": 2
+        },
+        "start": {
+          "character": 10,
+          "line": 2
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

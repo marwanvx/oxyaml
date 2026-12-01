@@ -1,0 +1,7 @@
+definitions:
+  link:
+    type: string
+type: object
+properties:
+  uri:
+    $ref: '#/definitions/link'

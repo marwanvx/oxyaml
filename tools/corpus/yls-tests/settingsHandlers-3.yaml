@@ -1,0 +1,11 @@
+{"schemas": [
+        {
+          "name": "JSON config schema",
+          "description": "Schema to validate JSON config files",
+          "fileMatch": [
+            "*.json",
+            "*.jsonc",
+            "*.json5"
+          ],
+          "url": "https://example.com/config.schema.json"
+        }]}

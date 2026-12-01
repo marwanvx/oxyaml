@@ -1,0 +1,12 @@
+
+        {
+          "oneOf": [
+            {
+              "$ref": "_definitions.json#/definitions/io.k8s.api.apps.v1.Deployment"
+            },
+            {
+              "$ref": "_definitions.json#/definitions/io.k8s.api.apps.v1.DeploymentCondition"
+            }
+          ]
+        }
+        

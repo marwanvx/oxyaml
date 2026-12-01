@@ -1,0 +1,6 @@
+default: &DEFAULT
+  name: Anchor
+customname: &CUSTOMNAME
+  custom_name: Anchor
+anchor_test:
+  <<: [*DEFAULT, *CUSTOMNAME]

@@ -1,0 +1,1317 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "metadata"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 19
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "spec"
+    },
+    {
+      "containerName": "metadata",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "foo"
+    },
+    {
+      "containerName": "spec",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "scaleTargetRef"
+    },
+    {
+      "containerName": "spec",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 11
+          },
+          "start": {
+            "character": 2,
+            "line": 11
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "minReplicas"
+    },
+    {
+      "containerName": "spec",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 12
+          },
+          "start": {
+            "character": 2,
+            "line": 12
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "maxReplicas"
+    },
+    {
+      "containerName": "spec",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 19
+          },
+          "start": {
+            "character": 2,
+            "line": 13
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "metrics"
+    },
+    {
+      "containerName": "spec.scaleTargetRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 23,
+            "line": 8
+          },
+          "start": {
+            "character": 4,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "apiVersion"
+    },
+    {
+      "containerName": "spec.scaleTargetRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 9
+          },
+          "start": {
+            "character": 4,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "kind"
+    },
+    {
+      "containerName": "spec.scaleTargetRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.metrics",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 18,
+            "line": 14
+          },
+          "start": {
+            "character": 4,
+            "line": 14
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.metrics",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 19
+          },
+          "start": {
+            "character": 4,
+            "line": 15
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "resource"
+    },
+    {
+      "containerName": "spec.metrics.resource",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 16
+          },
+          "start": {
+            "character": 6,
+            "line": 16
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "spec.metrics.resource",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 19
+          },
+          "start": {
+            "character": 6,
+            "line": 17
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "target"
+    },
+    {
+      "containerName": "spec.metrics.resource.target",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 18
+          },
+          "start": {
+            "character": 8,
+            "line": 18
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "type"
+    },
+    {
+      "containerName": "spec.metrics.resource.target",
+      "kind": 16,
+      "location": {
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 19
+          },
+          "start": {
+            "character": 8,
+            "line": 19
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+      },
+      "name": "averageUtilization"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 1
+            },
+            "start": {
+              "character": 0,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "apiVersion"
+      },
+      {
+        "containerName": "",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 29,
+              "line": 2
+            },
+            "start": {
+              "character": 0,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "kind"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 4
+            },
+            "start": {
+              "character": 0,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "metadata"
+      },
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 19
+            },
+            "start": {
+              "character": 0,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "spec"
+      },
+      {
+        "containerName": "metadata",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "spec",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "foo"
+      },
+      {
+        "containerName": "spec",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "scaleTargetRef"
+      },
+      {
+        "containerName": "spec",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "minReplicas"
+      },
+      {
+        "containerName": "spec",
+        "kind": 16,
+        "location": {
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "maxReplicas"
+      },
+      {
+        "containerName": "spec",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 19
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/yamlSchemaService-21.yaml"
+        },
+        "name": "metrics"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "autoscaling/v2",
+      "kind": 15,
+      "name": "apiVersion",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      }
+    },
+    {
+      "children": [],
+      "detail": "HorizontalPodAutoscaler",
+      "kind": 15,
+      "name": "kind",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "foo",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "metadata",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "bar",
+          "kind": 15,
+          "name": "foo",
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "apps/v1",
+              "kind": 15,
+              "name": "apiVersion",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 14,
+                  "line": 8
+                },
+                "start": {
+                  "character": 4,
+                  "line": 8
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "Deployment",
+              "kind": 15,
+              "name": "kind",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 9
+                },
+                "start": {
+                  "character": 4,
+                  "line": 9
+                }
+              }
+            },
+            {
+              "children": [],
+              "detail": "foo",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "scaleTargetRef",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 16,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 7
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "2",
+          "kind": 16,
+          "name": "minReplicas",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 11
+            },
+            "start": {
+              "character": 2,
+              "line": 11
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "3",
+          "kind": 16,
+          "name": "maxReplicas",
+          "range": {
+            "end": {
+              "character": 16,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 12
+            },
+            "start": {
+              "character": 2,
+              "line": 12
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Resource",
+                  "kind": 15,
+                  "name": "type",
+                  "range": {
+                    "end": {
+                      "character": 18,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 8,
+                      "line": 14
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 14
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "cpu",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 15,
+                          "line": 16
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 16
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 10,
+                          "line": 16
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 16
+                        }
+                      }
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "detail": "Utilization",
+                          "kind": 15,
+                          "name": "type",
+                          "range": {
+                            "end": {
+                              "character": 25,
+                              "line": 18
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 18
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 12,
+                              "line": 18
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 18
+                            }
+                          }
+                        },
+                        {
+                          "children": [],
+                          "detail": "80",
+                          "kind": 16,
+                          "name": "averageUtilization",
+                          "range": {
+                            "end": {
+                              "character": 30,
+                              "line": 19
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 19
+                            }
+                          },
+                          "selectionRange": {
+                            "end": {
+                              "character": 26,
+                              "line": 19
+                            },
+                            "start": {
+                              "character": 8,
+                              "line": 19
+                            }
+                          }
+                        }
+                      ],
+                      "kind": 2,
+                      "name": "target",
+                      "range": {
+                        "end": {
+                          "character": 30,
+                          "line": 19
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 17
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 17
+                        },
+                        "start": {
+                          "character": 6,
+                          "line": 17
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "resource",
+                  "range": {
+                    "end": {
+                      "character": 30,
+                      "line": 19
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 15
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 12,
+                      "line": 15
+                    },
+                    "start": {
+                      "character": 4,
+                      "line": 15
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 30,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 30,
+                  "line": 19
+                },
+                "start": {
+                  "character": 4,
+                  "line": 14
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "metrics",
+          "range": {
+            "end": {
+              "character": 30,
+              "line": 19
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 13
+            },
+            "start": {
+              "character": 2,
+              "line": 13
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "spec",
+      "range": {
+        "end": {
+          "character": 30,
+          "line": 19
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [],
+        "detail": "autoscaling/v2",
+        "kind": 15,
+        "name": "apiVersion",
+        "range": {
+          "end": {
+            "character": 26,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 0,
+            "line": 1
+          }
+        }
+      },
+      {
+        "children": [],
+        "detail": "HorizontalPodAutoscaler",
+        "kind": 15,
+        "name": "kind",
+        "range": {
+          "end": {
+            "character": 29,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "foo",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 11,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "metadata",
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 3
+          },
+          "start": {
+            "character": 0,
+            "line": 3
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "bar",
+            "kind": 15,
+            "name": "foo",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 5,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 2,
+            "name": "scaleTargetRef",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 16,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 7
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "2",
+            "kind": 16,
+            "name": "minReplicas",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 11
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 13,
+                "line": 11
+              },
+              "start": {
+                "character": 2,
+                "line": 11
+              }
+            }
+          },
+          {
+            "children": [],
+            "detail": "3",
+            "kind": 16,
+            "name": "maxReplicas",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 13,
+                "line": 12
+              },
+              "start": {
+                "character": 2,
+                "line": 12
+              }
+            }
+          },
+          {
+            "children": [],
+            "kind": 18,
+            "name": "metrics",
+            "range": {
+              "end": {
+                "character": 30,
+                "line": 19
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 13
+              },
+              "start": {
+                "character": 2,
+                "line": 13
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "spec",
+        "range": {
+          "end": {
+            "character": 30,
+            "line": 19
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 4,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

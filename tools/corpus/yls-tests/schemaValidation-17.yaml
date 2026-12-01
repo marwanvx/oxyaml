@@ -1,0 +1,6 @@
+default: &DEFAULT
+  name: Anchor
+anchor_test:
+  <<: *DEFAULT
+anchor_test2:
+  <<: *DEFAULT

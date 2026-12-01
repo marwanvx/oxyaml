@@ -1,0 +1,707 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "ignition"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 66,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "storage"
+    },
+    {
+      "containerName": "ignition",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "proxy"
+    },
+    {
+      "containerName": "storage",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 66,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "raid"
+    },
+    {
+      "containerName": "ignition.proxy",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 4
+          },
+          "start": {
+            "character": 4,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "no_proxy"
+    },
+    {
+      "containerName": "storage.raid",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 16,
+            "line": 7
+          },
+          "start": {
+            "character": 6,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "storage.raid",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 66,
+            "line": 10
+          },
+          "start": {
+            "character": 6,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/hover-7.yaml"
+      },
+      "name": "devices"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 3
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 3
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 3
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "kind": 15,
+                  "name": "1",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 4
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 4
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 4
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "no_proxy",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 12,
+                  "line": 2
+                },
+                "start": {
+                  "character": 4,
+                  "line": 2
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "proxy",
+          "range": {
+            "end": {
+              "character": 21,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "ignition",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 8,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "Raid",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 16,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 7
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 7
+                    }
+                  }
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "0",
+                      "range": {
+                        "end": {
+                          "character": 66,
+                          "line": 9
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 9
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 66,
+                          "line": 9
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 9
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "kind": 15,
+                      "name": "1",
+                      "range": {
+                        "end": {
+                          "character": 66,
+                          "line": 10
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 10
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 66,
+                          "line": 10
+                        },
+                        "start": {
+                          "character": 10,
+                          "line": 10
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 18,
+                  "name": "devices",
+                  "range": {
+                    "end": {
+                      "character": 66,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 8
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 13,
+                      "line": 8
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 8
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 66,
+                  "line": 10
+                },
+                "start": {
+                  "character": 6,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 66,
+                  "line": 10
+                },
+                "start": {
+                  "character": 6,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "raid",
+          "range": {
+            "end": {
+              "character": 66,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "storage",
+      "range": {
+        "end": {
+          "character": 66,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 15,
+                    "name": "0",
+                    "range": {
+                      "end": {
+                        "character": 21,
+                        "line": 3
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 3
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 21,
+                        "line": 3
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 3
+                      }
+                    }
+                  },
+                  {
+                    "children": [],
+                    "kind": 15,
+                    "name": "1",
+                    "range": {
+                      "end": {
+                        "character": 21,
+                        "line": 4
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 4
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 21,
+                        "line": 4
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 4
+                      }
+                    }
+                  }
+                ],
+                "kind": 18,
+                "name": "no_proxy",
+                "range": {
+                  "end": {
+                    "character": 21,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 12,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "proxy",
+            "range": {
+              "end": {
+                "character": 21,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 7,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "ignition",
+        "range": {
+          "end": {
+            "character": 21,
+            "line": 4
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 8,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "detail": "Raid",
+                    "kind": 15,
+                    "name": "name",
+                    "range": {
+                      "end": {
+                        "character": 16,
+                        "line": 7
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 7
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 10,
+                        "line": 7
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 7
+                      }
+                    }
+                  },
+                  {
+                    "children": [],
+                    "kind": 18,
+                    "name": "devices",
+                    "range": {
+                      "end": {
+                        "character": 66,
+                        "line": 10
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 8
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 13,
+                        "line": 8
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 8
+                      }
+                    }
+                  }
+                ],
+                "kind": 2,
+                "name": "0",
+                "range": {
+                  "end": {
+                    "character": 66,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 7
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 66,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 7
+                  }
+                }
+              }
+            ],
+            "kind": 18,
+            "name": "raid",
+            "range": {
+              "end": {
+                "character": 66,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 6
+              },
+              "start": {
+                "character": 2,
+                "line": 6
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "storage",
+        "range": {
+          "end": {
+            "character": 66,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 7,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 5
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

@@ -1,0 +1,147 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 3,
+            "line": 8
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-107.yaml"
+      },
+      "name": "Description1↵----↵```yaml type"
+    },
+    {
+      "containerName": "Description1\n----\n```yaml type",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 7
+          },
+          "start": {
+            "character": 8,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-107.yaml"
+      },
+      "name": "typeObj1 options"
+    },
+    {
+      "containerName": "Description1\n----\n```yaml type.typeObj1 options",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletion-107.yaml"
+      },
+      "name": "label"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "null",
+              "kind": 13,
+              "name": "label",
+              "range": {
+                "end": {
+                  "character": 11,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "typeObj1 options",
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 7
+            },
+            "start": {
+              "character": 8,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 6
+            },
+            "start": {
+              "character": 8,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "Description1↵----↵```yaml type",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 6,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

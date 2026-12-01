@@ -1,0 +1,7 @@
+ id: $1
+  nomination: $2
+  weight: ${3:0}
+  criteria:
+      - field: $4
+        operator: $5
+        operand: $6

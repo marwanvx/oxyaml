@@ -1,0 +1,8 @@
+
+        src: &src
+          outer:
+            akey: avalue
+
+        dest:
+          <<: *src
+      

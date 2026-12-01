@@ -1,0 +1,228 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-21.yaml"
+      },
+      "name": "variables"
+    },
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 13
+          },
+          "start": {
+            "character": 0,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-21.yaml"
+      },
+      "name": "more_variables"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 16,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 5,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 4
+            },
+            "start": {
+              "character": 4,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 17,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 9,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 5
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "variables",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 9,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 11
+            },
+            "start": {
+              "character": 4,
+              "line": 11
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 7,
+              "line": 11
+            },
+            "start": {
+              "character": 4,
+              "line": 11
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 16,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 5,
+              "line": 12
+            },
+            "start": {
+              "character": 4,
+              "line": 12
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 12
+            },
+            "start": {
+              "character": 4,
+              "line": 12
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "more_variables",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 13
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 14,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 10
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

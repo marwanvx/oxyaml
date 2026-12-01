@@ -1,0 +1,379 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-18.yaml"
+      },
+      "name": "0002-https-from-avdpool-to-server"
+    },
+    {
+      "containerName": "0002-https-from-avdpool-to-server",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 41,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-18.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "0002-https-from-avdpool-to-server",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-18.yaml"
+      },
+      "name": "source_addresses"
+    },
+    {
+      "containerName": "0002-https-from-avdpool-to-server",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 6
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-18.yaml"
+      },
+      "name": "protocols"
+    },
+    {
+      "containerName": "0002-https-from-avdpool-to-server",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 8
+          },
+          "start": {
+            "character": 2,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-18.yaml"
+      },
+      "name": "destination_ports"
+    },
+    {
+      "containerName": "0002-https-from-avdpool-to-server",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/formatter-18.yaml"
+      },
+      "name": "destination_addresses"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "0002-https-from-avdpool-to-server",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 41,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 3
+                },
+                "start": {
+                  "character": 6,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 3
+                },
+                "start": {
+                  "character": 6,
+                  "line": 3
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "source_addresses",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 18,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 9,
+                  "line": 5
+                },
+                "start": {
+                  "character": 6,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 9,
+                  "line": 5
+                },
+                "start": {
+                  "character": 6,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "protocols",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 11,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 11,
+                  "line": 7
+                },
+                "start": {
+                  "character": 6,
+                  "line": 7
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 11,
+                  "line": 7
+                },
+                "start": {
+                  "character": 6,
+                  "line": 7
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "destination_ports",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 6
+            },
+            "start": {
+              "character": 2,
+              "line": 6
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "kind": 15,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 16,
+                  "line": 9
+                },
+                "start": {
+                  "character": 6,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 16,
+                  "line": 9
+                },
+                "start": {
+                  "character": 6,
+                  "line": 9
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "destination_addresses",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 23,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "0002-https-from-avdpool-to-server",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 33,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

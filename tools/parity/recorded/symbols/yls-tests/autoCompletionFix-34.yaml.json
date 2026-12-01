@@ -1,0 +1,367 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 40,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 5
+          },
+          "start": {
+            "character": 0,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "on"
+    },
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "jobs"
+    },
+    {
+      "containerName": "on",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 5
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "workflow_dispatch"
+    },
+    {
+      "containerName": "jobs",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "foo"
+    },
+    {
+      "containerName": "on.workflow_dispatch",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 5
+          },
+          "start": {
+            "character": 4,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "inputs"
+    },
+    {
+      "containerName": "jobs.foo",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 10
+          },
+          "start": {
+            "character": 4,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "uses"
+    },
+    {
+      "containerName": "on.workflow_dispatch.inputs",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 5
+          },
+          "start": {
+            "character": 6,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/autoCompletionFix-34.yaml"
+      },
+      "name": "sdaf"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [],
+      "detail": "Check configuration schema changes",
+      "kind": 15,
+      "name": "name",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "null",
+                  "kind": 13,
+                  "name": "sdaf",
+                  "range": {
+                    "end": {
+                      "character": 11,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 5
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 5
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 5
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "inputs",
+              "range": {
+                "end": {
+                  "character": 10,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 4
+                },
+                "start": {
+                  "character": 4,
+                  "line": 4
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "workflow_dispatch",
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 5
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 3
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "on",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "repo/test.yml@main",
+              "kind": 15,
+              "name": "uses",
+              "range": {
+                "end": {
+                  "character": 28,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 10
+                },
+                "start": {
+                  "character": 4,
+                  "line": 10
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "foo",
+          "range": {
+            "end": {
+              "character": 28,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 9
+            },
+            "start": {
+              "character": 2,
+              "line": 9
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "jobs",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 4,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

@@ -1,0 +1,134 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 28,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-5.yaml"
+      },
+      "name": "animals"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "kind": 15,
+          "name": "0",
+          "range": {
+            "end": {
+              "character": 13,
+              "line": 0
+            },
+            "start": {
+              "character": 10,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 13,
+              "line": 0
+            },
+            "start": {
+              "character": 10,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "1",
+          "range": {
+            "end": {
+              "character": 19,
+              "line": 0
+            },
+            "start": {
+              "character": 16,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 19,
+              "line": 0
+            },
+            "start": {
+              "character": 16,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "kind": 15,
+          "name": "2",
+          "range": {
+            "end": {
+              "character": 27,
+              "line": 0
+            },
+            "start": {
+              "character": 22,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 27,
+              "line": 0
+            },
+            "start": {
+              "character": 22,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "kind": 18,
+      "name": "animals",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 7,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}

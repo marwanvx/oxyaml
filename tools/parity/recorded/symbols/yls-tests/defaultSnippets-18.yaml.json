@@ -1,0 +1,992 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "longSnippet"
+    },
+    {
+      "containerName": "longSnippet",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 10,
+            "line": 1
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "longSnippet",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 3
+          },
+          "start": {
+            "character": 2,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "taskRef"
+    },
+    {
+      "containerName": "longSnippet",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 7
+          },
+          "start": {
+            "character": 2,
+            "line": 4
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "resources"
+    },
+    {
+      "containerName": "longSnippet",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 10
+          },
+          "start": {
+            "character": 2,
+            "line": 8
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "params"
+    },
+    {
+      "containerName": "longSnippet.taskRef",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 25,
+            "line": 3
+          },
+          "start": {
+            "character": 4,
+            "line": 3
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "longSnippet.resources",
+      "kind": 18,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 7
+          },
+          "start": {
+            "character": 4,
+            "line": 5
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "inputs"
+    },
+    {
+      "containerName": "longSnippet.params",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 24,
+            "line": 9
+          },
+          "start": {
+            "character": 6,
+            "line": 9
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "longSnippet.params",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 10
+          },
+          "start": {
+            "character": 6,
+            "line": 10
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "value"
+    },
+    {
+      "containerName": "longSnippet.resources.inputs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 6
+          },
+          "start": {
+            "character": 8,
+            "line": 6
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "name"
+    },
+    {
+      "containerName": "longSnippet.resources.inputs",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 7
+          },
+          "start": {
+            "character": 8,
+            "line": 7
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+      },
+      "name": "resource"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "containerName": "",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 10
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "longSnippet"
+      },
+      {
+        "containerName": "longSnippet",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "longSnippet",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "taskRef"
+      },
+      {
+        "containerName": "longSnippet",
+        "kind": 2,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "resources"
+      },
+      {
+        "containerName": "longSnippet",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "params"
+      },
+      {
+        "containerName": "longSnippet.taskRef",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 3
+            },
+            "start": {
+              "character": 4,
+              "line": 3
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "longSnippet.resources",
+        "kind": 18,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 7
+            },
+            "start": {
+              "character": 4,
+              "line": 5
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "inputs"
+      },
+      {
+        "containerName": "longSnippet.params",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 24,
+              "line": 9
+            },
+            "start": {
+              "character": 6,
+              "line": 9
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "name"
+      },
+      {
+        "containerName": "longSnippet.params",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 10
+            },
+            "start": {
+              "character": 6,
+              "line": 10
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "value"
+      },
+      {
+        "containerName": "longSnippet.resources.inputs",
+        "kind": 15,
+        "location": {
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 6
+            },
+            "start": {
+              "character": 8,
+              "line": 6
+            }
+          },
+          "uri": "file://<corpus>/yls-tests/defaultSnippets-18.yaml"
+        },
+        "name": "name"
+      }
+    ]
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "$1",
+          "kind": 15,
+          "name": "name",
+          "range": {
+            "end": {
+              "character": 10,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 6,
+              "line": 1
+            },
+            "start": {
+              "character": 2,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "detail": "apply-manifests",
+              "kind": 15,
+              "name": "name",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 8,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "taskRef",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 3
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 9,
+              "line": 2
+            },
+            "start": {
+              "character": 2,
+              "line": 2
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "detail": "source",
+                      "kind": 15,
+                      "name": "name",
+                      "range": {
+                        "end": {
+                          "character": 20,
+                          "line": 6
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 6
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 12,
+                          "line": 6
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 6
+                        }
+                      }
+                    },
+                    {
+                      "children": [],
+                      "detail": "$3",
+                      "kind": 15,
+                      "name": "resource",
+                      "range": {
+                        "end": {
+                          "character": 20,
+                          "line": 7
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 7
+                        }
+                      },
+                      "selectionRange": {
+                        "end": {
+                          "character": 16,
+                          "line": 7
+                        },
+                        "start": {
+                          "character": 8,
+                          "line": 7
+                        }
+                      }
+                    }
+                  ],
+                  "kind": 2,
+                  "name": "0",
+                  "range": {
+                    "end": {
+                      "character": 20,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 20,
+                      "line": 7
+                    },
+                    "start": {
+                      "character": 8,
+                      "line": 6
+                    }
+                  }
+                }
+              ],
+              "kind": 18,
+              "name": "inputs",
+              "range": {
+                "end": {
+                  "character": 20,
+                  "line": 7
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 10,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ],
+          "kind": 2,
+          "name": "resources",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 7
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 11,
+              "line": 4
+            },
+            "start": {
+              "character": 2,
+              "line": 4
+            }
+          }
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "detail": "manifest_dir",
+                  "kind": 15,
+                  "name": "name",
+                  "range": {
+                    "end": {
+                      "character": 24,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 9
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 10,
+                      "line": 9
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 9
+                    }
+                  }
+                },
+                {
+                  "children": [],
+                  "detail": "$2",
+                  "kind": 15,
+                  "name": "value",
+                  "range": {
+                    "end": {
+                      "character": 15,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 10
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 11,
+                      "line": 10
+                    },
+                    "start": {
+                      "character": 6,
+                      "line": 10
+                    }
+                  }
+                }
+              ],
+              "kind": 2,
+              "name": "0",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 10
+                },
+                "start": {
+                  "character": 6,
+                  "line": 9
+                }
+              },
+              "selectionRange": {
+                "end": {
+                  "character": 15,
+                  "line": 10
+                },
+                "start": {
+                  "character": 6,
+                  "line": 9
+                }
+              }
+            }
+          ],
+          "kind": 18,
+          "name": "params",
+          "range": {
+            "end": {
+              "character": 15,
+              "line": 10
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 8,
+              "line": 8
+            },
+            "start": {
+              "character": 2,
+              "line": 8
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "longSnippet",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 11,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": [
+      {
+        "children": [
+          {
+            "children": [],
+            "detail": "$1",
+            "kind": 15,
+            "name": "name",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 6,
+                "line": 1
+              },
+              "start": {
+                "character": 2,
+                "line": 1
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "detail": "apply-manifests",
+                "kind": 15,
+                "name": "name",
+                "range": {
+                  "end": {
+                    "character": 25,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 8,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 3
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "taskRef",
+            "range": {
+              "end": {
+                "character": 25,
+                "line": 3
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 9,
+                "line": 2
+              },
+              "start": {
+                "character": 2,
+                "line": 2
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "kind": 2,
+                    "name": "0",
+                    "range": {
+                      "end": {
+                        "character": 20,
+                        "line": 7
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 6
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 20,
+                        "line": 7
+                      },
+                      "start": {
+                        "character": 8,
+                        "line": 6
+                      }
+                    }
+                  }
+                ],
+                "kind": 18,
+                "name": "inputs",
+                "range": {
+                  "end": {
+                    "character": 20,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 10,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ],
+            "kind": 2,
+            "name": "resources",
+            "range": {
+              "end": {
+                "character": 20,
+                "line": 7
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 11,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            }
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "detail": "manifest_dir",
+                    "kind": 15,
+                    "name": "name",
+                    "range": {
+                      "end": {
+                        "character": 24,
+                        "line": 9
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 9
+                      }
+                    },
+                    "selectionRange": {
+                      "end": {
+                        "character": 10,
+                        "line": 9
+                      },
+                      "start": {
+                        "character": 6,
+                        "line": 9
+                      }
+                    }
+                  }
+                ],
+                "kind": 2,
+                "name": "0",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 9
+                  }
+                },
+                "selectionRange": {
+                  "end": {
+                    "character": 15,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 9
+                  }
+                }
+              }
+            ],
+            "kind": 18,
+            "name": "params",
+            "range": {
+              "end": {
+                "character": 15,
+                "line": 10
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            },
+            "selectionRange": {
+              "end": {
+                "character": 8,
+                "line": 8
+              },
+              "start": {
+                "character": 2,
+                "line": 8
+              }
+            }
+          }
+        ],
+        "kind": 2,
+        "name": "longSnippet",
+        "range": {
+          "end": {
+            "character": 15,
+            "line": 10
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "selectionRange": {
+          "end": {
+            "character": 11,
+            "line": 0
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        }
+      }
+    ]
+  },
+  "limit": 10
+}

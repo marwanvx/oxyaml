@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Parity harness: sends the same LSP requests to the oracle (yls) and a candidate and diffs the results.
-//   node tools/parity/run.mjs [--set smoke|broken|unicode|full|all] [--category <name>...]
+//   node tools/parity/run.mjs [--set smoke|broken|unicode|yls|full|all] [--category <name>...]
 //        (--record | --replay | --live) [--check] [-- <server command...>]
 // See tools/parity/README.md.
 import crypto from 'node:crypto';

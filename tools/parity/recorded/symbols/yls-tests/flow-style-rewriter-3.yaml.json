@@ -1,0 +1,191 @@
+{
+  "flat": [
+    {
+      "containerName": "",
+      "kind": 2,
+      "location": {
+        "range": {
+          "end": {
+            "character": 13,
+            "line": 2
+          },
+          "start": {
+            "character": 0,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-3.yaml"
+      },
+      "name": "datacenter"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 33,
+            "line": 0
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-3.yaml"
+      },
+      "name": "explicit"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 15,
+      "location": {
+        "range": {
+          "end": {
+            "character": 20,
+            "line": 1
+          },
+          "start": {
+            "character": 1,
+            "line": 1
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-3.yaml"
+      },
+      "name": "implicit"
+    },
+    {
+      "containerName": "datacenter",
+      "kind": 13,
+      "location": {
+        "range": {
+          "end": {
+            "character": 11,
+            "line": 2
+          },
+          "start": {
+            "character": 1,
+            "line": 2
+          }
+        },
+        "uri": "file://<corpus>/yls-tests/flow-style-rewriter-3.yaml"
+      },
+      "name": "null"
+    }
+  ],
+  "flatLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "hierarchical": [
+    {
+      "children": [
+        {
+          "children": [],
+          "detail": "entry",
+          "kind": 15,
+          "name": "explicit",
+          "range": {
+            "end": {
+              "character": 33,
+              "line": 0
+            },
+            "start": {
+              "character": 14,
+              "line": 0
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 24,
+              "line": 0
+            },
+            "start": {
+              "character": 14,
+              "line": 0
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "entry",
+          "kind": 15,
+          "name": "implicit",
+          "range": {
+            "end": {
+              "character": 20,
+              "line": 1
+            },
+            "start": {
+              "character": 1,
+              "line": 1
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 11,
+              "line": 1
+            },
+            "start": {
+              "character": 1,
+              "line": 1
+            }
+          }
+        },
+        {
+          "children": [],
+          "detail": "null",
+          "kind": 13,
+          "name": "null",
+          "range": {
+            "end": {
+              "character": 11,
+              "line": 2
+            },
+            "start": {
+              "character": 1,
+              "line": 2
+            }
+          },
+          "selectionRange": {
+            "end": {
+              "character": 5,
+              "line": 2
+            },
+            "start": {
+              "character": 1,
+              "line": 2
+            }
+          }
+        }
+      ],
+      "kind": 2,
+      "name": "datacenter",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "selectionRange": {
+        "end": {
+          "character": 10,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "hierarchicalLimited": {
+    "limitReached": null,
+    "result": "same-as-unlimited"
+  },
+  "limit": 10
+}
