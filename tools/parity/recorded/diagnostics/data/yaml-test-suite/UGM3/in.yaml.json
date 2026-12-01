@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:clarkevans.com,2002:invoice",
+      "range": {
+        "end": {
+          "character": 39,
+          "line": 0
+        },
+        "start": {
+          "character": 4,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

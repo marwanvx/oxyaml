@@ -1,0 +1,68 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Block scalar header includes extra characters: |0",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 3
+        },
+        "start": {
+          "character": 14,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Block scalar header includes extra characters: >9x",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 5
+        },
+        "start": {
+          "character": 15,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "All mapping items must start at the same column",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit map keys need to be followed by map values",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 6
+        },
+        "start": {
+          "character": 10,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

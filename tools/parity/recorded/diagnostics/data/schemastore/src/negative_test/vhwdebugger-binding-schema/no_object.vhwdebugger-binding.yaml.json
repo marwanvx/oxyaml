@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"Debugger Configuration Version 1.0\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration Version 1.0"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"Vector CANoe Hardware Debugger Binding Configuration Schema\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Vector CANoe Hardware Debugger Binding Configuration Schema"
+    }
+  ]
+}

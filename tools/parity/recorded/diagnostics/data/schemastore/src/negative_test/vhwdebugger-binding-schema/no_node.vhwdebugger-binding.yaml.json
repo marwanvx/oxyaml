@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Missing property \"node\".",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration (Lauterbach)"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/prometheus-alertmanager.json"
+        ]
+      },
+      "message": "Array has too many items according to schema. Expected 1 or fewer.",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 3
+        },
+        "start": {
+          "character": 12,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/prometheus-alertmanager.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/prometheus-alertmanager.json"
+        ]
+      },
+      "message": "Array has too many items according to schema. Expected 1 or fewer.",
+      "range": {
+        "end": {
+          "character": 30,
+          "line": 7
+        },
+        "start": {
+          "character": 16,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/prometheus-alertmanager.json"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 7,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"x\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 9,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

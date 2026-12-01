@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "embedded",
+          "table"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"embedded\", \"table\".",
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 9
+        },
+        "start": {
+          "character": 14,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

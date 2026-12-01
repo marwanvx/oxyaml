@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "styles"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-style-8.0.0-B4.json"
+        ]
+      },
+      "message": "Property unknownProp is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-style-8.0.0-B4.json"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"array | object(Service arguments)\".",
+      "range": {
+        "end": {
+          "character": 32,
+          "line": 5
+        },
+        "start": {
+          "character": 15,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Service arguments"
+    }
+  ]
+}

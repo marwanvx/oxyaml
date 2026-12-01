@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pubspec.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string | null\".",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Pubspec"
+    }
+  ]
+}

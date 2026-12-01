@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ],
+        "values": [
+          "1.2"
+        ]
+      },
+      "message": "Value must be \"1.2\" | \"1.1\" | \"1.0\".",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 1
+        },
+        "start": {
+          "character": 9,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Version"
+    }
+  ]
+}

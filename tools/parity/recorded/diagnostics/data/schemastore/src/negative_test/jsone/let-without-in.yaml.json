@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jsone.json"
+        ]
+      },
+      "message": "Object is missing property in required by property $let.",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON-e templates"
+    }
+  ]
+}

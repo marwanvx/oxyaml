@@ -1,0 +1,249 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"cityName\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"countryCodes\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"serviceName\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"siteName\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"sourceDistribution\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceDistribution",
+          "serviceName",
+          "cityName",
+          "siteName",
+          "countryCodes"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property serviceName1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 5
+        },
+        "start": {
+          "character": 6,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceDistribution",
+          "serviceName",
+          "cityName",
+          "siteName",
+          "countryCodes"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property cityName1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 6
+        },
+        "start": {
+          "character": 6,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceDistribution",
+          "serviceName",
+          "cityName",
+          "siteName",
+          "countryCodes"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property siteName1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 7
+        },
+        "start": {
+          "character": 6,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceDistribution",
+          "serviceName",
+          "cityName",
+          "siteName",
+          "countryCodes"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property countryCodes1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 8
+        },
+        "start": {
+          "character": 6,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceDistribution",
+          "serviceName",
+          "cityName",
+          "siteName",
+          "countryCodes"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property sourceDistribution1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 10
+        },
+        "start": {
+          "character": 6,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    }
+  ]
+}

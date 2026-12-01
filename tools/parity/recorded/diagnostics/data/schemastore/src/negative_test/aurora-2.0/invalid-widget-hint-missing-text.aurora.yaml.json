@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ]
+      },
+      "message": "Missing property \"text\".",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 23
+        },
+        "start": {
+          "character": 6,
+          "line": 23
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:example.com,2011:A",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 4,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Could not resolve tag: !prefix!B",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Could not resolve tag: !prefix!C",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

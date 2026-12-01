@@ -1,0 +1,130 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[A-Za-z_][A-Za-z0-9_]*$\".",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 26
+        },
+        "start": {
+          "character": 2,
+          "line": 26
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[A-Za-z_][A-Za-z0-9_]*$\".",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 31
+        },
+        "start": {
+          "character": 4,
+          "line": 31
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+        ]
+      },
+      "message": "Missing property \"registry\".",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 54
+        },
+        "start": {
+          "character": 4,
+          "line": 54
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+        ]
+      },
+      "message": "Missing property \"env\".",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 63
+        },
+        "start": {
+          "character": 12,
+          "line": 63
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+        ]
+      },
+      "message": "Missing property \"env\".",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 66
+        },
+        "start": {
+          "character": 12,
+          "line": 66
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+        ]
+      },
+      "message": "Missing property \"repository\".",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 67
+        },
+        "start": {
+          "character": 4,
+          "line": 67
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-1.0.json"
+    }
+  ]
+}

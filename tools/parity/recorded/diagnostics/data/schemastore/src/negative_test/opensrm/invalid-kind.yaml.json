@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/opensrm.json"
+        ],
+        "values": [
+          "ServiceReliabilityManifest"
+        ]
+      },
+      "message": "Value must be \"ServiceReliabilityManifest\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 3
+        },
+        "start": {
+          "character": 6,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: OpenSRM"
+    }
+  ]
+}

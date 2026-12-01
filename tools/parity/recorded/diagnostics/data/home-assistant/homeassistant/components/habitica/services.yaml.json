@@ -1,0 +1,23 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unused anchor \"&streak\"",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 416
+        },
+        "start": {
+          "character": 16,
+          "line": 416
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    }
+  ]
+}

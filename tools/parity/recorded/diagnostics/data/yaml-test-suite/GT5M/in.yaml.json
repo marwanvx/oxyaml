@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unexpected anchor at node end",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected seq-item-ind token in YAML stream: \"-\"",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"item2\"",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

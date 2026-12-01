@@ -127,9 +127,23 @@ export class LspClient {
     this._send({ jsonrpc: '2.0', method, params });
   }
 
-  /** Resolves with the publishDiagnostics message for uri and version. Register before sending the change. */
-  diagnostics(uri, version) {
-    return new Promise((resolve) => this._diagWaiters.push({ uri, version, resolve }));
+  /**
+   * Resolves with the publishDiagnostics message for uri and version (a publish without a version matches
+   * any). Register before sending the change. With timeoutMs it resolves null when nothing arrived in time.
+   */
+  diagnostics(uri, version, { timeoutMs } = {}) {
+    return new Promise((resolve) => {
+      const w = { uri, version, resolve };
+      if (timeoutMs) {
+        w.resolve = (m) => { clearTimeout(timer); resolve(m); };
+        var timer = setTimeout(() => {
+          const i = this._diagWaiters.indexOf(w);
+          if (i >= 0) this._diagWaiters.splice(i, 1);
+          resolve(null);
+        }, timeoutMs);
+      }
+      this._diagWaiters.push(w);
+    });
   }
 
   /** shutdown request, exit notification, wait for the process. Resolves { shutdown, exitCode }. */

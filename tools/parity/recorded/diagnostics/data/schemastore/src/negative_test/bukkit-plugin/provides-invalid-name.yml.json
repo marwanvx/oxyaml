@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bukkit-plugin.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[A-Za-z0-9_\\.-]+$\".",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 4
+        },
+        "start": {
+          "character": 11,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON schema for Bukkit Plugin YAML"
+    }
+  ]
+}

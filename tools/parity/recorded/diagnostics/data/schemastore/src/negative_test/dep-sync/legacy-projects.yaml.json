@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "workspace",
+          "ignore_packages"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dep-sync.json"
+        ]
+      },
+      "message": "Property projects is not allowed.",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: dep_sync workspace manifest"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/actionlint.json"
+        ]
+      },
+      "message": "Property severity is not allowed.",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: actionlint configuration"
+    }
+  ]
+}

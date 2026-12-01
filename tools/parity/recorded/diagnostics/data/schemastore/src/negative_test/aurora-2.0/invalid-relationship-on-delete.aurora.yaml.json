@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "cascade",
+          "restrict",
+          "no-action",
+          "set-null",
+          "set-default"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"cascade\", \"restrict\", \"no-action\", \"set-null\", \"set-default\".",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 33
+        },
+        "start": {
+          "character": 16,
+          "line": 33
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

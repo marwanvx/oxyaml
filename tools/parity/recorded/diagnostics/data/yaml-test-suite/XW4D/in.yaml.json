@@ -1,0 +1,23 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unused anchor \"&node\"",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 12
+        },
+        "start": {
+          "character": 1,
+          "line": 12
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    }
+  ]
+}

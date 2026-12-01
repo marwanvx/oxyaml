@@ -11,7 +11,7 @@
 - [ ] 1.8 Refactor check (no string paths/positions, one ScalarValue resolver, one message table); verify `cargo xtask ci`.
 
 ## 2. Syntax diagnostics
-- [ ] 2.1 Parity category `diagnostics` (open each file, wait for the diagnostics of that version; schema store off), recorded for the all and full sets; verify yls-vs-yls is 100% (`node tools/parity/run.mjs --live --category diagnostics`).
+- [x] 2.1 Parity category `diagnostics` (open each file, wait for the diagnostics of that version; schema store off), recorded for the all and full sets; verify yls-vs-yls is 100% (`node tools/parity/run.mjs --live --category diagnostics`).
 - [ ] 2.2 Port the schema-free part of yls validation (composer errors/warnings with to-line-end ranges, unused anchors, unresolved aliases, disable comments, merge and dedup, warning → error, header comments, whitespace-only text); verify the diagnostics parity category meets its gate in docs/PLAN.md.
 - [ ] 2.3 Publish on open/change in the negotiated position encoding, with version ordering, cancellation, clearing on close, pull diagnostics when supported, and `yaml.validate` (incl. the `[yaml]` scoped value); verify the yaml-syntax-diagnostics scenario tests and `diagnostics::pull_when_supported`.
 - [ ] 2.4 Refactor check; list any remaining non-matching class in docs/DIFFERENCES.md with a test; verify `cargo xtask ci`.

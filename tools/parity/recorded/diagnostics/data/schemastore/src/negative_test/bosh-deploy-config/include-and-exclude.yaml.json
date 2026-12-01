@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bosh-deploy-config.json"
+        ]
+      },
+      "message": "Missing property \"flags\".",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: BOSH CLI Deploy Config"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "flags"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bosh-deploy-config.json"
+        ]
+      },
+      "message": "Property include is not allowed.",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: BOSH CLI Deploy Config"
+    }
+  ]
+}

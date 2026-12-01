@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "version",
+          "rule_settings",
+          "rules",
+          "rule_tags",
+          "proxy"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/sourcery_yaml_schema.json"
+        ]
+      },
+      "message": "Property refactor is not allowed.",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Sourcery YAML Schema"
+    }
+  ]
+}

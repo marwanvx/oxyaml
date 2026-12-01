@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/accelerator.json"
+        ],
+        "values": [
+          "Chain"
+        ]
+      },
+      "message": "Value must be \"Chain\" | \"Combo\" | \"Exclude\" | \"Include\" | \"InvokeFragment\" | \"Let\" | \"Loop\" | \"Merge\" | \"OpenRewriteRecipe\" | \"Provenance\" | \"ReplaceText\" | \"RewritePath\" | \"UniquePath\" | \"UseEncoding\" | \"YTT\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 5
+        },
+        "start": {
+          "character": 8,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/accelerator.json"
+    }
+  ]
+}

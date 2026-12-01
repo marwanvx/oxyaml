@@ -1,0 +1,77 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Missing property \"name\".",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 12
+        },
+        "start": {
+          "character": 8,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "name",
+          "context",
+          "args",
+          "vulnerability_scan"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Property image_name is not allowed.",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 13
+        },
+        "start": {
+          "character": 8,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "publish",
+          "multiArch"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Property not_allowed is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 14
+        },
+        "start": {
+          "character": 4,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+    }
+  ]
+}

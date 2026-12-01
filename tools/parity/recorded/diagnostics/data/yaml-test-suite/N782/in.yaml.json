@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Flow sequence must end with a ]",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Plain value cannot start with flow indicator character ,",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 1
+        },
+        "start": {
+          "character": 4,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-seq-end token in YAML document: \"]\"",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

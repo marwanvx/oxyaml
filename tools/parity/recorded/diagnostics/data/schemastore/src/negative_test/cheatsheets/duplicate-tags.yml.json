@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cheatsheets.json"
+        ]
+      },
+      "message": "Array has duplicate items.",
+      "range": {
+        "end": {
+          "character": 30,
+          "line": 2
+        },
+        "start": {
+          "character": 10,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: cheatpath"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "dir",
+          "file",
+          "pipe",
+          "socket",
+          "executable",
+          "device-char",
+          "device-block",
+          "special",
+          "symlink-dir",
+          "symlink-file"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/lsd-icons.json"
+        ]
+      },
+      "message": "Property directory is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: lsd icons.yaml"
+    }
+  ]
+}

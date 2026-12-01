@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bosh-ops-file.json"
+        ]
+      },
+      "message": "Missing property \"value\".",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: BOSH Ops File"
+    }
+  ]
+}

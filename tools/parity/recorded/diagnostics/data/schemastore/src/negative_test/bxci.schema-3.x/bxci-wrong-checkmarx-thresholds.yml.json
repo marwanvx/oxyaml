@@ -1,0 +1,67 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 7
+        },
+        "start": {
+          "character": 21,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: CheckMarx"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 8
+        },
+        "start": {
+          "character": 23,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: CheckMarx"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 9
+        },
+        "start": {
+          "character": 20,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: CheckMarx"
+    }
+  ]
+}

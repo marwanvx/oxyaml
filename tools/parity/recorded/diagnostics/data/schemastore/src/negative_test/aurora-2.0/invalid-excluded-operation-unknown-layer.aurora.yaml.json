@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "api",
+          "rest",
+          "graphql",
+          "app",
+          "ui"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"api\", \"rest\", \"graphql\", \"app\", \"ui\".",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 34
+        },
+        "start": {
+          "character": 18,
+          "line": 34
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

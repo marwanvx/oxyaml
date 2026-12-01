@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-config.json"
+        ],
+        "values": [
+          "enabled",
+          "disabled",
+          "log"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"enabled\", \"disabled\", \"log\".",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 1
+        },
+        "start": {
+          "character": 11,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI configuration"
+    }
+  ]
+}

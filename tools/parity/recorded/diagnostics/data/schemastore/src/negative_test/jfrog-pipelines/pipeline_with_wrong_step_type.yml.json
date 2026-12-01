@@ -1,0 +1,55 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ],
+        "values": [
+          "Bash",
+          "CreateReleaseBundle",
+          "DistributeReleaseBundle",
+          "DockerBuild",
+          "DockerPush",
+          "GoBuild",
+          "GoPublishBinary",
+          "GoPublishModule",
+          "GradleBuild",
+          "HelmBlueGreenCleanup",
+          "HelmBlueGreenDeploy",
+          "HelmBlueGreenRoleSwitch",
+          "HelmDeploy",
+          "HelmPublish",
+          "Jenkins",
+          "Matrix",
+          "MvnBuild",
+          "NpmBuild",
+          "NpmPublish",
+          "PostMatrix",
+          "PowerShell",
+          "PreMatrix",
+          "PromoteBuild",
+          "PublishBuildInfo",
+          "PushArtifactoryPackage",
+          "SignReleaseBundle",
+          "TriggerPipeline",
+          "XrayScan"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"Bash\", \"CreateReleaseBundle\", \"DistributeReleaseBundle\", \"DockerBuild\", \"DockerPush\", \"GoBuild\", \"GoPublishBinary\", \"GoPublishModule\", \"GradleBuild\", \"HelmBlueGreenCleanup\", \"HelmBlueGreenDeploy\", \"HelmBlueGreenRoleSwitch\", \"HelmDeploy\", \"HelmPublish\", \"Jenkins\", \"Matrix\", \"MvnBuild\", \"NpmBuild\", \"NpmPublish\", \"PostMatrix\", \"PowerShell\", \"PreMatrix\", \"PromoteBuild\", \"PublishBuildInfo\", \"PushArtifactoryPackage\", \"SignReleaseBundle\", \"TriggerPipeline\", \"XrayScan\".",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 5
+        },
+        "start": {
+          "character": 14,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Step"
+    }
+  ]
+}

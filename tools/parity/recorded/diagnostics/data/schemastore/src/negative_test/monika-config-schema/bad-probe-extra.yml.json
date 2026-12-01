@@ -1,0 +1,34 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "postgres",
+          "redis",
+          "mongo",
+          "mariadb",
+          "mysql",
+          "socket",
+          "ping"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/monika-config-schema.json"
+        ]
+      },
+      "message": "Property extrafields is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Probes"
+    }
+  ]
+}

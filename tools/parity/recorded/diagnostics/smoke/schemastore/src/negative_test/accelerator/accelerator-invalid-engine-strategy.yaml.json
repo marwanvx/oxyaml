@@ -1,0 +1,38 @@
+{
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/accelerator.json': No content.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file://<corpus>/smoke/schemastore/src/schemas/json/accelerator.json"
+          },
+          "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/accelerator.json': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

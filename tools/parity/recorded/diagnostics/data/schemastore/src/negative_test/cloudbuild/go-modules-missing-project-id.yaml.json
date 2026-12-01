@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloudbuild.json"
+        ]
+      },
+      "message": "Missing property \"repositoryProjectId\".",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 5
+        },
+        "start": {
+          "character": 6,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Google Cloud Build build config file"
+    }
+  ]
+}

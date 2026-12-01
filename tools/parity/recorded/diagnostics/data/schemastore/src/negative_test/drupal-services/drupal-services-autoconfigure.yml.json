@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 4
+        },
+        "start": {
+          "character": 19,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Service handler can be automatically configured"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 8
+        },
+        "start": {
+          "character": 19,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Service handler can be automatically configured"
+    }
+  ]
+}

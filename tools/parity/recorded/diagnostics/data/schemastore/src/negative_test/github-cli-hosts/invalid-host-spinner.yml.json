@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-hosts.json"
+        ],
+        "values": [
+          "enabled",
+          "disabled"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"enabled\", \"disabled\".",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 2
+        },
+        "start": {
+          "character": 11,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI hosts configuration"
+    }
+  ]
+}

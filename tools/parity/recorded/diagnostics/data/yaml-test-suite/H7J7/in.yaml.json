@@ -1,0 +1,71 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unused anchor \"&x\"",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 0
+        },
+        "start": {
+          "character": 5,
+          "line": 0
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "All mapping items must start at the same column",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 0
+        },
+        "start": {
+          "character": 7,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:yaml.org,2002:map",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit keys need to be on a single line",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

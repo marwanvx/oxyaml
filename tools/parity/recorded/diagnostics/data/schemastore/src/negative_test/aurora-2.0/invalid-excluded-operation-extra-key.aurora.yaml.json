@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ]
+      },
+      "message": "Property reason is not allowed.",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 35
+        },
+        "start": {
+          "character": 4,
+          "line": 35
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

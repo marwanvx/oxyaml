@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/accelerator.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^$|^[a-z][a-z0-9A-Z]*$\".",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 4
+        },
+        "start": {
+          "character": 12,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: name"
+    }
+  ]
+}

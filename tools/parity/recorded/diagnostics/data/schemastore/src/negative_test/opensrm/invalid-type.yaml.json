@@ -1,0 +1,33 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/opensrm.json"
+        ],
+        "values": [
+          "api",
+          "worker",
+          "stream",
+          "ai-gate",
+          "batch",
+          "database"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"api\", \"worker\", \"stream\", \"ai-gate\", \"batch\", \"database\".",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 9
+        },
+        "start": {
+          "character": 8,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: OpenSRM"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/hws-config.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 51
+        },
+        "start": {
+          "character": 6,
+          "line": 51
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Hardware Sentry configuration file"
+    }
+  ]
+}

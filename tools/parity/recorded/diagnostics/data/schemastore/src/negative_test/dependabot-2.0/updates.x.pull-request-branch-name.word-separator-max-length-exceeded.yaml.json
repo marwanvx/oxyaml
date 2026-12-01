@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "String is longer than the maximum length of 1.",
+      "range": {
+        "end": {
+          "character": 26,
+          "line": 8
+        },
+        "start": {
+          "character": 22,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Package Ecosystem"
+    }
+  ]
+}

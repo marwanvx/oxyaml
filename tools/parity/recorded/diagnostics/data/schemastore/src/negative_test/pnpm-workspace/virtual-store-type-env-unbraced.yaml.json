@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pnpm-workspace.json"
+        ],
+        "values": [
+          "project",
+          "global"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"project\", \"global\".",
+      "range": {
+        "end": {
+          "character": 42,
+          "line": 1
+        },
+        "start": {
+          "character": 18,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: pnpm Workspace Specification"
+    }
+  ]
+}

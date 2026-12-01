@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/prettierrc.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Schema for .prettierrc"
+    }
+  ]
+}

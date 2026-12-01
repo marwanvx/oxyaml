@@ -1,0 +1,88 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 17
+        },
+        "start": {
+          "character": 6,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+        ]
+      },
+      "message": "Missing property \"env\".",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 23
+        },
+        "start": {
+          "character": 12,
+          "line": 23
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+        ]
+      },
+      "message": "Missing property \"env\".",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 26
+        },
+        "start": {
+          "character": 12,
+          "line": 26
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 30
+        },
+        "start": {
+          "character": 6,
+          "line": 28
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.0.0.json"
+    }
+  ]
+}

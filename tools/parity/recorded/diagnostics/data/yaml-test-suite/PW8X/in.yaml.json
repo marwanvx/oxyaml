@@ -1,0 +1,118 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unused anchor \"&a\"",
+      "range": {
+        "end": {
+          "character": 4,
+          "line": 0
+        },
+        "start": {
+          "character": 2,
+          "line": 0
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&a\"",
+      "range": {
+        "end": {
+          "character": 4,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&b\"",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 4
+        },
+        "start": {
+          "character": 5,
+          "line": 4
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&c\"",
+      "range": {
+        "end": {
+          "character": 4,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 6
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&d\"",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&e\"",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 10
+        },
+        "start": {
+          "character": 4,
+          "line": 10
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    }
+  ]
+}

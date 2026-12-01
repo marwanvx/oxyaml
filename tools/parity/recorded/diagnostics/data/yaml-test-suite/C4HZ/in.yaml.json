@@ -1,0 +1,68 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:clarkevans.com,2002:shape",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 1
+        },
+        "start": {
+          "character": 4,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:clarkevans.com,2002:circle",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:clarkevans.com,2002:line",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 7
+        },
+        "start": {
+          "character": 2,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unresolved tag: tag:clarkevans.com,2002:label",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 10
+        },
+        "start": {
+          "character": 2,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

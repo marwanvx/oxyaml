@@ -42,11 +42,13 @@ for (let i = 0; i < flags.length; i++) {
     if (opts.mode) usage('only one of --record, --replay, --live');
     opts.mode = f.slice(2);
   } else if (f === '--check') opts.check = true;
+  else if (f === '--sample') opts.sample = Number(flags[++i]);
   else if (f === '--write-baseline') opts.writeBaseline = true;
   else if (f === '--self-test') { opts.selfTest = true; opts.set = 'all'; }
   else usage('unknown argument ' + f);
 }
 if (!opts.mode && !opts.selfTest) usage('one of --record, --replay, --live is required');
+if (opts.sample && (opts.mode === 'record' || opts.writeBaseline)) usage('--sample is for timing runs only; not with --record or --write-baseline');
 if (opts.writeBaseline && opts.mode !== 'replay') usage('--write-baseline needs --replay');
 if (!SETS.includes(opts.set)) usage('unknown --set ' + opts.set);
 if (opts.mode !== 'record' && !opts.selfTest && !serverCmd.length) usage('--' + opts.mode + ' needs a server command after --');
@@ -66,7 +68,8 @@ function selectFilesChecked(set) {
   if (set === 'full' && !files.length) usage('tools/corpus/data is empty; run cargo xtask corpus first');
   return files;
 }
-const files = selectFilesChecked(opts.set);
+let files = selectFilesChecked(opts.set);
+if (opts.sample > 0 && opts.sample < files.length) files = Array.from({ length: opts.sample }, (_, i) => files[Math.floor((i * files.length) / opts.sample)]);
 function corpusHash() {
   const h = crypto.createHash('sha256');
   for (const rel of [...files, 'manifest.txt'].sort()) {
@@ -95,17 +98,17 @@ const normCtx = { corpusRoot, repoRoot };
 async function runServer(command, label) {
   const results = {}; // category -> { inputKey: normalized result }
   for (const cat of categories) {
-    const ctx = { spawn: () => new LspClient(command, { settings, sampleRss: false }), settings, initializationOptions, corpusRoot };
+    const ctx = { mode: opts.mode, role: label, spawn: () => new LspClient(command, { settings, sampleRss: false }), settings, initializationOptions, corpusRoot };
     const inputs = cat.perFile ? files : cat.inputs;
     results[cat.name] = {};
     try {
       if (cat.perFile) {
         ctx.client = ctx.spawn();
-        await ctx.client.request('initialize', { processId: process.pid, rootUri: null, capabilities: vscodeCapabilities(), initializationOptions });
+        await ctx.client.request('initialize', { processId: process.pid, rootUri: null, capabilities: cat.capabilities ? cat.capabilities(vscodeCapabilities()) : vscodeCapabilities(), initializationOptions });
         ctx.client.notify('initialized', {});
         ctx.client.notify('workspace/didChangeConfiguration', { settings });
       }
-      for (const key of inputs) {
+      const runOne = async (key) => {
         let input = key;
         if (cat.perFile) {
           const abs = path.join(corpusRoot, key);
@@ -117,7 +120,14 @@ async function runServer(command, label) {
           results[cat.name][key] = { harnessError: String(e.message ?? e) };
           console.error(label + ' ' + cat.name + '/' + key + ': ' + (e.message ?? e));
         }
-      }
+      };
+      // cat.concurrency: how many inputs are in flight on the one server (the diagnostics wait is mostly yls's 200 ms debounce).
+      let next = 0;
+      await Promise.all(Array.from({ length: Math.min(cat.concurrency ?? 1, inputs.length) }, async () => {
+        while (next < inputs.length) await runOne(inputs[next++]);
+      }));
+      // Keep the recorded key order stable whatever the completion order was.
+      results[cat.name] = Object.fromEntries(inputs.map((k) => [k, results[cat.name][k]]));
     } finally {
       ctx.client?.kill();
     }
@@ -138,7 +148,12 @@ function record(results) {
       n++;
     }
   }
-  writeJson(path.join(recordedDir, 'meta.json'), { oracleVersion, corpusHash: corpusHash(), set: opts.set });
+  // meta.json keeps one corpus hash per recorded set, so recording all and full (or one category) never drops the other.
+  const metaPath = path.join(recordedDir, 'meta.json');
+  const old = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
+  const sets = old.oracleVersion === oracleVersion ? { ...(old.sets ?? (old.set ? { [old.set]: old.corpusHash } : {})) } : {};
+  sets[opts.set] = corpusHash();
+  writeJson(metaPath, { oracleVersion, sets: Object.fromEntries(Object.keys(sets).sort().map((k) => [k, sets[k]])) });
   console.log('recorded ' + n + ' results to ' + path.relative(repoRoot, recordedDir) + ' (oracle ' + oracleVersion + ', set ' + opts.set + ')');
 }
 
@@ -150,7 +165,8 @@ function loadRecorded() {
     console.error('error: recordings are from yaml-language-server ' + meta.oracleVersion + ' but the pinned oracle is ' + oracleVersion + '. Re-record with --record.');
     process.exit(2);
   }
-  if (meta.set === opts.set && meta.corpusHash !== corpusHash()) {
+  const recordedHash = meta.sets ? meta.sets[opts.set] : meta.set === opts.set ? meta.corpusHash : undefined;
+  if (recordedHash && recordedHash !== corpusHash()) {
     console.error('warning: the corpus changed since recording (hash differs); re-record for exact results.');
   }
   const out = {};
@@ -260,7 +276,9 @@ function selfTest() {
 
   // Change one leaf (the first one the DIFFERENCES rules do not mask) and expect it to be caught.
   let caught = false;
-  outer: for (const cat of Object.keys(recorded)) {
+  // Only categories with a baseline entry can produce a REGRESSION (a category without one is new, not regressed).
+  const baselined = JSON.parse(fs.readFileSync(baselinePath, 'utf8')).sets[opts.set] ?? {};
+  outer: for (const cat of Object.keys(recorded).filter((c) => c in baselined)) {
     for (const key of Object.keys(recorded[cat])) {
       for (const trail of leafPaths(recorded[cat][key])) {
         if (!trail.length) continue;

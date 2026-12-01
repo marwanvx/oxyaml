@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloudbuild.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 4
+        },
+        "start": {
+          "character": 10,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Google Cloud Build build config file"
+    }
+  ]
+}

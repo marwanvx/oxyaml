@@ -1,0 +1,80 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unused anchor \"&a5\"",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 13
+        },
+        "start": {
+          "character": 0,
+          "line": 13
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&anchor6\"",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 16
+        },
+        "start": {
+          "character": 0,
+          "line": 16
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&a8\"",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 19
+        },
+        "start": {
+          "character": 0,
+          "line": 19
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&a10\"",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 22
+        },
+        "start": {
+          "character": 6,
+          "line": 22
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    }
+  ]
+}

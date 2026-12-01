@@ -1,0 +1,36 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "char",
+          "date",
+          "dateTime",
+          "decimal",
+          "enum",
+          "id",
+          "int",
+          "timestamp",
+          "varchar"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"char\", \"date\", \"dateTime\", \"decimal\", \"enum\", \"id\", \"int\", \"timestamp\", \"varchar\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 27
+        },
+        "start": {
+          "character": 12,
+          "line": 27
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

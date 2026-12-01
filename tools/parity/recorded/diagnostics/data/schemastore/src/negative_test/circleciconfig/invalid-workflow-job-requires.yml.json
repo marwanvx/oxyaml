@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/circleciconfig.json"
+        ],
+        "values": [
+          "success"
+        ]
+      },
+      "message": "Value must be \"success\" | \"failed\" | \"canceled\" | \"not_run\" | \"unauthorized\" | \"terminal\".",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 9
+        },
+        "start": {
+          "character": 19,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: CircleCI Config"
+    }
+  ]
+}

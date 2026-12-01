@@ -1,0 +1,53 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-1.0.json"
+        ],
+        "values": [
+          "bigint.unsigned",
+          "bigint",
+          "blob.long",
+          "blob.medium",
+          "blob.tiny",
+          "blob",
+          "boolean",
+          "char",
+          "date",
+          "decimal",
+          "enum",
+          "float",
+          "id",
+          "int.unsigned",
+          "int",
+          "json",
+          "manyToMany",
+          "password",
+          "relationship",
+          "smallint.unsigned",
+          "smallint",
+          "text",
+          "timestamp",
+          "tinyint.unsigned",
+          "tinyint",
+          "varchar"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"bigint.unsigned\", \"bigint\", \"blob.long\", \"blob.medium\", \"blob.tiny\", \"blob\", \"boolean\", \"char\", \"date\", \"decimal\", \"enum\", \"float\", \"id\", \"int.unsigned\", \"int\", \"json\", \"manyToMany\", \"password\", \"relationship\", \"smallint.unsigned\", \"smallint\", \"text\", \"timestamp\", \"tinyint.unsigned\", \"tinyint\", \"varchar\".",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 11
+        },
+        "start": {
+          "character": 10,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/circleciconfig.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[A-Za-z][A-Za-z\\s\\d_-]*$\".",
+      "range": {
+        "end": {
+          "character": 46,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: CircleCI Config"
+    }
+  ]
+}

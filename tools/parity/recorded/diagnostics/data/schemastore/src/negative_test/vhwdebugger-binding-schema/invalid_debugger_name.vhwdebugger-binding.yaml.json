@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Property ABC%SDFDF is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configurations"
+    }
+  ]
+}

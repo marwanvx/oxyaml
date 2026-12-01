@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pull-request-labeler-5.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 35,
+          "line": 2
+        },
+        "start": {
+          "character": 28,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Pull Request Labeler"
+    }
+  ]
+}

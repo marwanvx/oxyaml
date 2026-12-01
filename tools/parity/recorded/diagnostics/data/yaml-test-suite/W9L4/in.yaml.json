@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Block scalars with more-indented leading empty lines must use an explicit indentation indicator",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

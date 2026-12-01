@@ -1,0 +1,50 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/databricks-metric-view.json"
+        ]
+      },
+      "message": "Missing property \"source\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Databricks Unity Catalog metric view"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/databricks-metric-view.json"
+        ],
+        "values": [
+          "many_to_one",
+          "one_to_many"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"many_to_one\", \"one_to_many\".",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 6
+        },
+        "start": {
+          "character": 17,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Databricks Unity Catalog metric view"
+    }
+  ]
+}

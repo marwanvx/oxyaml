@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/zuul.json"
+        ]
+      },
+      "message": "Missing property \"job\".",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JobEntry"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "job"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/zuul.json"
+        ]
+      },
+      "message": "Property jobs is not allowed.",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JobEntry"
+    }
+  ]
+}

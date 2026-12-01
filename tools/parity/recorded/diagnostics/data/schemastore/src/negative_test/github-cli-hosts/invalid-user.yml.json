@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-hosts.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"null | configOptions\".",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 3
+        },
+        "start": {
+          "character": 18,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI hosts configuration"
+    }
+  ]
+}

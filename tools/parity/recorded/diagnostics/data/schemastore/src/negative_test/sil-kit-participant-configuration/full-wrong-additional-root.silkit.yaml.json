@@ -1,0 +1,56 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/sil-kit-participant-configuration.json"
+        ],
+        "values": [
+          1,
+          "1"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: 1, \"1\".",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 3
+        },
+        "start": {
+          "character": 15,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/sil-kit-participant-configuration.json"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "SchemaVersion",
+          "Extensions",
+          "Includes",
+          "Experimental"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/sil-kit-participant-configuration.json"
+        ]
+      },
+      "message": "Property SomeAdditionalField is not allowed.",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/sil-kit-participant-configuration.json"
+    }
+  ]
+}

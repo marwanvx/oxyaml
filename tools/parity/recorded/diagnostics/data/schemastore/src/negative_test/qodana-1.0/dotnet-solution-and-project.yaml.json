@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/qodana-1.0.json"
+        ]
+      },
+      "message": "Property project is not allowed.",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 7
+        },
+        "start": {
+          "character": 2,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Qodana"
+    }
+  ]
+}

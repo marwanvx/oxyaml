@@ -1,0 +1,39 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "peripheralRegisterDescriptionFile",
+          "openOCDConfigurationFile",
+          "gdbAutoRunCommandString",
+          "networkPortNumberForOCDConnections",
+          "isPlatformFPGA",
+          "fpgaBitFile",
+          "fpgaProgConfigFile",
+          "traceSettingsString",
+          "libsDirectory",
+          "headersDirectory",
+          "remoteHost",
+          "remoteUsername"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/img-catapult-psp-1.0.0.json"
+        ]
+      },
+      "message": "Property extraProperty is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 16
+        },
+        "start": {
+          "character": 2,
+          "line": 16
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON schema for Catapult PSP contents.yaml files"
+    }
+  ]
+}

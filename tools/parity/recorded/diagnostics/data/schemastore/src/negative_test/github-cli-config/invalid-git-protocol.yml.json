@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-config.json"
+        ],
+        "values": [
+          "https",
+          "ssh"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"https\", \"ssh\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 1
+        },
+        "start": {
+          "character": 14,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI configuration"
+    }
+  ]
+}

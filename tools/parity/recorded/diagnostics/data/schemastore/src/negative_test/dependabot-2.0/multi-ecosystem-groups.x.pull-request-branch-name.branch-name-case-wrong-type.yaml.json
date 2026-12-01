@@ -1,0 +1,50 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 7
+        },
+        "start": {
+          "character": 24,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub Dependabot v2 config"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ],
+        "values": [
+          "lowercase",
+          "uppercase"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"lowercase\", \"uppercase\".",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 7
+        },
+        "start": {
+          "character": 24,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub Dependabot v2 config"
+    }
+  ]
+}

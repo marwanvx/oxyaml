@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"configuration\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "configuration"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property unwanted is not allowed.",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    }
+  ]
+}

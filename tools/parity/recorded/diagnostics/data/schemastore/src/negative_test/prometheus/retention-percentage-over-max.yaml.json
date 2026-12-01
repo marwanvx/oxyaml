@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/prometheus.json"
+        ]
+      },
+      "message": "Value is above the maximum of 100.",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 4
+        },
+        "start": {
+          "character": 18,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Prometheus"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ],
+        "values": [
+          "-",
+          "_",
+          "/"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"-\", \"_\", \"/\".",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 8
+        },
+        "start": {
+          "character": 17,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Package Ecosystem"
+    }
+  ]
+}

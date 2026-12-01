@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/monika-config-schema.json"
+        ]
+      },
+      "message": "Missing property \"url\".",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 7
+        },
+        "start": {
+          "character": 8,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Requests"
+    }
+  ]
+}

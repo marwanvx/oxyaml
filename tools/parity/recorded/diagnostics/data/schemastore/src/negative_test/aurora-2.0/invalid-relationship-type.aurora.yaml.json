@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "many-to-many",
+          "many-to-one",
+          "none",
+          "one-to-many",
+          "one-to-one"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"many-to-many\", \"many-to-one\", \"none\", \"one-to-many\", \"one-to-one\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 27
+        },
+        "start": {
+          "character": 12,
+          "line": 27
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

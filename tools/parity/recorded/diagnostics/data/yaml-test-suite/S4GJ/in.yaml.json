@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Not a YAML token: first line",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 1
+        },
+        "start": {
+          "character": 10,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jsone.json"
+        ]
+      },
+      "message": "Property  is not allowed.",
+      "range": {
+        "end": {
+          "character": 4,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON-e templates"
+    }
+  ]
+}

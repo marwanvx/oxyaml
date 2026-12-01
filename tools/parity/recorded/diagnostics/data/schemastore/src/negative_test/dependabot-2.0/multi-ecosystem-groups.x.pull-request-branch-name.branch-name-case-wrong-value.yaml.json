@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ],
+        "values": [
+          "lowercase",
+          "uppercase"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"lowercase\", \"uppercase\".",
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 7
+        },
+        "start": {
+          "character": 24,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub Dependabot v2 config"
+    }
+  ]
+}

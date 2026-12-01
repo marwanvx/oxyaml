@@ -1,0 +1,158 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 6
+        },
+        "start": {
+          "character": 25,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Priority of this decorator relative to others decorating the same service"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ],
+        "values": [
+          "exception",
+          "ignore",
+          "null"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"exception\", \"ignore\", \"null\".",
+      "range": {
+        "end": {
+          "character": 32,
+          "line": 13
+        },
+        "start": {
+          "character": 27,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Behavior when the decorated service does not exist"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 21
+        },
+        "start": {
+          "character": 27,
+          "line": 21
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Behavior when the decorated service does not exist"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ],
+        "values": [
+          "exception",
+          "ignore",
+          "null"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"exception\", \"ignore\", \"null\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 21
+        },
+        "start": {
+          "character": 27,
+          "line": 21
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Behavior when the decorated service does not exist"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 49,
+          "line": 29
+        },
+        "start": {
+          "character": 27,
+          "line": 29
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Overrides the default '<id>.inner' name for the decorated inner service"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "parent",
+          "factory",
+          "decoration_priority",
+          "decoration_inner_name",
+          "decoration_on_invalid",
+          "deprecated",
+          "lazy",
+          "shared",
+          "abstract",
+          "public",
+          "alias",
+          "configurator",
+          "autowire",
+          "autoconfigure",
+          "tags",
+          "calls"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Property decoration_priorty is not allowed.",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 37
+        },
+        "start": {
+          "character": 4,
+          "line": 37
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Drupal Services"
+    }
+  ]
+}

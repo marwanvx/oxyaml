@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "All mapping items must start at the same column",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

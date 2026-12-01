@@ -1,0 +1,38 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/lsd-config.json"
+        ],
+        "values": [
+          "permission",
+          "user",
+          "group",
+          "context",
+          "size",
+          "size_value",
+          "date",
+          "name",
+          "inode",
+          "links",
+          "git"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"permission\", \"user\", \"group\", \"context\", \"size\", \"size_value\", \"date\", \"name\", \"inode\", \"links\", \"git\".",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: lsd config.yaml"
+    }
+  ]
+}

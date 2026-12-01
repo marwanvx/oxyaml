@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Map keys must be unique",
+      "range": {
+        "end": {
+          "character": 41,
+          "line": 0
+        },
+        "start": {
+          "character": 33,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

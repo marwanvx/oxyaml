@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-1.0.json"
+        ],
+        "values": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"get\", \"post\", \"put\", \"delete\", \"patch\".",
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 22
+        },
+        "start": {
+          "character": 16,
+          "line": 22
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

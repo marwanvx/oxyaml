@@ -1,0 +1,44 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "count",
+          "create",
+          "createBatch",
+          "deleteById",
+          "delete",
+          "findById",
+          "find",
+          "get",
+          "max",
+          "min",
+          "paginate",
+          "getRaw",
+          "sum",
+          "updateAndIncrement",
+          "updateById",
+          "update",
+          "upsert"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"count\", \"create\", \"createBatch\", \"deleteById\", \"delete\", \"findById\", \"find\", \"get\", \"max\", \"min\", \"paginate\", \"getRaw\", \"sum\", \"updateAndIncrement\", \"updateById\", \"update\", \"upsert\".",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 33
+        },
+        "start": {
+          "character": 4,
+          "line": 33
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ],
+        "values": [
+          "maven",
+          "npm",
+          "local"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"maven\", \"npm\", \"local\".",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 11
+        },
+        "start": {
+          "character": 14,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+    }
+  ]
+}

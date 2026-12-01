@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unresolved tag: !invalid",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Tags and anchors must be separated from the next token by white space",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 1
+        },
+        "start": {
+          "character": 8,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 1
+        },
+        "start": {
+          "character": 10,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

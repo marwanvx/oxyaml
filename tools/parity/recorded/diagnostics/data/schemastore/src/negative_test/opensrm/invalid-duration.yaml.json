@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/opensrm.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[0-9]+(ms|s|m|h|d|w)$\".",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 14
+        },
+        "start": {
+          "character": 11,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: OpenSRM"
+    }
+  ]
+}

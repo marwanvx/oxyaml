@@ -1,0 +1,100 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "A block sequence may not be used as an implicit map key",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit keys need to be on a single line",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 5
+        },
+        "start": {
+          "character": 7,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit map keys need to be followed by map values",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 5
+        },
+        "start": {
+          "character": 7,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "A block sequence may not be used as an implicit map key",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 6
+        },
+        "start": {
+          "character": 3,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit keys need to be on a single line",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 6
+        },
+        "start": {
+          "character": 3,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit map keys need to be followed by map values",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 6
+        },
+        "start": {
+          "character": 3,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

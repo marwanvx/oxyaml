@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Missing property \"branch\".",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 13
+        },
+        "start": {
+          "character": 8,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+    }
+  ]
+}

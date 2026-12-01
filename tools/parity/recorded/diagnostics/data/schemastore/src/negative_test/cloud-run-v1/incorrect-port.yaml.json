@@ -1,0 +1,70 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloud-run-v1.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 5
+        },
+        "start": {
+          "character": 8,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Cloud Run Admin API"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloud-run-v1.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 35,
+          "line": 26
+        },
+        "start": {
+          "character": 29,
+          "line": 26
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Cloud Run Admin API"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "subPath"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloud-run-v1.json"
+        ]
+      },
+      "message": "Property readOnly is not allowed.",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 33
+        },
+        "start": {
+          "character": 14,
+          "line": 33
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Cloud Run Admin API"
+    }
+  ]
+}

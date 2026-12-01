@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/opensrm.json"
+        ]
+      },
+      "message": "Value is above the maximum of 1.",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 12
+        },
+        "start": {
+          "character": 14,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: OpenSRM"
+    }
+  ]
+}

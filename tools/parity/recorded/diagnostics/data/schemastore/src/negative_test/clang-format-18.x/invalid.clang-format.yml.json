@@ -1,0 +1,64 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/clang-format-18.x.json"
+        ],
+        "values": [
+          "Chromium",
+          "Google",
+          "LLVM",
+          "Mozilla",
+          "WebKit",
+          "Microsoft",
+          "GNU",
+          "InheritParentConfig",
+          "chromium",
+          "google",
+          "llvm",
+          "mozilla",
+          "webkit",
+          "microsoft",
+          "gnu",
+          "inheritparentconfig"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"Chromium\", \"Google\", \"LLVM\", \"Mozilla\", \"WebKit\", \"Microsoft\", \"GNU\", \"InheritParentConfig\", \"chromium\", \"google\", \"llvm\", \"mozilla\", \"webkit\", \"microsoft\", \"gnu\", \"inheritparentconfig\".",
+      "range": {
+        "end": {
+          "character": 33,
+          "line": 3
+        },
+        "start": {
+          "character": 14,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: .clang-format config"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/clang-format-18.x.json"
+        ]
+      },
+      "message": "Value is below the minimum of 0.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 5
+        },
+        "start": {
+          "character": 13,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: .clang-format config"
+    }
+  ]
+}

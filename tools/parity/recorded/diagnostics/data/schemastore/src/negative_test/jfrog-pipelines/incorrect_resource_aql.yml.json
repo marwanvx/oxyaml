@@ -1,0 +1,100 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"query\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"sourceArtifactory\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceArtifactory",
+          "query",
+          "addedProperties",
+          "mappings"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property query1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 5
+        },
+        "start": {
+          "character": 6,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceArtifactory",
+          "query",
+          "addedProperties",
+          "mappings"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property sourceArtifactory2 is not allowed.",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 6
+        },
+        "start": {
+          "character": 6,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    }
+  ]
+}

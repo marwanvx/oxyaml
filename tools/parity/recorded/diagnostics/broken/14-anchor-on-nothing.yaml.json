@@ -1,0 +1,55 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unused anchor \"&anchor\"",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 0
+        },
+        "start": {
+          "character": 6,
+          "line": 0
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Anchor cannot be an empty string",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 1
+        },
+        "start": {
+          "character": 7,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 4
+        },
+        "start": {
+          "character": 8,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

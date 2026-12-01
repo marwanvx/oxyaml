@@ -1,0 +1,36 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unexpected seq-item-ind at node end",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 1
+        },
+        "start": {
+          "character": 10,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 1
+        },
+        "start": {
+          "character": 12,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

@@ -1,0 +1,868 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Block collections are not allowed within flow collections",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 0
+        },
+        "start": {
+          "character": 2,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Missing , or : between flow map items",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 0
+        },
+        "start": {
+          "character": 4,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start at node end",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start at node end",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 3
+        },
+        "start": {
+          "character": 1,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected seq-item-ind at node end",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 3
+        },
+        "start": {
+          "character": 59,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 62,
+          "line": 3
+        },
+        "start": {
+          "character": 60,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 4
+        },
+        "start": {
+          "character": 1,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected seq-item-ind token in YAML stream: \"-\"",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"range $i := until $iterations\"",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 4
+        },
+        "start": {
+          "character": 34,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 4
+        },
+        "start": {
+          "character": 35,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 5
+        },
+        "start": {
+          "character": 1,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected seq-item-ind token in YAML stream: \"-\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 5
+        },
+        "start": {
+          "character": 2,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"$_ := bcrypt (printf \\\"pw-%d\\\" $i)\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 5
+        },
+        "start": {
+          "character": 37,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 5
+        },
+        "start": {
+          "character": 38,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 0,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 1,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected seq-item-ind token in YAML stream: \"-\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"end\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 4,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 8,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 9,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"apiVersion\"",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 7
+        },
+        "start": {
+          "character": 0,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 7
+        },
+        "start": {
+          "character": 10,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"v1\"",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 7
+        },
+        "start": {
+          "character": 12,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"kind\"",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"ConfigMap\"",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 8
+        },
+        "start": {
+          "character": 6,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"metadata\"",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 9
+        },
+        "start": {
+          "character": 8,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"name\"",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 10
+        },
+        "start": {
+          "character": 2,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 10
+        },
+        "start": {
+          "character": 6,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"slow-render-marker\"",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 10
+        },
+        "start": {
+          "character": 8,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"labels\"",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 11
+        },
+        "start": {
+          "character": 2,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 11
+        },
+        "start": {
+          "character": 8,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"app.kubernetes.io/name\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 12
+        },
+        "start": {
+          "character": 4,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 12
+        },
+        "start": {
+          "character": 26,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"slow-render\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 12
+        },
+        "start": {
+          "character": 28,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"data\"",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 13
+        },
+        "start": {
+          "character": 0,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 13
+        },
+        "start": {
+          "character": 4,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"iterations\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 2,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 12,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 14,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-start token in YAML stream: \"{\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 15,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"$iterations | quote\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 17,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 37,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected flow-map-end token in YAML stream: \"}\"",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 14
+        },
+        "start": {
+          "character": 38,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar token in YAML stream: \"note\"",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 15
+        },
+        "start": {
+          "character": 2,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected map-value-ind token in YAML stream: \":\"",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 15
+        },
+        "start": {
+          "character": 6,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected double-quoted-scalar token in YAML stream: \"\\\"it was sloooow\\\"\"",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 15
+        },
+        "start": {
+          "character": 8,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

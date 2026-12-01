@@ -1,0 +1,51 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Missing property \"node\".",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration (Lauterbach)"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "reset",
+          "run",
+          "node"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Property isystem is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 9
+        },
+        "start": {
+          "character": 4,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration (Lauterbach)"
+    }
+  ]
+}

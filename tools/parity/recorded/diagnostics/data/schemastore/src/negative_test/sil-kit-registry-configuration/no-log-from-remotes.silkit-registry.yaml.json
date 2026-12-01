@@ -1,0 +1,50 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "ListenUri",
+          "DashboardUri"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/sil-kit-registry-configuration.json"
+        ]
+      },
+      "message": "Property SomeAdditionalField is not allowed.",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/sil-kit-registry-configuration.json"
+    },
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/sil-kit-registry-configuration.json"
+        ]
+      },
+      "message": "Property LogFromRemotes is not allowed.",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 16
+        },
+        "start": {
+          "character": 2,
+          "line": 16
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/sil-kit-registry-configuration.json"
+    }
+  ]
+}

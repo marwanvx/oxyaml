@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/allstar-scorecard.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 4
+        },
+        "start": {
+          "character": 9,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Allstar Scorecard policy configuration"
+    }
+  ]
+}

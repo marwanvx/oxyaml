@@ -1,0 +1,68 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Invalid escape sequence \\'",
+      "range": {
+        "end": {
+          "character": 110,
+          "line": 8
+        },
+        "start": {
+          "character": 47,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Invalid escape sequence \\'",
+      "range": {
+        "end": {
+          "character": 110,
+          "line": 8
+        },
+        "start": {
+          "character": 56,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Invalid escape sequence \\'",
+      "range": {
+        "end": {
+          "character": 110,
+          "line": 8
+        },
+        "start": {
+          "character": 74,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Invalid escape sequence \\'",
+      "range": {
+        "end": {
+          "character": 110,
+          "line": 8
+        },
+        "start": {
+          "character": 84,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

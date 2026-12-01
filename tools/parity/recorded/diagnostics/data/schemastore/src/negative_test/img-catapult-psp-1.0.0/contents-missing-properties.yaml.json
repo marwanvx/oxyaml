@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/img-catapult-psp-1.0.0.json"
+        ]
+      },
+      "message": "Missing property \"license\".",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON schema for Catapult PSP contents.yaml files"
+    }
+  ]
+}

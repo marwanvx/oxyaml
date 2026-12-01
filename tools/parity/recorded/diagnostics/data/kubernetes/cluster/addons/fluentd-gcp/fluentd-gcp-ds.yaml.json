@@ -1,0 +1,20 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 56,
+          "line": 116
+        },
+        "start": {
+          "character": 48,
+          "line": 116
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

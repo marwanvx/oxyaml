@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "when"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.x.json"
+        ]
+      },
+      "message": "Property fail_fast is not allowed.",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 6
+        },
+        "start": {
+          "character": 4,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Stage"
+    }
+  ]
+}

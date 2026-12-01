@@ -1,0 +1,39 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "async-multiple-search-select",
+          "async-search-select",
+          "color-picker",
+          "dialog-string-list",
+          "grid-elements-manager",
+          "grid-select-element",
+          "grid-select-multiple-elements",
+          "inline-string-list",
+          "multiple-search-select",
+          "multiple-select",
+          "search-select",
+          "select"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"async-multiple-search-select\", \"async-search-select\", \"color-picker\", \"dialog-string-list\", \"grid-elements-manager\", \"grid-select-element\", \"grid-select-multiple-elements\", \"inline-string-list\", \"multiple-search-select\", \"multiple-select\", \"search-select\", \"select\".",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 24
+        },
+        "start": {
+          "character": 12,
+          "line": 24
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bosh-deploy-config.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^(fix|fix-releases|recreate|recreate-persistent-disks)$\".",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: BOSH CLI Deploy Config"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/gama.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 2
+        },
+        "start": {
+          "character": 9,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GAMA configuration"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/gama.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 4
+        },
+        "start": {
+          "character": 8,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GAMA configuration"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/gama.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 7
+        },
+        "start": {
+          "character": 13,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GAMA configuration"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/gama.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[+-]?([0-9]+(\\.[0-9]+)?(ns|us|ms|s|m|h))+$\".",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 8
+        },
+        "start": {
+          "character": 14,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GAMA configuration"
+    }
+  ]
+}

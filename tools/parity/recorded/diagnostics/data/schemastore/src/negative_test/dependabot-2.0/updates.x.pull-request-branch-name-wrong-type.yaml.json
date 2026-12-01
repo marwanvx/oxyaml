@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"pull-request-branch-name\".",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 7
+        },
+        "start": {
+          "character": 30,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Package Ecosystem"
+    }
+  ]
+}

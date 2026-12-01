@@ -1,0 +1,33 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "separator",
+          "prefix",
+          "max-length",
+          "word-separator",
+          "branch-name-case",
+          "template"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "Property unknown is not allowed.",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 8
+        },
+        "start": {
+          "character": 6,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Package Ecosystem"
+    }
+  ]
+}

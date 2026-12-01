@@ -1,0 +1,31 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "reset",
+          "run",
+          "auto-connect",
+          "isystem"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Property tasking is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: DEPRECATED Debugger Configuration (iSYSTEM)"
+    }
+  ]
+}

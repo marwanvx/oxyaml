@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "String is shorter than the minimum length of 1.",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 7
+        },
+        "start": {
+          "character": 14,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub Dependabot v2 config"
+    }
+  ]
+}

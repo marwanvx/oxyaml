@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/databricks-metric-view.json"
+        ]
+      },
+      "message": "Missing property \"currency_code\".",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 6
+        },
+        "start": {
+          "character": 4,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Databricks Unity Catalog metric view"
+    }
+  ]
+}
