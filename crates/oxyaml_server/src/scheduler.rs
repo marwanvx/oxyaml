@@ -161,7 +161,7 @@ impl Scheduler {
         let Request { id, method, params } = request;
         let Some(route) = request_route(LspRequestMethod::from(method.as_str())) else {
             tracing::debug!(%method, "request has no handler");
-            let message = format!("Unhandled method {method}");
+            let message = oxyaml_ide::messages::unhandled_method(&method);
             self.responder.send(Response {
                 id,
                 response_result: Err(error(ErrorCode::MethodNotFound, &message)),

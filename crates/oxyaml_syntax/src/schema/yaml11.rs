@@ -10,7 +10,8 @@
     clippy::float_cmp
 )]
 
-use crate::js::{JsString, number_to_string};
+use crate::errors;
+use crate::js::JsString;
 use crate::nodes::{Node, NodeKind, NodeRange, Pair, PairSeq, Scalar, ScalarValue};
 
 /// `Buffer.from(src, 'base64')` as Node decodes it: URL-safe and standard alphabets, anything else skipped,
@@ -256,7 +257,7 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                 pairs.push(match kind {
                     NodeKind::Map(m) => {
                         if m.items.len() > 1 {
-                            on_error("Each pair must have its own sequence indicator");
+                            on_error(errors::PAIRS_OWN_INDICATOR);
                         }
                         let mut pair = m.items.into_iter().next().unwrap_or_else(|| Pair {
                             key: Node::new(
@@ -305,7 +306,7 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
             node.kind = NodeKind::PairSeq(PairSeq { items: pairs, flow });
         }
         NodeKind::PairSeq(_) => {}
-        _ => on_error("Expected a sequence for this tag"),
+        _ => on_error(errors::EXPECTED_SEQ_FOR_TAG),
     }
 }
 
@@ -324,29 +325,14 @@ pub(crate) fn resolve_omap(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                     (a, b) => a.js_strict_eq(b),
                 });
                 if dup {
-                    on_error(&format!(
-                        "Ordered maps must not include duplicate keys: {}",
-                        display(&sc.value)
+                    on_error(&errors::omap_duplicate_key(
+                        &sc.value.js_value().to_js_string(),
                     ));
                 } else {
                     seen.push(&sc.value);
                 }
             }
         }
-    }
-}
-
-/// `String(value)` for the values that can be a key.
-fn display(v: &ScalarValue) -> String {
-    match v {
-        ScalarValue::Null => "null".to_owned(),
-        ScalarValue::Undefined => "undefined".to_owned(),
-        ScalarValue::Bool(b) => b.to_string(),
-        ScalarValue::Number(n) => number_to_string(*n),
-        ScalarValue::String(s) => s.clone(),
-        ScalarValue::LoneSurrogateString(u) => String::from_utf16_lossy(u),
-        // not reproduced: a Buffer prints its bytes as UTF-8, a Date prints in the local time zone, a Symbol throws
-        ScalarValue::Binary(_) | ScalarValue::Timestamp(_) | ScalarValue::MergeKey => String::new(),
     }
 }
 
@@ -364,10 +350,10 @@ pub(crate) fn resolve_set(node: &Node, on_error: &mut dyn FnMut(&str)) {
             }
         });
         if !all_null {
-            on_error("Set items must all have null values");
+            on_error(errors::SET_NULL_VALUES);
         }
     } else {
-        on_error("Expected a mapping for this tag");
+        on_error(errors::EXPECTED_MAP_FOR_TAG);
     }
 }
 

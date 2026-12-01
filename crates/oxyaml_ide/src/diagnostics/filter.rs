@@ -54,7 +54,7 @@ pub(super) fn filter_suppressed(
     diagnostics: Vec<Diagnostic>,
     positions: &Positions<'_>,
 ) -> Vec<Diagnostic> {
-    filter_by_line(diagnostics, |line| positions.line_content(line))
+    filter_by_line(diagnostics, |line| positions.text().line_content(line))
 }
 
 fn filter_by_line<'a>(

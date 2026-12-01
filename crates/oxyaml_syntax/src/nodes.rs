@@ -4,7 +4,7 @@
 //! A `Node` holds what upstream's `NodeBase` and `Collection` carry: `range`, `tag`, `anchor`, comments and
 //! `spaceBefore`. Offsets are UTF-8 byte offsets.
 
-use crate::js::JsString;
+use crate::js::{JsString, JsValue};
 use crate::schema::CustomReturnType;
 use text_size::{TextRange, TextSize};
 
@@ -63,6 +63,21 @@ pub enum ScalarValue {
 }
 
 impl ScalarValue {
+    /// The value as JS prints it: a value that cannot be a key (a buffer, a date, a symbol) is the empty string.
+    #[must_use]
+    pub fn js_value(&self) -> JsValue {
+        match self {
+            Self::Null => JsValue::Null,
+            Self::Undefined => JsValue::Undefined,
+            Self::Bool(b) => JsValue::Bool(*b),
+            Self::Number(n) => JsValue::Number(*n),
+            Self::String(s) => JsValue::String(s.clone()),
+            Self::LoneSurrogateString(u) => JsValue::String(String::from_utf16_lossy(u)),
+            // not reproduced: a Buffer prints its bytes as UTF-8, a Date prints in the local time zone, a Symbol throws
+            Self::Binary(_) | Self::Timestamp(_) | Self::MergeKey => JsValue::String(String::new()),
+        }
+    }
+
     /// JS `a === b` (`NaN !== NaN`, `0 === -0`).
     #[allow(clippy::float_cmp)] // exact comparison is the point: JS strict equality
     #[must_use]

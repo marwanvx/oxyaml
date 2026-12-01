@@ -48,6 +48,10 @@ This graph is the target. A crate declares a dependency on another only once its
 | document identity | `Url` (`url::Url`, which is `gen_lsp_types::Uri` through its `url` feature) | everywhere |
 | one YAML document in a file | `YamlDocument` | oxyaml_syntax |
 | tree node | `Node` = Mapping / Sequence / Scalar / Alias, with range, tag, anchor | oxyaml_syntax |
+| document as the features read it (text, `LineIndex`, `ColumnUnit`) | `Document` | oxyaml_ide::doc_text |
+| span of a document in the negotiated encoding | `Range` (`LineCol` start/end) | oxyaml_ide::doc_text |
+| JS primitive (`String(v)`, truthiness) of a key or scalar | `JsValue` | oxyaml_syntax |
+| texts yls adds itself (not composer errors) | functions and constants of `messages` | oxyaml_ide::messages (composer texts: oxyaml_syntax `errors.rs`) |
 | path inside a document | `KeyPath` (also renders as JSON Pointer) | oxyaml_syntax |
 | scalar value as JSON | `ScalarValue` (null/bool/int/float/string per YAML 1.1 or 1.2 core schema) | oxyaml_syntax |
 | schema identity | `SchemaId` (normalized URL) | oxyaml_schema |

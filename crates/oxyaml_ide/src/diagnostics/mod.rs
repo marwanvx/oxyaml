@@ -8,30 +8,23 @@
 mod anchors;
 mod filter;
 mod merge;
-mod messages;
 mod positions;
 
 use std::borrow::Cow;
 use std::collections::HashSet;
 
 use oxyaml_syntax::{
-    ColumnUnit, ErrorCode, LineCol, LineIndex, ParseOptions, ParsedFile, YamlError, is_js_space,
-    parse_with,
+    ErrorCode, LineCol, ParseOptions, ParsedFile, YamlError, is_js_space, parse_with,
 };
 
+pub use crate::doc_text::{Document, Range};
 use positions::Positions;
 
 /// `YAML_SOURCE` (`baseValidator.js`).
 pub const SOURCE: &str = "YAML";
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct Range {
-    pub start: LineCol,
-    pub end: LineCol,
-}
-
 /// `DiagnosticSeverity`; the numbers are the LSP's.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Severity {
     Error = 1,
     Warning = 2,
@@ -40,7 +33,7 @@ pub enum Severity {
 }
 
 /// `DiagnosticTag`.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Tag {
     Unnecessary = 1,
 }
@@ -55,14 +48,6 @@ pub struct Diagnostic {
     pub code: u32,
     pub source: &'static str,
     pub tags: Vec<Tag>,
-}
-
-/// One open document as the diagnostics see it.
-#[derive(Clone, Copy, Debug)]
-pub struct Document<'a> {
-    pub text: &'a str,
-    pub line_index: &'a LineIndex,
-    pub unit: ColumnUnit,
 }
 
 /// What the language server publishes for a document: `doValidation` and then the handler's tail.
@@ -82,7 +67,8 @@ pub fn diagnostics(
     remove_duplicates(diagnostics)
 }
 
-/// `YAMLValidation.doValidation` with `validationEnabled` true and no schema. `file` is `document.text` parsed with `options` (the caller caches it); a whitespace-only text is parsed here instead.
+/// `YAMLValidation.doValidation` with `validationEnabled` true and no schema. `file` is `document.text` parsed with
+/// `options` (the caller caches it); a whitespace-only text is parsed here instead.
 #[must_use]
 pub fn do_validation(
     document: Document<'_>,
@@ -151,7 +137,7 @@ fn composer_diagnostic(error: &YamlError, positions: &Positions<'_>) -> Diagnost
             start,
             end: LineCol {
                 line: start.line,
-                col: positions.line_length(start.line),
+                col: positions.text().line_length(start.line),
             },
         },
         message: error.message.clone(),
@@ -163,11 +149,11 @@ fn composer_diagnostic(error: &YamlError, positions: &Positions<'_>) -> Diagnost
 }
 
 /// `removeDuplicatesObj`: drops a diagnostic equal to an earlier one (yls compares their JSON).
-fn remove_duplicates(diagnostics: Vec<Diagnostic>) -> Vec<Diagnostic> {
+fn remove_duplicates(mut diagnostics: Vec<Diagnostic>) -> Vec<Diagnostic> {
     let mut seen = HashSet::new();
-    diagnostics
-        .into_iter()
-        .filter(|d| {
+    let mut keep = diagnostics
+        .iter()
+        .map(|d| {
             seen.insert((
                 (
                     d.range.start.line,
@@ -175,18 +161,22 @@ fn remove_duplicates(diagnostics: Vec<Diagnostic>) -> Vec<Diagnostic> {
                     d.range.end.line,
                     d.range.end.col,
                 ),
-                d.message.clone(),
-                d.severity as u8,
+                d.message.as_str(),
+                d.severity,
                 d.code,
-                d.tags.iter().map(|t| *t as u8).collect::<Vec<_>>(),
+                d.tags.as_slice(),
             ))
         })
-        .collect()
+        .collect::<Vec<_>>()
+        .into_iter();
+    diagnostics.retain(|_| keep.next().unwrap_or(true));
+    diagnostics
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use oxyaml_syntax::{ColumnUnit, LineIndex};
 
     fn run(text: &str) -> Vec<Diagnostic> {
         let index = LineIndex::new(text);

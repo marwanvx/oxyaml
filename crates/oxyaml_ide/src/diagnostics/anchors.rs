@@ -9,7 +9,8 @@ use std::collections::HashMap;
 use oxyaml_syntax::{Anchor, Node, NodeKind, Pair, YamlDocument};
 
 use super::positions::Positions;
-use super::{Diagnostic, Range, SOURCE, Severity, Tag, messages};
+use super::{Diagnostic, Range, SOURCE, Severity, Tag};
+use crate::messages;
 
 /// The JS exception yls's validator throws; `doValidation`'s catch swallows it.
 pub(super) struct Thrown;
@@ -88,7 +89,7 @@ pub(super) fn validate(
             positions,
             node.range.start.into(),
             node.range.value_end.into(),
-            messages::unresolved_alias(&format!("*{}", alias.source)),
+            messages::unresolved_alias(&alias.source),
         ));
     }
     Ok(result)

@@ -68,7 +68,7 @@ fn to_fixed_offset_length(
 /// `collectFlowMapRange(node)`: the range of a flow map that has none, from its pairs. Upstream starts at
 /// `MAX_SAFE_INTEGER` and 0, so a map without pairs gets a huge negative length; here both saturate to the
 /// extremes of the offset type. The composer always sets a range, so only a hand-built node reaches this.
-#[cfg_attr(not(test), allow(dead_code))]
+#[cfg(test)]
 pub(crate) fn collect_flow_map_range(pairs: &[Pair]) -> (usize, usize) {
     let mut start = usize::MAX;
     let mut end = 0;

@@ -1,12 +1,13 @@
 //! `textDocument/documentSymbol`: port of `services/documentSymbols.js` (hierarchical and flat), both breadth first and
 //! limited per document root.
 
-use oxyaml_syntax::{
-    Ast, AstId, AstKind, NodeKind, ParsedFile, Source, YamlDocument, js_trim, number_to_string,
-};
+use std::borrow::Cow;
+use std::sync::Arc;
 
-use crate::diagnostics::{Document, Range};
-use crate::doc_text::Text;
+pub use oxyaml_syntax::JsValue;
+use oxyaml_syntax::{Ast, AstId, AstKind, NodeKind, ParsedFile, Source, YamlDocument, js_trim};
+
+use crate::doc_text::{Document, Range, Text};
 
 /// The LSP `SymbolKind`s yls uses.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -19,45 +20,14 @@ pub enum SymbolKind {
     Array = 18,
 }
 
-/// A JavaScript value as far as `containerName` can be one: yls concatenates `property.keyNode.value`, whatever its type is.
-#[derive(Clone, PartialEq, Debug)]
-pub enum JsValue {
-    Undefined,
-    Null,
-    Bool(bool),
-    Number(f64),
-    String(String),
-}
-
-impl JsValue {
-    fn truthy(&self) -> bool {
-        match self {
-            Self::Undefined | Self::Null => false,
-            Self::Bool(b) => *b,
-            Self::Number(n) => *n != 0.0 && !n.is_nan(),
-            Self::String(s) => !s.is_empty(),
-        }
-    }
-
-    /// JS `String(value)`.
-    fn to_js_string(&self) -> String {
-        match self {
-            Self::Undefined => "undefined".to_owned(),
-            Self::Null => "null".to_owned(),
-            Self::Bool(b) => b.to_string(),
-            Self::Number(n) => number_to_string(*n),
-            Self::String(s) => s.clone(),
-        }
-    }
-}
-
 /// `SymbolInformation` (flat).
 #[derive(Clone, PartialEq, Debug)]
 pub struct FlatSymbol {
     pub name: String,
     pub kind: SymbolKind,
     pub range: Range,
-    pub container_name: JsValue,
+    /// Shared by the symbols of one container (yls concatenates the same string for every child).
+    pub container_name: Arc<JsValue>,
 }
 
 /// `DocumentSymbol` (hierarchical).
@@ -163,80 +133,71 @@ impl<'a> Labels<'a> {
     }
 
     fn range(&self, id: AstId) -> Range {
-        let node = self.ast.node(id);
-        self.text.range(
-            u32::from(node.offset) as usize,
-            u32::from(node.length) as usize,
-        )
+        self.text.range_of(self.ast.node(id).range())
     }
 
     /// `property.keyNode.value`.
     fn key_value(&self, key: Option<AstId>) -> JsValue {
-        match key.map(|k| &self.ast.node(k).kind) {
-            Some(AstKind::String(s)) => JsValue::String(s.to_lossy().into_owned()),
-            Some(AstKind::Number { value, .. }) => JsValue::Number(*value),
-            Some(AstKind::Boolean { value, .. }) => JsValue::Bool(*value),
-            Some(AstKind::Null) => JsValue::Null,
-            _ => JsValue::Undefined,
-        }
+        key.and_then(|k| self.ast.node(k).kind.js_value())
+            .unwrap_or(JsValue::Undefined)
     }
 
     /// `getKeyLabel`.
     fn key_label(&self, key: Option<AstId>) -> String {
-        let name = key.map_or_else(String::new, |key| self.key_source(key));
-        let name = name.replace('\n', "↵");
+        let name = key.map_or(Cow::Borrowed(""), |key| self.key_source(key));
+        let name = if name.contains('\n') {
+            Cow::Owned(name.replace('\n', "↵"))
+        } else {
+            name
+        };
         if js_trim(&name).is_empty() {
             format!("\"{name}\"")
         } else {
-            name
+            name.into_owned()
         }
     }
 
     /// `keyNode.internalNode` as a name: `{}` for a mapping, `[]` for a sequence, else its `source`.
-    fn key_source(&self, key: AstId) -> String {
+    fn key_source(&self, key: AstId) -> Cow<'_, str> {
         let node = self.ast.node(key);
         if let Some(Source::Node(composed)) = self.sources.get(node.source.index()) {
             match &composed.kind {
-                NodeKind::Map(_) => return "{}".to_owned(),
-                NodeKind::Seq(_) | NodeKind::PairSeq(_) => return "[]".to_owned(),
-                NodeKind::Alias(alias) => return alias.source.clone(),
+                NodeKind::Map(_) => return Cow::Borrowed("{}"),
+                NodeKind::Seq(_) | NodeKind::PairSeq(_) => return Cow::Borrowed("[]"),
+                NodeKind::Alias(alias) => return Cow::Borrowed(&alias.source),
                 NodeKind::Scalar(scalar) => {
                     if let Some(source) = &scalar.source {
-                        return source.to_lossy().into_owned();
+                        return source.to_lossy();
                     }
                 }
             }
         }
         match &node.kind {
-            AstKind::String(s) => s.to_lossy().into_owned(),
-            AstKind::Boolean { source, .. } => source.to_lossy().into_owned(),
-            AstKind::Object { .. } => "{}".to_owned(),
-            AstKind::Array { .. } => "[]".to_owned(),
+            AstKind::String(s) => s.to_lossy(),
+            AstKind::Boolean { source, .. } => source.to_lossy(),
+            AstKind::Object { .. } => Cow::Borrowed("{}"),
+            AstKind::Array { .. } => Cow::Borrowed("[]"),
             // The scalar's source text of a number or null.
             AstKind::Number { .. } | AstKind::Null | AstKind::Property { .. } => {
-                let (from, len) = (
-                    u32::from(node.offset) as usize,
-                    u32::from(node.length) as usize,
-                );
-                self.text
-                    .text()
-                    .get(from..from.saturating_add(len))
-                    .unwrap_or("")
-                    .to_owned()
+                let range = node.range();
+                Cow::Borrowed(
+                    self.text
+                        .text()
+                        .get(usize::from(range.start())..usize::from(range.end()))
+                        .unwrap_or(""),
+                )
             }
         }
     }
 
     /// `getDetail`.
     fn detail(&self, id: AstId) -> Option<String> {
-        match &self.ast.node(id).kind {
-            AstKind::Boolean { value, .. } => Some(value.to_string()),
-            AstKind::Number { value, .. } => Some(number_to_string(*value)),
-            AstKind::Null => Some("null".to_owned()),
-            AstKind::String(s) => Some(s.to_lossy().into_owned()),
+        let kind = &self.ast.node(id).kind;
+        match kind {
             AstKind::Array { items } => items.is_empty().then(|| "[]".to_owned()),
             AstKind::Object { properties } => properties.is_empty().then(|| "{}".to_owned()),
             AstKind::Property { .. } => None,
+            _ => kind.js_value().map(|v| v.to_js_string()),
         }
     }
 }
@@ -253,7 +214,8 @@ fn flat_root(
     cancelled: &dyn Fn() -> bool,
 ) -> Option<Symbols<FlatSymbol>> {
     let mut limit = effective_limit(limit);
-    let mut to_visit: Vec<(AstId, JsValue)> = vec![(root, JsValue::String(String::new()))];
+    let empty = Arc::new(JsValue::String(String::new()));
+    let mut to_visit: Vec<(AstId, Arc<JsValue>)> = vec![(root, Arc::clone(&empty))];
     let mut next = 0;
     let mut out = Symbols {
         symbols: Vec::new(),
@@ -263,12 +225,12 @@ fn flat_root(
         if next.is_multiple_of(POLL) && cancelled() {
             return None;
         }
-        let (node, container) = std::mem::replace(&mut to_visit[next], (root, JsValue::Undefined));
+        let (node, container) = std::mem::replace(&mut to_visit[next], (root, Arc::clone(&empty)));
         next += 1;
         match &labels.ast.node(node).kind {
             AstKind::Array { items } => {
                 for item in items {
-                    to_visit.push((*item, container.clone()));
+                    to_visit.push((*item, Arc::clone(&container)));
                 }
             }
             AstKind::Object { properties } => {
@@ -280,7 +242,7 @@ fn flat_root(
                     if limit > 0 {
                         limit -= 1;
                         let key_value = labels.key_value(*key);
-                        let child_container = if container.truthy() {
+                        let child_container = Arc::new(if container.truthy() {
                             JsValue::String(format!(
                                 "{}.{}",
                                 container.to_js_string(),
@@ -288,12 +250,12 @@ fn flat_root(
                             ))
                         } else {
                             key_value
-                        };
+                        });
                         out.symbols.push(FlatSymbol {
                             name: labels.key_label(*key),
                             kind: labels.kind(value),
                             range: labels.range(*property),
-                            container_name: container.clone(),
+                            container_name: Arc::clone(&container),
                         });
                         to_visit.push((value, child_container));
                     } else {

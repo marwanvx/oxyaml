@@ -117,6 +117,27 @@ impl LineIndex {
     }
 }
 
+impl LineIndex {
+    /// `offsetAt(positionAt(at))` in bytes: `at` clamped to the text, snapped to a character start and moved in front
+    /// of the line break it is inside or behind.
+    #[must_use]
+    pub fn snap(&self, text: &str, at: TextSize) -> TextSize {
+        let mut at = usize::from(at).min(text.len());
+        while !text.is_char_boundary(at) {
+            at -= 1;
+        }
+        let line = self
+            .line_starts
+            .partition_point(|&start| usize::from(start) <= at)
+            - 1;
+        offset(before_line_break(
+            text,
+            at,
+            usize::from(self.line_starts[line]),
+        ))
+    }
+}
+
 /// `ensureBeforeEOL`: moves an offset in front of the line break bytes just before it.
 fn before_line_break(text: &str, mut at: usize, line_start: usize) -> usize {
     let bytes = text.as_bytes();
@@ -196,5 +217,17 @@ mod tests {
             LineCol { line: 0, col: 1 },
             "between CR and LF"
         );
+    }
+
+    #[test]
+    fn snap_equals_the_utf8_round_trip() {
+        for text in ["é\r\n😀x", "a\rb\r\n\nc", "", "\n", "x😀\r"] {
+            let index = LineIndex::new(text);
+            for at in 0..=text.len() + 2 {
+                let at = TextSize::new(u32::try_from(at).unwrap());
+                let round_trip = index.offset(text, index.line_col(text, at, U8), U8);
+                assert_eq!(index.snap(text, at), round_trip, "{text:?} at {at:?}");
+            }
+        }
     }
 }

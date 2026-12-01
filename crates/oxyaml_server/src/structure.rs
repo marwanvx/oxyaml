@@ -4,22 +4,24 @@
 
 use std::sync::Arc;
 
-use gen_lsp_types::Uri;
+use gen_lsp_types::{LspRequestMethod, Uri};
 use lsp_server::ErrorCode;
-use oxyaml_ide::diagnostics::{Document as IdeDocument, Range};
-use oxyaml_ide::folding::{self, FoldingRange};
+use oxyaml_ide::doc_text::Range;
+use oxyaml_ide::folding;
+use oxyaml_ide::messages;
 use oxyaml_ide::selection_ranges;
 use oxyaml_ide::symbols::{self, FlatSymbol, HierarchicalSymbol, JsValue};
-use oxyaml_syntax::{LineCol, ParseOptions, ParsedFile, Version};
+use oxyaml_syntax::{LineCol, ParseOptions, ParsedFile};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
 use crate::cancel::CancelToken;
 use crate::documents::Document;
+use crate::ide_bridge::{ide_document, range_json, version};
+use crate::limit_warnings::LimitedFeature;
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
 use crate::session::Snapshot;
-use oxyaml_settings::YamlVersion;
 
 /// What yls's handlers answer for a document that is not open.
 const NOT_OPEN: Value = Value::Null;
@@ -58,31 +60,11 @@ fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
 fn parsed(snapshot: &Snapshot, document: &Document) -> Arc<ParsedFile> {
     let settings = &snapshot.settings;
     let options = if settings.custom_tags.is_empty() {
-        let version = match settings.yaml_version {
-            YamlVersion::V1_1 => Version::V1_1,
-            YamlVersion::V1_2 => Version::V1_2,
-        };
-        ParseOptions::from_settings::<String>(version, &[])
+        ParseOptions::from_settings::<String>(version(settings.yaml_version), &[])
     } else {
         ParseOptions::default()
     };
     document.parsed(&options)
-}
-
-fn ide_document<'a>(snapshot: &Snapshot, document: &'a Document) -> IdeDocument<'a> {
-    IdeDocument {
-        text: document.text(),
-        line_index: document.line_index(),
-        unit: snapshot.position_encoding.column_unit(),
-    }
-}
-
-fn position(at: LineCol) -> Value {
-    json!({"line": at.line, "character": at.col})
-}
-
-fn range(range: Range) -> Value {
-    json!({"start": position(range.start), "end": position(range.end)})
 }
 
 fn cancelled_error() -> lsp_server::ResponseError {
@@ -101,7 +83,7 @@ pub(crate) fn document_symbol(
     };
     let limit = snapshot.settings.max_items_computed;
     let file = parsed(snapshot, document);
-    let ide = ide_document(snapshot, document);
+    let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let cancelled = || token.is_cancelled();
     if snapshot.hierarchical_document_symbols {
         let found = symbols::hierarchical_symbols(&file, ide, limit, &cancelled);
@@ -115,7 +97,7 @@ pub(crate) fn document_symbol(
         if found.limit_exceeded {
             snapshot
                 .limit_warnings
-                .exceeded(&uri, limit, "document symbols");
+                .exceeded(&uri, limit, LimitedFeature::DocumentSymbols);
         }
         Ok(Value::Array(
             found.symbols.iter().map(hierarchical).collect(),
@@ -132,7 +114,7 @@ pub(crate) fn document_symbol(
         if found.limit_exceeded {
             snapshot
                 .limit_warnings
-                .exceeded(&uri, limit, "document symbols");
+                .exceeded(&uri, limit, LimitedFeature::DocumentSymbols);
         }
         let uri = Value::String(uri.as_str().to_owned());
         Ok(Value::Array(
@@ -145,8 +127,11 @@ fn hierarchical(symbol: &HierarchicalSymbol) -> Value {
     let mut object = Map::new();
     object.insert("name".to_owned(), json!(symbol.name));
     object.insert("kind".to_owned(), json!(symbol.kind as u8));
-    object.insert("range".to_owned(), range(symbol.range));
-    object.insert("selectionRange".to_owned(), range(symbol.selection_range));
+    object.insert("range".to_owned(), range_json(symbol.range));
+    object.insert(
+        "selectionRange".to_owned(),
+        range_json(symbol.selection_range),
+    );
     object.insert(
         "children".to_owned(),
         Value::Array(symbol.children.iter().map(hierarchical).collect()),
@@ -163,7 +148,7 @@ fn flat(symbol: &FlatSymbol, uri: &Value) -> Value {
     object.insert("kind".to_owned(), json!(symbol.kind as u8));
     object.insert(
         "location".to_owned(),
-        json!({"uri": uri, "range": range(symbol.range)}),
+        json!({"uri": uri, "range": range_json(symbol.range)}),
     );
     if let Some(container) = js_value(&symbol.container_name) {
         object.insert("containerName".to_owned(), container);
@@ -203,14 +188,14 @@ pub(crate) fn folding_range(
     // `maxItemsComputed || capabilities.rangeLimit`: the setting is never 0, so the client's limit never applies.
     let limit = snapshot.settings.max_items_computed;
     let file = parsed(snapshot, document);
-    let ide = ide_document(snapshot, document);
+    let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let found = folding::folding_ranges(&file, ide, limit, &|| token.is_cancelled());
     match found {
         Err(failure) => Err(error(
             ErrorCode::InternalError,
-            &format!(
-                "Request textDocument/foldingRange failed with message: {}",
-                failure.message()
+            &messages::request_failed(
+                LspRequestMethod::TextDocumentFoldingRange.as_str(),
+                failure.message(),
             ),
         )),
         Ok(None) => Err(cancelled_error()),
@@ -218,19 +203,19 @@ pub(crate) fn folding_range(
             if exceeded {
                 snapshot
                     .limit_warnings
-                    .exceeded(&uri, limit, "folding ranges");
+                    .exceeded(&uri, limit, LimitedFeature::FoldingRanges);
             }
             Ok(Value::Array(ranges.iter().map(folding_json).collect()))
         }
     }
 }
 
-fn folding_json(range: &FoldingRange) -> Value {
+fn folding_json(range: &Range) -> Value {
     json!({
-        "startLine": range.start_line,
-        "endLine": range.end_line,
-        "startCharacter": range.start_character,
-        "endCharacter": range.end_character,
+        "startLine": range.start.line,
+        "endLine": range.end.line,
+        "startCharacter": range.start.col,
+        "endCharacter": range.end.col,
     })
 }
 
@@ -252,7 +237,7 @@ pub(crate) fn selection_range(
         })
         .collect();
     let file = parsed(snapshot, document);
-    let ide = ide_document(snapshot, document);
+    let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let Some(chains) =
         selection_ranges::selection_ranges(&file, ide, &positions, &|| token.is_cancelled())
     else {
@@ -266,7 +251,7 @@ fn chain(ranges: &Vec<Range>) -> Value {
     let mut current: Option<Value> = None;
     for outer_first in ranges {
         let mut object = Map::new();
-        object.insert("range".to_owned(), range(*outer_first));
+        object.insert("range".to_owned(), range_json(*outer_first));
         if let Some(parent) = current.take() {
             object.insert("parent".to_owned(), parent);
         }

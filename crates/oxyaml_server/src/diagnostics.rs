@@ -8,16 +8,17 @@ use std::sync::Arc;
 
 use crossbeam_channel::Sender;
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
-use lsp_server::{ErrorCode, Message, Notification};
+use lsp_server::{ErrorCode, Message};
 use oxyaml_ide::diagnostics::{self, Diagnostic};
-use oxyaml_settings::{Settings, YamlVersion};
-use oxyaml_syntax::{ColumnUnit, ParseOptions, Version};
+use oxyaml_settings::Settings;
+use oxyaml_syntax::{ColumnUnit, ParseOptions};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::cancel::CancelToken;
 use crate::documents::Document;
-use crate::outgoing::Purpose;
+use crate::ide_bridge::{ide_document, range_json, version};
+use crate::outgoing::{Purpose, notify};
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
 use crate::session::{Session, Snapshot};
@@ -96,17 +97,10 @@ fn compute(document: &Document, settings: &Settings, unit: ColumnUnit) -> Vec<Va
     if !settings.validation_enabled() {
         return Vec::new();
     }
-    let version = match settings.yaml_version {
-        YamlVersion::V1_1 => Version::V1_1,
-        YamlVersion::V1_2 => Version::V1_2,
-    };
-    let options = ParseOptions::from_settings(version, &settings.custom_tags);
+    let options =
+        ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
     let diagnostics = diagnostics::diagnostics(
-        diagnostics::Document {
-            text: document.text(),
-            line_index: document.line_index(),
-            unit,
-        },
+        ide_document(document, unit),
         &options,
         &document.parsed(&options),
     );
@@ -114,9 +108,8 @@ fn compute(document: &Document, settings: &Settings, unit: ColumnUnit) -> Vec<Va
 }
 
 fn to_json(diagnostic: &Diagnostic) -> Value {
-    let position = |at: oxyaml_syntax::LineCol| json!({"line": at.line, "character": at.col});
     let mut value = json!({
-        "range": {"start": position(diagnostic.range.start), "end": position(diagnostic.range.end)},
+        "range": range_json(diagnostic.range),
         "message": diagnostic.message,
         "severity": diagnostic.severity as u8,
         "code": diagnostic.code,
@@ -130,12 +123,10 @@ fn to_json(diagnostic: &Diagnostic) -> Value {
 
 /// `connection.sendDiagnostics({ uri, diagnostics })`: no `version`, as yls.
 fn publish(sender: &Sender<Message>, uri: &Uri, diagnostics: &[Value]) {
-    let notification = Notification::new(
-        LspNotificationMethod::TextDocumentPublishDiagnostics
-            .as_str()
-            .to_owned(),
+    // A closed channel means the client is gone; the main loop notices on its next read.
+    notify(
+        sender,
+        LspNotificationMethod::TextDocumentPublishDiagnostics.as_str(),
         json!({"uri": uri, "diagnostics": diagnostics}),
     );
-    // A closed channel means the client is gone; the main loop notices on its next read.
-    let _ = sender.send(notification.into());
 }

@@ -175,6 +175,41 @@ pub fn advance_units(text: &str, at: usize, units: usize) -> usize {
     pos + left
 }
 
+/// A JavaScript primitive as far as the features can see one: a scalar value, a key, a `containerName`.
+#[derive(Clone, PartialEq, Debug)]
+pub enum JsValue {
+    Undefined,
+    Null,
+    Bool(bool),
+    Number(f64),
+    String(String),
+}
+
+impl JsValue {
+    /// JS truthiness.
+    #[must_use]
+    pub fn truthy(&self) -> bool {
+        match self {
+            Self::Undefined | Self::Null => false,
+            Self::Bool(b) => *b,
+            Self::Number(n) => *n != 0.0 && !n.is_nan(),
+            Self::String(s) => !s.is_empty(),
+        }
+    }
+
+    /// JS `String(value)`.
+    #[must_use]
+    pub fn to_js_string(&self) -> String {
+        match self {
+            Self::Undefined => "undefined".to_owned(),
+            Self::Null => "null".to_owned(),
+            Self::Bool(b) => b.to_string(),
+            Self::Number(n) => number_to_string(*n),
+            Self::String(s) => s.clone(),
+        }
+    }
+}
+
 /// JS `Number::toString` (radix 10): shortest round-trip digits, exponent form from 1e21 and below 1e-6.
 #[must_use]
 pub fn number_to_string(v: f64) -> String {

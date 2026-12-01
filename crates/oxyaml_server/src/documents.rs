@@ -54,13 +54,6 @@ impl Document {
         })
     }
 
-    #[cfg_attr(
-        not(feature = "test-requests"),
-        allow(
-            dead_code,
-            reason = "read by the features of M1; the test requests read it now"
-        )
-    )]
     pub(crate) fn text(&self) -> &str {
         &self.text
     }

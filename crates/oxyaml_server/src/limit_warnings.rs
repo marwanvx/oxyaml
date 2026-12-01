@@ -13,16 +13,35 @@ use std::time::{Duration, Instant};
 
 use crossbeam_channel::Sender;
 use gen_lsp_types::Uri;
-use lsp_server::{Message, Notification};
+use lsp_server::Message;
+use oxyaml_ide::messages;
 use serde_json::Value;
+
+use crate::outgoing::notify;
 
 const DELAY: Duration = Duration::from_millis(2000);
 const METHOD: &str = "yaml/resultLimitReached";
 
+/// A feature whose result list was cut at `maxItemsComputed`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum LimitedFeature {
+    DocumentSymbols,
+    FoldingRanges,
+}
+
+impl LimitedFeature {
+    const fn label(self) -> &'static str {
+        match self {
+            Self::DocumentSymbols => messages::DOCUMENT_SYMBOLS,
+            Self::FoldingRanges => messages::FOLDING_RANGES,
+        }
+    }
+}
+
 #[derive(Debug)]
 struct Pending {
     id: u64,
-    features: Vec<&'static str>,
+    features: Vec<LimitedFeature>,
     deadline: Instant,
     limit: u32,
     fired: bool,
@@ -54,7 +73,7 @@ impl LimitWarnings {
     }
 
     /// `onResultLimitExceeded(uri, limit, feature)()`.
-    pub(crate) fn exceeded(&self, uri: &Uri, limit: u32, feature: &'static str) {
+    pub(crate) fn exceeded(&self, uri: &Uri, limit: u32, feature: LimitedFeature) {
         let mut state = self.state();
         let now = Instant::now();
         if let Some(pending) = state.by_uri.get_mut(uri) {
@@ -109,19 +128,15 @@ impl LimitWarnings {
                 let now = Instant::now();
                 if now >= pending.deadline {
                     pending.fired = true;
-                    let message = format!(
-                        "{}: For performance reasons, {} have been limited to {} items.",
-                        basename(uri),
-                        pending.features.join(" and "),
-                        pending.limit
-                    );
+                    let labels: Vec<&str> = pending.features.iter().map(|f| f.label()).collect();
+                    let message =
+                        messages::result_limit_reached(&basename(uri), &labels, pending.limit);
                     drop(state);
-                    let notification = Notification::new(
-                        METHOD.to_owned(),
+                    notify(
+                        &self.sender,
+                        METHOD,
                         Value::Array(vec![Value::String(message)]),
                     );
-                    // A closed channel means the client is gone.
-                    let _ = self.sender.send(notification.into());
                     return;
                 }
                 pending.deadline - now

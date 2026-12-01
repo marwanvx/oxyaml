@@ -267,5 +267,24 @@ pub(crate) fn anchor_invalid(anchor: &str) -> String {
     )
 }
 
+// ---- schema/yaml11/pairs.js, omap.js, set.js
+pub(crate) const PAIRS_OWN_INDICATOR: &str = "Each pair must have its own sequence indicator";
+pub(crate) const EXPECTED_SEQ_FOR_TAG: &str = "Expected a sequence for this tag";
+pub(crate) const EXPECTED_MAP_FOR_TAG: &str = "Expected a mapping for this tag";
+pub(crate) const SET_NULL_VALUES: &str = "Set items must all have null values";
+pub(crate) fn omap_duplicate_key(key: &str) -> String {
+    format!("Ordered maps must not include duplicate keys: {key}")
+}
+
+// ---- parser.js (CST error tokens)
+pub(crate) fn not_a_yaml_token(source: &str) -> String {
+    format!("Not a YAML token: {source}")
+}
+pub(crate) const POP_EMPTY_STACK: &str = "Tried to pop an empty stack";
+pub(crate) fn unexpected_token_in(ty: &str, place: &str) -> String {
+    format!("Unexpected {ty} token in YAML {place}")
+}
+pub(crate) const SEQ_IND_SAME_LINE_AS_KEY: &str = "Unexpected block-seq-ind on same line with key";
+
 // ---- yaml-language-server custom-tag-provider.js (IncludeTag)
 pub(crate) const INCLUDE_WITHOUT_VALUE: &str = "!include without value";

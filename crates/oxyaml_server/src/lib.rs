@@ -10,6 +10,7 @@ mod diagnostics;
 mod document_sync;
 mod documents;
 mod error;
+mod ide_bridge;
 mod lifecycle;
 mod limit_warnings;
 mod logging;

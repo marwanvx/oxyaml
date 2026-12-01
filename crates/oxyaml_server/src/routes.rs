@@ -23,17 +23,16 @@ pub(crate) type LocalNotification = fn(&mut Session, &Value);
 
 #[cfg_attr(
     not(feature = "test-requests"),
-    allow(dead_code, reason = "the first request handlers arrive with M1")
+    allow(
+        dead_code,
+        reason = "no local request handler yet; the test requests have one"
+    )
 )]
 pub(crate) enum RequestRoute {
     Local(LocalRequest),
     Background(BackgroundRequest),
 }
 
-#[cfg_attr(
-    not(feature = "test-requests"),
-    allow(unused_variables, reason = "the first request handlers arrive with M1")
-)]
 pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute> {
     if method == LspRequestMethod::TextDocumentDiagnostic {
         return Some(RequestRoute::Background(diagnostics::pull));

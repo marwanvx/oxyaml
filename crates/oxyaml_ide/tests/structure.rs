@@ -5,7 +5,7 @@
 use std::fmt::Write;
 use std::path::Path;
 
-use oxyaml_ide::diagnostics::{Document, Range};
+use oxyaml_ide::doc_text::{Document, Range};
 use oxyaml_ide::folding::folding_ranges;
 use oxyaml_ide::selection_ranges::selection_ranges;
 use oxyaml_ide::symbols::{HierarchicalSymbol, flat_symbols, hierarchical_symbols};
@@ -169,7 +169,7 @@ fn folding_snapshot() {
                     let _ = writeln!(
                         out,
                         "{}:{}-{}:{}",
-                        r.start_line, r.start_character, r.end_line, r.end_character
+                        r.start.line, r.start.col, r.end.line, r.end.col
                     );
                 }
             }

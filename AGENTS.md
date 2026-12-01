@@ -97,3 +97,6 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 - 2026-12-01: the CST build is instruction-bound (~190 Ir per input byte, about 1 IPC); moving it into an arena cut the whole
   parse 18% but left the CST time unchanged, and jemalloc was slower than glibc. Before a layout change, divide callgrind Ir by
   wall time: about 1 IPC means work, not memory. `perf` is blocked here (`perf_event_paranoid` = 4): use callgrind.
+- 2026-12-01: `yaml/resultLimitReached` is debounced 2 s, so its parity result is timing-sensitive: a replay run while the machine
+  builds can drop it (one false "regression" in symbols on set full). Re-run a lone limitReached mismatch on an idle machine before
+  triaging it.

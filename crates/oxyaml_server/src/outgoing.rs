@@ -4,8 +4,13 @@ use std::collections::HashMap;
 
 use crossbeam_channel::Sender;
 use gen_lsp_types::LspRequestMethod;
-use lsp_server::{Message, Request, RequestId};
+use lsp_server::{Message, Notification, Request, RequestId};
 use serde::Serialize;
+
+/// `connection.sendNotification`: a closed channel means the client is gone, so the result is dropped.
+pub(crate) fn notify(sender: &Sender<Message>, method: &str, params: impl Serialize) {
+    let _ = sender.send(Notification::new(method.to_owned(), params).into());
+}
 
 /// What to do with the answer to an outgoing request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

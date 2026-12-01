@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 1.8/2.4/3.5 refactor checks (add a parse cache per document version), then 4.1 status
+Current milestone: **M1 `m1-syntax-and-structure` open** (re-planned 2026-12-01). Next action: 4.1 status: parity per category, drive.mjs bench numbers, token use; then close M1 (exit gate, archive, CI green)
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

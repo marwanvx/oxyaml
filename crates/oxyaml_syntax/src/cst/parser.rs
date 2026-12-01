@@ -7,6 +7,7 @@
 
 use super::lexer::Lexer;
 use super::tokens::*;
+use crate::errors;
 use bumpalo::Bump;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -210,7 +211,7 @@ impl<'a> Parser<'a> {
             return;
         }
         let Some(ty) = token_type(source) else {
-            let message = &*self.bump.alloc_str(&format!("Not a YAML token: {source}"));
+            let message = &*self.bump.alloc_str(&errors::not_a_yaml_token(source));
             self.pop(Some(Node::Error {
                 offset: self.offset,
                 message,
@@ -300,7 +301,7 @@ impl<'a> Parser<'a> {
                 } else {
                     self.out.push(Node::Error {
                         offset: self.offset,
-                        message: "Tried to pop an empty stack",
+                        message: errors::POP_EMPTY_STACK,
                         source: "",
                     });
                     return;
@@ -460,10 +461,9 @@ impl<'a> Parser<'a> {
                 self.stack.push(Node::Document(doc));
             }
             _ => {
-                let message = &*self.bump.alloc_str(&format!(
-                    "Unexpected {} token in YAML stream",
-                    self.ty.as_str()
-                ));
+                let message = &*self
+                    .bump
+                    .alloc_str(&errors::unexpected_token_in(self.ty.as_str(), "stream"));
                 self.out.push(Node::Error {
                     offset: self.offset,
                     message,
@@ -500,10 +500,9 @@ impl<'a> Parser<'a> {
         if let Some(bv) = self.start_block_value() {
             self.stack.push(bv);
         } else {
-            let message = &*self.bump.alloc_str(&format!(
-                "Unexpected {} token in YAML document",
-                self.ty.as_str()
-            ));
+            let message = &*self
+                .bump
+                .alloc_str(&errors::unexpected_token_in(self.ty.as_str(), "document"));
             self.out.push(Node::Error {
                 offset: self.offset,
                 message,
@@ -865,7 +864,7 @@ impl<'a> Parser<'a> {
                     if err {
                         self.pop(Some(Node::Error {
                             offset: self.offset,
-                            message: "Unexpected block-seq-ind on same line with key",
+                            message: errors::SEQ_IND_SAME_LINE_AS_KEY,
                             source: self.source,
                         }));
                         return;

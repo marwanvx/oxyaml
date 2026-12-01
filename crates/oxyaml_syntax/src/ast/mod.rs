@@ -29,7 +29,7 @@ pub(crate) fn is_last_line_empty(document: &str) -> bool {
     js::trim(last).is_empty()
 }
 
-use crate::js::{self, JsString};
+use crate::js::{self, JsString, JsValue};
 use crate::schema::CustomReturnType;
 use text_size::{TextRange, TextSize};
 
@@ -79,6 +79,20 @@ pub struct AstNode {
     /// `customTagReturnType`. Upstream overwrites it with the alias node's (always undefined) value on every node an
     /// alias expands to, so aliased content never has one.
     pub custom_tag_return_type: Option<CustomReturnType>,
+}
+
+impl AstKind {
+    /// The JS value of a scalar node (`keyNode.value`); `None` for a collection or a property.
+    #[must_use]
+    pub fn js_value(&self) -> Option<JsValue> {
+        match self {
+            Self::String(s) => Some(JsValue::String(s.to_lossy().into_owned())),
+            Self::Number { value, .. } => Some(JsValue::Number(*value)),
+            Self::Boolean { value, .. } => Some(JsValue::Bool(*value)),
+            Self::Null => Some(JsValue::Null),
+            _ => None,
+        }
+    }
 }
 
 impl AstNode {
@@ -298,13 +312,8 @@ impl Ast {
     /// The text of a property key as a path segment: a string as is, a number, boolean or null as JS's `String(v)`;
     /// a collection (a complex key) gives the empty string.
     fn key_text(&self, key: Option<AstId>) -> String {
-        match key.map(|k| &self.node(k).kind) {
-            Some(AstKind::String(s)) => s.to_lossy().into_owned(),
-            Some(AstKind::Number { value, .. }) => js::number_to_string(*value),
-            Some(AstKind::Boolean { value, .. }) => value.to_string(),
-            Some(AstKind::Null) => "null".to_owned(),
-            _ => String::new(),
-        }
+        key.and_then(|k| self.node(k).kind.js_value())
+            .map_or_else(String::new, |v| v.to_js_string())
     }
 
     /// The path from the root to `id`: a key per object level, an index per array level. A property, its key and its

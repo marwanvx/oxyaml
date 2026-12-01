@@ -2,8 +2,7 @@
 
 use oxyaml_syntax::{AstId, AstKind, LineCol, ParsedFile, js_trim};
 
-use crate::diagnostics::{Document, Range};
-use crate::doc_text::Text;
+use crate::doc_text::{Document, Range, Text};
 
 /// The selection ranges of one position, from the outermost to the innermost (the one to return).
 pub type Chain = Vec<Range>;
@@ -53,8 +52,8 @@ fn ranges_at(
                 stopped = true;
                 return false;
             }
-            let node_offset = u32::from(node.offset) as usize;
-            let end_offset = node_offset.saturating_add(u32::from(node.length) as usize);
+            let node_offset = usize::from(node.offset);
+            let end_offset = usize::from(node.end());
             // end offset doesn't reach the cursor
             if end_offset < offset {
                 return true;
@@ -75,7 +74,7 @@ fn ranges_at(
                 }
             }
             // allow equal for children to override
-            if current.is_none_or(|c| start >= u32::from(ast.node(c).offset) as usize) {
+            if current.is_none_or(|c| start >= usize::from(ast.node(c).offset)) {
                 current = Some(id);
                 override_start = Some(start);
             }
@@ -86,8 +85,8 @@ fn ranges_at(
         }
         while let Some(node_id) = current {
             let node = ast.node(node_id);
-            let start = override_start.unwrap_or(u32::from(node.offset) as usize);
-            let end = u32::from(node.offset) as usize + u32::from(node.length) as usize;
+            let start = override_start.unwrap_or_else(|| usize::from(node.offset));
+            let end = usize::from(node.end());
             let mut range = Range {
                 start: text.position_at(start),
                 end: text.position_at(end),
@@ -133,7 +132,7 @@ fn start_for_special_cases(
     position: LineCol,
 ) -> Option<usize> {
     let node = ast.node(id);
-    let node_offset = u32::from(node.offset) as usize;
+    let node_offset = usize::from(node.offset);
     let node_start = text.position_at(node_offset);
     if node_start.line != position.line {
         return None;

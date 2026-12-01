@@ -16,7 +16,7 @@ struct Issued {
 
 /// A cheap, cloneable flag a task polls with [`is_cancelled`](Self::is_cancelled).
 #[derive(Debug, Clone, Default)]
-pub struct CancelToken {
+pub(crate) struct CancelToken {
     requested: Arc<AtomicBool>,
     issued: Option<Issued>,
 }
@@ -24,18 +24,18 @@ pub struct CancelToken {
 impl CancelToken {
     /// A token that is cancelled only by [`cancel`](Self::cancel).
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self::default()
     }
 
     /// Cancels this token and every clone of it.
-    pub fn cancel(&self) {
+    pub(crate) fn cancel(&self) {
         self.requested.store(true, Ordering::Release);
     }
 
     /// True after [`cancel`](Self::cancel), or once the issuing [`Generation`] has advanced.
     #[must_use]
-    pub fn is_cancelled(&self) -> bool {
+    pub(crate) fn is_cancelled(&self) -> bool {
         self.requested.load(Ordering::Acquire)
             || self
                 .issued
@@ -46,17 +46,17 @@ impl CancelToken {
 
 /// A counter whose advance cancels every token issued before it (one per document, see `documents`).
 #[derive(Debug, Clone, Default)]
-pub struct Generation(Arc<AtomicU64>);
+pub(crate) struct Generation(Arc<AtomicU64>);
 
 impl Generation {
     /// Cancels every token issued so far.
-    pub fn advance(&self) {
+    pub(crate) fn advance(&self) {
         self.0.fetch_add(1, Ordering::AcqRel);
     }
 
     /// A token that is cancelled by the next [`advance`](Self::advance).
     #[must_use]
-    pub fn token(&self) -> CancelToken {
+    pub(crate) fn token(&self) -> CancelToken {
         CancelToken {
             requested: Arc::default(),
             issued: Some(Issued {
