@@ -5,7 +5,7 @@
 - [x] 1.2 Confirm the cargo-deny and typos CI jobs pass; verify the same run.
 
 ## 2. Corpus and oracle
-- [ ] 2.1 Write the corpus manifest with pinned commit SHAs and `cargo xtask corpus`; verify it fetches ≥ 3,000 YAML files into `tools/corpus/data/`, a second run downloads nothing, and the CI cache key is the manifest hash.
+- [x] 2.1 Write the corpus manifest with pinned commit SHAs and `cargo xtask corpus`; verify it fetches ≥ 3,000 YAML files into `tools/corpus/data/`, a second run downloads nothing, and the CI cache key is the manifest hash.
 - [ ] 2.2 Commit `tools/corpus/smoke/` (about 100 files across the sources), `tools/corpus/broken/` (30 malformed files) and `tools/corpus/unicode/` (10 files with multibyte characters); verify yls produces diagnostics for every broken file.
 - [x] 2.3 Install the pinned oracle; verify `npm ci --prefix tools/oracle` succeeds and `yaml-language-server --version` prints 2.0.0.
 

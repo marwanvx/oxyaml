@@ -35,5 +35,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
+  # Fetches the pinned corpus (cached by the manifest hash) so a broken manifest fails on main.
+  corpus:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tools/corpus/data
+          key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
+      - run: cargo xtask corpus
   # M0 adds the parity job (differential test against the pinned yaml-language-server);
   # M1 adds instruction-count benchmarks and a scheduled fuzz job.

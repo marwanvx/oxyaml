@@ -1,0 +1,18 @@
+# oxyaml corpus manifest. `cargo xtask corpus` fetches each source at its pinned commit into
+# tools/corpus/data/<name>/ (a sparse, shallow git checkout of only the listed paths).
+# Changing this file changes the CI cache key (hash of this file) and refetches what changed.
+# Format: one source per line: <name> <github owner/repo> <commit sha> <pattern>...
+# Patterns are git sparse-checkout (gitignore-style, non-cone) patterns.
+schemastore SchemaStore/schemastore 110af5283f8e24589f2d6ea2903508408f6c65bc /src/test/**/*.yaml /src/test/**/*.yml /src/negative_test/**/*.yaml /src/negative_test/**/*.yml /src/schemas/json/*.json
+k8s-website kubernetes/website 0458d998eb8dec8fccfdf60f993cf87803504d05 /content/en/examples/**/*.yaml /content/en/examples/**/*.yml
+kubernetes kubernetes/kubernetes 7a108ae989c4bdbfe1b2b66e024ce4c1536eb90e /test/fixtures/**/*.yaml /cluster/addons/**/*.yaml /hack/testdata/**/*.yaml /staging/src/k8s.io/kubectl/testdata/**/*.yaml /.github/**/*.yml /.github/**/*.yaml
+helm-charts helm/charts 390ee6614b4bb0da96b397f9b382e3ddca9f59a4 /stable/*/values.yaml /stable/*/Chart.yaml /incubator/*/values.yaml /incubator/*/Chart.yaml
+argo-cd argoproj/argo-cd fce350e574f8d5c9c82401f5112a03003604f82d /manifests/**/*.yaml /test/e2e/testdata/**/*.yaml /.github/workflows/*.yaml /.github/workflows/*.yml
+ansible-examples ansible/ansible-examples b50586543c6c4be907fdc88f9f78a2b35d2a895f *.yml *.yaml
+awesome-compose docker/awesome-compose 2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959 *.yml *.yaml
+home-assistant home-assistant/core cf05315a711b19ced9482e133cdd71fb7c5d5588 /homeassistant/components/*/services.yaml /.github/workflows/*.yaml /.github/workflows/*.yml
+vscode microsoft/vscode 4027af6aa38aa098ef5a00449f5d2420563cc2ac /.github/workflows/*.yml /.github/workflows/*.yaml
+node nodejs/node d4318d93f36df9e5662ed509d0c4ae778802b862 /.github/workflows/*.yml /.github/workflows/*.yaml
+openapi-directory APIs-guru/openapi-directory f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49 /APIs/googleapis.com/a*/**/*.yaml
+yls-fixtures redhat-developer/yaml-language-server 6301340c3dd5386a801605bde244486cc24581e0 /test/**/*.yaml /test/**/*.yml /test/**/*.json
+yaml-test-suite yaml/yaml-test-suite 6ad3d2c62885d82fc349026c136ef560838fdf3d in.yaml in.json out.yaml test.event error ===

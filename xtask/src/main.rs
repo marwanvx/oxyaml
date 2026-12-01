@@ -1,11 +1,17 @@
 //! Repository automation. Run `cargo xtask help` for the list of tasks.
 
+mod corpus;
+
 use std::process::{Command, ExitCode};
 
 const TASKS: &[(&str, &str)] = &[
     (
         "ci",
         "format check, clippy with warnings denied, tests (same as CI)",
+    ),
+    (
+        "corpus",
+        "fetch the pinned corpus sources into tools/corpus/data/",
     ),
     ("help", "this list"),
 ];
@@ -14,6 +20,9 @@ fn main() -> ExitCode {
     let task = std::env::args().nth(1).unwrap_or_else(|| "help".to_owned());
     if task == "ci" {
         return ci();
+    }
+    if task == "corpus" {
+        return corpus::run();
     }
     for (name, about) in TASKS {
         println!("cargo xtask {name:<6} {about}");
