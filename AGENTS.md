@@ -57,3 +57,6 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
   Expected syntax diagnostics come from yls's LSP output, never from the yaml package alone.
 - 2026-12-01: the `line-index` crate breaks lines at `\n` only; yls (vscode TextDocument) also breaks at `\r\n`
   and a lone `\r`. oxyaml_syntax has its own `LineIndex`, tested against a port of the oracle's `offsetAt`/`positionAt`.
+- 2026-12-01: the first "parity job fails on a regression" proof was red for the wrong reason (replay read the
+  oracle version from `node_modules`, absent in CI). A failure proof counts only when the log shows the expected
+  message (`REGRESSION …`), and a check that passes locally must also be run without local-only state.

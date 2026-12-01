@@ -14,7 +14,7 @@ struct Issued {
     value: u64,
 }
 
-/// A cheap, clonable flag a task polls with [`is_cancelled`](Self::is_cancelled).
+/// A cheap, cloneable flag a task polls with [`is_cancelled`](Self::is_cancelled).
 #[derive(Debug, Clone, Default)]
 pub struct CancelToken {
     requested: Arc<AtomicBool>,

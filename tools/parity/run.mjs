@@ -85,7 +85,16 @@ function corpusHash() {
   }
   return h.digest('hex');
 }
-const oracleVersion = JSON.parse(fs.readFileSync(path.join(oraclePkg, 'package.json'), 'utf8')).version;
+// The pinned version comes from tools/oracle/package.json, so replay works without installing yls (CI).
+const oracleVersion = JSON.parse(fs.readFileSync(path.join(repoRoot, 'tools/oracle/package.json'), 'utf8')).dependencies['yaml-language-server'];
+if (opts.mode !== 'replay') {
+  const installedPkg = path.join(oraclePkg, 'package.json');
+  const installed = fs.existsSync(installedPkg) ? JSON.parse(fs.readFileSync(installedPkg, 'utf8')).version : null;
+  if (installed !== oracleVersion) {
+    console.error('error: pinned oracle is yaml-language-server ' + oracleVersion + ' but installed is ' + installed + '. Run npm ci --prefix tools/oracle.');
+    process.exit(2);
+  }
+}
 
 // ---- running one server over all categories
 const settings = defaultSettings();
