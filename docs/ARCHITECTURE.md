@@ -72,7 +72,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
 | `line-index` | 0.1.2 | UTF-16/UTF-8 line index from rust-analyzer | own implementation |
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |
-| YAML parser | M0 bake-off | candidates and criteria: `m0-foundation` design, Decision 3 | own parser |
+| YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; decision and numbers: `m0-foundation` design, Decision 3 | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
 | `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |
 | `referencing` | 0.64 | `$ref`/`$id`/`$dynamicRef` resolution, if its API fits (M2) | own resolution in oxyaml_schema |
 | `jsonschema` | 0.64 | dev-dependency only: test oracle for valid/invalid verdicts | none (validator is a port of yls's) |

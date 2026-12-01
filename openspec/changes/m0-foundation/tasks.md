@@ -11,7 +11,7 @@
 
 ## 3. Parser bake-off
 - [x] 3.1 Spike each candidate in `spikes/parser-<name>` (ignored by git): oracle agreement on broken files, yaml-test-suite pass rate, time and RSS on bench big.yaml, range coverage; verify the comparison table is filled in design.md Decision 3.
-- [ ] 3.2 Choose the parser (or our own) and record the decision and numbers in design.md and STATUS.md; delete the spikes; verify STATUS.md updated with numbers from the spike commands.
+- [x] 3.2 Choose the parser (or our own) and record the decision and numbers in design.md and STATUS.md; delete the spikes; verify STATUS.md updated with numbers from the spike commands.
 
 ## 4. Parity harness
 - [x] 4.1 Implement `tools/parity/run.mjs` with the lifecycle category, normalization, record and replay modes; verify running it on yls against itself reports 100%.

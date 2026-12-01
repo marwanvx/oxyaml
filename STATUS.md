@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M0 foundation** (in progress). Next action: task 3.2 (record the parser decision); 5.4 in progress.
+Current milestone: **M0 foundation** (in progress). Next action: task 5.4 (document sync, in review soon), then 5.5.
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.
@@ -16,6 +16,18 @@ Budgets these are compared against: [docs/PLAN.md](docs/PLAN.md#performance-budg
 | rlsp-yaml 0.14.0 (old client, full-text edits) | small | 2 ms | 4 ms | 3.5 ms | 0.7 ms | 8 MB | **no** (+180 false style warnings) |
 | rlsp-yaml 0.14.0 (old client, full-text edits) | big | 2 ms | 392 ms | 320 ms | 25 ms | 145 MB | not checked |
 | oxyaml | — | — | — | — | — | — | — |
+
+## Parser (M0 bake-off)
+Chosen: a Rust port of eemeli/yaml 2.8.3 (the oracle's parser); table and reasons in
+`openspec/changes/m0-foundation/design.md` Decision 3. Numbers from the spike on branch `spike/m0-parser-bakeoff`:
+`cd spikes/parser-eemeli-port && cargo build --release && ./bench.sh` (timings, RSS) and `node compare.mjs --list` (CST equality).
+
+| Parser | big.yaml parse | small.yaml parse | big RSS | CST equal to the oracle's |
+|---|---|---|---|---|
+| eemeli/yaml 2.8.3, Node (lexer + parser) | 1,221 ms | 14.3 ms | 84 MB | — |
+| Rust port (lexer + parser) | 42 ms (+21 ms tree drop) | 0.42 ms | 55 MB | 4,316 / 4,316 files |
+
+The parse budget is 20 ms (docs/PLAN.md); M1 moves the CST to a flat arena layout to meet it.
 
 ## Parity
 Not measured yet (harness is built in M0).

@@ -41,6 +41,16 @@ See proposal.md. Architecture, domain concepts and dependency versions: docs/ARC
    No third-party candidate reports duplicate keys or matches the oracle's error positions (best 21/30 first-line),
    and none produces the oracle's messages, which are the syntax diagnostics' text. Mapping their errors to yls's
    codes, messages and ranges would be a second parser in all but name.
+
+   **Decision: port eemeli/yaml 2.8.3 (lexer, CST parser, composer) into `oxyaml_syntax`.** It wins criterion 1 by
+   construction (same states, same error conditions, same messages), matches the oracle on the test suite
+   (criterion 2), is 29× faster than the oracle's parser (criterion 3) and its CST is lossless with byte ranges
+   (criterion 4). M1 starts from the spike's lexer and parser (branch `spike/m0-parser-bakeoff`) and adds the
+   composer (~3,000–3,700 lines estimated). Known JS semantics to reproduce: UTF-16 offsets (converted at the LSP
+   edge), `charAt` on UTF-16 units, `String.fromCodePoint` errors in escapes, duplicate-key equality on JS
+   numbers, `parseInt`/`parseFloat`. Open item for M1: the parse is 42 ms on big.yaml against the 20 ms budget
+   (docs/PLAN.md); the cost is per-node allocation (lexer alone: 8.6 ms), so M1 moves the CST to a flat arena
+   layout with the same observable behaviour.
 4. **Parity harness.** Node script (`tools/parity/run.mjs`) sharing its LSP client with tools/bench. For each corpus file
    it opens the file in both servers with identical settings and issues a fixed request plan per category (lifecycle now;
    later diagnostics, completion at deterministically sampled key and value positions, hover at every scalar, symbols,
