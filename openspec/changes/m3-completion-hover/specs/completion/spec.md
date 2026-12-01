@@ -8,7 +8,7 @@ At any position the server SHALL return completion items whose labels, kinds, in
 
 #### Scenario: Container keys
 - **WHEN** the cursor is on an empty line inside `containers[0]` of a Deployment
-- **THEN** the item labels equal the oracle's, including `image`, `ports` and `resources`
+- **THEN** the items (label, kind, insert text, filter text, sort text) equal the oracle's, including `image`, `ports` and `resources`
 
 #### Scenario: Enum values
 - **WHEN** the cursor is after `imagePullPolicy: `
@@ -27,11 +27,4 @@ The server SHALL return no items when `yaml.completion` is false and SHALL inden
 #### Scenario: Tab size 4
 - **WHEN** `[yaml].editor.tabSize` is 4 and an object skeleton is inserted
 - **THEN** nested lines are indented by 4 spaces
-
-### Requirement: Fast completion
-The server SHALL answer completion within 5 ms on a 500-line file and 30 ms on a 50,000-line file with a cached schema.
-
-#### Scenario: Big file
-- **WHEN** completion is requested in bench big.yaml
-- **THEN** the response arrives within 30 ms
 

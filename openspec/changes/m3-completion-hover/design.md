@@ -1,3 +1,5 @@
+> Draft — re-plan at milestone start against the archived specs and the M0 parser decision.
+
 # Design
 
 ## Context
@@ -17,4 +19,4 @@ Completion and hover consume `SchemaMatch` from M2.
    corpus file (deterministic cap per file) so results are stable.
 
 ## Risks / Trade-offs
-- [Sort order differences] → compare sortText and filterText, not only labels, in the harness.
+- [Sort order differences] → the completion gate compares label, kind, insertText, filterText and sortText (docs/PLAN.md).

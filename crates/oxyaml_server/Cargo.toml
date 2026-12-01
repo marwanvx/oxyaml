@@ -1,6 +1,6 @@
 [package]
 name = "oxyaml_server"
-description = "Language Server Protocol front end: event loop, local and background tasks, document state, redhat-compatible settings."
+description = "Language Server Protocol front end: event loop, local and background tasks, panic isolation, document state, settings intake, yaml-language-server custom requests."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,5 +10,3 @@ publish = false
 
 [lints]
 workspace = true
-
-[dependencies]

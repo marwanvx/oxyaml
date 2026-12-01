@@ -4,7 +4,7 @@ Formatting YAML documents and indenting on newline the way yaml-language-server 
 ## ADDED Requirements
 
 ### Requirement: Document formatting
-The server SHALL return edits that produce output byte-identical to the oracle's for the same input and `yaml.format.*` settings (singleQuote, bracketSpacing, proseWrap, printWidth, trailingComma), and none when `yaml.format.enable` is false.
+The server SHALL return edits whose result is equal to the oracle's, byte for byte, for the same input and `yaml.format.*` settings (singleQuote, bracketSpacing, proseWrap, printWidth, trailingComma), and none when `yaml.format.enable` is false.
 
 #### Scenario: Format a file
 - **WHEN** a messy compose file is formatted with default settings

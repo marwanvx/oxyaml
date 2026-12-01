@@ -2,40 +2,49 @@
 
 ## Crates (dependencies point downwards only)
 ```
-oxyaml (bin)            CLI: server (--stdio), check
-  └─ oxyaml_server      LSP loop, scheduler, session state, settings, capability negotiation
-       └─ oxyaml_ide    features: diagnostics, completion, hover, symbols, folding, selection,
-            │            links, anchors, rename, formatting, on-type, code actions, code lens
-            ├─ oxyaml_store   schema association + loading (HTTP, disk cache, catalogs, k8s/CRD)
-            │    └─ oxyaml_schema
-            ├─ oxyaml_schema  JSON Schema model, $ref resolution, validator, "matching schemas"
-            │    └─ oxyaml_syntax
-            └─ oxyaml_syntax  YAML parse → lossless tree with byte ranges; multi-document
-```
-`oxyaml_syntax` and `oxyaml_schema` never do I/O. Only `oxyaml_store` touches the network and disk.
+oxyaml (bin)                 language server (default, --stdio) and the `oxyaml check` CLI
+  └─ oxyaml_server           LSP main loop, scheduler, session state, capability negotiation, panic isolation
+       └─ oxyaml_ide         features: diagnostics, completion, hover, symbols, folding, selection,
+            │                links, anchors, rename, formatting, on-type, code actions, code lens
+            └─ oxyaml_resolver    schema association + loading (HTTP, disk cache, catalogs, k8s/CRD);
+                 │                implements SchemaLoader; the only crate with network or disk I/O
+                 └─ oxyaml_schema JSON Schema model, $ref resolution through SchemaLoader, validator, SchemaMatch
+                      └─ oxyaml_syntax  YAML parse → lossless tree with byte ranges; multi-document; LineIndex
 
-## Server model (same pattern as ruff_server / ty_server / rust-analyzer)
-- `lsp-server` + `lsp-types`, no async runtime. One main loop reads messages.
+oxyaml_settings              lowest crate: Settings (yaml.*, http.*, [yaml]/editor) and .oxyaml.toml parsing;
+                             used by oxyaml_resolver, oxyaml_ide, oxyaml_server and the oxyaml binary
+xtask                        repo automation: `cargo xtask ci`; later corpus, parity-baseline, catalog
+crates/oxyaml_benchmark      gungraun instruction-count benchmarks (added in M1)
+fuzz/                        cargo-fuzz targets, outside the workspace (added in M1)
+```
+This graph is the target. A crate declares a dependency on another only once its code uses it.
+`oxyaml_syntax` and `oxyaml_schema` never do I/O.
+
+## Server model
+- `lsp-server` + `gen-lsp-types`, no async runtime. One main loop reads messages.
 - **Local tasks** (document changes, settings) get exclusive `&mut` access to the session and run
   on the main thread. **Background tasks** (diagnostics, completion, hover, …) run on a thread pool
   with an immutable snapshot; documents are `Arc`ed so snapshots are cheap.
+- Every request and notification handler runs inside `catch_unwind`; a panic is logged and the
+  request is answered with `InternalError`. Release builds therefore keep `panic = "unwind"`.
 - Stale work is cancelled: a newer document version cancels pending diagnostics for the old one;
   `$/cancelRequest` is honoured.
-- Diagnostics: push (`publishDiagnostics`) by default like yls; pull (`textDocument/diagnostic`)
-  when the client supports it.
-- Incremental text sync; each version is reparsed in full (budget: 50k lines ≤ 20 ms). Only move to
-  incremental parsing if the bench says so.
+- Diagnostics are pushed (`publishDiagnostics`); pull diagnostics when the client supports them
+  (docs/DIFFERENCES.md).
+- Incremental text sync; each version is reparsed in full (parse budget: docs/PLAN.md). Move to
+  incremental parsing only if the numbers say so.
+- Logging: `tracing`, written to stderr and `window/logMessage`; level from the `OXYAML_LOG` env variable.
 
 ## Caching
 - Parsed tree per (document, version). Schema compiled once per `SchemaId` and shared as `Arc`.
 - Remote schemas cached on disk in the OS cache dir with ETag/Last-Modified revalidation; a bundled
-  catalog snapshot makes first start work offline.
+  SchemaStore catalog snapshot makes first start work offline (refreshed by `cargo xtask catalog` before each release).
 
 ## Domain concepts (one home each)
 | Concept | Type | Home |
 |---|---|---|
 | byte offset / range | `TextSize`, `TextRange` (`text-size`) | oxyaml_syntax |
-| LSP position conversion (UTF-16) | `LineIndex` (`line-index`) | oxyaml_server edge only |
+| line/column and UTF-16 position conversion | `LineIndex` (`line-index`) | oxyaml_syntax (used at the server edge and by CLI output) |
 | document identity | `Url` | everywhere |
 | one YAML document in a file | `YamlDocument` | oxyaml_syntax |
 | tree node | `Node` = Mapping / Sequence / Scalar / Alias, with range, tag, anchor | oxyaml_syntax |
@@ -43,12 +52,50 @@ oxyaml (bin)            CLI: server (--stdio), check
 | scalar value as JSON | `ScalarValue` (null/bool/int/float/string per YAML 1.1 or 1.2 core schema) | oxyaml_syntax |
 | schema identity | `SchemaId` (normalized URL) | oxyaml_schema |
 | compiled schema | `Schema` (+ `SchemaRef`) | oxyaml_schema |
+| loading a schema by id | trait `SchemaLoader` | defined in oxyaml_schema, implemented in oxyaml_resolver |
 | schemas applicable to a node | `SchemaMatch` | oxyaml_schema |
 | validation problem | `Problem` {range, code, severity, message, source schema} | oxyaml_schema |
-| association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd} | oxyaml_store |
-| settings | `Settings` mirroring `yaml.*` 1:1 | oxyaml_server |
+| association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd/client} | oxyaml_resolver |
+| settings | `Settings` mirroring `yaml.*`, `http.*`, `[yaml]`/`editor` 1:1; also read from `.oxyaml.toml` | oxyaml_settings |
 
-## Tooling
-- `tools/oracle`: pinned yls. `tools/parity`: differential harness (M0). `tools/corpus`: fetch
-  script + manifest (data not committed). `tools/bench`: LSP timing client.
-- Fuzzing with `cargo-fuzz` targets in `fuzz/` from M1.
+## Dependencies
+The single home of external dependency choices. Add a row before adding a dependency.
+
+| Crate | Version | Why | Alternative considered |
+|---|---|---|---|
+| `lsp-server` | 0.10 | sync LSP transport used by rust-analyzer and ruff | `tower-lsp-server` (async, less control over ordering), `async-lsp` |
+| `gen-lsp-types` | 0.11 | types generated from the official LSP 3.18 metamodel, used by ruff | `lsp-types` (no release since 2024-06) |
+| `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
+| `line-index` | 0.1.2 | UTF-16/UTF-8 line index from rust-analyzer | own implementation |
+| `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |
+| YAML parser | M0 bake-off | candidates and criteria: `m0-foundation` design, Decision 3 | own parser |
+| `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |
+| `referencing` | 0.64 | `$ref`/`$id`/`$dynamicRef` resolution, if its API fits (M2) | own resolution in oxyaml_schema |
+| `jsonschema` | 0.64 | dev-dependency only: test oracle for valid/invalid verdicts | none (validator is a port of yls's) |
+| `ureq` | 3, feature `platform-verifier` | blocking HTTP; OS trust store works behind TLS-inspecting corporate proxies | `reqwest` (pulls tokio) |
+| `etcetera` | 0.11 | OS cache dir (as ruff) | `dirs` |
+| `globset` | 0.4 | `yaml.schemas` glob matching | `glob` |
+| `tracing`, `tracing-subscriber` | 0.1, 0.3 | logging to stderr and `window/logMessage` | `log` + `env_logger` |
+| `clap` | 4 | CLI parsing | `lexopt` |
+| `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
+| `serde-sarif` | 0.8 | SARIF output; or hand-written types, decided in M4 | hand-written |
+| `insta` | 1.49 | snapshot tests | `expect-test` |
+| `gungraun` | 0.20 | instruction-count benchmarks, stable on CI (Linux) | `criterion` (wall time, noisy on CI) |
+| `cargo-fuzz` | tool, nightly | fuzz targets in `fuzz/` | `afl.rs` |
+| `cargo-dist` | 0.34 | release binaries, installers, checksums | hand-written release workflow |
+| `maturin` | 1.16 | PyPI wheel with `bindings = "bin"` | none |
+
+## Repository tooling
+- Toolchain: pinned in `rust-toolchain.toml` (also `rust-version` in `Cargo.toml`); bumped by a deliberate PR.
+  Build profiles and their use: comments in `Cargo.toml`.
+- CI: `cargo xtask ci` on Linux, macOS and Windows, plus cargo-deny and typos jobs; actions pinned by SHA.
+  Fuzzing runs as a scheduled Linux job (from M1). Dependabot updates cargo and actions only; the
+  oracle pin moves only by a deliberate change and re-recording.
+- `tools/oracle`: pinned yls with a committed lockfile (`npm ci --prefix tools/oracle`).
+- `tools/parity` (M0): Node harness, because it must run yls. Record mode runs both servers; replay
+  mode compares oxyaml against recorded oracle output, so it needs Node but not yls. Regressions are
+  checked against `tools/parity/baseline.json`.
+- `tools/corpus`: committed manifest with pinned commit SHAs, a small committed smoke set
+  (`tools/corpus/smoke`) and the hand-written `broken/` and `unicode/` sets. Full data is fetched
+  into `tools/corpus/data/` by `cargo xtask corpus`; CI caches it by manifest hash.
+- `tools/bench`: `gen.mjs` inputs and the `drive.mjs` LSP timing client (usage: `tools/bench/README.md`).

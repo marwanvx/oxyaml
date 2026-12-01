@@ -1,0 +1,24 @@
+name: Bug or difference from yaml-language-server
+description: oxyaml behaves wrongly, or differently from yaml-language-server
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: { label: oxyaml version, description: Output of `oxyaml --version` }
+    validations: { required: true }
+  - type: input
+    id: editor
+    attributes: { label: Editor and how oxyaml is started }
+    validations: { required: true }
+  - type: textarea
+    id: input
+    attributes: { label: Smallest YAML file (and schema or settings) that shows it, render: yaml }
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes: { label: What oxyaml does }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected (what yaml-language-server does, if you know) }
+    validations: { required: true }

@@ -1,21 +1,21 @@
 [workspace]
 resolver = "3"
-members = ["crates/*"]
+members = ["crates/*", "xtask"]
+exclude = ["fuzz"]
 
 [workspace.package]
 version = "0.0.0"
 edition = "2024"
-rust-version = "1.88"
+# Same as rust-toolchain.toml: oxyaml ships binaries, so there is one supported toolchain.
+rust-version = "1.100"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/marwanvx/oxyaml"
-authors = ["oxyaml contributors"]
 
+# Internal crates are added here as `oxyaml_x = { path = "crates/oxyaml_x" }` once another crate uses them
+# (cargo warns on unused ones);
+# the intended graph is in docs/ARCHITECTURE.md. External dependencies are added by the milestone
+# that first needs them, with the version chosen in docs/ARCHITECTURE.md "Dependencies".
 [workspace.dependencies]
-oxyaml_syntax = { path = "crates/oxyaml_syntax" }
-oxyaml_schema = { path = "crates/oxyaml_schema" }
-oxyaml_store = { path = "crates/oxyaml_store" }
-oxyaml_ide = { path = "crates/oxyaml_ide" }
-oxyaml_server = { path = "crates/oxyaml_server" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -26,13 +26,19 @@ pedantic = { level = "warn", priority = -1 }
 module_name_repetitions = "allow"
 must_use_candidate = "allow"
 
+# Unwinding stays on: the server catches a panic per request and answers with an error
+# instead of dying (docs/ARCHITECTURE.md "Server model").
 [profile.release]
+lto = "thin"
+debug = "line-tables-only"
+
+# Used by cargo-dist for published binaries.
+[profile.dist]
+inherits = "release"
 lto = "fat"
 codegen-units = 1
-strip = true
-panic = "abort"
+strip = "debuginfo"
 
 [profile.profiling]
 inherits = "release"
-debug = true
-strip = false
+debug = "full"

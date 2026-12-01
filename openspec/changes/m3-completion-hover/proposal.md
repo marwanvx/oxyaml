@@ -25,4 +25,4 @@ None.
 
 ## Impact
 oxyaml_ide, oxyaml_server; parity categories completion, hover, definition, rename, links; budgets
-completion/hover latency. Out of scope: formatting and code actions (M4).
+completion/hover latency (numbers recorded, gates at M5: docs/PLAN.md). Out of scope: formatting and code actions (M4).

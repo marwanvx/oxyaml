@@ -11,6 +11,9 @@ architecture and gives the first usable build (Neovim/Helix users can switch for
 - Syntax diagnostics matching yls (ranges, messages, severities, source).
 - `textDocument/documentSymbol`, `foldingRange`, `selectionRange` with `yaml.maxItemsComputed`.
 - Fuzz targets for the parser and tree; no panics.
+- Diagnostics ranges in the negotiated position encoding, cleared on close, never published for a stale version; `yaml.validate`.
+- `yaml/resultLimitReached` notification when symbols or folding are truncated.
+- Instruction-count benchmarks (`crates/oxyaml_benchmark`, gungraun) as the CI regression guard.
 
 ## Capabilities
 ### New Capabilities
@@ -22,4 +25,4 @@ None.
 
 ## Impact
 oxyaml_syntax, oxyaml_ide, oxyaml_server; parity categories syntax-diagnostics, symbols, folding,
-selection; budgets open→diag and edit→diag (no schema). Out of scope: schemas, completion, hover.
+selection; budgets parse, open→diag and edit→diag without schema (numbers recorded, gates at M5: docs/PLAN.md). Out of scope: schemas, completion, hover.

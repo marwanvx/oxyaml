@@ -13,6 +13,7 @@ The server SHALL return hierarchical document symbols (or flat symbol informatio
 #### Scenario: Limit reached
 - **WHEN** a file has more mapping entries than `yaml.maxItemsComputed`
 - **THEN** the result is truncated at the limit like the oracle
+- **AND** the server sends the `yaml/resultLimitReached` notification with the oracle's message
 
 ### Requirement: Folding ranges
 The server SHALL return folding ranges for multi-line mappings, sequences, block scalars and comment blocks equal to the oracle, honouring the client's `rangeLimit` and `lineFoldingOnly`.

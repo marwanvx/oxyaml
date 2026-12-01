@@ -3,29 +3,32 @@
 ## Why
 Every later milestone is judged by parity with yaml-language-server (yls) and by speed. Without the
 oracle harness, corpus and benchmarks in place first, agents would build features that look right
-but drift from yls (the failure seen in rlsp-yaml). The server also needs its lifecycle and text
-sync before any feature can be observed.
+but drift from yls. The server also needs its lifecycle and text sync before any feature can be observed.
 
 ## What Changes
-- CI on Linux/macOS/Windows: fmt, clippy (deny warnings), tests.
-- `tools/oracle`: pinned yls; `tools/corpus`: fetch script + manifest for the test corpus.
+- CI on Linux, macOS and Windows through one command, `cargo xtask ci` (fmt, clippy with warnings denied, tests).
+- `tools/oracle`: pinned yls with a lockfile. `tools/corpus`: committed manifest with pinned commits,
+  a committed smoke set, and `cargo xtask corpus` to fetch the full data.
 - `tools/parity`: differential LSP harness that drives yls and oxyaml with identical requests and
-  reports parity per category; recorded oracle results are cached so CI does not need Node for every run.
-- `tools/bench` wired into CI as a regression guard (relative, not absolute).
+  reports parity per category. Replay mode compares oxyaml against recorded oracle output, so CI needs
+  Node but not yls; `tools/parity/baseline.json` holds the numbers regressions are checked against.
 - Parser bake-off with numbers; the chosen parser recorded in this design.
-- `oxyaml --stdio`: initialize / initialized / shutdown / exit, capability negotiation, document
-  open/change/close with incremental sync, cancellation, settings intake.
+- `oxyaml` / `oxyaml --stdio`: launch flags, initialize / initialized / shutdown / exit, capability
+  negotiation, document open/change/close with incremental sync, cancellation, panic isolation,
+  settings intake, logging.
 
 ## Capabilities
 ### New Capabilities
-- `server-lifecycle`: start, handshake, capabilities, settings intake, shutdown.
-- `document-sync`: open/change/close with full and incremental sync and correct UTF-16 positions.
+- `server-lifecycle`: launch, handshake, capabilities, settings intake, cancellation, panic isolation, shutdown.
+- `document-sync`: open/change/close with full and incremental sync and correct positions.
 
 ### Modified Capabilities
 None.
 
 ## Impact
-New crates' first code (oxyaml_server, oxyaml binary). New dev tooling under tools/. CI workflow.
-Parity categories introduced: lifecycle, sync. Budgets introduced: startup.
+First code in oxyaml_settings, oxyaml_syntax (`LineIndex`), oxyaml_server and the oxyaml binary; xtask tasks;
+dev tooling under tools/; CI. Parity category introduced: lifecycle (sync is checked by tests of the
+server's document text). Budgets: the startup number is recorded in STATUS.md (budgets bind at M5,
+docs/PLAN.md).
 
 Out of scope: any YAML or schema feature (M1+).

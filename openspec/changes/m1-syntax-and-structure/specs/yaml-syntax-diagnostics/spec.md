@@ -14,6 +14,32 @@ The server SHALL publish a diagnostic for every YAML syntax error in every docum
 - **WHEN** the second of three `---` separated documents has an unclosed flow sequence
 - **THEN** the error is reported in the second document and the other documents are still processed
 
+### Requirement: Diagnostics follow the document
+The server SHALL report diagnostic ranges in the negotiated position encoding, SHALL clear a document's diagnostics when it is closed, and SHALL never publish diagnostics computed for an older version after a newer one.
+
+#### Scenario: Emoji before an error
+- **WHEN** a line contains an emoji before a syntax error
+- **THEN** the reported range starts at the same character as the oracle reports
+
+#### Scenario: Close clears diagnostics
+- **WHEN** a client closes a document that has diagnostics
+- **THEN** an empty `publishDiagnostics` is sent for it
+
+#### Scenario: Stale result dropped
+- **WHEN** two edits arrive while diagnostics for the first are still running
+- **THEN** only diagnostics for the second version are published
+
+### Requirement: Validation toggle
+When `yaml.validate` is false the server SHALL publish no diagnostics for any document: no syntax diagnostics, and no schema diagnostics once schemas are supported.
+
+#### Scenario: Validation off at start
+- **WHEN** `yaml.validate` is false and a broken file is opened
+- **THEN** `publishDiagnostics` carries an empty list
+
+#### Scenario: Validation turned off
+- **WHEN** the client changes `yaml.validate` to false while documents with diagnostics are open
+- **THEN** each open document gets an empty `publishDiagnostics`
+
 ### Requirement: Valid files are quiet
 The server SHALL publish an empty diagnostics list for syntactically valid YAML when no schema applies.
 
@@ -33,7 +59,7 @@ The server SHALL parse with YAML 1.2 by default and with YAML 1.1 rules when `ya
 - **THEN** the value resolves to the string `yes`
 
 ### Requirement: Custom tags
-The server SHALL accept tags listed in `yaml.customTags` (forms `!Tag`, `!Tag kind`, `!Tag kind:returnType`) and report unknown tags exactly as the oracle does.
+The server SHALL accept tags listed in `yaml.customTags` (forms `!Tag`, `!Tag kind`, `!Tag kind:returnType`) and report unknown tags as the oracle does.
 
 #### Scenario: CloudFormation tag
 - **WHEN** `yaml.customTags` contains `!Ref scalar` and a file uses `!Ref MyBucket`
@@ -48,5 +74,5 @@ The server SHALL never crash or hang on any input bytes and SHALL keep serving o
 
 #### Scenario: Garbage input
 - **WHEN** a 1 MB file of random bytes is opened
-- **THEN** the server answers later requests and reports diagnostics within the budget
+- **THEN** the server answers later requests and publishes diagnostics for the file
 

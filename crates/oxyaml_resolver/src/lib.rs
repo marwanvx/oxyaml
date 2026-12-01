@@ -1,0 +1,1 @@
+//! Decides which schemas apply to a document (settings globs, modelines, inline `$schema`, `SchemaStore` catalog, Kubernetes and CRD detection) and loads them (HTTP, files, disk cache); implements `SchemaLoader`.

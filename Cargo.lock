@@ -5,12 +5,13 @@ version = 4
 [[package]]
 name = "oxyaml"
 version = "0.0.0"
-dependencies = [
- "oxyaml_server",
-]
 
 [[package]]
 name = "oxyaml_ide"
+version = "0.0.0"
+
+[[package]]
+name = "oxyaml_resolver"
 version = "0.0.0"
 
 [[package]]
@@ -22,9 +23,13 @@ name = "oxyaml_server"
 version = "0.0.0"
 
 [[package]]
-name = "oxyaml_store"
+name = "oxyaml_settings"
 version = "0.0.0"
 
 [[package]]
 name = "oxyaml_syntax"
+version = "0.0.0"
+
+[[package]]
+name = "xtask"
 version = "0.0.0"

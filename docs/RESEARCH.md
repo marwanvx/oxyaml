@@ -23,8 +23,8 @@ Collected 2026-12-01. Background only; requirements live in openspec/.
 | sebastienrousseau/noyalib-lsp | Rust | 1 | early |
 | Biome 2.6 | Rust | — | YAML parse + Prettier-compatible format + 1 lint rule; no schema validation or completion |
 
-## Benchmark (see STATUS.md for the table and commands)
-yls 2.0.0: 2.2 s per edit and 1.24 GB on 50k lines; 250 ms per edit and 122 MB on 500 lines.
+## Benchmark
+Measured numbers for yls and rlsp-yaml, with commands: [STATUS.md](../STATUS.md#measured-numbers).
 
 ## Size of the reference
 yls src: 14.6 k lines TS (+27.8 k test lines). Biggest parts: yamlSchemaService.ts 2,159; yamlCompletion.ts
@@ -44,7 +44,10 @@ It depends on eemeli/yaml (parser), ajv (settings), prettier (formatting).
   no async; tower-lsp scheduler had ordering races); ty server cancellation (astral-sh/ruff#18273).
 
 ## Crates checked (crates.io, 2026-12-01)
-lsp-server 0.10.0 (19.5 M dl, rust-analyzer), lsp-types 0.97, jsonschema 0.64 (134 M dl, drafts 4–2020-12),
-referencing 0.64, saphyr-parser 0.4.1, yaml_parser 0.3 + pretty_yaml 0.6 (rowan CST + formatter, used by dprint),
-rlsp-yaml-parser 0.11.3, biome_yaml_parser 0.7.3 (published but 58 downloads), line-index 0.1.2, text-size 1.1.1,
-rowan 0.17, globset 0.4.22, ureq 3.5, insta 1.49, cargo-dist 0.34.
+Maintenance signals behind the choices in [ARCHITECTURE.md](ARCHITECTURE.md#dependencies) (versions live there):
+lsp-server 19.5 M downloads (rust-analyzer); `lsp-types` has had no release since 2024-06, while
+gen-lsp-types is generated from the LSP 3.18 metamodel and used by ruff; jsonschema 134 M downloads
+(drafts 4–2020-12); saphyr-parser 14.6 M downloads; yaml_parser + pretty_yaml (rowan CST + formatter,
+used by dprint); rlsp-yaml-parser; biome_yaml_parser published but 58 downloads; ureq with
+`platform-verifier` uses the OS trust store (corporate TLS-inspecting proxies); gungraun is the
+maintained successor of iai-callgrind.

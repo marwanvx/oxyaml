@@ -1,58 +1,35 @@
 # oxyaml: rules for agents
 
 oxyaml is a fast YAML language server written in Rust. It is a drop-in replacement for
-redhat-developer/yaml-language-server (`yls`, pinned in `tools/oracle/package.json`): same
-`--stdio` command, same `yaml.*` settings, same modelines, same diagnostics and messages,
-5–100× faster, a fraction of the memory, no Node.js.
+redhat-developer/yaml-language-server (`yls`, the oracle, pinned in `tools/oracle/package.json`):
+same `--stdio` command, same `yaml.*` settings, same modelines, same diagnostics and messages,
+within the performance budgets in [docs/PLAN.md](docs/PLAN.md#performance-budgets), no Node.js.
 
-Read in this order at the start of every session: this file → `STATUS.md` → `docs/PLAN.md` →
-`openspec list` → the active change in `openspec/changes/<name>/`.
+Read in this order at the start of every session: this file → [CONTRIBUTING.md](CONTRIBUTING.md)
+(lanes, oracle rule, code rules) → `STATUS.md` → `docs/PLAN.md` → `openspec list` → the active
+change in `openspec/changes/<name>/`. Read `docs/ARCHITECTURE.md` (crates, domain concepts,
+dependencies) before touching code.
 
 ## Commands
 | What | Command |
 |---|---|
-| Build / test | `cargo build`, `cargo test --workspace` |
-| Lint (CI runs these) | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets` (CI sets `RUSTFLAGS=-D warnings`) |
-| Release build for numbers | `cargo build --release` (profile `profiling` for flame graphs) |
+| Everything CI checks (fmt, clippy `-D warnings`, tests) | `cargo xtask ci` |
+| Build / one test | `cargo build`, `cargo test -p <crate> <name>` |
+| Release build for numbers | `cargo build --release` (profiles: `Cargo.toml`; `profiling` for flame graphs) |
+| Oracle install | `npm ci --prefix tools/oracle` |
+| Corpus fetch | `cargo xtask corpus` (built in M0) |
 | Parity vs oracle | `node tools/parity/run.mjs` (built in M0) |
-| Benchmarks | see `tools/bench/README.md` |
-| Specs | `npx @fission-ai/openspec@latest list` / `validate --strict` / `archive <change>` (set `OPENSPEC_TELEMETRY=0`) |
+| End-to-end timings | see `tools/bench/README.md` |
+| OpenSpec | `OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.2.0 <list\|validate --all --strict\|archive <change>>` |
 
-## How work is done (spec-driven, three lanes)
-- **Tiny** (typo, one-line fix): fix + test, no spec.
-- **Lite** (bug fix or internal change, no behaviour change): test first, fix, refactor, no spec change.
-- **Full** (new or changed behaviour): an OpenSpec change. Milestones M0–M5 already exist as
-  changes in `openspec/changes/`. Work them in order with the `openspec-apply-change` skill,
-  tick tasks in `tasks.md` as they pass, then `openspec archive` so `openspec/specs/` always
-  describes what is built. A new idea gets its own change (`openspec-propose`).
+In every other file, `openspec` means the OpenSpec command above.
 
-Each task: **red → green → refactor**. The refactor step is not optional: before moving on, look
-for duplicated helpers, stringly-typed values and missing domain types across the whole crate.
-
-## The oracle decides
-Correct behaviour = what the pinned `yls` does. The parity harness (`tools/parity`) sends the
-same LSP requests to both servers over the corpus and diffs the results. A feature is done when
-its parity category meets the target in `docs/PLAN.md` and no other category regressed.
-Intentional differences (bugs we fix, faster defaults) are listed in `docs/DIFFERENCES.md` with
-a test each. Never "fix" a parity diff by changing the oracle's recorded output.
-
-## Domain concepts (one home each, never re-invent)
-Byte offsets are `TextSize`/`TextRange`; LSP positions are converted only at the server edge
-through one `LineIndex` (UTF-16 aware). Documents are identified by `Url`, never by `String`
-paths. Schema identity is `SchemaId` (a normalized URL). JSON pointers / key paths are one type.
-Settings are one struct mirroring `yaml.*`. The full list lives in `docs/ARCHITECTURE.md`;
-add new concepts there before using them in two places.
-
-## Code rules
-- No `unsafe`. No `async` in request handlers (the server is thread-based like ruff/rust-analyzer).
-- No panics on user input: every parser and validator path must survive arbitrary bytes
-  (a fuzz target per input-facing crate from M1).
-- Errors: `thiserror` in libraries, `anyhow` only in the binary.
-- Snapshot tests with `insta`; no trivial tests that restate a struct.
-- New dependency: check it is maintained (recent release, real downloads) and say why in the change's design.md.
-- Every number in README/STATUS must come with the command that produced it.
-- Commit messages and PR descriptions: no Co-Authored-By or "Generated with" lines, no AI attribution of any kind.
-- Git identity is set per repo: `marwanvx` with the GitHub noreply email.
+## Work loop
+- Work the milestone changes in `openspec/changes/` in order (M0 → M5) with the
+  `openspec-apply-change` skill; tick a task only when its verification command passed.
+- M2–M5 `design.md` and `tasks.md` are drafts. At milestone start, re-plan them against the
+  archived specs in `openspec/specs/` and the M0 parser decision, then remove the draft line.
+- Archive as `openspec/config.yaml` (`archive` guidance) says, so `openspec/specs/` always describes what is built.
 
 ## Agents and cost
 The orchestrating agent (Opus) plans, reviews and integrates. Implementation tasks that are
@@ -61,6 +38,15 @@ spec section, files, done-criteria, commands. Review every subagent result in a 
 against the spec and the parity numbers before ticking the task. Report token use per milestone
 in STATUS.md.
 
+Commits and PRs: no Co-Authored-By or "Generated with" lines, no AI attribution of any kind.
+Git identity is set per repo: `marwanvx` with the GitHub noreply email.
+
 ## Lessons (append the same day you learn one)
 - 2026-12-01: `rlsp-yaml` (Rust) is fast but missed a plain schema type error and reported
   180 false style warnings on a valid file. Speed without parity is worthless; parity first.
+- 2026-12-01: an audit found budgets in six files and benchmark numbers in five, already
+  disagreeing. Each fact has one home (budgets: PLAN.md, measured numbers: STATUS.md, versions:
+  ARCHITECTURE.md); everywhere else links to it.
+- 2026-12-01: in yls, a `# yaml-language-server: $schema=` modeline applies only to the YAML document
+  (in a multi-document file) whose header comments contain it, not to the whole file. Parity tests
+  must cover multi-document files.

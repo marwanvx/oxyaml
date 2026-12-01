@@ -21,4 +21,4 @@ compose files in pipelines).
 None.
 
 ## Impact
-oxyaml_ide, oxyaml binary; parity categories formatting, on-type, code-actions, code-lens. Out of scope: packaging (M5).
+oxyaml_ide, oxyaml binary; parity categories formatting, on-type, code-actions, code-lens. Budget: CLI throughput (docs/PLAN.md). Out of scope: packaging (M5).

@@ -28,10 +28,3 @@ When `yaml.disableAdditionalProperties` is true the server SHALL treat every obj
 - **WHEN** the setting is true and a file has an unknown key
 - **THEN** an additional-property diagnostic is published
 
-### Requirement: Validation toggle
-When `yaml.validate` is false the server SHALL publish no schema or syntax diagnostics.
-
-#### Scenario: Validation off
-- **WHEN** `yaml.validate` is false
-- **THEN** `publishDiagnostics` carries an empty list for every open document
-

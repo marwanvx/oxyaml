@@ -1,6 +1,7 @@
-// Generates bench inputs: node tools/bench/gen.mjs <out-dir>
+// Generates bench inputs: node tools/bench/gen.mjs [out-dir]   (default tools/bench/results, git-ignored)
 // small.yaml = 20 Deployments (~500 lines), big.yaml = 2000 Deployments (~50k lines),
-// each with a modeline pointing at deployment.json (Kubernetes v1.33 Deployment schema).
+// plus deployment.json, the Kubernetes v1.33 Deployment schema (drive.mjs associates it by setting),
+// pinned to one commit of yannh/kubernetes-json-schema so numbers stay comparable.
 import fs from 'node:fs'; import path from 'node:path';
 const out = process.argv[2] ?? 'tools/bench/results';
 fs.mkdirSync(out, { recursive: true });
@@ -30,8 +31,14 @@ spec:
             httpGet: {path: /healthz, port: 80}
 `;
 const schema = path.resolve(out, 'deployment.json');
-const mk = (n) => '# yaml-language-server: $schema=file://' + schema + '\n' + Array.from({ length: n }, (_, i) => dep(i)).join('---\n');
+const mk = (n) => Array.from({ length: n }, (_, i) => dep(i)).join('---\n');
 fs.writeFileSync(path.join(out, 'small.yaml'), mk(20));
 fs.writeFileSync(path.join(out, 'big.yaml'), mk(2000));
-console.log('wrote', out, '- now fetch the schema:');
-console.log('curl -sL -o', schema, 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.33.0-standalone-strict/deployment-apps-v1.json');
+const SCHEMA_URL =
+  'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/e62c03bd5a52fd34ff6ac28d083e2a300e0ae7c1/v1.33.0-standalone-strict/deployment-apps-v1.json';
+if (!fs.existsSync(schema)) {
+  const res = await fetch(SCHEMA_URL);
+  if (!res.ok) throw new Error(`schema download failed: ${res.status}`);
+  fs.writeFileSync(schema, await res.text());
+}
+console.log('wrote', out);

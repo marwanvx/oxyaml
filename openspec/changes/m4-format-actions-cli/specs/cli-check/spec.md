@@ -26,5 +26,5 @@ The command SHALL check files in parallel and reuse compiled schemas across file
 
 #### Scenario: Large repo
 - **WHEN** 10,000 YAML files are checked with cached schemas
-- **THEN** the run finishes faster than running the oracle once per file by at least 50×
+- **THEN** the run meets the `oxyaml check` budget in docs/PLAN.md, measured against the parity harness collecting the oracle's diagnostics for the same files
 

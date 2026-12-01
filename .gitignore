@@ -1,5 +1,9 @@
 /target
 node_modules/
+# Downloaded corpus (tools/corpus/manifest is committed; data is fetched by cargo xtask corpus)
 /tools/corpus/data/
-/tools/bench/results/*.tmp
+# Parser bake-off spikes (M0) never get committed
+/spikes/
+# Generated bench inputs and outputs
+/tools/bench/results/
 .DS_Store

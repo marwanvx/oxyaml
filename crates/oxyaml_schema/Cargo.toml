@@ -1,6 +1,6 @@
 [package]
 name = "oxyaml_schema"
-description = "JSON Schema model and validator (draft-04/07/2019-09/2020-12) over YAML trees, with the same messages and best-match rules as yaml-language-server."
+description = "JSON Schema model and validator (draft-04/07/2019-09/2020-12) over YAML trees with the same messages and best-match rules as yaml-language-server; defines the `SchemaLoader` trait, does no I/O."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,5 +10,3 @@ publish = false
 
 [lints]
 workspace = true
-
-[dependencies]

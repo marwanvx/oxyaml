@@ -1,6 +1,6 @@
 [package]
 name = "oxyaml_ide"
-description = "Editor features over a parsed document and its schemas: diagnostics, completion, hover, symbols, folding, selection, links, anchors, formatting, code actions."
+description = "Editor features over a document and its schemas: diagnostics, completion, hover, symbols, folding, selection, links, anchors, rename, formatting, on-type formatting, code actions, code lens."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,5 +10,3 @@ publish = false
 
 [lints]
 workspace = true
-
-[dependencies]
