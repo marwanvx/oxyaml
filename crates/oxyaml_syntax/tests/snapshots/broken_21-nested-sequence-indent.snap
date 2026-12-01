@@ -1,0 +1,34 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..87..87]
+error BLOCK_AS_IMPLICIT_KEY 63..64 A block sequence may not be used as an implicit map key
+error MULTILINE_IMPLICIT_KEY 70..71 Implicit keys need to be on a single line
+error MISSING_CHAR 70..74 Implicit map keys need to be followed by map values
+error BLOCK_AS_IMPLICIT_KEY 77..78 A block sequence may not be used as an implicit map key
+error MULTILINE_IMPLICIT_KEY 77..78 Implicit keys need to be on a single line
+error MISSING_CHAR 77..87 Implicit map keys need to be followed by map values
+  map [0..87..87]
+    Some(Plain) "matrix" [0..6..6]
+    :
+      map [10..87..87]
+        Some(Plain) "include" [10..17..17]
+        :
+          seq [23..77..77]
+            map [25..77..77]
+              Some(Plain) "os" [25..27..27]
+              :
+                Some(Plain) "linux" [29..34..35]
+              Some(Plain) "versions" [41..49..49]
+              :
+                seq [59..63..63]
+                  Some(Plain) 1.0 [61..62..63]
+              seq [70..74..77]
+                Some(Plain) 2.0 [72..73..74]
+              :
+        seq [77..87..87]
+          map [79..87..87]
+            Some(Plain) "os" [79..81..81]
+            :
+              Some(Plain) "mac" [83..86..87]
+        :

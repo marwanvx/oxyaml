@@ -1,0 +1,22 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..67..67]
+error MULTIPLE_TAGS 9..14 A node can have at most one tag
+error MULTIPLE_ANCHORS 23..25 A node can have at most one anchor
+error ALIAS_PROPS 45..47 An alias node must not specify any properties
+error UNEXPECTED_TOKEN 61..66 Unexpected tag at node end
+  map [0..67..67]
+    Some(Plain) "a" [0..1..1]
+    :
+      Some(Plain) 1.0 [15..16..17] tag=tag:yaml.org,2002:int
+    Some(Plain) "b" [17..18..18]
+    :
+      Some(Plain) "value" [26..31..32] &y
+    Some(Plain) "c" [32..33..33]
+    :
+      *x [45..47..48]
+    Some(Plain) "d" [48..49..49]
+    :
+      flow-seq [57..60..67] tag=tag:yaml.org,2002:seq
+        Some(Plain) 1.0 [58..59..59]

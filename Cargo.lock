@@ -394,6 +394,7 @@ dependencies = [
 name = "oxyaml_syntax"
 version = "0.0.0"
 dependencies = [
+ "insta",
  "text-size",
 ]
 

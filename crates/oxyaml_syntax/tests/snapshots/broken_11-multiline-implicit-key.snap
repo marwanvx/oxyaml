@@ -1,0 +1,15 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..62..62]
+error MULTILINE_IMPLICIT_KEY 10..43 Implicit keys need to be on a single line
+  map [0..62..62]
+    Some(Plain) "config" [0..6..6]
+    :
+      map [10..62..62]
+        Some(QuoteDouble) "first part of key second part" [10..43..43]
+        :
+          Some(Plain) "value" [45..50..51]
+        Some(Plain) "other" [53..58..58]
+        :
+          Some(Plain) 1.0 [60..61..62]

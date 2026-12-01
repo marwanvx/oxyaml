@@ -1,0 +1,24 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..58..58]
+error MULTILINE_IMPLICIT_KEY 11..12 Implicit keys need to be on a single line
+error UNEXPECTED_TOKEN 11..12 Unexpected block-seq-ind on same line with key
+error MISSING_CHAR 11..11 Implicit map keys need to be followed by map values
+error BLOCK_AS_IMPLICIT_KEY 23..24 Nested mappings are not allowed in compact mappings
+error MULTILINE_IMPLICIT_KEY 23..36 Implicit keys need to be on a single line
+  map [0..58..58]
+    Some(Plain) "name" [0..4..4]
+    :
+      Some(Plain) "demo" [6..10..11]
+    Some(Plain) null [11..11..11]
+    :
+    Some(Plain) "key" [18..21..21]
+    :
+      map [23..58..58]
+        Some(Plain) "value stray" [23..36..36]
+        :
+          Some(Plain) "more" [38..42..43]
+        Some(Plain) "second" [43..49..49]
+        :
+          Some(Plain) "2 - x" [51..57..58]

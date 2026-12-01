@@ -1,0 +1,35 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..138..138]
+  map [0..138..138]
+    Some(Plain) "map" [0..3..3]
+    :
+      flow-map [5..63..64]
+        Some(Plain) "名前" [6..12..12]
+        :
+          Some(Plain) "太郎" [14..20..20]
+        Some(Plain) "🔑" [22..26..26]
+        :
+          Some(Plain) "🌍" [28..32..32]
+        Some(QuoteDouble) "ключ" [34..44..44]
+        :
+          Some(Plain) "значение" [46..62..62]
+    Some(Plain) "seq" [64..67..67]
+    :
+      flow-seq [69..106..107]
+        Some(Plain) "🍎" [70..74..74]
+        Some(Plain) "🍌" [76..80..80]
+        Some(QuoteDouble) "日本語" [82..93..93]
+        Some(Plain) "émoji😀" [95..105..105]
+    Some(Plain) "inline" [107..113..113]
+    :
+      flow-map [115..137..138]
+        Some(Plain) "a" [116..117..117]
+        :
+          flow-seq [119..136..136]
+            Some(Plain) "😀" [120..124..124]
+            flow-map [126..135..135]
+              Some(Plain) "🔥" [127..131..131]
+              :
+                Some(Plain) 1.0 [133..134..134]

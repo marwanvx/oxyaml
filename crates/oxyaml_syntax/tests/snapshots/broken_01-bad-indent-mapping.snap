@@ -1,0 +1,31 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..94..94]
+error BLOCK_AS_IMPLICIT_KEY 43..44 Nested mappings are not allowed in compact mappings
+error MULTILINE_IMPLICIT_KEY 43..56 Implicit keys need to be on a single line
+  map [0..94..94]
+    Some(Plain) "apiVersion" [0..10..10]
+    :
+      Some(Plain) "v1" [12..14..15]
+    Some(Plain) "kind" [15..19..19]
+    :
+      Some(Plain) "Pod" [21..24..25]
+    Some(Plain) "metadata" [25..33..33]
+    :
+      map [37..71..71]
+        Some(Plain) "name" [37..41..41]
+        :
+          map [43..71..71]
+            Some(Plain) "web labels" [43..56..56]
+            :
+              map [62..71..71]
+                Some(Plain) "app" [62..65..65]
+                :
+                  Some(Plain) "web" [67..70..71]
+    Some(Plain) "spec" [71..75..75]
+    :
+      map [79..94..94]
+        Some(Plain) "containers" [79..89..89]
+        :
+          flow-seq [91..93..94]

@@ -1,0 +1,41 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..131..131]
+error DUPLICATE_KEY 108..109 Map keys must be unique
+  map [0..131..131]
+    Some(Plain) "apiVersion" [0..10..10]
+    :
+      Some(Plain) "v1" [12..14..15]
+    Some(Plain) "kind" [15..19..19]
+    :
+      Some(Plain) "Service" [21..28..29]
+    Some(Plain) "metadata" [29..37..37]
+    :
+      map [41..51..51]
+        Some(Plain) "name" [41..45..45]
+        :
+          Some(Plain) "web" [47..50..51]
+    Some(Plain) "spec" [51..55..55]
+    :
+      map [59..131..131]
+        Some(Plain) "ports" [59..64..64]
+        :
+          seq [70..81..81]
+            map [72..81..81]
+              Some(Plain) "port" [72..76..76]
+              :
+                Some(Plain) 80.0 [78..80..81]
+        Some(Plain) "selector" [83..91..91]
+        :
+          map [97..106..106]
+            Some(Plain) "app" [97..100..100]
+            :
+              Some(Plain) "web" [102..105..106]
+        Some(Plain) "ports" [108..113..113]
+        :
+          seq [119..131..131]
+            map [121..131..131]
+              Some(Plain) "port" [121..125..125]
+              :
+                Some(Plain) 443.0 [127..130..131]

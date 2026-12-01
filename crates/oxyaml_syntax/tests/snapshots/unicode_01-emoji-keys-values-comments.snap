@@ -1,0 +1,25 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [25..140..140]
+  map [25..140..140]
+    Some(Plain) "🔑" [25..29..29] before=" 🚀 launch notes 🎉"
+    :
+      Some(QuoteDouble) "🌍 world" [31..43..44]
+    Some(Plain) "list" [44..48..48]
+    :
+      seq [52..109..109]
+        Some(Plain) "😀" [54..58..59]
+        map [63..109..109]
+          Some(Plain) "key 🧪" [63..71..71]
+          :
+            Some(Plain) "value 🔥" [73..83..109] comment=" trailing 🙂 comment"
+    Some(Plain) "nested" [109..115..115]
+    :
+      map [119..140..140]
+        Some(Plain) "🐍" [119..123..123]
+        :
+          map [129..140..140]
+            Some(Plain) "🦀" [129..133..133]
+            :
+              Some(Plain) "rust" [135..139..140]

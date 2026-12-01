@@ -1,0 +1,28 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..100..100]
+error UNEXPECTED_TOKEN 39..40 Block scalar header includes extra characters: |0
+error UNEXPECTED_TOKEN 77..78 Block scalar header includes extra characters: >9x
+error BAD_INDENT 79..80 All mapping items must start at the same column
+error MISSING_CHAR 89..99 Implicit map keys need to be followed by map values
+  map [0..100..100]
+    Some(Plain) "jobs" [0..4..4]
+    :
+      map [8..100..100]
+        Some(Plain) "test" [8..12..12]
+        :
+          map [18..100..100]
+            Some(Plain) "steps" [18..23..23]
+            :
+              seq [31..100..100]
+                map [33..62..62]
+                  Some(Plain) "run" [33..36..36]
+                  :
+                    Some(BlockLiteral) "echo hello\n" [38..62..62]
+                map [70..100..100]
+                  Some(Plain) "run" [70..73..73]
+                  :
+                    Some(BlockFolded) "" [75..79..79]
+                  Some(Plain) "echo there" [89..99..99]
+                  :

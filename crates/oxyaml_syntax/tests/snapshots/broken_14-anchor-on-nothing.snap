@@ -1,0 +1,18 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..51..51]
+error BAD_ALIAS 21..22 Anchor cannot be an empty string
+error UNEXPECTED_TOKEN 45..50 Unexpected scalar at node end
+  map [0..51..51]
+    Some(Plain) "base" [0..4..4]
+    :
+      Some(Plain) null [13..13..13] &anchor
+    Some(Plain) "other" [14..19..19]
+    :
+      Some(Plain) null [22..22..22] &
+    Some(Plain) "list" [23..27..27]
+    :
+      seq [31..51..51]
+        Some(Plain) null [36..36..36] &a1
+        *a1 [41..44..51]

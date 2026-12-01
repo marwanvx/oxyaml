@@ -1,0 +1,24 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..39..39]
+error UNEXPECTED_TOKEN 39..40 Unexpected flow-seq-end token in YAML stream: "]"
+error UNEXPECTED_TOKEN 41..44 Unexpected scalar token in YAML stream: "env"
+error UNEXPECTED_TOKEN 44..45 Unexpected map-value-ind token in YAML stream: ":"
+error UNEXPECTED_TOKEN 46..47 Unexpected flow-map-start token in YAML stream: "{"
+error UNEXPECTED_TOKEN 47..48 Unexpected scalar token in YAML stream: "A"
+error UNEXPECTED_TOKEN 48..49 Unexpected map-value-ind token in YAML stream: ":"
+error UNEXPECTED_TOKEN 50..51 Unexpected scalar token in YAML stream: "1"
+error UNEXPECTED_TOKEN 51..52 Unexpected flow-map-end token in YAML stream: "}"
+error UNEXPECTED_TOKEN 52..53 Unexpected flow-map-end token in YAML stream: "}"
+  map [0..39..39]
+    Some(Plain) "args" [0..4..4]
+    :
+      seq [8..23..23]
+        Some(Plain) "one" [10..13..14]
+        Some(Plain) "two]" [18..22..23]
+    Some(Plain) "ports" [23..28..28]
+    :
+      flow-seq [30..39..39]
+        Some(Plain) 80.0 [31..33..33]
+        Some(Plain) 443.0 [35..38..38]

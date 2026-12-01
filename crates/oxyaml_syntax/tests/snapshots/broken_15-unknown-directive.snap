@@ -1,0 +1,12 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [13..48..48]
+warning BAD_DIRECTIVE 0..12 Unknown directive %FOO
+  map [17..48..48]
+    Some(Plain) "apiVersion" [17..27..27]
+    :
+      Some(Plain) "v1" [29..31..32]
+    Some(Plain) "kind" [32..36..36]
+    :
+      Some(Plain) "Namespace" [38..47..48]

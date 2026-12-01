@@ -1,7 +1,59 @@
-//! YAML parsing: lossless tree with byte ranges, multi-document, YAML 1.1/1.2, custom tags; the `cst` module ports the eemeli/yaml lexer and CST parser; `LineIndex` for line/column and UTF-16 conversion.
+//! YAML parsing: lossless tree with byte ranges, multi-document, YAML 1.1/1.2, custom tags; the `cst` module ports the
+//! eemeli/yaml lexer and CST parser, `compose` its composer; `LineIndex` for line/column and UTF-16 conversion.
+//!
+//! `parse` is yaml-language-server's `parse()` (`parser/yamlParser07.js`): the eemeli/yaml 2.8.3 parser and
+//! composer with `strict: false`, `keepSourceTokens: true` and yls's tag list. Everything it returns is owned.
 
+mod compose;
 pub mod cst;
+pub mod doc;
+pub mod errors;
+mod js;
 mod line_index;
+pub mod nodes;
+pub mod schema;
 
+pub use compose::MAX_DEPTH;
+pub use doc::{Directives, Version, YamlDocument};
+pub use errors::{ErrorCode, YamlError};
+pub use js::JsString;
 pub use line_index::{ColumnUnit, LineCol, LineIndex};
+pub use nodes::{
+    Alias, Anchor, Map, Node, NodeKind, NodeRange, Pair, Scalar, ScalarStyle, ScalarValue, Seq,
+};
+pub use schema::{CustomTag, CustomTagKind};
 pub use text_size::{TextRange, TextSize};
+
+/// The options yls passes to the composer: `{ strict: false, version, keepSourceTokens: true, customTags }`.
+/// `custom_tags` are yls's `yaml.customTags` setting; `!include` is always present on top of them.
+#[derive(Clone, Debug)]
+pub struct ParseOptions {
+    pub version: Version,
+    pub custom_tags: Vec<CustomTag>,
+}
+
+impl Default for ParseOptions {
+    /// yls's `defaultOptions`: YAML 1.2, no custom tags.
+    fn default() -> Self {
+        ParseOptions {
+            version: Version::V1_2,
+            custom_tags: Vec::new(),
+        }
+    }
+}
+
+/// The documents of one file.
+#[derive(Clone, PartialEq, Debug)]
+pub struct ParsedFile {
+    pub documents: Vec<YamlDocument>,
+}
+
+/// Parses and composes `text`: `new Composer(options).compose(new Parser().parse(text), true, text.length)`.
+/// Never panics; nesting deeper than [`MAX_DEPTH`] collections gets a `RESOURCE_EXHAUSTION` error on the document.
+#[must_use]
+pub fn parse(text: &str, options: &ParseOptions) -> ParsedFile {
+    let tokens = cst::parse(text, false);
+    ParsedFile {
+        documents: compose::compose(text, &tokens.tokens, true, text.len(), options),
+    }
+}

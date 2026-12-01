@@ -1,0 +1,24 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..56..56]
+error DUPLICATE_KEY 33..34 Map keys must be unique
+  map [0..56..56]
+    Some(Plain) "resources" [0..9..9]
+    :
+      flow-map [11..40..41]
+        Some(Plain) "cpu" [12..15..15]
+        :
+          Some(Plain) 1.0 [17..18..18]
+        Some(Plain) "memory" [20..26..26]
+        :
+          Some(Plain) "2Gi" [28..31..31]
+        Some(Plain) "cpu" [33..36..36]
+        :
+          Some(Plain) 2.0 [38..39..39]
+    Some(Plain) "limits" [41..47..47]
+    :
+      flow-map [49..55..56]
+        Some(Plain) "a" [50..51..51]
+        :
+          Some(Plain) 1.0 [53..54..54]

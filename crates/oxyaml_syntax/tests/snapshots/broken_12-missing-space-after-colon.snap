@@ -1,0 +1,17 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..62..62]
+error MULTILINE_IMPLICIT_KEY 12..29 Implicit keys need to be on a single line
+  map [0..62..62]
+    Some(Plain) "metadata" [0..8..8]
+    :
+      map [12..43..43]
+        Some(Plain) "name:web labels" [12..29..29]
+        :
+          Some(Plain) "app:web" [35..42..43]
+    Some(Plain) "spec" [43..47..47]
+    :
+      flow-map [49..61..62]
+        Some(Plain) "replicas:3" [50..60..60]
+        :

@@ -1,0 +1,12 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [10..41..41]
+error MISSING_CHAR 10..11 Missing directives-end/doc-start indicator line
+  map [10..41..41]
+    Some(Plain) "apiVersion" [10..20..20]
+    :
+      Some(Plain) "v1" [22..24..25]
+    Some(Plain) "kind" [25..29..29]
+    :
+      Some(Plain) "Namespace" [31..40..41]

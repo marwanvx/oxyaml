@@ -1,0 +1,21 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..52..52]
+error TAB_AS_INDENT 17..18 Tabs are not allowed as indentation
+error TAB_AS_INDENT 31..32 Tabs are not allowed as indentation
+error TAB_AS_INDENT 39..42 Tabs are not allowed as indentation
+  map [0..52..52]
+    Some(Plain) "services" [0..8..8]
+    :
+      map [12..16..16]
+        Some(Plain) "web" [12..15..15]
+        :
+          Some(Plain) null [16..16..16]
+    Some(Plain) "image" [18..23..23]
+    :
+      Some(Plain) "nginx" [25..30..31]
+    Some(Plain) "ports" [32..37..37]
+    :
+      seq [42..52..52]
+        Some(QuoteDouble) "80:80" [44..51..52]

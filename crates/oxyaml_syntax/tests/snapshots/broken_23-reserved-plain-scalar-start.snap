@@ -1,0 +1,16 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..37..37]
+error BAD_SCALAR_START 17..18 Plain value cannot start with directive indicator character %
+error BAD_SCALAR_START 30..31 Plain value cannot start with reserved character @
+  map [0..37..37]
+    Some(Plain) "name" [0..4..4]
+    :
+      Some(Plain) "demo" [6..10..11]
+    Some(Plain) "port" [11..15..15]
+    :
+      Some(Plain) "%PORT%" [17..23..24]
+    Some(Plain) "user" [24..28..28]
+    :
+      Some(Plain) "@admin" [30..36..37]

@@ -1,0 +1,37 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..61..61]
+error BLOCK_IN_FLOW 5..7 Block collections are not allowed within flow collections
+error MISSING_CHAR 7..8 Missing , or : between flow sequence items
+error BLOCK_IN_FLOW 10..12 Block collections are not allowed within flow collections
+error MISSING_CHAR 12..13 Missing , or : between flow sequence items
+error BAD_SCALAR_START 25..26 Plain value cannot start with block scalar indicator |
+error BAD_SCALAR_START 38..39 Plain value cannot start with reserved character @
+error BAD_SCALAR_START 51..52 Plain value cannot start with reserved character `
+  map [0..61..61]
+    Some(Plain) "a" [0..1..1]
+    :
+      flow-seq [3..15..16]
+        flow-map [5..8..8]
+          seq [5..7..7]
+            Some(Plain) null [7..7..7]
+          :
+            Some(Plain) "x" [7..8..8]
+        flow-map [10..13..14]
+          seq [10..12..12]
+            Some(Plain) null [12..12..12]
+          :
+            Some(Plain) "y" [12..13..14]
+    Some(Plain) "b" [16..17..17]
+    :
+      flow-map [19..34..35]
+        Some(Plain) "key" [20..23..23]
+        :
+          Some(Plain) "| text" [25..33..33]
+    Some(Plain) "c" [35..36..36]
+    :
+      Some(Plain) "@reserved" [38..47..48]
+    Some(Plain) "d" [48..49..49]
+    :
+      Some(Plain) "`backtick" [51..60..61]

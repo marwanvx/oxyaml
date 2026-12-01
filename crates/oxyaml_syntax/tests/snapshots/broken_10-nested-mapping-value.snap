@@ -1,0 +1,24 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..82..82]
+error BLOCK_AS_IMPLICIT_KEY 27..28 Nested mappings are not allowed in compact mappings
+  map [0..82..82]
+    Some(Plain) "services" [0..8..8]
+    :
+      map [12..82..82]
+        Some(Plain) "db" [12..14..14]
+        :
+          map [20..82..82]
+            Some(Plain) "image" [20..25..25]
+            :
+              map [27..82..82]
+                Some(Plain) "postgres" [27..35..35]
+                :
+                  Some(Plain) 15.0 [37..39..40]
+                Some(Plain) "environment" [44..55..55]
+                :
+                  map [63..82..82]
+                    Some(Plain) "POSTGRES_USER" [63..76..76]
+                    :
+                      Some(Plain) "app" [78..81..82]

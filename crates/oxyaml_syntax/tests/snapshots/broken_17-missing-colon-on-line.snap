@@ -1,0 +1,15 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..42..42]
+error MULTILINE_IMPLICIT_KEY 22..38 Implicit keys need to be on a single line
+  map [0..42..42]
+    Some(Plain) "name" [0..4..4]
+    :
+      Some(Plain) "build" [6..11..12]
+    Some(Plain) "run" [12..15..15]
+    :
+      Some(Plain) "make" [17..21..22]
+    Some(Plain) "env test retries" [22..38..38]
+    :
+      Some(Plain) 3.0 [40..41..42]

@@ -1,7 +1,9 @@
-//! CST dump for tools/syntax-diff: `cargo run --release -p oxyaml_syntax --example dump -- cst FILE...`
-//! prints one JSON line per file (the CST token list in eemeli/yaml's shape, offsets in UTF-8 bytes, `null`
-//! for an unreadable file). `run FILE` does a single parse (for timing and peak memory).
+//! Dumps for tools/syntax-diff: `cargo run --release -p oxyaml_syntax --example dump -- cst|doc FILE...`
+//! prints one JSON line per file (`cst`: the CST token list in eemeli/yaml's shape; `doc`: the composed
+//! documents in the shape of tools/syntax-diff/modes/doc.mjs; offsets in UTF-8 bytes, `null` for an unreadable
+//! file). `run FILE` does a single parse (for timing and peak memory).
 use oxyaml_syntax::cst::{self, Item, Key, Node, Prop, Tok};
+use oxyaml_syntax::{NodeKind, ParseOptions, ScalarValue, YamlDocument, YamlError};
 use std::fmt::Write;
 
 fn s(out: &mut String, v: &str) {
@@ -209,6 +211,224 @@ fn tokens(out: &mut String, ts: &[Node<'_>]) {
     out.push(']');
 }
 
+// ---- doc mode: the composed documents
+
+fn units(out: &mut String, u: &[u16]) {
+    out.push('"');
+    for r in char::decode_utf16(u.iter().copied()) {
+        match r {
+            Ok(c) => {
+                let mut b = [0u8; 4];
+                let t = c.encode_utf8(&mut b);
+                let mut tmp = String::new();
+                s(&mut tmp, t);
+                out.push_str(&tmp[1..tmp.len() - 1]);
+            }
+            Err(e) => {
+                let _ = write!(out, "\\u{:04x}", e.unpaired_surrogate());
+            }
+        }
+    }
+    out.push('"');
+}
+
+fn value(out: &mut String, v: &ScalarValue) {
+    match v {
+        ScalarValue::Null => out.push_str("{\"t\":\"null\"}"),
+        ScalarValue::Undefined => out.push_str("{\"t\":\"undef\"}"),
+        ScalarValue::Bool(b) => {
+            let _ = write!(out, "{{\"t\":\"bool\",\"v\":{b}}}");
+        }
+        ScalarValue::Number(n) => {
+            if n.is_nan() {
+                out.push_str("{\"t\":\"num\",\"v\":\"NaN\"}");
+            } else {
+                let _ = write!(out, "{{\"t\":\"num\",\"v\":\"{:016x}\"}}", n.to_bits());
+            }
+        }
+        ScalarValue::String(t) => {
+            out.push_str("{\"t\":\"str\",\"v\":");
+            s(out, t);
+            out.push('}');
+        }
+        ScalarValue::Binary(b) => {
+            out.push_str("{\"t\":\"bin\",\"v\":\"");
+            for x in b {
+                let _ = write!(out, "{x:02x}");
+            }
+            out.push_str("\"}");
+        }
+        ScalarValue::Timestamp(ms) => {
+            if ms.is_nan() {
+                out.push_str("{\"t\":\"date\",\"v\":\"NaN\"}");
+            } else {
+                let _ = write!(out, "{{\"t\":\"date\",\"v\":\"{:016x}\"}}", ms.to_bits());
+            }
+        }
+        ScalarValue::MergeKey => out.push_str("{\"t\":\"sym\"}"),
+        ScalarValue::LoneSurrogateString(u) => {
+            out.push_str("{\"t\":\"str\",\"v\":");
+            units(out, u);
+            out.push('}');
+        }
+    }
+}
+
+fn range3(out: &mut String, r: oxyaml_syntax::NodeRange) {
+    let _ = write!(
+        out,
+        "[{},{},{}]",
+        u32::from(r.start),
+        u32::from(r.value_end),
+        u32::from(r.end)
+    );
+}
+
+fn dnode(out: &mut String, n: &oxyaml_syntax::Node, src: &str) {
+    out.push_str("{\"range\":");
+    range3(out, n.range);
+    let _ = write!(out, ",\"spaceBefore\":{}", n.space_before);
+    if let Some(t) = &n.tag {
+        out.push_str(",\"tag\":");
+        s(out, t);
+    }
+    if let Some(a) = &n.anchor {
+        // the anchor token must be "&" + name in the source: the oracle cannot say where the token is
+        let r = std::ops::Range::<usize>::from(a.range);
+        assert_eq!(
+            src.get(r),
+            Some(format!("&{}", a.name).as_str()),
+            "anchor range"
+        );
+        out.push_str(",\"anchor\":");
+        s(out, &a.name);
+    }
+    if let Some(c) = &n.comment {
+        out.push_str(",\"comment\":");
+        s(out, c);
+    }
+    if let Some(c) = &n.comment_before {
+        out.push_str(",\"commentBefore\":");
+        s(out, c);
+    }
+    match &n.kind {
+        NodeKind::Scalar(sc) => {
+            out.push_str(",\"kind\":\"scalar\"");
+            if let Some(st) = sc.style {
+                let _ = write!(out, ",\"type\":\"{}\"", st.as_str());
+            }
+            out.push_str(",\"value\":");
+            value(out, &sc.value);
+        }
+        NodeKind::Map(m) => {
+            let _ = write!(out, ",\"kind\":\"map\",\"flow\":{},\"items\":[", m.flow);
+            for (i, p) in m.items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str("{\"key\":");
+                dnode(out, &p.key, src);
+                out.push_str(",\"value\":");
+                match &p.value {
+                    Some(v) => dnode(out, v, src),
+                    None => out.push_str("null"),
+                }
+                out.push('}');
+            }
+            out.push(']');
+        }
+        NodeKind::Seq(q) => {
+            let _ = write!(out, ",\"kind\":\"seq\",\"flow\":{},\"items\":[", q.flow);
+            for (i, it) in q.items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                dnode(out, it, src);
+            }
+            out.push(']');
+        }
+        NodeKind::PairSeq(q) => {
+            let _ = write!(out, ",\"kind\":\"seq\",\"flow\":{},\"items\":[", q.flow);
+            for (i, p) in q.items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str("{\"kind\":\"pair\",\"key\":");
+                dnode(out, &p.key, src);
+                out.push_str(",\"value\":");
+                match &p.value {
+                    Some(v) => dnode(out, v, src),
+                    None => out.push_str("null"),
+                }
+                out.push('}');
+            }
+            out.push(']');
+        }
+        NodeKind::Alias(a) => {
+            out.push_str(",\"kind\":\"alias\",\"source\":");
+            s(out, &a.source);
+        }
+    }
+    out.push('}');
+}
+
+fn derrors(out: &mut String, es: &[YamlError]) {
+    out.push('[');
+    for (i, e) in es.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        let _ = write!(out, "{{\"code\":\"{}\",\"message\":", e.code.as_str());
+        s(out, &e.message);
+        let _ = write!(
+            out,
+            ",\"pos\":[{},{}]}}",
+            u32::from(e.range.start()),
+            u32::from(e.range.end())
+        );
+    }
+    out.push(']');
+}
+
+fn ddoc(out: &mut String, d: &YamlDocument, src: &str) {
+    out.push_str("{\"errors\":");
+    derrors(out, &d.errors);
+    out.push_str(",\"warnings\":");
+    derrors(out, &d.warnings);
+    let _ = write!(
+        out,
+        ",\"version\":\"{}\",\"explicit\":{},\"docStart\":{},\"docEnd\":{},\"tags\":{{",
+        d.directives.yaml.version.as_str(),
+        d.directives.yaml.explicit,
+        d.directives.doc_start,
+        d.directives.doc_end
+    );
+    for (i, (h, p)) in d.directives.tags.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        s(out, h);
+        out.push(':');
+        s(out, p);
+    }
+    out.push_str("},\"range\":");
+    range3(out, d.range);
+    if let Some(c) = &d.comment {
+        out.push_str(",\"comment\":");
+        s(out, c);
+    }
+    if let Some(c) = &d.comment_before {
+        out.push_str(",\"commentBefore\":");
+        s(out, c);
+    }
+    out.push_str(",\"contents\":");
+    match &d.contents {
+        Some(n) => dnode(out, n, src),
+        None => out.push_str("null"),
+    }
+    out.push('}');
+}
+
 fn read(path: &str) -> Option<String> {
     let bytes = std::fs::read(path).ok()?;
     Some(String::from_utf8_lossy(&bytes).into_owned())
@@ -229,6 +449,24 @@ fn main() {
                 println!("{out}");
             }
         }
+        Some("doc") => {
+            for p in args.iter().skip(1) {
+                let Some(src) = read(p) else {
+                    println!("null");
+                    continue;
+                };
+                let file = oxyaml_syntax::parse(&src, &ParseOptions::default());
+                let mut out = String::from("[");
+                for (i, d) in file.documents.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    ddoc(&mut out, d, &src);
+                }
+                out.push(']');
+                println!("{out}");
+            }
+        }
         Some("run") => {
             let Some(src) = args.get(1).and_then(|p| read(p)) else {
                 return;
@@ -236,6 +474,6 @@ fn main() {
             let r = cst::parse(&src, true);
             println!("{} top-level tokens", r.tokens.len());
         }
-        _ => eprintln!("usage: dump cst FILE... | run FILE"),
+        _ => eprintln!("usage: dump cst|doc FILE... | run FILE"),
     }
 }

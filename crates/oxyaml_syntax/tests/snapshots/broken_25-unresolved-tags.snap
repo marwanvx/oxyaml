@@ -1,0 +1,18 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..33..33]
+error TAG_RESOLVE_FAILED 3..8 Verbatim tags must end with a >
+error TAG_RESOLVE_FAILED 16..20 Could not resolve tag: !e!x
+error TAG_RESOLVE_FAILED 26..30 Could not resolve tag: !h!y
+warning TAG_RESOLVE_FAILED 3..8 Unresolved tag: ba
+  map [0..33..33]
+    Some(Plain) "a" [0..1..1]
+    :
+      Some(Plain) "tag" [9..12..13] tag=ba
+    Some(Plain) "b" [13..14..14]
+    :
+      Some(Plain) 1.0 [21..22..23]
+    Some(Plain) "c" [23..24..24]
+    :
+      Some(Plain) 2.0 [31..32..33]

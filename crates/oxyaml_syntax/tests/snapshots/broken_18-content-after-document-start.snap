@@ -1,0 +1,19 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..31..31]
+  map [0..31..31]
+    Some(Plain) "apiVersion" [0..10..10]
+    :
+      Some(Plain) "v1" [12..14..15]
+    Some(Plain) "kind" [15..19..19]
+    :
+      Some(Plain) "Namespace" [21..30..31]
+---
+doc [31..57..57]
+error MISSING_CHAR 35..36 Block collection cannot start on same line with directives-end marker
+error MULTILINE_IMPLICIT_KEY 35..50 Implicit keys need to be on a single line
+  map [35..57..57]
+    Some(Plain) "metadata name" [35..50..50]
+    :
+      Some(Plain) "demo" [52..56..57]

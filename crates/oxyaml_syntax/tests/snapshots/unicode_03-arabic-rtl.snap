@@ -1,0 +1,19 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..140..140]
+  map [0..140..140]
+    Some(Plain) "الاسم" [0..10..10]
+    :
+      Some(Plain) "محمد" [12..20..21]
+    Some(Plain) "المدينة" [21..35..35]
+    :
+      Some(Plain) "القاهرة" [37..51..52]
+    Some(Plain) "قائمة" [52..62..62]
+    :
+      seq [66..92..92]
+        Some(Plain) "واحد" [68..76..77]
+        Some(Plain) "اثنان" [81..91..92]
+    Some(Plain) "mixed" [92..97..97]
+    :
+      Some(QuoteDouble) "text עברית and العربية 123" [99..139..140]

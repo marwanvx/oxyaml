@@ -1,0 +1,19 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..97..97]
+  map [0..97..97]
+    Some(Plain) "name" [0..4..4]
+    :
+      Some(Plain) "crlf-file" [6..15..17]
+    Some(Plain) "items" [17..22..22]
+    :
+      seq [27..50..50]
+        Some(Plain) "日本語" [29..38..40]
+        Some(Plain) "🚀" [44..48..50]
+    Some(Plain) "block" [50..55..55]
+    :
+      Some(BlockLiteral) "line a\nline b 😀\n" [57..85..85]
+    Some(Plain) "last" [85..89..89]
+    :
+      Some(Plain) "done" [91..95..97]

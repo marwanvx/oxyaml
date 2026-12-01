@@ -1,0 +1,24 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..97..97]
+error BAD_INDENT 81..82 Flow sequence in block collection must be sufficiently indented and end with a ]
+  map [0..97..97]
+    Some(Plain) "services" [0..8..8]
+    :
+      map [12..97..97]
+        Some(Plain) "web" [12..15..15]
+        :
+          map [21..97..97]
+            Some(Plain) "image" [21..26..26]
+            :
+              Some(Plain) "nginx" [28..33..34]
+            Some(Plain) "command" [38..45..45]
+            :
+              flow-seq [47..81..81]
+                Some(QuoteDouble) "nginx" [48..55..55]
+                Some(QuoteDouble) "-g" [57..61..61]
+                Some(QuoteDouble) "daemon off;" [63..76..81]
+            Some(Plain) "restart" [81..88..88]
+            :
+              Some(Plain) "always" [90..96..97]

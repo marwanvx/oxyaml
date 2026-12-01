@@ -1,0 +1,25 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [22..71..71]
+commentBefore " 🌐 multi-document"
+  map [26..71..71]
+    Some(Plain) "greeting" [26..34..34]
+    :
+      Some(Plain) "Привет, мир" [36..56..57]
+    Some(Plain) "emoji" [57..62..62]
+    :
+      Some(QuoteDouble) "🙂" [64..70..71]
+---
+doc [71..140..144]
+  seq [75..140..140]
+    Some(Plain) "ελληνικά" [77..93..94]
+    Some(Plain) "עברית" [96..106..107]
+    Some(Plain) "ไทย" [109..118..119]
+    Some(Plain) "हिन\u{94d}दी" [121..139..140]
+---
+doc [144..160..160]
+  map [148..160..160]
+    Some(Plain) "final" [148..153..153]
+    :
+      Some(Plain) "🏁" [155..159..160]

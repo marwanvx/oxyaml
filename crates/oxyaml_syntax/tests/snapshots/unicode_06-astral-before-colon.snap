@@ -1,0 +1,20 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..92..92]
+  map [0..92..92]
+    Some(Plain) "😀" [0..4..4]
+    :
+      Some(Plain) "after astral key" [6..22..23]
+    Some(Plain) "key😀" [23..30..30]
+    :
+      Some(Plain) "value" [32..37..38]
+    Some(QuoteDouble) "quoted😀" [38..50..50]
+    :
+      Some(Plain) "value2" [52..58..59]
+    Some(Plain) "🧩" [61..65..65]
+    :
+      Some(Plain) "complex" [68..75..76]
+    Some(Plain) "x" [76..77..77]
+    :
+      Some(Plain) "𝒜𝒷𝒸" [79..91..92]

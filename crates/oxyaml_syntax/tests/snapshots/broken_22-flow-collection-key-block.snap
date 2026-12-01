@@ -1,0 +1,23 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..38..38]
+error BAD_INDENT 8..9 All mapping items must start at the same column
+error MULTILINE_IMPLICIT_KEY 2..3 Implicit keys need to be on a single line
+error BAD_INDENT 8..9 Flow sequence in block collection must be sufficiently indented and end with a ]
+error BAD_INDENT 34..35 Flow sequence in block collection must be sufficiently indented and end with a ]
+  map [0..38..38]
+    map [8..38..38]
+      flow-seq [2..8..8]
+        Some(Plain) "a" [3..4..4]
+        Some(Plain) "b" [6..7..8]
+      :
+        Some(Plain) "value" [10..15..16]
+      Some(Plain) "list" [16..20..20]
+      :
+        seq [24..38..38]
+          flow-seq [26..34..34]
+            Some(Plain) 1.0 [27..28..28]
+            Some(Plain) 2.0 [30..31..34]
+          Some(Plain) 3.0 [36..37..38]
+    :

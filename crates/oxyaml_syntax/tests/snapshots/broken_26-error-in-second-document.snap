@@ -1,0 +1,37 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..53..53]
+  map [0..53..53]
+    Some(Plain) "apiVersion" [0..10..10]
+    :
+      Some(Plain) "v1" [12..14..15]
+    Some(Plain) "kind" [15..19..19]
+    :
+      Some(Plain) "Namespace" [21..30..31]
+    Some(Plain) "metadata" [31..39..39]
+    :
+      map [43..53..53]
+        Some(Plain) "name" [43..47..47]
+        :
+          Some(Plain) "one" [49..52..53]
+---
+doc [53..121..121]
+error BAD_INDENT 121..122 Flow sequence in block collection must be sufficiently indented and end with a ]
+  map [57..121..121]
+    Some(Plain) "apiVersion" [57..67..67]
+    :
+      Some(Plain) "v1" [69..71..72]
+    Some(Plain) "kind" [72..76..76]
+    :
+      Some(Plain) "Service" [78..85..86]
+    Some(Plain) "metadata" [86..94..94]
+    :
+      map [98..121..121]
+        Some(Plain) "name" [98..102..102]
+        :
+          Some(Plain) "two" [104..107..108]
+        Some(Plain) "ports" [110..115..115]
+        :
+          flow-seq [117..121..121]
+            Some(Plain) 80.0 [118..120..121]

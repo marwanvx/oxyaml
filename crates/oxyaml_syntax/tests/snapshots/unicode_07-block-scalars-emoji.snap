@@ -1,0 +1,17 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..152..152]
+  map [0..152..152]
+    Some(Plain) "literal" [0..7..7]
+    :
+      Some(BlockLiteral) "line one 🎉\nline two 🌈\n  indented 🔥\n" [9..61..61]
+    Some(Plain) "folded" [61..67..67]
+    :
+      Some(BlockFolded) "folded 😀 text that continues here ✨\n" [69..116..116]
+    Some(Plain) "keep" [116..120..120]
+    :
+      Some(BlockLiteral) "trailing 🚀\n\n" [122..142..142]
+    Some(Plain) "after" [142..147..147]
+    :
+      Some(Plain) "ok" [149..151..152]

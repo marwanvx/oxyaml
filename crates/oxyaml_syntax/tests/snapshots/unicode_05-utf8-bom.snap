@@ -1,0 +1,13 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [40..78..78]
+  map [40..78..78]
+    Some(Plain) "name" [40..44..44] before=" file starts with a byte order mark"
+    :
+      Some(Plain) "bom-file" [46..54..55]
+    Some(Plain) "items" [55..60..60]
+    :
+      seq [64..78..78]
+        Some(Plain) "🎈" [66..70..71]
+        Some(Plain) "é" [75..77..78]

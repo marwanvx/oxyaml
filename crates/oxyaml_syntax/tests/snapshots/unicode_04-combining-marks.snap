@@ -1,0 +1,20 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..150..150]
+  map [0..150..150]
+    Some(Plain) "cafe\u{301}" [0..6..6]
+    :
+      Some(Plain) "cre\u{300}me bru\u{302}le\u{301}e" [8..26..27]
+    Some(Plain) "n\u{303}" [27..30..30]
+    :
+      Some(Plain) "man\u{303}ana" [32..40..41]
+    Some(Plain) "zalgo" [41..46..46]
+    :
+      Some(QuoteDouble) "z\u{361}\u{35c}a\u{334}l\u{336}g\u{338}o" [48..65..66]
+    Some(Plain) "dev" [66..69..69]
+    :
+      Some(QuoteDouble) "नमस\u{94d}त\u{947}" [71..91..92]
+    Some(Plain) "flag" [92..96..96]
+    :
+      Some(Plain) "🇫🇷 and 👨\u{200d}👩\u{200d}👧\u{200d}👦 and 👍🏽" [98..149..150]

@@ -1,0 +1,16 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..57..57]
+error BAD_DQ_ESCAPE 19..20 Invalid escape sequence \p
+error BAD_DQ_ESCAPE 33..34 Invalid escape sequence \q
+  map [0..57..57]
+    Some(Plain) "env" [0..3..3]
+    :
+      map [7..57..57]
+        Some(Plain) "PATTERN" [7..14..14]
+        :
+          Some(QuoteDouble) "C:\\path\to\u{c}ile \\q" [16..36..37]
+        Some(Plain) "GREETING" [39..47..47]
+        :
+          Some(QuoteDouble) "hello" [49..56..57]

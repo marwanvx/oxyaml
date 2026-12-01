@@ -1,0 +1,28 @@
+---
+source: crates/oxyaml_syntax/tests/doc_snapshots.rs
+---
+doc [0..173..173]
+  map [0..173..173]
+    Some(Plain) "名前" [0..6..6]
+    :
+      Some(Plain) "山田太郎" [8..20..21]
+    Some(Plain) "都市" [21..27..27]
+    :
+      Some(Plain) "東京" [29..35..36]
+    Some(Plain) "설명" [36..42..42]
+    :
+      Some(Plain) "한국어 문서입니다" [44..69..70]
+    Some(Plain) "项目" [70..76..76]
+    :
+      seq [80..173..173]
+        map [82..136..136]
+          Some(Plain) "名称" [82..88..88]
+          :
+            Some(Plain) "中文测试" [90..102..103]
+          Some(Plain) "说明" [107..113..113]
+          :
+            Some(QuoteDouble) "引号内的文本" [115..135..136]
+        map [140..173..173]
+          Some(Plain) "名称" [140..146..146]
+          :
+            Some(Plain) "ひらがなカタカナ" [148..172..173]
