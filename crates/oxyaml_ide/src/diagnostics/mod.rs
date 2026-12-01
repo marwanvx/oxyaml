@@ -15,7 +15,8 @@ use std::borrow::Cow;
 use std::collections::HashSet;
 
 use oxyaml_syntax::{
-    ColumnUnit, ErrorCode, LineCol, LineIndex, ParseOptions, YamlError, is_js_space, parse_with,
+    ColumnUnit, ErrorCode, LineCol, LineIndex, ParseOptions, ParsedFile, YamlError, is_js_space,
+    parse_with,
 };
 
 use positions::Positions;
@@ -66,8 +67,12 @@ pub struct Document<'a> {
 
 /// What the language server publishes for a document: `doValidation` and then the handler's tail.
 #[must_use]
-pub fn diagnostics(document: Document<'_>, options: &ParseOptions) -> Vec<Diagnostic> {
-    let mut diagnostics = do_validation(document, options);
+pub fn diagnostics(
+    document: Document<'_>,
+    options: &ParseOptions,
+    file: &ParsedFile,
+) -> Vec<Diagnostic> {
+    let mut diagnostics = do_validation(document, options, file);
     // handler: "Convert all warnings to errors"
     for diagnostic in &mut diagnostics {
         if diagnostic.severity == Severity::Warning {
@@ -77,9 +82,13 @@ pub fn diagnostics(document: Document<'_>, options: &ParseOptions) -> Vec<Diagno
     remove_duplicates(diagnostics)
 }
 
-/// `YAMLValidation.doValidation` with `validationEnabled` true and no schema.
+/// `YAMLValidation.doValidation` with `validationEnabled` true and no schema. `file` is `document.text` parsed with `options` (the caller caches it); a whitespace-only text is parsed here instead.
 #[must_use]
-pub fn do_validation(document: Document<'_>, options: &ParseOptions) -> Vec<Diagnostic> {
+pub fn do_validation(
+    document: Document<'_>,
+    options: &ParseOptions,
+    file: &ParsedFile,
+) -> Vec<Diagnostic> {
     // `yamlDocumentsCache.getYamlDocument(textDocument, options, true)`: text with only whitespace is wrapped in `{}`
     // "to force schema selection". Offsets then refer to the wrapped text, positions to the document (see `Positions`).
     let parsed: Cow<'_, str> = if document.text.chars().all(is_js_space) {
@@ -87,7 +96,13 @@ pub fn do_validation(document: Document<'_>, options: &ParseOptions) -> Vec<Diag
     } else {
         Cow::Borrowed(document.text)
     };
-    let file = parse_with(&parsed, options, Some(document.text));
+    let wrapped;
+    let file = if matches!(parsed, Cow::Owned(_)) {
+        wrapped = parse_with(&parsed, options, Some(document.text));
+        &wrapped
+    } else {
+        file
+    };
 
     // yls's `parse()` throws here (stack overflow); `doValidation` catches it and nothing was collected yet.
     // oxyaml_syntax reports the same inputs as a RESOURCE_EXHAUSTION error or a cut alias conversion.
@@ -175,6 +190,7 @@ mod tests {
 
     fn run(text: &str) -> Vec<Diagnostic> {
         let index = LineIndex::new(text);
+        let file = parse_with(text, &ParseOptions::default(), Some(text));
         diagnostics(
             Document {
                 text,
@@ -182,6 +198,7 @@ mod tests {
                 unit: ColumnUnit::Utf16,
             },
             &ParseOptions::default(),
+            &file,
         )
     }
 

@@ -108,6 +108,7 @@ fn compute(document: &Document, settings: &Settings, unit: ColumnUnit) -> Vec<Va
             unit,
         },
         &options,
+        &document.parsed(&options),
     );
     diagnostics.iter().map(to_json).collect()
 }

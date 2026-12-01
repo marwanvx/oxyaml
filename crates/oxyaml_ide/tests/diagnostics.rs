@@ -5,7 +5,7 @@ use std::fmt::Write;
 use std::path::Path;
 
 use oxyaml_ide::diagnostics::{Document, diagnostics};
-use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions};
+use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions, parse_with};
 
 fn snapshots(dir: &str) {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -21,6 +21,7 @@ fn snapshots(dir: &str) {
     for path in files {
         let text = std::fs::read_to_string(&path).expect("utf-8 corpus file");
         let index = LineIndex::new(&text);
+        let file = parse_with(&text, &ParseOptions::default(), Some(&text));
         let found = diagnostics(
             Document {
                 text: &text,
@@ -28,6 +29,7 @@ fn snapshots(dir: &str) {
                 unit: ColumnUnit::Utf16,
             },
             &ParseOptions::default(),
+            &file,
         );
         let mut body = String::new();
         for d in &found {

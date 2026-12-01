@@ -28,7 +28,7 @@ pub use text_size::{TextRange, TextSize};
 
 /// The options yls passes to the composer: `{ strict: false, version, keepSourceTokens: true, customTags }`.
 /// `custom_tags` are yls's `yaml.customTags` setting; `!include` is always present on top of them.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ParseOptions {
     pub version: Version,
     pub custom_tags: Vec<CustomTag>,

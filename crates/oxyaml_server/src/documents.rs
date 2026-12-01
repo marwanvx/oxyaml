@@ -1,12 +1,12 @@
 //! The open documents: text, version and line index, shared with background tasks as `Arc`s.
 
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use gen_lsp_types::{
     Position, Range, TextDocumentContentChangeEvent, TextDocumentContentChangePartial, Uri,
 };
-use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex};
+use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
 
 use crate::cancel::{CancelToken, Generation};
 
@@ -18,6 +18,8 @@ pub(crate) struct Document {
     line_index: LineIndex,
     /// Advanced by every edit, so work started for an older version sees its token cancelled.
     generation: Generation,
+    /// One parse per options (yls's `yamlDocumentsCache`); at most two: diagnostics and structure differ only with custom tags.
+    parses: Mutex<Vec<(ParseOptions, Arc<ParsedFile>)>>,
 }
 
 impl Document {
@@ -28,7 +30,28 @@ impl Document {
             version,
             line_index,
             generation: Generation::default(),
+            parses: Mutex::default(),
         }
+    }
+
+    /// The text parsed with `options`, shared by every request on this version.
+    pub(crate) fn parsed(&self, options: &ParseOptions) -> Arc<ParsedFile> {
+        let find = |parses: &[(ParseOptions, Arc<ParsedFile>)]| {
+            parses
+                .iter()
+                .find(|(o, _)| o == options)
+                .map(|(_, f)| Arc::clone(f))
+        };
+        if let Some(hit) = find(&self.parses.lock().unwrap_or_else(PoisonError::into_inner)) {
+            return hit;
+        }
+        // the lock is not held while parsing; a racing parse of the same options is dropped
+        let file = Arc::new(parse_with(&self.text, options, Some(&self.text)));
+        let mut parses = self.parses.lock().unwrap_or_else(PoisonError::into_inner);
+        find(&parses).unwrap_or_else(|| {
+            parses.push((options.clone(), Arc::clone(&file)));
+            file
+        })
     }
 
     #[cfg_attr(
@@ -97,7 +120,27 @@ impl Document {
             version,
             line_index,
             generation: self.generation.clone(),
+            parses: Mutex::default(),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_is_shared_per_version_and_options() {
+        let doc = Document::new("a: 1\n".to_owned(), 1);
+        let options = ParseOptions::default();
+        assert!(Arc::ptr_eq(&doc.parsed(&options), &doc.parsed(&options)));
+        let edit = TextDocumentContentChangeEvent::TextDocumentContentChangeWholeDocument(
+            gen_lsp_types::TextDocumentContentChangeWholeDocument {
+                text: "b: 2\n".to_owned(),
+            },
+        );
+        let next = doc.updated(&[edit], 2, ColumnUnit::Utf16);
+        assert!(!Arc::ptr_eq(&doc.parsed(&options), &next.parsed(&options)));
     }
 }
 

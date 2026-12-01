@@ -2,13 +2,15 @@
 //! `languageserver/handlers/languageHandlers.js`: a background task over the snapshot's document; the answer for a
 //! document that is not open is null.
 
+use std::sync::Arc;
+
 use gen_lsp_types::Uri;
 use lsp_server::ErrorCode;
 use oxyaml_ide::diagnostics::{Document as IdeDocument, Range};
 use oxyaml_ide::folding::{self, FoldingRange};
 use oxyaml_ide::selection_ranges;
 use oxyaml_ide::symbols::{self, FlatSymbol, HierarchicalSymbol, JsValue};
-use oxyaml_syntax::{LineCol, ParseOptions, ParsedFile, Version, parse_with};
+use oxyaml_syntax::{LineCol, ParseOptions, ParsedFile, Version};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
@@ -53,7 +55,7 @@ fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
 
 /// The tree yls's `yamlDocumentsCache.getYamlDocument(document)` hands to these features: parsed with the options of the
 /// last validation unless it used custom tags, which this call's default options replace.
-fn parsed(snapshot: &Snapshot, document: &Document) -> ParsedFile {
+fn parsed(snapshot: &Snapshot, document: &Document) -> Arc<ParsedFile> {
     let settings = &snapshot.settings;
     let options = if settings.custom_tags.is_empty() {
         let version = match settings.yaml_version {
@@ -64,7 +66,7 @@ fn parsed(snapshot: &Snapshot, document: &Document) -> ParsedFile {
     } else {
         ParseOptions::default()
     };
-    parse_with(document.text(), &options, Some(document.text()))
+    document.parsed(&options)
 }
 
 fn ide_document<'a>(snapshot: &Snapshot, document: &'a Document) -> IdeDocument<'a> {
