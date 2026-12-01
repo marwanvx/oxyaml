@@ -1,0 +1,12 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+3:16-3:18 Error code=0 tags=[] Unexpected flow-seq-end token in YAML stream: "]"
+4:0-4:13 Error code=0 tags=[] Unexpected scalar token in YAML stream: "env"
+4:3-4:13 Error code=0 tags=[] Unexpected map-value-ind token in YAML stream: ":"
+4:5-4:13 Error code=0 tags=[] Unexpected flow-map-start token in YAML stream: "{"
+4:6-4:13 Error code=0 tags=[] Unexpected scalar token in YAML stream: "A"
+4:7-4:13 Error code=0 tags=[] Unexpected map-value-ind token in YAML stream: ":"
+4:9-4:13 Error code=0 tags=[] Unexpected scalar token in YAML stream: "1"
+4:10-4:13 Error code=0 tags=[] Unexpected flow-map-end token in YAML stream: "}"
+4:11-4:13 Error code=0 tags=[] Unexpected flow-map-end token in YAML stream: "}"

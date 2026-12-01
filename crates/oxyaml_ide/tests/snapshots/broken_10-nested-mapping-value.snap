@@ -1,0 +1,4 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+2:11-2:24 Error code=0 tags=[] Nested mappings are not allowed in compact mappings

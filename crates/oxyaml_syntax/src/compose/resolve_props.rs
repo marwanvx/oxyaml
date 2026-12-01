@@ -47,6 +47,8 @@ pub(crate) struct Props<'a> {
     pub comment: String,
     pub has_newline: bool,
     pub anchor: Option<Tok<'a>>,
+    /// The first anchor token (`anchor` is the last one).
+    pub first_anchor: Option<Tok<'a>>,
     pub tag: Option<Tok<'a>>,
     pub newline_after_prop: Option<Tok<'a>>,
     pub end: usize,
@@ -67,6 +69,7 @@ pub(crate) fn resolve_props<'a>(
     let mut req_space = false;
     let mut tab: Option<Tok<'a>> = None;
     let mut anchor: Option<Tok<'a>> = None;
+    let mut first_anchor: Option<Tok<'a>> = None;
     let mut tag: Option<Tok<'a>> = None;
     let mut newline_after_prop: Option<Tok<'a>> = None;
     let mut comma: Option<Tok<'a>> = None;
@@ -158,6 +161,7 @@ pub(crate) fn resolve_props<'a>(
                     );
                 }
                 anchor = Some(*token);
+                first_anchor.get_or_insert(*token);
                 start.get_or_insert(token.offset);
                 at_newline = false;
                 has_space = false;
@@ -253,6 +257,7 @@ pub(crate) fn resolve_props<'a>(
         comment,
         has_newline,
         anchor,
+        first_anchor,
         tag,
         newline_after_prop,
         end,

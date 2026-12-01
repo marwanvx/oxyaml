@@ -1,0 +1,10 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+0:5-0:16 Error code=0 tags=[] Block collections are not allowed within flow collections
+0:7-0:16 Error code=0 tags=[] Missing , or : between flow sequence items
+0:10-0:16 Error code=0 tags=[] Block collections are not allowed within flow collections
+0:12-0:16 Error code=0 tags=[] Missing , or : between flow sequence items
+1:9-1:11 Error code=0 tags=[] Plain value cannot start with block scalar indicator |
+3:3-3:13 Error code=0 tags=[] Plain value cannot start with reserved character @
+4:3-4:13 Error code=0 tags=[] Plain value cannot start with reserved character `

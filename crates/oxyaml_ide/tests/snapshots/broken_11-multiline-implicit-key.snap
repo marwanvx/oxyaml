@@ -1,0 +1,4 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:2-1:21 Error code=0 tags=[] Implicit keys need to be on a single line

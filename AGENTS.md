@@ -88,3 +88,9 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
   quadratic in yls (93 s, 1.2 GB); oxyaml caps them (docs/DIFFERENCES.md #9).
 - 2026-12-01: most corpus files end in a line break, so yls's parser gets no line counter for them (`isLastLineEmpty`) and the
   `toFixedOffsetLength` quirk never runs. A differential test of the AST must also run on copies with the trailing newline stripped.
+- 2026-12-01: yls diagnostic quirks that parity needs (port in `oxyaml_ide::diagnostics`): error ranges run to the end of the
+  start line *including* its line break (`TextBuffer.getLineLength`); an unused anchor whose parent is a flow sequence makes
+  yls's validator throw (it iterates a token as an array), so the whole document and the ones after it get no diagnostics;
+  with `&a &b x` it reports the first anchor; a whitespace-only file is parsed as `{<text>}` but positioned in the original.
+- 2026-12-01: a parity percentage over a corpus that changed since recording counts files without an oracle result as
+  failures; classify the report (`no oracle result`, schema-only, other) before reading the number.

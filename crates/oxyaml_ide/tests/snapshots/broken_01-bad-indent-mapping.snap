@@ -1,0 +1,5 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+3:8-3:12 Error code=0 tags=[] Nested mappings are not allowed in compact mappings
+3:8-3:12 Error code=0 tags=[] Implicit keys need to be on a single line

@@ -29,6 +29,10 @@ use crate::settings_intake;
 
 type Job = Box<dyn FnOnce() + Send>;
 
+/// Stack of a worker thread. `oxyaml_syntax` recurses once per nesting level (it allows 500 levels of collections
+/// and 6,000 nested alias conversions) and needs about 20 KiB a level; the pages are only committed when used.
+const WORKER_STACK: usize = 64 << 20;
+
 /// Answers requests exactly once and cancels the ones still pending.
 struct Responder {
     sender: Sender<Message>,
@@ -105,6 +109,7 @@ impl Pool {
                 let queue: Receiver<Job> = queue.clone();
                 thread::Builder::new()
                     .name(format!("oxyaml-worker-{index}"))
+                    .stack_size(WORKER_STACK)
                     .spawn(move || queue.into_iter().for_each(|job| job()))
             })
             .collect::<io::Result<Vec<_>>>()?;
@@ -198,6 +203,13 @@ impl Scheduler {
             let started = Instant::now();
             let _ = catch_handler(&method, || handler(session, &params));
             tracing::debug!(%method, elapsed = ?started.elapsed(), "notification handled");
+            for job in session.take_jobs() {
+                let method = method.clone();
+                // A panic in a background job is logged; it must not end the worker.
+                self.pool.execute(Box::new(move || {
+                    let _ = catch_handler(&method, job);
+                }));
+            }
         }
     }
 

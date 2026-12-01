@@ -471,6 +471,10 @@ dependencies = [
 [[package]]
 name = "oxyaml_ide"
 version = "0.0.0"
+dependencies = [
+ "insta",
+ "oxyaml_syntax",
+]
 
 [[package]]
 name = "oxyaml_resolver"
@@ -487,6 +491,7 @@ dependencies = [
  "crossbeam-channel",
  "gen-lsp-types",
  "lsp-server",
+ "oxyaml_ide",
  "oxyaml_settings",
  "oxyaml_syntax",
  "serde",

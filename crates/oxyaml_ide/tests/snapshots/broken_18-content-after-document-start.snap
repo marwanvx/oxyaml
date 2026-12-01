@@ -1,0 +1,5 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+2:4-2:13 Error code=0 tags=[] Block collection cannot start on same line with directives-end marker
+2:4-2:13 Error code=0 tags=[] Implicit keys need to be on a single line

@@ -1,0 +1,5 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:14-1:32 Error code=0 tags=[] Invalid escape sequence \p
+1:28-1:32 Error code=0 tags=[] Invalid escape sequence \q

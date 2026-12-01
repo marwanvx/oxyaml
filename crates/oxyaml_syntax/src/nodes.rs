@@ -117,6 +117,10 @@ impl ScalarStyle {
 pub struct Anchor {
     pub name: String,
     pub range: TextRange,
+    /// The range of the first anchor token of the node's properties: the same as `range` unless the node has
+    /// several anchors (`&a &b x`, an error), where `name` and `range` are the last one's as in the composer and
+    /// yls's diagnostics point at the first.
+    pub first_range: TextRange,
 }
 
 #[derive(Clone, PartialEq, Debug)]

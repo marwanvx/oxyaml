@@ -56,10 +56,6 @@ impl Generation {
 
     /// A token that is cancelled by the next [`advance`](Self::advance).
     #[must_use]
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "first used when M1 starts diagnostics")
-    )]
     pub fn token(&self) -> CancelToken {
         CancelToken {
             requested: Arc::default(),

@@ -1,0 +1,7 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+3:14-3:16 Error code=0 tags=[] Block scalar header includes extra characters: |0
+5:15-5:17 Error code=0 tags=[] Block scalar header includes extra characters: >9x
+6:0-6:21 Error code=0 tags=[] All mapping items must start at the same column
+6:10-6:21 Error code=0 tags=[] Implicit map keys need to be followed by map values

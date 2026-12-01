@@ -1,0 +1,7 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:0-1:8 Error code=0 tags=[] All mapping items must start at the same column
+0:2-0:8 Error code=0 tags=[] Implicit keys need to be on a single line
+1:0-1:8 Error code=0 tags=[] Flow sequence in block collection must be sufficiently indented and end with a ]
+4:2-4:6 Error code=0 tags=[] Flow sequence in block collection must be sufficiently indented and end with a ]

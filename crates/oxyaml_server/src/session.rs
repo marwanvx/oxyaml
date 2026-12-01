@@ -11,6 +11,9 @@ use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
 use crate::outgoing::Outgoing;
 
+/// Work a local handler hands to the scheduler's pool once it returns.
+pub(crate) type BackgroundJob = Box<dyn FnOnce() + Send + 'static>;
+
 /// The client capabilities the server's own behaviour depends on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct ClientSupport {
@@ -53,6 +56,18 @@ pub(crate) struct Session {
     pub(crate) outgoing: Outgoing,
     /// The open documents.
     pub(crate) documents: Documents,
+    /// Background jobs spawned by the running handler; the scheduler takes them after it returns.
+    jobs: Jobs,
+}
+
+/// The queued jobs; closures have no `Debug`.
+#[derive(Default)]
+struct Jobs(Vec<BackgroundJob>);
+
+impl std::fmt::Debug for Jobs {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{} jobs", self.0.len())
+    }
 }
 
 impl Session {
@@ -67,7 +82,17 @@ impl Session {
             settings: Arc::new(Settings::default()),
             outgoing: Outgoing::new(sender),
             documents: Documents::default(),
+            jobs: Jobs::default(),
         }
+    }
+
+    /// Queues a job for the worker pool; it starts after the current handler returns.
+    pub(crate) fn spawn(&mut self, job: BackgroundJob) {
+        self.jobs.0.push(job);
+    }
+
+    pub(crate) fn take_jobs(&mut self) -> Vec<BackgroundJob> {
+        std::mem::take(&mut self.jobs.0)
     }
 
     /// An immutable, cheap-to-clone view for a background task. Fields that grow large (documents)

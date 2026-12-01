@@ -3,6 +3,7 @@
 
 pub mod anchors;
 mod directives;
+pub(crate) mod header_comments;
 
 pub use directives::{Directives, Version, YamlDirective};
 
@@ -24,6 +25,8 @@ pub struct YamlDocument {
     pub comment: Option<String>,
     /// A comment before the document (`doc.commentBefore`); never empty.
     pub comment_before: Option<String>,
+    /// `SingleYAMLDocument.documentHeaderComments`: the comment lines (with their `#`) above the document.
+    pub header_comments: Vec<String>,
     /// The converted tree (`SingleYAMLDocument.root`), built by [`parse`](crate::parse) as yls's parser does; empty for a
     /// document the composer returned without it.
     pub ast: crate::ast::Ast,

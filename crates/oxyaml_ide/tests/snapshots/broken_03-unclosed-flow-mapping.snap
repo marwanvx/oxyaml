@@ -1,0 +1,4 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+3:0-3:6 Error code=0 tags=[] Flow map in block collection must be sufficiently indented and end with a }

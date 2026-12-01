@@ -1,0 +1,9 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+5:0-5:11 Error code=0 tags=[] A block sequence may not be used as an implicit map key
+5:7-5:11 Error code=0 tags=[] Implicit keys need to be on a single line
+5:7-5:11 Error code=0 tags=[] Implicit map keys need to be followed by map values
+6:3-6:13 Error code=0 tags=[] A block sequence may not be used as an implicit map key
+6:3-6:13 Error code=0 tags=[] Implicit keys need to be on a single line
+6:3-6:13 Error code=0 tags=[] Implicit map keys need to be followed by map values

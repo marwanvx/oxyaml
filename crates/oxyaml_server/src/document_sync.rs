@@ -12,6 +12,7 @@ use gen_lsp_types::{
 use serde::Deserialize;
 use serde_json::Value;
 
+use crate::diagnostics;
 use crate::documents::Document;
 use crate::session::Session;
 
@@ -28,7 +29,9 @@ pub(crate) fn did_open(session: &mut Session, params: &Value) {
         // Work for the replaced text is stale.
         previous.generation_advance();
     }
-    session.documents.insert(item.uri, document);
+    let uri = item.uri;
+    session.documents.insert(uri.clone(), document);
+    diagnostics::schedule(session, &uri);
 }
 
 pub(crate) fn did_change(session: &mut Session, params: &Value) {
@@ -51,7 +54,8 @@ pub(crate) fn did_change(session: &mut Session, params: &Value) {
     }
     let unit = session.position_encoding.column_unit();
     let updated = current.updated(&params.content_changes, version, unit);
-    session.documents.insert(uri, updated);
+    session.documents.insert(uri.clone(), updated);
+    diagnostics::schedule(session, &uri);
 }
 
 pub(crate) fn did_close(session: &mut Session, params: &Value) {
@@ -63,6 +67,7 @@ pub(crate) fn did_close(session: &mut Session, params: &Value) {
     if let Some(document) = session.documents.remove(&params.text_document.uri) {
         document.generation_advance();
     }
+    diagnostics::clear(session, &params.text_document.uri);
 }
 
 fn parse<'a, T: Deserialize<'a>>(

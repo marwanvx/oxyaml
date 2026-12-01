@@ -1,0 +1,6 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+2:0-2:14 Error code=0 tags=[] Tabs are not allowed as indentation
+3:0-3:8 Error code=0 tags=[] Tabs are not allowed as indentation
+4:0-4:13 Error code=0 tags=[] Tabs are not allowed as indentation

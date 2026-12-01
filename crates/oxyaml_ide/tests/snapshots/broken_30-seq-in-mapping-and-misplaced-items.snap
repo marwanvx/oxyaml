@@ -1,0 +1,8 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:0-1:7 Error code=0 tags=[] Implicit keys need to be on a single line
+1:0-1:7 Error code=0 tags=[] Unexpected block-seq-ind on same line with key
+1:0-1:7 Error code=0 tags=[] Implicit map keys need to be followed by map values
+2:5-2:11 Error code=0 tags=[] Nested mappings are not allowed in compact mappings
+2:5-2:11 Error code=0 tags=[] Implicit keys need to be on a single line

@@ -8,7 +8,7 @@ use gen_lsp_types::{
 };
 use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex};
 
-use crate::cancel::Generation;
+use crate::cancel::{CancelToken, Generation};
 
 /// One version of an open document. Immutable: an edit makes a new `Document`.
 #[derive(Debug)]
@@ -46,16 +46,16 @@ impl Document {
         self.version
     }
 
-    #[expect(
-        dead_code,
-        reason = "used for position conversion by the features of M1"
-    )]
     pub(crate) const fn line_index(&self) -> &LineIndex {
         &self.line_index
     }
 
-    /// Cancels every token issued from this document's generation. M1 takes tokens with
-    /// `generation.token()` when it starts diagnostics for a version.
+    /// A token cancelled by the next edit or close of this document (diagnostics hold one).
+    pub(crate) fn token(&self) -> CancelToken {
+        self.generation.token()
+    }
+
+    /// Cancels every token issued from this document's generation.
     pub(crate) fn generation_advance(&self) {
         self.generation.advance();
     }

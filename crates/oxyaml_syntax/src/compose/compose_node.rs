@@ -13,10 +13,14 @@ use crate::nodes::{Alias, Anchor, Node, NodeKind, NodeRange, Scalar, ScalarValue
 use text_size::TextRange;
 
 /// `node.anchor = anchor.source.substring(1)` with the token's range.
-fn anchor_of(a: &Tok<'_>) -> Anchor {
+/// `first` is the first anchor token of the props, which differs from `a` (the last) for `&a &b x` (`MULTIPLE_ANCHORS`).
+fn anchor_of(a: &Tok<'_>, first: Option<&Tok<'_>>) -> Anchor {
+    let range_of =
+        |t: &Tok<'_>| TextRange::new(text_size(t.offset), text_size(t.offset + t.source.len()));
     Anchor {
         name: a.source.get(1..).unwrap_or("").to_owned(),
-        range: TextRange::new(text_size(a.offset), text_size(a.offset + a.source.len())),
+        range: range_of(a),
+        first_range: range_of(first.unwrap_or(a)),
     }
 }
 
@@ -42,7 +46,7 @@ pub(crate) fn compose_node(
             };
             let mut n = compose_scalar(ctx, tok, props.tag.as_ref(), sink)?;
             if let Some(a) = &props.anchor {
-                n.anchor = Some(anchor_of(a));
+                n.anchor = Some(anchor_of(a, props.first_anchor.as_ref()));
             }
             node = Some(n);
         }
@@ -61,7 +65,7 @@ pub(crate) fn compose_node(
                 match r {
                     Ok(mut n) => {
                         if let Some(a) = &props.anchor {
-                            n.anchor = Some(anchor_of(a));
+                            n.anchor = Some(anchor_of(a, props.first_anchor.as_ref()));
                         }
                         node = Some(n);
                     }
@@ -132,7 +136,7 @@ pub(crate) fn compose_empty_node(
             )
         });
     if let Some(a) = &props.anchor {
-        let anchor = anchor_of(a);
+        let anchor = anchor_of(a, props.first_anchor.as_ref());
         let empty = anchor.name.is_empty();
         node.anchor = Some(anchor);
         if empty {

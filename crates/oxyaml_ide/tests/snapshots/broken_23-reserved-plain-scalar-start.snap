@@ -1,0 +1,5 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:6-1:13 Error code=0 tags=[] Plain value cannot start with directive indicator character %
+2:6-2:13 Error code=0 tags=[] Plain value cannot start with reserved character @

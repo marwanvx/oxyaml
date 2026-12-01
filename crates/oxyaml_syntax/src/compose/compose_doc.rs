@@ -91,6 +91,7 @@ pub(crate) fn compose_doc(
             Some(comment)
         },
         comment_before: None,
+        header_comments: Vec::new(),
         ast: crate::ast::Ast::default(),
     }
 }

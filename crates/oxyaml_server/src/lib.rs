@@ -6,6 +6,7 @@
 
 mod cancel;
 mod capabilities;
+mod diagnostics;
 mod document_sync;
 mod documents;
 mod error;

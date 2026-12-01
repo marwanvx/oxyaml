@@ -98,6 +98,7 @@ pub(crate) fn convert_document(doc: &YamlDocument, text: &str, lines: Option<&[u
         ast: Ast {
             nodes: Vec::with_capacity(index.src.len()),
             root: None,
+            levels_exceeded: false,
         },
         depth: 0,
         levels: 0,
@@ -154,7 +155,13 @@ impl<'a> Converter<'a, '_> {
             {
                 self.convert_alias(node, parent, idx)
             }
-            NodeKind::Alias(_) => None,
+            NodeKind::Alias(_) => {
+                // Not the alias-depth limit (upstream has that too) but the stack: upstream would have overflowed.
+                if self.depth < MAX_REF_COUNT && self.levels >= MAX_LEVELS {
+                    self.ast.levels_exceeded = true;
+                }
+                None
+            }
         };
         self.levels -= 1;
         if let Some(r) = result {

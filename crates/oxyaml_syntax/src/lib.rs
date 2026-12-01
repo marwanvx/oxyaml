@@ -18,7 +18,7 @@ pub use ast::{Ast, AstId, AstKind, AstNode, KeyPath, PathSegment, Source, Source
 pub use compose::MAX_DEPTH;
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
-pub use js::JsString;
+pub use js::{JsString, is_js_space, trim as js_trim};
 pub use line_index::{ColumnUnit, LineCol, LineIndex};
 pub use nodes::{
     Alias, Anchor, Map, Node, NodeKind, NodeRange, Pair, Scalar, ScalarStyle, ScalarValue, Seq,
@@ -78,7 +78,9 @@ pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) ->
     let count_lines = !document.is_some_and(ast::is_last_line_empty);
     let tokens = cst::parse(text, count_lines);
     let mut documents = compose::compose(text, &tokens.tokens, true, text.len(), options);
+    let mut headers = doc::header_comments::document_header_comments(&tokens.tokens).into_iter();
     for d in &mut documents {
+        d.header_comments = headers.next().unwrap_or_default();
         d.ast = ast::convert_document(d, text, tokens.line_starts.as_deref());
     }
     ParsedFile { documents }

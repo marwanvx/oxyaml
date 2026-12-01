@@ -1,0 +1,6 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:7-1:9 Error code=0 tags=[] Anchor cannot be an empty string
+4:8-4:14 Error code=0 tags=[] Unexpected scalar at node end
+0:6-0:13 Information code=0 tags=[Unnecessary] Unused anchor "&anchor"

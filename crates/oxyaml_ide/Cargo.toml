@@ -10,3 +10,9 @@ publish = false
 
 [lints]
 workspace = true
+
+[dependencies]
+oxyaml_syntax.workspace = true
+
+[dev-dependencies]
+insta.workspace = true

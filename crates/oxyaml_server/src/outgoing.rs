@@ -32,6 +32,11 @@ impl Outgoing {
         }
     }
 
+    /// A sender for messages that need no answer (notifications from background tasks).
+    pub(crate) fn sender(&self) -> Sender<Message> {
+        self.sender.clone()
+    }
+
     /// Sends a request; its answer arrives as a response that [`complete`](Self::complete) matches.
     pub(crate) fn send(
         &mut self,

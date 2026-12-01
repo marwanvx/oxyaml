@@ -113,6 +113,9 @@ impl AstNode {
 pub struct Ast {
     nodes: Vec<AstNode>,
     root: Option<AstId>,
+    /// An alias was left unconverted because the conversion nested [`MAX_LEVELS`] calls deep: where upstream's JS
+    /// stack overflows and `parse()` throws (docs/DIFFERENCES.md entry 10).
+    levels_exceeded: bool,
 }
 
 /// `node.children`: properties of an object, items of an array, `[keyNode, valueNode?]` of a property.
@@ -145,6 +148,12 @@ impl Ast {
     #[must_use]
     pub fn root(&self) -> Option<AstId> {
         self.root
+    }
+
+    /// True when yls's `parse()` would have thrown (a stack overflow) while converting this document.
+    #[must_use]
+    pub fn levels_exceeded(&self) -> bool {
+        self.levels_exceeded
     }
 
     /// Number of nodes in the arena (shared nodes count once).

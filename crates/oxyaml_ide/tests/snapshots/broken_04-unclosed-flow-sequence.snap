@@ -1,0 +1,4 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+4:4-4:20 Error code=0 tags=[] Flow sequence in block collection must be sufficiently indented and end with a ]

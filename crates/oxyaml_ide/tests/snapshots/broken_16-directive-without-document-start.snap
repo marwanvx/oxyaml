@@ -1,0 +1,4 @@
+---
+source: crates/oxyaml_ide/tests/diagnostics.rs
+---
+1:0-1:15 Error code=0 tags=[] Missing directives-end/doc-start indicator line
