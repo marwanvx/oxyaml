@@ -43,4 +43,4 @@ Command: `cargo build && node tools/parity/run.mjs --set all --replay --check --
 ## Token use per milestone
 | Milestone | Opus | Sonnet | Notes |
 |---|---|---|---|
-| M0 | not visible to the agent (owner: `/cost`) | 853,300 | Sonnet per subagent (from each task report's `subagent_tokens`, last value per resumed agent): server skeleton 5.1–5.5 312,756; eemeli port spike 180,487; refactor check 93,899; parity harness 4.1–4.3 84,041; crate bake-off 79,114; broken/unicode sets 56,377; corpus fetch 46,606. Opus planned, reviewed, chose the manifest, smoke set, parser and wrote the M0 docs. |
+| M0 | $6.59: 73.9k output, 16.5M cache read, 227k cache write | $7.81: 340.9k output, 22.5M cache read, 861k cache write | From `/cost` at the end of the M0 chat (2026-12-01; also includes the post-M0 automation work: `cargo xtask lint`/`done`, parity self-test). Haiku $0.01. Total ≈ $14.41. 110 main requests, 99% of input from cache. Largest Sonnet cost: the server agent resumed across 5.1–5.5 (378 tool calls on a growing context). |

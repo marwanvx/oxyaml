@@ -55,6 +55,9 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
   `cargo xtask ci`, parity check and a fresh-context review before every tick.
 - Fewer, bigger orchestrator turns: gather everything a decision needs in one script; wait with one
   blocking call, not repeated polls.
+- Read the cost from `/cost`, not from subagent `subagent_tokens` (M0: reports summed to 853k, the bill was
+  22.5M Sonnet cache reads). A subagent's cost grows with tool calls × context size: brief it to batch commands
+  in one call and to read only the files it needs.
 - Size a measurement to the decision: a spike whose result follows from first principles gets the
   smallest test that confirms it.
 
