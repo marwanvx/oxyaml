@@ -13,7 +13,7 @@ It must match yls exactly, including which error is reported for oneOf/anyOf.
 - The yls custom protocol: schema selection requests, custom schema and content requests, schema
   modification, store-initialized notification.
 - Schema loading: http(s), file, relative paths, JSON and YAML schema files; `http.proxy`,
-  `http.proxyStrictSSL`; disk cache with revalidation; offline start with a bundled catalog snapshot; re-validation when a fetched schema arrives or a
+  `http.proxyStrictSSL`; disk cache used when the network is unavailable; re-validation when a fetched schema arrives or a
   local schema file changes; a fuzz target for schema parsing (untrusted remote input).
 - Validation for draft-04, draft-07, 2019-09, 2020-12 with yls messages; `yaml.disableAdditionalProperties`.
 - Style rules: `yaml.style.flowMapping`, `yaml.style.flowSequence`, `yaml.keyOrdering`.

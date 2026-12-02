@@ -9,9 +9,8 @@
 ## 2. Validation
 - [ ] 2.1 Port `baseValidator.js` and the draft-04/07/2019-09/2020-12 validators with yls messages, oneOf/anyOf best-match and problem ranges, JS-regex translation (Decision 5); verify the harvested validation fixtures pass (`cargo test -p oxyaml_schema`).
 - [ ] 2.2 Wire validation into diagnostics: `yaml.schemas` globs (picomatch port, Decision 6) to local files and `vscode/content`, schema problems merged as `yamlValidation.js` does; verify the schema-diagnostics parity category meets the M2 gate in docs/PLAN.md on set full.
-- [ ] 2.3 `yaml.disableAdditionalProperties`, the unloadable-schema diagnostic, the `yaml.validate` toggle for schema diagnostics; verify scenario tests.
-- [ ] 2.4 Expose `SchemaMatch` (applicable subschemas per node) for M3; verify unit tests.
-- [ ] 2.5 Refactor check across oxyaml_schema; verify `cargo xtask ci`.
+- [ ] 2.3 `yaml.disableAdditionalProperties`, the unloadable-schema diagnostic, the invalid-schema diagnostic (only the meta-schema checks the harvested yls cases need, no general meta-validator), the `yaml.validate` toggle for schema diagnostics; verify scenario tests.
+- [ ] 2.4 Refactor check across oxyaml_schema; verify `cargo xtask ci`.
 
 ## 3. Association
 - [ ] 3.1 Settings globs in full (`kubernetes` keyword and version, relative paths, multi-root workspace folders), modelines per YAML document, inline `$schema`, priority order, `disableSchemaDetection`; verify the diagnostics category reaches 100% on set all and the harvested association tests pass.
@@ -20,7 +19,7 @@
 - [ ] 3.4 Refactor check across oxyaml_resolver; verify `cargo xtask ci`.
 
 ## 4. Network loading
-- [ ] 4.1 Fetch thread, disk cache with revalidation, proxy and OS trust store, bundled offline catalog snapshot; verify integration tests with a local HTTP server.
+- [ ] 4.1 Fetch thread, proxy and OS trust store, disk cache (fetch fresh, fall back to the cached copy when the fetch fails); verify integration tests with a local HTTP server.
 - [ ] 4.2 Re-validate open documents when a fetched schema arrives and when a watched local schema file changes; verify the schema-loading scenario tests.
 - [ ] 4.3 Fuzz target `fuzz_schema` in the scheduled CI job; verify 1 hour without crash (command in STATUS.md).
 - [ ] 4.4 Refactor check; verify `cargo xtask ci`.

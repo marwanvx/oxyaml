@@ -15,7 +15,7 @@ The server SHALL load schemas from http(s) URLs, file URLs and paths, in JSON or
 - **THEN** the referenced schema is fetched once and used
 
 ### Requirement: Cache and offline
-The server SHALL cache downloaded schemas on disk, revalidate them with HTTP caching headers, and SHALL work with cached or bundled catalog data when the network is unavailable.
+The server SHALL cache downloaded schemas and the catalog on disk, fetch them fresh when the network is available, and SHALL use the cached copies when it is not.
 
 #### Scenario: Offline start
 - **WHEN** the machine has no network and the catalog was cached before

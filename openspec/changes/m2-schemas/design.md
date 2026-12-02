@@ -11,7 +11,8 @@ SchemaStore schemas by draft (corpus, 1,022 with `$schema`): draft-07 929, 2020-
 
 ## Goals / Non-Goals
 **Goals:** diagnostics equal to the oracle's; each schema loaded and resolved once and shared; network never blocks the main loop.
-**Non-Goals:** completion and hover (M3), though the validator exposes the schemas matched per node for them.
+**Non-Goals:** completion and hover (M3), including the per-node schema matches they need (built in M3), and a general
+meta-schema validator (yls's AJV check is ported only as far as its own test cases need).
 
 ## Decisions
 1. **Translate yls, file by file.** The validator, `$ref` resolution, association priority, modelines, URL helpers and
@@ -38,9 +39,9 @@ SchemaStore schemas by draft (corpus, 1,022 with `$schema`): draft-07 929, 2020-
 6. **Globs:** yls matches `fileMatch` with picomatch (`**/` prefix, `!` negation, `dot: false`); globset cannot express
    the dotfile rule, so oxyaml_resolver ports the picomatch subset to a regex. Parity tests cover dotfolders.
 7. **I/O (oxyaml_resolver only):** files first (task 2.2); network later (group 4): `ureq` with the OS trust store on a
-   fetch thread, results come back as tasks that re-validate affected documents; disk cache via `etcetera` with
-   ETag/Last-Modified revalidation; a bundled SchemaStore catalog snapshot (`include_bytes!`, refreshed by
-   `cargo xtask catalog`, m5-release) for offline start. Local schema files are watched through
+   fetch thread, results come back as tasks that re-validate affected documents; disk cache via `etcetera`: every
+   load fetches fresh and writes the cache, a failed fetch falls back to the cached copy (yls keeps no disk cache, so
+   no conditional requests and no bundled catalog). Local schema files are watched through
    `workspace/didChangeWatchedFiles`.
 8. **Custom protocol:** handlers follow yls 2.0.0 (`requestTypes.js`, `languageserver/handlers/`); a `schema-protocol`
    parity category drives each message.

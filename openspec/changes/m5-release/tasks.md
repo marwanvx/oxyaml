@@ -11,9 +11,8 @@
 - [ ] 2.2 PyPI wheel via maturin `bindings = "bin"`; verify `uvx oxyaml --version`.
 - [ ] 2.3 winget manifest; verify `winget install` from the manifest on Windows CI.
 - [ ] 2.4 Install smoke tests on Linux/macOS/Windows in CI; verify each installer.
-- [ ] 2.5 Refresh the bundled SchemaStore catalog with `cargo xtask catalog` before each release; verify the release checklist runs it and the snapshot date is in the changelog.
-- [ ] 2.6 Decide crates.io publishing of the binary (design Decision 7); verify the decision is recorded and `cargo publish --dry-run` matches it.
-- [ ] 2.7 Reserve the name `oxyaml` on crates.io, npm and PyPI (public: needs the owner's OK); verify each registry shows the name.
+- [ ] 2.5 Decide crates.io publishing of the binary (design Decision 7); verify the decision is recorded and `cargo publish --dry-run` matches it.
+- [ ] 2.6 Reserve the name `oxyaml` on crates.io, npm and PyPI (public: needs the owner's OK); verify each registry shows the name.
 
 ## 3. Editors
 - [ ] 3.1 `editors/vscode`: platform-specific VSIX bundling the binary, `yaml.*` settings like redhat.vscode-yaml, coexistence check; verify both VS Code scenarios on a clean profile.

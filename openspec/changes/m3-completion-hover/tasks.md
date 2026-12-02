@@ -4,7 +4,7 @@
 
 ## 1. Completion
 - [ ] 1.1 Completion context from the tree (key vs value, indentation, inside flow/block, empty line); verify unit tests over yls autoCompletion fixtures.
-- [ ] 1.2 Items from `SchemaMatch`: properties, enums, consts, booleans, defaults, examples, defaultSnippets, skeletons; verify the completion parity category (label, kind, insertText, filterText, sortText) meets its gate in docs/PLAN.md.
+- [ ] 1.2 Expose `SchemaMatch` (applicable subschemas per node, moved from M2) from the validator, then items from it: properties, enums, consts, booleans, defaults, examples, defaultSnippets, skeletons; verify the completion parity category (label, kind, insertText, filterText, sortText) meets its gate in docs/PLAN.md.
 - [ ] 1.3 Settings (completion toggle, disableDefaultProperties, parentSkeletonSelectedFirst, tab sizes); verify scenario tests.
 - [ ] 1.4 Refactor check; verify `cargo xtask ci` and one completion-context type shared by completion and hover.
 

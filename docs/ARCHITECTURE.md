@@ -13,7 +13,7 @@ oxyaml (bin)                 language server (default, --stdio) and the `oxyaml 
 
 oxyaml_settings              lowest crate: Settings (yaml.*, http.*, [yaml]/editor) and .oxyaml.toml parsing;
                              used by oxyaml_resolver, oxyaml_ide, oxyaml_server and the oxyaml binary
-xtask                        repo automation: `cargo xtask ci`; later corpus, parity-baseline, catalog
+xtask                        repo automation: `cargo xtask ci`; later corpus, parity-baseline
 crates/oxyaml_benchmark      gungraun instruction-count benchmarks (added in M1)
 fuzz/                        cargo-fuzz targets, outside the workspace (added in M1)
 ```
@@ -37,8 +37,8 @@ This graph is the target. A crate declares a dependency on another only once its
 
 ## Caching
 - Parsed tree per (document, version). Schema compiled once per `SchemaId` and shared as `Arc`.
-- Remote schemas cached on disk in the OS cache dir with ETag/Last-Modified revalidation; a bundled
-  SchemaStore catalog snapshot makes first start work offline (refreshed by `cargo xtask catalog` before each release).
+- Remote schemas and the catalog cached on disk in the OS cache dir: fetched fresh when online, the cached copy
+  used when a fetch fails (offline start).
 
 ## Domain concepts (one home each)
 | Concept | Type | Home |
