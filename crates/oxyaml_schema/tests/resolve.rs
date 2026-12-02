@@ -141,7 +141,10 @@ fn embedded_ids_anchors_and_external_documents() {
     );
     // the embedded resource attaches at once, the loaded document after the walk
     assert_eq!(
-        r.dependencies,
+        r.dependencies
+            .iter()
+            .map(SchemaId::as_str)
+            .collect::<Vec<_>>(),
         [
             "https://example.com/embedded",
             "https://example.com/item.json"

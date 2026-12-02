@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (started 2026-12-02). Previous: **M1 closed** 2026-12-01 (archived as `openspec/changes/archive/2026-12-01-m1-syntax-and-structure`; exit gate met: syntax-diagnostics, symbols, folding, selection 100% on all and full, 1 h fuzz without crash). Next action: task 1.4 (refactor check: SchemaId instead of String in ResolvedSchema.dependencies, one URL normalization)
+Current milestone: **M2 `m2-schemas`** (started 2026-12-02). Previous: **M1 closed** 2026-12-01 (archived as `openspec/changes/archive/2026-12-01-m1-syntax-and-structure`; exit gate met: syntax-diagnostics, symbols, folding, selection 100% on all and full, 1 h fuzz without crash). Next action: group 1 closed; next chat: task 2.1 (port baseValidator.js and the draft validators on the oxyaml_schema arena)
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

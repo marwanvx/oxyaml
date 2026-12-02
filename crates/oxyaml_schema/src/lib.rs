@@ -67,5 +67,5 @@ pub struct ResolvedSchema {
     pub schema: Arc<Schema>,
     pub errors: Vec<ResolveDiagnostic>,
     /// The documents the resolution loaded or read (yls `dependencies`), for invalidation when one changes.
-    pub dependencies: Vec<String>,
+    pub dependencies: Vec<SchemaId>,
 }

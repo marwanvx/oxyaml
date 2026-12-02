@@ -273,7 +273,7 @@ impl<'l> Resolver<'l> {
         ResolvedSchema {
             schema: Arc::new(Schema::new(self.a, self.schema)),
             errors: self.errors,
-            dependencies: self.root_deps,
+            dependencies: self.root_deps.iter().map(|d| SchemaId::new(d)).collect(),
         }
     }
 
