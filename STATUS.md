@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (groups 1–2 done 2026-12-02; M1 archived 2026-12-01). Next action: task 3.1 (association in full: kubernetes keyword, relative paths, multi-root, modelines per document, inline `$schema`, priority order, disableSchemaDetection)
+Current milestone: **M2 `m2-schemas`** (groups 1–2 done 2026-12-02; M1 archived 2026-12-01). Next action: task 3.2 (SchemaStore catalog, CRD store, json/schemaAssociations, schemaSequence)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).

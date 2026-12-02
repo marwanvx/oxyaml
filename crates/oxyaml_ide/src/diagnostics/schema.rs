@@ -22,17 +22,44 @@ pub struct SchemaInput<'a> {
     pub uri: &'a str,
     /// `yaml.disableAdditionalProperties`.
     pub disable_additional_properties: bool,
+    /// `YAMLDocument.isKubernetes`: the file is a Kubernetes association or the document's modeline names a Kubernetes schema.
+    pub is_kubernetes: bool,
 }
 
-impl SchemaInput<'_> {
-    /// One validator per file: yls keeps its per-schema state between the documents of a file.
-    pub(super) fn validator(&self) -> Option<Validator<'_>> {
+/// The schemas of one file: what `getSchemaForResource` found for each of its YAML documents (in order; a missing
+/// entry is no schema) and whether the file is a Kubernetes association (`isKubernetesAssociatedDocument`).
+#[derive(Clone, Default, Debug)]
+pub struct FileSchemas<'a> {
+    pub documents: Vec<Option<SchemaInput<'a>>>,
+    pub kubernetes: bool,
+}
+
+/// The validators of a file, one per schema (and Kubernetes flag): yls keeps their state between the documents.
+#[derive(Default)]
+pub(super) struct Validators<'a>(Vec<((usize, bool), Validator<'a>)>);
+
+impl<'a> Validators<'a> {
+    pub(super) fn of(&mut self, input: &SchemaInput<'a>) -> Option<&mut Validator<'a>> {
+        let resolved = input.resolved.ok()?;
+        let key = (std::ptr::from_ref(resolved).addr(), input.is_kubernetes);
+        let at = if let Some(at) = self.0.iter().position(|(k, _)| *k == key) {
+            at
+        } else {
+            self.0.push((key, input.validator()?));
+            self.0.len() - 1
+        };
+        self.0.get_mut(at).map(|(_, validator)| validator)
+    }
+}
+
+impl<'a> SchemaInput<'a> {
+    fn validator(&self) -> Option<Validator<'a>> {
         let resolved = self.resolved.ok()?;
         Some(
             Validator::new(
                 &resolved.schema,
                 ValidationOptions {
-                    is_kubernetes: false,
+                    is_kubernetes: self.is_kubernetes,
                     disable_additional_properties: self.disable_additional_properties,
                 },
             )

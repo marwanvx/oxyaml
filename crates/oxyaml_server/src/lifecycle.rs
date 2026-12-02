@@ -201,19 +201,23 @@ fn initialize(connection: &Connection) -> Option<Session> {
 
 /// `yamlSettings.workspaceRoot` (`rootUri`) and `workspaceFolders` of the `initialize` params.
 fn workspace_of(params: &serde_json::Value) -> Workspace {
-    let text = |value: &serde_json::Value| value.as_str().map(str::to_owned);
     Workspace {
-        root: text(&params["rootUri"]),
-        folders: params["workspaceFolders"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(|folder| {
-                Some(Folder {
-                    name: text(&folder["name"])?,
-                    uri: text(&folder["uri"])?,
-                })
-            })
-            .collect(),
+        root: params["rootUri"].as_str().map(str::to_owned),
+        folders: folders_of(&params["workspaceFolders"]),
     }
+}
+
+/// A JSON array of `WorkspaceFolder`s.
+pub(crate) fn folders_of(folders: &serde_json::Value) -> Vec<Folder> {
+    folders
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|folder| {
+            Some(Folder {
+                name: folder["name"].as_str()?.to_owned(),
+                uri: folder["uri"].as_str()?.to_owned(),
+            })
+        })
+        .collect()
 }

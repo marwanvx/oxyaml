@@ -1,28 +1,48 @@
-//! Which schemas apply to a file: `getSchemaCandidatesForResource` and `createCombinedSchema` of `yamlSchemaService.js`,
-//! with the entries `settingsHandlers.js` registers from `yaml.schemas`.
+//! Which schemas apply to a YAML document: `getSchemaForResource`, `getSchemaCandidatesForResource`,
+//! `highestPrioritySchemas` and `createCombinedSchema` of `yamlSchemaService.js`, with the entries
+//! `settingsHandlers.js` registers from `yaml.schemas` and `yaml.disableSchemaDetection`.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
+use fancy_regex::Regex;
 use oxyaml_schema::SchemaId;
 use oxyaml_settings::Settings;
+use oxyaml_syntax::YamlDocument;
 use serde_json::json;
 
 use crate::glob::FilePatternAssociation;
+use crate::modeline::{dollar_schema, schema_from_modeline};
 use crate::paths::{
-    Workspace, check_schema_uri, encode_uri_component, is_relative_path, relative_to_absolute_path,
+    EMPTY_SCHEMA_URL, Workspace, check_schema_uri, encode_uri_component, is_kubernetes,
+    is_relative_path, relative_to_absolute_path, resolve_schema_ref,
 };
 
 /// Where an association came from; the later association sources add their own variants.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Source {
-    /// An entry of `yaml.schemas`.
+    /// An entry of `yaml.schemas` (or of `yaml.disableSchemaDetection`).
     Settings,
+    /// A `# yaml-language-server: $schema=` comment above the document.
+    Modeline,
+    /// A top-level `$schema` property.
+    Inline,
 }
 
-/// The schemas that apply to one file.
+/// `SchemaPriority` (`yamlLanguageService.js`); a higher one wins, `NONE` is what an unregistered schema has.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+pub struct Priority(pub u8);
+
+impl Priority {
+    pub const NONE: Self = Self(0);
+    pub const SETTINGS: Self = Self(3);
+    pub const DETECTION_DISABLED: Self = Self(4);
+}
+
+/// The schemas that apply to one YAML document.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Association {
-    pub schemas: Vec<SchemaId>,
+    /// The schema ids as yls writes them: normalized for registered schemas, as given for a modeline or `$schema`.
+    pub schemas: Vec<String>,
     pub source: Source,
 }
 
@@ -32,9 +52,9 @@ impl Association {
     #[must_use]
     pub fn root(&self, resource: &str) -> (String, Option<String>) {
         match self.schemas.as_slice() {
-            [only] => (only.as_str().to_owned(), None),
+            [only] => (only.clone(), None),
             many => {
-                let all_of: Vec<_> = many.iter().map(|id| json!({"$ref": id.as_str()})).collect();
+                let all_of: Vec<_> = many.iter().map(|id| json!({"$ref": id})).collect();
                 (
                     format!(
                         "schemaservice://combinedSchema/{}",
@@ -47,6 +67,15 @@ impl Association {
     }
 }
 
+/// One call of `configure`'s `registerExternalSchema`: a schema URL (already through `checkSchemaURI`), its globs and
+/// its priority.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Registration {
+    pub uri: String,
+    pub file_match: Vec<String>,
+    pub priority: Priority,
+}
+
 #[derive(Debug)]
 struct Entry {
     globs: FilePatternAssociation,
@@ -57,47 +86,147 @@ struct Entry {
 #[derive(Debug, Default)]
 pub struct Associations {
     entries: Vec<Entry>,
+    priorities: HashMap<SchemaId, Vec<Priority>>,
+    /// `specificValidatorPaths`: the globs of the Kubernetes associations.
+    kubernetes: Vec<Regex>,
 }
 
 impl Associations {
-    /// `updateConfiguration` and `registerExternalSchema` for `yaml.schemas`, in the client's key order. An entry
-    /// without globs registers no association. shortcut: priorities (settings over store, `disableSchemaDetection`)
-    /// and client associations come with the sources that need them.
+    /// `updateConfiguration` for `yaml.disableSchemaDetection` and `yaml.schemas`, in the order yls registers them
+    /// (the client's key order within `yaml.schemas`).
     #[must_use]
     pub fn from_settings(settings: &Settings, workspace: &Workspace) -> Self {
-        let entries = settings
-            .schemas
-            .iter()
-            .filter(|entry| !entry.file_match.is_empty())
-            .map(|entry| {
-                let mut uri = entry.uri.clone();
-                if is_relative_path(&uri) {
-                    uri = relative_to_absolute_path(workspace, &uri);
-                }
-                let uri = check_schema_uri(workspace, &uri, settings.kubernetes_version.as_deref());
-                Entry {
-                    globs: FilePatternAssociation::new(&entry.file_match),
-                    id: SchemaId::new(&uri),
-                }
-            })
-            .collect();
-        Self { entries }
+        let disabled = (!settings.disable_schema_detection.is_empty()).then(|| Registration {
+            uri: EMPTY_SCHEMA_URL.to_owned(),
+            file_match: settings.disable_schema_detection.clone(),
+            priority: Priority::DETECTION_DISABLED,
+        });
+        let configured = settings.schemas.iter().map(|entry| {
+            let mut uri = entry.uri.clone();
+            if is_relative_path(&uri) {
+                uri = relative_to_absolute_path(workspace, &uri);
+            }
+            Registration {
+                uri: check_schema_uri(workspace, &uri, settings.kubernetes_version.as_deref()),
+                file_match: entry.file_match.clone(),
+                priority: Priority::SETTINGS,
+            }
+        });
+        Self::new(disabled.into_iter().chain(configured))
     }
 
-    /// The schemas for `resource`, the file's URI as the client sent it; `None` when no pattern matches.
+    /// `configure`: every registration sets its schema's priority; one with globs also adds an association. An entry
+    /// whose schema is a Kubernetes one makes its globs Kubernetes paths (`configureSchemas`).
+    #[must_use]
+    pub fn new(registrations: impl IntoIterator<Item = Registration>) -> Self {
+        let mut associations = Self::default();
+        for registration in registrations {
+            let id = SchemaId::new(&registration.uri);
+            let priorities = associations.priorities.entry(id.clone()).or_default();
+            if !priorities.contains(&registration.priority) {
+                priorities.push(registration.priority);
+            }
+            if is_kubernetes(&registration.uri) {
+                associations.kubernetes.extend(
+                    registration
+                        .file_match
+                        .iter()
+                        .filter_map(|pattern| simple_pattern(pattern)),
+                );
+            }
+            if !registration.file_match.is_empty() {
+                associations.entries.push(Entry {
+                    globs: FilePatternAssociation::new(&registration.file_match),
+                    id,
+                });
+            }
+        }
+        associations
+    }
+
+    /// `isKubernetesAssociatedDocument`: the file matches the globs of a Kubernetes association.
+    #[must_use]
+    pub fn is_kubernetes_document(&self, resource: &str) -> bool {
+        self.kubernetes
+            .iter()
+            .any(|pattern| pattern.is_match(resource).unwrap_or(false))
+    }
+
+    /// The schemas for one YAML document of the file `resource` (the URI as the client sent it): a modeline in the
+    /// document's header comments (`none` switches the schema off), else a top-level `$schema`, else what the client's
+    /// custom schema provider `custom` answers, else the globs.
+    #[must_use]
+    pub fn for_document(
+        &self,
+        resource: &str,
+        document: &YamlDocument,
+        custom: impl FnOnce() -> Option<Association>,
+    ) -> Option<Association> {
+        if let Some(reference) = schema_from_modeline(&document.header_comments) {
+            if reference.trim().eq_ignore_ascii_case("none") {
+                return None;
+            }
+            return Some(Association {
+                schemas: vec![resolve_schema_ref(resource, reference)],
+                source: Source::Modeline,
+            });
+        }
+        if let Some(reference) = dollar_schema(document) {
+            return Some(Association {
+                schemas: vec![resolve_schema_ref(resource, &reference)],
+                source: Source::Inline,
+            });
+        }
+        custom().or_else(|| self.for_resource(resource))
+    }
+
+    /// `getSchemaCandidatesForResource` and `highestPrioritySchemas`; `None` when no pattern matches.
     #[must_use]
     pub fn for_resource(&self, resource: &str) -> Option<Association> {
         let mut seen = HashSet::new();
-        let schemas: Vec<SchemaId> = self
+        let candidates: Vec<&SchemaId> = self
             .entries
             .iter()
             .filter(|entry| entry.globs.matches(resource))
-            .filter(|entry| seen.insert(entry.id.clone()))
-            .map(|entry| entry.id.clone())
+            .filter(|entry| seen.insert(&entry.id))
+            .map(|entry| &entry.id)
             .collect();
+        let schemas = self.highest_priority(&candidates);
         (!schemas.is_empty()).then_some(Association {
             schemas,
             source: Source::Settings,
         })
     }
+
+    /// `highestPrioritySchemas`: a candidate counts once for each priority its schema was registered with.
+    fn highest_priority(&self, candidates: &[&SchemaId]) -> Vec<String> {
+        let mut buckets: Vec<(Priority, Vec<String>)> = Vec::new();
+        for id in candidates {
+            let priorities = self
+                .priorities
+                .get(*id)
+                .map_or(&[Priority::NONE][..], Vec::as_slice);
+            for priority in priorities {
+                match buckets.iter_mut().find(|(p, _)| p == priority) {
+                    Some((_, ids)) => ids.push(id.as_str().to_owned()),
+                    None => buckets.push((*priority, vec![id.as_str().to_owned()])),
+                }
+            }
+        }
+        buckets
+            .into_iter()
+            .max_by_key(|(priority, _)| *priority)
+            .map_or_else(Vec::new, |(_, ids)| ids)
+    }
+}
+
+/// `new FilePatternAssociation(glob)` of `utils/filePatternAssociation.js`: `*` is `.*`, everything else literal,
+/// and the pattern ends the text (but need not start it).
+fn simple_pattern(glob: &str) -> Option<Regex> {
+    let body: Vec<String> = glob
+        .split('*')
+        .map(fancy_regex::escape)
+        .map(std::borrow::Cow::into_owned)
+        .collect();
+    Regex::new(&format!("{}$", body.join(".*"))).ok()
 }

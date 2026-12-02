@@ -5,6 +5,8 @@ use std::sync::Arc;
 use oxyaml_schema::{LoadError, SchemaId, SchemaLoader};
 use url::Url;
 
+use crate::paths::EMPTY_SCHEMA_URL;
+
 /// The client as a source of schema content (`vscode/content`).
 pub trait ContentClient: Send + Sync {
     /// `yamlSettings.useVSCodeContentRequest`: the client sent `yaml/registerContentRequest`.
@@ -47,6 +49,7 @@ impl SchemaLoader for Loader {
                 .map_or_else(String::new, |bytes| {
                     String::from_utf8_lossy(&bytes).into_owned()
                 })),
+            "vscode" if uri == EMPTY_SCHEMA_URL => Ok("true".to_owned()),
             "http" | "https" => match &self.client {
                 Some(client) if client.registered() => client.content(uri).map_err(LoadError::new),
                 _ => Err(LoadError::new("")),

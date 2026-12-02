@@ -6,6 +6,9 @@ use std::sync::LazyLock;
 use fancy_regex::Regex;
 use url::Url;
 
+/// `EMPTY_SCHEMA_URL`: the schema of the files `yaml.disableSchemaDetection` matches, which accepts everything.
+pub const EMPTY_SCHEMA_URL: &str = "vscode://schemas/empty";
+
 /// `DEFAULT_KUBERNETES_SCHEMA_VERSION`.
 pub const DEFAULT_KUBERNETES_SCHEMA_VERSION: &str = "v1.34.1";
 
@@ -48,6 +51,60 @@ pub fn relative_to_absolute_path(workspace: &Workspace, uri: &str) -> String {
         Some(root) => file_uri(&join(&fs_path(root), uri)),
         None => normalize(uri),
     }
+}
+
+/// `isKubernetes` of `utils/schemaUrls.js`: the keyword or a yannh/kubernetes-json-schema URL.
+#[must_use]
+pub fn is_kubernetes(uri: &str) -> bool {
+    static RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
+        Regex::new(r"^https://raw\.githubusercontent\.com/yannh/kubernetes-json-schema/master/v[0-9]+\.[0-9]+\.[0-9]+-standalone-strict/all\.json$").ok()
+    });
+    uri.trim().eq_ignore_ascii_case("kubernetes")
+        || RE
+            .as_ref()
+            .is_some_and(|re| re.is_match(uri).unwrap_or(false))
+}
+
+/// `resolveSchemaRef` of `yamlSchemaService.js`: a modeline or `$schema` reference that is neither a `file:` nor an
+/// http(s) URL is a path, relative to the directory of the YAML file, and becomes an unencoded `file:` URI.
+/// shortcut: POSIX paths only, and a non-`file:` resource uses its URL path as the directory.
+#[must_use]
+pub fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
+    if schema_ref.starts_with("file:") || schema_ref.starts_with("http") {
+        return schema_ref.to_owned();
+    }
+    // `schemaRef.split('#', 2)` keeps the first two segments
+    let (path, appendix) = match schema_ref.find('#') {
+        Some(at) if at > 0 => {
+            let mut segments = schema_ref.split('#');
+            (
+                segments.next().unwrap_or(schema_ref),
+                segments.next().unwrap_or(""),
+            )
+        }
+        _ => (schema_ref, ""),
+    };
+    let absolute = if path.starts_with('/') {
+        path.to_owned()
+    } else {
+        let file = fs_path(resource);
+        let dir = file.rfind('/').map_or("", |at| &file[..at]);
+        let joined = join(dir, path);
+        joined
+            .strip_suffix('/')
+            .filter(|rest| !rest.is_empty())
+            .map_or(joined.clone(), str::to_owned)
+    };
+    // `toString(true)`: only `#` and `?` are escaped
+    let mut uri = format!(
+        "file://{}",
+        absolute.replace('#', "%23").replace('?', "%3F")
+    );
+    if !appendix.is_empty() {
+        uri.push('#');
+        uri.push_str(appendix);
+    }
+    uri
 }
 
 /// `checkSchemaURI`: the schema URL an entry of `yaml.schemas` stands for.
@@ -100,13 +157,13 @@ fn encode(text: &str, extra: impl Fn(u8) -> bool) -> String {
 
 /// `URI.parse(uri).fsPath` of a `file:` URL.
 fn fs_path(uri: &str) -> String {
-    Url::parse(uri)
-        .ok()
-        .and_then(|url| url.to_file_path().ok())
-        .map_or_else(
-            || uri.to_owned(),
-            |path| path.to_string_lossy().into_owned(),
-        )
+    let Ok(url) = Url::parse(uri) else {
+        return uri.to_owned();
+    };
+    url.to_file_path().map_or_else(
+        |()| url.path().to_owned(),
+        |path| path.to_string_lossy().into_owned(),
+    )
 }
 
 /// `path.join(base, rest)`.

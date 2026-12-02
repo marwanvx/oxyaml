@@ -30,6 +30,9 @@ pub(crate) struct ClientSupport {
     /// `textDocument.formatting.dynamicRegistration` (not on the capability of the registered
     /// method). Mirrored because a client can observe it.
     pub(crate) registers_config_changes: bool,
+    /// `workspace.didChangeWatchedFiles.dynamicRegistration`: yls follows `workspace/didChangeWorkspaceFolders` only
+    /// when this is set (`yamlServerInit.js` keys it on that capability).
+    pub(crate) workspace_folder_changes: bool,
     /// `textDocument.diagnostic`: the client pulls diagnostics, so the server does not push them
     /// (docs/DIFFERENCES.md entry 2).
     pub(crate) pull_diagnostics: bool,
@@ -54,6 +57,12 @@ impl ClientSupport {
             .unwrap_or(false);
         Self {
             configuration,
+            workspace_folder_changes: capabilities
+                .workspace
+                .as_ref()
+                .and_then(|workspace| workspace.did_change_watched_files.as_ref())
+                .and_then(|watched| watched.dynamic_registration)
+                .unwrap_or(false),
             registers_config_changes: configuration && formatting_registers,
             pull_diagnostics: capabilities
                 .text_document
@@ -137,7 +146,7 @@ impl Session {
 
     /// Rebuilds the schema state when `yaml.schemas` (or what the associations depend on) changed.
     pub(crate) fn refresh_schemas(&mut self) {
-        if !self.schemas.is_current(&self.settings) {
+        if !self.schemas.is_current(&self.settings, &self.workspace) {
             self.schemas = Arc::new(SchemaState::new(
                 &self.settings,
                 &self.workspace,

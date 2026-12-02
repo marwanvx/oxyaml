@@ -51,8 +51,7 @@ impl PositionEncoding {
 /// set equals yls's at M4.
 ///
 /// M0 advertises text synchronisation only. yls sends the bare kind `2` (incremental), so we do
-/// too. Not yet advertised although yls does: `workspace.workspaceFolders` (no folder handling
-/// yet) and every feature provider (M1 onwards).
+/// too. Not yet advertised although yls does: every feature provider (M1 onwards).
 fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> ServerCapabilities {
     ServerCapabilities {
         position_encoding: encoding.advertised(),
@@ -67,6 +66,11 @@ fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> Se
             })
             .flatten(),
         text_document_sync: Some(TextDocumentSyncKind::Incremental.into()),
+        // yls always advertises folder support, whatever the client sent
+        workspace: serde_json::from_value(serde_json::json!({
+            "workspaceFolders": {"changeNotifications": true, "supported": true}
+        }))
+        .ok(),
         document_symbol_provider: Some(true.into()),
         folding_range_provider: Some(true.into()),
         selection_range_provider: Some(true.into()),

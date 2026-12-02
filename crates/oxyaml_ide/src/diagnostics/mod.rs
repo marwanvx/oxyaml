@@ -20,7 +20,10 @@ use oxyaml_syntax::{
 
 pub use crate::doc_text::{Document, Range};
 use positions::Positions;
-pub use schema::SchemaInput;
+pub use schema::{FileSchemas, SchemaInput};
+
+/// `MATCHES_MULTIPLE` of `yamlValidation.js`, dropped for Kubernetes files.
+const MATCHES_MULTIPLE: &str = "Matches multiple schemas when only one must validate.";
 
 /// `YAML_SOURCE` (`baseValidator.js`).
 pub const SOURCE: &str = "YAML";
@@ -69,9 +72,9 @@ pub fn diagnostics(
     document: Document<'_>,
     options: &ParseOptions,
     file: &ParsedFile,
-    schema: Option<&SchemaInput<'_>>,
+    schemas: &FileSchemas<'_>,
 ) -> Vec<Diagnostic> {
-    let mut diagnostics = do_validation(document, options, file, schema);
+    let mut diagnostics = do_validation(document, options, file, schemas);
     // handler: "Convert all warnings to errors"
     for diagnostic in &mut diagnostics {
         if diagnostic.severity == Severity::Warning {
@@ -81,7 +84,7 @@ pub fn diagnostics(
     remove_duplicates(diagnostics)
 }
 
-/// `YAMLValidation.doValidation` with `validationEnabled` true; `schema` is what `getSchemaForResource` found for the
+/// `YAMLValidation.doValidation` with `validationEnabled` true; `schemas` is what `getSchemaForResource` found for each
 /// document. `file` is `document.text` parsed with
 /// `options` (the caller caches it); a whitespace-only text is parsed here instead.
 #[must_use]
@@ -89,7 +92,7 @@ pub fn do_validation(
     document: Document<'_>,
     options: &ParseOptions,
     file: &ParsedFile,
-    schema: Option<&SchemaInput<'_>>,
+    schemas: &FileSchemas<'_>,
 ) -> Vec<Diagnostic> {
     // `yamlDocumentsCache.getYamlDocument(textDocument, options, true)`: text with only whitespace is wrapped in `{}`
     // "to force schema selection". Offsets then refer to the wrapped text, positions to the document (see `Positions`).
@@ -121,19 +124,25 @@ pub fn do_validation(
 
     let positions = Positions::new(document, &parsed);
     let mut collected = Vec::new();
-    let mut validator = schema.and_then(SchemaInput::validator);
-    for yaml_document in &file.documents {
+    let mut schema_validators = schema::Validators::default();
+    // `suppressKubernetesMatchesMultiple`
+    let mut suppress_matches_multiple = schemas.kubernetes;
+    for (index, yaml_document) in file.documents.iter().enumerate() {
+        let input = schemas.documents.get(index).and_then(Option::as_ref);
+        suppress_matches_multiple |= input.is_some_and(|input| input.is_kubernetes);
         // The validators run before anything of this document is pushed: a throw loses this document and the
         // ones after it, but keeps the earlier ones.
         let Ok(validators) = anchors::validate(yaml_document, &parsed, &positions) else {
             break;
         };
         // `getSchemaForResource` rejected: yls's `doValidation` catches it, so this document and the rest are lost.
-        let schema_diagnostics = match schema {
-            Some(input) => match input.diagnostics(yaml_document, validator.as_mut(), &positions) {
-                Some(found) => found,
-                None => break,
-            },
+        let schema_diagnostics = match input {
+            Some(input) => {
+                match input.diagnostics(yaml_document, schema_validators.of(input), &positions) {
+                    Some(found) => found,
+                    None => break,
+                }
+            }
             None => Vec::new(),
         };
         collected.extend(
@@ -149,6 +158,9 @@ pub fn do_validation(
         collected.extend(validators);
     }
 
+    if suppress_matches_multiple {
+        collected.retain(|d| d.message != MATCHES_MULTIPLE);
+    }
     let merged = merge::merge_and_dedup(collected);
     filter::filter_suppressed(merged, &positions)
 }
@@ -219,7 +231,7 @@ mod tests {
             },
             &ParseOptions::default(),
             &file,
-            None,
+            &FileSchemas::default(),
         )
     }
 

@@ -46,6 +46,22 @@ pub(crate) fn initialized(session: &mut Session, _params: &Value) {
     }
 }
 
+/// `workspace/didChangeWorkspaceFolders` (`workspaceFoldersChanged`): the folders are replaced, nothing is revalidated;
+/// the associations follow the next time the settings are applied, as in yls.
+pub(crate) fn did_change_workspace_folders(session: &mut Session, params: &Value) {
+    if !session.client.workspace_folder_changes {
+        return;
+    }
+    let added = crate::lifecycle::folders_of(&params["event"]["added"]);
+    let removed = crate::lifecycle::folders_of(&params["event"]["removed"]);
+    let folders = &mut session.workspace.folders;
+    folders.retain(|folder| {
+        !removed.iter().any(|gone| gone.uri == folder.uri)
+            && !added.iter().any(|new| new.uri == folder.uri)
+    });
+    folders.extend(added);
+}
+
 /// `workspace/didChangeConfiguration`: pull again; a client that cannot be pulled from is trusted
 /// to push the sections in `settings`.
 pub(crate) fn did_change_configuration(session: &mut Session, params: &Value) {

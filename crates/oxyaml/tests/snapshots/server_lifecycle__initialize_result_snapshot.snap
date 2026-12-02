@@ -7,7 +7,13 @@ expression: result
     "textDocumentSync": 2,
     "documentSymbolProvider": true,
     "foldingRangeProvider": true,
-    "selectionRangeProvider": true
+    "selectionRangeProvider": true,
+    "workspace": {
+      "workspaceFolders": {
+        "supported": true,
+        "changeNotifications": true
+      }
+    }
   },
   "serverInfo": {
     "name": "oxyaml",

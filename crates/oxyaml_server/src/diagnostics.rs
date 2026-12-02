@@ -9,7 +9,7 @@ use std::sync::Arc;
 use crossbeam_channel::Sender;
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
 use lsp_server::{ErrorCode, Message};
-use oxyaml_ide::diagnostics::{self, Diagnostic, SchemaInput};
+use oxyaml_ide::diagnostics::{self, Diagnostic, FileSchemas, SchemaInput};
 use oxyaml_settings::Settings;
 use oxyaml_syntax::{ColumnUnit, ParseOptions};
 use serde::Deserialize;
@@ -121,20 +121,27 @@ fn compute(
     }
     let options =
         ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
-    // `getSchemaForResource`: blocks while a schema loads.
-    let resolved = schemas.resolve(uri);
-    let input = resolved.as_ref().map(|resolved| SchemaInput {
-        resolved: (*resolved.outcome).as_ref(),
-        url: &resolved.url,
-        uri: uri.as_str(),
-        disable_additional_properties: settings.disable_additional_properties,
-    });
-    let diagnostics = diagnostics::diagnostics(
-        ide_document(document, unit),
-        &options,
-        &document.parsed(&options),
-        input.as_ref(),
-    );
+    let file = document.parsed(&options);
+    // `getSchemaForResource` for each YAML document: blocks while a schema loads.
+    let resolution = schemas.resolve(uri, &file);
+    let inputs = FileSchemas {
+        documents: resolution
+            .documents
+            .iter()
+            .map(|found| {
+                found.as_ref().map(|(resolved, is_kubernetes)| SchemaInput {
+                    resolved: (*resolved.outcome).as_ref(),
+                    url: &resolved.url,
+                    uri: uri.as_str(),
+                    disable_additional_properties: settings.disable_additional_properties,
+                    is_kubernetes: *is_kubernetes,
+                })
+            })
+            .collect(),
+        kubernetes: resolution.kubernetes,
+    };
+    let diagnostics =
+        diagnostics::diagnostics(ide_document(document, unit), &options, &file, &inputs);
     diagnostics.iter().map(to_json).collect()
 }
 

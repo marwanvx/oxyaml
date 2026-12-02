@@ -13,8 +13,8 @@
 - [x] 2.4 Refactor check across oxyaml_schema; verify `cargo xtask ci`.
 
 ## 3. Association
-- [ ] 3.1 Settings globs in full (`kubernetes` keyword and version, relative paths, multi-root workspace folders), modelines per YAML document, inline `$schema`, priority order, `disableSchemaDetection`; verify the diagnostics category reaches 100% on set all and the harvested association tests pass.
-- [ ] 3.2 SchemaStore catalog, CRD store by apiVersion/kind, `json/schemaAssociations`; verify scenario tests.
+- [x] 3.1 Settings globs in full (`kubernetes` keyword and version, relative paths, multi-root workspace folders), modelines per YAML document, inline `$schema`, priority order, `disableSchemaDetection`; verify the diagnostics category reaches 100% on set all and the harvested association tests pass.
+- [ ] 3.2 SchemaStore catalog, CRD store by apiVersion/kind, `json/schemaAssociations`, `schemaSequence` (schema per document index, `finalizeResolvedSchema`; 3 harvested fixtures skip it); verify scenario tests.
 - [ ] 3.3 Custom protocol: `yaml/get/jsonSchema`, `yaml/get/all/jsonSchemas`, `yaml/supportSchemaSelection` + `yaml/schema/store/initialized`, `yaml/registerCustomSchemaRequest` + `custom/schema/request` + `custom/schema/content`, `json/schema/modify`; verify a schema-protocol parity category equal to the oracle.
 - [ ] 3.4 Refactor check across oxyaml_resolver; verify `cargo xtask ci`.
 

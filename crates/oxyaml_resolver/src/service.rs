@@ -31,18 +31,24 @@ struct Slot {
 
 /// The loader and the cache of resolved schemas, keyed by schema id. Shared by the workers; a worker that asks for a
 /// schema another is still loading waits for it.
-pub struct SchemaService {
-    loader: Loader,
+pub struct SchemaService<L = Loader> {
+    loader: L,
     slots: Mutex<HashMap<SchemaId, Slot>>,
 }
 
-impl SchemaService {
+impl<L: SchemaLoader> SchemaService<L> {
     #[must_use]
-    pub fn new(loader: Loader) -> Self {
+    pub fn new(loader: L) -> Self {
         Self {
             loader,
             slots: Mutex::default(),
         }
+    }
+
+    /// The loader the schemas come from.
+    #[must_use]
+    pub fn loader(&self) -> &L {
+        &self.loader
     }
 
     /// The schema of `association` for the file `resource`.
@@ -104,13 +110,13 @@ impl SchemaService {
 }
 
 /// A loader that answers one id from memory (the combined schema) and the rest through `base`.
-struct Inline<'a> {
-    base: &'a Loader,
+struct Inline<'a, L> {
+    base: &'a L,
     id: &'a SchemaId,
     text: &'a str,
 }
 
-impl SchemaLoader for Inline<'_> {
+impl<L: SchemaLoader> SchemaLoader for Inline<'_, L> {
     fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
         if id == self.id {
             Ok(self.text.to_owned())

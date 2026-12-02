@@ -149,11 +149,15 @@ impl Client {
 
     /// `initialize` with the given client capabilities; returns the `result` object.
     pub fn initialize(&mut self, capabilities: &Value) -> Value {
-        let response = self.request(
-            "initialize",
-            &json!({"processId": null, "rootUri": null, "capabilities": capabilities}),
-        );
-        response["result"].clone()
+        self.initialize_with(&json!({"rootUri": null}), capabilities)
+    }
+
+    /// `initialize` with extra params (`rootUri`, `workspaceFolders`) and the client capabilities.
+    pub fn initialize_with(&mut self, params: &Value, capabilities: &Value) -> Value {
+        let mut params = params.clone();
+        params["processId"] = Value::Null;
+        params["capabilities"] = capabilities.clone();
+        self.request("initialize", &params)["result"].clone()
     }
 
     /// `initialize` and `initialized`, with capabilities of a typical editor.

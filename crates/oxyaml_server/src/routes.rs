@@ -66,6 +66,9 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
         LspNotificationMethod::WorkspaceDidChangeConfiguration => {
             Some(settings_intake::did_change_configuration)
         }
+        LspNotificationMethod::WorkspaceDidChangeWorkspaceFolders => {
+            Some(settings_intake::did_change_workspace_folders)
+        }
         // `VSCodeContentRequestRegistration`: schemas behind http(s) are asked of the client from now on.
         LspNotificationMethod::Custom("yaml/registerContentRequest") => {
             Some(register_content_request)

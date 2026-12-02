@@ -505,6 +505,7 @@ name = "oxyaml_ide"
 version = "0.0.0"
 dependencies = [
  "insta",
+ "oxyaml_resolver",
  "oxyaml_schema",
  "oxyaml_syntax",
  "serde_json",
@@ -517,6 +518,7 @@ dependencies = [
  "fancy-regex",
  "oxyaml_schema",
  "oxyaml_settings",
+ "oxyaml_syntax",
  "serde_json",
  "url",
 ]

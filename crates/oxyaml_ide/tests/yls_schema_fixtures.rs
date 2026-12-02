@@ -1,25 +1,34 @@
 //! The validation cases harvested from yls's own tests (tools/corpus/yls-schema-tests, expectations recorded from the
 //! oracle) produce the oracle's schema diagnostics: range, message, severity, code and source.
 //!
-//! The harness does the association (the modeline or the document URI) and hands the rest to `oxyaml_ide`'s diagnostics
-//! (`yamlValidation.js`'s merging of adjacent problems and duplicate removal, the handler's warning-to-error conversion). Fixtures needing anything else are skipped for a stated reason; the pass count is
-//! asserted, so a regression or a silent skip fails.
+//! The association is `oxyaml_resolver`'s (the fixture's `languageService.configure` schema list, modelines, `$schema`,
+//! priorities, Kubernetes paths); the rest is `oxyaml_ide`'s diagnostics (`yamlValidation.js`'s merging of adjacent
+//! problems and duplicate removal, the handler's warning-to-error conversion). A fixture whose schema yls fetched
+//! over the network is skipped; the pass count is asserted, so a regression or a silent skip fails.
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
 
-use oxyaml_ide::diagnostics::{Document, SchemaInput, diagnostics, do_validation};
-use oxyaml_schema::{LoadError, SchemaId, SchemaLoader, resolve_schema};
+use oxyaml_ide::diagnostics::{Document, FileSchemas, SchemaInput, diagnostics, do_validation};
+use oxyaml_resolver::{
+    Association, Associations, Priority, Registration, Resolved, SchemaService, Source,
+    is_kubernetes, schema_from_modeline,
+};
+use oxyaml_schema::{LoadError, SchemaId, SchemaLoader};
 use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions, Version};
 use serde_json::Value;
 
 /// Schemas by normalized id, as the fixture registered them.
-#[derive(Default)]
-struct MemLoader(HashMap<String, String>);
+struct MemLoader {
+    schemas: HashMap<String, String>,
+    /// A schema that is neither registered nor a file was asked for: yls fetched it over the network.
+    network: AtomicBool,
+}
 
 impl MemLoader {
     fn with(mut self, url: &str, text: &str) -> Self {
-        self.0
+        self.schemas
             .insert(SchemaId::new(url).to_string(), text.to_owned());
         self
     }
@@ -27,17 +36,20 @@ impl MemLoader {
 
 impl SchemaLoader for MemLoader {
     fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
-        match self.0.get(id.as_str()) {
+        match self.schemas.get(id.as_str()) {
             Some(text) => Ok(text.clone()),
             // the real loader reads a missing file as '' ("No content")
             None if id.as_str().starts_with("file:") => Ok(String::new()),
-            None => Err(LoadError::new("no offline copy")),
+            None => {
+                self.network.store(true, Ordering::Relaxed);
+                Err(LoadError::new("no offline copy"))
+            }
         }
     }
 }
 
 /// Fixtures that must pass (the rest are skipped for the reasons printed by the test).
-const EXPECTED_PASSED: usize = 695;
+const EXPECTED_PASSED: usize = 707;
 
 #[derive(Clone, PartialEq, Debug)]
 struct Diag {
@@ -56,14 +68,34 @@ enum Outcome {
     Fail(String),
 }
 
-fn modeline_schema(text: &str) -> Option<String> {
-    text.lines().find_map(|l| {
-        let rest = l.trim_start().strip_prefix('#')?.trim_start();
-        let rest = rest.strip_prefix("yaml-language-server")?.trim_start();
-        let rest = rest.strip_prefix(':')?.trim_start();
-        let rest = rest.strip_prefix("$schema=")?;
-        rest.split_whitespace().next().map(str::to_owned)
-    })
+/// `languageService.configure`'s schema list as the fixture recorded it.
+fn registrations(settings: &Value) -> Vec<Registration> {
+    settings["schemas"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|entry| {
+            let file_match = match &entry["fileMatch"] {
+                Value::String(glob) => vec![glob.clone()],
+                other => other
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|g| g.as_str().map(str::to_owned))
+                    .collect(),
+            };
+            Some(Registration {
+                uri: entry["uri"].as_str()?.to_owned(),
+                file_match,
+                priority: Priority(
+                    entry["priority"]
+                        .as_u64()
+                        .and_then(|p| u8::try_from(p).ok())
+                        .unwrap_or(0),
+                ),
+            })
+        })
+        .collect()
 }
 
 /// Validator problems (`yaml-schema: ...` sources) and the schema's own problems (`addSchemaProblem`: source YAML, code
@@ -108,46 +140,42 @@ fn expected_diags(j: &Value) -> Vec<Diag> {
 
 #[allow(clippy::too_many_lines)] // one linear pipeline: classify, associate, resolve, validate, compare
 fn run(name: &str, j: &Value) -> Outcome {
-    let schemas = j["schemas"].as_array().cloned().unwrap_or_default();
-    if schemas.is_empty() {
-        return Outcome::Skip("no schema registered (association by settings or the network)");
-    }
     if j["text"].is_null() {
         return Outcome::Skip(
             "fixture text is null (the yls test passed no content: nothing to validate)",
         );
     }
     let settings = &j["settings"];
-    if settings["isKubernetes"].as_bool() == Some(true)
-        || j["specificValidatorPaths"]
-            .as_array()
-            .is_some_and(|a| !a.is_empty())
-    {
-        return Outcome::Skip("Kubernetes association");
-    }
     let text = j["text"].as_str().unwrap_or("");
     let doc_uri = j["uri"].as_str().unwrap_or("");
-    let main = modeline_schema(text).or_else(|| {
-        schemas
-            .iter()
-            .filter_map(|s| s["uri"].as_str())
-            .find(|u| *u == doc_uri || *u == format!("file:///{doc_uri}"))
-            .map(str::to_owned)
-    });
-    let Some(main) = main else {
-        return Outcome::Skip(
-            "association the harness does not resolve (settings, disableSchemaDetection)",
-        );
+    let registered: Vec<String> = j["schemas"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|s| s["uri"].as_str().map(str::to_owned))
+        .collect();
+    let mut loader = MemLoader {
+        schemas: HashMap::new(),
+        network: AtomicBool::new(false),
     };
-    let mut loader = MemLoader::default();
-    for s in &schemas {
+    // the provider's schemas, then the ones `configure` was given inline
+    let inline = settings["schemas"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|s| !s["schema"].is_null());
+    for s in j["schemas"].as_array().into_iter().flatten().chain(inline) {
         if let (Some(uri), Ok(body)) = (s["uri"].as_str(), serde_json::to_string(&s["schema"])) {
+            if body.contains("\"schemaSequence\"") {
+                return Outcome::Skip(
+                    "schemaSequence (a schema chosen by the document's index) is not implemented",
+                );
+            }
             loader = loader.with(uri, &body);
         }
     }
-    let Ok(resolved) = resolve_schema(&loader, &SchemaId::new(&main)) else {
-        return Outcome::Skip("resolution threw (no diagnostic in yls either)");
-    };
+    let service = SchemaService::new(loader);
+    let associations = Associations::new(registrations(settings));
     let tags: Vec<String> = settings["customTags"]
         .as_array()
         .into_iter()
@@ -159,31 +187,75 @@ fn run(name: &str, j: &Value) -> Outcome {
     } else {
         Version::V1_2
     };
-    let file = oxyaml_syntax::parse_with(
-        text,
-        &ParseOptions::from_settings(version, &tags),
-        Some(text),
-    );
+    let options = ParseOptions::from_settings(version, &tags);
+    let file = oxyaml_syntax::parse_with(text, &options, Some(text));
     let lines = LineIndex::new(text);
     let document = Document {
         text,
         line_index: &lines,
         unit: ColumnUnit::Utf16,
     };
-    let input = SchemaInput {
-        resolved: Ok(&resolved),
-        url: &main,
-        uri: doc_uri,
-        disable_additional_properties: settings["disableAdditionalProperties"].as_bool()
-            == Some(true)
-            || j["disableAdditionalProperties"].as_bool() == Some(true),
+    // the yls tests set `specificValidatorPaths` themselves, so the fixture's value is the truth, not the derivation
+    // from the schema list (tests/association.rs of oxyaml_resolver covers that)
+    let kubernetes = Associations::new([Registration {
+        uri: "kubernetes".to_owned(),
+        file_match: j["specificValidatorPaths"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|p| p.as_str().map(str::to_owned))
+            .collect(),
+        priority: Priority::NONE,
+    }])
+    .is_kubernetes_document(doc_uri);
+    let resolved: Vec<Option<(Resolved, bool)>> = file
+        .documents
+        .iter()
+        .map(|yaml_document| {
+            let association = associations.for_document(doc_uri, yaml_document, || {
+                // the yls tests answer through a custom schema provider (the protocol itself is task 3.3)
+                let provided = registered
+                    .iter()
+                    .find(|u| **u == doc_uri || **u == format!("file:///{doc_uri}"))?;
+                Some(Association {
+                    schemas: vec![provided.clone()],
+                    source: Source::Settings,
+                })
+            })?;
+            let modeline_kubernetes =
+                schema_from_modeline(&yaml_document.header_comments).is_some_and(is_kubernetes);
+            Some((
+                service.resolve(&association, doc_uri),
+                kubernetes || modeline_kubernetes,
+            ))
+        })
+        .collect();
+    if resolved.iter().all(Option::is_none) {
+        return Outcome::Skip("no schema applies to the document (the yls test registered none)");
+    }
+    let disable_additional_properties = settings["disableAdditionalProperties"].as_bool()
+        == Some(true)
+        || j["disableAdditionalProperties"].as_bool() == Some(true);
+    let inputs = FileSchemas {
+        documents: resolved
+            .iter()
+            .map(|found| {
+                found.as_ref().map(|(resolved, is_kubernetes)| SchemaInput {
+                    resolved: (*resolved.outcome).as_ref(),
+                    url: &resolved.url,
+                    uri: doc_uri,
+                    disable_additional_properties,
+                    is_kubernetes: *is_kubernetes,
+                })
+            })
+            .collect(),
+        kubernetes,
     };
-    let options = ParseOptions::from_settings(version, &tags);
     // the settingsHandlers cases were recorded through doValidation, not the validation handler that converts
     let all = if name.starts_with("settingsHandlers") {
-        do_validation(document, &options, &file, Some(&input))
+        do_validation(document, &options, &file, &inputs)
     } else {
-        diagnostics(document, &options, &file, Some(&input))
+        diagnostics(document, &options, &file, &inputs)
     };
     let got: Vec<Diag> = all
         .into_iter()
@@ -205,6 +277,11 @@ fn run(name: &str, j: &Value) -> Outcome {
             source: d.source.into_owned(),
         })
         .collect();
+    if service.loader().network.load(Ordering::Relaxed) {
+        return Outcome::Skip(
+            "schema content only available over the network (Kubernetes all.json)",
+        );
+    }
     let want = expected_diags(j);
     if got == want {
         Outcome::Pass
