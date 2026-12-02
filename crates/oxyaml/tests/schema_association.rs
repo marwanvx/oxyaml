@@ -97,6 +97,11 @@ impl Workspace {
     fn summary(&self, diagnostics: &Value) -> Value {
         let root = self.root.display().to_string();
         let root_forward = root.replace('\\', "/");
+        let root_windows_fs = if root.as_bytes().get(1) == Some(&b':') {
+            format!("{}{}", root[..1].to_ascii_lowercase(), &root[1..])
+        } else {
+            root.clone()
+        };
         let root_vscode_uri = if root_forward.as_bytes().get(1) == Some(&b':') {
             format!(
                 "/{}{}",
@@ -116,6 +121,7 @@ impl Workspace {
                     .as_str()
                     .unwrap_or("")
                     .replace(&root, "<ws>")
+                    .replace(&root_windows_fs, "<ws>")
                     .replace(&root_forward, "<ws>")
                     .replace(&root_vscode_uri, "<ws>");
                 json!([
