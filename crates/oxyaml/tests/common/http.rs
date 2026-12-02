@@ -44,7 +44,12 @@ impl HttpServer {
         let deadline = Instant::now() + timeout;
         loop {
             match self.0.accept() {
-                Ok((stream, _)) => return Some(stream),
+                Ok((stream, _)) => {
+                    stream
+                        .set_nonblocking(false)
+                        .expect("blocking fixture stream");
+                    return Some(stream);
+                }
                 Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
                     if Instant::now() >= deadline {
                         return None;

@@ -21,6 +21,25 @@ const CRD_SCHEMA: &str = r#"{"title":"Certificate CRD","properties":{"n":{"type"
 const KUBERNETES_DOC: &str = "file:///work/k8s/r.yaml";
 const SEQUENCE_SCHEMA: &str = r#"{"schemaSequence":[{"title":"First document","type":"object","properties":{"n":{"type":"string"}}}]}"#;
 
+#[test]
+fn fixture_server_waits_for_request_bytes_after_accept() {
+    let http = HttpServer::bind();
+    let address = http
+        .url("/")
+        .strip_prefix("http://")
+        .expect("HTTP fixture URL")
+        .trim_end_matches('/')
+        .to_owned();
+    let client = std::thread::spawn(move || {
+        let mut stream = std::net::TcpStream::connect(address).expect("connect fixture client");
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        std::io::Write::write_all(&mut stream, b"GET / HTTP/1.1\r\nHost: localhost\r\n\r\n")
+            .expect("write fixture request");
+    });
+    let _request = http.request("/");
+    client.join().expect("fixture client finishes");
+}
+
 fn answer_settings(client: &mut Client, yaml: &Value) {
     let request = client.recv();
     assert_eq!(request["method"], "workspace/configuration");

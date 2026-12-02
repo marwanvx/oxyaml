@@ -37,7 +37,9 @@ impl Workspace {
     }
 
     fn uri(&self, relative: &str) -> String {
-        format!("file://{}/{relative}", self.root.display())
+        url::Url::from_file_path(self.root.join(relative))
+            .expect("workspace file URI")
+            .to_string()
     }
 
     /// Opens each document of a client with the two folders `a` and `b` and `yaml` as settings; the diagnostics

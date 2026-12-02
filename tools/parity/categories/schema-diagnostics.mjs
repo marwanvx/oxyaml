@@ -22,6 +22,7 @@ export default {
   name: 'schema-diagnostics',
   accept: (rel, set) => set === 'full' && RE.test(rel) && hasSchema(RE.exec(rel)[2]),
   settings(ctx) {
+    if (ctx.set !== 'full') return defaultSettings();
     const names = new Set(fs.readdirSync(store(ctx)).map((f) => f.replace(/\.json$/, '')));
     const schemas = {};
     for (const n of [...names].sort()) {
