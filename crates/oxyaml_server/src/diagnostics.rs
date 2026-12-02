@@ -23,8 +23,9 @@ use crate::ide_bridge::{ide_document, range_json, version};
 use crate::outgoing::{Purpose, notify};
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
-use crate::schemas::SchemaState;
-use crate::session::{Session, Snapshot};
+use crate::schemas::{FileResolution, ResolutionAttempt, SchemaConfiguration, SchemaState};
+use crate::session::{InternalEvent, Session, Snapshot};
+use oxyaml_resolver::FetchTask;
 
 /// How long diagnostics wait for an unanswered settings pull; a client that never answers gets them on the next change.
 const SETTINGS_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
@@ -48,19 +49,64 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
     let schemas = Arc::clone(&session.schemas);
     let unit = session.position_encoding.column_unit();
     let sender = session.outgoing.sender();
+    let fetch = session.fetch_sender();
+    let internal = session.internal_sender();
     let token = document.token();
     let run = document.diagnostics_token();
     let uri = uri.clone();
+    if schemas.has_custom_schema_provider()
+        && let Some(fetch) = fetch
+    {
+        let _ = fetch.send(Box::new(move || {
+            let cancelled = || token.is_cancelled() || run.is_cancelled();
+            if cancelled() {
+                return;
+            }
+            let published = compute(&document, &uri, &settings, &schemas, unit);
+            if !cancelled() && document.mark_published() {
+                publish(&sender, &uri, &published);
+            }
+        }));
+        return;
+    }
     session.spawn(Box::new(move || {
         let cancelled = || token.is_cancelled() || run.is_cancelled();
         if cancelled() {
             return;
         }
-        let published = compute(&document, &uri, &settings, &schemas, unit);
-        if cancelled() {
-            return;
+        match compute_nonblocking(&document, &uri, &settings, &schemas, unit) {
+            ComputeOutcome::Ready(published) => {
+                if !cancelled() && document.mark_published() {
+                    publish(&sender, &uri, &published);
+                }
+            }
+            ComputeOutcome::Pending {
+                configuration,
+                tasks,
+            } => {
+                if cancelled() {
+                    return;
+                }
+                let (Some(fetch), Some(internal)) = (fetch, internal) else {
+                    return;
+                };
+                for task in tasks {
+                    let state = Arc::downgrade(&schemas);
+                    let configuration = Arc::clone(&configuration);
+                    let internal = internal.clone();
+                    let _ = fetch.send(Box::new(move || {
+                        let waiters = configuration.service.run_fetch(&task);
+                        if !waiters.is_empty() {
+                            let _ = internal.send(InternalEvent::SchemaLoaded {
+                                state,
+                                configuration: Arc::downgrade(&configuration),
+                                waiters,
+                            });
+                        }
+                    }));
+                }
+            }
         }
-        publish(&sender, &uri, &published);
     }));
 }
 
@@ -85,6 +131,9 @@ pub(crate) fn revalidate_all(session: &mut Session) {
         return;
     }
     for uri in session.documents.uris() {
+        if let Some(document) = session.documents.get(&uri) {
+            document.reset_published();
+        }
         schedule(session, &uri);
     }
 }
@@ -110,6 +159,48 @@ pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> H
     Ok(json!({"kind": "full", "items": items}))
 }
 
+enum ComputeOutcome {
+    Ready(Vec<Value>),
+    Pending {
+        configuration: Arc<SchemaConfiguration>,
+        tasks: Vec<FetchTask>,
+    },
+}
+
+fn compute_nonblocking(
+    document: &Document,
+    uri: &Uri,
+    settings: &Settings,
+    schemas: &SchemaState,
+    unit: ColumnUnit,
+) -> ComputeOutcome {
+    // `resolveValidationState`: the `[yaml]` scoped value wins over `yaml.validate`.
+    if !settings.validation_enabled() {
+        return ComputeOutcome::Ready(Vec::new());
+    }
+    let options =
+        ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
+    let file = document.parsed(&options);
+    match schemas.try_resolve(uri, &file, document.id()) {
+        ResolutionAttempt::Ready(resolution) => ComputeOutcome::Ready(assemble(
+            document,
+            uri,
+            settings,
+            unit,
+            &options,
+            &file,
+            &resolution,
+        )),
+        ResolutionAttempt::Pending {
+            configuration,
+            tasks,
+        } => ComputeOutcome::Pending {
+            configuration,
+            tasks,
+        },
+    }
+}
+
 fn compute(
     document: &Document,
     uri: &Uri,
@@ -124,8 +215,19 @@ fn compute(
     let options =
         ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
     let file = document.parsed(&options);
-    // `getSchemaForResource` for each YAML document: blocks while a schema loads.
     let resolution = schemas.resolve(uri, &file);
+    assemble(document, uri, settings, unit, &options, &file, &resolution)
+}
+
+fn assemble(
+    document: &Document,
+    uri: &Uri,
+    settings: &Settings,
+    unit: ColumnUnit,
+    options: &ParseOptions,
+    file: &oxyaml_syntax::ParsedFile,
+    resolution: &FileResolution,
+) -> Vec<Value> {
     let inputs = FileSchemas {
         documents: resolution
             .documents
@@ -145,8 +247,8 @@ fn compute(
     };
     let diagnostics = diagnostics::diagnostics(
         ide_document(document, unit),
-        &options,
-        &file,
+        options,
+        file,
         &inputs,
         StyleOptions::from_settings(settings),
     );

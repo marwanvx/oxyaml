@@ -1,14 +1,17 @@
 //! The open documents: text, version and line index, shared with background tasks as `Arc`s.
 
-use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use gen_lsp_types::{
     Position, Range, TextDocumentContentChangeEvent, TextDocumentContentChangePartial, Uri,
 };
+use indexmap::IndexMap;
 use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
 
 use crate::cancel::{CancelToken, Generation};
+
+static NEXT_DOCUMENT_ID: AtomicU64 = AtomicU64::new(1);
 
 /// A parse, made once by the first caller.
 type ParseCell = Arc<OnceLock<Arc<ParsedFile>>>;
@@ -16,6 +19,7 @@ type ParseCell = Arc<OnceLock<Arc<ParsedFile>>>;
 /// One version of an open document. Immutable: an edit makes a new `Document`.
 #[derive(Debug)]
 pub(crate) struct Document {
+    id: u64,
     text: String,
     version: i32,
     line_index: LineIndex,
@@ -25,18 +29,22 @@ pub(crate) struct Document {
     parses: Mutex<Vec<(ParseOptions, ParseCell)>>,
     /// Advanced by every diagnostics run, so a run superseded by a newer one for the same version is cancelled.
     diagnostics_run: Generation,
+    /// Whether this document version has published diagnostics since the last open, edit, or revalidation.
+    published: AtomicBool,
 }
 
 impl Document {
     pub(crate) fn new(text: String, version: i32) -> Self {
         let line_index = LineIndex::new(&text);
         Self {
+            id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
             text,
             version,
             line_index,
             generation: Generation::default(),
             parses: Mutex::default(),
             diagnostics_run: Generation::default(),
+            published: AtomicBool::new(false),
         }
     }
 
@@ -61,6 +69,22 @@ impl Document {
     pub(crate) fn diagnostics_token(&self) -> CancelToken {
         self.diagnostics_run.advance();
         self.diagnostics_run.token()
+    }
+
+    pub(crate) const fn id(&self) -> u64 {
+        self.id
+    }
+
+    pub(crate) fn mark_published(&self) -> bool {
+        !self.published.swap(true, Ordering::AcqRel)
+    }
+
+    pub(crate) fn is_published(&self) -> bool {
+        self.published.load(Ordering::Acquire)
+    }
+
+    pub(crate) fn reset_published(&self) {
+        self.published.store(false, Ordering::Release);
     }
 
     pub(crate) fn text(&self) -> &str {
@@ -118,12 +142,14 @@ impl Document {
         self.generation.advance();
         let line_index = LineIndex::new(&text);
         Self {
+            id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
             text,
             version,
             line_index,
             generation: self.generation.clone(),
             parses: Mutex::default(),
             diagnostics_run: Generation::default(),
+            published: AtomicBool::new(false),
         }
     }
 }
@@ -193,11 +219,11 @@ const fn line_col(position: Position) -> LineCol {
     }
 }
 
-/// The open documents of a session. Cloning is cheap (one `Arc`); an edit copies the map only
-/// while a background snapshot still holds the old one.
+/// The open documents of a session, in open order (matching JS `Map`). Cloning is cheap (one `Arc`);
+/// an edit copies the map only while a background snapshot still holds the old one.
 #[derive(Debug, Clone, Default)]
 pub(crate) struct Documents {
-    by_uri: Arc<HashMap<Uri, Arc<Document>>>,
+    by_uri: Arc<IndexMap<Uri, Arc<Document>>>,
 }
 
 impl Documents {
@@ -214,6 +240,6 @@ impl Documents {
     }
 
     pub(crate) fn remove(&mut self, uri: &Uri) -> Option<Arc<Document>> {
-        Arc::make_mut(&mut self.by_uri).remove(uri)
+        Arc::make_mut(&mut self.by_uri).shift_remove(uri)
     }
 }

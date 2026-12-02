@@ -1,10 +1,11 @@
 //! Session state: owned by the main loop, read by background tasks through a [`Snapshot`].
 
-use std::sync::Arc;
+use std::sync::{Arc, Weak};
 
 use crossbeam_channel::Sender;
 use gen_lsp_types::ClientCapabilities;
 use lsp_server::Message;
+use oxyaml_resolver::{Waiter, Workspace};
 use oxyaml_settings::Settings;
 use serde_json::Value;
 
@@ -12,11 +13,22 @@ use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
 use crate::limit_warnings::LimitWarnings;
 use crate::outgoing::Outgoing;
-use crate::schemas::SchemaState;
-use oxyaml_resolver::Workspace;
+use crate::schemas::{SchemaConfiguration, SchemaState};
 
 /// Work a local handler hands to the scheduler's pool once it returns.
 pub(crate) type BackgroundJob = Box<dyn FnOnce() + Send + 'static>;
+
+/// Notifications sent from background fetch workers back to the main loop.
+pub(crate) enum InternalEvent {
+    CatalogLoaded {
+        state: Weak<SchemaState>,
+    },
+    SchemaLoaded {
+        state: Weak<SchemaState>,
+        configuration: Weak<SchemaConfiguration>,
+        waiters: Vec<Waiter>,
+    },
+}
 
 /// The client capabilities the server's own behaviour depends on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -113,6 +125,10 @@ pub(crate) struct Session {
     pub(crate) client_associations: Arc<Value>,
     /// Background jobs spawned by the running handler; the scheduler takes them after it returns.
     jobs: Jobs,
+    /// Dedicated fetch workers for network/disk schema loads (never stalls request/diagnostics pool).
+    fetch_tx: Option<Sender<BackgroundJob>>,
+    /// Channel back to the main loop when a background fetch finishes.
+    internal_tx: Option<Sender<InternalEvent>>,
 }
 
 /// The queued jobs; closures have no `Debug`.
@@ -148,12 +164,41 @@ impl Session {
             outgoing,
             documents: Documents::default(),
             jobs: Jobs::default(),
+            fetch_tx: None,
+            internal_tx: None,
         }
+    }
+
+    pub(crate) fn arm_workers(
+        &mut self,
+        fetch_tx: Sender<BackgroundJob>,
+        internal_tx: Sender<InternalEvent>,
+    ) {
+        self.fetch_tx = Some(fetch_tx);
+        self.internal_tx = Some(internal_tx);
+    }
+
+    pub(crate) fn fetch_sender(&self) -> Option<Sender<BackgroundJob>> {
+        self.fetch_tx.clone()
+    }
+
+    pub(crate) fn internal_sender(&self) -> Option<Sender<InternalEvent>> {
+        self.internal_tx.clone()
     }
 
     /// Queues a job for the worker pool; it starts after the current handler returns.
     pub(crate) fn spawn(&mut self, job: BackgroundJob) {
         self.jobs.0.push(job);
+    }
+
+    /// Runs a schema/catalog fetch on the dedicated fetch pool, falling back to `spawn` if unarmed.
+    pub(crate) fn spawn_fetch(&mut self, job: BackgroundJob) {
+        if let Some(fetch_tx) = &self.fetch_tx
+            && fetch_tx.send(job).is_ok()
+        {
+            return;
+        }
+        tracing::warn!("fetch pool unavailable; skipping fetch job");
     }
 
     pub(crate) fn take_jobs(&mut self) -> Vec<BackgroundJob> {

@@ -19,6 +19,7 @@ test-requests = []
 [dependencies]
 crossbeam-channel.workspace = true
 gen-lsp-types.workspace = true
+indexmap.workspace = true
 oxyaml_ide.workspace = true
 oxyaml_resolver.workspace = true
 oxyaml_settings.workspace = true

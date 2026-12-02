@@ -2,7 +2,9 @@
 
 use std::sync::Arc;
 
-use oxyaml_resolver::{Associations, Loader, SchemaService, Source, Workspace};
+use oxyaml_resolver::{
+    Associations, Loader, ResolveAttempt, SchemaId, SchemaService, Source, Waiter, Workspace,
+};
 use oxyaml_settings::{SchemaAssociation, Settings};
 
 fn schema_file(dir: &std::path::Path, name: &str, body: &str) -> String {
@@ -104,5 +106,104 @@ fn files_resolve_once_and_several_matches_combine() {
         &combined.outcome,
         &service.resolve(&both, "file:///w/ci/a.yaml").outcome
     ));
+    std::fs::remove_dir_all(&dir).expect("clean up");
+}
+
+#[test]
+fn reset_schema_clears_transitive_dependents_and_content_cache() {
+    let dir = std::env::temp_dir().join(format!("oxyaml-reset-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("temp dir");
+    let leaf = schema_file(&dir, "leaf.json", r#"{"type": "string"}"#);
+    let _mid = schema_file(&dir, "mid.json", r#"{"$ref": "./leaf.json"}"#);
+    let root = schema_file(
+        &dir,
+        "root.json",
+        r#"{"type": "object", "properties": {"a": {"$ref": "./mid.json"}}}"#,
+    );
+    let unused = schema_file(&dir, "unused.json", r#"{"type": "object"}"#);
+
+    let settings = Settings {
+        schemas: vec![
+            SchemaAssociation {
+                uri: root.clone(),
+                file_match: vec!["a/*.yaml".to_owned()],
+            },
+            SchemaAssociation {
+                uri: unused.clone(),
+                file_match: vec!["unused/*.yaml".to_owned()],
+            },
+        ],
+        ..Settings::default()
+    };
+    let associations = Associations::from_settings(&settings, &Workspace::default());
+    let service = SchemaService::new(Loader::default());
+    let assoc = associations
+        .for_resource("file:///w/a/doc.yaml")
+        .expect("matches");
+
+    let first = service.resolve(&assoc, "file:///w/a/doc.yaml");
+    assert_eq!(first.outcome.as_ref().as_ref().unwrap().errors, []);
+
+    // Unrelated or uncached URIs do not reset anything.
+    assert!(!service.reset_schema(&SchemaId::new("file:///w/other.txt")));
+    assert!(!service.reset_schema(&SchemaId::new(&unused)));
+
+    // Updating the transitive leaf on disk and resetting it clears root and content_cache.
+    std::fs::write(dir.join("leaf.json"), r#"{"type": "integer"}"#).expect("update leaf");
+    assert!(service.reset_schema(&SchemaId::new(&leaf)));
+    let second = service.resolve(&assoc, "file:///w/a/doc.yaml");
+    assert!(!Arc::ptr_eq(&first.outcome, &second.outcome));
+    let resolved = second.outcome.as_ref().as_ref().unwrap();
+    let prop_a = resolved
+        .schema
+        .get_section(&["a"], &|_, _| false)
+        .expect("a section");
+    let oxyaml_schema::Section::Schema(prop_a_ref) = prop_a else {
+        panic!("expected schema object for properties.a");
+    };
+    assert_eq!(
+        resolved.schema.node(prop_a_ref).get_str("type"),
+        Some("integer")
+    );
+
+    // Verify `try_resolve` deduplicates waiters and `reset_schema` discards in-flight waiters.
+    let waiter1 = Waiter {
+        resource: "file:///w/a/doc1.yaml".to_owned(),
+        document_id: 1,
+    };
+    let waiter2 = Waiter {
+        resource: "file:///w/a/doc2.yaml".to_owned(),
+        document_id: 2,
+    };
+    assert!(service.reset_schema(&SchemaId::new(&root)));
+    let ResolveAttempt::Pending(Some(task)) =
+        service.try_resolve(&assoc, "file:///w/a/doc1.yaml", &waiter1)
+    else {
+        panic!("expected fetch task for first waiter");
+    };
+    match service.try_resolve(&assoc, "file:///w/a/doc2.yaml", &waiter2) {
+        ResolveAttempt::Pending(None) => {}
+        _ => panic!("expected deduplicated pending without task"),
+    }
+    // Resetting while the fetch is in flight drops the old slot so `run_fetch` returns no waiters.
+    assert!(service.reset_schema(&SchemaId::new(&root)));
+    assert_eq!(service.run_fetch(&task), []);
+
+    // Fresh fetch returns both waiters and makes the slot ready.
+    let ResolveAttempt::Pending(Some(task)) =
+        service.try_resolve(&assoc, "file:///w/a/doc1.yaml", &waiter1)
+    else {
+        panic!("expected fresh fetch task");
+    };
+    assert!(matches!(
+        service.try_resolve(&assoc, "file:///w/a/doc2.yaml", &waiter2),
+        ResolveAttempt::Pending(None)
+    ));
+    assert_eq!(service.run_fetch(&task), vec![waiter1.clone(), waiter2]);
+    assert!(matches!(
+        service.try_resolve(&assoc, "file:///w/a/doc1.yaml", &waiter1),
+        ResolveAttempt::Ready(_)
+    ));
+
     std::fs::remove_dir_all(&dir).expect("clean up");
 }

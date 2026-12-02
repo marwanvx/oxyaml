@@ -20,7 +20,7 @@
     clippy::unused_self
 )]
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -274,10 +274,26 @@ impl<'l> Resolver<'l> {
     }
 
     fn finish(self) -> ResolvedSchema {
+        // Walk transitive `$ref` handles so `dependencies` matches yls's `onResourceChange` chain.
+        let mut dependencies = Vec::new();
+        let mut seen = HashSet::new();
+        let mut queue: VecDeque<String> = self.root_deps.into_iter().collect();
+        while let Some(dep) = queue.pop_front() {
+            if seen.insert(dep.clone()) {
+                if let Some(handle) = self.handles.get(&dep) {
+                    for nested in &handle.deps {
+                        if !seen.contains(nested) {
+                            queue.push_back(nested.clone());
+                        }
+                    }
+                }
+                dependencies.push(SchemaId::new(&dep));
+            }
+        }
         ResolvedSchema {
             schema: Arc::new(Schema::new(self.a, self.schema)),
             errors: self.errors,
-            dependencies: self.root_deps.iter().map(|d| SchemaId::new(d)).collect(),
+            dependencies,
         }
     }
 

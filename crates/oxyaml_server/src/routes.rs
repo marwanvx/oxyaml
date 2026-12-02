@@ -84,6 +84,9 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
         LspNotificationMethod::WorkspaceDidChangeWorkspaceFolders => {
             Some(settings_intake::did_change_workspace_folders)
         }
+        LspNotificationMethod::WorkspaceDidChangeWatchedFiles => {
+            Some(crate::schemas::did_change_watched_files)
+        }
         LspNotificationMethod::Custom("json/schemaAssociations") => {
             Some(settings_intake::schema_associations)
         }

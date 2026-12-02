@@ -779,6 +779,7 @@ version = "0.0.0"
 dependencies = [
  "crossbeam-channel",
  "gen-lsp-types",
+ "indexmap",
  "lsp-server",
  "oxyaml_ide",
  "oxyaml_resolver",

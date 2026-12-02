@@ -2,8 +2,6 @@
 
 mod common;
 
-use std::time::Instant;
-
 use common::http::{HttpServer, reply};
 use common::{Client, QUIET, configuration_capabilities};
 use serde_json::{Value, json};
@@ -111,20 +109,12 @@ fn schema_store_is_nonblocking_and_settings_beat_the_catalog() {
     assert_eq!(diagnostics(&client.recv(), WORKFLOW), json!([]));
     reply(pending, &catalog(&http));
 
-    let deadline = Instant::now() + common::TIMEOUT;
+    // Once the catalog arrives, open documents are re-validated automatically.
     let workflow = http.url("/workflow.json");
-    for version in 2.. {
-        // An edit observes the new association once the server has read the catalog.
-        change(&mut client, WORKFLOW, "n: 1", version);
-        let message = client.recv();
-        if message["method"] == "vscode/content" {
-            assert_eq!(message["params"], json!([workflow]));
-            client.respond(&message, &json!(WORKFLOW_SCHEMA));
-            break;
-        }
-        assert_eq!(diagnostics(&message, WORKFLOW), json!([]));
-        assert!(Instant::now() < deadline, "catalog was never applied");
-    }
+    let request = client.recv();
+    assert_eq!(request["method"], "vscode/content");
+    assert_eq!(request["params"], json!([workflow]));
+    client.respond(&request, &json!(WORKFLOW_SCHEMA));
     assert_eq!(
         diagnostics(&client.recv(), WORKFLOW),
         json!([type_error(&workflow, 0, 4, "Workflow catalog", "string")])

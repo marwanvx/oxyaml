@@ -1,6 +1,7 @@
 //! Each schema is loaded and resolved once and shared: `SchemaHandle` of `yamlSchemaService.js`.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 
@@ -51,9 +52,37 @@ pub struct Resolved {
     pub include_errors_for_sequence: bool,
 }
 
+/// An open document waiting on an in-flight schema fetch.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Waiter {
+    pub resource: String,
+    pub document_id: u64,
+}
+
+/// An uncached schema load handed to a fetch worker.
+pub struct FetchTask {
+    key: CacheKey,
+    slot_id: u64,
+    ready: Arc<OnceLock<Arc<Outcome>>>,
+}
+
+/// Result of looking up a schema without blocking on network or disk I/O.
+pub enum ResolveAttempt {
+    Ready(Resolved),
+    Pending(Option<FetchTask>),
+}
+
+/// Result of associating a document without blocking on Kubernetes schema loading.
+pub enum AssociateAttempt {
+    Ready(Option<Association>),
+    Pending(Vec<FetchTask>),
+}
+
 struct Slot {
-    cell: Arc<OnceLock<Arc<Outcome>>>,
-    created: Instant,
+    id: u64,
+    ready: Arc<OnceLock<Arc<Outcome>>>,
+    failed_at: Option<Instant>,
+    waiters: Vec<Waiter>,
 }
 
 // The same file can combine different schemas for each Kubernetes document.
@@ -65,6 +94,7 @@ pub struct SchemaService<L = Loader> {
     loader: L,
     custom_schema_provider: Option<Arc<dyn CustomSchemaProvider>>,
     slots: Mutex<HashMap<CacheKey, Slot>>,
+    next_slot_id: AtomicU64,
 }
 
 impl<L: SchemaLoader> SchemaService<L> {
@@ -74,6 +104,7 @@ impl<L: SchemaLoader> SchemaService<L> {
             loader,
             custom_schema_provider: None,
             slots: Mutex::default(),
+            next_slot_id: AtomicU64::new(1),
         }
     }
 
@@ -82,6 +113,14 @@ impl<L: SchemaLoader> SchemaService<L> {
     pub fn with_custom_schema_provider(mut self, provider: Arc<dyn CustomSchemaProvider>) -> Self {
         self.custom_schema_provider = Some(provider);
         self
+    }
+
+    /// Whether a client `custom/schema/request` provider is registered.
+    #[must_use]
+    pub fn has_custom_schema_provider(&self) -> bool {
+        self.custom_schema_provider
+            .as_ref()
+            .is_some_and(|provider| provider.registered())
     }
 
     /// The loader the schemas come from.
@@ -127,6 +166,62 @@ impl<L: SchemaLoader> SchemaService<L> {
         )
     }
 
+    /// Non-blocking variant of [`Self::associate`]: starts fetching any uncached Kubernetes schema
+    /// instead of waiting on the caller's thread.
+    #[must_use]
+    pub fn try_associate(
+        &self,
+        associations: &Associations,
+        resource: &str,
+        document: &YamlDocument,
+        crd_catalog: Option<&CrdCatalog>,
+        waiter: &Waiter,
+    ) -> AssociateAttempt {
+        let provider = self.custom_schema_provider.as_ref();
+        let mut waiting = false;
+        let mut pending = Vec::new();
+        let association = associations.for_document_with_candidates(
+            resource,
+            document,
+            || {
+                let provider = provider.filter(|provider| provider.registered())?;
+                let schemas = provider.schemas(resource).unwrap_or_default();
+                if schemas.is_empty() {
+                    return None;
+                }
+                Some(Association {
+                    schemas: schemas.into_iter().map(SchemaUri::new).collect(),
+                    source: Source::CustomProvider,
+                })
+            },
+            |id| {
+                let catalog = crd_catalog?;
+                let uri = id.as_str();
+                if !is_kubernetes(uri) {
+                    return None;
+                }
+                match self.try_resolve_cached(SchemaUri::new(uri), None, waiter) {
+                    ResolveAttempt::Ready(outcome) => {
+                        let resolved = outcome.outcome.as_ref().as_ref().ok()?;
+                        catalog.detect(document, &resolved.schema, id)
+                    }
+                    ResolveAttempt::Pending(task) => {
+                        waiting = true;
+                        if let Some(task) = task {
+                            pending.push(task);
+                        }
+                        None
+                    }
+                }
+            },
+        );
+        if waiting {
+            AssociateAttempt::Pending(pending)
+        } else {
+            AssociateAttempt::Ready(association)
+        }
+    }
+
     /// The schema of `association` for the file `resource`.
     #[must_use]
     pub fn resolve(&self, association: &Association, resource: &str) -> Resolved {
@@ -134,6 +229,31 @@ impl<L: SchemaLoader> SchemaService<L> {
         if association.source != Source::CustomProvider {
             return self.resolve_cached(uri, combined);
         }
+        self.resolve_custom_provider(association, uri, combined.as_deref())
+    }
+
+    /// Non-blocking variant of [`Self::resolve`]: returns cached outcomes immediately and emits a
+    /// [`FetchTask`] for the first waiter on an uncached slot.
+    #[must_use]
+    pub fn try_resolve(
+        &self,
+        association: &Association,
+        resource: &str,
+        waiter: &Waiter,
+    ) -> ResolveAttempt {
+        let (uri, combined) = association.root(resource);
+        if association.source != Source::CustomProvider {
+            return self.try_resolve_cached(uri, combined, waiter);
+        }
+        ResolveAttempt::Ready(self.resolve_custom_provider(association, uri, combined.as_deref()))
+    }
+
+    fn resolve_custom_provider(
+        &self,
+        association: &Association,
+        uri: SchemaUri,
+        combined: Option<&str>,
+    ) -> Resolved {
         let mut loader = Uncached {
             base: &self.loader,
             prefetched: HashMap::new(),
@@ -149,7 +269,7 @@ impl<L: SchemaLoader> SchemaService<L> {
                 }
             }
         }
-        let outcome = resolve_root(&loader, uri.id(), combined.as_deref());
+        let outcome = resolve_root(&loader, uri.id(), combined);
         Resolved {
             uri,
             outcome: Arc::new(outcome),
@@ -191,15 +311,101 @@ impl<L: SchemaLoader> SchemaService<L> {
 
     fn resolve_cached(&self, uri: SchemaUri, combined: Option<String>) -> Resolved {
         let key = (uri.id().clone(), combined);
-        let cell = self.cell(&key);
-        let (id, combined) = &key;
+        let (slot_id, ready) = self.slot_for(&key);
         let outcome =
-            cell.get_or_init(|| Arc::new(resolve_root(&self.loader, id, combined.as_deref())));
+            ready.get_or_init(|| Arc::new(resolve_root(&self.loader, &key.0, key.1.as_deref())));
+        if !is_ok_outcome(outcome) {
+            let mut slots = self.slots();
+            if let Some(slot) = slots.get_mut(&key)
+                && slot.id == slot_id
+                && slot.failed_at.is_none()
+            {
+                slot.failed_at = Some(Instant::now());
+            }
+        }
         Resolved {
             uri,
             outcome: Arc::clone(outcome),
             include_errors_for_sequence: false,
         }
+    }
+
+    fn try_resolve_cached(
+        &self,
+        uri: SchemaUri,
+        combined: Option<String>,
+        waiter: &Waiter,
+    ) -> ResolveAttempt {
+        let key = (uri.id().clone(), combined);
+        let mut slots = self.slots();
+        if let Some(slot) = slots.get_mut(&key) {
+            if let Some(outcome) = slot.ready.get() {
+                if !is_expired(outcome, slot.failed_at) {
+                    return ResolveAttempt::Ready(Resolved {
+                        uri,
+                        outcome: Arc::clone(outcome),
+                        include_errors_for_sequence: false,
+                    });
+                }
+            } else {
+                if !slot.waiters.contains(waiter) {
+                    slot.waiters.push(waiter.clone());
+                }
+                return ResolveAttempt::Pending(None);
+            }
+        }
+        let (slot_id, ready) = self.insert_slot(&mut slots, &key, Some(waiter.clone()));
+        ResolveAttempt::Pending(Some(FetchTask {
+            key,
+            slot_id,
+            ready,
+        }))
+    }
+
+    /// Runs a [`FetchTask`] on a fetch worker and returns the waiters if this slot is still current.
+    #[must_use]
+    pub fn run_fetch(&self, task: &FetchTask) -> Vec<Waiter> {
+        let outcome = task.ready.get_or_init(|| {
+            Arc::new(resolve_root(
+                &self.loader,
+                &task.key.0,
+                task.key.1.as_deref(),
+            ))
+        });
+        let failed_at = (!is_ok_outcome(outcome)).then(Instant::now);
+        let mut slots = self.slots();
+        let Some(slot) = slots.get_mut(&task.key) else {
+            return Vec::new();
+        };
+        if slot.id != task.slot_id {
+            return Vec::new();
+        }
+        slot.failed_at = failed_at;
+        std::mem::take(&mut slot.waiters)
+    }
+
+    /// `onResourceChange` (`yamlSchemaService.js`): clears `id` and every resolved schema that
+    /// depends on it. Returns `true` if any cached schema was cleared.
+    #[must_use]
+    pub fn reset_schema(&self, id: &SchemaId) -> bool {
+        let invalidated_content = self.loader.invalidate(id);
+        let mut slots = self.slots();
+        let mut cleared = false;
+        slots.retain(|(schema_id, _), slot| {
+            let matches = schema_id == id
+                || match slot.ready.get() {
+                    Some(outcome) => match outcome.as_ref() {
+                        Ok(resolved) => resolved.dependencies.contains(id),
+                        Err(_) => invalidated_content,
+                    },
+                    None => invalidated_content,
+                };
+            if matches {
+                cleared = true;
+            }
+            !matches
+        });
+        cleared
     }
 
     /// Forgets every schema (settings changed).
@@ -212,27 +418,47 @@ impl<L: SchemaLoader> SchemaService<L> {
     }
 
     /// A failed cell older than [`FAILED_SCHEMA_CACHE`] is replaced (`isFailureExpired`).
-    fn cell(&self, key: &CacheKey) -> Arc<OnceLock<Arc<Outcome>>> {
+    fn slot_for(&self, key: &CacheKey) -> (u64, Arc<OnceLock<Arc<Outcome>>>) {
         let mut slots = self.slots();
         if let Some(slot) = slots.get(key) {
-            let failed = slot
-                .cell
+            let expired = slot
+                .ready
                 .get()
-                .is_some_and(|outcome| !matches!(&**outcome, Ok(r) if r.errors.is_empty()));
-            if !(failed && slot.created.elapsed() >= FAILED_SCHEMA_CACHE) {
-                return Arc::clone(&slot.cell);
+                .is_some_and(|outcome| is_expired(outcome, slot.failed_at));
+            if !expired {
+                return (slot.id, Arc::clone(&slot.ready));
             }
         }
-        let cell = Arc::default();
+        self.insert_slot(&mut slots, key, None)
+    }
+
+    fn insert_slot(
+        &self,
+        slots: &mut HashMap<CacheKey, Slot>,
+        key: &CacheKey,
+        waiter: Option<Waiter>,
+    ) -> (u64, Arc<OnceLock<Arc<Outcome>>>) {
+        let id = self.next_slot_id.fetch_add(1, Ordering::Relaxed);
+        let ready = Arc::default();
         slots.insert(
             key.clone(),
             Slot {
-                cell: Arc::clone(&cell),
-                created: Instant::now(),
+                id,
+                ready: Arc::clone(&ready),
+                failed_at: None,
+                waiters: waiter.into_iter().collect(),
             },
         );
-        cell
+        (id, ready)
     }
+}
+
+fn is_ok_outcome(outcome: &Outcome) -> bool {
+    matches!(outcome, Ok(resolved) if resolved.errors.is_empty())
+}
+
+fn is_expired(outcome: &Outcome, failed_at: Option<Instant>) -> bool {
+    !is_ok_outcome(outcome) && failed_at.is_some_and(|t| t.elapsed() >= FAILED_SCHEMA_CACHE)
 }
 
 fn resolve_root(loader: &dyn SchemaLoader, id: &SchemaId, combined: Option<&str>) -> Outcome {
