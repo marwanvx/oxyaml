@@ -35,8 +35,8 @@ use crate::{ResolveDiagnostic, ResolvedSchema, SCHEMA_RESOLVE_ERROR, SchemaLoade
 
 /// External documents nested deeper than this (A refs B refs C ...) are not followed.
 pub const MAX_EXTERNAL_DEPTH: usize = 64;
-/// Upper bound on walk steps for one resolution (yls has none; a hostile schema graph must not spin forever).
-const WORK_LIMIT: u64 = 50_000_000;
+/// Upper bound on walk steps and cloned nodes for one resolution (yls has none; a hostile schema graph must not spin forever).
+const WORK_LIMIT: u64 = 2_000_000;
 
 /// Resolution stopped: yls would have thrown (its promise rejects and no schema comes back).
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -553,9 +553,13 @@ impl<'l> Resolver<'l> {
             }
             Some(Val::Obj(sid)) => {
                 let source = if clone {
-                    match self.a.clone_deep(&Val::Obj(sid)) {
-                        Val::Obj(c) => c,
-                        _ => sid,
+                    match self
+                        .a
+                        .clone_deep(&Val::Obj(sid), &mut self.work, WORK_LIMIT)
+                    {
+                        Some(Val::Obj(c)) => c,
+                        Some(_) => sid,
+                        None => return Err(ResolveError::WorkLimit),
                     }
                 } else {
                     sid

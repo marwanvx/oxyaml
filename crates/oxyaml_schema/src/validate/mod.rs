@@ -25,6 +25,7 @@ mod result;
 mod uri;
 mod value;
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use oxyaml_syntax::{Ast, AstId, AstKind, AstNode, TextRange, TextSize};
@@ -40,13 +41,20 @@ pub(crate) use object::Seen;
 pub(crate) use result::ValidationResult as Res;
 
 use regex::RegexCache;
+use value::JVal;
 
 use crate::{Schema, SchemaRef, Section, Val};
 
 /// Nesting of `validateNode` calls beyond which validation stops (yls has no limit and overflows the stack).
 pub const MAX_DEPTH: usize = 256;
-/// `validateNode` calls per validator beyond which validation stops (bounds exponential `anyOf` nesting).
-pub const MAX_STEPS: u64 = 20_000_000;
+/// Work steps per validator beyond which validation stops (bounds hostile schemas and inputs).
+pub const MAX_STEPS: u64 = 250_000;
+/// Maximum memoized `(node, schema)` results kept during one document validation.
+const MAX_MEMO_ENTRIES: usize = 16_384;
+/// Largest result (in problems + evaluated entries + enum values) eligible for memoization.
+const MAX_MEMO_COST: u64 = 64;
+/// Step charge when a regex hits `fancy-regex`'s backtracking limit (bounds repeated `ReDoS` checks).
+const REGEX_BACKTRACK_PENALTY: u64 = 50_000;
 
 /// yls `options` of `validateDocument` (`isKubernetes`, `disableAdditionalProperties`).
 #[derive(Clone, Copy, Default, Debug)]
@@ -168,6 +176,15 @@ enum RootSelection {
     Sequence(Option<Section>),
 }
 
+#[derive(Clone, PartialEq, Eq, Hash)]
+struct MemoKey {
+    node: AstId,
+    schema: SchemaRef,
+    draft: u8,
+    url: Option<Arc<str>>,
+    closest_title: Option<Arc<str>>,
+}
+
 /// What the traversal works on; the hooks of a draft get it.
 pub(crate) struct Ctx<'s, 'a> {
     pub schema: &'s Schema,
@@ -175,6 +192,11 @@ pub(crate) struct Ctx<'s, 'a> {
     st: &'a mut Validator<'s>,
     hooks: &'static dyn DraftHooks,
     depth: usize,
+    combinator_depth: usize,
+    /// `(node, schema, draft)` frames currently on the call stack (breaks zero-progress recursion cycles).
+    active: Vec<(AstId, SchemaRef, u8)>,
+    /// Memoized results for repeated `(node, schema)` validations inside combinators.
+    memo: HashMap<MemoKey, Res>,
 }
 
 impl<'s> Validator<'s> {
@@ -247,6 +269,9 @@ impl<'s> Validator<'s> {
             st: self,
             hooks,
             depth: 0,
+            combinator_depth: 0,
+            active: Vec::new(),
+            memo: HashMap::new(),
         };
         let sch = cx.sch_of(r);
         if let Some(url) = cx.st.root_url.clone() {
@@ -473,6 +498,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
             data: ProblemData::None,
             kind: None,
             args: Vec::new(),
+            custom_message: false,
         }
     }
 
@@ -482,19 +508,135 @@ impl<'s, 'a> Ctx<'s, 'a> {
         self.problem_at(site.schema, site.original, n.offset, n.length, message)
     }
 
-    /// yls `validateNode`.
+    /// Accounts `cost` units of work against [`MAX_STEPS`]; returns `false` once the budget is exhausted.
+    #[inline]
+    pub fn charge(&mut self, cost: u64) -> bool {
+        self.st.steps = self.st.steps.saturating_add(cost);
+        if self.st.steps >= MAX_STEPS {
+            self.st.limit_hit = true;
+            return false;
+        }
+        true
+    }
+
+    #[inline]
+    pub fn limit_exceeded(&self) -> bool {
+        self.st.steps >= MAX_STEPS
+    }
+
+    pub fn enter_combinator(&mut self) {
+        self.combinator_depth += 1;
+    }
+
+    pub fn leave_combinator(&mut self) {
+        self.combinator_depth -= 1;
+    }
+
+    /// Evaluates `getNodeValue` against the remaining step budget.
+    pub fn node_value(&mut self, node: AstId, depth: usize) -> JVal {
+        let rem = MAX_STEPS.saturating_sub(self.st.steps);
+        let mut budget = rem;
+        let val = value::node_value(self.ast, node, depth, &mut budget);
+        let spent = rem - budget;
+        if spent > 0 {
+            self.charge(spent);
+        }
+        val
+    }
+
+    /// Evaluates `equals(one, other)` against the remaining step budget.
+    pub fn value_equals(&mut self, one: &JVal, other: &Val) -> bool {
+        let rem = MAX_STEPS.saturating_sub(self.st.steps);
+        let mut budget = rem;
+        let eq = value::equals(one, other, self.schema.arena(), 0, &mut budget);
+        let spent = rem - budget;
+        if spent > 0 {
+            self.charge(spent);
+        }
+        eq
+    }
+
+    /// yls `validateNode` into a freshly created `res` (eligible for combinator memoization).
     pub fn validate_node(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
-        if self.depth >= MAX_DEPTH || self.st.steps >= MAX_STEPS {
+        self.validate_node_inner(node, schema, original, res, true);
+    }
+
+    /// yls `validateNode` accumulating directly into an existing `res` (not memoized).
+    pub fn validate_node_into(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
+        self.validate_node_inner(node, schema, original, res, false);
+    }
+
+    fn validate_node_inner(
+        &mut self,
+        node: AstId,
+        schema: Sch,
+        original: Sch,
+        res: &mut Res,
+        fresh: bool,
+    ) {
+        if self.depth >= MAX_DEPTH || !self.charge(1) {
             self.st.limit_hit = true;
             return;
         }
-        self.depth += 1;
-        self.st.steps += 1;
-        let draft = match self.kw(schema).get("_schemaDraft") {
+        let draft_override = match self.kw(schema).get("_schemaDraft") {
             Some(Val::Num(n)) => n.as_u64().and_then(|d| u8::try_from(d).ok()),
             _ => None,
         };
-        match draft {
+        let effective_draft = draft_override.unwrap_or_else(|| self.hooks.draft().number());
+
+        if self.url_of(schema).is_none_or(|u| u.is_empty()) {
+            let url = self.url_of(original);
+            self.set_url(schema, url);
+        }
+        let title = self.kw(schema).text("title").map(Arc::from);
+        let closest = title.or_else(|| self.closest_title(original));
+        self.slot_mut(schema).closest_title = closest;
+
+        let active_key = match schema.content {
+            Content::Ref(r) => Some((node, r, effective_draft)),
+            _ => None,
+        };
+        if let Some(ak) = active_key
+            && self.active.contains(&ak)
+        {
+            self.st.limit_hit = true;
+            return;
+        }
+
+        let memo_key = if fresh && self.combinator_depth > 0 {
+            if let Content::Ref(r) = schema.content {
+                Some(MemoKey {
+                    node,
+                    schema: r,
+                    draft: effective_draft,
+                    url: self.url_of(schema).filter(|u| !u.is_empty()),
+                    closest_title: self.closest_title(schema),
+                })
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        if let Some(ref key) = memo_key
+            && let Some(cached) = self.memo.get(key)
+        {
+            let cost = cached.work_cost();
+            if self.st.steps.saturating_add(cost) >= MAX_STEPS {
+                self.st.steps = MAX_STEPS;
+                self.st.limit_hit = true;
+                return;
+            }
+            self.st.steps = self.st.steps.saturating_add(cost);
+            res.clone_from(cached);
+            return;
+        }
+
+        if let Some(ak) = active_key {
+            self.active.push(ak);
+        }
+        self.depth += 1;
+        match draft_override {
             Some(d) if d != self.hooks.draft().number() => {
                 let previous = self.hooks;
                 self.hooks = drafts::hooks_for(Some(d));
@@ -504,16 +646,22 @@ impl<'s, 'a> Ctx<'s, 'a> {
             _ => self.validate_node_body(node, schema, original, res),
         }
         self.depth -= 1;
+        if active_key.is_some() {
+            self.active.pop();
+        }
+
+        if let Some(key) = memo_key
+            && !self.limit_exceeded()
+            && res.work_cost() <= MAX_MEMO_COST
+        {
+            if self.memo.len() >= MAX_MEMO_ENTRIES {
+                self.memo.clear();
+            }
+            self.memo.insert(key, res.clone());
+        }
     }
 
     fn validate_node_body(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
-        if self.url_of(schema).is_none_or(|u| u.is_empty()) {
-            let url = self.url_of(original);
-            self.set_url(schema, url);
-        }
-        let title = self.kw(schema).text("title").map(Arc::from);
-        let closest = title.or_else(|| self.closest_title(original));
-        self.slot_mut(schema).closest_title = closest;
         let site = Site {
             node,
             schema,
@@ -530,9 +678,18 @@ impl<'s, 'a> Ctx<'s, 'a> {
             }
             _ => {}
         }
+        if self.limit_exceeded() {
+            return;
+        }
         self.validate_generic_node(site, res);
+        if self.limit_exceeded() {
+            return;
+        }
         hooks.apply_unevaluated_items(self, site, res);
-        if matches!(self.n(node).kind, AstKind::Object { .. }) && hooks.collects_seen_keys() {
+        if !self.limit_exceeded()
+            && matches!(self.n(node).kind, AstKind::Object { .. })
+            && hooks.collects_seen_keys()
+        {
             let seen = self.collect_seen_keys(node);
             hooks.apply_unevaluated_properties(self, site, res, &seen);
         }
@@ -547,7 +704,22 @@ impl<'s, 'a> Ctx<'s, 'a> {
     }
 
     pub fn regex_match(&mut self, pattern: &str, text: &str) -> Option<bool> {
-        self.st.regexes.get(pattern).map(|r| r.is_match(text))
+        let (re, compiled) = self.st.regexes.get_with_compiled(pattern);
+        let outcome = re.map(|r| r.is_match_checked(text));
+        if compiled {
+            self.charge(100 + pattern.len() as u64);
+        }
+        match outcome {
+            Some(Ok(matched)) => {
+                self.charge(1 + (text.len() / 64) as u64);
+                Some(matched)
+            }
+            Some(Err(())) => {
+                self.charge(REGEX_BACKTRACK_PENALTY);
+                Some(true)
+            }
+            None => None,
+        }
     }
 
     pub fn tracks_evaluated(&self) -> bool {

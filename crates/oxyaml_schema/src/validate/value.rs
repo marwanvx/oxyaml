@@ -8,6 +8,7 @@ use oxyaml_syntax::{Ast, AstId, AstKind, JsString, number_to_string};
 use crate::{Arena, Val};
 
 const MAX_VALUE_DEPTH: usize = 256;
+const MAX_SERIALIZE_NODES: usize = 100_000;
 
 /// A value as `getNodeValue(node)` returns it.
 #[derive(Debug)]
@@ -27,27 +28,39 @@ pub(crate) fn key_string(ast: &Ast, key: Option<AstId>) -> String {
         .map_or_else(|| "undefined".to_owned(), |v| v.to_js_string())
 }
 
-/// `getNodeValue` (`utils/astNodeUtils.js`); nesting beyond [`MAX_VALUE_DEPTH`] reads as `undefined`.
-pub(crate) fn node_value(ast: &Ast, id: AstId, depth: usize) -> JVal {
-    if depth > MAX_VALUE_DEPTH {
+/// `getNodeValue` (`utils/astNodeUtils.js`); nesting beyond [`MAX_VALUE_DEPTH`] or exhausting `budget` reads as
+/// `undefined`.
+pub(crate) fn node_value(ast: &Ast, id: AstId, depth: usize, budget: &mut u64) -> JVal {
+    if depth > MAX_VALUE_DEPTH || *budget == 0 {
         return JVal::Undefined;
     }
+    *budget -= 1;
     match &ast.node(id).kind {
-        AstKind::Array { items } => JVal::Arr(
-            items
-                .iter()
-                .map(|i| node_value(ast, *i, depth + 1))
-                .collect(),
-        ),
+        AstKind::Array { items } => {
+            let mut out = Vec::with_capacity(items.len().min(64));
+            for i in items {
+                if *budget == 0 {
+                    break;
+                }
+                out.push(node_value(ast, *i, depth + 1, budget));
+            }
+            JVal::Arr(out)
+        }
         AstKind::Object { properties } => {
             let mut out = IndexMap::new();
             for p in properties {
+                if *budget == 0 {
+                    break;
+                }
                 if let AstKind::Property {
                     key,
                     value: Some(v),
                 } = &ast.node(*p).kind
                 {
-                    out.insert(key_string(ast, *key), node_value(ast, *v, depth + 1));
+                    out.insert(
+                        key_string(ast, *key),
+                        node_value(ast, *v, depth + 1, budget),
+                    );
                 }
             }
             JVal::Obj(out)
@@ -65,10 +78,17 @@ fn utf16_cmp(a: &str, b: &str) -> std::cmp::Ordering {
 }
 
 /// `equals(one, other)` (`utils/objects.js`) with the schema side an arena value.
-pub(crate) fn equals(one: &JVal, other: &Val, arena: &Arena, depth: usize) -> bool {
-    if depth > MAX_VALUE_DEPTH {
+pub(crate) fn equals(
+    one: &JVal,
+    other: &Val,
+    arena: &Arena,
+    depth: usize,
+    budget: &mut u64,
+) -> bool {
+    if depth > MAX_VALUE_DEPTH || *budget == 0 {
         return false;
     }
+    *budget -= 1;
     match (one, other) {
         (JVal::Null, Val::Null) => true,
         (JVal::Bool(a), Val::Bool(b)) => a == b,
@@ -76,7 +96,10 @@ pub(crate) fn equals(one: &JVal, other: &Val, arena: &Arena, depth: usize) -> bo
         (JVal::Str(JsString::Valid(a)), Val::Str(b)) => a.as_str() == &**b,
         (JVal::Arr(a), Val::Arr(b)) => {
             let b = arena.arr(*b);
-            a.len() == b.len() && a.iter().zip(b).all(|(x, y)| equals(x, y, arena, depth + 1))
+            a.len() == b.len()
+                && a.iter()
+                    .zip(b)
+                    .all(|(x, y)| equals(x, y, arena, depth + 1, budget))
         }
         (JVal::Obj(a), Val::Obj(b)) => {
             let map = arena.obj(*b);
@@ -90,7 +113,7 @@ pub(crate) fn equals(one: &JVal, other: &Val, arena: &Arena, depth: usize) -> bo
             ours.iter().zip(&theirs).all(|(x, y)| x.as_str() == *y)
                 && a.iter().all(|(k, v)| {
                     map.get(k.as_str())
-                        .is_some_and(|o| equals(v, o, arena, depth + 1))
+                        .is_some_and(|o| equals(v, o, arena, depth + 1, budget))
                 })
         }
         _ => false,
@@ -121,15 +144,17 @@ pub(crate) fn has_duplicates(values: &[JVal]) -> bool {
 /// `JSON.stringify(value)` of an arena value (nesting beyond 64 levels reads as `null`).
 pub(crate) fn json_stringify_val(arena: &Arena, v: &Val) -> String {
     let mut out = String::new();
-    stringify(arena, v, 0, &mut out);
+    let mut budget = MAX_SERIALIZE_NODES;
+    stringify(arena, v, 0, &mut budget, &mut out);
     out
 }
 
-fn stringify(arena: &Arena, v: &Val, depth: usize, out: &mut String) {
-    if depth > 64 {
+fn stringify(arena: &Arena, v: &Val, depth: usize, budget: &mut usize, out: &mut String) {
+    if depth > 64 || *budget == 0 {
         out.push_str("null");
         return;
     }
+    *budget -= 1;
     match v {
         Val::Null => out.push_str("null"),
         Val::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
@@ -140,10 +165,13 @@ fn stringify(arena: &Arena, v: &Val, depth: usize, out: &mut String) {
         Val::Arr(a) => {
             out.push('[');
             for (i, x) in arena.arr(*a).iter().enumerate() {
+                if *budget == 0 {
+                    break;
+                }
                 if i > 0 {
                     out.push(',');
                 }
-                stringify(arena, x, depth + 1, out);
+                stringify(arena, x, depth + 1, budget, out);
             }
             out.push(']');
         }
@@ -151,6 +179,9 @@ fn stringify(arena: &Arena, v: &Val, depth: usize, out: &mut String) {
             out.push('{');
             let mut first = true;
             for k in arena.js_keys(*o) {
+                if *budget == 0 {
+                    break;
+                }
                 if !first {
                     out.push(',');
                 }
@@ -158,7 +189,7 @@ fn stringify(arena: &Arena, v: &Val, depth: usize, out: &mut String) {
                 out.push_str(&oxyaml_syntax::json_stringify(&k));
                 out.push(':');
                 if let Some(x) = arena.obj(*o).get(&k) {
-                    stringify(arena, x, depth + 1, out);
+                    stringify(arena, x, depth + 1, budget, out);
                 }
             }
             out.push('}');
@@ -168,34 +199,51 @@ fn stringify(arena: &Arena, v: &Val, depth: usize, out: &mut String) {
 
 /// An arena value as `serde_json` (for `Problem.data`).
 pub(crate) fn val_to_json(arena: &Arena, v: &Val, depth: usize) -> serde_json::Value {
+    let mut budget = MAX_SERIALIZE_NODES;
+    val_to_json_budgeted(arena, v, depth, &mut budget)
+}
+
+fn val_to_json_budgeted(
+    arena: &Arena,
+    v: &Val,
+    depth: usize,
+    budget: &mut usize,
+) -> serde_json::Value {
     use serde_json::Value;
-    if depth > 64 {
+    if depth > 64 || *budget == 0 {
         return Value::Null;
     }
+    *budget -= 1;
     match v {
         Val::Null => Value::Null,
         Val::Bool(b) => Value::Bool(*b),
         Val::Num(n) => Value::Number(n.clone()),
         Val::Str(s) => Value::String(s.to_string()),
-        Val::Arr(a) => Value::Array(
-            arena
-                .arr(*a)
-                .iter()
-                .map(|x| val_to_json(arena, x, depth + 1))
-                .collect(),
-        ),
-        Val::Obj(o) => Value::Object(
-            arena
-                .js_keys(*o)
-                .iter()
-                .filter_map(|k| {
-                    arena
-                        .obj(*o)
-                        .get(k)
-                        .map(|x| (k.to_string(), val_to_json(arena, x, depth + 1)))
-                })
-                .collect(),
-        ),
+        Val::Arr(a) => {
+            let mut out = Vec::new();
+            for x in arena.arr(*a) {
+                if *budget == 0 {
+                    break;
+                }
+                out.push(val_to_json_budgeted(arena, x, depth + 1, budget));
+            }
+            Value::Array(out)
+        }
+        Val::Obj(o) => {
+            let mut out = serde_json::Map::new();
+            for k in arena.js_keys(*o) {
+                if *budget == 0 {
+                    break;
+                }
+                if let Some(x) = arena.obj(*o).get(&k) {
+                    out.insert(
+                        k.to_string(),
+                        val_to_json_budgeted(arena, x, depth + 1, budget),
+                    );
+                }
+            }
+            Value::Object(out)
+        }
     }
 }
 

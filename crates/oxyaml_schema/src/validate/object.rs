@@ -51,13 +51,16 @@ impl Seen {
 impl Ctx<'_, '_> {
     /// `collectSeenKeys(node)`, which `validateObjectNode` repeats inline: keys are popped from the end, and a
     /// `<<` merge key contributes the properties of the object(s) it merges.
-    pub fn collect_seen_keys(&self, node: AstId) -> Seen {
+    pub fn collect_seen_keys(&mut self, node: AstId) -> Seen {
         let mut stack: Vec<AstId> = match &self.n(node).kind {
             AstKind::Object { properties } => properties.clone(),
             _ => Vec::new(),
         };
         let mut seen = Seen::default();
         while let Some(p) = stack.pop() {
+            if !self.charge(1) {
+                break;
+            }
             let AstKind::Property { key, value } = &self.n(p).kind else {
                 continue;
             };
@@ -106,6 +109,9 @@ impl Ctx<'_, '_> {
             return;
         };
         for name in self.schema.items(*required) {
+            if !self.charge(1) {
+                break;
+            }
             let name = self.js_string(name);
             if seen.has(&name) {
                 continue;
@@ -117,7 +123,9 @@ impl Ctx<'_, '_> {
             });
             let (offset, length) =
                 key_node.map_or((node.offset, TextSize::new(1)), |k| (k.offset, k.length));
-            let message = kw.text("errorMessage").unwrap_or_else(|| {
+            let custom = kw.text("errorMessage");
+            let custom_message = custom.is_some();
+            let message = custom.unwrap_or_else(|| {
                 warning_message(
                     ProblemType::MissingRequiredProp,
                     std::slice::from_ref(&name),
@@ -126,6 +134,7 @@ impl Ctx<'_, '_> {
             let mut p = self.problem_at(site.schema, site.original, offset, length, message);
             p.kind = Some(ProblemType::MissingRequiredProp);
             p.args = vec![name];
+            p.custom_message = custom_message;
             res.problems.push(p);
         }
     }
@@ -165,6 +174,7 @@ impl Ctx<'_, '_> {
             }
             self.validate_node(child, s, site.schema, &mut pr);
         }
+        self.charge(pr.work_cost());
         res.merge_property_match(&mut pr, false);
         res.merge_enum_values(&pr, self.schema.arena());
     }
@@ -182,6 +192,9 @@ impl Ctx<'_, '_> {
         };
         let arena = self.schema.arena();
         for name in arena.js_keys(*props) {
+            if !self.charge(1) {
+                break;
+            }
             done.insert(name.to_string());
             let Some(sub) = arena.obj(*props).get(&name) else {
                 continue;
@@ -195,8 +208,8 @@ impl Ctx<'_, '_> {
             match sub {
                 Val::Bool(false) => self.push_not_allowed(site, res, &name, child),
                 Val::Bool(true) => {
-                    res.properties_matches += 1;
-                    res.properties_value_matches += 1;
+                    res.properties_matches = res.properties_matches.saturating_add(1);
+                    res.properties_value_matches = res.properties_value_matches.saturating_add(1);
                 }
                 _ => self.validate_property(site, res, child, sub, true),
             }
@@ -216,6 +229,9 @@ impl Ctx<'_, '_> {
         };
         let arena = self.schema.arena();
         for pattern in arena.js_keys(*patterns) {
+            if self.limit_exceeded() {
+                break;
+            }
             let names: Vec<String> = seen
                 .order
                 .iter()
@@ -223,6 +239,9 @@ impl Ctx<'_, '_> {
                 .cloned()
                 .collect();
             for name in names {
+                if !self.charge(1) {
+                    return;
+                }
                 match self.regex_match(&pattern, &name) {
                     None => break,
                     Some(false) => continue,
@@ -241,8 +260,9 @@ impl Ctx<'_, '_> {
                 match sub {
                     Val::Bool(false) => self.push_not_allowed(site, res, &name, child),
                     Val::Bool(true) => {
-                        res.properties_matches += 1;
-                        res.properties_value_matches += 1;
+                        res.properties_matches = res.properties_matches.saturating_add(1);
+                        res.properties_value_matches =
+                            res.properties_value_matches.saturating_add(1);
                     }
                     _ => self.validate_property(site, res, child, sub, false),
                 }
@@ -262,6 +282,9 @@ impl Ctx<'_, '_> {
         let unprocessed = || seen.order.iter().filter(|n| !done.contains(*n));
         if let Some(sub @ (Val::Obj(_) | Val::Null | Val::Arr(_))) = additional {
             for name in unprocessed() {
+                if !self.charge(1) {
+                    break;
+                }
                 let Some(child) = seen.get(name) else {
                     continue;
                 };
@@ -375,6 +398,9 @@ impl Ctx<'_, '_> {
         };
         let arena = self.schema.arena();
         for key in arena.js_keys(*deps) {
+            if !self.charge(1) {
+                break;
+            }
             if seen.get(&key).is_none() {
                 continue;
             }
@@ -391,12 +417,16 @@ impl Ctx<'_, '_> {
                         );
                         res.problems.push(self.problem_on_node(site, m));
                     } else {
-                        res.properties_value_matches += 1;
+                        res.properties_value_matches =
+                            res.properties_value_matches.saturating_add(1);
                     }
                 }
             } else if let Some(sub) = self.as_schema(dep) {
+                self.enter_combinator();
                 let mut pr = self.new_result();
                 self.validate_node(site.node, sub, site.schema, &mut pr);
+                self.leave_combinator();
+                self.charge(pr.work_cost());
                 res.merge_property_match(&mut pr, true);
                 res.merge_enum_values(&pr, arena);
             }
@@ -415,8 +445,11 @@ impl Ctx<'_, '_> {
             return;
         };
         for p in properties {
+            if self.limit_exceeded() {
+                break;
+            }
             if let AstKind::Property { key: Some(k), .. } = &self.n(*p).kind {
-                self.validate_node(*k, sub, site.schema, res);
+                self.validate_node_into(*k, sub, site.schema, res);
             }
         }
     }

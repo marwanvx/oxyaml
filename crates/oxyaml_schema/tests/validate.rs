@@ -2,9 +2,14 @@
 
 mod common;
 
+use std::collections::HashMap;
+use std::path::Path;
+
 use common::MemLoader;
-use oxyaml_schema::{Problem, SchemaId, ValidationOptions, Validator, resolve_schema};
-use oxyaml_syntax::{ParseOptions, parse};
+use oxyaml_schema::{
+    LoadError, Problem, SchemaId, SchemaLoader, ValidationOptions, Validator, resolve_schema,
+};
+use oxyaml_syntax::{ParseOptions, Version, parse};
 
 fn validate_text(schema: &str, text: &str) -> (Vec<Problem>, bool) {
     let loader = MemLoader::default().with("file:///s.json", schema);
@@ -112,4 +117,139 @@ fn one_of_reports_the_best_match_and_multiple_matches() {
             "Matches multiple schemas when only one must validate."
         ]
     );
+}
+
+struct FuzzMemLoader {
+    schemas: HashMap<String, String>,
+}
+
+impl SchemaLoader for FuzzMemLoader {
+    fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
+        match self.schemas.get(id.as_str()) {
+            Some(text) => Ok(text.clone()),
+            None if id.as_str().starts_with("file:") => Ok(String::new()),
+            None => Err(LoadError::new("no offline copy")),
+        }
+    }
+}
+
+fn split_nul(bytes: &[u8]) -> (&[u8], &[u8]) {
+    match bytes.iter().position(|&b| b == 0) {
+        Some(i) => (&bytes[..i], &bytes[i + 1..]),
+        None => (bytes, &[]),
+    }
+}
+
+/// Runs one `fuzz_schema` input byte-for-byte like `fuzz/fuzz_targets/fuzz_schema.rs`.
+fn run_fuzz_schema_input(data: &[u8]) -> Option<(Vec<Problem>, bool)> {
+    let (&selector, rest) = data.split_first()?;
+    let has_other = selector & 8 != 0;
+    let (schema_bytes, tail) = split_nul(rest);
+    let (doc_bytes, other_bytes) = if has_other {
+        let (doc, other) = split_nul(tail);
+        (doc, Some(other))
+    } else {
+        (tail, None)
+    };
+    let root_id = SchemaId::new("file:///fuzz/root.json");
+    let mut schemas = HashMap::with_capacity(if has_other { 2 } else { 1 });
+    schemas.insert(
+        root_id.as_str().to_owned(),
+        String::from_utf8_lossy(schema_bytes).into_owned(),
+    );
+    if let Some(other) = other_bytes {
+        let other_id = SchemaId::new("file:///fuzz/other.json");
+        schemas.insert(
+            other_id.as_str().to_owned(),
+            String::from_utf8_lossy(other).into_owned(),
+        );
+    }
+    let loader = FuzzMemLoader { schemas };
+    let resolved = resolve_schema(&loader, &root_id).ok()?;
+    let version = if selector & 4 == 0 {
+        Version::V1_2
+    } else {
+        Version::V1_1
+    };
+    let parse_options = ParseOptions::from_settings::<&str>(version, &[]);
+    let parsed = parse(&String::from_utf8_lossy(doc_bytes), &parse_options);
+    let options = ValidationOptions {
+        is_kubernetes: selector & 1 != 0,
+        disable_additional_properties: selector & 2 != 0,
+    };
+    let mut validator = Validator::new(&resolved.schema, options);
+    let mut problems = Vec::new();
+    for doc in &parsed.documents {
+        problems.extend(validator.validate(&doc.ast));
+    }
+    Some((problems, validator.limit_hit()))
+}
+
+#[test]
+fn fuzz_schema_regression_inputs_finish_promptly() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fuzz/regressions/fuzz_schema");
+    let mut entries: Vec<_> = std::fs::read_dir(&dir)
+        .expect("fuzz/regressions/fuzz_schema exists")
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| p.is_file())
+        .collect();
+    entries.sort();
+    assert!(
+        entries.len() >= 3,
+        "expected the committed fuzz_schema regression inputs in {}",
+        dir.display()
+    );
+    for path in entries {
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or_default()
+            .to_owned();
+        let data = std::fs::read(&path).expect("read regression input");
+        let (problems, limit_hit) = small_stack(move || {
+            run_fuzz_schema_input(&data).unwrap_or_else(|| (Vec::new(), false))
+        });
+        match name.as_str() {
+            "anyof_exponential" => {
+                assert!(problems.is_empty(), "anyof_exponential should pass");
+                assert!(
+                    !limit_hit,
+                    "anyof_exponential should finish via memoization"
+                );
+            }
+            "anyof_exponential_array" => {
+                assert!(
+                    !problems.is_empty(),
+                    "anyof_exponential_array should keep problems found before the step limit"
+                );
+                assert!(
+                    limit_hit,
+                    "anyof_exponential_array should stop at MAX_STEPS"
+                );
+            }
+            "dynamic_ref_loop" => {
+                assert!(limit_hit, "dynamic_ref_loop should cut the recursion cycle");
+            }
+            _ => {}
+        }
+    }
+}
+
+#[test]
+fn all_of_problem_doubling_stops_at_the_step_limit() {
+    let mut defs = Vec::new();
+    for i in 0..30 {
+        defs.push(format!(
+            r##""l{i}":{{"allOf":[{{"$ref":"#/definitions/l{n}"}},{{"$ref":"#/definitions/l{n}"}}]}}"##,
+            n = i + 1
+        ));
+    }
+    defs.push(r#""l30":{"type":"string","enum":["a"]}"#.to_owned());
+    let schema = format!(
+        r##"{{"definitions":{{{}}},"$ref":"#/definitions/l0"}}"##,
+        defs.join(",")
+    );
+    let (_, limit_hit) = small_stack(move || validate_text(&schema, "1\n"));
+    assert!(limit_hit);
 }

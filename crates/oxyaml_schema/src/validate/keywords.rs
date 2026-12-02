@@ -5,7 +5,7 @@ use oxyaml_syntax::{AstId, AstKind, JsString, number_to_string};
 use super::format;
 use super::problem::l10n;
 use super::uri;
-use super::value::{float_safe_remainder, has_duplicates, node_value};
+use super::value::{float_safe_remainder, has_duplicates};
 use super::{Ctx, Res, Site};
 use crate::Val;
 
@@ -151,22 +151,27 @@ impl<'a> Ctx<'_, 'a> {
             Some(Val::Arr(tuple)) => {
                 let subs = self.schema.items(*tuple);
                 for (index, sub) in subs.iter().enumerate() {
+                    if self.limit_exceeded() {
+                        break;
+                    }
                     let sub_schema = self.as_schema(sub);
                     if let Some(item) = items.get(index).copied() {
                         let mut ir = self.new_result();
                         if let Some(s) = sub_schema {
                             self.validate_node(item, s, schema, &mut ir);
                         }
+                        self.charge(ir.work_cost());
                         res.merge_property_match(&mut ir, false);
                         res.merge_enum_values(&ir, self.schema.arena());
                         if track {
                             res.evaluated_items_of(node).insert(index);
                         }
                     } else if items.len() >= subs.len() {
-                        res.properties_value_matches += 1;
+                        res.properties_value_matches =
+                            res.properties_value_matches.saturating_add(1);
                     }
                 }
-                if items.len() > subs.len() {
+                if !self.limit_exceeded() && items.len() > subs.len() {
                     match kw.get("additionalItems") {
                         Some(Val::Bool(false)) => {
                             let m = l10n(
@@ -180,10 +185,14 @@ impl<'a> Ctx<'_, 'a> {
                         }
                         Some(additional @ (Val::Obj(_) | Val::Null | Val::Arr(_))) => {
                             for (i, item) in items.iter().enumerate().skip(subs.len()) {
+                                if self.limit_exceeded() {
+                                    break;
+                                }
                                 let mut ir = self.new_result();
                                 if let Some(s) = self.raw_schema(additional) {
                                     self.validate_node(*item, s, schema, &mut ir);
                                 }
+                                self.charge(ir.work_cost());
                                 res.merge_property_match(&mut ir, false);
                                 res.merge_enum_values(&ir, self.schema.arena());
                                 if track {
@@ -201,8 +210,12 @@ impl<'a> Ctx<'_, 'a> {
             Some(other) => {
                 if let Some(item_schema) = self.as_schema(other) {
                     for (i, item) in items.iter().enumerate() {
+                        if self.limit_exceeded() {
+                            break;
+                        }
                         let mut ir = self.new_result();
                         self.validate_node(*item, item_schema, schema, &mut ir);
+                        self.charge(ir.work_cost());
                         res.merge_property_match(&mut ir, false);
                         res.merge_enum_values(&ir, self.schema.arena());
                         if track {
@@ -212,6 +225,9 @@ impl<'a> Ctx<'_, 'a> {
                 }
             }
             None => {}
+        }
+        if self.limit_exceeded() {
+            return;
         }
         let hooks = self.hooks;
         hooks.apply_contains(self, site, res);
@@ -230,7 +246,11 @@ impl<'a> Ctx<'_, 'a> {
         };
         let items = self.array_items(site.node);
         let mut found = false;
+        self.enter_combinator();
         for item in items {
+            if self.limit_exceeded() {
+                break;
+            }
             let mut ir = self.new_result();
             self.validate_node(*item, sub, site.schema, &mut ir);
             if !ir.has_problems() {
@@ -238,7 +258,8 @@ impl<'a> Ctx<'_, 'a> {
                 break;
             }
         }
-        if !found {
+        self.leave_combinator();
+        if !self.limit_exceeded() && !found {
             let m = kw
                 .text("errorMessage")
                 .unwrap_or_else(|| "Array does not contain required item.".to_owned());
@@ -278,11 +299,14 @@ impl<'a> Ctx<'_, 'a> {
         ) {
             return;
         }
-        let values: Vec<_> = self
-            .array_items(site.node)
-            .iter()
-            .map(|i| node_value(self.ast, *i, 1))
-            .collect();
+        let items = self.array_items(site.node);
+        let mut values = Vec::with_capacity(items.len().min(64));
+        for i in items {
+            if self.limit_exceeded() {
+                return;
+            }
+            values.push(self.node_value(*i, 1));
+        }
         if has_duplicates(&values) {
             let m = "Array has duplicate items.".to_owned();
             res.problems.push(self.problem_on_node(site, m));
