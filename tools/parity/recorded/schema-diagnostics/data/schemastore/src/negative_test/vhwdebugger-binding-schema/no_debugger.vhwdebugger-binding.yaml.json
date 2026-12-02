@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Object has fewer properties than the required number of 1",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 3
+        },
+        "start": {
+          "character": 11,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configurations"
+    }
+  ]
+}

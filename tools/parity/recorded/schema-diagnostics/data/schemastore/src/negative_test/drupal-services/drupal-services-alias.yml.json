@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^@\".",
+      "range": {
+        "end": {
+          "character": 65,
+          "line": 3
+        },
+        "start": {
+          "character": 36,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Drupal Service Alias (shorthand)"
+    }
+  ]
+}

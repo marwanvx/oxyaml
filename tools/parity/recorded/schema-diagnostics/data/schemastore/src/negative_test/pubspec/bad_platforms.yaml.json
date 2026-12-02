@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "android",
+          "ios",
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pubspec.json"
+        ]
+      },
+      "message": "Property templeos is not allowed.",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Pubspec"
+    }
+  ]
+}

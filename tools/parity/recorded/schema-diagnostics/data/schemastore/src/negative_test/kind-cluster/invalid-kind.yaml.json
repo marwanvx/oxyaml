@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/kind-cluster.json"
+        ],
+        "values": [
+          "Cluster"
+        ]
+      },
+      "message": "Value must be \"Cluster\".",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 6,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: kind cluster configuration"
+    }
+  ]
+}

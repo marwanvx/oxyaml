@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "reset",
+          "run",
+          "auto-connect"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Property node is not allowed.",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 6
+        },
+        "start": {
+          "character": 4,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration (SEGGER J-Link over USB)"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "view",
+          "dialog"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"view\", \"dialog\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 11
+        },
+        "start": {
+          "character": 14,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

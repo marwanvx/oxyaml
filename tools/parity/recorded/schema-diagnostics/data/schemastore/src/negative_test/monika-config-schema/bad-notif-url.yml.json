@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/monika-config-schema.json"
+        ]
+      },
+      "message": "Missing property \"url\".",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 21
+        },
+        "start": {
+          "character": 4,
+          "line": 21
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Google Chat"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "url"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/monika-config-schema.json"
+        ]
+      },
+      "message": "Property bad_url is not allowed.",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 22
+        },
+        "start": {
+          "character": 6,
+          "line": 22
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Google Chat"
+    }
+  ]
+}

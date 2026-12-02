@@ -1,0 +1,145 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+        ],
+        "values": [
+          "all",
+          "trace",
+          "debug",
+          "info",
+          "warn",
+          "error",
+          "fatal",
+          "off"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"all\", \"trace\", \"debug\", \"info\", \"warn\", \"error\", \"fatal\", \"off\".",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 4
+        },
+        "start": {
+          "character": 13,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 7
+        },
+        "start": {
+          "character": 15,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 11
+        },
+        "start": {
+          "character": 39,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 12
+        },
+        "start": {
+          "character": 39,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+        ],
+        "values": [
+          "grpc",
+          "http/protobuf",
+          "noop"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"grpc\", \"http/protobuf\", \"noop\".",
+      "range": {
+        "end": {
+          "character": 40,
+          "line": 12
+        },
+        "start": {
+          "character": 39,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"object\".",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 14
+        },
+        "start": {
+          "character": 15,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/metricshub.json"
+    }
+  ]
+}

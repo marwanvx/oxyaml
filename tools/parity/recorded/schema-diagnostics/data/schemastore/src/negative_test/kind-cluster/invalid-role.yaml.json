@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/kind-cluster.json"
+        ],
+        "values": [
+          "control-plane",
+          "worker"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"control-plane\", \"worker\".",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 4
+        },
+        "start": {
+          "character": 10,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: kind cluster configuration"
+    }
+  ]
+}

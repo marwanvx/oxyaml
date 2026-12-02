@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-config.json"
+        ],
+        "values": [
+          1
+        ]
+      },
+      "message": "Value must be 1.",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 9,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI configuration"
+    }
+  ]
+}

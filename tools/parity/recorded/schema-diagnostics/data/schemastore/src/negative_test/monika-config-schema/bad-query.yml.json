@@ -1,0 +1,50 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/monika-config-schema.json"
+        ]
+      },
+      "message": "Missing property \"assertion\".",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 11
+        },
+        "start": {
+          "character": 8,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Alerts"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "id",
+          "assertion"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/monika-config-schema.json"
+        ]
+      },
+      "message": "Property bad_query is not allowed.",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 11
+        },
+        "start": {
+          "character": 8,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Alerts"
+    }
+  ]
+}

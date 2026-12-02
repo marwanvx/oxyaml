@@ -1,0 +1,50 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+        ],
+        "values": [
+          "read-all",
+          "write-all"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"read-all\", \"write-all\".",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 5
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+    }
+  ]
+}

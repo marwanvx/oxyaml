@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/zuul.json"
+        ],
+        "values": [
+          "flat",
+          "golang",
+          "unique"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"flat\", \"golang\", \"unique\".",
+      "range": {
+        "end": {
+          "character": 29,
+          "line": 5
+        },
+        "start": {
+          "character": 22,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Workspace Scheme"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/netlify.json"
+        ],
+        "values": [
+          "simple",
+          "editorial_workflow",
+          ""
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"simple\", \"editorial_workflow\", \"\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 4
+        },
+        "start": {
+          "character": 14,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Netlify config schema"
+    }
+  ]
+}

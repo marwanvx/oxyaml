@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/yamlfmt.json"
+        ]
+      },
+      "message": "Property include_document_start is not allowed.",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: yamlfmt config"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "managed"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/buf.gen.json"
+        ]
+      },
+      "message": "Property blargh is not allowed.",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: buf.gen.yaml"
+    }
+  ]
+}

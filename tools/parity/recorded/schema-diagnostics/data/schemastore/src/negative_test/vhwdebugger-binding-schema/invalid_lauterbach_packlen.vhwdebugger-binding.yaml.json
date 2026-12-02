@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Value is above the maximum of 1024.",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 9
+        },
+        "start": {
+          "character": 16,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: TRACE32 Package Length"
+    }
+  ]
+}

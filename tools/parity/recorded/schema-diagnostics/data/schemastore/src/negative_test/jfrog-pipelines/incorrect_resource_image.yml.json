@@ -1,0 +1,97 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"imageName\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"imageTag\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"registry\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "registry",
+          "sourceRepository",
+          "imageName",
+          "imageTag",
+          "autoPull",
+          "region",
+          "pin"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property unwanted is not allowed.",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 5
+        },
+        "start": {
+          "character": 6,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    }
+  ]
+}

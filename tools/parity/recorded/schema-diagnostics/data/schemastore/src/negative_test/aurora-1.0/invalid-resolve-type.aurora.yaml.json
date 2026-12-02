@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-1.0.json"
+        ],
+        "values": [
+          "query",
+          "mutation"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"query\", \"mutation\".",
+      "range": {
+        "end": {
+          "character": 36,
+          "line": 21
+        },
+        "start": {
+          "character": 18,
+          "line": 21
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/contextive-glossary.json"
+        ]
+      },
+      "message": "Missing property \"terms\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Context"
+    }
+  ]
+}

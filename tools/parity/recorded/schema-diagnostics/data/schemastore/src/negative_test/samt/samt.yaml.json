@@ -1,0 +1,94 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+        ]
+      },
+      "message": "Missing property \"artifactId\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+        ]
+      },
+      "message": "Missing property \"groupId\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+        ]
+      },
+      "message": "Missing property \"version\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "groupId",
+          "artifactId",
+          "version",
+          "repository"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+        ]
+      },
+      "message": "Property path is not allowed.",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/samt.json"
+    }
+  ]
+}

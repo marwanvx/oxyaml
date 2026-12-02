@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-info.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[a-z0-9_]+/[a-z0-9_\\-.]+$\".",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 9
+        },
+        "start": {
+          "character": 4,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: A list of libraries to add to all pages where the theme is active"
+    }
+  ]
+}

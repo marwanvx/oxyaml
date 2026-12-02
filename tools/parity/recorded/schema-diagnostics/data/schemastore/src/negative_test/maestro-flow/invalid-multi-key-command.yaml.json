@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/maestro-flow.json"
+        ]
+      },
+      "message": "Object has more properties than limit of 1.",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: command object"
+    }
+  ]
+}

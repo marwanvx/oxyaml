@@ -1,0 +1,32 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "allowedFileMounts",
+          "allowSaveToExtensionPaths",
+          "allowDeleteFromExtensionPaths",
+          "sortByKeys",
+          "sortAscending"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/typo3-form-config.json"
+        ]
+      },
+      "message": "Property storageFolder is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: TYPO3 form configuration"
+    }
+  ]
+}

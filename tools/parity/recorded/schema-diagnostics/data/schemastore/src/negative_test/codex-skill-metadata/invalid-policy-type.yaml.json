@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/codex-skill-metadata.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 36,
+          "line": 2
+        },
+        "start": {
+          "character": 29,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: allow implicit invocation"
+    }
+  ]
+}

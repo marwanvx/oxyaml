@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "Object has fewer properties than the required number of 1",
+      "range": {
+        "end": {
+          "character": 32,
+          "line": 6
+        },
+        "start": {
+          "character": 30,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub Dependabot v2 config"
+    }
+  ]
+}

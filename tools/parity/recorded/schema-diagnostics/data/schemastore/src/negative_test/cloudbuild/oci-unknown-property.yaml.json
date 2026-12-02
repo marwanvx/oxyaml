@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "registryPath",
+          "tags"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloudbuild.json"
+        ]
+      },
+      "message": "Property registry is not allowed.",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 6
+        },
+        "start": {
+          "character": 6,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Google Cloud Build build config file"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/clangd.json"
+        ]
+      },
+      "message": "Property Server is not allowed.",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: index source"
+    }
+  ]
+}

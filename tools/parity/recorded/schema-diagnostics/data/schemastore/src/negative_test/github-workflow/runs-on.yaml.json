@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string | array | object\".",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 8
+        },
+        "start": {
+          "character": 12,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+    }
+  ]
+}

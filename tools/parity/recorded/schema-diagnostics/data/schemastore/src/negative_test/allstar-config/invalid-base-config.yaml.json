@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/allstar-config.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^[^/]+/[^/]+$\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 1
+        },
+        "start": {
+          "character": 12,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: allstar.yaml"
+    }
+  ]
+}

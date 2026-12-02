@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/yamlfmt.json"
+        ],
+        "values": [
+          "standard",
+          "doublestar",
+          "gitignore"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"standard\", \"doublestar\", \"gitignore\".",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 1
+        },
+        "start": {
+          "character": 12,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: yamlfmt config"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "baseUri",
+          "caseSensitive",
+          "pathType"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/typo3-file-storages.json"
+        ]
+      },
+      "message": "Property bucket is not allowed.",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 8
+        },
+        "start": {
+          "character": 6,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: TYPO3 file storages"
+    }
+  ]
+}

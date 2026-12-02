@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/img-catapult-psp-1.0.0.json"
+        ]
+      },
+      "message": "String is longer than the maximum length of 30.",
+      "range": {
+        "end": {
+          "character": 72,
+          "line": 4
+        },
+        "start": {
+          "character": 8,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON schema for Catapult PSP contents.yaml files"
+    }
+  ]
+}

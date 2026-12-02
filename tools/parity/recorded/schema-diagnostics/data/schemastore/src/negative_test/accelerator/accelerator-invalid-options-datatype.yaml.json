@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/accelerator.json"
+        ],
+        "values": [
+          "string"
+        ]
+      },
+      "message": "Value must be \"string\" | \"number\" | \"boolean\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 6
+        },
+        "start": {
+          "character": 16,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: dataType"
+    }
+  ]
+}

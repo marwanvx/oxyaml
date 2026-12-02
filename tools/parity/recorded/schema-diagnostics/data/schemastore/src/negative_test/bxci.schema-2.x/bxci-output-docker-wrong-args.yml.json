@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.x.json"
+        ]
+      },
+      "message": "Missing property \"env\".",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 14
+        },
+        "start": {
+          "character": 8,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Docker build args"
+    }
+  ]
+}

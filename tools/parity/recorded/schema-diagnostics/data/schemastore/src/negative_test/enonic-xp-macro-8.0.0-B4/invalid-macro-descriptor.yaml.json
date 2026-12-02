@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-macro-8.0.0-B4.json"
+        ]
+      },
+      "message": "Missing property \"label\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-macro-8.0.0-B4.json"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-macro-8.0.0-B4.json"
+        ],
+        "values": [
+          "TextLine"
+        ]
+      },
+      "message": "Value must be \"TextLine\" | \"TextArea\" | \"RadioButton\" | \"CheckBox\" | \"AttachmentUploader\" | \"ComboBox\" | \"ContentSelector\" | \"ContentTypeFilter\" | \"CustomSelector\" | \"Date\" | \"DateTime\" | \"Double\" | \"GeoPoint\" | \"HtmlArea\" | \"ImageSelector\" | \"Instant\" | \"Long\" | \"MediaSelector\" | \"PrincipalSelector\" | \"Tag\" | \"Time\" | \"FieldSet\".",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 4
+        },
+        "start": {
+          "character": 10,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-macro-8.0.0-B4.json"
+    }
+  ]
+}

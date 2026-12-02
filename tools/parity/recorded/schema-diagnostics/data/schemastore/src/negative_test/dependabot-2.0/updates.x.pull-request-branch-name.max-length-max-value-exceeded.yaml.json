@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/dependabot-2.0.json"
+        ]
+      },
+      "message": "Value is above the maximum of 244.",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 8
+        },
+        "start": {
+          "character": 18,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Package Ecosystem"
+    }
+  ]
+}

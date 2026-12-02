@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/yamlfmt.json"
+        ],
+        "values": [
+          "default",
+          "line",
+          "gitlab"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"default\", \"line\", \"gitlab\".",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 1
+        },
+        "start": {
+          "character": 15,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: yamlfmt config"
+    }
+  ]
+}

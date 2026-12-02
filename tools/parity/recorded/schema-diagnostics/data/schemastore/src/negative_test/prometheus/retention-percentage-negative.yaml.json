@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/prometheus.json"
+        ]
+      },
+      "message": "Value is below the minimum of 0.",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 4
+        },
+        "start": {
+          "character": 18,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Prometheus"
+    }
+  ]
+}

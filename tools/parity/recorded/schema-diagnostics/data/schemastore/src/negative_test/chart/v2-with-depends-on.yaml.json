@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/chart.json"
+        ]
+      },
+      "message": "Property depends-on is not allowed.",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 7
+        },
+        "start": {
+          "character": 4,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Helm Chart.yaml"
+    }
+  ]
+}

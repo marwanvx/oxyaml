@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/img-catapult-psp-1.0.0.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^([A-Z]|[0-9]|_)+$\".",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 6
+        },
+        "start": {
+          "character": 15,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON schema for Catapult PSP contents.yaml files"
+    }
+  ]
+}

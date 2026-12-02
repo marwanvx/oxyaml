@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "timezone",
+          "days"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/allstar-config.json"
+        ]
+      },
+      "message": "Property day is not allowed.",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: allstar.yaml"
+    }
+  ]
+}

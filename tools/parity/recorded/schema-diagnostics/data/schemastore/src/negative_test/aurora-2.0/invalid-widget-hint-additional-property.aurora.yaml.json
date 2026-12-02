@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "example"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ]
+      },
+      "message": "Property tooltip is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 25
+        },
+        "start": {
+          "character": 8,
+          "line": 25
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

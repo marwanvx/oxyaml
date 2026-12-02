@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pull-request-labeler.json"
+        ]
+      },
+      "message": "Missing property \"all\".",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Label"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "all"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pull-request-labeler.json"
+        ]
+      },
+      "message": "Property title is not allowed.",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Label"
+    }
+  ]
+}

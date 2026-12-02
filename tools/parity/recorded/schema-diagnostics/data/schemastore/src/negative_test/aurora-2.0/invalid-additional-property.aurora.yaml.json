@@ -1,0 +1,33 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "i18nStrategy",
+          "description",
+          "front",
+          "additionalApis",
+          "excludedFiles",
+          "excludedOperations"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ]
+      },
+      "message": "Property notARealModuleProperty is not allowed.",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

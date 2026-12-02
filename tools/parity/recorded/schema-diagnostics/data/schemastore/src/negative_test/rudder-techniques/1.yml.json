@@ -1,0 +1,60 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "id",
+          "tags",
+          "policy_mode_override",
+          "condition",
+          "reporting"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/rudder-techniques.json"
+        ]
+      },
+      "message": "Property method is not allowed.",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 11
+        },
+        "start": {
+          "character": 4,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: block call"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "id",
+          "tags",
+          "policy_mode_override",
+          "condition",
+          "reporting"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/rudder-techniques.json"
+        ]
+      },
+      "message": "Property params is not allowed.",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 12
+        },
+        "start": {
+          "character": 4,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: block call"
+    }
+  ]
+}

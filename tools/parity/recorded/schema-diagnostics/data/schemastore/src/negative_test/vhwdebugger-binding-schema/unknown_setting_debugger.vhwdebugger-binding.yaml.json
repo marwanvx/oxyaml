@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "reset",
+          "run",
+          "lauterbach"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Property SomeSetting is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration (Lauterbach)"
+    }
+  ]
+}

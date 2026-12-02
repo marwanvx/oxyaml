@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/openhab-5.1.json"
+        ]
+      },
+      "message": "Matches a schema that is not allowed.",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 11
+        },
+        "start": {
+          "character": 8,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: openHAB 5.1"
+    },
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/openhab-5.1.json"
+        ],
+        "values": [
+          "Number"
+        ]
+      },
+      "message": "Value must be \"Number\".",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 9
+        },
+        "start": {
+          "character": 18,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: openHAB 5.1"
+    }
+  ]
+}

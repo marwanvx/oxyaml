@@ -1,0 +1,53 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ],
+        "values": [
+          "array",
+          "bigint",
+          "blob.long",
+          "blob.medium",
+          "blob.tiny",
+          "blob",
+          "boolean",
+          "char",
+          "date",
+          "dateTime",
+          "decimal",
+          "encrypted",
+          "enum",
+          "float",
+          "id",
+          "int",
+          "json",
+          "jsonb",
+          "manyToMany",
+          "password",
+          "relationship",
+          "secret",
+          "smallint",
+          "text",
+          "timestamp",
+          "varchar"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"array\", \"bigint\", \"blob.long\", \"blob.medium\", \"blob.tiny\", \"blob\", \"boolean\", \"char\", \"date\", \"dateTime\", \"decimal\", \"encrypted\", \"enum\", \"float\", \"id\", \"int\", \"json\", \"jsonb\", \"manyToMany\", \"password\", \"relationship\", \"secret\", \"smallint\", \"text\", \"timestamp\", \"varchar\".",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 20
+        },
+        "start": {
+          "character": 10,
+          "line": 20
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

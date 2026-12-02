@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/netlify.json"
+        ]
+      },
+      "message": "Missing property \"value\".",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Netlify config schema"
+    }
+  ]
+}

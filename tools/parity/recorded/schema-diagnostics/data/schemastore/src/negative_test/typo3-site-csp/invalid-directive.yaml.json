@@ -1,0 +1,53 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/typo3-site-csp.json"
+        ],
+        "values": [
+          "default-src",
+          "base-uri",
+          "child-src",
+          "connect-src",
+          "font-src",
+          "form-action",
+          "frame-ancestors",
+          "frame-src",
+          "img-src",
+          "manifest-src",
+          "media-src",
+          "object-src",
+          "plugin-types",
+          "report-to",
+          "report-uri",
+          "require-trusted-types-for",
+          "sandbox",
+          "script-src",
+          "script-src-attr",
+          "script-src-elem",
+          "style-src",
+          "style-src-attr",
+          "style-src-elem",
+          "trusted-types",
+          "upgrade-insecure-requests",
+          "worker-src"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"default-src\", \"base-uri\", \"child-src\", \"connect-src\", \"font-src\", \"form-action\", \"frame-ancestors\", \"frame-src\", \"img-src\", \"manifest-src\", \"media-src\", \"object-src\", \"plugin-types\", \"report-to\", \"report-uri\", \"require-trusted-types-for\", \"sandbox\", \"script-src\", \"script-src-attr\", \"script-src-elem\", \"style-src\", \"style-src-attr\", \"style-src-elem\", \"trusted-types\", \"upgrade-insecure-requests\", \"worker-src\".",
+      "range": {
+        "end": {
+          "character": 28,
+          "line": 3
+        },
+        "start": {
+          "character": 15,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: TYPO3 site Content-Security-Policy"
+    }
+  ]
+}

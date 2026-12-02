@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/codecov.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"string | number\".",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 5
+        },
+        "start": {
+          "character": 19,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: JSON schema for Codecov configuration files"
+    }
+  ]
+}

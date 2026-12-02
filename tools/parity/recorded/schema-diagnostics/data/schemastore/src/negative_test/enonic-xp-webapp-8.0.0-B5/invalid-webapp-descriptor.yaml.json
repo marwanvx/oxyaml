@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "apis",
+          "config"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-webapp-8.0.0-B5.json"
+        ]
+      },
+      "message": "Property unknownProp is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 5
+        },
+        "start": {
+          "character": 0,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-webapp-8.0.0-B5.json"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-hosts.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"configOptions\".",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 1
+        },
+        "start": {
+          "character": 12,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI hosts configuration"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-hosts.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"object(GitHub CLI hosts configuration)\".",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 1
+        },
+        "start": {
+          "character": 12,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI hosts configuration"
+    }
+  ]
+}

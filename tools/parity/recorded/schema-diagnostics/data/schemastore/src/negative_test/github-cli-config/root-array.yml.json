@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-cli-config.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"GitHub CLI configuration\".",
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: GitHub CLI configuration"
+    }
+  ]
+}

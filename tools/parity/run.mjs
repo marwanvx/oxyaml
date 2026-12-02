@@ -78,7 +78,6 @@ function selectFilesChecked(set) {
   return files;
 }
 let files = selectFilesChecked(opts.set);
-if (opts.sample > 0 && opts.sample < files.length) files = Array.from({ length: opts.sample }, (_, i) => files[Math.floor((i * files.length) / opts.sample)]);
 function corpusHash() {
   const h = crypto.createHash('sha256');
   for (const rel of [...files, 'manifest.txt'].sort()) {
@@ -99,6 +98,13 @@ if (opts.mode !== 'replay' && !opts.selfTest) {
   }
 }
 
+/** A perFile category may limit its inputs with accept(rel, set) (schema-diagnostics: only the schemastore test files). */
+const inputsOf = (cat) => {
+  if (!cat.perFile) return cat.inputs;
+  const fs_ = cat.accept ? files.filter((f) => cat.accept(f, opts.set)) : files;
+  return opts.sample > 0 && opts.sample < fs_.length ? Array.from({ length: opts.sample }, (_, i) => fs_[Math.floor((i * fs_.length) / opts.sample)]) : fs_;
+};
+
 // ---- running one server over all categories
 const settings = defaultSettings();
 const initializationOptions = { handledSchemaProtocols: ['file'] };
@@ -107,15 +113,17 @@ const normCtx = { corpusRoot, repoRoot };
 async function runServer(command, label) {
   const results = {}; // category -> { inputKey: normalized result }
   for (const cat of categories) {
-    const ctx = { mode: opts.mode, role: label, set: opts.set, extraClients: [], spawn: (s = settings) => new LspClient(command, { settings: s, sampleRss: false }), settings, initializationOptions, corpusRoot };
-    const inputs = cat.perFile ? files : cat.inputs;
+    const ctx = { mode: opts.mode, role: label, set: opts.set, extraClients: [], spawn: (s = settings, requestHandlers) => new LspClient(command, { settings: s, sampleRss: false, requestHandlers }), settings, initializationOptions, corpusRoot };
+    if (cat.settings) ctx.settings = cat.settings(ctx); // optional per-category settings and server-request handlers
+    const inputs = inputsOf(cat);
     results[cat.name] = {};
     try {
       if (cat.perFile) {
-        ctx.client = ctx.spawn();
+        ctx.client = ctx.spawn(ctx.settings, cat.requestHandlers?.(ctx));
         await ctx.client.request('initialize', { processId: process.pid, rootUri: null, capabilities: cat.capabilities ? cat.capabilities(vscodeCapabilities()) : vscodeCapabilities(), initializationOptions });
         ctx.client.notify('initialized', {});
-        ctx.client.notify('workspace/didChangeConfiguration', { settings });
+        ctx.client.notify('workspace/didChangeConfiguration', { settings: ctx.settings });
+        await cat.setup?.(ctx);
       }
       const runOne = async (key) => {
         let input = key;
@@ -182,7 +190,7 @@ function loadRecorded() {
   const out = {};
   for (const cat of categories) {
     out[cat.name] = {};
-    for (const key of cat.perFile ? files : cat.inputs) {
+    for (const key of inputsOf(cat)) {
       const p = recFile(cat, key);
       if (fs.existsSync(p)) out[cat.name][key] = JSON.parse(fs.readFileSync(p, 'utf8'));
     }
@@ -196,6 +204,7 @@ function compare(oracle, candidate) {
   for (const cat of categories) {
     const mismatches = [];
     const keys = Object.keys(candidate[cat.name]);
+    if (!keys.length && cat.accept) continue; // a category limited by accept() has no inputs on this set
     for (const key of keys) {
       const o = oracle[cat.name][key];
       const c = candidate[cat.name][key];

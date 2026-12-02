@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ],
+        "values": [
+          "lauterbach"
+        ]
+      },
+      "message": "Value must be \"lauterbach\" | \"isystem\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 5
+        },
+        "start": {
+          "character": 10,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Connection Type"
+    }
+  ]
+}

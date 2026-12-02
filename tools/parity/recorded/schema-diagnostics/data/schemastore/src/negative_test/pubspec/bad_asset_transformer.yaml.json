@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "flavors",
+          "transformers",
+          "platforms"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pubspec.json"
+        ]
+      },
+      "message": "Property transformer is not allowed.",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 5
+        },
+        "start": {
+          "character": 6,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Pubspec"
+    }
+  ]
+}

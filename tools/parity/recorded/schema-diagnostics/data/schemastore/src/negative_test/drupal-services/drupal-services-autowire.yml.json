@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 5
+        },
+        "start": {
+          "character": 14,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Service dependencies can be autowired"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/drupal-services.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 10
+        },
+        "start": {
+          "character": 14,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Service dependencies can be autowired"
+    }
+  ]
+}

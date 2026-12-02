@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"Stage | Parallel Stage\".",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 5
+        },
+        "start": {
+          "character": 15,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Stage | Parallel Stage"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-3.x.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"stage\".",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 5
+        },
+        "start": {
+          "character": 15,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Stages"
+    }
+  ]
+}

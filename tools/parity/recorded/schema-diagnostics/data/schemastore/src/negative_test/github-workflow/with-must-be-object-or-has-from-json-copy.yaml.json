@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+        ]
+      },
+      "message": "String does not match the pattern of \"^.*\\$\\{\\{(.|[\r\n])*\\}\\}.*$\".",
+      "range": {
+        "end": {
+          "character": 37,
+          "line": 10
+        },
+        "start": {
+          "character": 14,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+    }
+  ]
+}

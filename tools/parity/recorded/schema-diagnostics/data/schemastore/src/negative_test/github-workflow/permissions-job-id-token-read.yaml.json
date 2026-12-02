@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+        ],
+        "values": [
+          "write",
+          "none"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"write\", \"none\".",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 6
+        },
+        "start": {
+          "character": 16,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/github-workflow.json"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"sourceArtifactory\".",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    },
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "sourceArtifactory",
+          "pattern",
+          "aql",
+          "target",
+          "props",
+          "recursive",
+          "flat",
+          "excludePatterns",
+          "exclusions",
+          "archiveEntries",
+          "buildNumber",
+          "buildName",
+          "sortBy",
+          "sortOrder",
+          "limit",
+          "offset"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Property sourceArtifactory1 is not allowed.",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 5
+        },
+        "start": {
+          "character": 6,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Resource"
+    }
+  ]
+}

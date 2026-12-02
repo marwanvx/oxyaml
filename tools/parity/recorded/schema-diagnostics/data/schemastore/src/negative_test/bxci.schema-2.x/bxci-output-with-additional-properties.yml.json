@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "publish",
+          "vulnerability_scan",
+          "args"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.x.json"
+        ]
+      },
+      "message": "Property this_is_not_allowed is not allowed.",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 13
+        },
+        "start": {
+          "character": 4,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.x.json"
+    }
+  ]
+}

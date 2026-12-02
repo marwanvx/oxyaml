@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "default-debugger"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Property SomeSetting is not allowed.",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 9
+        },
+        "start": {
+          "character": 0,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Debugger Configuration Version 1.0"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-api-8.0.0-B5.json"
+        ],
+        "values": [
+          "web",
+          "management"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"web\", \"management\".",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 4
+        },
+        "start": {
+          "character": 4,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-api-8.0.0-B5.json"
+    }
+  ]
+}

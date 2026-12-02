@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/bxci.schema-2.x.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"object(Parallel Stage)\".",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 12
+        },
+        "start": {
+          "character": 13,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Parallel Stage"
+    }
+  ]
+}

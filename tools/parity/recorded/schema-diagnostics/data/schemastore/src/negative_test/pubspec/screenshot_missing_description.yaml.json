@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pubspec.json"
+        ]
+      },
+      "message": "Incorrect type. Expected \"object(Pubspec)\".",
+      "range": {
+        "end": {
+          "character": 32,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Pubspec"
+    }
+  ]
+}

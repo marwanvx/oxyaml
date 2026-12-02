@@ -1,0 +1,34 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "label",
+          "labels",
+          "dependencies",
+          "optionalDependencies",
+          "hidden",
+          "typoscript",
+          "pagets"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/typo3-set-config.json"
+        ]
+      },
+      "message": "Property settings is not allowed.",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: TYPO3 site set configuration"
+    }
+  ]
+}

@@ -15,10 +15,11 @@ const section = (settings, name) =>
   name ? name.split('.').reduce((o, k) => (o == null ? null : o[k] ?? null), settings) : settings;
 
 export class LspClient {
-  /** Spawns [command, ...args]. settings answers workspace/configuration. */
-  constructor(command, { settings = defaultSettings(), cwd, sampleRss = true } = {}) {
+  /** Spawns [command, ...args]. settings answers workspace/configuration; requestHandlers ({ method: async (params) => result }) answer other server requests (a throw is a JSON-RPC error). */
+  constructor(command, { settings = defaultSettings(), cwd, sampleRss = true, requestHandlers = {} } = {}) {
     const [cmd, ...args] = command;
     this.settings = settings;
+    this.requestHandlers = requestHandlers;
     this.logs = []; // window/logMessage params, in arrival order
     this.peakRssKb = 0;
     this.exitCode = undefined;
@@ -109,6 +110,13 @@ export class LspClient {
     } else if (msg.id !== undefined && msg.method) {
       // Server-to-client request. workspace/configuration is answered from settings; the rest
       // (client/registerCapability, window/workDoneProgress/create, ...) with null.
+      const handler = this.requestHandlers[msg.method];
+      if (handler) {
+        Promise.resolve().then(() => handler(msg.params)).then(
+          (result) => this._send({ jsonrpc: '2.0', id: msg.id, result: result ?? null }),
+          (e) => this._send({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: String(e?.message ?? e) } }));
+        return;
+      }
       const result =
         msg.method === 'workspace/configuration' ? msg.params.items.map((it) => section(this.settings, it.section)) : null;
       this._send({ jsonrpc: '2.0', id: msg.id, result });

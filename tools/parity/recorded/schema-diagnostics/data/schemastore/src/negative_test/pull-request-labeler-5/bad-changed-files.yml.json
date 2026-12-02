@@ -1,0 +1,31 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "any-glob-to-any-file",
+          "any-glob-to-all-files",
+          "all-globs-to-any-file",
+          "all-globs-to-all-files"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/pull-request-labeler-5.json"
+        ]
+      },
+      "message": "Property any-globs-to-any-files is not allowed.",
+      "range": {
+        "end": {
+          "character": 30,
+          "line": 5
+        },
+        "start": {
+          "character": 8,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Glob rule"
+    }
+  ]
+}

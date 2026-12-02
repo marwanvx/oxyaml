@@ -1,0 +1,30 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/cloudbuild.json"
+        ],
+        "values": [
+          "DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED",
+          "REGIONAL_USER_OWNED_BUCKET",
+          "LEGACY_BUCKET"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED\", \"REGIONAL_USER_OWNED_BUCKET\", \"LEGACY_BUCKET\".",
+      "range": {
+        "end": {
+          "character": 48,
+          "line": 2
+        },
+        "start": {
+          "character": 29,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Google Cloud Build build config file"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/typo3-form-definition.json"
+        ],
+        "values": [
+          "Form"
+        ]
+      },
+      "message": "Value must be \"Form\".",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 2
+        },
+        "start": {
+          "character": 6,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: TYPO3 form definition"
+    }
+  ]
+}

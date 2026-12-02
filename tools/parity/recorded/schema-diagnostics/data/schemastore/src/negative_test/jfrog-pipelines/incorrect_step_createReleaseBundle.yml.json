@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"releaseBundleName\".",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 6
+        },
+        "start": {
+          "character": 8,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Step"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/jfrog-pipelines.json"
+        ]
+      },
+      "message": "Missing property \"releaseBundleVersion\".",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 6
+        },
+        "start": {
+          "character": 8,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Step"
+    }
+  ]
+}

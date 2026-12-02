@@ -1,0 +1,29 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "gateway",
+          "openapi"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/grpc-api-gateway.json"
+        ]
+      },
+      "message": "Property some_random_key is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Config"
+    }
+  ]
+}

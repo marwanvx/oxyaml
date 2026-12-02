@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/buf.policy.json"
+        ],
+        "values": [
+          "v2"
+        ]
+      },
+      "message": "Value must be \"v2\".",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 1
+        },
+        "start": {
+          "character": 9,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: buf.policy.yaml"
+    }
+  ]
+}

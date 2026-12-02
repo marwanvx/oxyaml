@@ -1,0 +1,36 @@
+{
+  "diagnostics": [
+    {
+      "code": 513,
+      "data": {
+        "properties": [
+          "singularName",
+          "description",
+          "avoidConstraint",
+          "onDelete",
+          "onUpdate",
+          "packageName",
+          "isDenormalized",
+          "traversableInTenantScope",
+          "pivot"
+        ],
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/aurora-2.0.json"
+        ]
+      },
+      "message": "Property aggregate is not allowed.",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 28
+        },
+        "start": {
+          "character": 6,
+          "line": 28
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Aurora Agile Meta Framework"
+    }
+  ]
+}

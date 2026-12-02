@@ -1,0 +1,34 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/accelerator.json"
+        ],
+        "values": [
+          "Fail",
+          "UseFirst",
+          "UseLast",
+          "Append",
+          "FavorOwn",
+          "FavorForeign",
+          "NWayDiff"
+        ]
+      },
+      "message": "Value is not accepted. Valid values: \"Fail\", \"UseFirst\", \"UseLast\", \"Append\", \"FavorOwn\", \"FavorForeign\", \"NWayDiff\".",
+      "range": {
+        "end": {
+          "character": 31,
+          "line": 10
+        },
+        "start": {
+          "character": 16,
+          "line": 10
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: strategy"
+    }
+  ]
+}

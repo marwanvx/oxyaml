@@ -1,0 +1,46 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/codex-skill-metadata.json"
+        ]
+      },
+      "message": "Missing property \"type\".",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 3
+        },
+        "start": {
+          "character": 6,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: tool dependency"
+    },
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/codex-skill-metadata.json"
+        ]
+      },
+      "message": "Missing property \"value\".",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 3
+        },
+        "start": {
+          "character": 6,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: tool dependency"
+    }
+  ]
+}

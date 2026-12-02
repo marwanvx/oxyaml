@@ -1,7 +1,7 @@
 # Tasks
 
 ## 1. Oracle and schema model
-- [ ] 1.1 `schema-diagnostics` parity category (design Decision 2) and recordings of yls on set full; the CI parity job also replays it (restores the corpus cache); verify `node tools/parity/run.mjs --set full --category schema-diagnostics --record` records every SchemaStore test file without a harness error.
+- [x] 1.1 `schema-diagnostics` parity category (design Decision 2) and recordings of yls on set full; the CI parity job also replays it (restores the corpus cache); verify `node tools/parity/run.mjs --set full --category schema-diagnostics --record` records every SchemaStore test file without a harness error.
 - [ ] 1.2 Harvest yls's schema tests (`schemaValidation`, `schema`, `yamlSchemaService` test files: schema, YAML input, expected diagnostics) into fixtures; verify the harvest script's count is recorded in its header and the fixtures are committed.
 - [ ] 1.3 `SchemaId`, `Schema`/`SchemaRef` arena from JSON and YAML text, `SchemaLoader` trait; port of yls's `resolveSchemaContent` (`$ref`, `$id`, `$anchor`, `$dynamicRef`, unresolvable-ref errors); verify `cargo test -p oxyaml_schema` parses and resolves every corpus SchemaStore schema without panic and the harvested resolution cases pass.
 - [ ] 1.4 Refactor check (one URL normalization, no string schema ids); verify `cargo xtask ci`.

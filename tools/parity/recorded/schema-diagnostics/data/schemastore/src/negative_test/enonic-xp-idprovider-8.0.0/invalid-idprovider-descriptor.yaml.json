@@ -1,0 +1,28 @@
+{
+  "diagnostics": [
+    {
+      "code": 1,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-idprovider-8.0.0.json"
+        ],
+        "values": [
+          "ItemSet"
+        ]
+      },
+      "message": "Value must be \"ItemSet\" | \"OptionSet\".",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 3
+        },
+        "start": {
+          "character": 10,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: file://<corpus>/data/schemastore/src/schemas/json/enonic-xp-idprovider-8.0.0.json"
+    }
+  ]
+}

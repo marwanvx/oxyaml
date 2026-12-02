@@ -1,0 +1,25 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "file://<corpus>/data/schemastore/src/schemas/json/vhwdebugger-binding-schema.json"
+        ]
+      },
+      "message": "Value is above the maximum of 65535.",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 7
+        },
+        "start": {
+          "character": 10,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Node Port"
+    }
+  ]
+}
