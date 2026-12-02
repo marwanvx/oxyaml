@@ -1,0 +1,36 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Block scalar header includes extra characters: |e|mail:",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 2
+        },
+        "start": {
+          "character": 5,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Not a YAML token: jp",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 2
+        },
+        "start": {
+          "character": 13,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

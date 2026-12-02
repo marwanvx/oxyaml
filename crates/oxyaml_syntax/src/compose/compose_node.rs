@@ -9,8 +9,10 @@ use super::{Ctx, Pos, Res, Sink, Thrown};
 use crate::cst::{self, Tok, Ty};
 use crate::errors::{self, ErrorCode};
 use crate::js::JsString;
-use crate::nodes::{Alias, Anchor, Node, NodeKind, NodeRange, Scalar, ScalarValue, text_size};
-use text_size::TextRange;
+use crate::nodes::{
+    Alias, Anchor, Node, NodeKind, NodeRange, Scalar, ScalarSrcKind, ScalarValue, text_size,
+};
+use text_size::{TextRange, TextSize};
 
 /// `node.anchor = anchor.source.substring(1)` with the token's range.
 /// `first` is the first anchor token of the props, which differs from `a` (the last) for `&a &b x` (`MULTIPLE_ANCHORS`).
@@ -132,9 +134,16 @@ pub(crate) fn compose_empty_node(
                     value: ScalarValue::from(JsString::Valid(String::new())),
                     style: None,
                     source: None,
+                    src_token_kind: ScalarSrcKind::None,
+                    src_token_len: TextSize::new(0),
                 }),
             )
         });
+    // `composeEmptyNode` never attaches `srcToken` upstream.
+    if let NodeKind::Scalar(scalar) = &mut node.kind {
+        scalar.src_token_kind = ScalarSrcKind::None;
+        scalar.src_token_len = TextSize::new(0);
+    }
     if let Some(a) = &props.anchor {
         let anchor = anchor_of(a, props.first_anchor.as_ref());
         let empty = anchor.name.is_empty();

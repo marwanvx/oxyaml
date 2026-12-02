@@ -9,7 +9,7 @@ use oxyaml_syntax::{AstKind, JsValue, YamlDocument};
 use serde_json::{Value, json};
 
 use super::positions::Positions;
-use super::{Diagnostic, Range, Related, SOURCE, Severity};
+use super::{Diagnostic, DiagnosticCode, Range, Related, SOURCE, Severity};
 
 /// What `getSchemaForResource` found for a file: the resolved schema (or the exception its resolution threw) and the
 /// facts `finalizeResolvedSchema` and the document options add.
@@ -124,7 +124,7 @@ impl<'a> SchemaInput<'a> {
                         ProblemSeverity::Error => Severity::Error,
                         ProblemSeverity::Warning => Severity::Warning,
                     },
-                    code: problem.code,
+                    code: DiagnosticCode::Number(problem.code),
                     source: problem.source.into(),
                     tags: Vec::new(),
                     related: None,
@@ -189,7 +189,7 @@ fn schema_problem(
         },
         message,
         severity: Severity::Warning,
-        code,
+        code: DiagnosticCode::Number(code),
         source: SOURCE.into(),
         tags: Vec::new(),
         related,

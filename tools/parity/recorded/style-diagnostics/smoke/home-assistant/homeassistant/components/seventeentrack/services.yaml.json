@@ -1,0 +1,68 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"get_packages\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"package_state\" in mapping",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"package_tracking_number\" in mapping",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 22
+        },
+        "start": {
+          "character": 4,
+          "line": 22
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"package_tracking_number\" in mapping",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 38
+        },
+        "start": {
+          "character": 4,
+          "line": 38
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

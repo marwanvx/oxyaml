@@ -1,0 +1,102 @@
+{
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/phrase.json': No content.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file://<corpus>/smoke/schemastore/src/schemas/json/phrase.json"
+          },
+          "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/phrase.json': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"host\" in mapping",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 2
+        },
+        "start": {
+          "character": 2,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"locale_id\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 15
+        },
+        "start": {
+          "character": 10,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"project_id\" in mapping",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 21
+        },
+        "start": {
+          "character": 8,
+          "line": 21
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"use_last_reviewed_version\" in mapping",
+      "range": {
+        "end": {
+          "character": 35,
+          "line": 23
+        },
+        "start": {
+          "character": 10,
+          "line": 23
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

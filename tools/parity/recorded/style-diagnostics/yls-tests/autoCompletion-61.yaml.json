@@ -1,0 +1,36 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"sample\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 1
+        },
+        "start": {
+          "character": 4,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Implicit map keys need to be followed by map values",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 2
+        },
+        "start": {
+          "character": 4,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

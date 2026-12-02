@@ -9,11 +9,8 @@ use std::collections::HashMap;
 use oxyaml_syntax::{Anchor, Node, NodeKind, Pair, YamlDocument};
 
 use super::positions::Positions;
-use super::{Diagnostic, Range, SOURCE, Severity, Tag};
+use super::{Diagnostic, DiagnosticCode, Range, SOURCE, Severity, Tag, Thrown};
 use crate::messages;
-
-/// The JS exception yls's validator throws; `doValidation`'s catch swallows it.
-pub(super) struct Thrown;
 
 /// What `path[path.length - 1]` of yaml's `visit` is for a node.
 #[derive(Clone, Copy)]
@@ -103,7 +100,7 @@ fn hint(positions: &Positions<'_>, start: usize, end: usize, message: String) ->
         },
         message,
         severity: Severity::Information,
-        code: 0,
+        code: DiagnosticCode::Number(0),
         source: SOURCE.into(),
         tags: vec![Tag::Unnecessary],
         related: None,

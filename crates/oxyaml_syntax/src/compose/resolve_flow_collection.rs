@@ -8,8 +8,9 @@ use super::util_map_includes::map_includes;
 use super::{Ctx, Pos, Res, Sink, Thrown, key_node};
 use crate::cst::{self, Ty};
 use crate::errors::{self, ErrorCode};
-use crate::nodes::{Map, Node, NodeKind, NodeRange, Pair, Seq};
+use crate::nodes::{FlowTokenState, Map, Node, NodeKind, NodeRange, Pair, Seq};
 use crate::schema::Tag;
+use text_size::TextSize;
 
 fn is_block(token: Option<&cst::Node<'_>>) -> bool {
     matches!(token, Some(cst::Node::BlockMap(_) | cst::Node::BlockSeq(_)))
@@ -312,6 +313,9 @@ pub(crate) fn resolve_flow_collection(
                         NodeKind::Map(Map {
                             items: vec![pair],
                             flow: true,
+                            // Implicit single-pair map in a flow sequence has no `srcToken` upstream.
+                            flow_token_state: FlowTokenState::None,
+                            flow_end: TextSize::new(0),
                         }),
                     );
                     m.range = range;
@@ -351,9 +355,20 @@ pub(crate) fn resolve_flow_collection(
         }
         NodeRange::new(fc.offset, ce_pos, end)
     };
+    let (flow_token_state, flow_end) = FlowTokenState::from_end(fc.end.first().map(|t| t.offset));
     let kind = match items {
-        Items::Map(items) => NodeKind::Map(Map { items, flow: true }),
-        Items::Seq(items) => NodeKind::Seq(Seq { items, flow: true }),
+        Items::Map(items) => NodeKind::Map(Map {
+            items,
+            flow: true,
+            flow_token_state,
+            flow_end,
+        }),
+        Items::Seq(items) => NodeKind::Seq(Seq {
+            items,
+            flow: true,
+            flow_token_state,
+            flow_end,
+        }),
     };
     let mut node = Node::new(range, kind);
     node.comment = coll_comment;

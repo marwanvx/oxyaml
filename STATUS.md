@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (groups 1–3 and 4.1 done 2026-12-02; M1 archived 2026-12-01). Next action: task 4.2 (re-validate open documents when a fetched schema or the catalog arrives and when a watched local schema file changes); 4.3 fuzz_schema prepared for zcode
+Current milestone: **M2 `m2-schemas`** (groups 1–3 and 4.1 done 2026-12-02; M1 archived 2026-12-01). Next action: 4.3 open: the fuzz_schema target is committed, but hostile inputs hang the validator (anyOf/allOf nested 40 deep, a $dynamicRef loop; > 60 s each, inputs in fuzz/regressions/fuzz_schema): fix with a work limit, then a 10 min fuzz on Actions closes it. Then 4.2, 4.4, 6.1, 6.2. 5.1 done (GLM in zcode).
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -43,7 +43,7 @@ with artifact attestations and immutable releases.
 `cargo build && node tools/parity/run.mjs --set <all|full> --replay [--category <c>] -- target/debug/oxyaml --stdio` (2026-12-02):
 syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 793/793 = 100% (all);
 schema-diagnostics 1,093/1,093 = 100% (full, `target/release/oxyaml`: the debug build hits the replay timeout).
-schema-protocol 4/4 (all, full); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
+schema-protocol 4/4 (all, full); style-diagnostics 793/793 (all; style rules and keyOrdering on, 803 style diagnostics each side); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
 
 ## Token use per milestone (from `/cost`)
 | Milestone | Opus | Sonnet |

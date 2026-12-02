@@ -4,7 +4,7 @@
 use std::fmt::Write;
 use std::path::Path;
 
-use oxyaml_ide::diagnostics::{Document, FileSchemas, diagnostics};
+use oxyaml_ide::diagnostics::{Document, FileSchemas, StyleOptions, diagnostics};
 use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions, parse_with};
 
 fn snapshots(dir: &str) {
@@ -31,6 +31,7 @@ fn snapshots(dir: &str) {
             &ParseOptions::default(),
             &file,
             &FileSchemas::default(),
+            StyleOptions::default(),
         );
         let mut body = String::new();
         for d in &found {

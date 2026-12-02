@@ -27,7 +27,7 @@ Order: 4.1 runs before 3.2 (yls fetches the catalog and CRD store itself over ht
 - [ ] 4.4 Refactor check; verify `cargo xtask ci`.
 
 ## 5. Style rules
-- [ ] 5.1 flowMapping/flowSequence/keyOrdering; verify parity on yls fixtures.
+- [x] 5.1 flowMapping/flowSequence/keyOrdering; verify parity on yls fixtures.
 
 ## 6. Status
 - [ ] 6.1 Bench with schemas (open→diag, edit→diag, RSS); verify STATUS.md updated with numbers from `node tools/bench/drive.mjs`.

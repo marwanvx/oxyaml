@@ -1,0 +1,122 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "A node can have at most one tag",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 0
+        },
+        "start": {
+          "character": 9,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unused anchor \"&x\"",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 3,
+          "line": 1
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "A node can have at most one anchor",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 1
+        },
+        "start": {
+          "character": 6,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unresolved alias \"*x\"",
+      "range": {
+        "end": {
+          "character": 15,
+          "line": 2
+        },
+        "start": {
+          "character": 13,
+          "line": 2
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "An alias node must not specify any properties",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 2
+        },
+        "start": {
+          "character": 13,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 3
+        },
+        "start": {
+          "character": 9,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected tag at node end",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 3
+        },
+        "start": {
+          "character": 13,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"metadata\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 47,
+          "line": 2
+        },
+        "start": {
+          "character": 10,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Unexpected , in flow map",
+      "range": {
+        "end": {
+          "character": 48,
+          "line": 2
+        },
+        "start": {
+          "character": 26,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 3
+        },
+        "start": {
+          "character": 6,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

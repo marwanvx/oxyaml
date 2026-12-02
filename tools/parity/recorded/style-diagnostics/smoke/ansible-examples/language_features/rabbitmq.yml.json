@@ -1,0 +1,164 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"hosts\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 11
+        },
+        "start": {
+          "character": 4,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 14
+        },
+        "start": {
+          "character": 4,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 17
+        },
+        "start": {
+          "character": 4,
+          "line": 17
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"rabbitmq_plugin\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 23
+        },
+        "start": {
+          "character": 4,
+          "line": 23
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 45,
+          "line": 30
+        },
+        "start": {
+          "character": 6,
+          "line": 30
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"username\" in mapping",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 30
+        },
+        "start": {
+          "character": 8,
+          "line": 30
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 45,
+          "line": 31
+        },
+        "start": {
+          "character": 6,
+          "line": 31
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"username\" in mapping",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 31
+        },
+        "start": {
+          "character": 8,
+          "line": 31
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

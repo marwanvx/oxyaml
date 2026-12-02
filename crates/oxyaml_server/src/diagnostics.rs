@@ -9,7 +9,9 @@ use std::sync::Arc;
 use crossbeam_channel::Sender;
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
 use lsp_server::{ErrorCode, Message};
-use oxyaml_ide::diagnostics::{self, Diagnostic, FileSchemas, SchemaInput};
+use oxyaml_ide::diagnostics::{
+    self, Diagnostic, DiagnosticCode, FileSchemas, SchemaInput, StyleOptions,
+};
 use oxyaml_settings::Settings;
 use oxyaml_syntax::{ColumnUnit, ParseOptions};
 use serde::Deserialize;
@@ -141,17 +143,26 @@ fn compute(
             .collect(),
         kubernetes: resolution.kubernetes,
     };
-    let diagnostics =
-        diagnostics::diagnostics(ide_document(document, unit), &options, &file, &inputs);
+    let diagnostics = diagnostics::diagnostics(
+        ide_document(document, unit),
+        &options,
+        &file,
+        &inputs,
+        StyleOptions::from_settings(settings),
+    );
     diagnostics.iter().map(to_json).collect()
 }
 
 fn to_json(diagnostic: &Diagnostic) -> Value {
+    let code = match diagnostic.code {
+        DiagnosticCode::Number(n) => json!(n),
+        DiagnosticCode::String(s) => json!(s),
+    };
     let mut value = json!({
         "range": range_json(diagnostic.range),
         "message": diagnostic.message,
         "severity": diagnostic.severity as u8,
-        "code": diagnostic.code,
+        "code": code,
         "source": diagnostic.source,
     });
     if !diagnostic.tags.is_empty() {

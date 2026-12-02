@@ -1,0 +1,36 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"postgres\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 2
+        },
+        "start": {
+          "character": 11,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 0,
+      "message": "Nested mappings are not allowed in compact mappings",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 2
+        },
+        "start": {
+          "character": 11,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

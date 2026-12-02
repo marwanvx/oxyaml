@@ -6,8 +6,9 @@ use super::util_flow_indent_check::flow_indent_check;
 use super::{Ctx, Pos, Res, Sink};
 use crate::cst::{self, Ty};
 use crate::errors::{self, ErrorCode};
-use crate::nodes::{Node, NodeKind, NodeRange, Seq};
+use crate::nodes::{FlowTokenState, Node, NodeKind, NodeRange, Seq};
 use crate::schema::Tag;
+use text_size::TextSize;
 
 pub(crate) fn resolve_block_seq(
     ctx: &mut Ctx,
@@ -75,7 +76,12 @@ pub(crate) fn resolve_block_seq(
     }
     let mut seq = Node::new(
         NodeRange::new(bs.offset, offset, comment_end.unwrap_or(offset)),
-        NodeKind::Seq(Seq { items, flow: false }),
+        NodeKind::Seq(Seq {
+            items,
+            flow: false,
+            flow_token_state: FlowTokenState::None,
+            flow_end: TextSize::new(0),
+        }),
     );
     seq.comment = comment;
     Ok(seq)

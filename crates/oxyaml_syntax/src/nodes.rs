@@ -138,6 +138,54 @@ pub struct Anchor {
     pub first_range: TextRange,
 }
 
+/// How a scalar's CST `srcToken` gives its length for yls's key-order validator (`start + srcToken.source.length`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum ScalarSrcKind {
+    /// Synthetic empty node (`composeEmptyNode`): no `srcToken`.
+    None,
+    /// Flow scalar token (`source` starts at `range.start`, length in UTF-8 bytes).
+    Flow,
+    /// Block scalar token (`source` is the body after the header, length in UTF-16 units).
+    Block,
+}
+
+/// What a collection's `srcToken` carries for yls's style validator (`node.srcToken?.type === 'flow-collection'` and
+/// `node.srcToken.end[0]?.offset`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FlowToken {
+    /// Not a `flow-collection` token (a block collection, or an implicit single-pair map inside a flow sequence).
+    None,
+    /// A `flow-collection` token whose `end` array is empty (unclosed): reading `end[0].offset` throws in yls.
+    Unclosed,
+    /// A `flow-collection` token whose first `end` token sits at this byte offset.
+    End(TextSize),
+}
+
+/// Packed tag of [`FlowToken`] stored in the tail padding of `Map`/`Seq`/`PairSeq`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum FlowTokenState {
+    None,
+    Unclosed,
+    End,
+}
+
+impl FlowTokenState {
+    pub(crate) fn from_end(end: Option<usize>) -> (Self, TextSize) {
+        match end {
+            None => (Self::Unclosed, TextSize::new(0)),
+            Some(offset) => (Self::End, text_size(offset)),
+        }
+    }
+
+    fn unpack(self, end: TextSize) -> FlowToken {
+        match self {
+            Self::None => FlowToken::None,
+            Self::Unclosed => FlowToken::Unclosed,
+            Self::End => FlowToken::End(end),
+        }
+    }
+}
+
 #[derive(Clone, PartialEq, Debug)]
 pub struct Scalar {
     pub value: ScalarValue,
@@ -145,6 +193,8 @@ pub struct Scalar {
     /// upstream's `scalar.source`: the text the value was resolved from. Only kept where the AST converter reads it
     /// (a value that is not a string, number or null: booleans, `!!binary`, `!!timestamp`, `<<`, empty `!include`).
     pub source: Option<JsString>,
+    pub(crate) src_token_kind: ScalarSrcKind,
+    pub(crate) src_token_len: TextSize,
 }
 
 /// `YAMLMap`: `items` are pairs; `flow` is true for `{ }`.
@@ -152,6 +202,16 @@ pub struct Scalar {
 pub struct Map {
     pub items: Vec<Pair>,
     pub flow: bool,
+    pub(crate) flow_token_state: FlowTokenState,
+    pub(crate) flow_end: TextSize,
+}
+
+impl Map {
+    /// Flow-collection `srcToken` info for yls's style validator.
+    #[must_use]
+    pub fn flow_token(&self) -> FlowToken {
+        self.flow_token_state.unpack(self.flow_end)
+    }
 }
 
 /// `YAMLSeq`.
@@ -159,6 +219,16 @@ pub struct Map {
 pub struct Seq {
     pub items: Vec<Node>,
     pub flow: bool,
+    pub(crate) flow_token_state: FlowTokenState,
+    pub(crate) flow_end: TextSize,
+}
+
+impl Seq {
+    /// Flow-collection `srcToken` info for yls's style validator.
+    #[must_use]
+    pub fn flow_token(&self) -> FlowToken {
+        self.flow_token_state.unpack(self.flow_end)
+    }
 }
 
 /// `Alias`: `source` is the anchor name it refers to (`*name` without the star).
@@ -172,6 +242,16 @@ pub struct Alias {
 pub struct PairSeq {
     pub items: Vec<Pair>,
     pub flow: bool,
+    pub(crate) flow_token_state: FlowTokenState,
+    pub(crate) flow_end: TextSize,
+}
+
+impl PairSeq {
+    /// Flow-collection `srcToken` info for yls's style validator.
+    #[must_use]
+    pub fn flow_token(&self) -> FlowToken {
+        self.flow_token_state.unpack(self.flow_end)
+    }
 }
 
 /// `Pair`: `value` is `None` for a key without a value (`null` upstream).
@@ -247,6 +327,28 @@ impl Node {
             NodeKind::Seq(s) => s.flow,
             NodeKind::PairSeq(s) => s.flow,
             _ => false,
+        }
+    }
+
+    /// Byte range matching yls's `[node.srcToken.offset, node.srcToken.offset + node.srcToken.source.length]`,
+    /// or `None` when `srcToken` or `srcToken.source` is missing (yls throws `TypeError`).
+    #[must_use]
+    pub fn source_token_range(&self, text: &str) -> Option<TextRange> {
+        match &self.kind {
+            NodeKind::Scalar(s) => match s.src_token_kind {
+                ScalarSrcKind::None => None,
+                ScalarSrcKind::Flow => Some(TextRange::at(self.range.start, s.src_token_len)),
+                ScalarSrcKind::Block => {
+                    let end = crate::js::advance_units(
+                        text,
+                        usize::from(self.range.start),
+                        usize::from(s.src_token_len),
+                    );
+                    Some(TextRange::new(self.range.start, text_size(end)))
+                }
+            },
+            NodeKind::Alias(_) => Some(TextRange::new(self.range.start, self.range.value_end)),
+            NodeKind::Map(_) | NodeKind::Seq(_) | NodeKind::PairSeq(_) => None,
         }
     }
 

@@ -33,6 +33,8 @@ fn resolve_collection(
                 NodeKind::Seq(crate::nodes::Seq {
                     items: Vec::new(),
                     flow: false,
+                    flow_token_state: crate::nodes::FlowTokenState::None,
+                    flow_end: text_size::TextSize::new(0),
                 }),
             ));
         }

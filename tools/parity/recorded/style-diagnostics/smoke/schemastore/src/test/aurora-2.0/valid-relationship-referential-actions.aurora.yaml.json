@@ -1,0 +1,182 @@
+{
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/aurora-2.0.json': No content.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file://<corpus>/smoke/schemastore/src/schemas/json/aurora-2.0.json"
+          },
+          "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/aurora-2.0.json': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"version\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 11
+        },
+        "start": {
+          "character": 4,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 15
+        },
+        "start": {
+          "character": 4,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 20
+        },
+        "start": {
+          "character": 4,
+          "line": 20
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 24
+        },
+        "start": {
+          "character": 4,
+          "line": 24
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 27
+        },
+        "start": {
+          "character": 6,
+          "line": 27
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 36
+        },
+        "start": {
+          "character": 4,
+          "line": 36
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 39
+        },
+        "start": {
+          "character": 4,
+          "line": 39
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 42
+        },
+        "start": {
+          "character": 4,
+          "line": 42
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ use super::{Ctx, Pos, Res, Sink};
 use crate::cst::{self, Tok, Ty};
 use crate::errors::{self, ErrorCode};
 use crate::js::JsString;
-use crate::nodes::{Node, NodeKind, NodeRange, Scalar, ScalarValue};
+use crate::nodes::{Node, NodeKind, NodeRange, Scalar, ScalarSrcKind, ScalarValue, text_size};
 use crate::schema::{Schema, Tag, TagDefault};
 
 /// The scalar CST tokens `composeScalar` accepts.
@@ -21,16 +21,23 @@ pub(crate) fn compose_scalar(
     tag_token: Option<&Tok<'_>>,
     sink: &mut Sink<'_>,
 ) -> Res<Node> {
-    let (resolved, token_pos, is_plain) = match token {
-        ScalarTok::Block(b) => (
-            resolve_block_scalar(ctx, b, sink)?,
-            Pos::Units(b.offset, b.source.encode_utf16().count()),
-            false,
-        ),
+    let (resolved, token_pos, is_plain, src_token_kind, src_token_len) = match token {
+        ScalarTok::Block(b) => {
+            let units = b.source.encode_utf16().count();
+            (
+                resolve_block_scalar(ctx, b, sink)?,
+                Pos::Units(b.offset, units),
+                false,
+                ScalarSrcKind::Block,
+                text_size(units),
+            )
+        }
         ScalarTok::Flow(s) => (
             resolve_flow_scalar(s, ctx.strict, sink)?,
             Pos::Span(s.offset, s.offset + s.source.len()),
             s.ty == Ty::Scalar,
+            ScalarSrcKind::Flow,
+            text_size(s.source.len()),
         ),
     };
     let tag_name = tag_token
@@ -73,6 +80,8 @@ pub(crate) fn compose_scalar(
             value,
             style: resolved.style,
             source,
+            src_token_kind,
+            src_token_len,
         }),
     );
     node.tag = tag_name;

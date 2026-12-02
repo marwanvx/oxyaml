@@ -92,6 +92,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; decision and numbers: `m0-foundation` design, Decision 3 | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
 | `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |
 | `fancy-regex` | 0.20 | JSON Schema `pattern`/`patternProperties` are JS regexes; SchemaStore uses lookaround and backreferences, which `regex` lacks (M2) | `regex` (no lookaround), `regress` (JS semantics, far fewer users) |
+| `icu_collator` | 2 (compiled data) | `yaml.keyOrdering` compares keys with JS `String.prototype.localeCompare` (ICU root/en collation: case/accent weights, punctuation before digits before letters) | `str::cmp` (byte order disagrees on case and punctuation), `rust_icu` (requires system libicu) |
 | `ureq` | 3, feature `platform-verifier` | blocking HTTP; OS trust store works behind TLS-inspecting corporate proxies | `reqwest` (pulls tokio) |
 | `etcetera` | 0.11 | OS cache dir (as ruff) | `dirs` |
 | `tracing`, `tracing-subscriber` | 0.1, 0.3 (feature `env-filter`) | logging to stderr and `window/logMessage`; `env-filter` gives `OXYAML_LOG` the `RUST_LOG` syntax | `log` + `env_logger` |

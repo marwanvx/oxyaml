@@ -11,7 +11,9 @@ use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use oxyaml_ide::diagnostics::{Document, FileSchemas, SchemaInput, diagnostics, do_validation};
+use oxyaml_ide::diagnostics::{
+    Document, FileSchemas, FlowStyle, SchemaInput, StyleOptions, diagnostics, do_validation,
+};
 use oxyaml_resolver::{
     Associations, CustomSchemaProvider, Priority, Registration, Resolved, SchemaService, SchemaUri,
     is_kubernetes, schema_from_modeline,
@@ -274,20 +276,35 @@ fn run(name: &str, j: &Value) -> Outcome {
             .collect(),
         kubernetes,
     };
+    let style = StyleOptions {
+        flow_mapping: if settings["flowMapping"].as_str() == Some("forbid") {
+            FlowStyle::Forbid
+        } else {
+            FlowStyle::Allow
+        },
+        flow_sequence: if settings["flowSequence"].as_str() == Some("forbid") {
+            FlowStyle::Forbid
+        } else {
+            FlowStyle::Allow
+        },
+        key_ordering: settings["keyOrdering"].as_bool() == Some(true),
+    };
     // the settingsHandlers cases were recorded through doValidation, not the validation handler that converts
     let all = if name.starts_with("settingsHandlers") {
-        do_validation(document, &options, &file, &inputs)
+        do_validation(document, &options, &file, &inputs, style)
     } else {
-        diagnostics(document, &options, &file, &inputs)
+        diagnostics(document, &options, &file, &inputs, style)
     };
     let got: Vec<Diag> = all
         .into_iter()
-        .filter(|d| compare_all || is_schema_diag(&d.source, u64::from(d.code)))
+        .filter(|d| {
+            compare_all || is_schema_diag(&d.source, u64::from(d.code.as_u32().unwrap_or(0)))
+        })
         .map(|d| Diag {
             start: (d.range.start.line, d.range.start.col),
             end: (d.range.end.line, d.range.end.col),
             severity: d.severity as u64,
-            code: u64::from(d.code),
+            code: u64::from(d.code.as_u32().unwrap_or(0)),
             schema_uri: d.data.as_ref().map_or_else(Vec::new, |data| {
                 data["schemaUri"]
                     .as_array()

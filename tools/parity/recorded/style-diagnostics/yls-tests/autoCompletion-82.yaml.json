@@ -1,0 +1,39 @@
+{
+  "diagnostics": [
+    {
+      "code": 0,
+      "message": "Unresolved alias \"**kind**\"",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "severity": 3,
+      "source": "YAML",
+      "tags": [
+        1
+      ]
+    },
+    {
+      "code": 0,
+      "message": "Unexpected scalar at node end",
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 0
+        },
+        "start": {
+          "character": 9,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

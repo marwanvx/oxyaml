@@ -1,0 +1,132 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"on\" in mapping",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"workflow_dispatch\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"types\" in mapping",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 60,
+          "line": 8
+        },
+        "start": {
+          "character": 11,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"group\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 37
+        },
+        "start": {
+          "character": 2,
+          "line": 37
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"PYTHON_VERSION\" in mapping",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 41
+        },
+        "start": {
+          "character": 2,
+          "line": 41
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"python-version\" in mapping",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 68
+        },
+        "start": {
+          "character": 10,
+          "line": 68
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 70
+        },
+        "start": {
+          "character": 8,
+          "line": 70
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

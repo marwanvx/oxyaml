@@ -1,0 +1,132 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 6,
+          "line": 3
+        },
+        "start": {
+          "character": 2,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"zone\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 13
+        },
+        "start": {
+          "character": 6,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 27,
+          "line": 15
+        },
+        "start": {
+          "character": 15,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 25
+        },
+        "start": {
+          "character": 10,
+          "line": 25
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 28
+        },
+        "start": {
+          "character": 6,
+          "line": 28
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 31
+        },
+        "start": {
+          "character": 12,
+          "line": 31
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 34
+        },
+        "start": {
+          "character": 12,
+          "line": 34
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}
