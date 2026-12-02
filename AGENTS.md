@@ -58,6 +58,8 @@ In every other file, `openspec` means the OpenSpec command above.
   (stack, timeouts) on CI, not only locally.
 - Subagents ignore tool-call caps (276, 326, then 277 against a stated hard cap of 150): split work by size (one feature, < ~1 k JS lines per agent) instead of trusting a cap.
 - Build hygiene (desktop lag, 2026-12-02): one target dir (the repo's) and ~/.cargo; never a CARGO_HOME/CARGO_TARGET_DIR in /tmp (tmpfs = RAM); run agents and long builds under `nice -n 10`; delete own /tmp files when done.
+- The repo is public: Actions minutes are free, so long jobs (1 h fuzz, full parity, cross-OS checks) run on GitHub
+  (`gh workflow run …`), not on the owner's machine; see STATUS.md "Open infra work".
 - Disk full shows as `ld terminated with signal 7 [Bus error]`: check `df -h /` and remove `target/debug/incremental` (regenerated).
 - Parity runs on `target/release/oxyaml`: the debug build needs over 10 s for some schemas and the replay timeout turns that into false misses (or set `PARITY_DIAGNOSTICS_TIMEOUT_MS=60000`).
 - Parity triage: classify mismatches (no oracle result, schema-only, other) before reading a percentage; re-run a lone

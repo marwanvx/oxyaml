@@ -26,6 +26,15 @@ Peak RSS = kernel high-water mark (`VmHWM`).
   mimalloc default 142/179 ms, 263–279 MB (open→diag/edit→diag, RSS on big). None wins both, so first shrink the tree and AST
   (~100 bytes per input byte), then pick the allocator.
 
+## Open infra work (repo public since 2026-12-02: Actions minutes are free, runners 4 vCPU/16 GB)
+Done: branch protection on main (8 required checks, no force push), auto-merge allowed, branches deleted on merge, secret
+scanning + push protection, Dependabot alerts and security fixes, private vulnerability reporting, CodeQL default setup.
+Next, after CI is green again (fix/ci PR): (1) `cargo xtask done` pushes a branch and opens a PR with auto-merge, then
+enforce protection for admins too, so a red commit cannot reach main; (2) long jobs run on Actions instead of the owner's
+machine: `gh workflow run fuzz.yml -f seconds=3600` for the 1 h fuzz gates, PR fuzzing with ClusterFuzzLite; (3) faster CI:
+mold linker and sccache in ci.yml; (4) ubuntu-24.04-arm in the test matrix (free, a release target). M5: release-plz + dist
+with artifact attestations and immutable releases.
+
 ## Fuzzing
 `fuzz/seed.sh && RUSTC_BOOTSTRAP=1 cargo fuzz run fuzz_parse -- -max_total_time=3600 -dict=fuzz/yaml.dict -timeout=10 -rss_limit_mb=2048`
 (2026-12-01): 1 h, 266,579 execs, 0 crashes. Open: alias-heavy inputs take 4–6 ms for < 1 KB. The scheduled CI fuzz job has not run yet.
