@@ -8,12 +8,14 @@
 
 mod association;
 pub mod glob;
+mod http;
 mod loader;
 mod modeline;
 pub mod paths;
 mod service;
 
 pub use association::{Association, Associations, Priority, Registration, Source};
+pub use http::{Http, HttpConfig};
 pub use loader::{ContentClient, Loader};
 pub use modeline::{dollar_schema, schema_from_modeline};
 pub use paths::is_kubernetes;

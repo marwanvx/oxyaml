@@ -182,7 +182,7 @@ impl Default for Settings {
             indentation: None,
             http: HttpSettings {
                 proxy: String::new(),
-                proxy_strict_ssl: false,
+                proxy_strict_ssl: true,
             },
             scoped_validate: None,
         }
@@ -346,7 +346,8 @@ impl Settings {
             proxy_strict_ssl: http
                 .get("proxyStrictSSL")
                 .and_then(Value::as_bool)
-                .unwrap_or(false),
+                // yls defaults to false (no TLS verification); docs/DIFFERENCES.md #16
+                .unwrap_or(true),
         };
     }
 

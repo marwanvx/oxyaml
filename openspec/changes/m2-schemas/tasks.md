@@ -13,13 +13,14 @@
 - [x] 2.4 Refactor check across oxyaml_schema; verify `cargo xtask ci`.
 
 ## 3. Association
+Order: 4.1 runs before 3.2 (yls fetches the catalog and CRD store itself over http, not through the client).
 - [x] 3.1 Settings globs in full (`kubernetes` keyword and version, relative paths, multi-root workspace folders), modelines per YAML document, inline `$schema`, priority order, `disableSchemaDetection`; verify the diagnostics category reaches 100% on set all and the harvested association tests pass.
 - [ ] 3.2 SchemaStore catalog, CRD store by apiVersion/kind, `json/schemaAssociations`, `schemaSequence` (schema per document index, `finalizeResolvedSchema`; 3 harvested fixtures skip it); verify scenario tests.
 - [ ] 3.3 Custom protocol: `yaml/get/jsonSchema`, `yaml/get/all/jsonSchemas`, `yaml/supportSchemaSelection` + `yaml/schema/store/initialized`, `yaml/registerCustomSchemaRequest` + `custom/schema/request` + `custom/schema/content`, `json/schema/modify`; verify a schema-protocol parity category equal to the oracle.
 - [ ] 3.4 Refactor check across oxyaml_resolver; verify `cargo xtask ci`.
 
 ## 4. Network loading
-- [ ] 4.1 Fetch thread, proxy and OS trust store, disk cache (fetch fresh, fall back to the cached copy when the fetch fails); verify integration tests with a local HTTP server.
+- [x] 4.1 Fetch thread, proxy and OS trust store, disk cache (fetch fresh, fall back to the cached copy when the fetch fails); verify integration tests with a local HTTP server.
 - [ ] 4.2 Re-validate open documents when a fetched schema arrives and when a watched local schema file changes; verify the schema-loading scenario tests.
 - [ ] 4.3 Fuzz target `fuzz_schema` in the scheduled CI job; verify 1 hour without crash (command in STATUS.md).
 - [ ] 4.4 Refactor check; verify `cargo xtask ci`.

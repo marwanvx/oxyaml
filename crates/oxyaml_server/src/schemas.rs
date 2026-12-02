@@ -4,7 +4,8 @@ use std::sync::Arc;
 
 use gen_lsp_types::Uri;
 use oxyaml_resolver::{
-    Associations, Loader, Resolved, SchemaService, Workspace, is_kubernetes, schema_from_modeline,
+    Associations, Http, HttpConfig, Loader, Resolved, SchemaService, Workspace, is_kubernetes,
+    schema_from_modeline,
 };
 use oxyaml_settings::{SchemaAssociation, Settings};
 use oxyaml_syntax::ParsedFile;
@@ -24,9 +25,17 @@ pub(crate) struct SchemaState {
     schemas: Vec<SchemaAssociation>,
     disable_detection: Vec<String>,
     kubernetes_version: Option<String>,
+    http: HttpConfig,
     workspace: Workspace,
     associations: Associations,
     service: SchemaService,
+}
+
+fn http_config(settings: &Settings) -> HttpConfig {
+    HttpConfig {
+        proxy: settings.http.proxy.clone(),
+        strict_ssl: settings.http.proxy_strict_ssl,
+    }
 }
 
 impl std::fmt::Debug for SchemaState {
@@ -45,9 +54,13 @@ impl SchemaState {
             schemas: settings.schemas.clone(),
             disable_detection: settings.disable_schema_detection.clone(),
             kubernetes_version: settings.kubernetes_version.clone(),
+            http: http_config(settings),
             workspace: workspace.clone(),
             associations: Associations::from_settings(settings, workspace),
-            service: SchemaService::new(Loader::new(Some(Arc::clone(content) as _))),
+            service: SchemaService::new(Loader::new(
+                Some(Arc::clone(content) as _),
+                Arc::new(Http::new(&http_config(settings), Http::cache_dir())),
+            )),
         }
     }
 
@@ -56,6 +69,7 @@ impl SchemaState {
         self.schemas == settings.schemas
             && self.disable_detection == settings.disable_schema_detection
             && self.kubernetes_version == settings.kubernetes_version
+            && self.http == http_config(settings)
             && self.workspace == *workspace
     }
 

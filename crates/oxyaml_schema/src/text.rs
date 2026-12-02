@@ -122,7 +122,8 @@ fn parse_json(content: &str) -> Json {
         Ok(v) => Json::Ok(v),
         Err(e) => Json::Err {
             line: e.line().max(1),
-            column: e.column().max(1),
+            // serde counts the columns read, jsonc's offset at the end of input is one past them
+            column: e.column().max(1) + usize::from(e.is_eof()),
             container: cleaned.trim_start().starts_with(['{', '[']),
         },
     }

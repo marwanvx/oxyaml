@@ -52,6 +52,6 @@ expression: settings(&mut client)
   "indentation": "    ",
   "http": {
     "proxy": "http://proxy.test:3128",
-    "proxyStrictSSL": false
+    "proxyStrictSSL": true
   }
 }
