@@ -1,0 +1,149 @@
+{
+  "name": "Validation Tests > keyword: unevaluatedProperties > dynamic evalation inside nested refs > all + a is invalid",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "{\n  \"all\": 1,\n  \"a\": 1\n}",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$defs": {
+          "one": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/two"
+              },
+              {
+                "required": [
+                  "b"
+                ],
+                "properties": {
+                  "b": true
+                }
+              },
+              {
+                "required": [
+                  "xx"
+                ],
+                "patternProperties": {
+                  "x": true
+                }
+              },
+              {
+                "required": [
+                  "all"
+                ],
+                "unevaluatedProperties": true
+              }
+            ]
+          },
+          "two": {
+            "oneOf": [
+              {
+                "required": [
+                  "c"
+                ],
+                "properties": {
+                  "c": true
+                }
+              },
+              {
+                "required": [
+                  "d"
+                ],
+                "properties": {
+                  "d": true
+                }
+              }
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/one"
+          },
+          {
+            "required": [
+              "a"
+            ],
+            "properties": {
+              "a": true
+            }
+          }
+        ],
+        "unevaluatedProperties": false
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 0
+        },
+        "end": {
+          "line": 0,
+          "character": 1
+        }
+      },
+      "message": "Matches multiple schemas when only one must validate.",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "Validation Tests > Multiple similar schemas validation > should report \"object\" instead of schema file names when schema files use the \".schema.json\" extension",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "- invalid",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///schema1.schema.json",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///schema2.schema.json",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 0
+        },
+        "end": {
+          "line": 0,
+          "character": 9
+        }
+      },
+      "message": "Incorrect type. Expected \"object\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///schema1.schema.json",
+      "data": {
+        "schemaUri": [
+          "file:///schema1.schema.json"
+        ]
+      }
+    }
+  ]
+}

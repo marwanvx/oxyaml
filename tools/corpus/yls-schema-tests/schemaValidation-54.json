@@ -1,0 +1,74 @@
+{
+  "name": "Validation Tests > Test anchors > Test that anchors with a schema do not report Property << is not allowed",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "test: &test\n  prop1: hello\nsample:\n  <<: *test\n  prop2: another_test",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sample": {
+            "type": "object",
+            "properties": {
+              "prop1": {
+                "type": "string"
+              },
+              "prop2": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": []
+}

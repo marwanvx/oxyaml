@@ -103,6 +103,6 @@ The single home of external dependency choices. Add a row before adding a depend
   mode compares oxyaml against recorded oracle output, so it needs Node but not yls. Regressions are
   checked against `tools/parity/baseline.json`.
 - `tools/corpus`: committed manifest with pinned commit SHAs, a small committed smoke set
-  (`tools/corpus/smoke`) and the hand-written `broken/` and `unicode/` sets and `yls-tests/` (inputs harvested from yls's own tests by `tools/corpus/harvest-yls-tests.mjs`). Full data is fetched
+  (`tools/corpus/smoke`) and the hand-written `broken/` and `unicode/` sets and `yls-tests/` (inputs harvested from yls's own tests by `tools/corpus/harvest-yls-tests.mjs`) and `yls-schema-tests/` (schema validation cases from yls's tests run against the oracle, with the oracle's diagnostics as expectations: `tools/corpus/harvest-yls-schema-tests.mjs`). Full data is fetched
   into `tools/corpus/data/` by `cargo xtask corpus`; CI caches it by manifest hash.
 - `tools/bench`: `gen.mjs` inputs and the `drive.mjs` LSP timing client (usage: `tools/bench/README.md`).

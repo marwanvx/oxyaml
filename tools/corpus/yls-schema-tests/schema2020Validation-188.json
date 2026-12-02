@@ -1,0 +1,101 @@
+{
+  "name": "Validation Tests > $dynamicAnchor and $dynamicRef resolution > $ref to $dynamicRef finds detached $dynamicAnchor",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=http://localhost:4242/dynamic-ref-detached.json\na",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "http://localhost:1234/draft2020-12/detached-dynamicref.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "http://localhost:1234/draft2020-12/detached-dynamicref.json",
+        "$defs": {
+          "foo": {
+            "$dynamicRef": "#number"
+          },
+          "number": {
+            "$dynamicAnchor": "number",
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "http://localhost:4242/dynamic-ref-detached.json",
+      "schema": {
+        "$ref": "http://localhost:1234/draft2020-12/detached-dynamicref.json#/$defs/foo"
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 0
+        },
+        "end": {
+          "line": 1,
+          "character": 1
+        }
+      },
+      "message": "Incorrect type. Expected \"number\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: http://localhost:4242/dynamic-ref-detached.json",
+      "data": {
+        "schemaUri": [
+          "http://localhost:4242/dynamic-ref-detached.json"
+        ]
+      }
+    }
+  ]
+}

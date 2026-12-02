@@ -1,0 +1,131 @@
+{
+  "name": "Validation Tests > $dynamicAnchor and $dynamicRef resolution > $ref and $dynamicAnchor are independent of order - $defs first > incorrect parent schema",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=http://localhost:1234/draft2020-12/strict-extendible-allof-defs-first.json\na: true",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "http://localhost:1234/draft2020-12/extendible-dynamic-ref.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "http://localhost:1234/draft2020-12/extendible-dynamic-ref.json",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "$dynamicRef": "#elements"
+            }
+          }
+        },
+        "$defs": {
+          "elements": {
+            "$comment": "base dynamic anchor",
+            "$dynamicAnchor": "elements"
+          }
+        }
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "http://localhost:1234/draft2020-12/strict-extendible-allof-defs-first.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "http://localhost:1234/draft2020-12/strict-extendible-allof-defs-first.json",
+        "allOf": [
+          {
+            "$ref": "extendible-dynamic-ref.json"
+          },
+          {
+            "$defs": {
+              "elements": {
+                "$dynamicAnchor": "elements",
+                "properties": {
+                  "a": true
+                },
+                "required": [
+                  "a"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 0
+        },
+        "end": {
+          "line": 1,
+          "character": 1
+        }
+      },
+      "message": "Property a is not allowed.",
+      "severity": 1,
+      "code": 513,
+      "source": "yaml-schema: http://localhost:1234/draft2020-12/extendible-dynamic-ref.json",
+      "data": {
+        "schemaUri": [
+          "http://localhost:1234/draft2020-12/extendible-dynamic-ref.json"
+        ],
+        "properties": [
+          "elements"
+        ]
+      }
+    }
+  ]
+}

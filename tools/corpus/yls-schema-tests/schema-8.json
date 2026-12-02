@@ -1,0 +1,81 @@
+{
+  "name": "JSON Schema > Compound Schema Documents > cross-dialect behavior > meta validation for mixed-dialect subschemas > draft-2020 root with draft-07 subschema",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "score: 0",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "score": {
+            "anyOf": [
+              {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "number",
+                "exclusiveMinimum": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 0
+        },
+        "end": {
+          "line": 0,
+          "character": 1
+        }
+      },
+      "message": "Schema '/default_schema_id.yaml' is not valid: \n/exclusiveMinimum : must be number",
+      "severity": 1,
+      "code": 65536,
+      "source": "YAML",
+      "relatedInformation": [
+        {
+          "location": {
+            "uri": "file:///default_schema_id.yaml",
+            "range": {
+              "start": {
+                "line": 0,
+                "character": 0
+              },
+              "end": {
+                "line": 0,
+                "character": 0
+              }
+            }
+          },
+          "message": "Schema '/default_schema_id.yaml' is not valid: \n/exclusiveMinimum : must be number"
+        }
+      ]
+    }
+  ]
+}

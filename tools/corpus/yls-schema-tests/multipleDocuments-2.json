@@ -1,0 +1,301 @@
+{
+  "name": "Multiple Documents Validation Tests > Multiple Documents Validation > Should find errors in first document",
+  "alsoNamed": [],
+  "uri": "file://~/Desktop/vscode-k8s/test.yaml",
+  "languageId": "yaml",
+  "text": "name: jack\nage: age\n---\ncwd: test",
+  "schemas": [],
+  "settings": {
+    "validate": true,
+    "hover": true,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "fileMatch": [
+          "*.yml",
+          "*.yaml"
+        ],
+        "uri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+        "schema": {
+          "schemaSequence": [
+            {
+              "$schema": "http://json-schema.org/draft-04/schema#",
+              "description": "Person object",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of this person",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "age": {
+                  "type": "number",
+                  "description": "The age of this person",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                }
+              },
+              "required": [
+                "name",
+                "age"
+              ],
+              "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+              "_schemaDraft": 4
+            },
+            {
+              "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+              "_$ref": "https://json.schemastore.org/bowerrc",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "$id": "https://json.schemastore.org/bowerrc.json",
+              "additionalProperties": true,
+              "properties": {
+                "analytics": {
+                  "type": "boolean",
+                  "default": true,
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "cwd": {
+                  "type": "string",
+                  "description": "The directory from which bower should run. All relative paths will be calculated according to this setting.",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+                  "url": "https://json.schemastore.org/bowerrc",
+                  "closestTitle": "JSON schema for .bowerrc files"
+                },
+                "directory": {
+                  "type": "string",
+                  "description": "The directory from which bower should run. All relative paths will be calculated according to this setting.",
+                  "default": "bower_components",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "json": {
+                  "type": "string",
+                  "description": "A file path to the Bower configuration file",
+                  "default": "bower.json",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "registry": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "search": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri",
+                              "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "format": "uri",
+                                "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                              },
+                              "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                            }
+                          ],
+                          "description": "An array of URLs pointing to read-only Bower registries. A string means only one. When looking into the registry for an endpoint, Bower will query these registries by the specified order.",
+                          "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                        },
+                        "register": {
+                          "type": "string",
+                          "description": "The URL to use when registering packages.",
+                          "format": "uri",
+                          "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                        },
+                        "publish": {
+                          "type": "string",
+                          "description": "The URL to use when publishing packages.",
+                          "format": "uri",
+                          "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                        }
+                      },
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    }
+                  ],
+                  "description": "The registry config",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "proxy": {
+                  "type": "string",
+                  "description": "The proxy to use for http requests.",
+                  "format": "uri",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "https-proxy": {
+                  "type": "string",
+                  "description": "The proxy to use for https requests.",
+                  "format": "uri",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "user-agent": {
+                  "type": "string",
+                  "description": "Sets the User-Agent for each request made.",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "timeout": {
+                  "type": "number",
+                  "description": "The timeout to be used when making requests in milliseconds.",
+                  "default": 60000,
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "strict-ssl": {
+                  "type": "boolean",
+                  "description": "Whether or not to do SSL key validation when making requests via https.",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "ca": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    },
+                    {
+                      "type": "string",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    }
+                  ],
+                  "description": "The CA certificates to be used, defaults to null. This is similar to the registry key, specifying each CA to use for each registry endpoint.",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "color": {
+                  "type": "boolean",
+                  "description": "Enable or disable use of colors in the CLI output.",
+                  "default": true,
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "storage": {
+                  "type": "object",
+                  "description": "Where to store persistent data, such as cache, needed by bower.",
+                  "properties": {
+                    "packages": {
+                      "type": "string",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    },
+                    "registry": {
+                      "type": "string",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    },
+                    "links": {
+                      "type": "string",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    }
+                  },
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "tmp": {
+                  "type": "string",
+                  "description": "Where to store temporary files and folders",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "interactive": {
+                  "type": "boolean",
+                  "description": "Makes bower interactive, prompting whenever necessary",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "resolvers": {
+                  "type": "array",
+                  "description": "Identifies pluggable resolvers to be used for locating and fetching packages",
+                  "items": {
+                    "type": "string",
+                    "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                  },
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "shallowCloneHosts": {
+                  "type": "array",
+                  "description": "Whitelists hosts which are known to support shallow cloning",
+                  "items": {
+                    "type": "string",
+                    "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                  },
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "scripts": {
+                  "description": "Contains custom hooks used to trigger other automated tools",
+                  "type": "object",
+                  "properties": {
+                    "preinstall": {
+                      "type": "string",
+                      "description": "A script to run before install",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    },
+                    "postinstall": {
+                      "type": "string",
+                      "description": "A script to run after install",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    },
+                    "preuninstall": {
+                      "type": "string",
+                      "description": "A script to run before uninstall",
+                      "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                    }
+                  },
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "ignoredDependencies": {
+                  "type": "array",
+                  "description": "Bower will ignore these dependencies when resolving packages",
+                  "items": {
+                    "type": "string",
+                    "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                  },
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                }
+              },
+              "title": "JSON schema for .bowerrc files",
+              "type": "object",
+              "_baseUri": "https://json.schemastore.org/bowerrc.json",
+              "_schemaDraft": 7,
+              "url": "https://json.schemastore.org/bowerrc",
+              "closestTitle": "JSON schema for .bowerrc files"
+            }
+          ],
+          "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+          "url": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+        }
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "indentation": "  ",
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 5
+        },
+        "end": {
+          "line": 1,
+          "character": 8
+        }
+      },
+      "message": "Incorrect type. Expected \"number\".",
+      "severity": 1,
+      "code": 0,
+      "source": "YAML",
+      "data": {
+        "schemaUri": []
+      }
+    }
+  ]
+}

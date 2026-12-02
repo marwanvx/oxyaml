@@ -1,0 +1,202 @@
+{
+  "name": "Validation Tests > keyword: items > nested items",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "[\n  [\n    [\n      1\n    ],\n    [\n      2\n    ],\n    [\n      3\n    ]\n  ],\n  [\n    [\n      4\n    ],\n    [\n      5\n    ],\n    [\n      6\n    ]\n  ]\n]",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 3,
+          "character": 6
+        },
+        "end": {
+          "line": 3,
+          "character": 7
+        }
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 6,
+          "character": 6
+        },
+        "end": {
+          "line": 6,
+          "character": 7
+        }
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 9,
+          "character": 6
+        },
+        "end": {
+          "line": 9,
+          "character": 7
+        }
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 14,
+          "character": 6
+        },
+        "end": {
+          "line": 14,
+          "character": 7
+        }
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 17,
+          "character": 6
+        },
+        "end": {
+          "line": 17,
+          "character": 7
+        }
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 20,
+          "character": 6
+        },
+        "end": {
+          "line": 20,
+          "character": 7
+        }
+      },
+      "message": "Incorrect type. Expected \"array\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    }
+  ]
+}

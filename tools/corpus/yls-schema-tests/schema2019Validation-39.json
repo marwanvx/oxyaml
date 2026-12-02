@@ -1,0 +1,103 @@
+{
+  "name": "Validation Tests > keyword: unevaluatedProperties > unevaluatedProperties sees properties defined across $ref",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///strict-uneval.schema.json\na: ok\nc: nope",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///base-uneval.schema.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///strict-uneval.schema.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "allOf": [
+          {
+            "$ref": "file:///base-uneval.schema.json"
+          }
+        ],
+        "unevaluatedProperties": false
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 2,
+          "character": 0
+        },
+        "end": {
+          "line": 2,
+          "character": 1
+        }
+      },
+      "message": "Property c is not allowed.",
+      "severity": 1,
+      "code": 513,
+      "source": "yaml-schema: file:///strict-uneval.schema.json",
+      "data": {
+        "schemaUri": [
+          "file:///strict-uneval.schema.json"
+        ]
+      }
+    }
+  ]
+}

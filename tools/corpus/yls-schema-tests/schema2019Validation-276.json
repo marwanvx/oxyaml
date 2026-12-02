@@ -1,0 +1,116 @@
+{
+  "name": "Validation Tests > $recursiveAnchor and $recursiveRef resolution > dynamic $recursiveRef destination (not predictable at schema compile time) > integer node",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "november: 1.1",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$id": "https://example.com/main.json",
+        "$defs": {
+          "inner": {
+            "$id": "inner.json",
+            "$recursiveAnchor": true,
+            "title": "inner",
+            "additionalProperties": {
+              "$recursiveRef": "#"
+            }
+          }
+        },
+        "if": {
+          "propertyNames": {
+            "pattern": "^[a-m]"
+          }
+        },
+        "then": {
+          "title": "any type of node",
+          "$id": "anyLeafNode.json",
+          "$recursiveAnchor": true,
+          "$ref": "main.json#/$defs/inner"
+        },
+        "else": {
+          "title": "integer node",
+          "$id": "integerNode.json",
+          "$recursiveAnchor": true,
+          "type": [
+            "object",
+            "integer"
+          ],
+          "$ref": "main.json#/$defs/inner"
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 10
+        },
+        "end": {
+          "line": 0,
+          "character": 13
+        }
+      },
+      "message": "Incorrect type. Expected one of object, integer.",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: integer node",
+      "data": {
+        "schemaUri": [
+          "https://example.com/integerNode.json"
+        ]
+      }
+    }
+  ]
+}

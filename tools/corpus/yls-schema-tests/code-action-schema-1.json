@@ -1,0 +1,61 @@
+{
+  "name": "Schema Errors Code Action Tests > Convert value code action tests > Should provide convert to boolean action for false",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "analytics: \"false\"",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "analytics": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 11
+        },
+        "end": {
+          "line": 0,
+          "character": 18
+        }
+      },
+      "message": "Incorrect type. Expected \"boolean\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///default_schema_id.yaml",
+      "data": {
+        "schemaUri": [
+          "file:///default_schema_id.yaml"
+        ]
+      }
+    }
+  ]
+}

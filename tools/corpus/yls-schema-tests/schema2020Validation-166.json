@@ -1,0 +1,92 @@
+{
+  "name": "Validation Tests > $dynamicAnchor and $dynamicRef resolution > relative dynamic references > A $dynamicRef that initially resolves to a schema with a matching $dynamicAnchor resolves to the first $dynamicAnchor in the dynamic scope",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "foo: \"pass\"\nbar:\n  baz: \n    foo: pass",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://test.json-schema.org/relative-dynamic-reference/root",
+        "$dynamicAnchor": "meta",
+        "type": "object",
+        "properties": {
+          "foo": {
+            "const": "pass"
+          }
+        },
+        "$ref": "extended",
+        "$defs": {
+          "extended": {
+            "$id": "extended",
+            "$dynamicAnchor": "meta",
+            "type": "object",
+            "properties": {
+              "bar": {
+                "$ref": "bar"
+              }
+            }
+          },
+          "bar": {
+            "$id": "bar",
+            "type": "object",
+            "properties": {
+              "baz": {
+                "$dynamicRef": "extended#meta"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": []
+}

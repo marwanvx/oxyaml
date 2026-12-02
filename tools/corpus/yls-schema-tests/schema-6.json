@@ -1,0 +1,85 @@
+{
+  "name": "JSON Schema > Compound Schema Documents > cross-dialect behavior > ref sibling semantics across dialects > draft-2019-09 root with draft-07 embedded resource > still enforces the referenced target schema (type string)",
+  "alsoNamed": [],
+  "uri": "https://example.com/schema/root",
+  "languageId": "yaml",
+  "text": "code: 123",
+  "schemas": [
+    {
+      "doc": "https://example.com/schema/root",
+      "uri": "https://example.com/schema/root",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$id": "https://example.com/schema/root",
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "/schema/embedded"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "https://example.com/schema/embedded": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "$id": "https://example.com/schema/embedded",
+            "$defs": {
+              "BaseString": {
+                "type": "string"
+              }
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/BaseString",
+                "minLength": 999,
+                "pattern": "^SHOULD_NOT_APPLY$"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 6
+        },
+        "end": {
+          "line": 0,
+          "character": 9
+        }
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: https://example.com/schema/root",
+      "data": {
+        "schemaUri": [
+          "https://example.com/schema/root"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Validation Tests > $id resolution > $id inside an enum is not a real identifier (the implementation must not be confused by an $id buried in the enum)",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "{\n  \"$id\": \"https://localhost:1234/draft2019-09/id/my_identifier.json\",\n  \"type\": \"null\"\n}",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///default_schema_id.yaml",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$defs": {
+          "id_in_enum": {
+            "enum": [
+              {
+                "$id": "https://localhost:1234/draft2019-09/id/my_identifier.json",
+                "type": "null"
+              }
+            ]
+          },
+          "real_id_in_schema": {
+            "$id": "https://localhost:1234/draft2019-09/id/my_identifier.json",
+            "type": "string"
+          },
+          "zzz_id_in_const": {
+            "const": {
+              "$id": "https://localhost:1234/draft2019-09/id/my_identifier.json",
+              "type": "null"
+            }
+          }
+        },
+        "anyOf": [
+          {
+            "$ref": "#/$defs/id_in_enum"
+          },
+          {
+            "$ref": "https://localhost:1234/draft2019-09/id/my_identifier.json"
+          }
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": []
+}

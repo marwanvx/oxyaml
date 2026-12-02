@@ -1,0 +1,116 @@
+{
+  "name": "Validation Tests > Bug fixes > Base URI + $id resolution > embedded resource resolution takes precedence over same-name local sibling schema files",
+  "alsoNamed": [],
+  "uri": "file:///validated-embedded-precedence.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///schemas/primary-with-embedded.json\noption: local\n",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///schemas/primary-with-embedded.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://example.com/schemas/primary-with-embedded.json",
+        "type": "object",
+        "properties": {
+          "option": {
+            "$ref": "secondary.json"
+          }
+        },
+        "required": [
+          "option"
+        ],
+        "$defs": {
+          "https://example.com/schemas/secondary.json": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "https://example.com/schemas/secondary.json",
+            "type": "string",
+            "enum": [
+              "embedded"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///schemas/secondary.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "string",
+        "enum": [
+          "local"
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true,
+    "disableAdditionalProperties": false
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 8
+        },
+        "end": {
+          "line": 1,
+          "character": 13
+        }
+      },
+      "message": "Value is not accepted. Valid values: \"embedded\".",
+      "severity": 1,
+      "code": 1,
+      "source": "yaml-schema: file:///schemas/primary-with-embedded.json",
+      "data": {
+        "schemaUri": [
+          "file:///schemas/primary-with-embedded.json"
+        ],
+        "values": [
+          "embedded"
+        ]
+      }
+    }
+  ]
+}

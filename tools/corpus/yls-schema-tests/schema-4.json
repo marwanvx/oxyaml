@@ -1,0 +1,63 @@
+{
+  "name": "JSON Schema > Compound Schema Documents > cross-dialect behavior > ref sibling semantics across dialects > draft-07 root with draft-2019-09 embedded resource > accepts value that satisfies embedded 2019-09 constraints",
+  "alsoNamed": [],
+  "uri": "https://example.com/schema/root",
+  "languageId": "yaml",
+  "text": "code: \"foobar\"",
+  "schemas": [
+    {
+      "doc": "https://example.com/schema/root",
+      "uri": "https://example.com/schema/root",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$id": "https://example.com/schema/root",
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "/schema/embedded"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "https://example.com/schema/embedded": {
+            "$schema": "https://json-schema.org/draft/2019-09/schema",
+            "$id": "https://example.com/schema/embedded",
+            "$defs": {
+              "BaseString": {
+                "type": "string"
+              }
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/BaseString",
+                "minLength": 5,
+                "pattern": "^foo"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": []
+}

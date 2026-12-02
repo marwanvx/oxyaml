@@ -1,0 +1,106 @@
+{
+  "name": "Validation Tests > Bug fixes > Base URI + $id resolution > root $id ending in the loaded schema filename should not break embedded resource refs",
+  "alsoNamed": [],
+  "uri": "file:///validated.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///test_schema.json\noption:\n  suboption: 1\n",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///test_schema.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://example.com/test_schema.json",
+        "type": "object",
+        "properties": {
+          "option": {
+            "$ref": "subschema/schema.json"
+          }
+        },
+        "$defs": {
+          "https://example.com/subschema/schema.json": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "https://example.com/subschema/schema.json",
+            "type": "object",
+            "properties": {
+              "suboption": {
+                "$ref": "#/$defs/sub_options"
+              }
+            },
+            "$defs": {
+              "sub_options": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true,
+    "disableAdditionalProperties": false
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 2,
+          "character": 13
+        },
+        "end": {
+          "line": 2,
+          "character": 14
+        }
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///test_schema.json",
+      "data": {
+        "schemaUri": [
+          "file:///test_schema.json"
+        ]
+      }
+    }
+  ]
+}

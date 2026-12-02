@@ -1,0 +1,100 @@
+{
+  "name": "Validation Tests > Bug fixes > Base URI + $id resolution > root $id can switch base scheme/host for resolution",
+  "alsoNamed": [],
+  "uri": "file:///baseuri-ok.schema.json",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///baseuri-ok.schema.json\npkg: 123\n",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "https://www.schemastore.org/package.json",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object"
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///baseuri-ok.schema.json",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$id": "https://www.schemastore.org/",
+        "type": "object",
+        "properties": {
+          "pkg": {
+            "$ref": "package.json"
+          }
+        },
+        "required": [
+          "pkg"
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true,
+    "disableAdditionalProperties": false
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 5
+        },
+        "end": {
+          "line": 1,
+          "character": 8
+        }
+      },
+      "message": "Incorrect type. Expected \"object\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///baseuri-ok.schema.json",
+      "data": {
+        "schemaUri": [
+          "file:///baseuri-ok.schema.json"
+        ]
+      }
+    }
+  ]
+}

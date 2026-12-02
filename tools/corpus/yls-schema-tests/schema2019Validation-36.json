@@ -1,0 +1,105 @@
+{
+  "name": "Validation Tests > $anchor resolution > resolves external $ref to $anchor in another schema",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///server.schema.json\nport: 70000",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///types.schema.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$defs": {
+          "Port": {
+            "$anchor": "port",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          }
+        }
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///server.schema.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "type": "object",
+        "properties": {
+          "port": {
+            "$ref": "file:///types.schema.json#port"
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 6
+        },
+        "end": {
+          "line": 1,
+          "character": 11
+        }
+      },
+      "message": "Value is above the maximum of 65535.",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///server.schema.json",
+      "data": {
+        "schemaUri": [
+          "file:///server.schema.json"
+        ]
+      }
+    }
+  ]
+}

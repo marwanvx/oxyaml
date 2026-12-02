@@ -1,0 +1,106 @@
+{
+  "name": "JSON Schema > Compound Schema Documents > cross-dialect behavior > ref sibling semantics across dialects > draft-07 root with draft-2019-09 embedded resource > applies $ref sibling constraints inside embedded 2019-09 resource",
+  "alsoNamed": [],
+  "uri": "https://example.com/schema/root",
+  "languageId": "yaml",
+  "text": "code: \"bar\"",
+  "schemas": [
+    {
+      "doc": "https://example.com/schema/root",
+      "uri": "https://example.com/schema/root",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$id": "https://example.com/schema/root",
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "/schema/embedded"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "$defs": {
+          "https://example.com/schema/embedded": {
+            "$schema": "https://json-schema.org/draft/2019-09/schema",
+            "$id": "https://example.com/schema/embedded",
+            "$defs": {
+              "BaseString": {
+                "type": "string"
+              }
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/BaseString",
+                "minLength": 5,
+                "pattern": "^foo"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 6
+        },
+        "end": {
+          "line": 0,
+          "character": 11
+        }
+      },
+      "message": "String is shorter than the minimum length of 5.",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: https://example.com/schema/root",
+      "data": {
+        "schemaUri": [
+          "https://example.com/schema/root"
+        ]
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 6
+        },
+        "end": {
+          "line": 0,
+          "character": 11
+        }
+      },
+      "message": "String does not match the pattern of \"^foo\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: https://example.com/schema/root",
+      "data": {
+        "schemaUri": [
+          "https://example.com/schema/root"
+        ]
+      }
+    }
+  ]
+}

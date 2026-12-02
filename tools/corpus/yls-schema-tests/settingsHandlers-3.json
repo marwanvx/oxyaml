@@ -1,0 +1,76 @@
+{
+  "name": "Settings Handlers Tests > Test disableSchemaDetection validation behavior > disableSchemaDetection should not suppress modeline validation",
+  "alsoNamed": [],
+  "uri": "file://~/Desktop/vscode-k8s/test.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///schemas/schema-detection-disable-modeline.json\nfoo: bar",
+  "schemas": [
+    {
+      "doc": "disableSchemaDetection-modeline",
+      "uri": "file:///schemas/schema-detection-disable-modeline.json",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": true,
+    "hoverAnchor": true,
+    "completion": true,
+    "schemas": [
+      {
+        "uri": "vscode://schemas/empty",
+        "fileMatch": [
+          "test.yaml"
+        ],
+        "schema": true,
+        "priority": 4
+      }
+    ],
+    "customTags": [],
+    "format": true,
+    "parentSkeletonSelectedFirst": false,
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "yamlVersion": "1.2",
+    "keyOrdering": false,
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 0
+        },
+        "end": {
+          "line": 1,
+          "character": 3
+        }
+      },
+      "message": "Property foo is not allowed.",
+      "severity": 2,
+      "code": 513,
+      "source": "yaml-schema: file:///schemas/schema-detection-disable-modeline.json",
+      "data": {
+        "schemaUri": [
+          "file:///schemas/schema-detection-disable-modeline.json"
+        ],
+        "properties": [
+          "allowed"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "name": "Validation Tests > Bug fixes > Resolving $refs: should validate a relative local self-reference through non-standard schema container after an absolute root reference",
+  "alsoNamed": [],
+  "uri": "default_schema_id.yaml",
+  "languageId": "yaml",
+  "text": "name: hello\nchild:\n  value: e",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///schemas/schema3.json",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$id": "https://example.com/test-schema",
+        "$ref": "https://example.com/test-schema#/customSchemas/Root",
+        "customSchemas": {
+          "Root": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "child": {
+                "$ref": "./schema3.json#/customSchemas/Child"
+              }
+            }
+          },
+          "Child": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true,
+    "disableAdditionalProperties": false
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 2,
+          "character": 9
+        },
+        "end": {
+          "line": 2,
+          "character": 10
+        }
+      },
+      "message": "Incorrect type. Expected \"integer\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///schemas/schema3.json",
+      "data": {
+        "schemaUri": [
+          "file:///schemas/schema3.json"
+        ]
+      }
+    }
+  ]
+}

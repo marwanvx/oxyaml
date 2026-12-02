@@ -1,0 +1,48 @@
+{
+  "name": "JSON Schema > Test schema validation disabling via modeline > should not validate when schema is disabled via modeline with $schema=none",
+  "alsoNamed": [],
+  "uri": "file://~/Desktop/vscode-k8s/test.yaml",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=none\nage: not-a-number",
+  "schemas": [],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "http://test-schema.org/person",
+        "fileMatch": [
+          "*.yml"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "age": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": []
+}

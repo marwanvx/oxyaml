@@ -1,0 +1,341 @@
+{
+  "name": "Multiple Documents Validation Tests > Multiple Documents Validation > Should find errors in both documents",
+  "alsoNamed": [],
+  "uri": "file://~/Desktop/vscode-k8s/test.yaml",
+  "languageId": "yaml",
+  "text": "name1: jack\nage: asd\n---\ncwd: False",
+  "schemas": [],
+  "settings": {
+    "validate": true,
+    "hover": true,
+    "completion": false,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "fileMatch": [
+          "*.yml",
+          "*.yaml"
+        ],
+        "uri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+        "schema": {
+          "schemaSequence": [
+            {
+              "$schema": "http://json-schema.org/draft-04/schema#",
+              "description": "Person object",
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of this person",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                },
+                "age": {
+                  "type": "number",
+                  "description": "The age of this person",
+                  "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+                }
+              },
+              "required": [
+                "name",
+                "age"
+              ],
+              "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+              "_schemaDraft": 4
+            },
+            {
+              "_sourceUri": "https://json.schemastore.org/bowerrc",
+              "_$ref": "https://json.schemastore.org/bowerrc",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "$id": "https://json.schemastore.org/bowerrc.json",
+              "additionalProperties": true,
+              "properties": {
+                "analytics": {
+                  "type": "boolean",
+                  "default": true,
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "cwd": {
+                  "type": "string",
+                  "description": "The directory from which bower should run. All relative paths will be calculated according to this setting.",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc",
+                  "url": "https://json.schemastore.org/bowerrc",
+                  "closestTitle": "JSON schema for .bowerrc files"
+                },
+                "directory": {
+                  "type": "string",
+                  "description": "The directory from which bower should run. All relative paths will be calculated according to this setting.",
+                  "default": "bower_components",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "json": {
+                  "type": "string",
+                  "description": "A file path to the Bower configuration file",
+                  "default": "bower.json",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "registry": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "search": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uri",
+                              "_sourceUri": "https://json.schemastore.org/bowerrc"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "format": "uri",
+                                "_sourceUri": "https://json.schemastore.org/bowerrc"
+                              },
+                              "_sourceUri": "https://json.schemastore.org/bowerrc"
+                            }
+                          ],
+                          "description": "An array of URLs pointing to read-only Bower registries. A string means only one. When looking into the registry for an endpoint, Bower will query these registries by the specified order.",
+                          "_sourceUri": "https://json.schemastore.org/bowerrc"
+                        },
+                        "register": {
+                          "type": "string",
+                          "description": "The URL to use when registering packages.",
+                          "format": "uri",
+                          "_sourceUri": "https://json.schemastore.org/bowerrc"
+                        },
+                        "publish": {
+                          "type": "string",
+                          "description": "The URL to use when publishing packages.",
+                          "format": "uri",
+                          "_sourceUri": "https://json.schemastore.org/bowerrc"
+                        }
+                      },
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    }
+                  ],
+                  "description": "The registry config",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "proxy": {
+                  "type": "string",
+                  "description": "The proxy to use for http requests.",
+                  "format": "uri",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "https-proxy": {
+                  "type": "string",
+                  "description": "The proxy to use for https requests.",
+                  "format": "uri",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "user-agent": {
+                  "type": "string",
+                  "description": "Sets the User-Agent for each request made.",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "timeout": {
+                  "type": "number",
+                  "description": "The timeout to be used when making requests in milliseconds.",
+                  "default": 60000,
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "strict-ssl": {
+                  "type": "boolean",
+                  "description": "Whether or not to do SSL key validation when making requests via https.",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "ca": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    },
+                    {
+                      "type": "string",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    }
+                  ],
+                  "description": "The CA certificates to be used, defaults to null. This is similar to the registry key, specifying each CA to use for each registry endpoint.",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "color": {
+                  "type": "boolean",
+                  "description": "Enable or disable use of colors in the CLI output.",
+                  "default": true,
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "storage": {
+                  "type": "object",
+                  "description": "Where to store persistent data, such as cache, needed by bower.",
+                  "properties": {
+                    "packages": {
+                      "type": "string",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    },
+                    "registry": {
+                      "type": "string",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    },
+                    "links": {
+                      "type": "string",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    }
+                  },
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "tmp": {
+                  "type": "string",
+                  "description": "Where to store temporary files and folders",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "interactive": {
+                  "type": "boolean",
+                  "description": "Makes bower interactive, prompting whenever necessary",
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "resolvers": {
+                  "type": "array",
+                  "description": "Identifies pluggable resolvers to be used for locating and fetching packages",
+                  "items": {
+                    "type": "string",
+                    "_sourceUri": "https://json.schemastore.org/bowerrc"
+                  },
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "shallowCloneHosts": {
+                  "type": "array",
+                  "description": "Whitelists hosts which are known to support shallow cloning",
+                  "items": {
+                    "type": "string",
+                    "_sourceUri": "https://json.schemastore.org/bowerrc"
+                  },
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "scripts": {
+                  "description": "Contains custom hooks used to trigger other automated tools",
+                  "type": "object",
+                  "properties": {
+                    "preinstall": {
+                      "type": "string",
+                      "description": "A script to run before install",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    },
+                    "postinstall": {
+                      "type": "string",
+                      "description": "A script to run after install",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    },
+                    "preuninstall": {
+                      "type": "string",
+                      "description": "A script to run before uninstall",
+                      "_sourceUri": "https://json.schemastore.org/bowerrc"
+                    }
+                  },
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                },
+                "ignoredDependencies": {
+                  "type": "array",
+                  "description": "Bower will ignore these dependencies when resolving packages",
+                  "items": {
+                    "type": "string",
+                    "_sourceUri": "https://json.schemastore.org/bowerrc"
+                  },
+                  "_sourceUri": "https://json.schemastore.org/bowerrc"
+                }
+              },
+              "title": "JSON schema for .bowerrc files",
+              "type": "object",
+              "_baseUri": "https://json.schemastore.org/bowerrc",
+              "_schemaDraft": 7,
+              "url": "https://json.schemastore.org/bowerrc",
+              "closestTitle": "JSON schema for .bowerrc files"
+            }
+          ],
+          "_sourceUri": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json",
+          "url": "file://$YLS_SRC/test/fixtures/customMultipleSchemaSequences.json"
+        }
+      }
+    ],
+    "customTags": [
+      "!Test",
+      "!Ref sequence"
+    ],
+    "indentation": "  ",
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 0
+        },
+        "end": {
+          "line": 0,
+          "character": 1
+        }
+      },
+      "message": "Missing property \"name\".",
+      "severity": 1,
+      "code": 0,
+      "source": "YAML",
+      "data": {
+        "schemaUri": []
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 5
+        },
+        "end": {
+          "line": 1,
+          "character": 8
+        }
+      },
+      "message": "Incorrect type. Expected \"number\".",
+      "severity": 1,
+      "code": 0,
+      "source": "YAML",
+      "data": {
+        "schemaUri": []
+      }
+    },
+    {
+      "range": {
+        "start": {
+          "line": 3,
+          "character": 5
+        },
+        "end": {
+          "line": 3,
+          "character": 10
+        }
+      },
+      "message": "Incorrect type. Expected \"string\".",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: JSON schema for .bowerrc files",
+      "data": {
+        "schemaUri": [
+          "https://json.schemastore.org/bowerrc"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Kubernetes Integration Tests > Yaml Validation with kubernetes > Test that validation does not throw errors > Type tests > Type String does not error on valid node",
+  "alsoNamed": [],
+  "uri": "file://~/Desktop/vscode-k8s/test.yaml",
+  "languageId": "yaml",
+  "text": "apiVersion: v1",
+  "schemas": [],
+  "settings": {
+    "validate": true,
+    "hover": true,
+    "completion": true,
+    "format": false,
+    "isKubernetes": true,
+    "schemas": [
+      {
+        "fileMatch": [
+          "*.yml",
+          "*.yaml"
+        ],
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.32.1-standalone-strict/all.json"
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true
+  },
+  "specificValidatorPaths": [
+    "*.yml",
+    "*.yaml"
+  ],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": []
+}

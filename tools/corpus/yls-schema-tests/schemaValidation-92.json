@@ -1,0 +1,102 @@
+{
+  "name": "Validation Tests > Bug fixes > Base URI + $id resolution > subschema $id updates base URI for relative $ref inside that subschema",
+  "alsoNamed": [],
+  "uri": "file:///nested-base.schema.json",
+  "languageId": "yaml",
+  "text": "# yaml-language-server: $schema=file:///nested-base.schema.json\nx: A\n",
+  "schemas": [
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "http://example.com/other/sub.json",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    {
+      "doc": "default_schema_id.yaml",
+      "uri": "file:///nested-base.schema.json",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$id": "http://example.com/root.json",
+        "type": "object",
+        "properties": {
+          "x": {
+            "$id": "http://example.com/other/",
+            "$ref": "sub.json"
+          }
+        },
+        "required": [
+          "x"
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "validate": true,
+    "hover": false,
+    "completion": true,
+    "format": false,
+    "isKubernetes": false,
+    "schemas": [
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://json.schemastore.org/drone",
+        "fileMatch": [
+          ".drone.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/composer/composer/master/res/composer-schema.json",
+        "fileMatch": [
+          "test.yml"
+        ]
+      }
+    ],
+    "customTags": [],
+    "yamlVersion": "1.2",
+    "flowMapping": "allow",
+    "flowSequence": "allow",
+    "hoverSchemaSource": true,
+    "disableAdditionalProperties": false
+  },
+  "specificValidatorPaths": [],
+  "disableAdditionalProperties": false,
+  "validationEnabled": true,
+  "files": {},
+  "expected": [
+    {
+      "range": {
+        "start": {
+          "line": 1,
+          "character": 3
+        },
+        "end": {
+          "line": 1,
+          "character": 4
+        }
+      },
+      "message": "String is shorter than the minimum length of 2.",
+      "severity": 1,
+      "code": 0,
+      "source": "yaml-schema: file:///nested-base.schema.json",
+      "data": {
+        "schemaUri": [
+          "file:///nested-base.schema.json"
+        ]
+      }
+    }
+  ]
+}
