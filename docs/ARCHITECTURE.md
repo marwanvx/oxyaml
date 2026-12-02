@@ -13,9 +13,9 @@ oxyaml (bin)                 language server (default, --stdio) and the `oxyaml 
 
 oxyaml_settings              lowest crate: Settings (yaml.*, http.*, [yaml]/editor) and .oxyaml.toml parsing;
                              used by oxyaml_resolver, oxyaml_ide, oxyaml_server and the oxyaml binary
-xtask                        repo automation: `cargo xtask ci`; later corpus, parity-baseline
-crates/oxyaml_benchmark      gungraun instruction-count benchmarks (added in M1)
-fuzz/                        cargo-fuzz targets, outside the workspace (added in M1)
+xtask                        repo automation: ci, lint, done, corpus, parity-baseline
+crates/oxyaml_benchmark      gungraun instruction-count benchmarks
+fuzz/                        cargo-fuzz targets, outside the workspace
 ```
 This graph is the target. A crate declares a dependency on another only once its code uses it.
 `oxyaml_syntax` and `oxyaml_schema` never do I/O.
@@ -57,7 +57,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | schema identity | `SchemaId` (normalized URL) | oxyaml_schema |
 | compiled schema | `Schema` (+ `SchemaRef`) | oxyaml_schema |
 | loading a schema by id | trait `SchemaLoader` | defined in oxyaml_schema, implemented in oxyaml_resolver |
-| schemas applicable to a node | `SchemaMatch` | oxyaml_schema |
+| schemas applicable to a node (M3) | `SchemaMatch` | oxyaml_schema |
 | validation problem | `Problem` {range, code, severity, message, source schema} | oxyaml_schema |
 | association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd/client} | oxyaml_resolver |
 | settings | `Settings` mirroring `yaml.*`, `http.*`, `[yaml]`/`editor` 1:1; also read from `.oxyaml.toml` | oxyaml_settings |

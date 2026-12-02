@@ -71,7 +71,7 @@ jobs:
           key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
       - run: cargo xtask corpus
       - run: node tools/parity/run.mjs --set full --category schema-diagnostics --replay --check -- target/debug/oxyaml --stdio
-      # Corpus-wide Rust tests kept out of cargo xtask ci (AGENTS.md "Token discipline").
+      # Corpus-wide Rust tests kept out of cargo xtask ci (AGENTS.md "Agents and cost").
       - run: npm ci --prefix tools/oracle
       - run: cargo test -p oxyaml_schema -- --ignored
   # Instruction-count regression guard (docs/PLAN.md "Performance budgets"): benchmarks the base
