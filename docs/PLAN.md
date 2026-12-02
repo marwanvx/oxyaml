@@ -62,8 +62,8 @@ Calendar with agents: M0 2–3 days, M1 3–4 days, M2 5–7 days, M3 4–6 days
 ## Launch (M5)
 Benchmark table at the top of the README (command per number), Show HN, r/rust, r/kubernetes,
 r/neovim, r/HelixEditor, the Zed discussion asking for a native YAML server (#54790), X, and the
-Chinese channels (V2EX, HelloGitHub, Ruan Yifeng weekly). The repo stays private until M5; making
-it public is the owner's call at launch.
+Chinese channels (V2EX, HelloGitHub, Ruan Yifeng weekly). The repo is public since 2026-12-02 (owner's
+call, so `main` could get branch protection); the launch posts stay the owner's call at M5.
 
 ## Risks
 - **Biome adds schema-aware YAML** → our edge is full yls drop-in parity and Kubernetes/CRD depth; move fast on M2.
