@@ -31,6 +31,8 @@ category meets its gate in [docs/PLAN.md](docs/PLAN.md) and no other category re
 - No panics on user input: every parser and validator path survives arbitrary bytes (fuzz targets
   from M1). A panic that still happens is caught per request (see docs/ARCHITECTURE.md).
 - Errors: `thiserror` in libraries, `anyhow` only in the binary.
+- Comments: only the why the code cannot show, one line where possible. A port names its yls/eemeli source once in the
+  item's doc comment. No restating the code, no history, no notes for the reviewer (those go in the report).
 - Snapshot tests with `insta`; no trivial tests that restate a struct.
 - Domain concepts and dependencies have one home: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
   Add a concept there before using it in two places. A new dependency must be maintained (recent
