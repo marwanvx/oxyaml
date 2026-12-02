@@ -12,6 +12,7 @@ publish = false
 workspace = true
 
 [dependencies]
+fancy-regex.workspace = true
 indexmap.workspace = true
 oxyaml_syntax.workspace = true
 serde_json.workspace = true

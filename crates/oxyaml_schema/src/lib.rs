@@ -13,6 +13,7 @@ mod id;
 mod resolve;
 mod schema;
 mod text;
+mod validate;
 
 use std::sync::Arc;
 
@@ -21,6 +22,10 @@ pub use fingerprint::{Fingerprint, fingerprint};
 pub use id::SchemaId;
 pub use resolve::{MAX_EXTERNAL_DEPTH, ResolveError, resolve_schema};
 pub use schema::{Schema, Section};
+pub use validate::{
+    ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, MAX_DEPTH,
+    MAX_STEPS, Problem, ProblemData, SchemaDraft, Severity, ValidationOptions, Validator, validate,
+};
 
 /// yls `ErrorCode.SchemaResolveError`; load errors add the loader's code to it.
 pub const SCHEMA_RESOLVE_ERROR: u32 = 0x1_0000;

@@ -19,7 +19,8 @@ pub use compose::MAX_DEPTH;
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
 pub use js::{
-    JsString, JsValue, decode_uri_component, is_js_space, number_to_string, trim as js_trim,
+    JsString, JsValue, decode_uri_component, is_js_space, json_stringify, number_to_string,
+    trim as js_trim,
 };
 pub use line_index::{ColumnUnit, LineCol, LineIndex};
 pub use nodes::{

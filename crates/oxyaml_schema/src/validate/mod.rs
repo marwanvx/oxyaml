@@ -1,0 +1,504 @@
+//! The schema validator: a port of yls's `parser/schemaValidation/` (`baseValidator.js`, `draft04Validator.js`,
+//! `draft07Validator.js`, `validatorFactory.js`) over the [`Ast`](oxyaml_syntax::Ast).
+//!
+//! yls's `BaseValidator` has one subclass per draft that overrides a few methods. Here those methods are the
+//! [`DraftHooks`] trait (`drafts.rs`), whose default bodies are the base implementations, so a draft overrides only
+//! what its yls class overrides. yls mutates the schema objects it validates (`url`, `closestTitle`), and the problem
+//! sources depend on it; that state is kept per [`Validator`] in slots next to the shared, immutable [`Schema`].
+
+// The ports keep yls's function shapes; counts become JS numbers (`usize` as `f64`).
+#![allow(
+    clippy::too_many_lines,
+    clippy::cast_precision_loss,
+    clippy::format_push_string
+)]
+
+mod drafts;
+mod format;
+mod generic;
+mod keywords;
+mod object;
+mod problem;
+mod regex;
+mod result;
+mod uri;
+mod value;
+
+use std::sync::Arc;
+
+use oxyaml_syntax::{Ast, AstId, AstKind, AstNode, TextRange, TextSize};
+
+pub use drafts::SchemaDraft;
+pub use problem::{
+    ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, Problem,
+    ProblemData, Severity,
+};
+
+pub(crate) use drafts::DraftHooks;
+pub(crate) use object::Seen;
+pub(crate) use result::ValidationResult as Res;
+
+use regex::RegexCache;
+
+use crate::{Schema, SchemaRef, Section, Val};
+
+/// Nesting of `validateNode` calls beyond which validation stops (yls has no limit and overflows the stack).
+pub const MAX_DEPTH: usize = 256;
+/// `validateNode` calls per validator beyond which validation stops (bounds exponential `anyOf` nesting).
+pub const MAX_STEPS: u64 = 20_000_000;
+
+/// yls `options` of `validateDocument` (`isKubernetes`, `disableAdditionalProperties`).
+#[derive(Clone, Copy, Default, Debug)]
+pub struct ValidationOptions {
+    pub is_kubernetes: bool,
+    pub disable_additional_properties: bool,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Content {
+    Ref(SchemaRef),
+    /// `asSchema(true)`: `{}`.
+    Always,
+    /// `asSchema(false)`: `{ not: {} }`.
+    Never,
+    /// `asSchema("array")`: `{ type: "array" }` (index into [`TYPE_NAMES`]).
+    Type(u8),
+}
+
+const TYPE_NAMES: [&str; 7] = [
+    "array", "boolean", "integer", "null", "number", "object", "string",
+];
+
+fn type_val(i: u8) -> &'static Val {
+    static VALS: std::sync::OnceLock<Vec<Val>> = std::sync::OnceLock::new();
+    let vals = VALS.get_or_init(|| TYPE_NAMES.iter().map(|n| Val::Str(Arc::from(*n))).collect());
+    &vals[usize::from(i).min(TYPE_NAMES.len() - 1)]
+}
+
+/// A schema object as yls sees it: its keywords (shared) and its own mutable `url`/`closestTitle` (`slot`).
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Sch {
+    pub content: Content,
+    slot: u32,
+}
+
+#[derive(Clone, Default, Debug)]
+struct Slot {
+    url: Option<Arc<str>>,
+    closest_title: Option<Arc<str>>,
+}
+
+/// Where a validation step is: the node, the schema and its `originalSchema`.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Site {
+    pub node: AstId,
+    pub schema: Sch,
+    pub original: Sch,
+}
+
+static TRUE: Val = Val::Bool(true);
+const TEMP: u32 = 1 << 31;
+
+/// Read access to the keywords of one schema object.
+#[derive(Clone, Copy)]
+pub(crate) struct Kw<'s> {
+    schema: &'s Schema,
+    content: Content,
+}
+
+impl<'s> Kw<'s> {
+    pub fn get(&self, key: &str) -> Option<&'s Val> {
+        match self.content {
+            Content::Ref(r) => self.schema.node(r).get(key),
+            Content::Never if key == "not" => Some(&TRUE),
+            Content::Type(i) if key == "type" => Some(type_val(i)),
+            _ => None,
+        }
+    }
+
+    /// The keyword when it is truthy in JS.
+    pub fn truthy(&self, key: &str) -> Option<&'s Val> {
+        self.get(key).filter(|v| v.truthy())
+    }
+
+    /// `isNumber(schema[key])`.
+    pub fn num(&self, key: &str) -> Option<f64> {
+        match self.get(key) {
+            Some(Val::Num(n)) => n.as_f64(),
+            _ => None,
+        }
+    }
+
+    pub fn string(&self, key: &str) -> Option<&'s str> {
+        self.get(key).and_then(Val::as_str)
+    }
+
+    /// `schema[key] || fallback`: a truthy keyword as its JS string.
+    pub fn text(&self, key: &str) -> Option<String> {
+        self.truthy(key).map(|v| self.schema.arena().js_string(v))
+    }
+}
+
+/// Validates the documents of one file against one schema; keeps yls's per-schema state between documents.
+pub struct Validator<'s> {
+    schema: &'s Schema,
+    options: ValidationOptions,
+    hooks: &'static dyn DraftHooks,
+    slot_of: Vec<u32>,
+    slots: Vec<Slot>,
+    /// Copies and boolean-schema temporaries: released by [`Ctx::slot_release`].
+    temps: Vec<Slot>,
+    root_url: Option<Arc<str>>,
+    uri: Option<Arc<str>>,
+    regexes: RegexCache,
+    steps: u64,
+    limit_hit: bool,
+}
+
+/// What the traversal works on; the hooks of a draft get it.
+pub(crate) struct Ctx<'s, 'a> {
+    pub schema: &'s Schema,
+    pub ast: &'a Ast,
+    st: &'a mut Validator<'s>,
+    hooks: &'static dyn DraftHooks,
+    depth: usize,
+}
+
+impl<'s> Validator<'s> {
+    /// `getValidator(schema._schemaDraft)` and the options of `JSONDocument.validate`.
+    #[must_use]
+    pub fn new(schema: &'s Schema, options: ValidationOptions) -> Self {
+        let draft = match schema.root_section() {
+            Some(Section::Schema(r)) => schema.node(r).schema_draft(),
+            _ => None,
+        };
+        Validator {
+            schema,
+            options,
+            hooks: drafts::hooks_for(draft),
+            slot_of: vec![u32::MAX; schema.arena().obj_count()],
+            slots: Vec::new(),
+            temps: Vec::new(),
+            root_url: None,
+            uri: None,
+            regexes: RegexCache::default(),
+            steps: 0,
+            limit_hit: false,
+        }
+    }
+
+    /// The URL the schema was associated by: yls `finalizeResolvedSchema` sets it as `schema.url` of the root, and it
+    /// becomes the `source` and `schemaUri` of problems of schemas without a `title`.
+    #[must_use]
+    pub fn with_root_url(mut self, url: &str) -> Self {
+        self.root_url = Some(Arc::from(url));
+        self
+    }
+
+    /// The document URI (`options.uri`), which `filePatternAssociation` is matched against.
+    #[must_use]
+    pub fn with_uri(mut self, uri: &str) -> Self {
+        self.uri = Some(Arc::from(uri));
+        self
+    }
+
+    /// yls `validateDocument(root, ...)`: the problems of one document, in yls's order.
+    pub fn validate(&mut self, ast: &Ast) -> Vec<Problem> {
+        let (Some(root), Some(Section::Schema(r))) = (ast.root(), self.schema.root_section())
+        else {
+            return Vec::new();
+        };
+        let hooks = self.hooks;
+        let mut cx = Ctx {
+            schema: self.schema,
+            ast,
+            st: self,
+            hooks,
+            depth: 0,
+        };
+        let sch = cx.sch_of(r);
+        if let Some(url) = cx.st.root_url.clone() {
+            cx.set_url(sch, Some(url));
+        }
+        let mut res = Res::new(cx.st.options.is_kubernetes);
+        cx.validate_node(root, sch, sch, &mut res);
+        self.temps.clear();
+        res.problems
+    }
+
+    /// True when a limit ([`MAX_DEPTH`], [`MAX_STEPS`]) cut a validation short.
+    #[must_use]
+    pub fn limit_hit(&self) -> bool {
+        self.limit_hit
+    }
+
+    /// Matches `text` against a JS `pattern` as a validator would (false for an invalid pattern).
+    pub fn pattern_matches(&mut self, pattern: &str, text: &str) -> bool {
+        self.regexes.get(pattern).is_some_and(|r| r.is_match(text))
+    }
+}
+
+/// Validates one document with default state; see [`Validator`] to share state between documents.
+#[must_use]
+pub fn validate(schema: &Schema, ast: &Ast, options: ValidationOptions) -> Vec<Problem> {
+    Validator::new(schema, options).validate(ast)
+}
+
+impl<'s, 'a> Ctx<'s, 'a> {
+    pub fn n(&self, id: AstId) -> &'a AstNode {
+        self.ast.node(id)
+    }
+
+    pub fn options(&self) -> ValidationOptions {
+        self.st.options
+    }
+
+    pub fn kw(&self, s: Sch) -> Kw<'s> {
+        Kw {
+            schema: self.schema,
+            content: s.content,
+        }
+    }
+
+    pub fn js_string(&self, v: &Val) -> String {
+        self.schema.arena().js_string(v)
+    }
+
+    fn new_slot(&mut self, slot: Slot) -> u32 {
+        let id = u32::try_from(self.st.slots.len()).unwrap_or(u32::MAX >> 1);
+        self.st.slots.push(slot);
+        id
+    }
+
+    fn new_temp(&mut self, slot: Slot) -> u32 {
+        let id = u32::try_from(self.st.temps.len()).unwrap_or(u32::MAX >> 1);
+        self.st.temps.push(slot);
+        id | TEMP
+    }
+
+    fn slot(&self, s: Sch) -> &Slot {
+        if s.slot & TEMP == 0 {
+            &self.st.slots[s.slot as usize]
+        } else {
+            &self.st.temps[(s.slot & !TEMP) as usize]
+        }
+    }
+
+    fn slot_mut(&mut self, s: Sch) -> &mut Slot {
+        if s.slot & TEMP == 0 {
+            &mut self.st.slots[s.slot as usize]
+        } else {
+            &mut self.st.temps[(s.slot & !TEMP) as usize]
+        }
+    }
+
+    /// The schema object of an arena node, with its persistent state.
+    pub fn sch_of(&mut self, r: SchemaRef) -> Sch {
+        let at = self.st.slot_of[r.index()];
+        let slot = if at == u32::MAX {
+            let url = self.schema.node(r).get_str("url").map(Arc::from);
+            let id = self.new_slot(Slot {
+                url,
+                closest_title: None,
+            });
+            self.st.slot_of[r.index()] = id;
+            id
+        } else {
+            at
+        };
+        Sch {
+            content: Content::Ref(r),
+            slot,
+        }
+    }
+
+    fn temp(&mut self, content: Content) -> Sch {
+        let slot = self.new_temp(Slot::default());
+        Sch { content, slot }
+    }
+
+    /// `asSchema(v)`: `None` for what yls leaves `null` (a `null` value). A string that is a type name becomes
+    /// `{ type: name }` as in yls; any other string or number becomes an empty schema here (yls: `{ type: value }`).
+    pub fn as_schema(&mut self, v: &Val) -> Option<Sch> {
+        match v {
+            Val::Obj(r) => Some(self.sch_of(*r)),
+            Val::Bool(false) => Some(self.temp(Content::Never)),
+            Val::Null => None,
+            Val::Str(s) => match TYPE_NAMES.iter().position(|n| *n == &**s) {
+                Some(i) => Some(self.temp(Content::Type(u8::try_from(i).unwrap_or(0)))),
+                None => Some(self.temp(Content::Always)),
+            },
+            _ => Some(self.temp(Content::Always)),
+        }
+    }
+
+    /// What `validateNode` accepts as a schema argument without `asSchema`: objects (and arrays) only.
+    pub fn raw_schema(&mut self, v: &Val) -> Option<Sch> {
+        match v {
+            Val::Obj(r) => Some(self.sch_of(*r)),
+            Val::Arr(_) => Some(self.temp(Content::Always)),
+            _ => None,
+        }
+    }
+
+    /// `{ ...asSchema(v) }`: a shallow copy with its own `url`/`closestTitle`.
+    pub fn copy_schema(&mut self, v: &Val) -> Sch {
+        let source = self.as_schema(v);
+        let (content, state) = match source {
+            Some(s) => (s.content, self.slot(s).clone()),
+            None => (Content::Always, Slot::default()),
+        };
+        let slot = self.new_temp(state);
+        Sch { content, slot }
+    }
+
+    /// Releases the slots made after `mark` (copies and temporaries that cannot be reached any more).
+    pub fn slot_mark(&self) -> usize {
+        self.st.temps.len()
+    }
+
+    pub fn slot_release(&mut self, mark: usize) {
+        self.st.temps.truncate(mark);
+    }
+
+    pub fn url_of(&self, s: Sch) -> Option<Arc<str>> {
+        self.slot(s).url.clone()
+    }
+
+    pub fn set_url(&mut self, s: Sch, url: Option<Arc<str>>) {
+        self.slot_mut(s).url = url;
+    }
+
+    pub fn closest_title(&self, s: Sch) -> Option<Arc<str>> {
+        self.slot(s).closest_title.clone()
+    }
+
+    /// yls `getSchemaSource(schema, originalSchema)`.
+    fn schema_source(&self, schema: Sch, original: Sch) -> String {
+        let label: Option<String> = if let Some(t) = self.kw(schema).text("title") {
+            Some(t)
+        } else if let Some(t) = self.closest_title(schema) {
+            Some(t.to_string())
+        } else if let Some(t) = self.closest_title(original) {
+            Some(t.to_string())
+        } else {
+            self.url_of(schema)
+                .or_else(|| self.url_of(original))
+                .filter(|u| !u.is_empty())
+                .map(|u| uri::normalize(&u))
+        };
+        match label.filter(|l| !l.is_empty()) {
+            Some(l) => format!("yaml-schema: {l}"),
+            None => "YAML".to_owned(),
+        }
+    }
+
+    /// yls `getSchemaUri`.
+    fn schema_uri(&self, schema: Sch, original: Sch) -> Vec<String> {
+        self.url_of(schema)
+            .or_else(|| self.url_of(original))
+            .filter(|u| !u.is_empty())
+            .map_or_else(Vec::new, |u| vec![u.to_string()])
+    }
+
+    /// A warning with yls's source and `schemaUri` for `schema`.
+    pub fn problem_at(
+        &self,
+        schema: Sch,
+        original: Sch,
+        offset: TextSize,
+        length: TextSize,
+        message: String,
+    ) -> Problem {
+        let end = TextSize::new(u32::from(offset).saturating_add(u32::from(length)));
+        Problem {
+            range: TextRange::new(offset, end),
+            code: ERROR_CODE_UNDEFINED,
+            severity: Severity::Warning,
+            message,
+            source: self.schema_source(schema, original),
+            schema_uri: self.schema_uri(schema, original),
+            data: ProblemData::None,
+            kind: None,
+            args: Vec::new(),
+        }
+    }
+
+    /// A warning on the whole node of `site`.
+    pub fn problem_on_node(&self, site: Site, message: String) -> Problem {
+        let n = self.n(site.node);
+        self.problem_at(site.schema, site.original, n.offset, n.length, message)
+    }
+
+    /// yls `validateNode`.
+    pub fn validate_node(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
+        if self.depth >= MAX_DEPTH || self.st.steps >= MAX_STEPS {
+            self.st.limit_hit = true;
+            return;
+        }
+        self.depth += 1;
+        self.st.steps += 1;
+        let draft = match self.kw(schema).get("_schemaDraft") {
+            Some(Val::Num(n)) => n.as_u64().and_then(|d| u8::try_from(d).ok()),
+            _ => None,
+        };
+        match draft {
+            Some(d) if d != self.hooks.draft().number() => {
+                let previous = self.hooks;
+                self.hooks = drafts::hooks_for(Some(d));
+                self.validate_node_body(node, schema, original, res);
+                self.hooks = previous;
+            }
+            _ => self.validate_node_body(node, schema, original, res),
+        }
+        self.depth -= 1;
+    }
+
+    fn validate_node_body(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
+        if self.url_of(schema).is_none_or(|u| u.is_empty()) {
+            let url = self.url_of(original);
+            self.set_url(schema, url);
+        }
+        let title = self.kw(schema).text("title").map(Arc::from);
+        let closest = title.or_else(|| self.closest_title(original));
+        self.slot_mut(schema).closest_title = closest;
+        let site = Site {
+            node,
+            schema,
+            original,
+        };
+        let hooks = self.hooks;
+        match &self.n(node).kind {
+            AstKind::Object { .. } => self.validate_object_node(site, res),
+            AstKind::Array { .. } => hooks.validate_array_node(self, site, res),
+            AstKind::String(_) => self.validate_string_node(site, res),
+            AstKind::Number { .. } => self.validate_number_node(site, res),
+            AstKind::Property { value: Some(v), .. } => {
+                self.validate_node(*v, schema, schema, res);
+            }
+            _ => {}
+        }
+        self.validate_generic_node(site, res);
+        hooks.apply_unevaluated_items(self, site, res);
+        if matches!(self.n(node).kind, AstKind::Object { .. }) && hooks.collects_seen_keys() {
+            let seen = self.collect_seen_keys(node);
+            hooks.apply_unevaluated_properties(self, site, res, &seen);
+        }
+    }
+
+    pub fn doc_uri(&self) -> String {
+        self.st.uri.as_deref().unwrap_or("undefined").to_owned()
+    }
+
+    pub fn new_result(&self) -> Res {
+        Res::new(self.st.options.is_kubernetes)
+    }
+
+    pub fn regex_match(&mut self, pattern: &str, text: &str) -> Option<bool> {
+        self.st.regexes.get(pattern).map(|r| r.is_match(text))
+    }
+
+    pub fn tracks_evaluated(&self) -> bool {
+        self.hooks.tracks_evaluated()
+    }
+}
