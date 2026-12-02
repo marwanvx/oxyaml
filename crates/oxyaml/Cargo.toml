@@ -20,3 +20,4 @@ oxyaml_server.workspace = true
 oxyaml_server = { workspace = true, features = ["test-requests"] }
 insta.workspace = true
 serde_json.workspace = true
+url.workspace = true

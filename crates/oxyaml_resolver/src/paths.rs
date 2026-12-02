@@ -110,7 +110,7 @@ fn is_relative_path(path: &str) -> bool {
 fn relative_to_absolute_path(workspace: &Workspace, uri: &str) -> String {
     for folder in &workspace.folders {
         if let Some(rest) = uri.strip_prefix(&folder.name)
-            && rest.starts_with('/')
+            && (rest.starts_with('/') || (cfg!(windows) && rest.starts_with('\\')))
         {
             return file_uri(&join(&uri_path(&folder.uri), rest));
         }
@@ -135,8 +135,7 @@ pub fn is_kubernetes(uri: &str) -> bool {
 }
 
 /// `resolveSchemaRef` of `yamlSchemaService.js`: a modeline or `$schema` reference that is neither a `file:` nor an
-/// http(s) URL is a path, relative to the directory of the YAML file, and becomes an unencoded `file:` URI.
-/// shortcut: POSIX paths only and non-file resources use the URL path, port platform and virtual workspace handling when those clients require it.
+/// http(s) URL is a path, relative to the directory of the YAML file, and becomes a `URI.file(...).toString(true)` URI.
 #[must_use]
 pub(crate) fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
     if schema_ref.starts_with("file:") || schema_ref.starts_with("http") {
@@ -153,22 +152,23 @@ pub(crate) fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
         }
         _ => (schema_ref, ""),
     };
-    let absolute = if path.starts_with('/') {
+    let absolute = if is_absolute_path(path) {
         path.to_owned()
     } else {
         let file = uri_path(resource);
-        let dir = file.rfind('/').map_or("", |at| &file[..at]);
+        let dir = file
+            .rfind(|ch| ch == '/' || (cfg!(windows) && ch == '\\'))
+            .map_or("", |at| &file[..at]);
         let mut joined = join(dir, path);
-        if joined.len() > 1 && joined.ends_with('/') {
+        if joined.len() > 1 && (joined.ends_with('/') || joined.ends_with('\\')) {
             joined.pop();
         }
         joined
     };
     // `toString(true)`: only `#` and `?` are escaped
-    let mut uri = format!(
-        "file://{}",
-        absolute.replace('#', "%23").replace('?', "%3F")
-    );
+    let mut uri = file_uri_unencoded(&absolute)
+        .replace('#', "%23")
+        .replace('?', "%3F");
     if !appendix.is_empty() {
         uri.push('#');
         uri.push_str(appendix);
@@ -185,7 +185,7 @@ fn check_schema_uri(workspace: &Workspace, uri: &str, kubernetes_version: Option
             kubernetes_version.unwrap_or(DEFAULT_KUBERNETES_SCHEMA_VERSION)
         );
     }
-    if uri.starts_with('/') {
+    if is_absolute_schema_uri(uri) {
         let path = uri.split('#').next().unwrap_or(uri);
         return format!("{}{}", file_uri(path), &uri[path.len()..]);
     }
@@ -212,11 +212,53 @@ pub(crate) fn configured_schema_uri(
     SchemaUri::new(check_schema_uri(workspace, uri, kubernetes_version))
 }
 
-/// `URI.file(path).toString()` for a POSIX path: everything but unreserved characters and `/` is percent-encoded.
-/// shortcut: Windows drive paths are not converted, port Windows path handling when testing native Windows workspaces.
+/// `URI.file(path).toString()`: native Windows paths use yls's lowercase drive and encoded colon.
 #[must_use]
 fn file_uri(path: &str) -> String {
-    format!("file://{}", encode(path, |b| b == b'/'))
+    file_uri_from_path(path, true)
+}
+
+/// `URI.file(path).toString(true)`: used for schema references after yls's path resolution.
+fn file_uri_unencoded(path: &str) -> String {
+    file_uri_from_path(path, false)
+}
+
+fn file_uri_from_path(path: &str, encode_path: bool) -> String {
+    let windows_path;
+    let path = if cfg!(windows) {
+        windows_path = path.replace('\\', "/");
+        windows_path.as_str()
+    } else {
+        path
+    };
+    if is_windows_drive_path(path) {
+        let drive = path[..1].to_ascii_lowercase();
+        let rest = if encode_path {
+            encode(&path[1..], |b| b == b'/')
+        } else {
+            path[1..].to_owned()
+        };
+        format!("file:///{drive}{rest}")
+    } else if let Some(rest) = path.strip_prefix("//") {
+        let (authority, path) = if let Some(at) = rest.find('/') {
+            (&rest[..at], &rest[at..])
+        } else {
+            (rest, "/")
+        };
+        if encode_path {
+            format!(
+                "file://{}{}",
+                encode(authority, |_| false),
+                encode(path, |b| b == b'/')
+            )
+        } else {
+            format!("file://{authority}{path}")
+        }
+    } else if encode_path {
+        format!("file://{}", encode(path, |b| b == b'/'))
+    } else {
+        format!("file://{path}")
+    }
 }
 
 /// `encodeURIComponent(text)`.
@@ -254,11 +296,25 @@ fn uri_path(uri: &str) -> Cow<'_, str> {
 
 /// `path.join(base, rest)`.
 fn join(base: &str, rest: &str) -> String {
-    normalize(&format!("{base}/{rest}"))
+    if cfg!(windows) {
+        let base = base.replace('/', "\\");
+        let rest = rest.replace('/', "\\");
+        let rest = rest.trim_start_matches('\\');
+        normalize(&format!("{base}\\{rest}"))
+    } else {
+        normalize(&format!("{base}/{rest}"))
+    }
 }
 
-/// `path.posix.normalize`.
+/// `path.normalize` on the host platform.
 fn normalize(path: &str) -> String {
+    if cfg!(windows) {
+        return normalize_windows(path);
+    }
+    normalize_posix(path)
+}
+
+fn normalize_posix(path: &str) -> String {
     let absolute = path.starts_with('/');
     let mut parts: Vec<&str> = Vec::new();
     for part in path.split('/') {
@@ -286,6 +342,80 @@ fn normalize(path: &str) -> String {
     out
 }
 
+fn normalize_windows(path: &str) -> String {
+    let path = path.replace('/', "\\");
+    let unc = path.starts_with("\\\\");
+    let has_drive = !unc && path.as_bytes().get(1) == Some(&b':');
+    let drive = has_drive.then(|| &path[..2]);
+    let after_prefix = if unc || has_drive {
+        &path[2..]
+    } else {
+        path.as_str()
+    };
+    let rooted = unc || after_prefix.starts_with('\\');
+    let after_root = if rooted && !unc {
+        &after_prefix[1..]
+    } else {
+        after_prefix
+    };
+    let protected_parts = if unc { 2 } else { 0 };
+    let mut parts: Vec<&str> = Vec::new();
+    for part in after_root.split('\\') {
+        match part {
+            "" | "." => {}
+            ".." => {
+                if parts.len() > protected_parts && parts.last().is_some_and(|last| *last != "..") {
+                    parts.pop();
+                } else if !rooted {
+                    parts.push("..");
+                }
+            }
+            other => parts.push(other),
+        }
+    }
+
+    let mut out = String::new();
+    if unc {
+        out.push_str("\\\\");
+    }
+    if let Some(drive) = drive {
+        out.push_str(drive);
+    }
+    if rooted && !unc {
+        out.push('\\');
+    }
+    if !parts.is_empty() {
+        if !out.is_empty() && !out.ends_with('\\') && (!has_drive || rooted) {
+            out.push('\\');
+        }
+        out.push_str(&parts.join("\\"));
+    }
+    if path.ends_with('\\') && !out.ends_with('\\') {
+        out.push('\\');
+    }
+    if out.is_empty() {
+        out.push('.');
+    }
+    out
+}
+
+fn is_windows_drive_path(path: &str) -> bool {
+    path.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
+        && path.as_bytes().get(1) == Some(&b':')
+        && matches!(path.as_bytes().get(2), Some(b'/' | b'\\'))
+}
+
+fn is_absolute_path(path: &str) -> bool {
+    path.starts_with('/')
+        || (cfg!(windows) && (is_windows_drive_path(path) || path.starts_with('\\')))
+}
+
+fn is_absolute_schema_uri(path: &str) -> bool {
+    path.starts_with('/')
+        || is_windows_drive_path(path)
+        || (cfg!(windows) && path.starts_with('\\'))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -302,7 +432,13 @@ mod tests {
 
     #[test]
     fn relative_paths_are_recognized() {
-        for yes in ["a.json", "./a.json", "../x/a.schema.json", "dir/a.yaml"] {
+        for yes in [
+            "a.json",
+            "./a.json",
+            "../x/a.schema.json",
+            "dir/a.yaml",
+            r"dir\a.yaml",
+        ] {
             assert!(is_relative_path(yes), "{yes}");
         }
         for no in [
@@ -345,6 +481,101 @@ mod tests {
         assert!(
             check_schema_uri(&w, "Kubernetes", Some("v1.30.0"))
                 .contains("/v1.30.0-standalone-strict/")
+        );
+    }
+
+    #[test]
+    fn windows_drive_schema_paths_use_vscode_uri_spelling() {
+        let windows_uri = if cfg!(windows) {
+            "file:///c%3A/work/schemas/main.json#/definitions/Thing"
+        } else {
+            "file:///c%3A%5Cwork%5Cschemas%5Cmain.json#/definitions/Thing"
+        };
+        assert_eq!(
+            check_schema_uri(
+                &Workspace::default(),
+                r"C:\work\schemas\main.json#/definitions/Thing",
+                None,
+            ),
+            windows_uri
+        );
+        assert_eq!(
+            check_schema_uri(&Workspace::default(), "C:/work/schema.json", None),
+            "file:///c%3A/work/schema.json"
+        );
+    }
+
+    #[test]
+    fn relative_schema_paths_resolve_against_a_windows_workspace_root() {
+        let workspace = Workspace {
+            root: Some(WorkspaceRoot::Path(r"C:\work\root".to_owned())),
+            folders: Vec::new(),
+        };
+        let root_uri = if cfg!(windows) {
+            "file:///c%3A/work/root/schema.json"
+        } else {
+            "file:///c%3A%5Cwork%5Croot/schema.json"
+        };
+        assert_eq!(
+            check_schema_uri(&workspace, "schemas/../schema.json", None),
+            root_uri
+        );
+    }
+
+    #[test]
+    fn windows_path_normalization_preserves_drive_and_share_roots() {
+        assert_eq!(
+            normalize_windows(r"C:\work\root\schemas\..\schema.json"),
+            r"C:\work\root\schema.json"
+        );
+        assert_eq!(
+            normalize_windows(r"\\server\share\schemas\..\schema.json"),
+            r"\\server\share\schema.json"
+        );
+    }
+
+    #[test]
+    fn unc_file_paths_use_a_uri_authority() {
+        assert_eq!(
+            file_uri("//server/share/schema.json"),
+            "file://server/share/schema.json"
+        );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn relative_schema_refs_resolve_from_a_windows_document_path() {
+        let resource = Url::from_file_path(r"C:\work\manifest.yaml")
+            .expect("absolute Windows path")
+            .to_string();
+        assert_eq!(
+            resolve_schema_ref(&resource, "schema.json"),
+            "file:///c:/work/schema.json"
+        );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn relative_schema_paths_resolve_inside_a_windows_workspace_folder() {
+        let workspace = Workspace::new(
+            Some("file:///C:/work"),
+            vec![Folder {
+                name: "api".to_owned(),
+                uri: "file:///C:/work/api".to_owned(),
+            }],
+        );
+        assert_eq!(
+            check_schema_uri(&workspace, "api/schema.json", None),
+            "file:///c%3A/work/api/schema.json"
+        );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_unc_schema_paths_keep_the_share_authority() {
+        assert_eq!(
+            check_schema_uri(&Workspace::default(), r"\\server\share\schema.json", None),
+            "file://server/share/schema.json"
         );
     }
 }
