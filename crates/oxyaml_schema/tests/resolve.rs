@@ -1,0 +1,261 @@
+//! Resolution semantics of yls's `resolveSchemaContent` on small hand-written schemas, and robustness on hostile ones.
+
+mod common;
+
+use std::fmt::Write;
+
+use common::MemLoader;
+use oxyaml_schema::{ResolveError, ResolvedSchema, Schema, SchemaId, Section, Val, resolve_schema};
+
+const ROOT: &str = "https://example.com/root.json";
+
+fn resolve(root: &str, others: &[(&str, &str)]) -> Result<ResolvedSchema, ResolveError> {
+    let mut l = MemLoader::default().with(ROOT, root);
+    for (u, t) in others {
+        l = l.with(u, t);
+    }
+    resolve_schema(&l, &SchemaId::new(ROOT))
+}
+
+/// The value at a JSON pointer (`/properties/a/type`) of the resolved schema.
+fn at(s: &Schema, pointer: &str) -> Option<Val> {
+    let mut cur = s.root().clone();
+    for part in pointer.split('/').filter(|p| !p.is_empty()) {
+        cur = match cur {
+            Val::Obj(o) => s.node(o).get(part)?.clone(),
+            Val::Arr(a) => s.items(a).get(part.parse::<usize>().ok()?)?.clone(),
+            _ => return None,
+        };
+    }
+    Some(cur)
+}
+
+#[test]
+fn local_ref_is_merged_into_the_referencing_node() {
+    let r = resolve(
+        r##"{"properties":{"a":{"$ref":"#/definitions/s"}},"definitions":{"s":{"type":"string","minLength":2}}}"##,
+        &[],
+    )
+    .unwrap();
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+    assert_eq!(
+        at(&r.schema, "/properties/a/type"),
+        Some(Val::str_for_test("string"))
+    );
+    assert!(at(&r.schema, "/properties/a/minLength").is_some());
+    assert!(at(&r.schema, "/properties/a/$ref").is_none());
+    assert_eq!(
+        at(&r.schema, "/properties/a/_$ref"),
+        Some(Val::str_for_test("#/definitions/s"))
+    );
+}
+
+#[test]
+fn unresolvable_ref_and_failed_load_use_yls_texts() {
+    let r = resolve(
+        r##"{"properties":{"a":{"$ref":"#/definitions/nope"},"b":{"$ref":"other.json#/definitions/x"}}}"##,
+        &[],
+    )
+    .unwrap();
+    let msgs: Vec<_> = r.errors.iter().map(|e| e.message.as_str()).collect();
+    assert_eq!(
+        msgs,
+        [
+            "$ref '/definitions/nope' in 'https://example.com/root.json' cannot be resolved.",
+            "Problems loading reference 'https://example.com/other.json#/definitions/x': Unable to load schema from 'https://example.com/other.json': no offline copy.",
+            "$ref '/definitions/x' in 'https://example.com/other.json' cannot be resolved.",
+        ]
+    );
+    assert!(
+        r.errors
+            .iter()
+            .all(|e| e.code == oxyaml_schema::SCHEMA_RESOLVE_ERROR)
+    );
+}
+
+#[test]
+fn false_ref_target_becomes_not_empty() {
+    let r = resolve(
+        r##"{"properties":{"a":{"$ref":"#/definitions/no"}},"definitions":{"no":false}}"##,
+        &[],
+    )
+    .unwrap();
+    assert!(matches!(
+        at(&r.schema, "/properties/a/not"),
+        Some(Val::Obj(_))
+    ));
+}
+
+#[test]
+fn ref_siblings_follow_the_draft() {
+    // no $schema (and 2019+): { $ref, siblings } becomes allOf [ {$ref merged}, siblings ]
+    let r = resolve(r##"{"properties":{"a":{"$ref":"#/definitions/s","maxLength":3}},"definitions":{"s":{"type":"string"}}}"##, &[]).unwrap();
+    assert_eq!(
+        at(&r.schema, "/properties/a/allOf/0/type"),
+        Some(Val::str_for_test("string"))
+    );
+    assert!(at(&r.schema, "/properties/a/allOf/1/maxLength").is_some());
+    assert!(at(&r.schema, "/properties/a/maxLength").is_none());
+    // draft-07: the siblings are dropped
+    let r = resolve(
+        r##"{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"a":{"$ref":"#/definitions/s","maxLength":3}},"definitions":{"s":{"type":"string"}}}"##,
+        &[],
+    )
+    .unwrap();
+    assert_eq!(
+        at(&r.schema, "/properties/a/type"),
+        Some(Val::str_for_test("string"))
+    );
+    assert!(at(&r.schema, "/properties/a/maxLength").is_none());
+    assert!(at(&r.schema, "/_schemaDraft").is_some());
+}
+
+#[test]
+fn embedded_ids_anchors_and_external_documents() {
+    let r = resolve(
+        r##"{"$id":"https://example.com/root.json","properties":{
+            "a":{"$ref":"item.json"},
+            "b":{"$ref":"#known"},
+            "c":{"$ref":"https://example.com/embedded"}},
+          "definitions":{"k":{"$anchor":"known","type":"integer"},
+                         "e":{"$id":"https://example.com/embedded","type":"boolean"}}}"##,
+        &[("https://example.com/item.json", r#"{"type":"number"}"#)],
+    )
+    .unwrap();
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+    assert_eq!(
+        at(&r.schema, "/properties/a/type"),
+        Some(Val::str_for_test("number"))
+    );
+    assert_eq!(
+        at(&r.schema, "/properties/a/url"),
+        Some(Val::str_for_test("https://example.com/item.json"))
+    );
+    assert_eq!(
+        at(&r.schema, "/properties/b/type"),
+        Some(Val::str_for_test("integer"))
+    );
+    assert_eq!(
+        at(&r.schema, "/properties/c/type"),
+        Some(Val::str_for_test("boolean"))
+    );
+    // the embedded resource attaches at once, the loaded document after the walk
+    assert_eq!(
+        r.dependencies,
+        [
+            "https://example.com/embedded",
+            "https://example.com/item.json"
+        ]
+    );
+}
+
+#[test]
+fn yaml_schemas_load_by_extension() {
+    let l = MemLoader::default().with("https://example.com/s.yaml", "type: object\nproperties:\n  a: {$ref: '#/definitions/x'}\ndefinitions:\n  x: {type: string}\n");
+    let r = resolve_schema(&l, &SchemaId::new("https://example.com/s.yaml")).unwrap();
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+    assert_eq!(
+        at(&r.schema, "/properties/a/type"),
+        Some(Val::str_for_test("string"))
+    );
+}
+
+#[test]
+fn bad_roots_are_reported_not_thrown() {
+    let r = resolve("null", &[]).unwrap();
+    assert_eq!(
+        r.errors[0].message,
+        "Schema 'https://example.com/root.json' is not valid: expected a JSON Schema object or boolean, got \"null\"."
+    );
+    let r = resolve("[1]", &[]).unwrap();
+    assert!(r.errors[0].message.ends_with("got \"array\"."));
+    let r = resolve("true", &[]).unwrap();
+    assert_eq!(r.schema.root_section(), Some(Section::Always));
+    let r = resolve("{\"a\": ", &[]).unwrap();
+    assert!(r.errors[0].message.starts_with("Unable to parse content from 'https://example.com/root.json': Parse error at line: 1 column: "));
+    let r = resolve_schema(&MemLoader::default(), &SchemaId::new(ROOT)).unwrap();
+    assert_eq!(
+        r.errors[0].message,
+        "Unable to load schema from 'https://example.com/root.json': no offline copy."
+    );
+}
+
+#[test]
+fn js_exceptions_abort_like_yls() {
+    // a plain-name fragment without an anchor makes yls read `.node` of undefined
+    let e = resolve(r##"{"properties":{"a":{"$ref":"#nothing"}}}"##, &[]).unwrap_err();
+    assert_eq!(
+        e,
+        ResolveError::Thrown("Cannot read properties of undefined (reading 'node')".into())
+    );
+    let e = resolve(r#"{"$ref":"%E0%A4%A"}"#, &[]).unwrap_err();
+    assert_eq!(e, ResolveError::Thrown("URI malformed".into()));
+}
+
+#[test]
+fn get_section_walks_properties_items_and_additional_properties() {
+    let r = resolve(
+        r#"{"properties":{"a":{"items":{"type":"string"}},"b":{"additionalProperties":{"type":"integer"}}}}"#,
+        &[],
+    )
+    .unwrap();
+    let never = |_: &str, _: &str| false;
+    let Some(Section::Schema(s)) = r.schema.get_section(&["a", "3"], &never) else {
+        panic!("no section")
+    };
+    assert_eq!(r.schema.node(s).get_str("type"), Some("string"));
+    let Some(Section::Schema(s)) = r.schema.get_section(&["b", "anything"], &never) else {
+        panic!("no section")
+    };
+    assert_eq!(r.schema.node(s).get_str("type"), Some("integer"));
+    assert!(r.schema.get_section(&["zzz"], &never).is_none());
+}
+
+#[test]
+fn cycles_and_chains_terminate() {
+    // self and mutual references
+    let r = resolve(r##"{"definitions":{"a":{"$ref":"#/definitions/b"},"b":{"$ref":"#/definitions/a"}},"$ref":"#"}"##, &[]).unwrap();
+    let _ = oxyaml_schema::fingerprint(&r.schema);
+    let r = resolve(r##"{"properties":{"self":{"$ref":"#"}}}"##, &[]).unwrap();
+    assert_eq!(r.errors, Vec::new());
+    // a 20000-long chain of local references
+    let mut defs = String::new();
+    for i in 0..20_000 {
+        write!(defs, r##""d{i}":{{"$ref":"#/definitions/d{}"}},"##, i + 1).unwrap();
+    }
+    defs.push_str(r#""d20000":{"type":"string"}"#);
+    let r = resolve(
+        &format!(r##"{{"definitions":{{{defs}}},"$ref":"#/definitions/d0"}}"##),
+        &[],
+    )
+    .unwrap();
+    assert_eq!(at(&r.schema, "/type"), Some(Val::str_for_test("string")));
+}
+
+#[test]
+fn deep_json_and_long_document_chains_do_not_overflow() {
+    // deeper than serde_json's limit: reported as a parse error, not a crash
+    let deep = format!("{}1{}", "[".repeat(100_000), "]".repeat(100_000));
+    let r = resolve(&deep, &[]).unwrap();
+    assert!(
+        r.errors[0]
+            .message
+            .starts_with("Unable to parse content from")
+    );
+    // 300 documents referencing the next one: followed to MAX_EXTERNAL_DEPTH, then reported
+    let mut l = MemLoader::default().with(ROOT, r#"{"$ref":"https://example.com/d0.json"}"#);
+    for i in 0..300 {
+        l = l.with(
+            &format!("https://example.com/d{i}.json"),
+            &format!(r#"{{"$ref":"https://example.com/d{}.json"}}"#, i + 1),
+        );
+    }
+    let r = resolve_schema(&l, &SchemaId::new(ROOT)).unwrap();
+    assert!(
+        r.errors
+            .iter()
+            .any(|e| e.message.contains("schema documents deep")),
+        "{:?}",
+        r.errors.first()
+    );
+}

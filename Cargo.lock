@@ -489,6 +489,13 @@ version = "0.0.0"
 [[package]]
 name = "oxyaml_schema"
 version = "0.0.0"
+dependencies = [
+ "indexmap",
+ "oxyaml_syntax",
+ "serde_json",
+ "thiserror",
+ "url",
+]
 
 [[package]]
 name = "oxyaml_server"

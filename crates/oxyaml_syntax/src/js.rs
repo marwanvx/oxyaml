@@ -113,6 +113,7 @@ pub fn json_stringify(s: &str) -> String {
 ///
 /// # Errors
 /// A `%` not followed by two hex digits, or percent-encoded bytes that are not valid UTF-8.
+#[allow(clippy::result_unit_err)] // V8 has one failure: URIError "URI malformed"
 pub fn decode_uri_component(input: &str) -> Result<String, ()> {
     let bytes = input.as_bytes();
     let mut out = String::with_capacity(input.len());

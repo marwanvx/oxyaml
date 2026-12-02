@@ -1,0 +1,3512 @@
+{
+ "oracle": "yaml-language-server 2.0.0",
+ "schemas": {
+  "BizTalkServerApplicationSchema.json": {
+   "fp": "133:ca31db42:72931057"
+  },
+  "abc-clinical-demand-forecast-1.0.0.json": {
+   "fp": "1651:ed9834b1:7a1a191a"
+  },
+  "abc-clinical-demand-forecast-2.0.0.json": {
+   "fp": "1673:0467131a:a55b5d09"
+  },
+  "abc-clinical-demand-forecast-3.0.0.json": {
+   "fp": "1747:d0ddb8f6:4199799b"
+  },
+  "abc-clinical-demand-forecast-4.0.0.json": {
+   "fp": "1765:386f41db:a14cfbdc"
+  },
+  "abc-clinical-demand-forecast-5.0.0.json": {
+   "fp": "2065:8ec52553:516b6eec"
+  },
+  "abc-clinical-demand-forecast-5.1.0.json": {
+   "fp": "2065:397e3c72:20b91c85"
+  },
+  "abc-clinical-demand-forecast-5.2.0.json": {
+   "fp": "2191:2cc938b5:ee60f3f2"
+  },
+  "abc-clinical-demand-forecast-5.3.0.json": {
+   "fp": "2191:4a7145c2:bc318cad"
+  },
+  "abc-clinical-demand-forecast-6.0.0.json": {
+   "fp": "2186:736e6fbe:a2f3fe78"
+  },
+  "abc-clinical-demand-forecast-6.1.0.json": {
+   "fp": "2201:b3821669:11da7848"
+  },
+  "abc-inventory-module-data-1.0.0.json": {
+   "fp": "1011:df4737ce:36fe41d7"
+  },
+  "abc-inventory-module-data-2.0.0.json": {
+   "fp": "993:d416c6fa:dfb08009"
+  },
+  "abc-inventory-module-data-3.0.0.json": {
+   "fp": "1026:333c546f:1207706d"
+  },
+  "abc-inventory-module-data-4.0.0.json": {
+   "fp": "1061:c90a16e6:bce912f1"
+  },
+  "abc-inventory-module-data-5.1.0.json": {
+   "fp": "1156:eb5f07c9:7c6ba1e1"
+  },
+  "abc-inventory-module-data-5.2.0.json": {
+   "fp": "1159:dc4292f3:f23c616e"
+  },
+  "abc-inventory-module-data-5.3.0.json": {
+   "fp": "1245:8f6b73e5:4e64270a"
+  },
+  "abc-inventory-module-data-5.4.0.json": {
+   "fp": "1245:3b4f4c09:a8235696"
+  },
+  "abc-rest-api-replace-supply-plan-contents-response-1.0.0.json": {
+   "fp": "32:3d940096:8ff45f52"
+  },
+  "abc-supply-plan-1.0.0.json": {
+   "fp": "764:6041f0fe:d80e9ee2"
+  },
+  "abc-supply-plan-10.0.0.json": {
+   "fp": "1162:5fac3ec0:964cf3aa"
+  },
+  "abc-supply-plan-10.1.0.json": {
+   "fp": "1162:0e0ab0d4:c7c50da6"
+  },
+  "abc-supply-plan-11.0.0.json": {
+   "fp": "1162:17764502:f848053c"
+  },
+  "abc-supply-plan-11.1.0.json": {
+   "fp": "1162:02faef6e:371eaba0"
+  },
+  "abc-supply-plan-11.2.0.json": {
+   "fp": "1162:fcdc4886:27a5c2f0"
+  },
+  "abc-supply-plan-11.3.0.json": {
+   "fp": "1164:cb603f93:51d27aa7"
+  },
+  "abc-supply-plan-11.4.0.json": {
+   "fp": "1164:40a03863:a263460f"
+  },
+  "abc-supply-plan-12.0.0.json": {
+   "fp": "1176:c2de83b7:f1c1ca67"
+  },
+  "abc-supply-plan-13.0.0.json": {
+   "fp": "1178:1c86f4a3:0e5d970f"
+  },
+  "abc-supply-plan-14.0.0.json": {
+   "fp": "1826:9eb2443f:471d61e9"
+  },
+  "abc-supply-plan-14.1.0.json": {
+   "fp": "1826:19137bd0:47b96b14"
+  },
+  "abc-supply-plan-14.2.0.json": {
+   "fp": "1850:10ffa62b:4d9f1975"
+  },
+  "abc-supply-plan-14.3.0.json": {
+   "fp": "1850:282eae0e:0e453632"
+  },
+  "abc-supply-plan-14.4.0.json": {
+   "fp": "1853:d9871f7c:d5468a67"
+  },
+  "abc-supply-plan-14.5.0.json": {
+   "fp": "1883:4386db18:9537f34f"
+  },
+  "abc-supply-plan-2.0.0.json": {
+   "fp": "771:6ae304a1:45231f1e"
+  },
+  "abc-supply-plan-3.0.0.json": {
+   "fp": "976:3724afef:b0a44251"
+  },
+  "abc-supply-plan-4.0.0.json": {
+   "fp": "996:4ce005c7:8f4c6509"
+  },
+  "abc-supply-plan-5.0.0.json": {
+   "fp": "1000:30dcaa5e:b11134b6"
+  },
+  "abc-supply-plan-6.0.0.json": {
+   "fp": "1016:76de9404:424c8e76"
+  },
+  "abc-supply-plan-7.0.0.json": {
+   "fp": "1067:af707000:2dc54583"
+  },
+  "abc-supply-plan-8.0.0.json": {
+   "fp": "1105:ea0acdb8:304f7ec9"
+  },
+  "abc-supply-plan-9.0.0.json": {
+   "fp": "1105:7a587d0d:f9c7e19c"
+  },
+  "abtop.json": {
+   "fp": "88:85f59e6d:224fcd25"
+  },
+  "accelerator.json": {
+   "fp": "1207:c098edfd:98465088"
+  },
+  "act3.json": {
+   "fp": "85:34b10d7e:53e2d24f"
+  },
+  "actionlint.json": {
+   "fp": "77:5c4963ac:3b30cc43"
+  },
+  "agripparc-1.2.json": {
+   "fp": "92:7462e47a:3316f782"
+  },
+  "agripparc-1.3.json": {
+   "fp": "104:7770dba6:9119d6c8"
+  },
+  "agripparc-1.4.json": {
+   "fp": "112:54544d1b:006b98dd"
+  },
+  "aiconfig-1.0.json": {
+   "fp": "189:225a1cbb:0a469668"
+  },
+  "aider-0.82.json": {
+   "fp": "606:3a823eea:f4f25094"
+  },
+  "aih-config.json": {
+   "fp": "46:f01ce857:e2512e5f"
+  },
+  "aih-org-policy.json": {
+   "fp": "152:161a9889:ab4e6131"
+  },
+  "aio-connector-metadata-10.0-preview.json": {
+   "fp": "448:a26660da:914bf73e"
+  },
+  "aio-connector-metadata-11.0-preview.json": {
+   "fp": "489:d233e811:738a8cb2"
+  },
+  "aio-connector-metadata-5.0-preview.json": {
+   "fp": "375:51f18cb2:9bf9510f"
+  },
+  "aio-connector-metadata-6.0-preview.json": {
+   "fp": "378:d53264df:7cf24791"
+  },
+  "aio-connector-metadata-7.0-preview.json": {
+   "fp": "379:4a3b8d9b:196bddc6"
+  },
+  "aio-connector-metadata-8.0-preview.json": {
+   "fp": "378:5835b73e:db5b17e2"
+  },
+  "aio-connector-metadata-9.0-preview.json": {
+   "fp": "448:f11c4352:25b29372"
+  },
+  "aio-wasm-graph-config-1.0.0.json": {
+   "fp": "381:11d0bfb7:bd1cd86c"
+  },
+  "aio-wasm-graph-config-1.1.0.json": {
+   "fp": "412:a159b612:8a56cd7a"
+  },
+  "aiproj-1.0.json": {
+   "fp": "146:623edaa0:c91f6592"
+  },
+  "aiproj-1.1.json": {
+   "fp": "303:9b50c5c8:6af7b0bd"
+  },
+  "aiproj-1.10.json": {
+   "fp": "619:394ca626:acf06d9b"
+  },
+  "aiproj-1.11.json": {
+   "fp": "621:835878b0:22eef1f9"
+  },
+  "aiproj-1.12.json": {
+   "fp": "655:d4a8d7ab:ec8e58de"
+  },
+  "aiproj-1.2.json": {
+   "fp": "305:389285ec:09931741"
+  },
+  "aiproj-1.3.json": {
+   "fp": "529:4b4d423f:fd855690"
+  },
+  "aiproj-1.4.json": {
+   "fp": "567:65d75a93:f9438480"
+  },
+  "aiproj-1.5.json": {
+   "fp": "609:3ca93dfd:50958fc8"
+  },
+  "aiproj-1.6.json": {
+   "fp": "611:9d5ade5a:22c42e4f"
+  },
+  "aiproj-1.7.json": {
+   "fp": "551:5574c7a4:1a9e718b"
+  },
+  "aiproj-1.8.json": {
+   "fp": "609:f3b61530:09d3e87f"
+  },
+  "aiproj-1.9.json": {
+   "fp": "637:c93cffc2:369b5be9"
+  },
+  "airlock-microgateway-3.0.json": {
+   "fp": "407:83e8eeb0:3274afd9"
+  },
+  "airlock-microgateway-3.1.json": {
+   "fp": "407:436021d3:296d2168"
+  },
+  "airlock-microgateway-3.2.json": {
+   "fp": "407:125f2124:73c0658d"
+  },
+  "algovoi-compliance-receipt-v1.json": {
+   "fp": "75:81037650:f6ec20c7"
+  },
+  "aliases.json": {
+   "fp": "70:35b34989:a7c11bb5"
+  },
+  "all-contributors.json": {
+   "fp": "173:ee7ff794:b5fd90ad"
+  },
+  "allstar-action.json": {
+   "fp": "290:973eedfb:5281ceb5"
+  },
+  "allstar-admin.json": {
+   "fp": "391:df859869:0462e482"
+  },
+  "allstar-binary.json": {
+   "fp": "264:243d99a6:29ac8b6c"
+  },
+  "allstar-branch.json": {
+   "fp": "494:50b35507:ea310433"
+  },
+  "allstar-codeowners.json": {
+   "fp": "254:9a54931b:c607be17"
+  },
+  "allstar-config.json": {
+   "fp": "2003:7e2abf10:624f0b2d"
+  },
+  "allstar-outside.json": {
+   "fp": "316:1ee98395:3231484d"
+  },
+  "allstar-scorecard.json": {
+   "fp": "325:d8a8c455:72e923b4"
+  },
+  "allstar-security.json": {
+   "fp": "236:89a13a44:5db65ff2"
+  },
+  "allstar-workflow.json": {
+   "fp": "252:9eb84cde:2430078a"
+  },
+  "amplify.json": {
+   "fp": "612:4445ac8a:c0477620"
+  },
+  "amx-muse.json": {
+   "fp": "58:96b0be0d:a494c449"
+  },
+  "any.json": {
+   "fp": "25:cc69bd81:5410f356"
+  },
+  "anywork-ac-1.0.json": {
+   "fp": "55:85392b74:8aca042f"
+  },
+  "anywork-ac-1.1.json": {
+   "fp": "65:db2481cc:8263943f"
+  },
+  "apibuilder.json": {
+   "fp": "924:d8c39524:982131c4"
+  },
+  "apollo-router-2.17.0.json": {
+   "fp": "12132:14b5d85a:cd6752e0"
+  },
+  "apollo-router-2.8.1.json": {
+   "fp": "10726:c6631221:4276fa19"
+  },
+  "apollo-router-2.8.2.json": {
+   "fp": "10726:9e875daa:52f65048"
+  },
+  "apollo-router-2.9.0.json": {
+   "fp": "10800:ac551057:d08220eb"
+  },
+  "app-config.json": {
+   "fp": "1084:863b30a8:da3f9a9e"
+  },
+  "apple-app-site-association.json": {
+   "fp": "125:372d5ac4:cf4ae361"
+  },
+  "appsettings.json": {
+   "fp": "1322:0f64e03e:5ecfbc3c"
+  },
+  "appsscript.json": {
+   "fp": "266:7fcdb3f1:5fc71339"
+  },
+  "appveyor.json": {
+   "fp": "853:195e22db:f155c9aa"
+  },
+  "architectfx.json": {
+   "fp": "154:f94e852f:ca9122e1"
+  },
+  "artifacthub-repo.json": {
+   "fp": "58:ed689c89:ffd51e85"
+  },
+  "asconfig-schema.json": {
+   "fp": "701:371357b4:44bf004b"
+  },
+  "asmdef.json": {
+   "fp": "211:18ed9796:662a61a1"
+  },
+  "aspire-8.0.json": {
+   "fp": "340:58b12bb2:2ff50fa6"
+  },
+  "assetlinks.json": {
+   "fp": "113:3e69e2e6:2a292569"
+  },
+  "attw.json": {
+   "fp": "151:bfc1e68d:02b4d542"
+  },
+  "aurora-1.0.json": {
+   "fp": "520:cbddf504:aee9af22"
+  },
+  "aurora-1.1.json": {
+   "fp": "574:efdf22b2:2ca4242a"
+  },
+  "aurora-1.2.json": {
+   "fp": "662:23cded13:b083547d"
+  },
+  "aurora-1.3.json": {
+   "fp": "786:b7c646c0:98d5abde"
+  },
+  "aurora-2.0.json": {
+   "fp": "1115:c12a1a48:035cbac9"
+  },
+  "ava.json": {
+   "fp": "238:a216e6b1:47dbbdcd"
+  },
+  "avro-avsc.json": {
+   "fp": "553:de8b634e:2a629c99"
+  },
+  "aws-cdk-appconfig-featureflags-1.0.0.json": {
+   "fp": "380:8b0651ec:5ce883cc"
+  },
+  "azure-containerapp-template.json": {
+   "fp": "129:27179536:c3d3a07b"
+  },
+  "azure-deviceupdate-import-manifest-4.0.json": {
+   "fp": "334:d17bcba9:193633b7"
+  },
+  "azure-deviceupdate-import-manifest-5.0.json": {
+   "fp": "331:fca47048:a1956c79"
+  },
+  "azure-deviceupdate-manifest-definitions-4.0.json": {
+   "fp": "186:2ff0a830:7a6a63a0"
+  },
+  "azure-deviceupdate-manifest-definitions-5.0.json": {
+   "fp": "251:b065a278:72458c37"
+  },
+  "azure-deviceupdate-update-manifest-4.json": {
+   "fp": "380:8fed0804:9df62b0c"
+  },
+  "azure-deviceupdate-update-manifest-5.json": {
+   "fp": "380:f9624cbc:b611ba8e"
+  },
+  "azure-devops-extension-manifest-1.0.json": {
+   "fp": "879:960f312c:e05ca325"
+  },
+  "azure-iot-edge-deployment-1.0.json": {
+   "fp": "93:0bc083a7:329291a6"
+  },
+  "azure-iot-edge-deployment-2.0.json": {
+   "fp": "110:76163b30:03f19d16"
+  },
+  "azure-iot-edge-deployment-template-1.0.json": {
+   "fp": "116:480b7667:ceebac79"
+  },
+  "azure-iot-edge-deployment-template-2.0.json": {
+   "fp": "145:e39d1074:70d1c92f"
+  },
+  "azure-iot-edge-deployment-template-3.0.json": {
+   "fp": "71:446c563a:9ecdc845"
+  },
+  "azure-iot-edge-deployment-template-4.0.json": {
+   "fp": "71:13aecd74:a5189417"
+  },
+  "azure-iot-edgeagent-deployment-1.0.json": {
+   "fp": "81:b38a86c9:71eb3414"
+  },
+  "azure-iot-edgeagent-deployment-1.1.json": {
+   "fp": "96:edd58a81:3c2c8749"
+  },
+  "azure-iot-edgehub-deployment-1.0.json": {
+   "fp": "29:64b8cf97:88727548"
+  },
+  "azure-iot-edgehub-deployment-1.1.json": {
+   "fp": "31:7ed74fc3:10653302"
+  },
+  "azure-iot-edgehub-deployment-1.2.json": {
+   "fp": "49:3f5a553b:6544613e"
+  },
+  "babelrc.json": {
+   "fp": "498:6ab97b10:86184c8e"
+  },
+  "backportrc.json": {
+   "fp": "79:7238893b:beb8da2c"
+  },
+  "bamboo-spec.json": {
+   "fp": "1092:e3966566:863bd4c2"
+  },
+  "band-manifest.json": {
+   "fp": "390:8cdab93a:26992fa2"
+  },
+  "base-04.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://json.schemastore.org/osi-license': Unable to load schema from 'https://json.schemastore.org/osi-license': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "1503:4cca742b:044a8236"
+  },
+  "base.json": {
+   "fp": "1614:8c22ed26:9447bd52"
+  },
+  "behat.json": {
+   "fp": "173:f37b332a:b40f601f"
+  },
+  "bettercodehub.json": {
+   "fp": "99:a05101ec:10b7be3d"
+  },
+  "bigconfig.json": {
+   "fp": "567:8566e078:ef0c3fd9"
+  },
+  "bigquery-table.json": {
+   "fp": "300:e7a400ec:6b1fca6e"
+  },
+  "bitrise-step.json": {
+   "fp": "640:55a1dc53:b8631b63"
+  },
+  "bitrise.json": {
+   "fp": "1610:f2f9d054:a35c996a"
+  },
+  "block.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/WordPress/gutenberg/trunk/schemas/json/block.json': Unable to load schema from 'https://raw.githubusercontent.com/WordPress/gutenberg/trunk/schemas/json/block.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:6183ccc2:596e62d3"
+  },
+  "bmml.json": {
+   "fp": "992:2d77431c:a8b8a470"
+  },
+  "bootstraprc.json": {
+   "fp": "172:ebb61112:676622a2"
+  },
+  "bosh-bpm-config.json": {
+   "fp": "328:9c4743ae:9d7d599a"
+  },
+  "bosh-cpi-config.json": {
+   "fp": "99:ff939b84:9b9245d5"
+  },
+  "bosh-deploy-config.json": {
+   "fp": "93:99530d14:9f911f2d"
+  },
+  "bosh-job-spec.json": {
+   "fp": "247:73487000:35b2200f"
+  },
+  "bosh-ops-file.json": {
+   "fp": "93:ff5b03cc:22d0f8a3"
+  },
+  "bosh-package-spec.json": {
+   "fp": "82:e3a51c96:1fca812a"
+  },
+  "bower.json": {
+   "fp": "174:12084093:390f8495"
+  },
+  "bowerrc.json": {
+   "fp": "141:9223cb4f:af1b99ac"
+  },
+  "boyka-config.json": {
+   "fp": "335:a2883b54:d532db55"
+  },
+  "bozr.json": {
+   "fp": "43:40bdb12a:2dc76b23"
+  },
+  "bpkg.json": {
+   "fp": "88:613908f0:3544e29e"
+  },
+  "browser.i18n.json": {
+   "fp": "93:4e76f4ce:589d086d"
+  },
+  "buf.gen.json": {
+   "fp": "251:2dfe8d39:03cf5390"
+  },
+  "buf.json": {
+   "fp": "1497:3b9dc134:69897591"
+  },
+  "buf.lock.json": {
+   "fp": "67:ada92e2d:80116f82"
+  },
+  "buf.plugin.json": {
+   "fp": "172:9ed6474f:5e479ad1"
+  },
+  "buf.policy.json": {
+   "fp": "289:45fec5a8:117004df"
+  },
+  "buf.work.json": {
+   "fp": "27:23936e3a:a0f0f479"
+  },
+  "bukkit-plugin.json": {
+   "fp": "304:5abcf512:c74558f2"
+  },
+  "bun-lock.json": {
+   "fp": "218:13796ee3:4c8548e7"
+  },
+  "bundleconfig.json": {
+   "fp": "243:40f56f08:8b6f46e1"
+  },
+  "bunfig.json": {
+   "fp": "665:069ba3cc:60492be9"
+  },
+  "bungee-plugin.json": {
+   "fp": "59:17facfd9:e7e0acba"
+  },
+  "bxci.schema-1.0.1.json": {
+   "fp": "442:55292bda:d5076bb4"
+  },
+  "bxci.schema-1.0.json": {
+   "fp": "443:b844a1d0:d9c0e8bb"
+  },
+  "bxci.schema-2.0.0.json": {
+   "fp": "528:6a4f8012:1aca306a"
+  },
+  "bxci.schema-2.x.json": {
+   "fp": "956:841d68d0:fbb4fd7a"
+  },
+  "bxci.schema-3.x.json": {
+   "fp": "993:f1dc9fb9:c7cd6a5c"
+  },
+  "cargo-config.json": {
+   "fp": "5868:63f98a54:e271cfda"
+  },
+  "cargo-lints-cargo.json": {
+   "fp": "399:3755ab05:06bd5376"
+  },
+  "cargo-lints-clippy.json": {
+   "fp": "23508:72ac0741:4f6f2f29"
+  },
+  "cargo-lints-rust.json": {
+   "fp": "6796:97328fac:12c96bb6"
+  },
+  "cargo-lints-rustdoc.json": {
+   "fp": "425:ec4d8315:37269104"
+  },
+  "cargo-make.json": {
+   "fp": "1685:31acc648:dcea5219"
+  },
+  "cargo-mutants-config.json": {
+   "fp": "210:3d04368c:daa1cb74"
+  },
+  "cargo.json": {
+   "fp": "5313:f1386b74:2fe20b03"
+  },
+  "case_schema.json": {
+   "fp": "155:df3ab823:6f034238"
+  },
+  "catalog-info.json": {
+   "fp": "674:16185112:d02e8b04"
+  },
+  "cdk.json": {
+   "fp": "38:7c6e481d:78c5eee3"
+  },
+  "cfgd-config-0.10.0.json": {
+   "fp": "1311:d2105fba:f247fdfd"
+  },
+  "cfgd-config-0.11.0.json": {
+   "fp": "1343:7db09152:a6b5871f"
+  },
+  "cfgd-config-0.12.0.json": {
+   "fp": "1352:f26e76a7:397b44d5"
+  },
+  "cfgd-config-0.5.0.json": {
+   "fp": "1152:268cb4c4:f5aa8b48"
+  },
+  "cfgd-configsource-0.10.0.json": {
+   "fp": "1109:f8cf24c2:fe931dc3"
+  },
+  "cfgd-configsource-0.11.0.json": {
+   "fp": "1112:105a48aa:6a764f08"
+  },
+  "cfgd-configsource-0.12.0.json": {
+   "fp": "1051:7f8e8cf3:6da23854"
+  },
+  "cfgd-configsource-0.5.0.json": {
+   "fp": "907:dfc8ffde:e26bc173"
+  },
+  "cfgd-module-0.10.0.json": {
+   "fp": "669:cd9bb09d:2093a708"
+  },
+  "cfgd-module-0.11.0.json": {
+   "fp": "671:edfd8bb0:55d32c13"
+  },
+  "cfgd-module-0.12.0.json": {
+   "fp": "677:2e08208d:d38ff508"
+  },
+  "cfgd-module-0.5.0.json": {
+   "fp": "459:5352a23f:83cdee76"
+  },
+  "cfgd-profile-0.10.0.json": {
+   "fp": "1146:69f06379:6b39244d"
+  },
+  "cfgd-profile-0.11.0.json": {
+   "fp": "1168:c4d3454c:7341e534"
+  },
+  "cfgd-profile-0.12.0.json": {
+   "fp": "1204:a69b63f0:cdfeb73e"
+  },
+  "cfgd-profile-0.5.0.json": {
+   "fp": "786:30e7f004:86c10972"
+  },
+  "changepacks.json": {
+   "fp": "48:720d237d:b9dc2e67"
+  },
+  "chart-lock.json": {
+   "fp": "49:0c7bd7f9:5e6d96ce"
+  },
+  "chart.json": {
+   "fp": "241:46a11aa4:b5b485b3"
+  },
+  "cheatsheets.json": {
+   "fp": "154:a96757d0:5a9fdbe4"
+  },
+  "chezmoi.json": {
+   "fp": "1807:59cde89e:826605dd"
+  },
+  "chisel-slices.json": {
+   "fp": "71:7a51fa94:69f79d71"
+  },
+  "chrome-extension-locales-messages.json": {
+   "fp": "43:c87743d7:24ec78c2"
+  },
+  "chrome-manifest.json": {
+   "fp": "939:99a3bcda:98816179"
+  },
+  "chutzpah.json": {
+   "fp": "545:07a06b86:f6340b9b"
+  },
+  "cibuildwheel.json": {
+   "fp": "83:0d1a0d9f:30b3f220"
+  },
+  "cinnamon-spice-metadata.json": {
+   "fp": "138:56b7bdd3:7ea1eef9"
+  },
+  "cinnamon-spice-settings.json": {
+   "fp": "1140:4763c03e:71ebe68e"
+  },
+  "cinnamon-spice.info.json": {
+   "fp": "93:cbea7934:428f35c7"
+  },
+  "circleciconfig.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/CircleCI-Public/circleci-yaml-language-server/refs/heads/main/schema.json': Unable to load schema from 'https://raw.githubusercontent.com/CircleCI-Public/circleci-yaml-language-server/refs/heads/main/schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "9:fefde69d:2744f028"
+  },
+  "clang-format-18.x.json": {
+   "fp": "1382:f4dc3819:43bf1e69"
+  },
+  "clang-format-21.x.json": {
+   "fp": "1615:ee12a1ec:459a2ecb"
+  },
+  "clang-format.json": {
+   "fp": "1618:00af4634:a4f3b554"
+  },
+  "clang-tidy.json": {
+   "fp": "139:0c0a8901:73dbf554"
+  },
+  "clangd.json": {
+   "fp": "728:691e9da7:76113f0d"
+  },
+  "clasp.json": {
+   "fp": "45:121c5dc9:315d7aca"
+  },
+  "claude-code-keybindings.json": {
+   "fp": "386:1eab6035:26cdb2cd"
+  },
+  "claude-code-launch.json": {
+   "fp": "226:d7732563:5ba29295"
+  },
+  "claude-code-marketplace.json": {
+   "fp": "199:548a1d49:ebb220da"
+  },
+  "claude-code-plugin-manifest.json": {
+   "fp": "389:d5b94315:485b4a56"
+  },
+  "claude-code-settings.json": {
+   "fp": "3988:de5ce249:b55d7711"
+  },
+  "clib.json": {
+   "fp": "70:ed218ed7:e22c820f"
+  },
+  "cloud-run-v1.json": {
+   "fp": "1736:83bc9452:9c0ab26a"
+  },
+  "cloud-sdk-pipeline-config-schema.json": {
+   "fp": "620:756944d3:33c574b3"
+  },
+  "cloudbuild.json": {
+   "fp": "1058:f90c7110:6781b954"
+  },
+  "cloudfoundry-application-manifest.json": {
+   "fp": "635:13c44a7f:b0eb91f4"
+  },
+  "cloudify.json": {
+   "fp": "10775:dac060b1:bb866cb2"
+  },
+  "codeclimate.json": {
+   "fp": "152:5253442e:502825cc"
+  },
+  "codecov.json": {
+   "fp": "331:04286fee:7175e47b"
+  },
+  "codex-hooks.json": {
+   "fp": "301:9434c1a4:7fcec013"
+  },
+  "codex-plugin-manifest.json": {
+   "fp": "397:305d1b06:f1acf1c9"
+  },
+  "codex-skill-metadata.json": {
+   "fp": "133:41c67ca2:763c2f51"
+  },
+  "coffeelint.json": {
+   "fp": "555:b6ed1ab4:a6f31f53"
+  },
+  "commands.json": {
+   "fp": "97:4b69c443:e096077e"
+  },
+  "commit-check.json": {
+   "fp": "347:53369723:e2abdf84"
+  },
+  "commitlintrc.json": {
+   "fp": "94:bcf6d6d9:2f6cd21b"
+  },
+  "compile-commands.json": {
+   "fp": "97:0cc6ea01:97a6254a"
+  },
+  "compilerconfig.json": {
+   "fp": "512:031e6d01:da403bd5"
+  },
+  "compilerdefaults.json": {
+   "fp": "369:774225d2:1a79d79f"
+  },
+  "complexipy.json": {
+   "fp": "334:855ceb3f:ba41a1b3"
+  },
+  "component-detection-manifest.json": {
+   "fp": "630:c95437ca:c20d3810"
+  },
+  "component.json": {
+   "fp": "274:54f742ba:ccaeb0b4"
+  },
+  "container-structure-test.json": {
+   "fp": "329:0a9f0e8f:843b4f68"
+  },
+  "content-security-policy-report-2.json": {
+   "fp": "57:1070bcea:7cd6e313"
+  },
+  "contextive-glossary.json": {
+   "fp": "42:f58d3f80:c82251dc"
+  },
+  "cosmos-config.json": {
+   "fp": "235:ae04d35c:fb7f19df"
+  },
+  "creatomic.json": {
+   "fp": "103:cb956688:659f07ff"
+  },
+  "crowdin.json": {
+   "fp": "185:7214d9ca:85672115"
+  },
+  "crucible-code-schema.json": {
+   "fp": "738:2a12131f:613a2bdb"
+  },
+  "cryproj.52.schema.json": {
+   "fp": "2794:3f14cfe9:cb7d46a1"
+  },
+  "cryproj.53.schema.json": {
+   "fp": "2809:f4e3ff8c:3cb11f09"
+  },
+  "cryproj.54.schema.json": {
+   "fp": "2815:54df2b2f:890b2c30"
+  },
+  "cryproj.55.schema.json": {
+   "fp": "2821:9d6c18e9:e87a1fc2"
+  },
+  "cryproj.dev.schema.json": {
+   "fp": "2821:22692ce4:e1a181d5"
+  },
+  "cryproj.json": {
+   "fp": "2825:28ff34b5:7403b0aa"
+  },
+  "csscomb.json": {
+   "fp": "135:96a1ce49:a4bcdc3c"
+  },
+  "csslintrc.json": {
+   "fp": "265:e531cf7f:5872d180"
+  },
+  "ctfd.json": {
+   "fp": "1258:5ef1deee:0e6a1d94"
+  },
+  "dart-build.json": {
+   "fp": "574:393c8e37:51af8d19"
+  },
+  "dart-test.json": {
+   "fp": "417:ad695fa9:72d22e7a"
+  },
+  "databricks-asset-bundles.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://github.com/databricks/cli/releases/latest/download/jsonschema.json': Unable to load schema from 'https://github.com/databricks/cli/releases/latest/download/jsonschema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:874b5742:67c8a6cb"
+  },
+  "databricks-metric-view.json": {
+   "fp": "540:f38a549b:cca24aad"
+  },
+  "datalogic-scan2deploy-android.json": {
+   "fp": "714:904cf104:2ccd7cd4"
+  },
+  "datalogic-scan2deploy-ce.json": {
+   "fp": "429:df1c294c:c5d8967b"
+  },
+  "debugsettings.json": {
+   "fp": "114:81fcf734:b9913e60"
+  },
+  "declarative-automation-bundles.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://github.com/databricks/cli/releases/latest/download/jsonschema.json': Unable to load schema from 'https://github.com/databricks/cli/releases/latest/download/jsonschema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:874b5742:67c8a6cb"
+  },
+  "dein.json": {
+   "fp": "705:91003171:a191057e"
+  },
+  "dep-sync.json": {
+   "fp": "60:fa378cfd:93fa1acb"
+  },
+  "dependabot-2.0.json": {
+   "fp": "1634:3b594152:bb1be5aa"
+  },
+  "dependabot.json": {
+   "fp": "94:b7a48468:086244b4"
+  },
+  "deployed.json": {
+   "fp": "224:d4c5f21e:f818b9b2"
+  },
+  "detekt-1.14.1.json": {
+   "fp": "1342:3f20d66c:2a94a552"
+  },
+  "detekt-1.22.0.json": {
+   "fp": "2589:43c468d3:983b509a"
+  },
+  "devinit.schema-1.0.json": {
+   "fp": "110:4389ea65:f68ea75f"
+  },
+  "devinit.schema-2.0.json": {
+   "fp": "123:7865dfdb:d5da7e3c"
+  },
+  "devinit.schema-3.0.json": {
+   "fp": "113:d9428d70:2012d205"
+  },
+  "devinit.schema-4.0.json": {
+   "fp": "115:91716974:d824ebaf"
+  },
+  "devinit.schema-5.0.json": {
+   "fp": "113:d871b118:972fdc6d"
+  },
+  "devinit.schema-6.0.json": {
+   "fp": "115:0595d7dc:46907707"
+  },
+  "devup.json": {
+   "fp": "153:6ebd7c9f:55ba52fa"
+  },
+  "djlint.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://djlint.com/schema/djlint.json': Unable to load schema from 'https://djlint.com/schema/djlint.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "7:4c73923c:13bbf3d5"
+  },
+  "docfx.json": {
+   "fp": "793:d89f0446:c959653f"
+  },
+  "docker-bake.json": {
+   "fp": "474:e3c91b8a:a29e2cd6"
+  },
+  "docker-extension-metadata.json": {
+   "fp": "70:61120020:f1780dec"
+  },
+  "dockerd.json": {
+   "fp": "461:a7f0c702:78c8b267"
+  },
+  "docs-mcp-manifest.json": {
+   "fp": "100:cd3f8f81:463db315"
+  },
+  "dofigen.json": {
+   "fp": "1743:f204873c:c0cea98b"
+  },
+  "dotnet-releases-index.json": {
+   "fp": "243:b3176b5c:f750c7a9"
+  },
+  "dotnet-tools.json": {
+   "fp": "43:2ba4b8fa:9b5a7965"
+  },
+  "dotnetcli.host.json": {
+   "fp": "48:a9bb5a32:05c6d4a8"
+  },
+  "drone.json": {
+   "fp": "1255:b5d1ceee:138666e5"
+  },
+  "drupal-breakpoints.json": {
+   "fp": "40:37051e4f:b4c6b941"
+  },
+  "drupal-config.json": {
+   "fp": "157:e190fa72:048f78cb"
+  },
+  "drupal-info.json": {
+   "fp": "209:897aaa85:1484dba2"
+  },
+  "drupal-layouts.json": {
+   "fp": "74:c3cd6e5e:735296e6"
+  },
+  "drupal-libraries.json": {
+   "fp": "173:f463b7be:559e1a07"
+  },
+  "drupal-links-action.json": {
+   "fp": "58:20f49a4f:9e07ca41"
+  },
+  "drupal-links-contextual.json": {
+   "fp": "56:7ab2cd1c:a0578996"
+  },
+  "drupal-links-menu.json": {
+   "fp": "109:ac670e47:d654bde0"
+  },
+  "drupal-links-task.json": {
+   "fp": "60:8c211557:eaf3adfb"
+  },
+  "drupal-migration.json": {
+   "fp": "144:3b276b0c:5d92ec32"
+  },
+  "drupal-permissions.json": {
+   "fp": "39:1ec66f09:43ffd428"
+  },
+  "drupal-recipe.json": {
+   "fp": "386:8c1bebf2:2a8351fa"
+  },
+  "drupal-routing.json": {
+   "fp": "136:f44cba8d:11b5b145"
+  },
+  "drupal-services.json": {
+   "fp": "37:b71efe5e:24848bfb"
+  },
+  "drush.site.yml.json": {
+   "fp": "97:c79def01:ee0ac5d8"
+  },
+  "dss-2.0.0.json": {
+   "fp": "2248:b9f8ba60:f774bc5e"
+  },
+  "dtool-dataset-metadata-1.0.json": {
+   "fp": "89:10f02c3d:0e55e366"
+  },
+  "dust.json": {
+   "fp": "134:f14909d7:b79b5089"
+  },
+  "easyvcr-net.json": {
+   "fp": "99:d9d07d85:cc346a60"
+  },
+  "electron-builder.json": {
+   "fp": "4400:721607d2:31e94126"
+  },
+  "elgato-stream-deck-plugin.json": {
+   "fp": "245:8c2bfdfb:bc162f8e"
+  },
+  "elm.json": {
+   "fp": "276:7faed2f6:2d3f5d6c"
+  },
+  "embrace-config-schema-1.0.0.json": {
+   "fp": "155:6f88f78d:50a597c4"
+  },
+  "emmet.json": {
+   "fp": "116:73301bf2:6bb3d86a"
+  },
+  "enonic-xp-admin-extension-8.0.0-B4.json": {
+   "fp": "93:747da430:99991fb9"
+  },
+  "enonic-xp-admin-extension-8.0.0-B5.json": {
+   "fp": "93:c560fa09:f1720bf0"
+  },
+  "enonic-xp-admin-extension-8.0.0.json": {
+   "fp": "93:78b4d4af:52ab4dc4"
+  },
+  "enonic-xp-admin-tool-8.0.0-B4.json": {
+   "fp": "100:73b8b47e:36a182ba"
+  },
+  "enonic-xp-admin-tool-8.0.0-B5.json": {
+   "fp": "100:a40dfadd:32118883"
+  },
+  "enonic-xp-admin-tool-8.0.0.json": {
+   "fp": "100:1eb4fc2f:7881d94f"
+  },
+  "enonic-xp-api-8.0.0-B4.json": {
+   "fp": "100:c3fdc7c3:89e535ff"
+  },
+  "enonic-xp-api-8.0.0-B5.json": {
+   "fp": "100:50f5f94b:93519d57"
+  },
+  "enonic-xp-api-8.0.0.json": {
+   "fp": "100:3fedf40b:7b8f4fa7"
+  },
+  "enonic-xp-application-8.0.0-B4.json": {
+   "fp": "90:eab94154:43d45e06"
+  },
+  "enonic-xp-application-8.0.0-B5.json": {
+   "fp": "90:162560ae:10b879cc"
+  },
+  "enonic-xp-application-8.0.0.json": {
+   "fp": "90:db05555a:daef7324"
+  },
+  "enonic-xp-cms-8.0.0-B4.json": {
+   "fp": "1934:68d154ae:c986e628"
+  },
+  "enonic-xp-cms-8.0.0-B5.json": {
+   "fp": "1930:64bef075:2022f77b"
+  },
+  "enonic-xp-cms-8.0.0.json": {
+   "fp": "1930:a7251e13:70a41f83"
+  },
+  "enonic-xp-content-type-8.0.0-B4.json": {
+   "fp": "1967:1c522c9d:a788d79c"
+  },
+  "enonic-xp-content-type-8.0.0-B5.json": {
+   "fp": "1967:a1af2660:d1b1f3b1"
+  },
+  "enonic-xp-content-type-8.0.0.json": {
+   "fp": "1967:f014d9ae:05ad3c89"
+  },
+  "enonic-xp-form-fragment-8.0.0-B4.json": {
+   "fp": "1918:13165009:2b1de007"
+  },
+  "enonic-xp-form-fragment-8.0.0-B5.json": {
+   "fp": "1918:3dcd12de:30dcf49a"
+  },
+  "enonic-xp-form-fragment-8.0.0.json": {
+   "fp": "1918:f454c094:1ed224d6"
+  },
+  "enonic-xp-idprovider-8.0.0-B4.json": {
+   "fp": "1849:a19de073:301cef88"
+  },
+  "enonic-xp-idprovider-8.0.0-B5.json": {
+   "fp": "1849:9edea513:b5e24c20"
+  },
+  "enonic-xp-idprovider-8.0.0.json": {
+   "fp": "1849:722663e5:3079267a"
+  },
+  "enonic-xp-layout-8.0.0-B4.json": {
+   "fp": "1935:7c88f465:9a6c9c1a"
+  },
+  "enonic-xp-layout-8.0.0-B5.json": {
+   "fp": "1935:6af64059:2d73ef6e"
+  },
+  "enonic-xp-layout-8.0.0.json": {
+   "fp": "1935:908a2d1d:11778f22"
+  },
+  "enonic-xp-macro-8.0.0-B4.json": {
+   "fp": "1733:09ad3335:eb2b821a"
+  },
+  "enonic-xp-macro-8.0.0-B5.json": {
+   "fp": "1735:204d1f03:9199127e"
+  },
+  "enonic-xp-macro-8.0.0.json": {
+   "fp": "1733:b8cc0636:a398228f"
+  },
+  "enonic-xp-mixin-8.0.0-B4.json": {
+   "fp": "1927:1c827ebc:6aa323c1"
+  },
+  "enonic-xp-mixin-8.0.0-B5.json": {
+   "fp": "1930:3205d459:a171bfbb"
+  },
+  "enonic-xp-mixin-8.0.0.json": {
+   "fp": "1930:ab036cff:2fed8b01"
+  },
+  "enonic-xp-page-8.0.0-B4.json": {
+   "fp": "1935:6765909e:4ef08983"
+  },
+  "enonic-xp-page-8.0.0-B5.json": {
+   "fp": "1938:018d12f3:73941435"
+  },
+  "enonic-xp-page-8.0.0.json": {
+   "fp": "1935:34ba4dbe:7dc617bb"
+  },
+  "enonic-xp-part-8.0.0-B4.json": {
+   "fp": "1930:1eb8a962:ac1e0e78"
+  },
+  "enonic-xp-part-8.0.0-B5.json": {
+   "fp": "1927:9db7e9d5:1c23d87e"
+  },
+  "enonic-xp-part-8.0.0.json": {
+   "fp": "1930:2bb00934:e7e57d22"
+  },
+  "enonic-xp-service-8.0.0-B4.json": {
+   "fp": "54:b19a6258:025eacda"
+  },
+  "enonic-xp-service-8.0.0-B5.json": {
+   "fp": "54:2f02fdda:83088f50"
+  },
+  "enonic-xp-service-8.0.0.json": {
+   "fp": "54:b64397c0:84e57dc2"
+  },
+  "enonic-xp-site-8.0.0-B4.json": {
+   "fp": "158:07e35796:769f52c2"
+  },
+  "enonic-xp-site-8.0.0-B5.json": {
+   "fp": "158:19c55d82:1cc8d98e"
+  },
+  "enonic-xp-site-8.0.0.json": {
+   "fp": "158:ddfca0aa:c9732a86"
+  },
+  "enonic-xp-style-8.0.0-B4.json": {
+   "fp": "100:bcf7a41a:deb23ca0"
+  },
+  "enonic-xp-style-8.0.0-B5.json": {
+   "fp": "100:d76ffe0d:ad088b05"
+  },
+  "enonic-xp-style-8.0.0.json": {
+   "fp": "100:c97b1fc9:465ba973"
+  },
+  "enonic-xp-task-8.0.0-B4.json": {
+   "fp": "1858:a54d188d:2f5d3edd"
+  },
+  "enonic-xp-task-8.0.0-B5.json": {
+   "fp": "1858:704f7237:5f5b1593"
+  },
+  "enonic-xp-task-8.0.0.json": {
+   "fp": "1858:8332e809:f7a35c89"
+  },
+  "enonic-xp-webapp-8.0.0-B4.json": {
+   "fp": "71:42b91f03:a1e958a6"
+  },
+  "enonic-xp-webapp-8.0.0-B5.json": {
+   "fp": "71:f33b3463:677836be"
+  },
+  "enonic-xp-webapp-8.0.0.json": {
+   "fp": "71:d7a9ca31:4acd08bc"
+  },
+  "epr-manifest.json": {
+   "fp": "96:06950abf:00176f4b"
+  },
+  "es6importsorterrc.json": {
+   "fp": "61:f57b8c68:baa007eb"
+  },
+  "eslint-suppressions.json": {
+   "fp": "69:66f26df4:72e7761f"
+  },
+  "eslintrc.json": {
+   "fp": "3534:80d9eaec:f7bc8dcc"
+  },
+  "esmrc.json": {
+   "fp": "88:868dcb3a:ec2849e4"
+  },
+  "esquio.json": {
+   "fp": "86:8f10a864:4f600d4e"
+  },
+  "ethereum-erc1155.json": {
+   "fp": "49:0223cea2:2952f875"
+  },
+  "ethereum-erc721.json": {
+   "fp": "21:0a421e08:b557bbd1"
+  },
+  "evidence-bundle.json": {
+   "fp": "1633:4b103412:91fc2815"
+  },
+  "evolving-resolutive-process-notation-1.0.json": {
+   "fp": "205:5fcb451a:b01cf52d"
+  },
+  "expo-37.0.0.json": {
+   "fp": "366:956fbe95:e58b876d"
+  },
+  "expo-38.0.0.json": {
+   "fp": "351:178d83e3:3499da22"
+  },
+  "expo-39.0.0.json": {
+   "fp": "367:8c3f34c8:58e02bab"
+  },
+  "expo-40.0.0.json": {
+   "fp": "442:6cfe8498:14d88378"
+  },
+  "expo-41.0.0.json": {
+   "fp": "456:dbe23485:acc2bf3f"
+  },
+  "expo-42.0.0.json": {
+   "fp": "448:4310929a:04ed3e72"
+  },
+  "expo-46.0.0.json": {
+   "fp": "456:f4398ea9:de93e04f"
+  },
+  "expo-50.0.0.json": {
+   "fp": "423:a7819ee2:72bbe9a3"
+  },
+  "expo-52.0.0.json": {
+   "fp": "428:52399fd1:a4a4887f"
+  },
+  "expo-53.0.0.json": {
+   "fp": "329:a0fa5838:97811365"
+  },
+  "expo-54.0.0.json": {
+   "fp": "340:1fe975d5:47599507"
+  },
+  "expo-55.0.0.json": {
+   "fp": "314:d40e84bc:5294536a"
+  },
+  "expo-56.0.0.json": {
+   "fp": "294:060e0e02:ce6ed3f8"
+  },
+  "expo-57.0.0.json": {
+   "fp": "294:ace64cca:592ff0f8"
+  },
+  "fabric.mod.json": {
+   "fp": "449:bb25e352:3bcbea2f"
+  },
+  "factorial-drupal-breakpoints-css-0.2.0.json": {
+   "fp": "257:02c8d40a:3bc7c44d"
+  },
+  "falco.json": {
+   "fp": "515:c60dc59a:4691e3c7"
+  },
+  "feed-1.json": {
+   "fp": "436:d864ee7e:b2aedb20"
+  },
+  "feed.json": {
+   "fp": "520:5553aa61:34aa133d"
+  },
+  "first-timers.json": {
+   "fp": "31:e20cfa27:3eae7fa2"
+  },
+  "flatpak-manifest.json": {
+   "fp": "2153:6bd6df5d:ab63ef70"
+  },
+  "fly.json": {
+   "fp": "702:2a93bdef:ad56e22f"
+  },
+  "foundryvtt-base-package-manifest.json": {
+   "fp": "849:96c2de04:2a96a779"
+  },
+  "foundryvtt-module-manifest.json": {
+   "fp": "439:ded3529f:250c8b7a"
+  },
+  "foundryvtt-system-manifest.json": {
+   "fp": "465:a826b073:affc07c6"
+  },
+  "foundryvtt-template.json": {
+   "fp": "114:50e38385:dea2726d"
+  },
+  "foundryvtt-world-manifest.json": {
+   "fp": "519:f99126e8:465b00ad"
+  },
+  "foxx-manifest.json": {
+   "fp": "167:cbe7310d:29e1df3c"
+  },
+  "function.json": {
+   "fp": "595:24bd1b67:23fb6f18"
+  },
+  "gadget-yaml.json": {
+   "fp": "309:31ab32b3:a7340324"
+  },
+  "gama.json": {
+   "fp": "80:12c63ca3:ec0512db"
+  },
+  "gaspar-1.0.json": {
+   "fp": "143:2f9d6c6b:bc02331c"
+  },
+  "gaspar-3.0.json": {
+   "fp": "197:eb042d6a:f881e579"
+  },
+  "gcp-blueprint-metadata.json": {
+   "fp": "1378:5154e166:3e0368be"
+  },
+  "gematik-test-hcpis.json": {
+   "fp": "76:4da3026d:cb63bd03"
+  },
+  "gematik-test-hcps.json": {
+   "fp": "78:c23a4ae7:903ccf95"
+  },
+  "gematik-test-insurances.json": {
+   "fp": "87:f8c686d5:67b01fa2"
+  },
+  "gematik-test-patients.json": {
+   "fp": "114:86f2919f:d4d5ed7b"
+  },
+  "gematik-tiger.json": {
+   "fp": "1326:92251167:3bb22d5d"
+  },
+  "geojson.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://geojson.org/schema/GeoJSON.json': Unable to load schema from 'https://geojson.org/schema/GeoJSON.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "8:a721a556:b1d71348"
+  },
+  "git-cliff.json": {
+   "fp": "869:53f7283a:8e17ef95"
+  },
+  "gitea-issue-config.json": {
+   "fp": "48:0ec66d10:025f9ea4"
+  },
+  "gitea-issue-forms.json": {
+   "fp": "307:6a7ac650:60bf3701"
+  },
+  "github-action.json": {
+   "fp": "629:7e4cf9da:69ada29b"
+  },
+  "github-cli-config.json": {
+   "fp": "144:f00398b2:5423a700"
+  },
+  "github-cli-hosts.json": {
+   "fp": "225:a38b94c4:4b635cb7"
+  },
+  "github-discussion.json": {
+   "fp": "49:9c229205:a8329ebe"
+  },
+  "github-funding.json": {
+   "fp": "146:6c01f02b:ac96e193"
+  },
+  "github-issue-config.json": {
+   "fp": "48:f443f863:73e18efd"
+  },
+  "github-issue-forms.json": {
+   "fp": "328:82239472:49ea7ce6"
+  },
+  "github-pages-jekyll.json": {
+   "fp": "803:c3834a59:47d121e6"
+  },
+  "github-prompt.json": {
+   "fp": "99:3cb433bc:02db16c7"
+  },
+  "github-release-config.json": {
+   "fp": "30:bf27b706:f1e19be6"
+  },
+  "github-secret-scanning.json": {
+   "fp": "24:df64410f:667f82ed"
+  },
+  "github-workflow-template-properties.json": {
+   "fp": "928:dd0d4c71:0fcdb6cb"
+  },
+  "github-workflow.json": {
+   "fp": "1368:dfc99449:394f5f2f"
+  },
+  "gitleaks.json": {
+   "fp": "683:611243ae:fc83a92d"
+  },
+  "gitversion.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://gitversion.net/schemas/7.0/GitVersion.configuration.json': Unable to load schema from 'https://gitversion.net/schemas/7.0/GitVersion.configuration.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "8:8dc378d7:58e4d007"
+  },
+  "glamour-style.json": {
+   "fp": "4244:a2b87f5f:0e4cdc91"
+  },
+  "glazewm.json": {
+   "fp": "1235:3cfeff5e:690c2f1f"
+  },
+  "global.json": {
+   "fp": "75:82e0f3d4:2fb6b14d"
+  },
+  "golangci-lint.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://golangci-lint.run/jsonschema/golangci.jsonschema.json': Unable to load schema from 'https://golangci-lint.run/jsonschema/golangci.jsonschema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "8:c6254d56:95eb91cc"
+  },
+  "gollama.json": {
+   "fp": "59:dfe4fe9f:b4a97f40"
+  },
+  "gpc.json": {
+   "fp": "28:b4ab4f82:76afd4b6"
+  },
+  "grafana-dashboard-5.x.json": {
+   "fp": "115:81a6ab87:3d1f69d2"
+  },
+  "grpc-api-gateway.json": {
+   "fp": "2421:aa015fc8:5799f769"
+  },
+  "grunt-clean-task.json": {
+   "fp": "131:1a9fc5ca:12f7a45f"
+  },
+  "grunt-copy-task.json": {
+   "fp": "81:cbaa3166:9847b97d"
+  },
+  "grunt-cssmin-task.json": {
+   "fp": "95:7816fbd8:980c2419"
+  },
+  "grunt-jshint-task.json": {
+   "fp": "276:225ab1e8:b9e7fb5c"
+  },
+  "grunt-task.json": {
+   "fp": "161:ac023d9d:d45fc8ba"
+  },
+  "grunt-watch-task.json": {
+   "fp": "285:2f5712c2:eb0dc7f5"
+  },
+  "haijun-box.json": {
+   "fp": "232:61a2e985:b4a72d1f"
+  },
+  "haijun-changesets.json": {
+   "fp": "134:0ad22bfe:ba59b96a"
+  },
+  "haijun-code-marketplace.json": {
+   "fp": "132:f6e8bf35:3d250bb7"
+  },
+  "haijun-code-plugin-manifest.json": {
+   "fp": "384:f6812a0d:043a58b5"
+  },
+  "haijun-code-settings.json": {
+   "fp": "394:d7a494c6:3c27f686"
+  },
+  "haijun-release-please.json": {
+   "fp": "225:cfee33d2:337f1d9d"
+  },
+  "haijun-tracks-discovery.json": {
+   "fp": "159:3d00c15e:efbf8539"
+  },
+  "haijun-turborepo.json": {
+   "fp": "205:70e9ed9d:288dbe20"
+  },
+  "haijun-voice.json": {
+   "fp": "234:11167d14:2216d410"
+  },
+  "hammerkit.json": {
+   "fp": "740:62340a5e:0f7fb808"
+  },
+  "hatch.json": {
+   "fp": "1772:0684e3bd:444a97e9"
+  },
+  "haxelib.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/HaxeFoundation/haxelib/master/schema.json': Unable to load schema from 'https://raw.githubusercontent.com/HaxeFoundation/haxelib/master/schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:b2dacb0e:05c6146f"
+  },
+  "helmfile.json": {
+   "fp": "1750:d7075ea6:fef2b904"
+  },
+  "heloisa-marketplace.json": {
+   "fp": "71:e290b4d9:82cca954"
+  },
+  "hemtt-0.6.2.json": {
+   "fp": "382:90cd881e:78a99e1a"
+  },
+  "hias-hitf.json": {
+   "fp": "190:5b13b781:0df686a9"
+  },
+  "host-meta.json": {
+   "fp": "115:8db2d1a8:07ceb981"
+  },
+  "host.json": {
+   "fp": "1125:5077006f:1c4bed6a"
+  },
+  "htmlhint.json": {
+   "fp": "265:0704eac3:e8a7ea16"
+  },
+  "httpmockrc.json": {
+   "fp": "46:1d3da05f:d786e005"
+  },
+  "hugo-theme.json": {
+   "fp": "168:0c8c692d:f50c8339"
+  },
+  "hugo.json": {
+   "fp": "3226:a2b3405d:903aff43"
+  },
+  "huskyrc.json": {
+   "fp": "176:c03b6f1c:d972f962"
+  },
+  "hws-config.json": {
+   "fp": "351:7d5239d4:ca5c7591"
+  },
+  "ide.host.json": {
+   "fp": "327:b613d030:dea77fe7"
+  },
+  "imageoptimizer.json": {
+   "fp": "36:b1e1eae1:c4a710b3"
+  },
+  "img-catapult-psp-1.0.0.json": {
+   "fp": "206:16bc6544:657e79de"
+  },
+  "imgbotconfig.json": {
+   "fp": "63:c1378abd:6073c798"
+  },
+  "importmap.json": {
+   "fp": "27:f608031b:d44505c0"
+  },
+  "install.json": {
+   "fp": "501:a9ee4522:688c2197"
+  },
+  "intlayer.json": {
+   "fp": "557:8bc0e16c:cd979797"
+  },
+  "jasmine.json": {
+   "fp": "181:079c8aa4:84ffbf65"
+  },
+  "jasonette.json": {
+   "fp": "206:7ee6087f:5403f245"
+  },
+  "jdt.json": {
+   "fp": "166:944f7857:eea78f55"
+  },
+  "jekyll.json": {
+   "fp": "2162:1a2025bd:82228c3b"
+  },
+  "jest.json": {
+   "fp": "577:249f0a90:54efa307"
+  },
+  "jfrog-pipelines.json": {
+   "fp": "1717:1d2306e7:054b23b0"
+  },
+  "jovo-language-model.json": {
+   "fp": "107:3d7c34a7:69f6a0b8"
+  },
+  "jreleaser-1.10.0.json": {
+   "fp": "14691:e4a83a81:01d51670"
+  },
+  "jreleaser-1.11.0.json": {
+   "fp": "15045:e18a71a9:d84fa07c"
+  },
+  "jreleaser-1.12.0.json": {
+   "fp": "15388:bdbcfdc9:193268d9"
+  },
+  "jreleaser-1.13.0.json": {
+   "fp": "15652:fbfa9861:22d159c7"
+  },
+  "jreleaser-1.13.1.json": {
+   "fp": "15652:c65c946e:ca74f71e"
+  },
+  "jreleaser-1.14.0.json": {
+   "fp": "15655:86feaa0d:50581710"
+  },
+  "jreleaser-1.15.0.json": {
+   "fp": "15676:b7395237:958f8355"
+  },
+  "jreleaser-1.16.0.json": {
+   "fp": "16306:3bfc2d75:ee02caf3"
+  },
+  "jreleaser-1.17.0.json": {
+   "fp": "16460:deceaa82:7bbf4bd8"
+  },
+  "jreleaser-1.18.0.json": {
+   "fp": "17327:7bb47699:5b2b140a"
+  },
+  "jreleaser-1.19.0.json": {
+   "fp": "17335:141c9ecb:ad61c3d8"
+  },
+  "jreleaser-1.20.0.json": {
+   "fp": "18107:f6b0f138:a4f975eb"
+  },
+  "jreleaser-1.21.0.json": {
+   "fp": "18222:0bb157fb:5198c90f"
+  },
+  "jreleaser-1.22.0.json": {
+   "fp": "18362:f4414c7b:de0bf487"
+  },
+  "jreleaser-1.23.0.json": {
+   "fp": "18374:8b8baaa1:95b4d38b"
+  },
+  "jreleaser-1.24.0.json": {
+   "fp": "18449:32137eb5:dc67ff4c"
+  },
+  "jreleaser-1.25.0.json": {
+   "fp": "18467:970af6e5:e59da522"
+  },
+  "jreleaser-1.26.0.json": {
+   "fp": "18565:1020b139:fccffc48"
+  },
+  "jreleaser-1.27.0.json": {
+   "fp": "18565:133d8962:20921adf"
+  },
+  "jreleaser-1.6.0.json": {
+   "fp": "14455:8ea65ba9:9c95e14a"
+  },
+  "jreleaser-1.7.0.json": {
+   "fp": "14643:948cd933:8f316be0"
+  },
+  "jreleaser-1.8.0.json": {
+   "fp": "14643:a278464f:0c68ec4a"
+  },
+  "jreleaser-1.9.0.json": {
+   "fp": "14643:56fcb40a:6dcc7a5f"
+  },
+  "jsbeautifyrc-nested.json": {
+   "fp": "376:48bfa0bd:881aa0f3"
+  },
+  "jsbeautifyrc.json": {
+   "fp": "673:5cce3f90:76c23de5"
+  },
+  "jsconfig.json": {
+   "fp": "222:b9d4cab9:9f01c593"
+  },
+  "jscpd.json": {
+   "fp": "1149:9723f164:ee5b632b"
+  },
+  "jscsrc.json": {
+   "fp": "2963:20ed11dd:d9f903d8"
+  },
+  "jsdoc-1.0.0.json": {
+   "fp": "222:534db056:2d94e778"
+  },
+  "jshintrc.json": {
+   "fp": "427:bd99559f:70ea79e6"
+  },
+  "jsinspectrc.json": {
+   "fp": "43:77e9be36:b4a3f45f"
+  },
+  "json-api-1.0.json": {
+   "fp": "554:05a69fe4:675bddf4"
+  },
+  "json-patch.json": {
+   "fp": "85:f73a207a:e7af83f5"
+  },
+  "jsone.json": {
+   "fp": "1161:c5dec1f1:ea9cbe1e"
+  },
+  "jsonld.json": {
+   "fp": "207:987c429d:31c68dd8"
+  },
+  "jsontron-0.1.json": {
+   "fp": "58:7a06ae17:88a8b5b5"
+  },
+  "jsontron-0.2.json": {
+   "fp": "204:8488d492:7e768e02"
+  },
+  "k2f-manifest.json": {
+   "fp": "99:1d9b0092:476a9dbf"
+  },
+  "k2f-nodes.json": {
+   "fp": "390:020aa484:267aee00"
+  },
+  "k2f-styles.json": {
+   "fp": "261:433c55ca:081b2d49"
+  },
+  "kestra-0.18.0.json": {
+   "fp": "81860:52b2a624:c010a0e2"
+  },
+  "kestra-0.18.1.json": {
+   "fp": "81861:e455a361:561330d2"
+  },
+  "kestra-0.18.2.json": {
+   "fp": "81869:640a07bc:4fb8e51b"
+  },
+  "kestra-0.18.3.json": {
+   "fp": "81883:4aaba137:f400a6de"
+  },
+  "kestra-0.19.0.json": {
+   "fp": "88293:0cb02819:1fe77c58"
+  },
+  "kind-cluster.json": {
+   "fp": "355:ab6c83ea:a7c993bf"
+  },
+  "knowledge-unit.json": {
+   "fp": "280:5472abc2:a1dd466e"
+  },
+  "kode-ci-build-1.0.0.json": {
+   "fp": "498:a494c5cf:0ac1ff4b"
+  },
+  "kong_json_schema.json": {
+   "fp": "2656:bad8ed94:e96b7602"
+  },
+  "ksp-avc.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/linuxgurugamer/KSPAddonVersionChecker/master/KSP-AVC.schema.json': Unable to load schema from 'https://raw.githubusercontent.com/linuxgurugamer/KSPAddonVersionChecker/master/KSP-AVC.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:333330c6:80c273af"
+  },
+  "ksp-ckan.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/KSP-CKAN/CKAN/master/CKAN.schema': Unable to load schema from 'https://raw.githubusercontent.com/KSP-CKAN/CKAN/master/CKAN.schema': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:22d8a550:d58831c5"
+  },
+  "kubernetes-definitions.json": {
+   "fp": "23670:0ed3e983:d703c283"
+  },
+  "kustomization.json": {
+   "fp": "1523:3e69ceba:77d301b9"
+  },
+  "kya.json": {
+   "fp": "1715:4471cfd5:2ebb5f2a"
+  },
+  "label-commenter-config.json": {
+   "fp": "112:63c86ec1:fc6f066b"
+  },
+  "language-configuration.json": {
+   "fp": "199:a7b78b10:5a1b19eb"
+  },
+  "launchsettings.json": {
+   "fp": "438:4ed76af2:f2cc60ee"
+  },
+  "lazydocker.json": {
+   "fp": "319:151a38c4:dbc13623"
+  },
+  "lazygit.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json': Unable to load schema from 'https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "7:96d00c21:d2e2eec6"
+  },
+  "lefthook.json": {
+   "fp": "2252:eec0611e:d6edb760"
+  },
+  "lego.json": {
+   "fp": "94:045025e4:6cba1fba"
+  },
+  "lerna.json": {
+   "fp": "88:d58cfe44:40283722"
+  },
+  "lgtm.json": {
+   "fp": "108:6a06d44f:c0dc8713"
+  },
+  "libman.json": {
+   "fp": "200:943d4d28:d0963898"
+  },
+  "license-report-config.json": {
+   "fp": "107:b0d0bf6b:0ee984aa"
+  },
+  "licenses.1.json": {
+   "fp": "384:86850fb5:438f9cf7"
+  },
+  "linkinator-config.json": {
+   "fp": "102:e20397ab:cbca6841"
+  },
+  "lintstagedrc.schema.json": {
+   "fp": "232:4b037b30:660503fe"
+  },
+  "linutil-tab-data.json": {
+   "fp": "95:c528f75a:6fede239"
+  },
+  "linutil-tabs.json": {
+   "fp": "28:375d9d95:7b594af7"
+  },
+  "liquibase-3.2.json": {
+   "fp": "2623:eb72893e:d5306ee3"
+  },
+  "liquibase.json": {
+   "fp": "2628:302088d9:d115a95b"
+  },
+  "litertlm_manifest.json": {
+   "fp": "621:087920e0:ec512ef3"
+  },
+  "local.settings.json": {
+   "fp": "72:4101c794:f9ec285c"
+  },
+  "loki.json": {
+   "fp": "5627:7c1610d4:8ec156f7"
+  },
+  "loobin-1.0.json": {
+   "fp": "216:8cbdc73f:25aed70d"
+  },
+  "lsd-colors.json": {
+   "fp": "754:c1f8c8dd:b9e64fb9"
+  },
+  "lsd-config.json": {
+   "fp": "251:051ac16b:ee1094e4"
+  },
+  "lsd-icons.json": {
+   "fp": "71:ac40f9b6:790adedb"
+  },
+  "lsdlschema-0.7.json": {
+   "fp": "1705:b0c846a7:44cafe3c"
+  },
+  "lsdlschema-1.0.json": {
+   "fp": "1870:74982494:71a14b72"
+  },
+  "lsdlschema-1.2.json": {
+   "fp": "1899:acb3c6a7:49a5dc5c"
+  },
+  "lsdlschema-2.0.json": {
+   "fp": "2101:0f826ad5:49fdec38"
+  },
+  "lsdlschema-3.0.json": {
+   "fp": "2327:aa871a69:a3e92116"
+  },
+  "lsdlschema-3.1.json": {
+   "fp": "2337:b32a9583:6b2ffffe"
+  },
+  "lsdlschema-3.2.json": {
+   "fp": "2380:97bf9a02:fb3e97c8"
+  },
+  "lsdlschema-3.3.json": {
+   "fp": "2418:466acef3:7dcb29d3"
+  },
+  "lsdlschema-3.4.json": {
+   "fp": "2892:f34c74da:6eea4f1a"
+  },
+  "lsdlschema-3.5.json": {
+   "fp": "2984:f958a883:9e848e17"
+  },
+  "lsdlschema-4.0.json": {
+   "fp": "3020:8eca57e0:a631e8c2"
+  },
+  "lsdlschema-4.1.json": {
+   "fp": "3038:00418c96:6ddc1f74"
+  },
+  "lsdlschema.json": {
+   "fp": "10116:df3cb68a:ddfa3722"
+  },
+  "luaurc.json": {
+   "fp": "133:2d7a5ca1:c50e99ba"
+  },
+  "lychee.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://github.com/lycheeverse/lychee/releases/latest/download/schema.json': Unable to load schema from 'https://github.com/lycheeverse/lychee/releases/latest/download/schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:e140ad7c:230527b9"
+  },
+  "madge.json": {
+   "fp": "297:1d79333a:d1330387"
+  },
+  "maestro-flow.json": {
+   "fp": "1768:f4293417:89fd5b3f"
+  },
+  "mail-servers-config.json": {
+   "fp": "79:9199ad85:b5ea0476"
+  },
+  "mapehr.json": {
+   "fp": "753:96db50ac:a3c7eadf"
+  },
+  "markdown-link-check.json": {
+   "fp": "76:3f2480d6:e6cdacea"
+  },
+  "markdownlint.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema.json': Unable to load schema from 'https://raw.githubusercontent.com/DavidAnson/markdownlint/main/schema/markdownlint-config-schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:cb2121aa:f31baf4b"
+  },
+  "maru-tasks.json": {
+   "fp": "503:961cd96a:4024e691"
+  },
+  "maturin.json": {
+   "fp": "810:45354aaf:d0ffde35"
+  },
+  "mboats-config-0.1.json": {
+   "fp": "704:d49ea6f6:0ef2f55c"
+  },
+  "mboats-config-0.2.json": {
+   "fp": "639:86c8454d:ad894738"
+  },
+  "mdxlintrc.json": {
+   "fp": "140:aa3f7a15:7de68227"
+  },
+  "metaschema-draft-07-unofficial-strict.json": {
+   "fp": "1596:5eb4c73e:7024aba8"
+  },
+  "metricshub-connector.json": {
+   "fp": "635:12eb25bd:29b6e9ee"
+  },
+  "metricshub.json": {
+   "fp": "1021:c750379a:793c920d"
+  },
+  "micro-syntax.json": {
+   "fp": "564:d832dadd:e0a42fc7"
+  },
+  "micro.json": {
+   "fp": "355:4bef653f:29968db8"
+  },
+  "mikrotik-mcp.json": {
+   "fp": "486:e7059426:144451d8"
+  },
+  "mimetypes.json": {
+   "fp": "17:3c94b86e:f25b6a69"
+  },
+  "minecraft-advancement.json": {
+   "fp": "298:11faaaf5:de8f7805"
+  },
+  "minecraft-biome.json": {
+   "fp": "377:6cb9d305:b6ba74e2"
+  },
+  "minecraft-configured-carver.json": {
+   "fp": "111:706f1683:f8bbac72"
+  },
+  "minecraft-custom-main-menu-mod.json": {
+   "fp": "430:bf350855:a7d984c3"
+  },
+  "minecraft-damage-type.json": {
+   "fp": "45:caa2506c:d78d24b1"
+  },
+  "minecraft-dimension-type.json": {
+   "fp": "117:6d7b3402:c9874aeb"
+  },
+  "minecraft-dimension.json": {
+   "fp": "210:31c984e2:47d93aa2"
+  },
+  "minecraft-item-modifier.json": {
+   "fp": "374:3befd690:2db197aa"
+  },
+  "minecraft-lang.json": {
+   "fp": "12:8ddfd262:04be8f08"
+  },
+  "minecraft-loot-table.json": {
+   "fp": "150:1d31b119:def1e589"
+  },
+  "minecraft-pack-mcmeta.json": {
+   "fp": "239:d2937d76:5d8d3bd9"
+  },
+  "minecraft-particle.json": {
+   "fp": "18:81b229a0:35c1562c"
+  },
+  "minecraft-predicate.json": {
+   "fp": "914:84b4779c:c42819de"
+  },
+  "minecraft-recipe.json": {
+   "fp": "384:1db49b04:588a6e32"
+  },
+  "minecraft-tag.json": {
+   "fp": "31:85bb39a1:7e9eee26"
+  },
+  "minecraft-template-pool.json": {
+   "fp": "42:cbe5d005:3d52e89f"
+  },
+  "minecraft-texture-mcmeta.json": {
+   "fp": "52:eca608ef:320bbb85"
+  },
+  "minecraft-trim-material.json": {
+   "fp": "37:5c534734:10631a07"
+  },
+  "minecraft-trim-pattern.json": {
+   "fp": "32:fe16a4a5:af4a647b"
+  },
+  "mkdocs-1.0.json": {
+   "fp": "326:7fcfcd15:1ab6e433"
+  },
+  "mkdocs-1.6.json": {
+   "fp": "276:90dce7e6:9f09f7f4"
+  },
+  "mocharc.json": {
+   "fp": "336:24489ea8:2c9c6300"
+  },
+  "modelparams.json": {
+   "fp": "102:b67b9556:5ae3f602"
+  },
+  "modelsdev.json": {
+   "fp": "156:c525390f:112d46f1"
+  },
+  "modernizrrc.json": {
+   "fp": "307:f214a3d9:7cd6acb6"
+  },
+  "monade-stack-config.json": {
+   "fp": "252:f5bcbd67:56eaea65"
+  },
+  "mongodb-atlas-search-index-definition.json": {
+   "fp": "530:d364b08d:6cd6130f"
+  },
+  "monika-config-schema.json": {
+   "fp": "699:4bd6a359:86a0bb62"
+  },
+  "mprocs-0.6.4.json": {
+   "fp": "138:66c4d71e:df426c90"
+  },
+  "mta.json": {
+   "fp": "686:c3c1cfbf:39602557"
+  },
+  "mtad.json": {
+   "fp": "1518:b04261ae:c2b40a70"
+  },
+  "mtaext.json": {
+   "fp": "572:9ab6a0bb:92132bed"
+  },
+  "mycode.json": {
+   "fp": "95:0f2b36d8:090b33af"
+  },
+  "neoload.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/Neotys-Labs/neoload-cli/master/resources/as-code.latest.schema.json': Unable to load schema from 'https://raw.githubusercontent.com/Neotys-Labs/neoload-cli/master/resources/as-code.latest.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:cfe942cc:b286e911"
+  },
+  "nest-cli.json": {
+   "fp": "491:23aee03d:6f3c8a32"
+  },
+  "netlify.json": {
+   "fp": "900:d32f1fb6:fa62cfa6"
+  },
+  "nightwatch.json": {
+   "fp": "418:eaa0624c:8574292e"
+  },
+  "ninjs-1.0.json": {
+   "errors": [
+    [
+     "Problems loading reference 'http://www.iptc.org/std/ninjs/ninjs-schema_1.0.json': Unable to load schema from 'http://www.iptc.org/std/ninjs/ninjs-schema_1.0.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "289:1624e701:ab062b24"
+  },
+  "ninjs-1.1.json": {
+   "errors": [
+    [
+     "Problems loading reference 'http://www.iptc.org/std/ninjs/ninjs-schema_1.1.json': Unable to load schema from 'http://www.iptc.org/std/ninjs/ninjs-schema_1.1.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "302:bdbbd3ab:2d1e1957"
+  },
+  "ninjs-1.2.json": {
+   "errors": [
+    [
+     "Problems loading reference 'http://www.iptc.org/std/ninjs/ninjs-schema_1.2.json': Unable to load schema from 'http://www.iptc.org/std/ninjs/ninjs-schema_1.2.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "418:c60e334d:9b710013"
+  },
+  "ninjs-1.3.json": {
+   "errors": [
+    [
+     "Problems loading reference 'http://www.iptc.org/std/ninjs/ninjs-schema_1.3.json': Unable to load schema from 'http://www.iptc.org/std/ninjs/ninjs-schema_1.3.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "510:5fc4a751:08f2fe95"
+  },
+  "ninjs-1.4.json": {
+   "fp": "561:9da20f2d:5511da7a"
+  },
+  "ninjs-2.0.json": {
+   "fp": "657:ec8a1f5d:e6b6e0c6"
+  },
+  "nodehawkrc.json": {
+   "fp": "142:ff2f30c8:bc8bbbe8"
+  },
+  "nodemon.json": {
+   "fp": "227:1af0afc9:a3de3906"
+  },
+  "now.json": {
+   "fp": "177:800d24cd:f4fdb842"
+  },
+  "npm-badges.json": {
+   "fp": "181:56783d33:05268822"
+  },
+  "npm-link-up.json": {
+   "fp": "78:fcb264c9:107ecfed"
+  },
+  "npmpackagejsonlintrc.json": {
+   "fp": "801:4a8895e1:79041ef6"
+  },
+  "nswag.json": {
+   "fp": "409:669ff994:2fc65e39"
+  },
+  "nuejs-site.json": {
+   "fp": "171:ca16dcdf:7efa2264"
+  },
+  "nuget-project-3.3.0.json": {
+   "fp": "102:5dc9178f:36da48a3"
+  },
+  "nuget-project.json": {
+   "fp": "223:5f433b4b:10236a68"
+  },
+  "nycrc.json": {
+   "fp": "78:dbc4b2c5:db42adf1"
+  },
+  "ocelot.json": {
+   "fp": "165:e828ea19:5b0fd914"
+  },
+  "odgs-data-rules.json": {
+   "fp": "128:31acb3bd:e6625e3f"
+  },
+  "odgs-ontology-graph.json": {
+   "fp": "95:50ddc4a7:edbcb798"
+  },
+  "odgs-standard-metrics.json": {
+   "fp": "84:7d7190ea:e7be360e"
+  },
+  "ogen.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/ogen-go/ogen/main/schemas/ogen.jsonschema.json': Unable to load schema from 'https://raw.githubusercontent.com/ogen-go/ogen/main/schemas/ogen.jsonschema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "10:f4c1965c:67024844"
+  },
+  "okf-0.1.json": {
+   "fp": "356:0663becb:ce810299"
+  },
+  "okf-0.2.json": {
+   "fp": "636:cb5cabde:d3c6381a"
+  },
+  "okh.json": {
+   "fp": "1704:92087ae9:c36a0bf7"
+  },
+  "omletrc.json": {
+   "fp": "130:0834ea73:e331a415"
+  },
+  "omnisharp.json": {
+   "fp": "427:f4768a71:f4b7d7aa"
+  },
+  "one-changelog-schema-0.1.json": {
+   "fp": "44:1577111a:84e34678"
+  },
+  "one-service-descriptor-schema-0.1.json": {
+   "fp": "193:5e6af3c3:463af21a"
+  },
+  "openapi-3.X.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://spec.openapis.org/oas/3.2/schema-base/2026-08-30': Unable to load schema from 'https://spec.openapis.org/oas/3.2/schema-base/2026-08-30': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://spec.openapis.org/oas/3.1/schema-base/2026-08-03': Unable to load schema from 'https://spec.openapis.org/oas/3.1/schema-base/2026-08-03': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://spec.openapis.org/oas/3.0/schema/2024-10-18': Unable to load schema from 'https://spec.openapis.org/oas/3.0/schema/2024-10-18': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "59:e9c85a96:1d98998f"
+  },
+  "openapi-arazzo-1.X.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://spec.openapis.org/arazzo/1.1/schema/2026-04-15': Unable to load schema from 'https://spec.openapis.org/arazzo/1.1/schema/2026-04-15': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://spec.openapis.org/arazzo/1.0/schema/2025-10-15': Unable to load schema from 'https://spec.openapis.org/arazzo/1.0/schema/2025-10-15': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "44:fe49a934:6288e860"
+  },
+  "openapi-overlay-1.X.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://spec.openapis.org/overlay/1.2/schema/2026-08-08': Unable to load schema from 'https://spec.openapis.org/overlay/1.2/schema/2026-08-08': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://spec.openapis.org/overlay/1.1/schema/2026-04-01': Unable to load schema from 'https://spec.openapis.org/overlay/1.1/schema/2026-04-01': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://spec.openapis.org/overlay/1.0/schema/2026-04-01': Unable to load schema from 'https://spec.openapis.org/overlay/1.0/schema/2026-04-01': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "58:50182d39:68e9472d"
+  },
+  "openfin.json": {
+   "fp": "399:58909186:aafe5ee9"
+  },
+  "openhab-5.1.json": {
+   "fp": "136:052fd089:452693e7"
+  },
+  "opensrm.json": {
+   "fp": "1689:0536f59c:9711f1a5"
+  },
+  "openutau-character.json": {
+   "fp": "219:231a13fc:840aaec5"
+  },
+  "openutau-ustx.json": {
+   "fp": "254:8f3303b7:a70f0bd7"
+  },
+  "openweather.current.json": {
+   "fp": "169:1ebd8591:d98995d6"
+  },
+  "openweather.roadrisk.json": {
+   "fp": "63:6f99ce50:7446507b"
+  },
+  "opspec-io-0.1.7.json": {
+   "fp": "208:d0424219:eb743933"
+  },
+  "package.json": {
+   "fp": "4226:1d58ca20:6190b13c"
+  },
+  "package.manifest-7.0.0.json": {
+   "fp": "289:6cdb3bc0:92046b73"
+  },
+  "package.manifest-8.0.0.json": {
+   "fp": "512:0d4ac09b:bc60d025"
+  },
+  "package.manifest.json": {
+   "fp": "552:eeb20809:796c81bb"
+  },
+  "packer.json": {
+   "fp": "384:85c74b0f:9bea2649"
+  },
+  "packwiz-index.json": {
+   "fp": "119:91be1d18:1232c479"
+  },
+  "packwiz-mod.json": {
+   "fp": "281:1942b037:c994c252"
+  },
+  "packwiz-pack.json": {
+   "fp": "358:9f280f1c:07b9103a"
+  },
+  "pactspec.json": {
+   "fp": "204:f2dcdd98:2ca53220"
+  },
+  "pantsbuild-2.14.0.json": {
+   "fp": "3273:0fba4e59:4a0eb7ac"
+  },
+  "pantsbuild-2.15.0.json": {
+   "fp": "3414:fdaee931:175814b9"
+  },
+  "pantsbuild-2.16.0.json": {
+   "fp": "3356:4f261d4a:2281c238"
+  },
+  "pantsbuild-2.17.0.json": {
+   "fp": "3496:668647c0:079302f0"
+  },
+  "pantsbuild-2.18.0.json": {
+   "fp": "3273:37a0f44e:db2f4931"
+  },
+  "pantsbuild-2.19.0.json": {
+   "fp": "3619:da68146f:f30f0b3a"
+  },
+  "pantsbuild-2.20.0.json": {
+   "fp": "3770:156d2463:3ce38163"
+  },
+  "pantsbuild-2.21.0.json": {
+   "fp": "3876:4e9c8b7d:35c63a59"
+  },
+  "pantsbuild-2.24.0.json": {
+   "fp": "4121:4c39d341:691d3578"
+  },
+  "pantsbuild-2.26.0.json": {
+   "fp": "4170:8bdfb174:745370c6"
+  },
+  "pantsbuild-2.30.0.json": {
+   "fp": "4266:57a1b22c:d58db656"
+  },
+  "pantsbuild-2.31.0.json": {
+   "fp": "4198:c7816740:2bdad6f6"
+  },
+  "pantsbuild-2.32.0.json": {
+   "fp": "4393:b1a10cc7:0397b09c"
+  },
+  "paper-plugin.json": {
+   "fp": "258:e2a2c86e:f850619c"
+  },
+  "partial-black.json": {
+   "fp": "143:c8ccdf09:55315b96"
+  },
+  "partial-cibuildwheel.json": {
+   "fp": "2072:508d9056:953f541a"
+  },
+  "partial-dfc.json": {
+   "fp": "98:02ce196c:ad87ba56"
+  },
+  "partial-eslint-plugins.json": {
+   "fp": "8449:22d6b765:1b402064"
+  },
+  "partial-fastapi.json": {
+   "fp": "17:919a5f29:fce1450c"
+  },
+  "partial-fusion-pack-metadata.json": {
+   "fp": "79:a02c575e:ea487f09"
+  },
+  "partial-fusion-texture-metadata.json": {
+   "fp": "141:20e278c5:5bd238e8"
+  },
+  "partial-inwards.json": {
+   "fp": "2208:79fdb87c:edfed98a"
+  },
+  "partial-k2f-signatures.json": {
+   "fp": "50:8d41f01e:7d7c82a8"
+  },
+  "partial-k2f-visual-primitives.json": {
+   "fp": "339:dcabf274:df59d6cf"
+  },
+  "partial-mypy.json": {
+   "fp": "1196:3832d6ad:90f8a34d"
+  },
+  "partial-pdm-dockerize.json": {
+   "fp": "176:874142ef:91394d01"
+  },
+  "partial-pdm.json": {
+   "fp": "1127:22105bcc:0b3210bf"
+  },
+  "partial-pixi.json": {
+   "fp": "4162:2f51db14:b5275f30"
+  },
+  "partial-poe.json": {
+   "fp": "3267:b1acbc91:d105b128"
+  },
+  "partial-poetry.json": {
+   "fp": "898:2a7a2661:4c0f1205"
+  },
+  "partial-pyright.json": {
+   "fp": "3472:c32be59e:089950d4"
+  },
+  "partial-pytest.json": {
+   "fp": "1125:d04a0fd9:9f6ddca8"
+  },
+  "partial-repo-review.json": {
+   "fp": "43:5a90098a:0d8e6c71"
+  },
+  "partial-scheduled.json": {
+   "fp": "37:f9b096d8:c2cb9ad3"
+  },
+  "partial-scikit-build.json": {
+   "fp": "624:d25381d2:1a89bf30"
+  },
+  "partial-setuptools-scm.json": {
+   "fp": "121:5ad51b5d:acd86384"
+  },
+  "partial-setuptools.json": {
+   "fp": "524:d45dba11:06d798e7"
+  },
+  "partial-simplint.json": {
+   "fp": "3251:f1a0edb1:475f80ca"
+  },
+  "partial-taskipy.json": {
+   "fp": "141:ed73c37c:b649664f"
+  },
+  "partial-tox.json": {
+   "fp": "445:0bcfc6ba:649ebed5"
+  },
+  "partial-typo3-imports.json": {
+   "fp": "27:35c55462:17b4d55f"
+  },
+  "partial-typo3-route-enhancers.json": {
+   "fp": "311:34a4bd7e:7c00880b"
+  },
+  "partial-workers.json": {
+   "fp": "26:c03e4d51:b372ce65"
+  },
+  "pattern.json": {
+   "fp": "116:fc53034b:3c18a805"
+  },
+  "pdm.json": {
+   "fp": "288:b43e7c29:61998255"
+  },
+  "pep-723.json": {
+   "fp": "228:79845b2e:0e017f8e"
+  },
+  "petstore-v1.0.json": {
+   "fp": "895:7cb1f464:c68a811b"
+  },
+  "pgap_yaml_input_reader.json": {
+   "fp": "290:bd10dbde:93e3f742"
+  },
+  "pgrls.json": {
+   "fp": "123:fd443134:97d7de47"
+  },
+  "phrase.json": {
+   "fp": "87:1a97c083:01dc1590"
+  },
+  "phraseapp.json": {
+   "fp": "68:6db967a8:39ca4bca"
+  },
+  "plagiarize-0.0.json": {
+   "fp": "66:e1fe674f:647dd8ab"
+  },
+  "plagiarize-me-0.0.json": {
+   "fp": "423:0e9ad60d:3d502f16"
+  },
+  "plagiarize-me.json": {
+   "fp": "423:a3648d9b:0d1899c0"
+  },
+  "plagiarize.json": {
+   "fp": "66:d64f0e96:4d2c4a58"
+  },
+  "pm2-ecosystem.json": {
+   "fp": "588:38e0920e:e60457f8"
+  },
+  "pnpm-workspace.json": {
+   "fp": "1659:59028e52:573910ad"
+  },
+  "pocketmine-plugin.json": {
+   "fp": "228:eac4e7c7:a6facaff"
+  },
+  "podman-desktop-extension-1.27.json": {
+   "fp": "1222:b711e431:c8e0f657"
+  },
+  "podman-desktop-extension.json": {
+   "fp": "1222:5e92ab2f:1a530f45"
+  },
+  "poetry.json": {
+   "fp": "900:b444e31c:756d224a"
+  },
+  "popxf-1.0.json": {
+   "fp": "441:760cf5c9:c7ae6e70"
+  },
+  "popxf-corr-1.0.json": {
+   "fp": "62:ce1e6318:11f48440"
+  },
+  "postcssrc.json": {
+   "fp": "88:8ffca72d:ab95a303"
+  },
+  "powerpages-web-template-manifest.json": {
+   "fp": "115:14c61e7c:96560bdf"
+  },
+  "powerpages.config.json": {
+   "fp": "74:07d32f7a:2f7016b8"
+  },
+  "pre-commit-config.json": {
+   "fp": "314:78265983:89d2fba5"
+  },
+  "pre-commit-hooks.json": {
+   "fp": "520:dcadf0e4:1df779c2"
+  },
+  "prek.json": {
+   "fp": "1537:af9a671c:d5bde2f3"
+  },
+  "prettierrc-1.8.2.json": {
+   "fp": "216:c41a4ee5:13ff4c45"
+  },
+  "prettierrc-2.8.8.json": {
+   "fp": "254:4fb34f82:e28af44e"
+  },
+  "prettierrc.json": {
+   "fp": "270:f7364c23:4b3cad63"
+  },
+  "prisma.json": {
+   "fp": "131:45924f0b:3da1fa20"
+  },
+  "problem-object-rfc9457.json": {
+   "fp": "35:64fac615:0730b1b0"
+  },
+  "problem_package_generators.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/RagnarGrootKoerkamp/BAPCtools/refs/heads/main/bapctools/resources/support/schemas/generators_yaml_schema.json': Unable to load schema from 'https://raw.githubusercontent.com/RagnarGrootKoerkamp/BAPCtools/refs/heads/main/bapctools/resources/support/schemas/generators_yaml_schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "7:6da640ef:1b8eea38"
+  },
+  "project-1.0.0-beta3.json": {
+   "fp": "339:d7dbc281:5b572b70"
+  },
+  "project-1.0.0-beta4.json": {
+   "fp": "576:9f9a9e7a:4938fdfe"
+  },
+  "project-1.0.0-beta5.json": {
+   "fp": "397:a5693f96:ead40d27"
+  },
+  "project-1.0.0-beta6.json": {
+   "fp": "434:5d56908a:82747e94"
+  },
+  "project-1.0.0-beta8.json": {
+   "fp": "634:15b916b8:d6def86a"
+  },
+  "project-1.0.0-rc1.json": {
+   "fp": "634:e2a91ea8:0ced5a3a"
+  },
+  "project-1.0.0-rc2.json": {
+   "fp": "1229:553ffb5f:24406370"
+  },
+  "project.json": {
+   "fp": "1291:e11da350:135f6775"
+  },
+  "projektor.json": {
+   "fp": "144:4b8375c9:4d695b05"
+  },
+  "prometheus-alertmanager.json": {
+   "fp": "675:a5a52e6f:7d78d3a4"
+  },
+  "prometheus.json": {
+   "fp": "1652:cfe66546:5a140b02"
+  },
+  "prometheus.rules.json": {
+   "fp": "140:c84a4146:b06d608a"
+  },
+  "prometheus.rules.test.json": {
+   "fp": "289:fbc2a87f:2ed7a454"
+  },
+  "promtail.json": {
+   "fp": "2354:d9592210:5babf340"
+  },
+  "proxies.json": {
+   "fp": "365:08f5645c:78d2a3d5"
+  },
+  "pterodactyl.json": {
+   "fp": "108:de5033ae:388f39ee"
+  },
+  "publiccode.json": {
+   "fp": "768:938791dd:69c796fb"
+  },
+  "pubspec.json": {
+   "fp": "530:1f7e457d:e76b8c85"
+  },
+  "pull-request-labeler-4.json": {
+   "fp": "25:2d2608a7:d2a2ee42"
+  },
+  "pull-request-labeler-5.json": {
+   "fp": "185:a5baf595:2f6e1926"
+  },
+  "pull-request-labeler.json": {
+   "fp": "185:ce249561:7972d76a"
+  },
+  "pulumi.json": {
+   "fp": "294:bf343481:856bd74d"
+  },
+  "putout.json": {
+   "fp": "8192:1a487056:5f61b666"
+  },
+  "pylock.json": {
+   "fp": "366:e86db079:1b817db9"
+  },
+  "pyproject.json": {
+   "fp": "2483:219ae8b8:8ecc3cb7"
+  },
+  "pyrseas-0.8.json": {
+   "fp": "612:b010f600:678e6208"
+  },
+  "qfconfig.json": {
+   "fp": "80:a4cbdd61:52d19ba9"
+  },
+  "qodana-1.0.json": {
+   "fp": "847:919654d7:915e4016"
+  },
+  "quikrun.json": {
+   "fp": "232:50a9f3bf:dcfcaf95"
+  },
+  "qwen-code-settings.json": {
+   "fp": "535:b924e5f0:91ad8527"
+  },
+  "radiohound-v0.json": {
+   "fp": "402:5d0ee1e5:f6400f0f"
+  },
+  "rc3-auth-0.0.3.json": {
+   "fp": "41:a27bb3ce:ccc23f81"
+  },
+  "rc3-collection-0.0.3.json": {
+   "fp": "70:d7a78b0e:744d633c"
+  },
+  "rc3-environment-0.0.3.json": {
+   "fp": "17:ac49d19f:b55f5462"
+  },
+  "rc3-folder-0.0.3.json": {
+   "fp": "62:aa4709be:eb941dfc"
+  },
+  "rc3-request-0.0.3.json": {
+   "fp": "166:78666c95:6354c38b"
+  },
+  "rc3-settings-0.0.3.json": {
+   "fp": "82:cc2ad897:10eacaa7"
+  },
+  "rehyperc.json": {
+   "fp": "144:c3f006d2:5b063372"
+  },
+  "remarkrc.json": {
+   "fp": "152:a30c9c9f:69b52433"
+  },
+  "renovate-39.json": {
+   "fp": "3607:1b0d14cc:3178644f"
+  },
+  "renovate-40.json": {
+   "fp": "3647:814dabf4:a338c853"
+  },
+  "renovate-41.json": {
+   "fp": "4031:75078cc1:8e293ea0"
+  },
+  "renovate-42.json": {
+   "fp": "4084:e77782a7:f456d0c5"
+  },
+  "renovate-43.json": {
+   "fp": "300000:ed10eec0:a987a768"
+  },
+  "renovate-44.json": {
+   "fp": "300000:062a3f72:baf6927e"
+  },
+  "renovate-global-schema-41.json": {
+   "fp": "4031:226c379f:b850a62a"
+  },
+  "renovate-global-schema-42.json": {
+   "fp": "4084:e1fa75ee:c0d7beba"
+  },
+  "renovate-global-schema-43.json": {
+   "fp": "300000:d3cc9ada:4103d56c"
+  },
+  "renovate-global-schema-44.json": {
+   "fp": "300000:7d4263de:b2945e16"
+  },
+  "renovate-global-schema.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://docs.renovatebot.com/renovate-global-schema.json': Unable to load schema from 'https://docs.renovatebot.com/renovate-global-schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:d7a14fa6:9b93681f"
+  },
+  "renovate-inherited-schema-42.json": {
+   "fp": "4084:8979f238:4f29f6e8"
+  },
+  "renovate-inherited-schema-43.json": {
+   "fp": "300000:56d31c37:a750fca5"
+  },
+  "renovate-inherited-schema-44.json": {
+   "fp": "300000:2f8df03d:232a5913"
+  },
+  "renovate-inherited-schema.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://docs.renovatebot.com/renovate-inherited-schema.json': Unable to load schema from 'https://docs.renovatebot.com/renovate-inherited-schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:69486a06:afa47807"
+  },
+  "renovate.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://docs.renovatebot.com/renovate-schema.json': Unable to load schema from 'https://docs.renovatebot.com/renovate-schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:76b5bd78:c2ca4d85"
+  },
+  "replacement-transformer.json": {
+   "fp": "253:afe25de7:eaabcb4e"
+  },
+  "replit.json": {
+   "fp": "200:273f104a:03cd3802"
+  },
+  "resjson.json": {
+   "fp": "39:243f84e9:fc3674e0"
+  },
+  "revola.json": {
+   "fp": "347:2df8be9e:b319963f"
+  },
+  "roomodes.json": {
+   "fp": "167:1f8e0811:d0615d3a"
+  },
+  "rudder-techniques.json": {
+   "fp": "514:7936cba9:d045589f"
+  },
+  "ruff.json": {
+   "fp": "34636:91283c32:4ebb5c8e"
+  },
+  "rumdl.json": {
+   "fp": "13406:f10bd43c:dbbdc8c6"
+  },
+  "rust-project.json": {
+   "fp": "230:be23e317:44e3a5f3"
+  },
+  "rust-toolchain.json": {
+   "fp": "110:82c6f570:fb97578a"
+  },
+  "rustfmt.json": {
+   "fp": "668:132627be:b49a9f84"
+  },
+  "ryl.json": {
+   "fp": "2894:e332b324:65de71c8"
+  },
+  "s3-bucket-cors.json": {
+   "fp": "69:61569402:1edd2543"
+  },
+  "safebox-schema-v1.0.0.json": {
+   "fp": "120:0903d7fb:4332f96b"
+  },
+  "sake.json": {
+   "fp": "27:454178b5:2ae064f6"
+  },
+  "samt.json": {
+   "fp": "74:92e0eb82:2940b692"
+  },
+  "samtrc.json": {
+   "fp": "60:468b04b2:77f1713e"
+  },
+  "sarif-1.0.0.json": {
+   "fp": "1263:cc89b38f:f9945070"
+  },
+  "sarif-2.0.0-csd.2.beta.2018-10-10.json": {
+   "fp": "2544:3020d778:63c55a6a"
+  },
+  "sarif-2.0.0-csd.2.beta.2019-01-09.json": {
+   "fp": "2827:cf5bf8e6:dc8da0d1"
+  },
+  "sarif-2.0.0-csd.2.beta.2019-01-24.json": {
+   "fp": "2940:b5ae7c27:a8afa9a3"
+  },
+  "sarif-2.0.0.json": {
+   "fp": "2304:c9c3b877:b4671dab"
+  },
+  "sarif-2.1.0-rtm.0.json": {
+   "fp": "4755:44b1e236:8b1dc1cf"
+  },
+  "sarif-2.1.0-rtm.1.json": {
+   "fp": "4755:3ffc6282:086b0473"
+  },
+  "sarif-2.1.0-rtm.2.json": {
+   "fp": "4755:f67d38a9:ba2b4084"
+  },
+  "sarif-2.1.0-rtm.3.json": {
+   "fp": "4755:4de9c32c:237395e9"
+  },
+  "sarif-2.1.0-rtm.4.json": {
+   "fp": "4818:128b98a5:8e3a3055"
+  },
+  "sarif-2.1.0-rtm.5.json": {
+   "fp": "4818:f393aa84:0c1c513a"
+  },
+  "sarif-2.1.0-rtm.6.json": {
+   "fp": "4818:16691205:c84893d9"
+  },
+  "sarif-2.1.0.json": {
+   "fp": "4818:08c51baf:329b9903"
+  },
+  "sarif-external-property-file-2.1.0-rtm.0.json": {
+   "fp": "1947:6a94b491:30782078"
+  },
+  "sarif-external-property-file-2.1.0-rtm.1.json": {
+   "fp": "1947:83a0fa84:cd6e0925"
+  },
+  "sarif-external-property-file-2.1.0-rtm.2.json": {
+   "fp": "1947:779caf0f:1d3d3e4a"
+  },
+  "sarif-external-property-file-2.1.0-rtm.3.json": {
+   "fp": "1947:3c70b36a:888c627f"
+  },
+  "sarif-external-property-file-2.1.0-rtm.4.json": {
+   "fp": "1964:5cbc4484:b12e2a5a"
+  },
+  "sarif-external-property-file-2.1.0-rtm.5.json": {
+   "fp": "1964:07d4f508:cc250302"
+  },
+  "sarif-external-property-file-2.1.0.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/propertyBag': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/webResponse': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/webRequest': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/address': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/toolComponent': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/toolComponent': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/toolComponent': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/toolComponent': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/toolComponent': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/result': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/threadFlowLocation': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/logicalLocation': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/invocation': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/artifact': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/propertyBag': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/graph': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json#/definitions/conversion': Unable to load schema from 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json': no offline copy.",
+     65536
+    ],
+    [
+     "$ref '/definitions/propertyBag' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/webResponse' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/webRequest' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/address' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/toolComponent' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/toolComponent' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/toolComponent' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/toolComponent' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/toolComponent' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/result' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/threadFlowLocation' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/logicalLocation' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/invocation' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/artifact' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/propertyBag' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/graph' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ],
+    [
+     "$ref '/definitions/conversion' in 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json' cannot be resolved.",
+     65536
+    ]
+   ],
+   "fp": "210:1fbb75bc:90262a5e"
+  },
+  "sarif-external-property-file.json": {
+   "fp": "1964:d444566e:0fc98bc0"
+  },
+  "sarif.json": {
+   "fp": "4818:fa3ab217:bf424b13"
+  },
+  "scarb.json": {
+   "fp": "1238:86c5113f:aabcb7d3"
+  },
+  "schema-catalog.json": {
+   "fp": "62:9a0ca856:56f72e3c"
+  },
+  "schema-draft-v4.json": {
+   "fp": "798:f8155d39:41cc29f3"
+  },
+  "schema-org-action.json": {
+   "fp": "211:cd76c857:0a4df1da"
+  },
+  "schema-org-contact-point.json": {
+   "fp": "211:9856900a:b7d3c96d"
+  },
+  "schema-org-place.json": {
+   "fp": "211:c89c2245:b16bc6b8"
+  },
+  "schema-org-thing.json": {
+   "fp": "211:3b29b563:88ecdaf2"
+  },
+  "scikit-build.json": {
+   "fp": "626:9030d175:645e88fd"
+  },
+  "semantic-release.json": {
+   "fp": "122:9eb38961:9f5c198b"
+  },
+  "semgrep.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/returntocorp/semgrep-interfaces/main/rule_schema_v1.yaml': Unable to load schema from 'https://raw.githubusercontent.com/returntocorp/semgrep-interfaces/main/rule_schema_v1.yaml': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:6b1de37c:937190c1"
+  },
+  "sergen.json": {
+   "fp": "526:d9a60cab:374824bb"
+  },
+  "serve.json": {
+   "fp": "152:e96e8075:3659721d"
+  },
+  "servicehub.config.schema.json": {
+   "fp": "71:af94287e:09d1ef7f"
+  },
+  "servicehub.service.schema.json": {
+   "fp": "56:b1a8f45e:82e1d694"
+  },
+  "settings.job.json": {
+   "fp": "18:fa062575:63785acd"
+  },
+  "setuptools.json": {
+   "fp": "526:b6c38b58:f0bc3ba0"
+  },
+  "sigmacv.json": {
+   "fp": "419:93f9d229:41fabd2c"
+  },
+  "sigrid-scope-file.schema.json": {
+   "fp": "797:ff4e6422:2283ae0f"
+  },
+  "sil-kit-participant-configuration.json": {
+   "fp": "1445:9a1d6512:95b1202f"
+  },
+  "sil-kit-registry-configuration.json": {
+   "fp": "106:42875744:093779f4"
+  },
+  "size-limit.json": {
+   "fp": "84:c9f3e190:94792f44"
+  },
+  "skypilot-task.json": {
+   "fp": "73:92d36693:b4311362"
+  },
+  "slack-app-manifest.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/slackapi/manifest-schema/main/manifest.schema.json': Unable to load schema from 'https://raw.githubusercontent.com/slackapi/manifest-schema/main/manifest.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "9:4590616f:58aee2e8"
+  },
+  "snowflake-config.json": {
+   "fp": "373:6fe40afc:e4077ea3"
+  },
+  "snowflake-connections.json": {
+   "fp": "336:e01e1ba9:d6414b37"
+  },
+  "solarxy-config.json": {
+   "fp": "237:263f82a7:538fd888"
+  },
+  "solidaritySchema.json": {
+   "fp": "250:1f07b800:74089c8a"
+  },
+  "solution-filter.json": {
+   "fp": "25:b6dfa9d1:e23f2e70"
+  },
+  "sourcehut-build-0.41.2.json": {
+   "fp": "68:6935abcd:953fada7"
+  },
+  "sourcehut-build-0.65.0.json": {
+   "fp": "131:776dde98:f326fdb7"
+  },
+  "sourcemap-v3.json": {
+   "fp": "91:37f1838a:991614cd"
+  },
+  "sourcery_yaml_schema.json": {
+   "fp": "581:d1dbd8c6:8e7ea54f"
+  },
+  "specif-1.0.json": {
+   "fp": "928:e21b07e2:112ea248"
+  },
+  "specif-1.1.json": {
+   "fp": "1993:40ae74aa:117479cd"
+  },
+  "specmatic.json": {
+   "fp": "6046:e6cc585c:6cde934e"
+  },
+  "sponge-mixins.json": {
+   "fp": "184:1c97d860:06034082"
+  },
+  "sprite.json": {
+   "fp": "81:1c836b77:03528bba"
+  },
+  "sqlc-2.0.json": {
+   "fp": "140:24f2a68c:a2bb7d36"
+  },
+  "stackblitzrc.json": {
+   "fp": "48:00793afa:7f17f704"
+  },
+  "stale.json": {
+   "fp": "210:b8bfebd5:877f1a87"
+  },
+  "starlake.json": {
+   "fp": "5254:0f428c5d:adc077b1"
+  },
+  "staticwebapp.config.json": {
+   "fp": "256:f0a0a313:53c0024d"
+  },
+  "streamlit-config.json": {
+   "fp": "1397:a69b6491:2c5877a8"
+  },
+  "stylelintrc.json": {
+   "fp": "2904:fb0d0097:21d79465"
+  },
+  "stylintrc.json": {
+   "fp": "504:59c11cfa:f46a3682"
+  },
+  "stylua.json": {
+   "fp": "123:463830f1:7f943486"
+  },
+  "sublime-syntax.json": {
+   "fp": "311:d8c678a6:e826fe2b"
+  },
+  "swa-cli.config.json": {
+   "fp": "22:138271ac:583cec42"
+  },
+  "taplo.json": {
+   "fp": "337:bc691829:6a8407d0"
+  },
+  "task.json": {
+   "fp": "705:8aa2b141:cf3c3276"
+  },
+  "taskfile.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://taskfile.dev/schema.json': Unable to load schema from 'https://taskfile.dev/schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:48a541f2:2238a9eb"
+  },
+  "taurus.json": {
+   "fp": "832:41050b98:d172224e"
+  },
+  "template.json": {
+   "fp": "678:94fa348b:ad706ba3"
+  },
+  "templatesources.json": {
+   "fp": "44:73def164:b84ce3f0"
+  },
+  "testenvironments.json": {
+   "fp": "172:2b33481c:aa939dba"
+  },
+  "tfpowershell-datasource.json": {
+   "fp": "355:abbfaff3:c998c3e6"
+  },
+  "tfpowershell-provider.json": {
+   "fp": "375:2bae4a3b:d89b0f94"
+  },
+  "tfpowershell-resource.json": {
+   "fp": "384:2b424b76:5e642afc"
+  },
+  "tfpowershell-settings.json": {
+   "fp": "39:b1173250:69a2c4d5"
+  },
+  "theme-v1.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://raw.githubusercontent.com/WordPress/gutenberg/b40b61fabf13a6229c616527689d9a7024f81535/schemas/json/theme.json': Unable to load schema from 'https://raw.githubusercontent.com/WordPress/gutenberg/b40b61fabf13a6229c616527689d9a7024f81535/schemas/json/theme.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:5e5ccc04:4e4885f9"
+  },
+  "thunderbird-extension.json": {
+   "fp": "2039:43ebf493:5e6343da"
+  },
+  "ti8m-cdk-concrete-environment-config.json": {
+   "fp": "518:c4b296c9:2a3176eb"
+  },
+  "ti8m-cdk-concrete-environments.json": {
+   "fp": "392:f030ae3c:5b0f7c98"
+  },
+  "ti8m-cdk-environment-definition.json": {
+   "fp": "757:5893f1cc:3a834fe5"
+  },
+  "tizen_workspace.json": {
+   "fp": "179:3aa9b43c:3dd7db75"
+  },
+  "tldr.json": {
+   "fp": "53:d612128e:3955d86f"
+  },
+  "tmlanguage.json": {
+   "fp": "379:fc3e64f5:c6256fc0"
+  },
+  "tmuxinator.json": {
+   "fp": "194:3cc2038d:9f49febb"
+  },
+  "tombi.json": {
+   "fp": "2645:7c2be5cf:916a230c"
+  },
+  "toolinfo.1.1.0.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://tools.wmflabs.org/spdx/schema/licenses.json#/definitions/license': Unable to load schema from 'https://tools.wmflabs.org/spdx/schema/licenses.json': no offline copy.",
+     65536
+    ],
+    [
+     "$ref '/definitions/license' in 'https://tools.wmflabs.org/spdx/schema/licenses.json' cannot be resolved.",
+     65536
+    ]
+   ],
+   "fp": "555:f076d3b8:1be4d569"
+  },
+  "tox.json": {
+   "fp": "1523:27cb299e:7e8aca37"
+  },
+  "tracks.json": {
+   "fp": "279:4bb7b28f:52a3a6d6"
+  },
+  "traefik-v2-file-provider.json": {
+   "fp": "1254:e11445af:0cf7e691"
+  },
+  "traefik-v2.json": {
+   "fp": "2834:e4f08043:a9be3241"
+  },
+  "traefik-v3-file-provider.json": {
+   "fp": "1341:fe71794f:404465da"
+  },
+  "traefik-v3.json": {
+   "fp": "3172:2d8f4399:763c1355"
+  },
+  "travis.json": {
+   "fp": "1738:97929294:9d6da200"
+  },
+  "treefmt.json": {
+   "fp": "93:1f529266:7b96e4bb"
+  },
+  "truescript.json": {
+   "fp": "130:5fffbeab:6e1737e7"
+  },
+  "ts-force-config.json": {
+   "fp": "156:467a28f1:6efd7ccf"
+  },
+  "tsbuild.json": {
+   "fp": "290:7f70dcdb:bf5c28bb"
+  },
+  "tsconfig.json": {
+   "fp": "283:63084d75:34a1127e"
+  },
+  "tsd.json": {
+   "fp": "48:ea5d861d:9048382b"
+  },
+  "tsdrc.json": {
+   "fp": "24:7d3591cc:548a26e4"
+  },
+  "tslint.json": {
+   "fp": "2054:a5d91ec8:1dd6f126"
+  },
+  "tsoa.json": {
+   "fp": "470:7c312e18:9167be3a"
+  },
+  "ttheme-market.json": {
+   "fp": "130:63af5f71:0d13dfc5"
+  },
+  "ttheme-marketplace.json": {
+   "fp": "128:b7ea62e4:8c543fec"
+  },
+  "ttheme-palette.json": {
+   "fp": "324:aa89249a:501ee09a"
+  },
+  "ttheme-work.json": {
+   "fp": "113:3259c784:426e0c3d"
+  },
+  "tunnelhub.json": {
+   "fp": "133:68e7d240:88bdb3d5"
+  },
+  "twee-ts.config.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://unpkg.com/@rohal12/twee-ts/schemas/twee-ts.config.schema.json': Unable to load schema from 'https://unpkg.com/@rohal12/twee-ts/schemas/twee-ts.config.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:10e768b8:161b366d"
+  },
+  "ty.json": {
+   "fp": "1886:9c128f05:2502db23"
+  },
+  "typewiz.json": {
+   "fp": "49:0519b2b2:016827f1"
+  },
+  "typings.json": {
+   "fp": "96:2fdd2c1e:912164b8"
+  },
+  "typingsrc.json": {
+   "fp": "77:7da5d0e5:74c69d2e"
+  },
+  "typo3-file-storages.json": {
+   "fp": "174:75ac753e:74b43012"
+  },
+  "typo3-form-config.json": {
+   "fp": "120:960dbff7:55289635"
+  },
+  "typo3-form-definition.json": {
+   "fp": "221:e7e47dc3:0b45ba48"
+  },
+  "typo3-rte-preset.json": {
+   "fp": "146:1c1e4694:f060c27e"
+  },
+  "typo3-set-config.json": {
+   "fp": "60:c35dfade:aa64c25c"
+  },
+  "typo3-set-route-enhancers.json": {
+   "fp": "70:75e8a4c6:d7badb78"
+  },
+  "typo3-set-settings-definitions.json": {
+   "fp": "295:77ce9d24:28e55767"
+  },
+  "typo3-site-csp.json": {
+   "fp": "217:0a93ae84:aad40fe1"
+  },
+  "typo3.json": {
+   "fp": "678:40886309:ecd86293"
+  },
+  "ubuntu-server-autoinstall.json": {
+   "fp": "131:c7c98798:dc0a486d"
+  },
+  "uds-bundle.json": {
+   "fp": "665:e58cdda0:6877015b"
+  },
+  "unist.json": {
+   "fp": "165:cf9c7625:c92c3932"
+  },
+  "up.json": {
+   "fp": "478:299dda4a:e5903930"
+  },
+  "uplugin.json": {
+   "fp": "609:73e4bb0a:37c83d49"
+  },
+  "uproject.json": {
+   "fp": "497:3c9cfdc5:1c16deaa"
+  },
+  "urai-ecma.json": {
+   "fp": "167:d49d15fb:48e13884"
+  },
+  "utam-page-object-1.5.0.json": {
+   "fp": "1027:3c561e06:7a5ef937"
+  },
+  "utam-page-object-2.0.3.json": {
+   "fp": "1074:861cb5aa:a9b367ec"
+  },
+  "utam-page-object-2.2.0.json": {
+   "fp": "1074:d9514749:97488245"
+  },
+  "utam-page-object.json": {
+   "fp": "1098:8b6ad44c:db8a9a82"
+  },
+  "utcm-monitor.json": {
+   "fp": "35291:51ed234e:e4ae965f"
+  },
+  "uv.json": {
+   "fp": "3617:4c6b437f:bc1442fe"
+  },
+  "uxp-manifest-5.json": {
+   "fp": "458:a13e23c5:adb484c7"
+  },
+  "value-add-transformer.json": {
+   "fp": "165:874fccbe:bdc7f37f"
+  },
+  "vault.json": {
+   "fp": "311:c571b8ad:4e7efa98"
+  },
+  "vector.json": {
+   "fp": "16813:f1c5c705:f702ab74"
+  },
+  "vespertide-migration.json": {
+   "fp": "628:00881d87:2f837273"
+  },
+  "vespertide-model.json": {
+   "fp": "463:ece1a56e:eb919289"
+  },
+  "vespertide.json": {
+   "fp": "134:1eba66bf:540b3ec9"
+  },
+  "vhwdebugger-binding-schema.json": {
+   "fp": "226:7fd2895b:dd93d677"
+  },
+  "vim-addon-info.json": {
+   "fp": "213:1fac446a:cd32e567"
+  },
+  "vs-2017.3.host.json": {
+   "fp": "329:5d0eac3c:3edf7ae3"
+  },
+  "vs-nesting.json": {
+   "fp": "130:23bad302:3abd1d32"
+  },
+  "vsconfig.json": {
+   "fp": "32:1fdd2c69:187f0c2f"
+  },
+  "vsext.json": {
+   "fp": "51:72b57a44:66f4e48d"
+  },
+  "vsix-manifestinjection.json": {
+   "fp": "291:77f191d8:1f5c584d"
+  },
+  "vsix-publish.json": {
+   "fp": "176:0d823346:1186136c"
+  },
+  "vsls.json": {
+   "fp": "32:693ad266:998373e8"
+  },
+  "vss-extension.json": {
+   "fp": "594:a9b541e9:87313253"
+  },
+  "vtcfg-v19.0.0.json": {
+   "fp": "829:f8f4d185:7e83f4fe"
+  },
+  "warp-keysets.json": {
+   "fp": "1816:98202a54:1d87e846"
+  },
+  "warp-themes.json": {
+   "fp": "318:6902f4ea:caefe44a"
+  },
+  "warp-workflows.json": {
+   "fp": "167:1a524429:abc12ad4"
+  },
+  "web-manifest-app-info.json": {
+   "fp": "55:769d1c34:74eb7f1d"
+  },
+  "web-manifest-combined.json": {
+   "fp": "283:b54606c8:96e55be1"
+  },
+  "web-manifest-share-target.json": {
+   "fp": "136:d689dcc3:39999e3d"
+  },
+  "web-manifest.json": {
+   "fp": "387:ca5a2922:afe8ffff"
+  },
+  "web-types.json": {
+   "fp": "2420:21d2bbb2:ab66a03e"
+  },
+  "webextension.json": {
+   "fp": "955:03fed54a:f5074915"
+  },
+  "webjea.json": {
+   "fp": "220:cfc75488:b02f8148"
+  },
+  "webjob-publish-settings.json": {
+   "fp": "147:36c85fb5:595c30ee"
+  },
+  "webjobs-list.json": {
+   "fp": "23:1a35963d:e7cd656a"
+  },
+  "winget-pkgs-installer-1.0.0.json": {
+   "fp": "1073:2f0fc230:181dab5f"
+  },
+  "winget-pkgs-locale-1.0.0.json": {
+   "fp": "262:b3c77845:2cd7d0e3"
+  },
+  "winget-pkgs-singleton-0.1.json": {
+   "fp": "51:f37c2541:4eda1080"
+  },
+  "winget-pkgs-singleton-1.0.0.json": {
+   "fp": "1226:360838a6:84079ef2"
+  },
+  "winutil-applications.json": {
+   "fp": "87:37da7890:589362bb"
+  },
+  "winutil-presets.json": {
+   "fp": "25:1b0b958d:7b31958c"
+  },
+  "workflows.json": {
+   "fp": "958:aa6f235f:8b3c7631"
+  },
+  "xs-app.json": {
+   "fp": "630:e647f56b:e180f877"
+  },
+  "xunit-2.2.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://xunit.net/schema/v2.2/xunit.runner.schema.json': Unable to load schema from 'https://xunit.net/schema/v2.2/xunit.runner.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:9c7238be:2da0cb77"
+  },
+  "xunit-2.3.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://xunit.net/schema/v2.3/xunit.runner.schema.json': Unable to load schema from 'https://xunit.net/schema/v2.3/xunit.runner.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:5c213864:61bc6b21"
+  },
+  "xunit.runner.schema.json": {
+   "errors": [
+    [
+     "Problems loading reference 'https://xunit.net/schema/current/xunit.runner.schema.json': Unable to load schema from 'https://xunit.net/schema/current/xunit.runner.schema.json': no offline copy.",
+     65536
+    ]
+   ],
+   "fp": "5:42056d4e:1f792e9f"
+  },
+  "yamlfmt.json": {
+   "fp": "335:9eb20a39:81f3edc0"
+  },
+  "yamllint.json": {
+   "fp": "150:8f067696:cfa4f0b2"
+  },
+  "yap.json": {
+   "fp": "187:ea27dc9c:133e14a3"
+  },
+  "youtrack-app.json": {
+   "fp": "348:3e4a03c3:1e900f7f"
+  },
+  "zarf.json": {
+   "fp": "412:bb3fbd69:51aa6e77"
+  },
+  "zeropress-build-pages-config-1.0.json": {
+   "fp": "829:8bb2ea29:8bf5e526"
+  },
+  "zeropress-preview-data-0.7.json": {
+   "fp": "2886:d2bbe89a:ee009a1a"
+  },
+  "zeropress-theme-runtime-0.7.json": {
+   "fp": "544:f23684af:e78264d7"
+  },
+  "zeropress-wxr-import-base-0.7.json": {
+   "fp": "983:66307873:99ccc65a"
+  },
+  "zuul.json": {
+   "fp": "854:436ad9f0:a377c8cc"
+  }
+ }
+}

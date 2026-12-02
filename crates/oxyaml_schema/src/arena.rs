@@ -1,0 +1,280 @@
+//! The generic arena the resolver works on: yls mutates plain JS objects (`_merge` copies keys of the `$ref` target into
+//! the referencing node and shares sub-objects by reference), so every JSON object and array lives in an arena and
+//! is addressed by index. Shared references and cycles are then plain indices.
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use indexmap::IndexMap;
+use serde_json::{Number, Value};
+
+/// The index of an object node of a [`crate::Schema`] arena (a schema, or a map of schemas such as `properties`).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+pub struct SchemaRef(u32);
+
+/// The index of an array node of a [`crate::Schema`] arena.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
+pub struct ArrRef(u32);
+
+/// A JSON value whose objects and arrays are arena indices.
+#[derive(Clone, PartialEq, Debug)]
+pub enum Val {
+    Null,
+    Bool(bool),
+    Num(Number),
+    Str(Arc<str>),
+    Obj(SchemaRef),
+    Arr(ArrRef),
+}
+
+impl Val {
+    /// JS truthiness.
+    #[must_use]
+    pub fn truthy(&self) -> bool {
+        match self {
+            Val::Null => false,
+            Val::Bool(b) => *b,
+            Val::Num(n) => n.as_f64().is_some_and(|f| f != 0.0 && !f.is_nan()),
+            Val::Str(s) => !s.is_empty(),
+            Val::Obj(_) | Val::Arr(_) => true,
+        }
+    }
+
+    #[must_use]
+    pub fn as_str(&self) -> Option<&str> {
+        match self {
+            Val::Str(s) => Some(s),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn str(s: &str) -> Val {
+        Val::Str(Arc::from(s))
+    }
+
+    /// A string value, for tests and callers that build expectations.
+    #[must_use]
+    pub fn str_for_test(s: &str) -> Val {
+        Val::str(s)
+    }
+}
+
+/// The keys of one object, in insertion order (JS order is applied by [`Arena::js_keys`]).
+pub type Map = IndexMap<Arc<str>, Val>;
+
+#[derive(Default, Debug, Clone)]
+pub struct Arena {
+    objs: Vec<Map>,
+    arrs: Vec<Vec<Val>>,
+}
+
+impl Arena {
+    pub(crate) fn new_obj(&mut self) -> SchemaRef {
+        self.new_obj_from(Map::new())
+    }
+
+    pub(crate) fn new_obj_from(&mut self, map: Map) -> SchemaRef {
+        let id = u32::try_from(self.objs.len()).expect("arena holds fewer than 2^32 objects");
+        self.objs.push(map);
+        SchemaRef(id)
+    }
+
+    pub(crate) fn set_arr(&mut self, r: ArrRef, items: Vec<Val>) {
+        self.arrs[r.0 as usize] = items;
+    }
+
+    pub(crate) fn new_arr(&mut self, items: Vec<Val>) -> ArrRef {
+        let id = u32::try_from(self.arrs.len()).expect("arena holds fewer than 2^32 arrays");
+        self.arrs.push(items);
+        ArrRef(id)
+    }
+
+    /// The keys and values of an object node.
+    #[must_use]
+    pub fn obj(&self, r: SchemaRef) -> &Map {
+        &self.objs[r.0 as usize]
+    }
+
+    pub(crate) fn obj_mut(&mut self, r: SchemaRef) -> &mut Map {
+        &mut self.objs[r.0 as usize]
+    }
+
+    /// The items of an array node.
+    #[must_use]
+    pub fn arr(&self, r: ArrRef) -> &[Val] {
+        &self.arrs[r.0 as usize]
+    }
+
+    /// Number of object nodes (for tests and statistics).
+    #[must_use]
+    pub fn obj_count(&self) -> usize {
+        self.objs.len()
+    }
+
+    pub(crate) fn get(&self, r: SchemaRef, key: &str) -> Option<&Val> {
+        self.obj(r).get(key)
+    }
+
+    pub(crate) fn get_truthy(&self, r: SchemaRef, key: &str) -> Option<Val> {
+        self.get(r, key).filter(|v| v.truthy()).cloned()
+    }
+
+    pub(crate) fn get_str(&self, r: SchemaRef, key: &str) -> Option<Arc<str>> {
+        match self.get(r, key) {
+            Some(Val::Str(s)) => Some(s.clone()),
+            _ => None,
+        }
+    }
+
+    /// `obj[key] = val` (an existing key keeps its position).
+    pub(crate) fn set(&mut self, r: SchemaRef, key: &str, val: Val) {
+        self.obj_mut(r).insert(Arc::from(key), val);
+    }
+
+    /// The keys in JS own-property order: array indices ascending first, then the others in insertion order.
+    #[must_use]
+    pub fn js_keys(&self, r: SchemaRef) -> Vec<Arc<str>> {
+        let map = self.obj(r);
+        let mut indexed: Vec<(u32, Arc<str>)> = Vec::new();
+        let mut rest: Vec<Arc<str>> = Vec::with_capacity(map.len());
+        for k in map.keys() {
+            match array_index(k) {
+                Some(i) => indexed.push((i, k.clone())),
+                None => rest.push(k.clone()),
+            }
+        }
+        if indexed.is_empty() {
+            return rest;
+        }
+        indexed.sort_by_key(|(i, _)| *i);
+        indexed.into_iter().map(|(_, k)| k).chain(rest).collect()
+    }
+
+    /// `Object.values(val)` for an object or array; `None` for anything else.
+    pub(crate) fn values_of(&self, v: &Val) -> Option<Vec<Val>> {
+        match v {
+            Val::Obj(o) => Some(
+                self.js_keys(*o)
+                    .iter()
+                    .filter_map(|k| self.get(*o, k).cloned())
+                    .collect(),
+            ),
+            Val::Arr(a) => Some(self.arr(*a).to_vec()),
+            _ => None,
+        }
+    }
+
+    /// Adds a `serde_json` value (depth is bounded by `serde_json`'s own parser limit of 128).
+    pub(crate) fn add_json(&mut self, v: &Value) -> Val {
+        match v {
+            Value::Null => Val::Null,
+            Value::Bool(b) => Val::Bool(*b),
+            Value::Number(n) => Val::Num(n.clone()),
+            Value::String(s) => Val::str(s),
+            Value::Array(items) => {
+                let items = items.iter().map(|i| self.add_json(i)).collect();
+                Val::Arr(self.new_arr(items))
+            }
+            Value::Object(map) => {
+                let mut m = Map::with_capacity(map.len());
+                for (k, x) in map {
+                    let x = self.add_json(x);
+                    m.insert(Arc::from(k.as_str()), x);
+                }
+                Val::Obj(self.new_obj_from(m))
+            }
+        }
+    }
+
+    /// yls `_cloneSchema(value, new Map())`: a deep copy that keeps sharing and cycles (iterative, so a deep schema
+    /// cannot overflow the stack).
+    pub(crate) fn clone_deep(&mut self, root: &Val) -> Val {
+        enum Pending {
+            Obj(SchemaRef, SchemaRef),
+            Arr(ArrRef, ArrRef),
+        }
+        let mut seen_obj: HashMap<SchemaRef, SchemaRef> = HashMap::new();
+        let mut seen_arr: HashMap<ArrRef, ArrRef> = HashMap::new();
+        let mut work: Vec<Pending> = Vec::new();
+        let mut map = |this: &mut Arena, v: &Val, work: &mut Vec<Pending>| -> Val {
+            match v {
+                Val::Obj(o) => {
+                    if let Some(n) = seen_obj.get(o) {
+                        return Val::Obj(*n);
+                    }
+                    let n = this.new_obj();
+                    seen_obj.insert(*o, n);
+                    work.push(Pending::Obj(*o, n));
+                    Val::Obj(n)
+                }
+                Val::Arr(a) => {
+                    if let Some(n) = seen_arr.get(a) {
+                        return Val::Arr(*n);
+                    }
+                    let n = this.new_arr(Vec::new());
+                    seen_arr.insert(*a, n);
+                    work.push(Pending::Arr(*a, n));
+                    Val::Arr(n)
+                }
+                other => other.clone(),
+            }
+        };
+        let out = map(self, root, &mut work);
+        while let Some(p) = work.pop() {
+            match p {
+                Pending::Obj(src, dst) => {
+                    let entries: Vec<(Arc<str>, Val)> = self
+                        .obj(src)
+                        .iter()
+                        .map(|(k, v)| (k.clone(), v.clone()))
+                        .collect();
+                    for (k, v) in entries {
+                        let nv = map(self, &v, &mut work);
+                        self.obj_mut(dst).insert(k, nv);
+                    }
+                }
+                Pending::Arr(src, dst) => {
+                    let items = self.arr(src).to_vec();
+                    let mut out_items = Vec::with_capacity(items.len());
+                    for v in items {
+                        out_items.push(map(self, &v, &mut work));
+                    }
+                    self.arrs[dst.0 as usize] = out_items;
+                }
+            }
+        }
+        out
+    }
+
+    /// JS `String(v)` as far as ids and anchors need it.
+    pub(crate) fn js_string(&self, v: &Val) -> String {
+        match v {
+            Val::Null => "null".to_owned(),
+            Val::Bool(b) => b.to_string(),
+            Val::Num(n) => n
+                .as_f64()
+                .map_or_else(|| n.to_string(), oxyaml_syntax::number_to_string),
+            Val::Str(s) => s.to_string(),
+            Val::Obj(_) => "[object Object]".to_owned(),
+            Val::Arr(a) => self
+                .arr(*a)
+                .iter()
+                .map(|x| match x {
+                    Val::Null => String::new(),
+                    Val::Obj(_) | Val::Arr(_) => self.js_string(x),
+                    other => self.js_string(other),
+                })
+                .collect::<Vec<_>>()
+                .join(","),
+        }
+    }
+}
+
+/// A canonical array index key (`"0"`, `"17"`; not `"01"` or `"-1"`), which JS orders before other keys.
+fn array_index(k: &str) -> Option<u32> {
+    if k.is_empty() || (k.len() > 1 && k.starts_with('0')) || !k.bytes().all(|b| b.is_ascii_digit())
+    {
+        return None;
+    }
+    k.parse::<u32>().ok().filter(|i| *i != u32::MAX)
+}

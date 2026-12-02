@@ -33,15 +33,15 @@ In every other file, `openspec` means the OpenSpec command above.
   `openspec-apply-change` skill; tick a task only when its verification command passed.
 - M2–M5 `design.md` and `tasks.md` are drafts. At milestone start, re-plan them against the
   archived specs in `openspec/specs/` and the M0 parser decision, then remove the draft line.
-- One chat per milestone: after every task run `cargo xtask done <id> -m "<message>"`, which verifies, ticks the task, updates STATUS.md "Next action", commits and pushes. It commits the whole tree (`git add -A`), so run it only when no subagent is still editing. When a
-  milestone closes or the chat gets compacted, save and stop; the next chat starts with `/oxyaml`.
+- One chat per task group (a `## N.` section of tasks.md): after every task run `cargo xtask done <id> -m "<message>"`, which verifies, ticks the task, updates STATUS.md "Next action", commits and pushes. It commits the whole tree (`git add -A`), so run it only when no subagent is still editing. When a
+  task group or milestone closes or the chat gets compacted, save and stop; the next chat starts with `/oxyaml`.
 - Archive as `openspec/config.yaml` (`archive` guidance) says, so `openspec/specs/` always describes what is built.
 
 ## Agents and cost
 The orchestrating agent (Opus) plans, reviews and integrates. Implementation tasks that are
 fully specified go to Sonnet subagents (`model: sonnet`) with a self-contained brief: task id,
-spec section, files, done-criteria, commands. Review every subagent result in a fresh context
-against the spec and the parity numbers before ticking the task. Report token use per milestone
+spec section, files, done-criteria, commands. Check every subagent result against the spec and the parity numbers before ticking the task
+(how deep: "Token discipline"). Report token use per milestone
 in STATUS.md.
 
 Commits and PRs: no Co-Authored-By or "Generated with" lines, no AI attribution of any kind.
@@ -52,11 +52,15 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
   across tasks: a resumed agent carries its whole history into every new task.
 - Ask subagents for reports of at most 15 lines (numbers, decisions, files), but every deviation from the
   spec, every surprising oracle behaviour and every open risk is always listed in full; details stay in files.
-- Review core logic in full (parser, validator, scheduler, anything concurrent or matching yls quirks);
-  review glue and tests with `git diff --stat` plus targeted reads. Quality gates never shrink:
-  `cargo xtask ci`, parity check and a fresh-context review before every tick.
-- Fewer, bigger orchestrator turns: gather everything a decision needs in one script; wait with one
-  blocking call, not repeated polls.
+- Review only what no automatic check covers. Code that already equals the oracle on a corpus (parity category, oracle dump
+  comparison) gets `git diff --stat` and a read of its API and deviations list, no line-by-line review and no extra reviewer agent.
+  Read in full only logic the oracle cannot reach (concurrency, limits on hostile input, code paths no corpus file exercises).
+  Quality gates never shrink: `cargo xtask ci` and the parity check before every tick.
+- Fewer, bigger orchestrator turns: gather everything a decision needs in one script. Wait for a subagent by ending
+  the turn (its completion message starts the next one), never with polls that return nothing.
+- A subagent brief names the exact files to read and caps the work ("at most ~60 tool calls; batch commands");
+  over the cap, it stops and reports what is left.
+- `cargo xtask ci` stays fast: corpus-wide tests are `#[ignore]` and run in the CI parity job, which has the corpus.
 - Read the cost from `/cost`, not from subagent `subagent_tokens` (M0: reports summed to 853k, the bill was
   22.5M Sonnet cache reads). A subagent's cost grows with tool calls × context size: brief it to batch commands
   in one call and to read only the files it needs.
@@ -106,3 +110,7 @@ Git identity is set per repo: `marwanvx` with the GitHub noreply email.
 - 2026-12-01: CI parity failed with "Maximum call stack size exceeded" in the harness itself: yls answers selection ranges of an alias
   cycle (`&a [ 1, *a ]`) with 3 MB of nested JSON, and the recursive normalize passed locally at Node's default stack but not on the
   runner (fails locally at `--stack-size=700`). The harness now re-runs itself with a 4 MB stack. Test harness margins, not only results.
+- 2026-12-02: cost audit mid-M2: empty Poll calls (each re-reads the whole chat), an Opus reviewer on code already equal to the
+  oracle on 1,041 schemas, a 170-tool-call subagent and an 18 s corpus test inside every `cargo xtask ci` bought nothing. Rules
+  now in "Token discipline"; chats split per task group. A corpus test that skips when its inputs are missing is a silent pass in
+  CI: ignored corpus tests assert their inputs instead.

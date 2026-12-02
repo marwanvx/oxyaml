@@ -1,1 +1,71 @@
 //! JSON Schema model and validator (draft-04/07/2019-09/2020-12) over YAML trees with the same messages and best-match rules as yaml-language-server; defines the `SchemaLoader` trait, does no I/O.
+//!
+//! This module tree so far holds the schema model and `$ref` resolution, a port of yls's `yamlSchemaService.js`
+//! (`loadSchema`, `resolveSchemaContent`, `ResolvedSchema.getSection`):
+//! - [`Arena`]/[`Val`]: yls mutates JS objects (`_merge` shares sub-objects between the referencing node and the `$ref`
+//!   target), so resolution runs on an arena of keyword maps where shared references and cycles are plain indices;
+//! - [`Schema`]: the frozen arena, shared as `Arc`; the validator reads it through [`Schema::node`];
+//! - [`resolve_schema`]: loads a [`SchemaId`] through a [`SchemaLoader`] and resolves every reference.
+
+mod arena;
+mod fingerprint;
+mod id;
+mod resolve;
+mod schema;
+mod text;
+
+use std::sync::Arc;
+
+pub use arena::{Arena, ArrRef, Map, SchemaRef, Val};
+pub use fingerprint::{Fingerprint, fingerprint};
+pub use id::SchemaId;
+pub use resolve::{MAX_EXTERNAL_DEPTH, ResolveError, resolve_schema};
+pub use schema::{Schema, Section};
+
+/// yls `ErrorCode.SchemaResolveError`; load errors add the loader's code to it.
+pub const SCHEMA_RESOLVE_ERROR: u32 = 0x1_0000;
+
+/// A schema could not be loaded; the text is what yls shows after `Unable to load schema from '<url>': `.
+#[derive(Clone, PartialEq, Eq, Debug, thiserror::Error)]
+#[error("{message}")]
+pub struct LoadError {
+    pub message: String,
+    /// Added to [`SCHEMA_RESOLVE_ERROR`] (yls: an error code below 0x10000, for example an HTTP status).
+    pub code: u16,
+}
+
+impl LoadError {
+    #[must_use]
+    pub fn new(message: impl Into<String>) -> Self {
+        LoadError {
+            message: message.into(),
+            code: 0,
+        }
+    }
+}
+
+/// Fetches the text of a schema. Implemented by `oxyaml_resolver` (files, HTTP, caches); this crate does no I/O.
+/// Resolution runs on worker threads and calls it synchronously.
+pub trait SchemaLoader {
+    /// # Errors
+    /// The schema cannot be read; yls shows the message as the reason.
+    fn load(&self, id: &SchemaId) -> Result<String, LoadError>;
+}
+
+/// A problem found while loading or resolving a schema, in yls's order and text (yls `toDiagnostic`).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct ResolveDiagnostic {
+    pub message: String,
+    pub code: u32,
+    /// The URL the problem belongs to (`relatedInformation`).
+    pub related_uri: Option<String>,
+}
+
+/// yls `ResolvedSchema`.
+#[derive(Debug)]
+pub struct ResolvedSchema {
+    pub schema: Arc<Schema>,
+    pub errors: Vec<ResolveDiagnostic>,
+    /// The documents the resolution loaded or read (yls `dependencies`), for invalidation when one changes.
+    pub dependencies: Vec<String>,
+}

@@ -21,6 +21,7 @@ anyhow = "1"
 crossbeam-channel = "0.5"
 gen-lsp-types = { version = "0.11", features = ["url"] }
 gungraun = "0.20"
+indexmap = "2"
 insta = { version = "1.49", features = ["json"] }
 lsp-server = "0.10"
 serde = { version = "1", features = ["derive"] }
@@ -30,6 +31,7 @@ text-size = "1.1"
 thiserror = "2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
 
 # Internal crates
 oxyaml_ide = { path = "crates/oxyaml_ide" }
