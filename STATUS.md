@@ -32,8 +32,8 @@ Peak RSS = kernel high-water mark (`VmHWM`).
 
 ## Parity
 `cargo build && node tools/parity/run.mjs --set <all|full> --replay [--category <c>] -- target/debug/oxyaml --stdio` (2026-12-02):
-syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 95.6% (all);
-schema-diagnostics 1,091/1,093 = 99.8% (full, `target/release/oxyaml`: the debug build hits the replay timeout; both misses are dotfiles the oracle associates through a modeline, task 3.1).
+syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 793/793 = 100% (all);
+schema-diagnostics 1,093/1,093 = 100% (full, `target/release/oxyaml`: the debug build hits the replay timeout).
 
 ## Token use per milestone (from `/cost`)
 | Milestone | Opus | Sonnet |
