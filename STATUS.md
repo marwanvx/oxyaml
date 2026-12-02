@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (groups 1–3 and 4.1 done 2026-12-02; M1 archived 2026-12-01). Next action: 4.3 open: the fuzz_schema target is committed, but hostile inputs hang the validator (anyOf/allOf nested 40 deep, a $dynamicRef loop; > 60 s each, inputs in fuzz/regressions/fuzz_schema): fix with a work limit, then a 10 min fuzz on Actions closes it. Then 4.2, 4.4, 6.1, 6.2. 5.1 done (GLM in zcode).
+Current milestone: **M2 `m2-schemas`** (groups 1–3 and 4.1 done 2026-12-02; M1 archived 2026-12-01). Next action: 4.3: validator hangs fixed (PRs #4, #5: memoization, cycle breaking, a step budget that scales with input size; hostile inputs < 0.1 s, 200k-item file keeps its errors, 10 min fuzz clean); the 1 h gate runs on Actions (`gh workflow run fuzz.yml -f seconds=3600`), tick 4.3 when green. Then 4.2, 4.4, 6.1, 6.2. 5.1 done.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
