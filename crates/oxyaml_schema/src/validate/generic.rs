@@ -262,8 +262,14 @@ impl Ctx<'_, '_> {
         if let Some(message) = kw.text("deprecationMessage")
             && let Some(parent) = n.parent
         {
-            let pn = self.n(parent);
-            let p = self.problem_at(schema, original, pn.offset, pn.length, message);
+            let parent_node = self.n(parent);
+            let p = self.problem_at(
+                schema,
+                original,
+                parent_node.offset,
+                parent_node.length,
+                message,
+            );
             res.problems.push(p);
         }
     }
