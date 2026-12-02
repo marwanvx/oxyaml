@@ -1,0 +1,185 @@
+{
+  "afterAdd": null,
+  "afterDelete": null,
+  "afterDeleteAll": null,
+  "allSchemas": [
+    {
+      "description": "Custom provider schema for each YAML document.",
+      "fromStore": false,
+      "name": "Custom sequence schema",
+      "uri": "foo://bar/schema-sequence.json",
+      "usedForCurrentFile": true,
+      "versions": [
+        "sequence-v1"
+      ]
+    },
+    {
+      "description": "A second schema returned by the custom provider.",
+      "fromStore": false,
+      "name": "Additional custom schema",
+      "uri": "foo://bar/schema-workflow.json",
+      "usedForCurrentFile": true,
+      "versions": [
+        "workflow-v1"
+      ]
+    },
+    {
+      "fromStore": false,
+      "uri": "https://schema-protocol.test/kubernetes.json",
+      "usedForCurrentFile": false
+    }
+  ],
+  "appliedSchemas": [
+    {
+      "description": "Custom provider schema for each YAML document.",
+      "name": "Custom sequence schema",
+      "uri": "foo://bar/schema-sequence.json",
+      "versions": [
+        "sequence-v1"
+      ]
+    },
+    {
+      "description": "A second schema returned by the custom provider.",
+      "name": "Additional custom schema",
+      "uri": "foo://bar/schema-workflow.json",
+      "versions": [
+        "workflow-v1"
+      ]
+    }
+  ],
+  "contentRequests": {
+    "customSchema": [
+      [
+        "foo://bar/schema-sequence.json"
+      ],
+      [
+        "foo://bar/schema-workflow.json"
+      ],
+      [
+        "foo://bar/schema-sequence.json"
+      ],
+      [
+        "foo://bar/schema-workflow.json"
+      ],
+      [
+        "foo://bar/schema-sequence.json"
+      ],
+      [
+        "foo://bar/schema-workflow.json"
+      ],
+      [
+        "foo://bar/schema-sequence.json"
+      ],
+      [
+        "foo://bar/schema-workflow.json"
+      ],
+      [
+        "foo://bar/schema-sequence.json"
+      ],
+      [
+        "foo://bar/schema-workflow.json"
+      ],
+      [
+        "foo://bar/schema-sequence.json"
+      ],
+      [
+        "foo://bar/schema-workflow.json"
+      ]
+    ],
+    "provider": [
+      [
+        "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+      ],
+      [
+        "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+      ],
+      [
+        "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+      ],
+      [
+        "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+      ],
+      [
+        "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+      ],
+      [
+        "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+      ]
+    ],
+    "vscode": []
+  },
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "$ref '/definitions/missing' in 'foo://bar/schema-sequence.json' cannot be resolved.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "foo://bar/schema-sequence.json"
+          },
+          "message": "$ref '/definitions/missing' in 'foo://bar/schema-sequence.json' cannot be resolved."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": 65536,
+      "message": "$ref '/definitions/missing' in 'foo://bar/schema-sequence.json' cannot be resolved.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 4
+        },
+        "start": {
+          "character": 0,
+          "line": 4
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "foo://bar/schema-sequence.json"
+          },
+          "message": "$ref '/definitions/missing' in 'foo://bar/schema-sequence.json' cannot be resolved."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    }
+  ],
+  "modifications": null,
+  "schemaStoreInitialized": {},
+  "selectionAfterDeleteAll": null,
+  "uri": "file://<corpus>/yls-tests/multipleDocuments-1.yaml"
+}

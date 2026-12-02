@@ -1,14 +1,16 @@
 //! The schema side of a session: which schemas apply to a file and the cache of resolved schemas.
 
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, PoisonError, RwLock};
 
 use gen_lsp_types::Uri;
 use oxyaml_resolver::{
-    Associations, CatalogEntry, ClientAssociation, Http, HttpConfig, Loader, Resolved,
-    SchemaService, Workspace, is_kubernetes, schema_from_modeline,
+    Associations, CatalogEntry, ClientAssociation, ContentClient, CustomSchemaProvider, Http,
+    HttpConfig, Loader, Resolved, SchemaService, Workspace, is_kubernetes, schema_from_modeline,
 };
 use oxyaml_settings::Settings;
 use oxyaml_syntax::ParsedFile;
+use serde_json::Map;
 use serde_json::Value;
 
 use crate::outgoing::ClientContent;
@@ -39,14 +41,16 @@ impl SchemaConfiguration {
     ) -> Arc<Self> {
         let client = ClientAssociation::registrations(client_associations, settings, workspace);
         let associations = Associations::from_configuration(settings, workspace, &client, &catalog);
-        let loader = Loader::new(Some(Arc::clone(content) as _), http).with_registrations(
+        let content_client: Arc<dyn ContentClient> = content.clone();
+        let custom_provider: Arc<dyn CustomSchemaProvider> = content.clone();
+        let loader = Loader::new(Some(content_client), http).with_registrations(
             client,
             &catalog,
             previous.map(|previous| previous.service.loader()),
         );
         Arc::new(Self {
             associations,
-            service: SchemaService::new(loader),
+            service: SchemaService::new(loader).with_custom_schema_provider(custom_provider),
             catalog,
         })
     }
@@ -141,6 +145,216 @@ impl SchemaState {
             kubernetes,
         }
     }
+
+    /// `getSchemas`: describe schemas that `getSchemaIdsForResource` selected for each YAML document.
+    pub(crate) fn schemas_for_file(&self, uri: &Uri, file: &ParsedFile) -> Vec<Value> {
+        let configuration = self.configuration();
+        schema_descriptions_for_file(&configuration, uri, file, self.crd_catalog.as_deref())
+            .into_iter()
+            .map(|(_, description)| description)
+            .collect()
+    }
+
+    /// `getAllSchemas`: the current file's schemas precede registered schemas.
+    pub(crate) fn all_schemas_for_file(&self, uri: &Uri, file: &ParsedFile) -> Vec<Value> {
+        let configuration = self.configuration();
+        let file_schemas =
+            schema_descriptions_for_file(&configuration, uri, file, self.crd_catalog.as_deref());
+        let used: HashSet<String> = file_schemas
+            .iter()
+            .map(|(schema, _)| schema.as_str())
+            .map(str::to_owned)
+            .collect();
+        let mut result: Vec<Value> = file_schemas
+            .into_iter()
+            .map(|(_, mut item)| {
+                if let Value::Object(fields) = &mut item {
+                    fields.insert("fromStore".to_owned(), Value::Bool(false));
+                    fields.insert("usedForCurrentFile".to_owned(), Value::Bool(true));
+                }
+                item
+            })
+            .collect();
+        result.extend(
+            registered_schemas(&configuration)
+                .into_iter()
+                .filter(|schema| !used.contains(schema))
+                .map(|schema| registered_schema_description(&configuration, &schema)),
+        );
+        result
+    }
+
+    /// `YAMLSchemaService.getAllSchemas`: known schemas in file-pattern registration order.
+    pub(crate) fn all_registered_schemas(&self) -> Vec<Value> {
+        let configuration = self.configuration();
+        registered_schemas(&configuration)
+            .into_iter()
+            .map(|schema| registered_schema_description(&configuration, &schema))
+            .collect()
+    }
+
+    /// `modifySchemaContent`, `deleteSchemaContent`, and `deleteSchemasWhole` update the shared schema source.
+    pub(crate) fn modify_schema(&self, params: &Value) {
+        let params = match params.as_array().map(Vec::as_slice) {
+            Some([value]) => value,
+            _ => params,
+        };
+        let configuration = self.configuration();
+        let action = match &params["action"] {
+            Value::Number(action) => action.as_i64(),
+            Value::String(action) => Some(match action.as_str() {
+                "delete" => 0,
+                "add" => 1,
+                "deleteAll" => 2,
+                _ => -1,
+            }),
+            _ => None,
+        };
+        match action {
+            Some(2) => {
+                for schema in params["schemas"].as_array().into_iter().flatten() {
+                    if let Some(uri) = schema.as_str() {
+                        configuration
+                            .service
+                            .loader()
+                            .delete_schema(&oxyaml_resolver::SchemaId::new(uri));
+                    }
+                }
+                configuration.service.clear();
+            }
+            Some(0 | 1) => {
+                let Some(uri) = params["schema"].as_str() else {
+                    return;
+                };
+                let id = oxyaml_resolver::SchemaId::new(uri);
+                let mut schema = configuration
+                    .service
+                    .loader()
+                    .schema_value(&id)
+                    .unwrap_or_else(|_| Value::Object(Map::new()));
+                if let Some(section) =
+                    schema_section_mut(&mut schema, params["path"].as_str().unwrap_or(""))
+                    && let Some(key) = params["key"].as_str()
+                {
+                    match (action, section) {
+                        (Some(1), Value::Object(properties)) => {
+                            properties.insert(key.to_owned(), params["content"].clone());
+                        }
+                        (Some(0), Value::Object(properties)) => {
+                            properties.remove(key);
+                        }
+                        (Some(1), Value::Array(items)) => {
+                            if let Ok(index) = key.parse::<usize>() {
+                                if index < items.len() {
+                                    items[index] = params["content"].clone();
+                                } else if index == items.len() {
+                                    items.push(params["content"].clone());
+                                }
+                            }
+                        }
+                        (Some(0), Value::Array(items)) => {
+                            if let Ok(index) = key.parse::<usize>()
+                                && let Some(item) = items.get_mut(index)
+                            {
+                                *item = Value::Null;
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                configuration.service.loader().save_schema(id, schema);
+                configuration.service.clear();
+            }
+            _ => {}
+        }
+    }
+}
+
+fn schema_descriptions_for_file(
+    configuration: &SchemaConfiguration,
+    uri: &Uri,
+    file: &ParsedFile,
+    crd_catalog: Option<&str>,
+) -> Vec<(String, Value)> {
+    let resource = uri.as_str();
+    let mut positions = HashMap::new();
+    let mut descriptions = Vec::new();
+    for document in &file.documents {
+        let Some(association) = configuration.service.associate_for_selection(
+            &configuration.associations,
+            resource,
+            document,
+            crd_catalog,
+        ) else {
+            continue;
+        };
+        for schema in association.schemas {
+            if schema == oxyaml_resolver::paths::EMPTY_SCHEMA_URL {
+                continue;
+            }
+            // `JSONSchemaSelection.getSchemasForFile` requests a description once per document before Map.set
+            // collapses repeated URIs into one entry.
+            let description = schema_description(configuration, &schema, true);
+            if let Some(position) = positions.get(&schema).copied() {
+                descriptions[position] = (schema, description);
+            } else {
+                positions.insert(schema.clone(), descriptions.len());
+                descriptions.push((schema, description));
+            }
+        }
+    }
+    descriptions
+}
+
+fn registered_schemas(configuration: &SchemaConfiguration) -> Vec<String> {
+    let mut seen = HashSet::new();
+    configuration
+        .associations
+        .schema_ids()
+        .into_iter()
+        .filter(|schema| schema != oxyaml_resolver::paths::EMPTY_SCHEMA_URL)
+        .filter(|schema| seen.insert(schema.clone()))
+        .collect()
+}
+
+fn registered_schema_description(configuration: &SchemaConfiguration, uri: &str) -> Value {
+    let description = configuration.service.describe_schema(uri, false);
+    let mut item = Map::new();
+    item.insert("uri".to_owned(), Value::String(uri.to_owned()));
+    item.insert("fromStore".to_owned(), Value::Bool(description.from_store));
+    item.insert("usedForCurrentFile".to_owned(), Value::Bool(false));
+    optional_field(&mut item, "name", description.name);
+    optional_field(&mut item, "description", description.description);
+    optional_field(&mut item, "versions", description.versions);
+    Value::Object(item)
+}
+
+fn schema_description(configuration: &SchemaConfiguration, uri: &str, load_content: bool) -> Value {
+    let description = configuration.service.describe_schema(uri, load_content);
+    let mut item = Map::new();
+    item.insert("uri".to_owned(), Value::String(uri.to_owned()));
+    optional_field(&mut item, "name", description.name);
+    optional_field(&mut item, "description", description.description);
+    optional_field(&mut item, "versions", description.versions);
+    Value::Object(item)
+}
+
+fn optional_field(fields: &mut Map<String, Value>, name: &str, value: Option<Value>) {
+    if let Some(value) = value {
+        fields.insert(name.to_owned(), value);
+    }
+}
+
+fn schema_section_mut<'a>(schema: &'a mut Value, path: &str) -> Option<&'a mut Value> {
+    let mut section = schema;
+    for token in path.split('/').filter(|token| !token.is_empty()) {
+        section = match section {
+            Value::Object(properties) => properties.get_mut(token)?,
+            Value::Array(items) => items.get_mut(token.parse::<usize>().ok()?)?,
+            _ => return None,
+        };
+    }
+    Some(section)
 }
 
 impl Session {

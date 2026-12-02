@@ -1,0 +1,67 @@
+{
+  "afterAdd": null,
+  "afterDelete": null,
+  "afterDeleteAll": null,
+  "allSchemas": [
+    {
+      "fromStore": false,
+      "uri": "file:///baseuri-ok.schema.json",
+      "usedForCurrentFile": true
+    },
+    {
+      "fromStore": false,
+      "uri": "https://schema-protocol.test/kubernetes.json",
+      "usedForCurrentFile": false
+    }
+  ],
+  "appliedSchemas": [
+    {
+      "uri": "file:///baseuri-ok.schema.json"
+    }
+  ],
+  "contentRequests": {
+    "customSchema": [],
+    "provider": [],
+    "vscode": []
+  },
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '/baseuri-ok.schema.json': No content.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file:///baseuri-ok.schema.json"
+          },
+          "message": "Unable to load schema from '/baseuri-ok.schema.json': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    }
+  ],
+  "modifications": null,
+  "schemaStoreInitialized": {},
+  "selectionAfterDeleteAll": null,
+  "uri": "file://<corpus>/yls-tests/schemaValidation-55.yaml"
+}

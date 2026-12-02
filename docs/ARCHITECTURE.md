@@ -56,11 +56,13 @@ This graph is the target. A crate declares a dependency on another only once its
 | scalar value as JSON | `ScalarValue` (null/bool/int/float/string per YAML 1.1 or 1.2 core schema) | oxyaml_syntax |
 | schema identity | `SchemaId` (normalized URL) | oxyaml_schema |
 | compiled schema | `Schema` (+ `SchemaRef`) | oxyaml_schema |
-| loading a schema by id | trait `SchemaLoader` | defined in oxyaml_schema, implemented in oxyaml_resolver |
+| loading a schema by id | trait `SchemaLoader` (`load` uses cacheable content; `load_uncached` follows direct yls `loadSchema` calls) | defined in oxyaml_schema, implemented in oxyaml_resolver |
 | schemas applicable to a node (M3) | `SchemaMatch` | oxyaml_schema |
 | validation problem | `Problem` {range, code, severity, message, source schema} | oxyaml_schema |
-| association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd/client} | oxyaml_resolver |
+| association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd/client/custom-provider} | oxyaml_resolver |
 | registered schema sources | `ClientAssociation` (notification URI, globs and optional inline schema), `CatalogEntry` (store registration and metadata) | oxyaml_resolver |
+| client schema provider | `CustomSchemaProvider` (`custom/schema/request`) and `ContentClient` (`custom/schema/content`, `vscode/content`) | oxyaml_resolver |
+| modified schema content | `Loader`'s in-memory override for `json/schema/modify`, cleared when settings rebuild the schema service | oxyaml_resolver |
 | settings | `Settings` mirroring `yaml.*`, `http.*`, `[yaml]`/`editor` 1:1; also read from `.oxyaml.toml` | oxyaml_settings |
 
 ## Dependencies

@@ -17,6 +17,7 @@ mod logging;
 mod outgoing;
 mod routes;
 mod scheduler;
+mod schema_protocol;
 mod schemas;
 mod session;
 mod settings_intake;

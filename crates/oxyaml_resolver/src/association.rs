@@ -26,6 +26,8 @@ pub enum Source {
     Store,
     /// A `json/schemaAssociations` entry.
     Client,
+    /// A URI returned by the client's `custom/schema/request` callback.
+    CustomProvider,
     /// A `# yaml-language-server: $schema=` comment above the document.
     Modeline,
     /// A top-level `$schema` property.
@@ -101,6 +103,15 @@ impl Associations {
     #[must_use]
     pub fn from_settings(settings: &Settings, workspace: &Workspace) -> Self {
         Self::from_configuration(settings, workspace, &[], &[])
+    }
+
+    /// `getAllSchemas`: registered schema ids in `filePatternAssociations` order.
+    #[must_use]
+    pub fn schema_ids(&self) -> Vec<String> {
+        self.entries
+            .iter()
+            .map(|entry| entry.id.as_str().to_owned())
+            .collect()
     }
 
     /// `updateConfiguration`: detection exclusions, client associations, settings and then the catalog.

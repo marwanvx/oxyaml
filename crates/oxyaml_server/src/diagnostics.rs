@@ -135,6 +135,7 @@ fn compute(
                     uri: uri.as_str(),
                     disable_additional_properties: settings.disable_additional_properties,
                     is_kubernetes: *is_kubernetes,
+                    include_errors_for_sequence: resolved.include_errors_for_sequence,
                 })
             })
             .collect(),

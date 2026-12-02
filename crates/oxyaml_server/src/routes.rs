@@ -6,6 +6,7 @@ use serde_json::Value;
 use crate::cancel::CancelToken;
 use crate::diagnostics;
 use crate::document_sync;
+use crate::schema_protocol;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
 use crate::structure;
@@ -46,6 +47,15 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     if method == LspRequestMethod::TextDocumentSelectionRange {
         return Some(RequestRoute::Background(structure::selection_range));
     }
+    if method == LspRequestMethod::Custom("yaml/get/jsonSchema") {
+        return Some(RequestRoute::Background(schema_protocol::get_schema));
+    }
+    if method == LspRequestMethod::Custom("yaml/get/all/jsonSchemas") {
+        return Some(RequestRoute::Background(schema_protocol::get_all_schemas));
+    }
+    if method == LspRequestMethod::Custom("json/schema/modify") {
+        return Some(RequestRoute::Background(schema_protocol::modify_schema));
+    }
     #[cfg(feature = "test-requests")]
     if let Some(route) = crate::test_requests::request_route(method) {
         return Some(route);
@@ -55,6 +65,11 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
 
 fn register_content_request(session: &mut Session, _params: &Value) {
     session.outgoing.content().register();
+}
+
+/// `dynamicSchemaRequestHandler`: register the client's `custom/schema/request` callback.
+fn register_custom_schema_request(session: &mut Session, _params: &Value) {
+    session.outgoing.content().register_custom_schema_provider();
 }
 
 pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<LocalNotification> {
@@ -75,6 +90,12 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
         // `VSCodeContentRequestRegistration`: schemas behind http(s) are asked of the client from now on.
         LspNotificationMethod::Custom("yaml/registerContentRequest") => {
             Some(register_content_request)
+        }
+        LspNotificationMethod::Custom("yaml/registerCustomSchemaRequest") => {
+            Some(register_custom_schema_request)
+        }
+        LspNotificationMethod::Custom("yaml/supportSchemaSelection") => {
+            Some(schema_protocol::support_schema_selection)
         }
         #[cfg(feature = "test-requests")]
         method => crate::test_requests::notification_route(method),

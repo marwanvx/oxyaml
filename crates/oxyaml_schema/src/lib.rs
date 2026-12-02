@@ -23,6 +23,7 @@ pub use fingerprint::{Fingerprint, fingerprint};
 pub use id::SchemaId;
 pub use resolve::{MAX_EXTERNAL_DEPTH, ResolveError, resolve_schema};
 pub use schema::{Schema, Section};
+pub use text::{parse_schema_json, parse_schema_value};
 pub use validate::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, MAX_DEPTH,
     MAX_STEPS, Problem, ProblemData, SchemaDraft, Severity, ValidationOptions, Validator, validate,
@@ -56,6 +57,15 @@ pub trait SchemaLoader {
     /// # Errors
     /// The schema cannot be read; yls shows the message as the reason.
     fn load(&self, id: &SchemaId) -> Result<String, LoadError>;
+
+    /// `loadSchema` calls that bypass a cached `SchemaHandle`; loaders without their own cache can use `load`.
+    ///
+    /// # Errors
+    ///
+    /// The schema cannot be read, as with [`Self::load`].
+    fn load_uncached(&self, id: &SchemaId) -> Result<String, LoadError> {
+        self.load(id)
+    }
 
     /// Schema content registered in memory by the client.
     fn registered_schema(&self, _id: &SchemaId) -> Option<&serde_json::Value> {

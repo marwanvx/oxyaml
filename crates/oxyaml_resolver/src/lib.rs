@@ -12,9 +12,10 @@ mod sources;
 
 pub use association::{Association, Associations, Priority, Registration, Source};
 pub use http::{Http, HttpConfig};
-pub use loader::{ContentClient, Loader};
+pub use loader::{ContentClient, CustomSchemaProvider, Loader};
 pub use modeline::{dollar_schema, schema_from_modeline};
+pub use oxyaml_schema::SchemaId;
 pub use paths::is_kubernetes;
 pub use paths::{Folder, Workspace};
-pub use service::{Outcome, Resolved, SchemaService};
+pub use service::{Outcome, Resolved, SchemaDescription, SchemaService};
 pub use sources::{CatalogEntry, ClientAssociation};

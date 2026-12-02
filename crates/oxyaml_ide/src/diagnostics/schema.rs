@@ -22,6 +22,8 @@ pub struct SchemaInput<'a> {
     pub uri: &'a str,
     /// `yaml.disableAdditionalProperties`.
     pub disable_additional_properties: bool,
+    /// Whether the association came from `resolveCustomSchema`, which preserves errors on selected `schemaSequence` items.
+    pub include_errors_for_sequence: bool,
     /// `YAMLDocument.isKubernetes`: the file is a Kubernetes association or the document's modeline names a Kubernetes schema.
     pub is_kubernetes: bool,
 }
@@ -93,7 +95,9 @@ impl<'a> SchemaInput<'a> {
     ) -> Option<Vec<Diagnostic>> {
         let resolved = self.resolved.ok()?;
         let selected = resolved.schema.sequence_item(document_index).is_some();
-        if !selected && let Some(error) = resolved.errors.first() {
+        if (!selected || self.include_errors_for_sequence)
+            && let Some(error) = resolved.errors.first()
+        {
             return Some(schema_problem(
                 document,
                 positions,

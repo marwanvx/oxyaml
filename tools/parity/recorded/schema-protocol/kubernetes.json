@@ -1,0 +1,134 @@
+{
+  "afterAdd": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "https://schema-protocol.test/kubernetes.json"
+        ]
+      },
+      "message": "Missing property \"protocolMarker\".",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Kubernetes protocol schema"
+    }
+  ],
+  "afterDelete": [],
+  "afterDeleteAll": [
+    {
+      "code": 0,
+      "data": {
+        "schemaUri": [
+          "https://schema-protocol.test/kubernetes.json"
+        ]
+      },
+      "message": "Missing property \"afterDeleteAll\".",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "yaml-schema: Reloaded protocol schema"
+    }
+  ],
+  "allSchemas": [
+    {
+      "description": "Schema returned by the client content request.",
+      "fromStore": false,
+      "name": "Kubernetes protocol schema",
+      "uri": "https://schema-protocol.test/kubernetes.json",
+      "usedForCurrentFile": true,
+      "versions": [
+        "schema-protocol-v1"
+      ]
+    }
+  ],
+  "appliedSchemas": [
+    {
+      "description": "Schema returned by the client content request.",
+      "name": "Kubernetes protocol schema",
+      "uri": "https://schema-protocol.test/kubernetes.json",
+      "versions": [
+        "schema-protocol-v1"
+      ]
+    }
+  ],
+  "contentRequests": {
+    "customSchema": [],
+    "provider": [
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ],
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ],
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ],
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ],
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ],
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ],
+      [
+        "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+      ]
+    ],
+    "vscode": [
+      [
+        "https://schema-protocol.test/kubernetes.json"
+      ],
+      [
+        "https://schema-protocol.test/kubernetes.json"
+      ],
+      [
+        "https://schema-protocol.test/kubernetes.json"
+      ],
+      [
+        "https://schema-protocol.test/kubernetes.json"
+      ],
+      [
+        "https://schema-protocol.test/kubernetes.json"
+      ]
+    ]
+  },
+  "diagnostics": [],
+  "modifications": {
+    "add": null,
+    "delete": null,
+    "deleteAll": null
+  },
+  "schemaStoreInitialized": {},
+  "selectionAfterDeleteAll": [
+    {
+      "description": "Schema returned by the client content request.",
+      "fromStore": false,
+      "name": "Reloaded protocol schema",
+      "uri": "https://schema-protocol.test/kubernetes.json",
+      "usedForCurrentFile": true,
+      "versions": [
+        "schema-protocol-v1"
+      ]
+    }
+  ],
+  "uri": "file://<corpus>/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+}

@@ -103,6 +103,8 @@ pub(crate) struct Session {
     pub(crate) pulls_in_flight: u32,
     /// When the oldest unanswered settings pull was sent.
     pub(crate) pull_started: Option<std::time::Instant>,
+    /// `yaml/supportSchemaSelection` arrived, so settings application sends the store initialized notification.
+    pub(crate) schema_selection_supported: bool,
     /// `workspaceFolders` and `rootUri` of `initialize`.
     pub(crate) workspace: Workspace,
     /// Schema associations and the cache of resolved schemas, shared with snapshots.
@@ -141,6 +143,7 @@ impl Session {
             client_associations: Arc::new(Value::Null),
             pulls_in_flight: 0,
             pull_started: None,
+            schema_selection_supported: false,
             limit_warnings: LimitWarnings::new(sender),
             outgoing,
             documents: Documents::default(),

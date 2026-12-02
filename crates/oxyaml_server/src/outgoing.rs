@@ -8,7 +8,7 @@ use std::time::Duration;
 use crossbeam_channel::{Sender, bounded};
 use gen_lsp_types::LspRequestMethod;
 use lsp_server::{Message, Notification, Request, RequestId, Response};
-use oxyaml_resolver::ContentClient;
+use oxyaml_resolver::{ContentClient, CustomSchemaProvider};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -93,9 +93,11 @@ impl Outgoing {
 pub(crate) struct ClientContent {
     sender: Sender<Message>,
     next_id: Arc<AtomicI32>,
-    waiting: Mutex<HashMap<RequestId, Sender<Result<String, String>>>>,
+    waiting: Mutex<HashMap<RequestId, Sender<Result<Value, String>>>>,
     /// `yaml/registerContentRequest` arrived (`yamlSettings.useVSCodeContentRequest`).
     registered: AtomicBool,
+    /// `yaml/registerCustomSchemaRequest` arrived.
+    custom_provider_registered: AtomicBool,
     /// The server is stopping: every wait ends and no new request is sent.
     closed: AtomicBool,
     timeout: Duration,
@@ -108,6 +110,7 @@ impl ClientContent {
             next_id,
             waiting: Mutex::default(),
             registered: AtomicBool::new(false),
+            custom_provider_registered: AtomicBool::new(false),
             closed: AtomicBool::new(false),
             timeout,
         }
@@ -115,7 +118,7 @@ impl ClientContent {
 
     fn waiting(
         &self,
-    ) -> std::sync::MutexGuard<'_, HashMap<RequestId, Sender<Result<String, String>>>> {
+    ) -> std::sync::MutexGuard<'_, HashMap<RequestId, Sender<Result<Value, String>>>> {
         self.waiting.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
@@ -123,18 +126,17 @@ impl ClientContent {
         self.registered.store(true, Ordering::Relaxed);
     }
 
+    pub(crate) fn register_custom_schema_provider(&self) {
+        self.custom_provider_registered
+            .store(true, Ordering::Relaxed);
+    }
+
     /// Routes an answer to the worker waiting for it; gives the response back when nobody waits for it.
     pub(crate) fn deliver(&self, response: Response) -> Option<Response> {
         let Some(waiter) = self.waiting().remove(&response.id) else {
             return Some(response);
         };
-        let answer = match response.response_result {
-            Ok(Value::String(text)) => Ok(text),
-            // `if (!content)`: yls reports "No content"
-            Ok(Value::Null) => Ok(String::new()),
-            Ok(other) => Ok(other.to_string()),
-            Err(error) => Err(error.message),
-        };
+        let answer = response.response_result.map_err(|error| error.message);
         // The worker may have timed out already.
         let _ = waiter.send(answer);
         None
@@ -153,14 +155,23 @@ impl ContentClient for ClientContent {
     }
 
     fn content(&self, url: &str) -> Result<String, String> {
+        self.request("vscode/content", url).map(content_text)
+    }
+
+    fn custom_content(&self, url: &str) -> Result<String, String> {
+        self.request("custom/schema/content", url).map(content_text)
+    }
+}
+
+impl ClientContent {
+    fn request(&self, method: &str, param: &str) -> Result<Value, String> {
         if self.closed.load(Ordering::Relaxed) {
             return Err("the server is stopping".to_owned());
         }
         let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
         let (answer, wait) = bounded(1);
         self.waiting().insert(id.clone(), answer);
-        // `sendRequest(VSCodeContentRequest.type, uri)`: one positional parameter.
-        let request = Request::new(id.clone(), "vscode/content".to_owned(), json!([url]));
+        let request = Request::new(id.clone(), method.to_owned(), json!([param]));
         if self.sender.send(request.into()).is_err() {
             self.waiting().remove(&id);
             return Err("the client is gone".to_owned());
@@ -171,10 +182,7 @@ impl ContentClient for ClientContent {
                 self.waiting().remove(&id);
                 Err(match error {
                     crossbeam_channel::RecvTimeoutError::Timeout => {
-                        format!(
-                            "vscode/content timed out after {} s",
-                            self.timeout.as_secs()
-                        )
+                        format!("{method} timed out after {} s", self.timeout.as_secs())
                     }
                     crossbeam_channel::RecvTimeoutError::Disconnected => {
                         "the server is stopping".to_owned()
@@ -182,6 +190,32 @@ impl ContentClient for ClientContent {
                 })
             }
         }
+    }
+}
+
+impl CustomSchemaProvider for ClientContent {
+    fn registered(&self) -> bool {
+        self.custom_provider_registered.load(Ordering::Relaxed)
+    }
+
+    fn schemas(&self, resource: &str) -> Result<Vec<String>, String> {
+        self.request("custom/schema/request", resource)
+            .map(|result| match result {
+                Value::String(uri) => vec![uri],
+                Value::Array(uris) => uris
+                    .into_iter()
+                    .filter_map(|uri| uri.as_str().map(str::to_owned))
+                    .collect(),
+                _ => Vec::new(),
+            })
+    }
+}
+
+fn content_text(value: Value) -> String {
+    match value {
+        Value::String(text) => text,
+        Value::Null => String::new(),
+        other => other.to_string(),
     }
 }
 
@@ -257,5 +291,29 @@ mod tests {
         let error = Response::new_err(request.id, -32603, "offline".to_owned());
         assert!(content.deliver(error).is_none());
         assert_eq!(worker.join().expect("worker"), Err("offline".to_owned()));
+    }
+
+    #[test]
+    fn custom_schema_provider_sends_the_resource_as_one_parameter() {
+        let (content, sent) = client(Duration::from_secs(10));
+        content.register_custom_schema_provider();
+        let worker = {
+            let content = Arc::clone(&content);
+            thread::spawn(move || content.schemas("file:///workspace/manifest.yaml"))
+        };
+        let Ok(Message::Request(request)) = sent.recv() else {
+            panic!("a custom schema request was sent");
+        };
+        assert_eq!(request.method, "custom/schema/request");
+        assert_eq!(request.params, json!(["file:///workspace/manifest.yaml"]));
+        assert!(
+            content
+                .deliver(Response::new_ok(request.id, vec!["foo://bar/schema.json"],))
+                .is_none()
+        );
+        assert_eq!(
+            worker.join().expect("worker"),
+            Ok(vec!["foo://bar/schema.json".to_owned()])
+        );
     }
 }

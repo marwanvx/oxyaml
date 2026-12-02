@@ -8,11 +8,12 @@
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use oxyaml_ide::diagnostics::{Document, FileSchemas, SchemaInput, diagnostics, do_validation};
 use oxyaml_resolver::{
-    Association, Associations, Priority, Registration, Resolved, SchemaService, Source,
+    Associations, CustomSchemaProvider, Priority, Registration, Resolved, SchemaService,
     is_kubernetes, schema_from_modeline,
 };
 use oxyaml_schema::{LoadError, SchemaId, SchemaLoader};
@@ -45,6 +46,25 @@ impl SchemaLoader for MemLoader {
                 Err(LoadError::new("no offline copy"))
             }
         }
+    }
+}
+
+struct FixtureProvider {
+    schemas: Vec<String>,
+}
+
+impl CustomSchemaProvider for FixtureProvider {
+    fn registered(&self) -> bool {
+        true
+    }
+
+    fn schemas(&self, resource: &str) -> Result<Vec<String>, String> {
+        Ok(self
+            .schemas
+            .iter()
+            .filter(|uri| **uri == resource || **uri == format!("file:///{resource}"))
+            .cloned()
+            .collect())
     }
 }
 
@@ -182,7 +202,10 @@ fn run(name: &str, j: &Value) -> Outcome {
             loader = loader.with(uri, &body);
         }
     }
-    let service = SchemaService::new(loader);
+    let service =
+        SchemaService::new(loader).with_custom_schema_provider(Arc::new(FixtureProvider {
+            schemas: registered,
+        }));
     let associations = Associations::new(registrations(settings));
     let tags: Vec<String> = settings["customTags"]
         .as_array()
@@ -220,16 +243,7 @@ fn run(name: &str, j: &Value) -> Outcome {
         .documents
         .iter()
         .map(|yaml_document| {
-            let association = associations.for_document(doc_uri, yaml_document, || {
-                // the yls tests answer through a custom schema provider (the protocol itself is task 3.3)
-                let provided = registered
-                    .iter()
-                    .find(|u| **u == doc_uri || **u == format!("file:///{doc_uri}"))?;
-                Some(Association {
-                    schemas: vec![provided.clone()],
-                    source: Source::Settings,
-                })
-            })?;
+            let association = service.associate(&associations, doc_uri, yaml_document, None)?;
             let modeline_kubernetes =
                 schema_from_modeline(&yaml_document.header_comments).is_some_and(is_kubernetes);
             Some((
@@ -254,6 +268,7 @@ fn run(name: &str, j: &Value) -> Outcome {
                     uri: doc_uri,
                     disable_additional_properties,
                     is_kubernetes: *is_kubernetes,
+                    include_errors_for_sequence: resolved.include_errors_for_sequence,
                 })
             })
             .collect(),

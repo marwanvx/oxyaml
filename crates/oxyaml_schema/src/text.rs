@@ -1,10 +1,10 @@
 //! Schema text to arena values: yls's `loadSchema`, `loadJSONSchema`, `loadYAMLSchema` and `toLoadErrorReason`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use oxyaml_syntax::{Node, NodeKind, ParseOptions, ScalarValue, is_js_space};
 
-use crate::arena::{Arena, Val};
+use crate::arena::{Arena, ArrRef, SchemaRef, Val};
 use crate::id::{SchemaId, display_string};
 use crate::{LoadError, ResolveDiagnostic, SCHEMA_RESOLVE_ERROR, SchemaLoader};
 
@@ -114,6 +114,85 @@ fn strip_comments(s: &str) -> String {
         }
     }
     String::from_utf8(out).unwrap_or_else(|_| s.to_owned())
+}
+
+/// Parses a JSON Schema object or boolean with yls's JSONC comment handling.
+#[must_use]
+pub fn parse_schema_json(content: &str) -> Option<serde_json::Value> {
+    let content = content.strip_prefix('\u{feff}').unwrap_or(content);
+    serde_json::from_str(&strip_comments(content)).ok()
+}
+
+/// Parses a schema as JSONC or, for `.yaml` and `.yml` URLs, as one YAML document.
+#[must_use]
+pub fn parse_schema_value(uri: &str, content: &str) -> Option<serde_json::Value> {
+    if !extname_is_yaml(uri) {
+        return parse_schema_json(content);
+    }
+    let parsed = oxyaml_syntax::parse(content, &ParseOptions::default());
+    if parsed.documents.len() > 1
+        || parsed
+            .documents
+            .iter()
+            .any(|document| !document.errors.is_empty())
+    {
+        return None;
+    }
+    let Some(root) = parsed
+        .documents
+        .first()
+        .and_then(|document| document.contents.as_ref())
+    else {
+        return Some(serde_json::Value::Null);
+    };
+    let mut arena = Arena::default();
+    let value = yaml_to_val(&mut arena, root, &mut HashMap::new());
+    value_json(&arena, &value, &mut HashSet::new(), &mut HashSet::new(), 0)
+}
+
+fn value_json(
+    arena: &Arena,
+    value: &Val,
+    objects: &mut HashSet<SchemaRef>,
+    arrays: &mut HashSet<ArrRef>,
+    depth: usize,
+) -> Option<serde_json::Value> {
+    if depth > 128 {
+        return None;
+    }
+    Some(match value {
+        Val::Null => serde_json::Value::Null,
+        Val::Bool(value) => serde_json::Value::Bool(*value),
+        Val::Num(value) => serde_json::Value::Number(value.clone()),
+        Val::Str(value) => serde_json::Value::String(value.to_string()),
+        Val::Obj(reference) => {
+            if !objects.insert(*reference) {
+                return None;
+            }
+            let mut result = serde_json::Map::new();
+            for key in arena.js_keys(*reference) {
+                let value = arena.obj(*reference).get(&key)?;
+                result.insert(
+                    key.to_string(),
+                    value_json(arena, value, objects, arrays, depth + 1)?,
+                );
+            }
+            objects.remove(reference);
+            serde_json::Value::Object(result)
+        }
+        Val::Arr(reference) => {
+            if !arrays.insert(*reference) {
+                return None;
+            }
+            let result = arena
+                .arr(*reference)
+                .iter()
+                .map(|value| value_json(arena, value, objects, arrays, depth + 1))
+                .collect::<Option<Vec<_>>>()?;
+            arrays.remove(reference);
+            serde_json::Value::Array(result)
+        }
+    })
 }
 
 fn parse_json(content: &str) -> Json {
@@ -372,5 +451,22 @@ fn failure(a: &mut Arena, message: String, code: u32, uri: &str) -> Unresolved {
     Unresolved {
         schema: empty,
         errors: vec![diag(message, code, uri)],
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_schema_value;
+
+    #[test]
+    fn schema_description_values_parse_jsonc_and_yaml() {
+        assert_eq!(
+            parse_schema_value("schema.json", "{ // comment\n \"title\": \"JSON\" }"),
+            Some(serde_json::json!({"title": "JSON"})),
+        );
+        assert_eq!(
+            parse_schema_value("schema.yaml", "title: YAML\nversions:\n  - v1\n"),
+            Some(serde_json::json!({"title": "YAML", "versions": ["v1"]})),
+        );
     }
 }

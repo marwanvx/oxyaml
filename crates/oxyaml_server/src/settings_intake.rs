@@ -45,6 +45,7 @@ pub(crate) fn initialized(session: &mut Session, _params: &Value) {
         pull(session);
     } else {
         session.refresh_schemas(false);
+        crate::schema_protocol::settings_applied(session);
     }
 }
 
@@ -82,6 +83,7 @@ pub(crate) fn schema_associations(session: &mut Session, params: &Value) {
     } else {
         session.refresh_schemas(true);
         crate::diagnostics::revalidate_all(session);
+        crate::schema_protocol::settings_applied(session);
     }
 }
 
@@ -137,4 +139,5 @@ fn apply(session: &mut Session, sections: &Sections) {
     session.refresh_schemas(true);
     // yls revalidates every open document whenever the settings change.
     crate::diagnostics::revalidate_all(session);
+    crate::schema_protocol::settings_applied(session);
 }

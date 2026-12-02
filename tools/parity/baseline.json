@@ -2,9 +2,9 @@
   "sets": {
     "all": {
       "diagnostics": {
-        "passed": 758,
+        "passed": 793,
         "total": 793,
-        "percent": 95.6
+        "percent": 100
       },
       "syntax-diagnostics": {
         "passed": 754,
@@ -21,6 +21,11 @@
         "total": 3,
         "percent": 100
       },
+      "schema-protocol": {
+        "passed": 4,
+        "total": 4,
+        "percent": 100
+      },
       "selection": {
         "passed": 793,
         "total": 793,
@@ -34,9 +39,14 @@
     },
     "full": {
       "schema-diagnostics": {
-        "passed": 608,
+        "passed": 1093,
         "total": 1093,
-        "percent": 55.6
+        "percent": 100
+      },
+      "schema-protocol": {
+        "passed": 4,
+        "total": 4,
+        "percent": 100
       }
     }
   },
