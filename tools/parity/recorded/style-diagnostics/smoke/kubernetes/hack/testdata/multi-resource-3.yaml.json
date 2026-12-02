@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 9
+        },
+        "start": {
+          "character": 4,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 18
+        },
+        "start": {
+          "character": 4,
+          "line": 18
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 27
+        },
+        "start": {
+          "character": 4,
+          "line": 27
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

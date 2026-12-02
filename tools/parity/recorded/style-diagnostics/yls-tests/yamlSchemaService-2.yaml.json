@@ -1,0 +1,148 @@
+{
+  "diagnostics": [
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 69,
+          "line": 8
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 3,
+          "line": 8
+        },
+        "start": {
+          "character": 16,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"schemaArray\" in mapping",
+      "range": {
+        "end": {
+          "character": 30,
+          "line": 0
+        },
+        "start": {
+          "character": 17,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 32,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 1
+        },
+        "start": {
+          "character": 8,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 32,
+          "line": 3
+        },
+        "start": {
+          "character": 17,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 7
+        },
+        "start": {
+          "character": 11,
+          "line": 5
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowMap",
+      "message": "Flow style mapping is forbidden",
+      "range": {
+        "end": {
+          "character": 46,
+          "line": 8
+        },
+        "start": {
+          "character": 19,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 68,
+          "line": 8
+        },
+        "start": {
+          "character": 61,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

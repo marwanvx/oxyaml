@@ -1,0 +1,100 @@
+{
+  "diagnostics": [
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 11
+        },
+        "start": {
+          "character": 9,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"serial\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 14
+        },
+        "start": {
+          "character": 2,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 18
+        },
+        "start": {
+          "character": 4,
+          "line": 18
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 23
+        },
+        "start": {
+          "character": 4,
+          "line": 23
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 39
+        },
+        "start": {
+          "character": 4,
+          "line": 39
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 44
+        },
+        "start": {
+          "character": 4,
+          "line": 44
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

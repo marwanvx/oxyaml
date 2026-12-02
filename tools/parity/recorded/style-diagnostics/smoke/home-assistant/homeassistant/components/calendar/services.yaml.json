@@ -1,0 +1,84 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"target\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"summary\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 7
+        },
+        "start": {
+          "character": 4,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"required\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 8
+        },
+        "start": {
+          "character": 6,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"target\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 39
+        },
+        "start": {
+          "character": 2,
+          "line": 39
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"start_date_time\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 43
+        },
+        "start": {
+          "character": 4,
+          "line": 43
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

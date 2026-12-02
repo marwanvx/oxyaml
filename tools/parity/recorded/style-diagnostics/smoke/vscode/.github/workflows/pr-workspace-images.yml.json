@@ -1,0 +1,452 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"schedule\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 12
+        },
+        "start": {
+          "character": 2,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"permissions\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 46
+        },
+        "start": {
+          "character": 0,
+          "line": 46
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"group\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 51
+        },
+        "start": {
+          "character": 2,
+          "line": 51
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"timeout-minutes\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 58
+        },
+        "start": {
+          "character": 4,
+          "line": 58
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 66
+        },
+        "start": {
+          "character": 8,
+          "line": 66
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"working-directory\" in mapping",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 98
+        },
+        "start": {
+          "character": 8,
+          "line": 98
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"shell\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 123
+        },
+        "start": {
+          "character": 8,
+          "line": 123
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"working-directory\" in mapping",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 134
+        },
+        "start": {
+          "character": 8,
+          "line": 134
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"run\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 152
+        },
+        "start": {
+          "character": 8,
+          "line": 152
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"VSCODE_ARCH\" in mapping",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 167
+        },
+        "start": {
+          "character": 10,
+          "line": 167
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"with\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 181
+        },
+        "start": {
+          "character": 8,
+          "line": 181
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"shell\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 191
+        },
+        "start": {
+          "character": 8,
+          "line": 191
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"working-directory\" in mapping",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 195
+        },
+        "start": {
+          "character": 8,
+          "line": 195
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 207
+        },
+        "start": {
+          "character": 10,
+          "line": 207
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 218
+        },
+        "start": {
+          "character": 4,
+          "line": 218
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"timeout-minutes\" in mapping",
+      "range": {
+        "end": {
+          "character": 19,
+          "line": 321
+        },
+        "start": {
+          "character": 4,
+          "line": 321
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"working-directory\" in mapping",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 334
+        },
+        "start": {
+          "character": 8,
+          "line": 334
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"shell\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 350
+        },
+        "start": {
+          "character": 8,
+          "line": 350
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"VSCODE_ARCH\" in mapping",
+      "range": {
+        "end": {
+          "character": 21,
+          "line": 375
+        },
+        "start": {
+          "character": 10,
+          "line": 375
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"shell\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 385
+        },
+        "start": {
+          "character": 8,
+          "line": 385
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"working-directory\" in mapping",
+      "range": {
+        "end": {
+          "character": 25,
+          "line": 395
+        },
+        "start": {
+          "character": 8,
+          "line": 395
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 410
+        },
+        "start": {
+          "character": 10,
+          "line": 410
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 422
+        },
+        "start": {
+          "character": 4,
+          "line": 422
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 162,
+          "line": 424
+        },
+        "start": {
+          "character": 13,
+          "line": 424
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"timeout-minutes\" in mapping",
+      "range": {
+        "end": {
+          "character": 23,
+          "line": 436
+        },
+        "start": {
+          "character": 8,
+          "line": 436
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 445
+        },
+        "start": {
+          "character": 10,
+          "line": 445
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 448
+        },
+        "start": {
+          "character": 8,
+          "line": 448
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 454
+        },
+        "start": {
+          "character": 10,
+          "line": 454
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

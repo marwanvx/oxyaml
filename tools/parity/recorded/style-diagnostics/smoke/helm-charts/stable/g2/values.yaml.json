@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"replicaCount\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 0
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"tag\" in mapping",
+      "range": {
+        "end": {
+          "character": 5,
+          "line": 4
+        },
+        "start": {
+          "character": 2,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"install\" in mapping",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 7
+        },
+        "start": {
+          "character": 2,
+          "line": 7
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

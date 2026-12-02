@@ -1,0 +1,292 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"on\" in mapping",
+      "range": {
+        "end": {
+          "character": 2,
+          "line": 2
+        },
+        "start": {
+          "character": 0,
+          "line": 2
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 60,
+          "line": 4
+        },
+        "start": {
+          "character": 11,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"group\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 12
+        },
+        "start": {
+          "character": 2,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"PYTHON_VERSION\" in mapping",
+      "range": {
+        "end": {
+          "character": 16,
+          "line": 16
+        },
+        "start": {
+          "character": 2,
+          "line": 16
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"lint-cpp\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 40
+        },
+        "start": {
+          "character": 2,
+          "line": 40
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"python-version\" in mapping",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 56
+        },
+        "start": {
+          "character": 10,
+          "line": 56
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"python-version\" in mapping",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 76
+        },
+        "start": {
+          "character": 10,
+          "line": 76
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 105
+        },
+        "start": {
+          "character": 8,
+          "line": 105
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"node-version\" in mapping",
+      "range": {
+        "end": {
+          "character": 22,
+          "line": 109
+        },
+        "start": {
+          "character": 10,
+          "line": 109
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"uses\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 116
+        },
+        "start": {
+          "character": 8,
+          "line": 116
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"path\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 122
+        },
+        "start": {
+          "character": 10,
+          "line": 122
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 151
+        },
+        "start": {
+          "character": 8,
+          "line": 151
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"run\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 156
+        },
+        "start": {
+          "character": 8,
+          "line": 156
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"python-version\" in mapping",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 182
+        },
+        "start": {
+          "character": 10,
+          "line": 182
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"python-version\" in mapping",
+      "range": {
+        "end": {
+          "character": 24,
+          "line": 204
+        },
+        "start": {
+          "character": 10,
+          "line": 204
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"run\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 250
+        },
+        "start": {
+          "character": 8,
+          "line": 250
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 263
+        },
+        "start": {
+          "character": 8,
+          "line": 263
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"run\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 279
+        },
+        "start": {
+          "character": 8,
+          "line": 279
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

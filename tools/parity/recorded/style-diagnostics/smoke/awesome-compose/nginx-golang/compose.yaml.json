@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"proxy\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"volumes\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"type\" in mapping",
+      "range": {
+        "end": {
+          "character": 12,
+          "line": 4
+        },
+        "start": {
+          "character": 8,
+          "line": 4
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

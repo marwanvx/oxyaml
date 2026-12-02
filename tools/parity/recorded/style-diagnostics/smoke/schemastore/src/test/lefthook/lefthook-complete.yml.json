@@ -1,0 +1,150 @@
+{
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/lefthook.json': No content.",
+      "range": {
+        "end": {
+          "character": 1,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file://<corpus>/smoke/schemastore/src/schemas/json/lefthook.json"
+          },
+          "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/lefthook.json': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"stylelint\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 8
+        },
+        "start": {
+          "character": 4,
+          "line": 8
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"tags\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 9
+        },
+        "start": {
+          "character": 6,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"tags\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 13
+        },
+        "start": {
+          "character": 6,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"parallel\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 22
+        },
+        "start": {
+          "character": 2,
+          "line": 22
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"stylelint\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 24
+        },
+        "start": {
+          "character": 4,
+          "line": 24
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"tags\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 25
+        },
+        "start": {
+          "character": 6,
+          "line": 25
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"tags\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 30
+        },
+        "start": {
+          "character": 6,
+          "line": 30
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

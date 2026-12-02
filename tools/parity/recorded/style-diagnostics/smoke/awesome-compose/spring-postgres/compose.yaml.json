@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"ports\" in mapping",
+      "range": {
+        "end": {
+          "character": 9,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"volumes\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 14
+        },
+        "start": {
+          "character": 4,
+          "line": 14
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"volumes\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 23
+        },
+        "start": {
+          "character": 0,
+          "line": 23
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

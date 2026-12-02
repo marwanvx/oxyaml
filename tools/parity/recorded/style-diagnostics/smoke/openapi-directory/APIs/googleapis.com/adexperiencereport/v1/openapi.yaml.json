@@ -1,0 +1,52 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"servers\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 1
+        },
+        "start": {
+          "character": 0,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"/v1/violatingSites\" in mapping",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 37
+        },
+        "start": {
+          "character": 2,
+          "line": 37
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"uploadType\" in mapping",
+      "range": {
+        "end": {
+          "character": 14,
+          "line": 157
+        },
+        "start": {
+          "character": 4,
+          "line": 157
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

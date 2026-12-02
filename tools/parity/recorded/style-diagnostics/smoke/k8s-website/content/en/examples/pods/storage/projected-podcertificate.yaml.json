@@ -1,0 +1,100 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"namespace\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 6
+        },
+        "start": {
+          "character": 2,
+          "line": 6
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"serviceAccountName\" in mapping",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 9
+        },
+        "start": {
+          "character": 2,
+          "line": 9
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 12
+        },
+        "start": {
+          "character": 4,
+          "line": 12
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "flowSeq",
+      "message": "Flow style sequence is forbidden",
+      "range": {
+        "end": {
+          "character": 34,
+          "line": 13
+        },
+        "start": {
+          "character": 13,
+          "line": 13
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"name\" in mapping",
+      "range": {
+        "end": {
+          "character": 10,
+          "line": 15
+        },
+        "start": {
+          "character": 6,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"signerName\" in mapping",
+      "range": {
+        "end": {
+          "character": 20,
+          "line": 24
+        },
+        "start": {
+          "character": 10,
+          "line": 24
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

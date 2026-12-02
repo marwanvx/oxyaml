@@ -1,0 +1,116 @@
+{
+  "diagnostics": [
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"target\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 1
+        },
+        "start": {
+          "character": 2,
+          "line": 1
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"integration\" in mapping",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 3
+        },
+        "start": {
+          "character": 6,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"min\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 11
+        },
+        "start": {
+          "character": 10,
+          "line": 11
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"suspend\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 15
+        },
+        "start": {
+          "character": 0,
+          "line": 15
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"target\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 16
+        },
+        "start": {
+          "character": 2,
+          "line": 16
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"integration\" in mapping",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 18
+        },
+        "start": {
+          "character": 6,
+          "line": 18
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"integration\" in mapping",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 29
+        },
+        "start": {
+          "character": 6,
+          "line": 29
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}

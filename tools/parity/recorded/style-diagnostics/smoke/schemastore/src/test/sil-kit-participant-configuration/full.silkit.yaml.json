@@ -1,0 +1,134 @@
+{
+  "diagnostics": [
+    {
+      "code": 65536,
+      "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/sil-kit-participant-configuration.json': No content.",
+      "range": {
+        "end": {
+          "character": 47,
+          "line": 2
+        },
+        "start": {
+          "character": 11,
+          "line": 2
+        }
+      },
+      "relatedInformation": [
+        {
+          "location": {
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "uri": "file://<corpus>/smoke/schemastore/src/schemas/json/sil-kit-participant-configuration.json"
+          },
+          "message": "Unable to load schema from '<corpus>/smoke/schemastore/src/schemas/json/sil-kit-participant-configuration.json': No content."
+        }
+      ],
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"schemaVersion\" in mapping",
+      "range": {
+        "end": {
+          "character": 13,
+          "line": 3
+        },
+        "start": {
+          "character": 0,
+          "line": 3
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"Network\" in mapping",
+      "range": {
+        "end": {
+          "character": 11,
+          "line": 16
+        },
+        "start": {
+          "character": 4,
+          "line": 16
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"Name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 80
+        },
+        "start": {
+          "character": 4,
+          "line": 80
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"Name\" in mapping",
+      "range": {
+        "end": {
+          "character": 8,
+          "line": 83
+        },
+        "start": {
+          "character": 4,
+          "line": 83
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"SearchPathHints\" in mapping",
+      "range": {
+        "end": {
+          "character": 17,
+          "line": 86
+        },
+        "start": {
+          "character": 2,
+          "line": 86
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    },
+    {
+      "code": "mapKeyOrder",
+      "message": "Wrong ordering of key \"Sinks\" in mapping",
+      "range": {
+        "end": {
+          "character": 7,
+          "line": 95
+        },
+        "start": {
+          "character": 2,
+          "line": 95
+        }
+      },
+      "severity": 1,
+      "source": "YAML"
+    }
+  ]
+}
