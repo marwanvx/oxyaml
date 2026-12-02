@@ -154,11 +154,18 @@ pub struct Validator<'s> {
     slots: Vec<Slot>,
     /// Copies and boolean-schema temporaries: released by [`Ctx::slot_release`].
     temps: Vec<Slot>,
+    root_selection: RootSelection,
     root_url: Option<Arc<str>>,
     uri: Option<Arc<str>>,
     regexes: RegexCache,
     steps: u64,
     limit_hit: bool,
+}
+
+#[derive(Clone, Copy)]
+enum RootSelection {
+    Original,
+    Sequence(Option<Section>),
 }
 
 /// What the traversal works on; the hooks of a draft get it.
@@ -185,6 +192,7 @@ impl<'s> Validator<'s> {
             slot_of: vec![u32::MAX; schema.arena().obj_count()],
             slots: Vec::new(),
             temps: Vec::new(),
+            root_selection: RootSelection::Original,
             root_url: None,
             uri: None,
             regexes: RegexCache::default(),
@@ -201,6 +209,21 @@ impl<'s> Validator<'s> {
         self
     }
 
+    /// Selects a per-document schema without assigning the wrapper schema's URL to it.
+    #[must_use]
+    pub fn with_sequence_index(mut self, index: usize) -> Self {
+        if let Some(item) = self.schema.sequence_item(index) {
+            let section = self.schema.as_section(item);
+            self.hooks = drafts::hooks_for(match section {
+                Some(Section::Schema(r)) => self.schema.node(r).schema_draft(),
+                _ => None,
+            });
+            self.root_selection = RootSelection::Sequence(section);
+            self.root_url = None;
+        }
+        self
+    }
+
     /// The document URI (`options.uri`), which `filePatternAssociation` is matched against.
     #[must_use]
     pub fn with_uri(mut self, uri: &str) -> Self {
@@ -210,8 +233,11 @@ impl<'s> Validator<'s> {
 
     /// yls `validateDocument(root, ...)`: the problems of one document, in yls's order.
     pub fn validate(&mut self, ast: &Ast) -> Vec<Problem> {
-        let (Some(root), Some(Section::Schema(r))) = (ast.root(), self.schema.root_section())
-        else {
+        let section = match self.root_selection {
+            RootSelection::Original => self.schema.root_section(),
+            RootSelection::Sequence(section) => section,
+        };
+        let (Some(root), Some(Section::Schema(r))) = (ast.root(), section) else {
             return Vec::new();
         };
         let hooks = self.hooks;

@@ -39,6 +39,21 @@ impl Schema {
         self.as_section(&self.root)
     }
 
+    /// A truthy `schemaSequence[index]`, as selected by `finalizeResolvedSchema`.
+    #[must_use]
+    pub fn sequence_item(&self, index: usize) -> Option<&Val> {
+        let Section::Schema(root) = self.root_section()? else {
+            return None;
+        };
+        let Val::Arr(items) = self.node(root).get("schemaSequence")? else {
+            return None;
+        };
+        self.arena
+            .arr(*items)
+            .get(index)
+            .filter(|item| item.truthy())
+    }
+
     #[must_use]
     pub fn arena(&self) -> &Arena {
         &self.arena

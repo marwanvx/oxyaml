@@ -19,6 +19,7 @@ const KUBERNETES_SCHEMA: &str =
 const CRD: &str = "/crds/cert-manager.io/certificate_v1.json";
 const CRD_SCHEMA: &str = r#"{"title":"Certificate CRD","properties":{"n":{"type":"string"}}}"#;
 const KUBERNETES_DOC: &str = "file:///work/k8s/r.yaml";
+const SEQUENCE_SCHEMA: &str = r#"{"schemaSequence":[{"title":"First document","type":"object","properties":{"n":{"type":"string"}}}]}"#;
 
 fn answer_settings(client: &mut Client, yaml: &Value) {
     let request = client.recv();
@@ -195,6 +196,38 @@ fn kubernetes_crd_content_can_be_served_by_the_client() {
     assert_eq!(request["params"], json!([crd_url]));
     client.respond(&request, &json!(CRD_SCHEMA));
     assert_crd_diagnostics(&client, &crd_url);
+}
+
+#[test]
+fn schema_sequence_selects_by_document_index_and_ignores_indices_past_the_end() {
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    client.notify("yaml/registerContentRequest", &json!({}));
+    let yaml = json!({
+        "schemaStore": {"enable": false},
+        "schemas": {"https://example.test/schema-sequence.json": ["*.yaml"]},
+    });
+    answer_settings(&mut client, &yaml);
+
+    let uri = "file:///work/sequence.yaml";
+    open(&mut client, uri, "n: 1\n---\nn: 2");
+    let request = client.recv();
+    assert_eq!(request["method"], "vscode/content");
+    assert_eq!(
+        request["params"],
+        json!(["https://example.test/schema-sequence.json"])
+    );
+    client.respond(&request, &json!(SEQUENCE_SCHEMA));
+    assert_eq!(
+        diagnostics(&client.recv(), uri),
+        json!([{
+            "range": {"start": {"line": 0, "character": 3}, "end": {"line": 0, "character": 4}},
+            "message": "Incorrect type. Expected \"string\".",
+            "severity": 1,
+            "code": 0,
+            "source": "yaml-schema: First document",
+            "data": {"schemaUri": []}
+        }])
+    );
 }
 
 #[test]

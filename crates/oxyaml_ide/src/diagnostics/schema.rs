@@ -34,18 +34,32 @@ pub struct FileSchemas<'a> {
     pub kubernetes: bool,
 }
 
+type ValidatorKey = (usize, bool, Option<usize>);
+
 /// The validators of a file, one per schema (and Kubernetes flag): yls keeps their state between the documents.
 #[derive(Default)]
-pub(super) struct Validators<'a>(Vec<((usize, bool), Validator<'a>)>);
+pub(super) struct Validators<'a>(Vec<(ValidatorKey, Validator<'a>)>);
 
 impl<'a> Validators<'a> {
-    pub(super) fn of(&mut self, input: &SchemaInput<'a>) -> Option<&mut Validator<'a>> {
+    pub(super) fn of(
+        &mut self,
+        input: &SchemaInput<'a>,
+        document_index: usize,
+    ) -> Option<&mut Validator<'a>> {
         let resolved = input.resolved.ok()?;
-        let key = (std::ptr::from_ref(resolved).addr(), input.is_kubernetes);
+        let sequence_index = resolved
+            .schema
+            .sequence_item(document_index)
+            .map(|_| document_index);
+        let key = (
+            std::ptr::from_ref(resolved).addr(),
+            input.is_kubernetes,
+            sequence_index,
+        );
         let at = if let Some(at) = self.0.iter().position(|(k, _)| *k == key) {
             at
         } else {
-            self.0.push((key, input.validator()?));
+            self.0.push((key, input.validator(document_index)?));
             self.0.len() - 1
         };
         self.0.get_mut(at).map(|(_, validator)| validator)
@@ -53,7 +67,7 @@ impl<'a> Validators<'a> {
 }
 
 impl<'a> SchemaInput<'a> {
-    fn validator(&self) -> Option<Validator<'a>> {
+    fn validator(&self, document_index: usize) -> Option<Validator<'a>> {
         let resolved = self.resolved.ok()?;
         Some(
             Validator::new(
@@ -64,7 +78,8 @@ impl<'a> SchemaInput<'a> {
                 },
             )
             .with_root_url(self.url)
-            .with_uri(self.uri),
+            .with_uri(self.uri)
+            .with_sequence_index(document_index),
         )
     }
 
@@ -72,11 +87,13 @@ impl<'a> SchemaInput<'a> {
     pub(super) fn diagnostics(
         &self,
         document: &YamlDocument,
+        document_index: usize,
         validator: Option<&mut Validator<'_>>,
         positions: &Positions<'_>,
     ) -> Option<Vec<Diagnostic>> {
         let resolved = self.resolved.ok()?;
-        if let Some(error) = resolved.errors.first() {
+        let selected = resolved.schema.sequence_item(document_index).is_some();
+        if !selected && let Some(error) = resolved.errors.first() {
             return Some(schema_problem(
                 document,
                 positions,

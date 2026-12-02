@@ -49,7 +49,7 @@ impl SchemaLoader for MemLoader {
 }
 
 /// Fixtures that must pass (the rest are skipped for the reasons printed by the test).
-const EXPECTED_PASSED: usize = 707;
+const EXPECTED_PASSED: usize = 710;
 
 #[derive(Clone, PartialEq, Debug)]
 struct Diag {
@@ -104,7 +104,18 @@ fn is_schema_diag(source: &str, code: u64) -> bool {
     source.starts_with("yaml-schema:") || code >= 0x10000
 }
 
-fn expected_diags(j: &Value) -> Vec<Diag> {
+fn has_schema_sequence(j: &Value) -> bool {
+    let contains = |schemas: &Value| {
+        schemas
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|schema| schema["schema"]["schemaSequence"].is_array())
+    };
+    contains(&j["schemas"]) || contains(&j["settings"]["schemas"])
+}
+
+fn expected_diags(j: &Value, compare_all: bool) -> Vec<Diag> {
     let pos = |v: &Value| {
         (
             u32::try_from(v["line"].as_u64().unwrap_or(0)).unwrap_or(0),
@@ -116,10 +127,11 @@ fn expected_diags(j: &Value) -> Vec<Diag> {
         .into_iter()
         .flatten()
         .filter(|d| {
-            is_schema_diag(
-                d["source"].as_str().unwrap_or(""),
-                d["code"].as_u64().unwrap_or(0),
-            )
+            compare_all
+                || is_schema_diag(
+                    d["source"].as_str().unwrap_or(""),
+                    d["code"].as_u64().unwrap_or(0),
+                )
         })
         .map(|d| Diag {
             start: pos(&d["range"]["start"]),
@@ -146,6 +158,7 @@ fn run(name: &str, j: &Value) -> Outcome {
         );
     }
     let settings = &j["settings"];
+    let compare_all = has_schema_sequence(j);
     let text = j["text"].as_str().unwrap_or("");
     let doc_uri = j["uri"].as_str().unwrap_or("");
     let registered: Vec<String> = j["schemas"]
@@ -166,11 +179,6 @@ fn run(name: &str, j: &Value) -> Outcome {
         .filter(|s| !s["schema"].is_null());
     for s in j["schemas"].as_array().into_iter().flatten().chain(inline) {
         if let (Some(uri), Ok(body)) = (s["uri"].as_str(), serde_json::to_string(&s["schema"])) {
-            if body.contains("\"schemaSequence\"") {
-                return Outcome::Skip(
-                    "schemaSequence (a schema chosen by the document's index) is not implemented",
-                );
-            }
             loader = loader.with(uri, &body);
         }
     }
@@ -259,7 +267,7 @@ fn run(name: &str, j: &Value) -> Outcome {
     };
     let got: Vec<Diag> = all
         .into_iter()
-        .filter(|d| is_schema_diag(&d.source, u64::from(d.code)))
+        .filter(|d| compare_all || is_schema_diag(&d.source, u64::from(d.code)))
         .map(|d| Diag {
             start: (d.range.start.line, d.range.start.col),
             end: (d.range.end.line, d.range.end.col),
@@ -282,7 +290,7 @@ fn run(name: &str, j: &Value) -> Outcome {
             "schema content only available over the network (Kubernetes all.json)",
         );
     }
-    let want = expected_diags(j);
+    let want = expected_diags(j, compare_all);
     if got == want {
         Outcome::Pass
     } else {

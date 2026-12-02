@@ -138,7 +138,12 @@ pub fn do_validation(
         // `getSchemaForResource` rejected: yls's `doValidation` catches it, so this document and the rest are lost.
         let schema_diagnostics = match input {
             Some(input) => {
-                match input.diagnostics(yaml_document, schema_validators.of(input), &positions) {
+                match input.diagnostics(
+                    yaml_document,
+                    index,
+                    schema_validators.of(input, index),
+                    &positions,
+                ) {
                     Some(found) => found,
                     None => break,
                 }
