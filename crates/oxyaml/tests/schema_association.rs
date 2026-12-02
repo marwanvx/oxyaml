@@ -96,19 +96,35 @@ impl Workspace {
 
     fn summary(&self, diagnostics: &Value) -> Value {
         let root = self.root.display().to_string();
+        let root_forward = root.replace('\\', "/");
+        let root_vscode_uri = if root_forward.as_bytes().get(1) == Some(&b':') {
+            format!(
+                "/{}{}",
+                root_forward[..1].to_ascii_lowercase(),
+                &root_forward[1..]
+            )
+        } else {
+            root_forward.clone()
+        };
         let rows: Vec<Value> = diagnostics
             .as_array()
             .into_iter()
             .flatten()
             .map(|d| {
                 let (s, e) = (&d["range"]["start"], &d["range"]["end"]);
+                let message = d["message"]
+                    .as_str()
+                    .unwrap_or("")
+                    .replace(&root, "<ws>")
+                    .replace(&root_forward, "<ws>")
+                    .replace(&root_vscode_uri, "<ws>");
                 json!([
                     s["line"],
                     s["character"],
                     e["line"],
                     e["character"],
                     d["source"],
-                    d["message"].as_str().unwrap_or("").replace(&root, "<ws>"),
+                    message,
                 ])
             })
             .collect();
