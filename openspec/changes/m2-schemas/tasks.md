@@ -10,7 +10,7 @@
 - [x] 2.1 Port `baseValidator.js` and the draft-04/07/2019-09/2020-12 validators with yls messages, oneOf/anyOf best-match and problem ranges, JS-regex translation (Decision 5); verify the harvested validation fixtures pass (`cargo test -p oxyaml_schema`).
 - [x] 2.2 Wire validation into diagnostics: `yaml.schemas` globs (picomatch port, Decision 6) to local files and `vscode/content`, schema problems merged as `yamlValidation.js` does; verify the schema-diagnostics parity category meets the M2 gate in docs/PLAN.md on set full.
 - [x] 2.3 `yaml.disableAdditionalProperties`, the unloadable-schema diagnostic, the invalid-schema diagnostic (only the meta-schema checks the harvested yls cases need, no general meta-validator), the `yaml.validate` toggle for schema diagnostics; verify scenario tests.
-- [ ] 2.4 Refactor check across oxyaml_schema; verify `cargo xtask ci`.
+- [x] 2.4 Refactor check across oxyaml_schema; verify `cargo xtask ci`.
 
 ## 3. Association
 - [ ] 3.1 Settings globs in full (`kubernetes` keyword and version, relative paths, multi-root workspace folders), modelines per YAML document, inline `$schema`, priority order, `disableSchemaDetection`; verify the diagnostics category reaches 100% on set all and the harvested association tests pass.

@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (group 1 done 2026-12-02; M1 archived 2026-12-01). Next action: task 2.4 (refactor check across oxyaml_schema)
+Current milestone: **M2 `m2-schemas`** (groups 1–2 done 2026-12-02; M1 archived 2026-12-01). Next action: task 3.1 (association in full: kubernetes keyword, relative paths, multi-root, modelines per document, inline \, priority order, disableSchemaDetection)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -33,7 +33,7 @@ Peak RSS = kernel high-water mark (`VmHWM`).
 ## Parity
 `cargo build && node tools/parity/run.mjs --set <all|full> --replay [--category <c>] -- target/debug/oxyaml --stdio` (2026-12-02):
 syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 95.6% (all);
-schema-diagnostics 608/1,093 = 55.6% (full; every miss is a schema diagnostic, validator not built yet).
+schema-diagnostics 1,091/1,093 = 99.8% (full, `target/release/oxyaml`: the debug build hits the replay timeout; both misses are dotfiles the oracle associates through a modeline, task 3.1).
 
 ## Token use per milestone (from `/cost`)
 | Milestone | Opus | Sonnet |
