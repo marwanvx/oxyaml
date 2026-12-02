@@ -16,5 +16,8 @@ pub use loader::{ContentClient, CustomSchemaProvider, Loader};
 pub use modeline::schema_from_modeline;
 pub use oxyaml_schema::SchemaId;
 pub use paths::{Folder, SchemaUri, Workspace, is_kubernetes};
-pub use service::{Outcome, Resolved, SchemaDescription, SchemaService};
+pub use service::{
+    AssociateAttempt, FetchTask, Outcome, ResolveAttempt, Resolved, SchemaDescription,
+    SchemaService, Waiter,
+};
 pub use sources::{CatalogEntry, ClientAssociation};

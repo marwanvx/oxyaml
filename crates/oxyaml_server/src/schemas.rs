@@ -3,20 +3,21 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, PoisonError, RwLock};
 
-use gen_lsp_types::Uri;
+use gen_lsp_types::{DidChangeWatchedFilesParams, LspNotificationMethod, Uri};
 use oxyaml_resolver::{
-    Associations, CatalogEntry, ClientAssociation, ContentClient, CrdCatalog, CustomSchemaProvider,
-    Http, Loader, Resolved, SchemaDescription, SchemaId, SchemaService, SchemaUri, Workspace,
-    is_kubernetes, schema_from_modeline,
+    AssociateAttempt, Associations, CatalogEntry, ClientAssociation, ContentClient, CrdCatalog,
+    CustomSchemaProvider, FetchTask, Http, Loader, ResolveAttempt, Resolved, SchemaDescription,
+    SchemaId, SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes, schema_from_modeline,
 };
 use oxyaml_settings::Settings;
 use oxyaml_syntax::ParsedFile;
+use serde::Deserialize;
 use serde_json::Map;
 use serde_json::Value;
 
 use crate::outgoing::ClientContent;
 use crate::schema_protocol::{SchemaAction, positional_param};
-use crate::session::Session;
+use crate::session::{InternalEvent, Session};
 
 /// The schemas for a file and whether its path matches a Kubernetes association.
 pub(crate) struct FileResolution {
@@ -25,9 +26,18 @@ pub(crate) struct FileResolution {
     pub(crate) kubernetes: bool,
 }
 
-struct SchemaConfiguration {
+/// Non-blocking resolution attempt for push diagnostics.
+pub(crate) enum ResolutionAttempt {
+    Ready(FileResolution),
+    Pending {
+        configuration: Arc<SchemaConfiguration>,
+        tasks: Vec<FetchTask>,
+    },
+}
+
+pub(crate) struct SchemaConfiguration {
     associations: Associations,
-    service: SchemaService,
+    pub(crate) service: SchemaService,
     catalog: Arc<[CatalogEntry]>,
 }
 
@@ -113,7 +123,19 @@ impl SchemaState {
         )
     }
 
-    /// shortcut: schema loading blocks the diagnostics worker, revalidate on arrival in task 4.2.
+    pub(crate) fn is_configuration(&self, other: &Arc<SchemaConfiguration>) -> bool {
+        Arc::ptr_eq(&self.configuration(), other)
+    }
+
+    pub(crate) fn reset_schema(&self, id: &SchemaId) -> bool {
+        self.configuration().service.reset_schema(id)
+    }
+
+    pub(crate) fn has_custom_schema_provider(&self) -> bool {
+        self.configuration().service.has_custom_schema_provider()
+    }
+
+    /// Blocking schema resolution for pull diagnostics (`textDocument/diagnostic`).
     pub(crate) fn resolve(&self, uri: &Uri, file: &ParsedFile) -> FileResolution {
         let configuration = self.configuration();
         let resource = uri.as_str();
@@ -139,6 +161,76 @@ impl SchemaState {
         FileResolution {
             documents,
             kubernetes,
+        }
+    }
+
+    /// Non-blocking schema resolution for push diagnostics: returns `Pending` when any schema needs fetching.
+    pub(crate) fn try_resolve(
+        &self,
+        uri: &Uri,
+        file: &ParsedFile,
+        document_id: u64,
+    ) -> ResolutionAttempt {
+        let configuration = self.configuration();
+        let resource = uri.as_str();
+        let kubernetes = configuration.associations.is_kubernetes_document(resource);
+        let waiter = Waiter {
+            resource: resource.to_owned(),
+            document_id,
+        };
+        let mut waiting = false;
+        let mut tasks = Vec::new();
+        let mut documents = Vec::with_capacity(file.documents.len());
+        for document in &file.documents {
+            match configuration.service.try_associate(
+                &configuration.associations,
+                resource,
+                document,
+                self.crd_catalog.as_ref(),
+                &waiter,
+            ) {
+                AssociateAttempt::Pending(pending) => {
+                    waiting = true;
+                    tasks.extend(pending);
+                }
+                AssociateAttempt::Ready(None) => {
+                    if !waiting {
+                        documents.push(None);
+                    }
+                }
+                AssociateAttempt::Ready(Some(association)) => {
+                    match configuration
+                        .service
+                        .try_resolve(&association, resource, &waiter)
+                    {
+                        ResolveAttempt::Ready(resolved) => {
+                            if !waiting {
+                                let modeline_kubernetes =
+                                    schema_from_modeline(&document.header_comments)
+                                        .is_some_and(is_kubernetes);
+                                documents.push(Some((resolved, kubernetes || modeline_kubernetes)));
+                            }
+                        }
+                        ResolveAttempt::Pending(task) => {
+                            waiting = true;
+                            if let Some(task) = task {
+                                tasks.push(task);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if waiting {
+            ResolutionAttempt::Pending {
+                configuration,
+                tasks,
+            }
+        } else {
+            ResolutionAttempt::Ready(FileResolution {
+                documents,
+                kubernetes,
+            })
         }
     }
 
@@ -372,7 +464,8 @@ impl Session {
             let workspace = self.workspace.clone();
             let client_associations = Arc::clone(&self.client_associations);
             let content = Arc::downgrade(content);
-            self.spawn(Box::new(move || {
+            let internal = self.internal_sender();
+            self.spawn_fetch(Box::new(move || {
                 if state.strong_count() == 0 {
                     return;
                 }
@@ -401,7 +494,35 @@ impl Session {
                     configuration,
                 );
                 drop(previous);
+                if let Some(internal) = internal {
+                    let _ = internal.send(InternalEvent::CatalogLoaded {
+                        state: Arc::downgrade(&state),
+                    });
+                }
             }));
         }
+    }
+}
+
+/// `watchedFilesHandler` (`languageHandlers.js`): clear changed schemas and revalidate open documents.
+pub(crate) fn did_change_watched_files(session: &mut Session, params: &Value) {
+    let Ok(params) = DidChangeWatchedFilesParams::deserialize(params) else {
+        tracing::error!(
+            method = LspNotificationMethod::WorkspaceDidChangeWatchedFiles.as_str(),
+            "invalid notification params"
+        );
+        return;
+    };
+    let mut has_changes = false;
+    for event in &params.changes {
+        if session
+            .schemas
+            .reset_schema(&SchemaId::new(event.uri.as_str()))
+        {
+            has_changes = true;
+        }
+    }
+    if has_changes {
+        crate::diagnostics::revalidate_all(session);
     }
 }

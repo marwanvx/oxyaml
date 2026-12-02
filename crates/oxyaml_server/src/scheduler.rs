@@ -18,13 +18,13 @@ use std::thread::{self, JoinHandle};
 use std::time::Instant;
 
 use crossbeam_channel::{Receiver, Sender, unbounded};
-use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
+use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
 use lsp_server::{ErrorCode, Message, Notification, Request, RequestId, Response, ResponseError};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
 use crate::routes::{HandlerResult, RequestRoute, notification_route, request_route};
-use crate::session::Session;
+use crate::session::{InternalEvent, Session};
 use crate::settings_intake;
 
 type Job = Box<dyn FnOnce() + Send>;
@@ -102,21 +102,36 @@ struct Pool {
 }
 
 impl Pool {
-    fn new(size: usize) -> io::Result<Self> {
+    fn new(
+        size: usize,
+        name_prefix: &str,
+        guarded_label: Option<&'static str>,
+    ) -> io::Result<Self> {
         let (jobs, queue) = unbounded::<Job>();
         let workers = (0..size)
             .map(|index| {
                 let queue: Receiver<Job> = queue.clone();
                 thread::Builder::new()
-                    .name(format!("oxyaml-worker-{index}"))
+                    .name(format!("{name_prefix}-{index}"))
                     .stack_size(WORKER_STACK)
-                    .spawn(move || queue.into_iter().for_each(|job| job()))
+                    .spawn(move || {
+                        queue.into_iter().for_each(|job| match guarded_label {
+                            Some(label) => {
+                                let _ = catch_handler(label, job);
+                            }
+                            None => job(),
+                        });
+                    })
             })
             .collect::<io::Result<Vec<_>>>()?;
         Ok(Self {
             jobs: Some(jobs),
             workers,
         })
+    }
+
+    fn sender(&self) -> Option<Sender<Job>> {
+        self.jobs.clone()
     }
 
     fn execute(&self, job: Job) {
@@ -140,6 +155,7 @@ impl Pool {
 pub(crate) struct Scheduler {
     responder: Arc<Responder>,
     pool: Pool,
+    fetch_pool: Pool,
 }
 
 impl Scheduler {
@@ -153,8 +169,15 @@ impl Scheduler {
                 sender,
                 pending: Mutex::default(),
             }),
-            pool: Pool::new(size)?,
+            pool: Pool::new(size, "oxyaml-worker", None)?,
+            fetch_pool: Pool::new(4, "oxyaml-fetch", Some("schema fetch"))?,
         })
+    }
+
+    pub(crate) fn fetch_sender(&self) -> Sender<Job> {
+        self.fetch_pool
+            .sender()
+            .expect("fetch pool is open until stop")
     }
 
     pub(crate) fn request(&self, session: &mut Session, request: Request) {
@@ -219,6 +242,48 @@ impl Scheduler {
         self.run_jobs(session, "a response from the client");
     }
 
+    /// Handles a completion notification from a fetch worker on the main loop.
+    pub(crate) fn internal(&self, session: &mut Session, event: InternalEvent) {
+        let _ = catch_handler("internal event", || match event {
+            InternalEvent::CatalogLoaded { state } => {
+                if state
+                    .upgrade()
+                    .is_some_and(|state| Arc::ptr_eq(&state, &session.schemas))
+                {
+                    crate::diagnostics::revalidate_all(session);
+                }
+            }
+            InternalEvent::SchemaLoaded {
+                state,
+                configuration,
+                waiters,
+            } => {
+                let Some(state) = state.upgrade() else {
+                    return;
+                };
+                let Some(configuration) = configuration.upgrade() else {
+                    return;
+                };
+                if !Arc::ptr_eq(&state, &session.schemas) || !state.is_configuration(&configuration)
+                {
+                    return;
+                }
+                for waiter in waiters {
+                    let Ok(uri) = waiter.resource.parse::<Uri>() else {
+                        continue;
+                    };
+                    let Some(doc) = session.documents.get(&uri) else {
+                        continue;
+                    };
+                    if doc.id() == waiter.document_id && !doc.is_published() {
+                        crate::diagnostics::schedule(session, &uri);
+                    }
+                }
+            }
+        });
+        self.run_jobs(session, "internal event");
+    }
+
     /// Hands the jobs a handler spawned to the pool.
     fn run_jobs(&self, session: &mut Session, method: &str) {
         for job in session.take_jobs() {
@@ -235,6 +300,8 @@ impl Scheduler {
     pub(crate) fn stop(mut self) {
         self.responder.cancel_all();
         self.pool.close();
+        // Drop the fetch queue without joining so an in-flight network timeout does not stall exit.
+        drop(self.fetch_pool.jobs.take());
     }
 }
 

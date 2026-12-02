@@ -76,6 +76,11 @@ pub trait SchemaLoader {
     fn metadata(&self, _uri: &str) -> Option<&serde_json::Map<String, serde_json::Value>> {
         None
     }
+
+    /// Drops any cached content for `id` so the next load reads from its source again.
+    fn invalidate(&self, _id: &SchemaId) -> bool {
+        false
+    }
 }
 
 /// A problem found while loading or resolving a schema, in yls's order and text (yls `toDiagnostic`).

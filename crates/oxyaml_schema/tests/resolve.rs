@@ -153,6 +153,32 @@ fn embedded_ids_anchors_and_external_documents() {
 }
 
 #[test]
+fn transitive_dependencies_are_collected() {
+    let r = resolve(
+        r#"{"properties":{"a":{"$ref":"https://example.com/mid.json"}}}"#,
+        &[
+            (
+                "https://example.com/mid.json",
+                r#"{"$ref":"https://example.com/leaf.json"}"#,
+            ),
+            ("https://example.com/leaf.json", r#"{"type":"string"}"#),
+        ],
+    )
+    .unwrap();
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+    assert_eq!(
+        r.dependencies
+            .iter()
+            .map(SchemaId::as_str)
+            .collect::<Vec<_>>(),
+        [
+            "https://example.com/mid.json",
+            "https://example.com/leaf.json"
+        ]
+    );
+}
+
+#[test]
 fn yaml_schemas_load_by_extension() {
     let l = MemLoader::default().with("https://example.com/s.yaml", "type: object\nproperties:\n  a: {$ref: '#/definitions/x'}\ndefinitions:\n  x: {type: string}\n");
     let r = resolve_schema(&l, &SchemaId::new("https://example.com/s.yaml")).unwrap();

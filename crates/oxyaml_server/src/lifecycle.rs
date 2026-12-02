@@ -63,12 +63,25 @@ pub fn serve(connection: &Connection, client_log: &ClientLog) -> Result<ExitStat
         return Ok(ExitStatus::Unclean);
     };
     let scheduler = Scheduler::new(connection.sender.clone())?;
+    let (internal_tx, internal_rx) = crossbeam_channel::unbounded();
+    session.arm_workers(scheduler.fetch_sender(), internal_tx);
     client_log.arm(connection.sender.clone());
     tracing::info!(version = env!("CARGO_PKG_VERSION"), "oxyaml initialized");
     let mut phase = Phase::Running;
     let status = loop {
-        let Ok(message) = connection.receiver.recv() else {
-            break phase.exit_status();
+        let message = crossbeam_channel::select! {
+            recv(connection.receiver) -> message => {
+                let Ok(message) = message else {
+                    break phase.exit_status();
+                };
+                message
+            }
+            recv(internal_rx) -> event => {
+                if let Ok(event) = event && phase == Phase::Running {
+                    scheduler.internal(&mut session, event);
+                }
+                continue;
+            }
         };
         match message {
             Message::Request(request) => match phase {

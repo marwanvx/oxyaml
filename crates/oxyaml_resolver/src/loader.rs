@@ -180,6 +180,14 @@ impl SchemaLoader for Loader {
         self.load_override(id)
             .unwrap_or_else(|| self.load_source(id))
     }
+
+    fn invalidate(&self, id: &SchemaId) -> bool {
+        self.content_cache
+            .write()
+            .unwrap_or_else(PoisonError::into_inner)
+            .remove(id)
+            .is_some()
+    }
 }
 
 impl Loader {
