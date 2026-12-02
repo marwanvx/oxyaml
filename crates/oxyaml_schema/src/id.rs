@@ -66,9 +66,13 @@ pub(crate) fn display_string(url: &str) -> String {
     if let Ok(u) = Url::parse(url)
         && u.scheme() == "file"
     {
-        let path =
-            oxyaml_syntax::decode_uri_component(u.path()).unwrap_or_else(|()| u.path().to_owned());
-        return path;
+        return u.to_file_path().map_or_else(
+            |()| {
+                oxyaml_syntax::decode_uri_component(u.path())
+                    .unwrap_or_else(|()| u.path().to_owned())
+            },
+            |path| path.to_string_lossy().into_owned(),
+        );
     }
     url.to_owned()
 }
