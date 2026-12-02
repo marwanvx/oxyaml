@@ -126,7 +126,11 @@ impl Ctx<'_, '_> {
             res.evaluated_items_of(site.node);
         }
         let mut count = 0.0_f64;
+        self.enter_combinator();
         for (i, item) in items.iter().enumerate() {
+            if self.limit_exceeded() {
+                break;
+            }
             let mut ir = self.new_result();
             self.validate_node(*item, sub, site.schema, &mut ir);
             if !ir.has_problems() {
@@ -138,6 +142,10 @@ impl Ctx<'_, '_> {
                     break;
                 }
             }
+        }
+        self.leave_combinator();
+        if self.limit_exceeded() {
+            return;
         }
         if count < min {
             let m = kw.text("errorMessage").unwrap_or_else(|| {
@@ -168,6 +176,9 @@ impl Ctx<'_, '_> {
         // shortcut: an array as `dependentRequired`/`dependentSchemas` (yls iterates its indices) is ignored.
         if let Some(Val::Obj(deps)) = kw.truthy("dependentRequired") {
             for prop in arena.js_keys(*deps) {
+                if !self.charge(1) {
+                    break;
+                }
                 if seen.get(&prop).is_none() {
                     continue;
                 }
@@ -183,13 +194,18 @@ impl Ctx<'_, '_> {
                         );
                         res.problems.push(self.problem_on_node(site, m));
                     } else {
-                        res.properties_value_matches += 1;
+                        res.properties_value_matches =
+                            res.properties_value_matches.saturating_add(1);
                     }
                 }
             }
         }
         if let Some(Val::Obj(deps)) = kw.truthy("dependentSchemas") {
+            self.enter_combinator();
             for prop in arena.js_keys(*deps) {
+                if !self.charge(1) {
+                    break;
+                }
                 if seen.get(&prop).is_none() {
                     continue;
                 }
@@ -198,9 +214,11 @@ impl Ctx<'_, '_> {
                 };
                 let mut pr = self.new_result();
                 self.validate_node(site.node, sub, site.schema, &mut pr);
+                self.charge(pr.work_cost());
                 res.merge_property_match(&mut pr, true);
                 res.merge_enum_values(&pr, arena);
             }
+            self.leave_combinator();
         }
     }
 
@@ -255,6 +273,9 @@ impl Ctx<'_, '_> {
                     return;
                 };
                 for name in remaining {
+                    if self.limit_exceeded() {
+                        break;
+                    }
                     let Some(child) = seen.get(name) else {
                         continue;
                     };
@@ -267,6 +288,7 @@ impl Ctx<'_, '_> {
                     };
                     let mut sr = self.new_result();
                     self.validate_node(value, sub, site.schema, &mut sr);
+                    self.charge(sr.work_cost());
                     res.merge_property_match(&mut sr, true);
                     res.merge_enum_values(&sr, self.schema.arena());
                     res.add_evaluated_property(name);
@@ -316,8 +338,12 @@ impl Ctx<'_, '_> {
                     return;
                 };
                 for idx in remaining {
+                    if self.limit_exceeded() {
+                        break;
+                    }
                     let mut sr = self.new_result();
                     self.validate_node(items[idx], sub, site.schema, &mut sr);
+                    self.charge(sr.work_cost());
                     res.merge_enum_values(&sr, self.schema.arena());
                     res.merge(sr);
                     res.evaluated_items_of(site.node).insert(idx);
@@ -336,9 +362,13 @@ impl Ctx<'_, '_> {
             _ => &[],
         };
         for (i, (sub, item)) in prefix.iter().zip(items).enumerate() {
+            if self.limit_exceeded() {
+                break;
+            }
             if let Some(sub) = self.as_schema(sub) {
                 let mut ir = self.new_result();
                 self.validate_node(*item, sub, site.schema, &mut ir);
+                self.charge(ir.work_cost());
                 res.merge_property_match(&mut ir, false);
                 res.merge_enum_values(&ir, self.schema.arena());
             }
@@ -346,7 +376,7 @@ impl Ctx<'_, '_> {
             res.evaluated_items_of(site.node).insert(i);
         }
         let prefix_len = prefix.len();
-        if items.len() > prefix_len {
+        if !self.limit_exceeded() && items.len() > prefix_len {
             let rest = kw.get("items");
             if matches!(rest, Some(Val::Bool(false))) {
                 let m = l10n(
@@ -358,13 +388,20 @@ impl Ctx<'_, '_> {
                     .extend(prefix_len..items.len());
             } else if let Some(tail) = rest.and_then(|v| self.as_schema(v)) {
                 for (i, item) in items.iter().enumerate().skip(prefix_len) {
+                    if self.limit_exceeded() {
+                        break;
+                    }
                     let mut ir = self.new_result();
                     self.validate_node(*item, tail, site.schema, &mut ir);
+                    self.charge(ir.work_cost());
                     res.merge_property_match(&mut ir, false);
                     res.merge_enum_values(&ir, self.schema.arena());
                     res.evaluated_items_of(site.node).insert(i);
                 }
             }
+        }
+        if self.limit_exceeded() {
+            return;
         }
         let hooks = self.hooks;
         hooks.apply_contains(self, site, res);

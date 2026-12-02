@@ -194,40 +194,48 @@ impl Arena {
     }
 
     /// yls `_cloneSchema(value, new Map())`: a deep copy that keeps sharing and cycles (iterative, so a deep schema
-    /// cannot overflow the stack).
-    pub(crate) fn clone_deep(&mut self, root: &Val) -> Val {
+    /// cannot overflow the stack), bounded by `limit` work steps and arena nodes.
+    pub(crate) fn clone_deep(&mut self, root: &Val, work: &mut u64, limit: u64) -> Option<Val> {
         enum Pending {
             Obj(SchemaRef, SchemaRef),
             Arr(ArrRef, ArrRef),
         }
         let mut seen_obj: HashMap<SchemaRef, SchemaRef> = HashMap::new();
         let mut seen_arr: HashMap<ArrRef, ArrRef> = HashMap::new();
-        let mut work: Vec<Pending> = Vec::new();
-        let mut map = |this: &mut Arena, v: &Val, work: &mut Vec<Pending>| -> Val {
+        let mut work_stack: Vec<Pending> = Vec::new();
+        let mut map = |this: &mut Arena,
+                       v: &Val,
+                       work_stack: &mut Vec<Pending>,
+                       work: &mut u64|
+         -> Option<Val> {
+            *work = work.saturating_add(1);
+            if *work > limit || (this.objs.len() + this.arrs.len()) as u64 > limit {
+                return None;
+            }
             match v {
                 Val::Obj(o) => {
                     if let Some(n) = seen_obj.get(o) {
-                        return Val::Obj(*n);
+                        return Some(Val::Obj(*n));
                     }
                     let n = this.new_obj();
                     seen_obj.insert(*o, n);
-                    work.push(Pending::Obj(*o, n));
-                    Val::Obj(n)
+                    work_stack.push(Pending::Obj(*o, n));
+                    Some(Val::Obj(n))
                 }
                 Val::Arr(a) => {
                     if let Some(n) = seen_arr.get(a) {
-                        return Val::Arr(*n);
+                        return Some(Val::Arr(*n));
                     }
                     let n = this.new_arr(Vec::new());
                     seen_arr.insert(*a, n);
-                    work.push(Pending::Arr(*a, n));
-                    Val::Arr(n)
+                    work_stack.push(Pending::Arr(*a, n));
+                    Some(Val::Arr(n))
                 }
-                other => other.clone(),
+                other => Some(other.clone()),
             }
         };
-        let out = map(self, root, &mut work);
-        while let Some(p) = work.pop() {
+        let out = map(self, root, &mut work_stack, work)?;
+        while let Some(p) = work_stack.pop() {
             match p {
                 Pending::Obj(src, dst) => {
                     let entries: Vec<(Arc<str>, Val)> = self
@@ -236,7 +244,7 @@ impl Arena {
                         .map(|(k, v)| (k.clone(), v.clone()))
                         .collect();
                     for (k, v) in entries {
-                        let nv = map(self, &v, &mut work);
+                        let nv = map(self, &v, &mut work_stack, work)?;
                         self.obj_mut(dst).insert(k, nv);
                     }
                 }
@@ -244,13 +252,13 @@ impl Arena {
                     let items = self.arr(src).to_vec();
                     let mut out_items = Vec::with_capacity(items.len());
                     for v in items {
-                        out_items.push(map(self, &v, &mut work));
+                        out_items.push(map(self, &v, &mut work_stack, work)?);
                     }
                     self.arrs[dst.0 as usize] = out_items;
                 }
             }
         }
-        out
+        Some(out)
     }
 
     /// JS `String(v)` as far as ids and anchors need it.

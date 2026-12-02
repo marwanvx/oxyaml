@@ -8,7 +8,7 @@ use oxyaml_syntax::{AstKind, AstNode};
 use super::problem::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ProblemData, ProblemType, l10n, warning_message,
 };
-use super::value::{equals, json_stringify_val, node_value, val_to_json};
+use super::value::{json_stringify_val, val_to_json};
 use super::{Ctx, Res, Sch, Site};
 use crate::Val;
 
@@ -68,20 +68,6 @@ fn file_pattern_regex(pattern: &str) -> String {
     }
     source.push('$');
     source
-}
-
-struct Alternative {
-    result: Res,
-}
-
-fn pair(v: &mut [Alternative], target: usize, other: usize) -> (&mut Res, &Res) {
-    if target < other {
-        let (l, r) = v.split_at_mut(other);
-        (&mut l[target].result, &r[0].result)
-    } else {
-        let (l, r) = v.split_at_mut(target);
-        (&mut r[0].result, &l[other].result)
-    }
 }
 
 impl Ctx<'_, '_> {
@@ -144,7 +130,9 @@ impl Ctx<'_, '_> {
                         .bad_type_text(schema)
                         .map_or_else(|| self.js_string(other), |t| t.to_string()),
                 };
-                let m = kw.text("errorMessage").unwrap_or_else(|| {
+                let custom = kw.text("errorMessage");
+                let custom_message = custom.is_some();
+                let m = custom.unwrap_or_else(|| {
                     warning_message(
                         ProblemType::TypeMismatch,
                         std::slice::from_ref(&schema_type),
@@ -153,43 +141,60 @@ impl Ctx<'_, '_> {
                 let mut p = self.problem_on_node(site, m);
                 p.kind = Some(ProblemType::TypeMismatch);
                 p.args = vec![schema_type];
+                p.custom_message = custom_message;
                 res.problems.push(p);
             }
             _ => {}
         }
 
         if let Some(Val::Arr(all_of)) = kw.get("allOf") {
+            self.enter_combinator();
             for sub in self.schema.items(*all_of) {
+                if self.limit_exceeded() {
+                    break;
+                }
                 let Some(sub) = self.as_schema(sub) else {
                     continue;
                 };
                 let mut sr = self.new_result();
                 self.validate_node(node, sub, schema, &mut sr);
+                self.charge(sr.work_cost());
                 res.merge_with_counts(sr);
             }
+            self.leave_combinator();
         }
 
-        if let Some(not) = kw.get("not")
+        if !self.limit_exceeded()
+            && let Some(not) = kw.get("not")
             && let Some(sub) = self.as_schema(not)
         {
+            self.enter_combinator();
             let mut sr = self.new_result();
             self.validate_node(node, sub, schema, &mut sr);
-            if !sr.has_problems() {
+            self.leave_combinator();
+            if !self.limit_exceeded() && !sr.has_problems() {
                 let m = "Matches a schema that is not allowed.".to_owned();
                 res.problems.push(self.problem_on_node(site, m));
             }
         }
 
-        if let Some(Val::Arr(a)) = kw.get("anyOf") {
+        if !self.limit_exceeded()
+            && let Some(Val::Arr(a)) = kw.get("anyOf")
+        {
             self.test_alternatives(site, res, self.schema.items(*a), false);
         }
-        if let Some(Val::Arr(a)) = kw.get("oneOf") {
+        if !self.limit_exceeded()
+            && let Some(Val::Arr(a)) = kw.get("oneOf")
+        {
             self.test_alternatives(site, res, self.schema.items(*a), true);
         }
 
-        if let Some(cond) = kw.get("if").and_then(|v| self.as_schema(v)) {
+        if !self.limit_exceeded()
+            && let Some(cond) = kw.get("if").and_then(|v| self.as_schema(v))
+        {
             let then = kw.get("then").and_then(|v| self.as_schema(v));
             let otherwise = kw.get("else").and_then(|v| self.as_schema(v));
+            self.enter_combinator();
             let mut cr = self.new_result();
             self.validate_node(node, cond, schema, &mut cr);
             if let Some(pattern) = self.kw(cond).text("filePatternAssociation") {
@@ -205,24 +210,43 @@ impl Ctx<'_, '_> {
             let branch = if cr.has_problems() {
                 otherwise
             } else {
+                self.charge(cr.work_cost());
                 res.merge_evaluated(&cr);
                 then
             };
-            if let Some(b) = branch {
+            if !self.limit_exceeded()
+                && let Some(b) = branch
+            {
                 let mut br = self.new_result();
                 self.validate_node(node, b, schema, &mut br);
+                self.charge(br.work_cost());
                 res.merge_with_counts(br);
             }
+            self.leave_combinator();
+        }
+
+        if self.limit_exceeded() {
+            return;
         }
 
         let arena = self.schema.arena();
         if let Some(Val::Arr(values)) = kw.get("enum") {
-            let val = node_value(self.ast, node, 0);
+            let val = self.node_value(node, 0);
             let values = self.schema.items(*values);
-            let matched = values.iter().any(|e| equals(&val, e, arena, 0));
+            let mut matched = false;
+            for e in values {
+                if self.limit_exceeded() {
+                    return;
+                }
+                if self.value_equals(&val, e) {
+                    matched = true;
+                    break;
+                }
+            }
             res.enum_values = Some(values.to_vec());
             res.enum_value_match = matched;
             if !matched {
+                self.charge(values.len() as u64);
                 let list = values
                     .iter()
                     .map(|v| json_stringify_val(arena, v))
@@ -240,18 +264,24 @@ impl Ctx<'_, '_> {
         }
 
         if let Some(c) = kw.get("const") {
-            let val = node_value(self.ast, node, 0);
-            if equals(&val, c, arena, 0) {
+            let val = self.node_value(node, 0);
+            if self.limit_exceeded() {
+                return;
+            }
+            if self.value_equals(&val, c) {
                 res.enum_value_match = true;
             } else {
                 let text = json_stringify_val(arena, c);
-                let m = kw.text("errorMessage").unwrap_or_else(|| {
+                let custom = kw.text("errorMessage");
+                let custom_message = custom.is_some();
+                let m = custom.unwrap_or_else(|| {
                     warning_message(ProblemType::Const, std::slice::from_ref(&text))
                 });
                 let mut p = self.problem_on_node(site, m);
                 p.code = ERROR_CODE_ENUM_VALUE_MISMATCH;
                 p.kind = Some(ProblemType::Const);
                 p.args = vec![text];
+                p.custom_message = custom_message;
                 p.data = ProblemData::Values(vec![val_to_json(arena, c, 0)]);
                 res.problems.push(p);
                 res.enum_value_match = false;
@@ -285,64 +315,83 @@ impl Ctx<'_, '_> {
         let Site { node, schema, .. } = site;
         let n = self.n(node);
         let is_kubernetes = self.options().is_kubernetes;
+        let tracks_evaluated = self.tracks_evaluated();
         let mark = self.slot_mark();
-        let mut results: Vec<Alternative> = Vec::with_capacity(alternatives.len());
-        let mut valid: Vec<usize> = Vec::new();
+        self.enter_combinator();
+        let mut valid_eval = tracks_evaluated.then(|| self.new_result());
         let mut sub_matches = 0usize;
-        let mut best: Option<(usize, Sch)> = None;
+        let mut best: Option<(Res, Sch)> = None;
         for alt in alternatives {
+            if self.limit_exceeded() {
+                break;
+            }
             let sub_schema = self.copy_schema(alt);
             let mut sr = self.new_result();
             self.validate_node(node, sub_schema, schema, &mut sr);
-            let idx = results.len();
             if !sr.has_problems() {
                 if self.kw(sub_schema).truthy("format").is_none() {
                     sub_matches += 1;
                 }
-                valid.push(idx);
+                if let Some(ref mut acc) = valid_eval {
+                    let cost = sr.work_cost();
+                    acc.merge_evaluated(&sr);
+                    if cost > 0 {
+                        self.charge(cost);
+                    }
+                }
             }
-            results.push(Alternative { result: sr });
-            let Some((b, best_schema)) = best else {
-                best = Some((idx, sub_schema));
+            let Some((best_res, best_schema)) = best.as_mut() else {
+                best = Some((sr, sub_schema));
                 continue;
             };
-            let (best_res, sub_res) = pair(&mut results, b, idx);
             if is_kubernetes {
-                match sub_res.compare_kubernetes(best_res) {
-                    Ordering::Greater => best = Some((idx, sub_schema)),
-                    Ordering::Equal => best_res.merge_enum_values(sub_res, self.schema.arena()),
+                match sr.compare_kubernetes(best_res) {
+                    Ordering::Greater => best = Some((sr, sub_schema)),
+                    Ordering::Equal => {
+                        best_res.merge_enum_values(&sr, self.schema.arena());
+                    }
                     Ordering::Less => {}
                 }
                 continue;
             }
-            if !max_one_match && !sub_res.has_problems() && !best_res.has_problems() {
-                best_res.properties_matches += sub_res.properties_matches;
-                best_res.properties_value_matches += sub_res.properties_value_matches;
+            if !max_one_match && !sr.has_problems() && !best_res.has_problems() {
+                best_res.properties_matches = best_res
+                    .properties_matches
+                    .saturating_add(sr.properties_matches);
+                best_res.properties_value_matches = best_res
+                    .properties_value_matches
+                    .saturating_add(sr.properties_value_matches);
                 continue;
             }
-            let compare = sub_res.compare_generic(best_res);
+            let compare = sr.compare_generic(best_res);
             let replace = compare == Ordering::Greater
                 || (compare == Ordering::Equal
                     && max_one_match
-                    && self.kw(best_schema).string("type") == Some("object")
+                    && self.kw(*best_schema).string("type") == Some("object")
                     && !matches!(n.kind, AstKind::Null)
                     && node_type(n) != "object");
             if replace {
-                best = Some((idx, sub_schema));
+                best = Some((sr, sub_schema));
             } else if compare == Ordering::Equal
                 || (matches!(n.kind, AstKind::Null) && n.length == oxyaml_syntax::TextSize::new(0))
             {
-                best_res.merge_enum_values(sub_res, self.schema.arena());
+                let merge_cost =
+                    (best_res.problems.len() as u64).saturating_mul(sr.problems.len() as u64);
+                best_res.merge_enum_values(&sr, self.schema.arena());
                 best_res.merge_warning_generic(
-                    sub_res,
+                    &sr,
                     &[
                         ProblemType::MissingRequiredProp,
                         ProblemType::TypeMismatch,
                         ProblemType::Const,
                     ],
                 );
+                if merge_cost > 0 {
+                    self.charge(merge_cost);
+                }
             }
         }
+        self.leave_combinator();
         if sub_matches > 1 && max_one_match {
             let one = oxyaml_syntax::TextSize::new(1);
             let p = self.problem_at(
@@ -354,23 +403,26 @@ impl Ctx<'_, '_> {
             );
             res.problems.push(p);
         }
-        if let Some((b, _)) = best {
-            let best_res = &mut results[b].result;
-            res.merge_evaluated(best_res);
+        if let Some((mut best_res, _)) = best {
+            let cost = best_res.work_cost();
+            res.merge_evaluated(&best_res);
             res.problems.append(&mut best_res.problems);
-            res.properties_matches += best_res.properties_matches;
-            res.properties_value_matches += best_res.properties_value_matches;
+            res.properties_matches = res
+                .properties_matches
+                .saturating_add(best_res.properties_matches);
+            res.properties_value_matches = res
+                .properties_value_matches
+                .saturating_add(best_res.properties_value_matches);
             res.enum_value_match = res.enum_value_match || best_res.enum_value_match;
-            if let Some(values) = best_res.enum_values.as_ref().filter(|v| !v.is_empty()) {
-                res.enum_values
-                    .get_or_insert_with(Vec::new)
-                    .extend(values.iter().cloned());
+            if let Some(values) = best_res.enum_values.as_ref() {
+                res.extend_enum_values(values);
+            }
+            if cost > 0 {
+                self.charge(cost);
             }
         }
-        if self.tracks_evaluated() {
-            for i in valid {
-                res.merge_evaluated(&results[i].result);
-            }
+        if let Some(acc) = valid_eval {
+            res.merge_evaluated(&acc);
         }
         self.slot_release(mark);
     }

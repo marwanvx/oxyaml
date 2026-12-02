@@ -11,7 +11,7 @@ use crate::{Arena, Val};
 
 const YAML_SCHEMA_PREFIX: &str = "yaml-schema: ";
 
-#[derive(Default, Debug)]
+#[derive(Clone, Default, Debug)]
 pub(crate) struct ValidationResult {
     pub problems: Vec<Problem>,
     pub properties_matches: usize,
@@ -30,6 +30,17 @@ impl ValidationResult {
             enum_values: is_kubernetes.then(Vec::new),
             ..Default::default()
         }
+    }
+
+    /// Approximate size of this result, used to charge merge/clone work and cap memoized entries.
+    pub fn work_cost(&self) -> u64 {
+        let eval_props = self.evaluated_properties.as_ref().map_or(0, HashSet::len);
+        let eval_items: usize = self
+            .evaluated_items
+            .as_ref()
+            .map_or(0, |m| m.values().map(HashSet::len).sum::<usize>() + m.len());
+        let enums = self.enum_values.as_ref().map_or(0, Vec::len);
+        (self.problems.len() + eval_props + eval_items + enums) as u64
     }
 
     pub fn has_problems(&self) -> bool {
@@ -73,8 +84,12 @@ impl ValidationResult {
 
     /// `merge(sub)` followed by adding `sub`'s two match counters.
     pub fn merge_with_counts(&mut self, sub: ValidationResult) {
-        self.properties_matches += sub.properties_matches;
-        self.properties_value_matches += sub.properties_value_matches;
+        self.properties_matches = self
+            .properties_matches
+            .saturating_add(sub.properties_matches);
+        self.properties_value_matches = self
+            .properties_value_matches
+            .saturating_add(sub.properties_value_matches);
         self.merge(sub);
     }
 
@@ -85,12 +100,25 @@ impl ValidationResult {
         }
         let clean = !p.has_problems();
         self.problems.append(&mut p.problems);
-        self.properties_matches += 1;
+        self.properties_matches = self.properties_matches.saturating_add(1);
         if p.enum_value_match || (clean && p.properties_matches > 0) {
-            self.properties_value_matches += 1;
+            self.properties_value_matches = self.properties_value_matches.saturating_add(1);
         }
         if p.enum_value_match && p.enum_values.is_some() {
-            self.primary_value_matches += 1;
+            self.primary_value_matches = self.primary_value_matches.saturating_add(1);
+        }
+    }
+
+    /// Appends `values` into `self.enum_values`, deduplicating with JS `SameValueZero`.
+    pub fn extend_enum_values(&mut self, values: &[Val]) {
+        if values.is_empty() {
+            return;
+        }
+        let target = self.enum_values.get_or_insert_with(Vec::new);
+        for v in values {
+            if !target.iter().any(|u| same_value_zero(u, v)) {
+                target.push(v.clone());
+            }
         }
     }
 
@@ -103,7 +131,11 @@ impl ValidationResult {
         else {
             return;
         };
-        mine.extend(theirs.iter().cloned());
+        for v in theirs {
+            if !mine.iter().any(|u| same_value_zero(u, v)) {
+                mine.push(v.clone());
+            }
+        }
         if !self
             .problems
             .iter()
@@ -111,10 +143,10 @@ impl ValidationResult {
         {
             return;
         }
-        let mut unique: Vec<&Val> = Vec::new();
+        let mut unique: Vec<Val> = Vec::with_capacity(mine.len());
         for v in mine.iter() {
             if !unique.iter().any(|u| same_value_zero(u, v)) {
-                unique.push(v);
+                unique.push(v.clone());
             }
         }
         let list = unique
@@ -122,6 +154,7 @@ impl ValidationResult {
             .map(|v| json_stringify_val(arena, v))
             .collect::<Vec<_>>()
             .join(", ");
+        *mine = unique;
         let message = l10n("Value is not accepted. Valid values: {0}.", &[&list]);
         for p in &mut self.problems {
             if p.code == ERROR_CODE_ENUM_VALUE_MISMATCH {
@@ -132,19 +165,14 @@ impl ValidationResult {
 
     /// `mergeWarningGeneric(sub, problemTypesToMerge)`.
     pub fn merge_warning_generic(&mut self, sub: &ValidationResult, kinds: &[ProblemType]) {
-        if self.problems.is_empty() {
+        if self.problems.is_empty() || sub.problems.is_empty() {
             return;
         }
         for kind in kinds {
-            let best_indices: Vec<usize> = self
-                .problems
-                .iter()
-                .enumerate()
-                .filter(|(_, p)| p.kind == Some(*kind))
-                .map(|(i, _)| i)
-                .collect();
-            for i in best_indices {
-                let best = &mut self.problems[i];
+            for best in &mut self.problems {
+                if best.kind != Some(*kind) {
+                    continue;
+                }
                 let Some(found) = sub.problems.iter().find(|p| {
                     p.kind == Some(*kind)
                         && p.range.start() == best.range.start()
@@ -153,13 +181,18 @@ impl ValidationResult {
                     continue;
                 };
                 if !found.args.is_empty() {
+                    let mut changed = false;
                     for a in &found.args {
                         if !best.args.contains(a) {
                             best.args.push(a.clone());
+                            changed = true;
                         }
                     }
-                    if let Some(k) = best.kind {
+                    if (changed || best.custom_message)
+                        && let Some(k) = best.kind
+                    {
                         best.message = warning_message(k, &best.args);
+                        best.custom_message = false;
                     }
                 }
                 merge_sources(found, best);

@@ -100,4 +100,5 @@ pub struct Problem {
     pub data: ProblemData,
     pub(crate) kind: Option<ProblemType>,
     pub(crate) args: Vec<String>,
+    pub(crate) custom_message: bool,
 }

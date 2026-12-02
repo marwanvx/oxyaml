@@ -30,7 +30,12 @@ impl JsRegex {
 
     /// `regex.test(text)`. A pattern that runs into the backtracking limit counts as a match: no diagnostic.
     pub fn is_match(&self, text: &str) -> bool {
-        self.0.is_match(text).unwrap_or(true)
+        self.is_match_checked(text).unwrap_or(true)
+    }
+
+    /// Like [`Self::is_match`], returning `Err(())` when `fancy-regex` hit its backtracking limit.
+    pub fn is_match_checked(&self, text: &str) -> Result<bool, ()> {
+        self.0.is_match(text).map_err(|_| ())
     }
 }
 
@@ -40,10 +45,18 @@ pub(crate) struct RegexCache(HashMap<String, Option<JsRegex>>);
 
 impl RegexCache {
     pub fn get(&mut self, pattern: &str) -> Option<&JsRegex> {
-        if !self.0.contains_key(pattern) {
+        self.get_with_compiled(pattern).0
+    }
+
+    /// Returns the compiled regex and whether it was freshly compiled on this call.
+    pub fn get_with_compiled(&mut self, pattern: &str) -> (Option<&JsRegex>, bool) {
+        let compiled = if self.0.contains_key(pattern) {
+            false
+        } else {
             self.0.insert(pattern.to_owned(), JsRegex::new(pattern, ""));
-        }
-        self.0.get(pattern).and_then(Option::as_ref)
+            true
+        };
+        (self.0.get(pattern).and_then(Option::as_ref), compiled)
     }
 }
 
