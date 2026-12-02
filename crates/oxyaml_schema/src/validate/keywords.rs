@@ -134,7 +134,7 @@ impl<'a> Ctx<'_, 'a> {
         }
     }
 
-    fn array_items(&self, node: AstId) -> &'a [AstId] {
+    pub fn array_items(&self, node: AstId) -> &'a [AstId] {
         match &self.n(node).kind {
             AstKind::Array { items } => items,
             _ => &[],
@@ -246,7 +246,7 @@ impl<'a> Ctx<'_, 'a> {
         }
     }
 
-    fn apply_array_length(&mut self, site: Site, res: &mut Res) {
+    pub fn apply_array_length(&mut self, site: Site, res: &mut Res) {
         let kw = self.kw(site.schema);
         let len = self.array_items(site.node).len() as f64;
         if let Some(min) = kw.num("minItems")
@@ -271,7 +271,7 @@ impl<'a> Ctx<'_, 'a> {
         }
     }
 
-    fn apply_unique_items(&mut self, site: Site, res: &mut Res) {
+    pub fn apply_unique_items(&mut self, site: Site, res: &mut Res) {
         if !matches!(
             self.kw(site.schema).get("uniqueItems"),
             Some(Val::Bool(true))

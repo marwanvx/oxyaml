@@ -140,7 +140,9 @@ impl Ctx<'_, '_> {
             Some(t) if t.truthy() && !matches!(t, Val::Str(s) if matches_schema_type(n, s)) => {
                 let schema_type = match t {
                     Val::Str(s) if &**s == "object" => self.object_type_name(schema),
-                    other => self.js_string(other),
+                    other => self
+                        .bad_type_text(schema)
+                        .map_or_else(|| self.js_string(other), |t| t.to_string()),
                 };
                 let m = kw.text("errorMessage").unwrap_or_else(|| {
                     warning_message(

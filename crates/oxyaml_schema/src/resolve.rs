@@ -714,6 +714,16 @@ impl<'l> Resolver<'l> {
         Ok(())
     }
 
+    /// `resolveExternalLink`: an embedded resource is attached synchronously (the `async` body runs up to its first
+    /// `await`), any other target after the walk.
+    fn spawn(&mut self, p: Pending, pending: &mut Vec<Pending>) -> R<()> {
+        if p.embedded.is_some() {
+            return self.run_pending(vec![p]);
+        }
+        pending.push(p);
+        Ok(())
+    }
+
     /// `_attachResolvedSchema`.
     fn attach(
         &mut self,
@@ -1082,7 +1092,7 @@ impl<'l> Resolver<'l> {
                         st.rab.as_deref(),
                         &current_scope,
                     )?;
-                    pending.push(p);
+                    self.spawn(p, pending)?;
                     return Ok(());
                 }
                 continue;
@@ -1147,7 +1157,7 @@ impl<'l> Resolver<'l> {
                         st.rab.as_deref(),
                         &current_scope,
                     )?;
-                    pending.push(p);
+                    self.spawn(p, pending)?;
                     return Ok(());
                 }
             } else if !base_uri.is_empty() {
@@ -1175,7 +1185,7 @@ impl<'l> Resolver<'l> {
                     st.rab.as_deref(),
                     &current_scope,
                 )?;
-                pending.push(p);
+                self.spawn(p, pending)?;
                 return Ok(());
             }
             // local $ref or $dynamicRef

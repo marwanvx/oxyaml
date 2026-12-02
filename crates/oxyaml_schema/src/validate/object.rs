@@ -24,6 +24,24 @@ impl Seen {
         self.map.get(key).copied().flatten()
     }
 
+    /// `Object.keys(seenKeys)`: integer-like keys ascending, then the others in insertion order.
+    pub fn keys(&self) -> Vec<&str> {
+        let mut seen = HashSet::new();
+        let mut index: Vec<(u32, &str)> = Vec::new();
+        let mut rest: Vec<&str> = Vec::new();
+        for k in &self.order {
+            if !seen.insert(k.as_str()) {
+                continue;
+            }
+            match k.parse::<u32>() {
+                Ok(n) if n != u32::MAX && n.to_string() == *k => index.push((n, k)),
+                _ => rest.push(k),
+            }
+        }
+        index.sort_unstable();
+        index.into_iter().map(|(_, k)| k).chain(rest).collect()
+    }
+
     /// `seenKeys[key] !== undefined`: a key without a value is present (its value node is `null` upstream).
     pub fn has(&self, key: &str) -> bool {
         self.map.contains_key(key)

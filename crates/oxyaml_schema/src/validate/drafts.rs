@@ -1,10 +1,10 @@
 //! The draft classes of yls (`draft04Validator.js`, `draft07Validator.js`) and `validatorFactory.js`.
 //!
-//! Plug-in point for 2019-09 and 2020-12 (`draft2019Validator.js`, `draft2020Validator.js`): add a unit struct that
-//! implements [`DraftHooks`], override the methods its yls class overrides (the defaults are `BaseValidator`'s), and
-//! return it from [`hooks_for`]. The base implementations to call from an override are the `base_*` methods of
-//! `Ctx`; 2020-12 extends 2019-09 in yls, so its struct can forward to the 2019-09 one.
+//! 2019-09 and 2020-12 (`draft2019Validator.js`, `draft2020Validator.js`) are in `draft2019.rs`. A draft is a unit
+//! struct implementing [`DraftHooks`]: it overrides the methods its yls class overrides (the defaults are
+//! `BaseValidator`'s) and [`hooks_for`] returns it.
 
+use super::draft2019::{Draft2019, Draft2020};
 use super::{Ctx, Kw, Res, Seen, Site};
 
 /// yls `SchemaDraft` (the drafts a `$schema` can select).
@@ -159,11 +159,15 @@ impl DraftHooks for Draft07 {
 
 static DRAFT04: Draft04 = Draft04;
 static DRAFT07: Draft07 = Draft07;
+static DRAFT2019: Draft2019 = Draft2019;
+static DRAFT2020: Draft2020 = Draft2020;
 
-/// yls `getValidator(schemaDraft)`. 2019-09 and 2020-12 fall back to draft-07 until their validators are ported.
+/// yls `getValidator(schemaDraft)`: draft-07 unless the schema selects another draft.
 pub(crate) fn hooks_for(draft: Option<u8>) -> &'static dyn DraftHooks {
     match draft.and_then(SchemaDraft::from_number) {
         Some(SchemaDraft::V4) => &DRAFT04,
+        Some(SchemaDraft::V2019_09) => &DRAFT2019,
+        Some(SchemaDraft::V2020_12) => &DRAFT2020,
         _ => &DRAFT07,
     }
 }

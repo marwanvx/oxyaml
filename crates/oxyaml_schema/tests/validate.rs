@@ -69,6 +69,23 @@ fn invalid_patterns_are_reported_like_yls_and_never_panic() {
 }
 
 #[test]
+fn a_non_schema_value_is_a_type_like_in_yls_as_schema() {
+    // yls `asSchema("foo")` is `{ type: "foo" }`, which no node matches; a falsy value checks nothing
+    let (p, _) = validate_text(r#"{"items":"foo"}"#, "- 1\n- a");
+    assert_eq!(
+        messages(&p),
+        [
+            "Incorrect type. Expected \"foo\".",
+            "Incorrect type. Expected \"foo\"."
+        ]
+    );
+    let (p, _) = validate_text(r#"{"items":7}"#, "- a");
+    assert_eq!(messages(&p), ["Incorrect type. Expected \"7\"."]);
+    let (p, _) = validate_text(r#"{"items":""}"#, "- a");
+    assert_eq!(messages(&p), Vec::<&str>::new());
+}
+
+#[test]
 fn draft_04_exclusive_bounds_are_flags_on_minimum_and_maximum() {
     let schema = r#"{"$schema":"http://json-schema.org/draft-04/schema#","properties":{"a":{"minimum":1,"exclusiveMinimum":true},"b":{"maximum":2}}}"#;
     let (p, _) = validate_text(schema, "a: 1\nb: 3");

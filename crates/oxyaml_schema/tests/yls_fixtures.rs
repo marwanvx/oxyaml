@@ -17,7 +17,7 @@ use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions, Version};
 use serde_json::Value;
 
 /// Fixtures that must pass (the rest are skipped for the reasons printed by the test).
-const EXPECTED_PASSED: usize = 116;
+const EXPECTED_PASSED: usize = 693;
 
 #[derive(Clone, PartialEq, Debug)]
 struct Diag {
@@ -128,9 +128,10 @@ fn run(name: &str, j: &Value) -> Outcome {
     if schemas.is_empty() {
         return Outcome::Skip("no schema registered (association by settings or the network)");
     }
-    let all_schemas = serde_json::to_string(&schemas).unwrap_or_default();
-    if all_schemas.contains("draft/2019-09") || all_schemas.contains("draft/2020-12") {
-        return Outcome::Skip("draft 2019-09 / 2020-12 (part B)");
+    if j["text"].is_null() {
+        return Outcome::Skip(
+            "fixture text is null (the yls test passed no content: nothing to validate)",
+        );
     }
     let settings = &j["settings"];
     if settings["isKubernetes"].as_bool() == Some(true)
@@ -272,7 +273,7 @@ fn harvested_yls_cases_match_the_oracle() {
         "passed {passed}, failed {}, skipped {skipped:#?}",
         failures.len()
     );
-    let shown: Vec<_> = failures.iter().take(60).collect();
+    let shown: Vec<_> = failures.iter().take(10).collect();
     assert!(
         failures.is_empty(),
         "{} failures, first: {shown:#?}",

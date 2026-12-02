@@ -13,6 +13,7 @@
     clippy::format_push_string
 )]
 
+mod draft2019;
 mod drafts;
 mod format;
 mod generic;
@@ -63,6 +64,9 @@ pub(crate) enum Content {
     Never,
     /// `asSchema("array")`: `{ type: "array" }` (index into [`TYPE_NAMES`]).
     Type(u8),
+    /// `asSchema(v)` of any other truthy string or number: `{ type: v }`, which no node matches; the text of `v` is
+    /// in [`Slot::bad_type`].
+    BadType,
 }
 
 const TYPE_NAMES: [&str; 7] = [
@@ -86,6 +90,7 @@ pub(crate) struct Sch {
 struct Slot {
     url: Option<Arc<str>>,
     closest_title: Option<Arc<str>>,
+    bad_type: Option<Arc<str>>,
 }
 
 /// Where a validation step is: the node, the schema and its `originalSchema`.
@@ -112,6 +117,7 @@ impl<'s> Kw<'s> {
             Content::Ref(r) => self.schema.node(r).get(key),
             Content::Never if key == "not" => Some(&TRUE),
             Content::Type(i) if key == "type" => Some(type_val(i)),
+            Content::BadType if key == "type" => Some(&TRUE),
             _ => None,
         }
     }
@@ -299,7 +305,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
             let url = self.schema.node(r).get_str("url").map(Arc::from);
             let id = self.new_slot(Slot {
                 url,
-                closest_title: None,
+                ..Slot::default()
             });
             self.st.slot_of[r.index()] = id;
             id
@@ -317,8 +323,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
         Sch { content, slot }
     }
 
-    /// `asSchema(v)`: `None` for what yls leaves `null` (a `null` value). A string that is a type name becomes
-    /// `{ type: name }` as in yls; any other string or number becomes an empty schema here (yls: `{ type: value }`).
+    /// `asSchema(v)`: `None` for what yls leaves `null` (a `null` value); a string or number becomes `{ type: v }`.
     pub fn as_schema(&mut self, v: &Val) -> Option<Sch> {
         match v {
             Val::Obj(r) => Some(self.sch_of(*r)),
@@ -326,10 +331,31 @@ impl<'s, 'a> Ctx<'s, 'a> {
             Val::Null => None,
             Val::Str(s) => match TYPE_NAMES.iter().position(|n| *n == &**s) {
                 Some(i) => Some(self.temp(Content::Type(u8::try_from(i).unwrap_or(0)))),
-                None => Some(self.temp(Content::Always)),
+                None => Some(self.bad_type(v)),
             },
-            _ => Some(self.temp(Content::Always)),
+            Val::Num(_) => Some(self.bad_type(v)),
+            Val::Bool(true) | Val::Arr(_) => Some(self.temp(Content::Always)),
         }
+    }
+
+    /// `{ type: v }` for a string or number that is no type name; falsy `v` disables the type check.
+    fn bad_type(&mut self, v: &Val) -> Sch {
+        if !v.truthy() {
+            return self.temp(Content::Always);
+        }
+        let text: Arc<str> = Arc::from(self.js_string(v));
+        let slot = self.new_temp(Slot {
+            bad_type: Some(text),
+            ..Slot::default()
+        });
+        Sch {
+            content: Content::BadType,
+            slot,
+        }
+    }
+
+    pub fn bad_type_text(&self, s: Sch) -> Option<Arc<str>> {
+        self.slot(s).bad_type.clone()
     }
 
     /// What `validateNode` accepts as a schema argument without `asSchema`: objects (and arrays) only.
