@@ -93,8 +93,10 @@ mod tests {
             message: message.to_owned(),
             severity: Severity::Error,
             code: 0,
-            source: SOURCE,
+            source: SOURCE.into(),
             tags: Vec::new(),
+            related: None,
+            data: None,
         }
     }
 

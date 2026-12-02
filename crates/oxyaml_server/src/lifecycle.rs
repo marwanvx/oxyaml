@@ -10,6 +10,7 @@ use std::sync::Arc;
 
 use gen_lsp_types::{InitializeParams, LspNotificationMethod, LspRequestMethod};
 use lsp_server::{Connection, ErrorCode, Message, Response};
+use oxyaml_resolver::{Folder, Workspace};
 
 use crate::capabilities::initialize_result;
 use crate::error::ServerError;
@@ -113,6 +114,8 @@ pub fn serve(connection: &Connection, client_log: &ClientLog) -> Result<ExitStat
             Message::Response(response) => scheduler.response(&mut session, response),
         }
     };
+    // Workers waiting for the client's answer to a `vscode/content` request must not delay the exit.
+    session.outgoing.content().close();
     scheduler.stop();
     // The writer thread only ends once every sender is gone, this one included.
     client_log.disarm();
@@ -151,6 +154,7 @@ fn initialize(connection: &Connection) -> Option<Session> {
                     connection.sender.send(response.into()).ok()?;
                     continue;
                 }
+                let workspace = workspace_of(&request.params);
                 let params = match serde_json::from_value::<InitializeParams>(request.params) {
                     Ok(params) => params,
                     Err(error) => {
@@ -173,12 +177,14 @@ fn initialize(connection: &Connection) -> Option<Session> {
                     ClientSupport::from_capabilities(&params.capabilities),
                     connection.sender.clone(),
                 );
+                session.workspace = workspace;
                 if let Some(options) = &params.initialization_options {
                     settings_intake::apply_initialization_options(
                         Arc::make_mut(&mut session.settings),
                         options,
                     );
                 }
+                session.refresh_schemas();
                 return Some(session);
             }
             Message::Notification(notification) => {
@@ -190,5 +196,24 @@ fn initialize(connection: &Connection) -> Option<Session> {
             }
             Message::Response(_) => {}
         }
+    }
+}
+
+/// `yamlSettings.workspaceRoot` (`rootUri`) and `workspaceFolders` of the `initialize` params.
+fn workspace_of(params: &serde_json::Value) -> Workspace {
+    let text = |value: &serde_json::Value| value.as_str().map(str::to_owned);
+    Workspace {
+        root: text(&params["rootUri"]),
+        folders: params["workspaceFolders"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|folder| {
+                Some(Folder {
+                    name: text(&folder["name"])?,
+                    uri: text(&folder["uri"])?,
+                })
+            })
+            .collect(),
     }
 }

@@ -9,7 +9,7 @@ use std::sync::Arc;
 use crossbeam_channel::Sender;
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
 use lsp_server::{ErrorCode, Message};
-use oxyaml_ide::diagnostics::{self, Diagnostic};
+use oxyaml_ide::diagnostics::{self, Diagnostic, SchemaInput};
 use oxyaml_settings::Settings;
 use oxyaml_syntax::{ColumnUnit, ParseOptions};
 use serde::Deserialize;
@@ -21,17 +21,29 @@ use crate::ide_bridge::{ide_document, range_json, version};
 use crate::outgoing::{Purpose, notify};
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
+use crate::schemas::SchemaState;
 use crate::session::{Session, Snapshot};
+
+/// How long diagnostics wait for an unanswered settings pull; a client that never answers gets them on the next change.
+const SETTINGS_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
+
+fn waiting_for_settings(session: &Session) -> bool {
+    session.pulls_in_flight > 0
+        && session
+            .pull_started
+            .is_some_and(|t| t.elapsed() < SETTINGS_WAIT)
+}
 
 /// Starts diagnostics for the current text of `uri`.
 pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
-    if session.client.pull_diagnostics {
+    if session.client.pull_diagnostics || waiting_for_settings(session) {
         return;
     }
     let Some(document) = session.documents.get(uri).map(Arc::clone) else {
         return;
     };
     let settings = Arc::clone(&session.settings);
+    let schemas = Arc::clone(&session.schemas);
     let unit = session.position_encoding.column_unit();
     let sender = session.outgoing.sender();
     let token = document.token();
@@ -42,7 +54,7 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
         if cancelled() {
             return;
         }
-        let published = compute(&document, &settings, unit);
+        let published = compute(&document, &uri, &settings, &schemas, unit);
         if cancelled() {
             return;
         }
@@ -86,7 +98,9 @@ pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> H
     let items = match snapshot.documents.get(&uri) {
         Some(document) if !token.is_cancelled() => compute(
             document,
+            &uri,
             &snapshot.settings,
+            &snapshot.schemas,
             snapshot.position_encoding.column_unit(),
         ),
         _ => Vec::new(),
@@ -94,17 +108,32 @@ pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> H
     Ok(json!({"kind": "full", "items": items}))
 }
 
-fn compute(document: &Document, settings: &Settings, unit: ColumnUnit) -> Vec<Value> {
+fn compute(
+    document: &Document,
+    uri: &Uri,
+    settings: &Settings,
+    schemas: &SchemaState,
+    unit: ColumnUnit,
+) -> Vec<Value> {
     // `resolveValidationState`: the `[yaml]` scoped value wins over `yaml.validate`.
     if !settings.validation_enabled() {
         return Vec::new();
     }
     let options =
         ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
+    // `getSchemaForResource`: blocks while a schema loads.
+    let resolved = schemas.resolve(uri);
+    let input = resolved.as_ref().map(|resolved| SchemaInput {
+        resolved: (*resolved.outcome).as_ref(),
+        url: &resolved.url,
+        uri: uri.as_str(),
+        disable_additional_properties: settings.disable_additional_properties,
+    });
     let diagnostics = diagnostics::diagnostics(
         ide_document(document, unit),
         &options,
         &document.parsed(&options),
+        input.as_ref(),
     );
     diagnostics.iter().map(to_json).collect()
 }
@@ -119,6 +148,16 @@ fn to_json(diagnostic: &Diagnostic) -> Value {
     });
     if !diagnostic.tags.is_empty() {
         value["tags"] = diagnostic.tags.iter().map(|t| *t as u8).collect();
+    }
+    if let Some(data) = &diagnostic.data {
+        value["data"] = data.clone();
+    }
+    if let Some(related) = &diagnostic.related {
+        let origin = json!({"line": 0, "character": 0});
+        value["relatedInformation"] = json!([{
+            "location": {"uri": related.uri, "range": {"start": origin, "end": origin}},
+            "message": related.message,
+        }]);
     }
     value
 }

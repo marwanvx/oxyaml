@@ -1,0 +1,227 @@
+//! yls's `FilePatternAssociation` (`yamlSchemaService.js`): `fileMatch` globs matched with picomatch (`noglobstar: false`,
+//! `dot: false`) against the document URI, after a `**/` prefix.
+//!
+//! picomatch is ported as a translation to a regular expression. Supported: `*`, `?`, `**` segments, `[...]`
+//! classes and `{a,b}` alternatives. shortcut: extglobs (`+(a|b)`), brace ranges (`{1..3}`) and the optional
+//! trailing slash of a pattern ending in `*` are not translated (a URI of a document never ends in a slash); add them
+//! when a corpus pattern needs one. The regular expressions are checked against picomatch in `tests/glob.rs`.
+
+use fancy_regex::Regex;
+
+/// `**/` at the start: any prefix ending in a slash whose segments do not start with a dot.
+const PREFIX: &str = r"(?:^|/|(?:(?:(?!(?:^|/)\.).)*?)/)";
+/// `**` between two segments, with the slashes around it.
+const GLOBSTAR_MIDDLE: &str = r"(?:/(?!\.)(?:(?:(?!(?:^|/)\.).)*?)/|/)";
+/// `**` as the last segment.
+const GLOBSTAR_LAST: &str = r"(?:/(?!\.)(?:(?:(?!(?:^|/)\.).)*?)|$)";
+
+/// The globs of one `yaml.schemas` entry.
+#[derive(Debug)]
+pub struct FilePatternAssociation {
+    /// `None`: a pattern did not translate, so nothing matches (yls: the `catch` of the constructor).
+    patterns: Option<(Vec<Regex>, Vec<Regex>)>,
+}
+
+impl FilePatternAssociation {
+    /// `new FilePatternAssociation(pattern, undefined, uris)`: `!` starts a negation, a leading `/` is dropped.
+    #[must_use]
+    pub fn new(patterns: &[String]) -> Self {
+        let (mut positive, mut negative) = (Vec::new(), Vec::new());
+        for pattern in patterns {
+            let (negated, rest) = match pattern.strip_prefix('!') {
+                Some(rest) => (true, rest),
+                None => (false, pattern.as_str()),
+            };
+            let rest = rest.strip_prefix('/').unwrap_or(rest);
+            if rest.is_empty() {
+                continue;
+            }
+            let Some(regex) = translate(&format!("**/{rest}")) else {
+                return Self { patterns: None };
+            };
+            if negated {
+                &mut negative
+            } else {
+                &mut positive
+            }
+            .push(regex);
+        }
+        Self {
+            patterns: Some((positive, negative)),
+        }
+    }
+
+    /// `matchesPattern(fileName)`: some positive glob matches and no negative one does.
+    #[must_use]
+    pub fn matches(&self, file_name: &str) -> bool {
+        let Some((positive, negative)) = &self.patterns else {
+            return false;
+        };
+        let any = |regexes: &[Regex]| {
+            regexes
+                .iter()
+                .any(|regex| regex.is_match(file_name).unwrap_or(false))
+        };
+        any(positive) && !any(negative)
+    }
+}
+
+/// A picomatch glob (starting with `**/`) as an anchored regular expression.
+fn translate(glob: &str) -> Option<Regex> {
+    let mut segments: Vec<&str> = glob.split('/').skip(1).collect();
+    // `**/**/x` is `**/x`
+    while segments.first() == Some(&"**") && segments.len() > 1 {
+        segments.remove(0);
+    }
+    let mut out = String::from(PREFIX);
+    let mut slash_written = true;
+    let last = segments.len().saturating_sub(1);
+    for (i, segment) in segments.iter().enumerate() {
+        if *segment == "**" {
+            if i == last {
+                out.push_str(GLOBSTAR_LAST);
+            } else {
+                out.push_str(GLOBSTAR_MIDDLE);
+            }
+            slash_written = true;
+            continue;
+        }
+        if !slash_written {
+            out.push('/');
+        }
+        segment_regex(segment, &mut out);
+        slash_written = false;
+    }
+    Regex::new(&format!("^(?:{out})$")).ok()
+}
+
+/// One path segment: `*` and `?` never match a leading dot.
+fn segment_regex(segment: &str, out: &mut String) {
+    fragment(&segment.chars().collect::<Vec<_>>(), true, out);
+}
+
+fn fragment(chars: &[char], mut at_start: bool, out: &mut String) {
+    let mut i = 0;
+    while i < chars.len() {
+        match chars[i] {
+            '*' => {
+                while chars.get(i + 1) == Some(&'*') {
+                    i += 1;
+                }
+                if at_start {
+                    out.push_str(r"(?!\.)(?=.)");
+                }
+                out.push_str("[^/]*?");
+            }
+            '?' => out.push_str(if at_start { r"[^./]" } else { "[^/]" }),
+            '[' => match chars[i..].iter().position(|c| *c == ']') {
+                Some(close) if close > 1 => {
+                    let body: String = chars[i + 1..i + close].iter().collect();
+                    out.push('[');
+                    // picomatch 4 keeps the `!` of `[!a]` as a member of the class
+                    out.push_str(&escape_class(&body));
+                    out.push(']');
+                    i += close;
+                }
+                _ => out.push_str(r"\["),
+            },
+            '{' => match alternatives(&chars[i..]) {
+                Some((parts, used)) => {
+                    out.push_str("(?:");
+                    for (n, part) in parts.iter().enumerate() {
+                        if n > 0 {
+                            out.push('|');
+                        }
+                        fragment(part, at_start, out);
+                    }
+                    out.push(')');
+                    i += used;
+                }
+                None => out.push_str(r"\{"),
+            },
+            '\\' if i + 1 < chars.len() => {
+                i += 1;
+                out.push_str(&fancy_regex::escape(&chars[i].to_string()));
+            }
+            c => out.push_str(&fancy_regex::escape(&c.to_string())),
+        }
+        at_start = false;
+        i += 1;
+    }
+}
+
+fn escape_class(body: &str) -> String {
+    body.replace('\\', r"\\").replace('[', r"\[")
+}
+
+/// The comma separated parts of the brace group at the start of `chars` and the index of its closing brace; `None`
+/// when it is unclosed or has no comma (picomatch then keeps the braces as text).
+fn alternatives(chars: &[char]) -> Option<(Vec<Vec<char>>, usize)> {
+    let (mut depth, mut parts, mut current) = (0usize, Vec::new(), Vec::new());
+    for (i, c) in chars.iter().enumerate() {
+        match c {
+            '{' => {
+                depth += 1;
+                if depth > 1 {
+                    current.push(*c);
+                }
+            }
+            '}' => {
+                depth -= 1;
+                if depth == 0 {
+                    parts.push(current);
+                    return (parts.len() > 1).then_some((parts, i));
+                }
+                current.push(*c);
+            }
+            ',' if depth == 1 => parts.push(std::mem::take(&mut current)),
+            _ => current.push(*c),
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn globs(patterns: &[&str]) -> FilePatternAssociation {
+        FilePatternAssociation::new(&patterns.iter().map(|p| (*p).to_owned()).collect::<Vec<_>>())
+    }
+
+    #[test]
+    fn a_pattern_matches_below_any_directory() {
+        let g = globs(&["ci/*.yml"]);
+        assert!(g.matches("file:///work/repo/ci/build.yml"));
+        assert!(g.matches("file:///ci/build.yml"));
+        assert!(!g.matches("file:///work/repo/ci/sub/build.yml"));
+        assert!(!g.matches("file:///work/repo/ci/build.yaml"));
+    }
+
+    #[test]
+    fn dotfolders_and_dotfiles_need_a_dot_in_the_pattern() {
+        assert!(!globs(&["ci/*.yml"]).matches("file:///work/.hidden/ci/build.yml"));
+        assert!(!globs(&["ci/*.yml"]).matches("file:///work/ci/.build.yml"));
+        assert!(globs(&[".ci/*.yml"]).matches("file:///work/.ci/build.yml"));
+        assert!(!globs(&["*.yml"]).matches("file:///work/.github/a.yml"));
+        assert!(globs(&["**/a.yml"]).matches("file:///work/a.yml"));
+        assert!(!globs(&["**/a.yml"]).matches("file:///work/.x/a.yml"));
+    }
+
+    #[test]
+    fn negation_wins_and_a_leading_slash_is_dropped() {
+        let g = globs(&["/ci/**", "!ci/skip/*"]);
+        assert!(g.matches("file:///r/ci/a/b.yml"));
+        assert!(!g.matches("file:///r/ci/skip/b.yml"));
+        assert!(!globs(&["!a.yml"]).matches("file:///r/b.yml"));
+    }
+
+    #[test]
+    fn classes_and_alternatives() {
+        let g = globs(&["{a,b}/[xy].y?ml"]);
+        assert!(g.matches("file:///r/a/x.yaml"));
+        assert!(g.matches("file:///r/b/y.yaml"));
+        assert!(!g.matches("file:///r/c/x.yaml"));
+        assert!(!g.matches("file:///r/a/z.yaml"));
+    }
+}

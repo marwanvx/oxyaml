@@ -1,11 +1,20 @@
 //! Requests the server sends to the client, matched with their answers by id.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::Duration;
 
-use crossbeam_channel::Sender;
+use crossbeam_channel::{Sender, bounded};
 use gen_lsp_types::LspRequestMethod;
-use lsp_server::{Message, Notification, Request, RequestId};
+use lsp_server::{Message, Notification, Request, RequestId, Response};
+use oxyaml_resolver::ContentClient;
 use serde::Serialize;
+use serde_json::{Value, json};
+
+/// How long a worker waits for the client to answer `vscode/content`. yls waits without limit; a client that never
+/// answers must not hold a worker forever.
+const CONTENT_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// `connection.sendNotification`: a closed channel means the client is gone, so the result is dropped.
 pub(crate) fn notify(sender: &Sender<Message>, method: &str, params: impl Serialize) {
@@ -26,17 +35,29 @@ pub(crate) enum Purpose {
 #[derive(Debug)]
 pub(crate) struct Outgoing {
     sender: Sender<Message>,
-    next_id: i32,
+    next_id: Arc<AtomicI32>,
     pending: HashMap<RequestId, Purpose>,
+    content: Arc<ClientContent>,
 }
 
 impl Outgoing {
     pub(crate) fn new(sender: Sender<Message>) -> Self {
+        let next_id = Arc::new(AtomicI32::new(0));
         Self {
+            content: Arc::new(ClientContent::new(
+                sender.clone(),
+                Arc::clone(&next_id),
+                CONTENT_TIMEOUT,
+            )),
             sender,
-            next_id: 0,
+            next_id,
             pending: HashMap::new(),
         }
+    }
+
+    /// The schema content requests, shared with the workers.
+    pub(crate) fn content(&self) -> &Arc<ClientContent> {
+        &self.content
     }
 
     /// A sender for messages that need no answer (notifications from background tasks).
@@ -51,8 +72,7 @@ impl Outgoing {
         method: LspRequestMethod<'_>,
         params: impl Serialize,
     ) {
-        let id = RequestId::from(self.next_id);
-        self.next_id = self.next_id.wrapping_add(1);
+        let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
         let request = Request::new(id.clone(), method.as_str().to_owned(), params);
         if self.sender.send(request.into()).is_ok() {
             self.pending.insert(id, purpose);
@@ -64,5 +84,178 @@ impl Outgoing {
     /// The purpose of the request `id` answers, once.
     pub(crate) fn complete(&mut self, id: &RequestId) -> Option<Purpose> {
         self.pending.remove(id)
+    }
+}
+
+/// `vscode/content` requests sent from worker threads. A worker blocks on its own channel; the main loop routes the
+/// client's answer to it ([`deliver`](Self::deliver)), so the main loop never waits.
+#[derive(Debug)]
+pub(crate) struct ClientContent {
+    sender: Sender<Message>,
+    next_id: Arc<AtomicI32>,
+    waiting: Mutex<HashMap<RequestId, Sender<Result<String, String>>>>,
+    /// `yaml/registerContentRequest` arrived (`yamlSettings.useVSCodeContentRequest`).
+    registered: AtomicBool,
+    /// The server is stopping: every wait ends and no new request is sent.
+    closed: AtomicBool,
+    timeout: Duration,
+}
+
+impl ClientContent {
+    pub(crate) fn new(sender: Sender<Message>, next_id: Arc<AtomicI32>, timeout: Duration) -> Self {
+        Self {
+            sender,
+            next_id,
+            waiting: Mutex::default(),
+            registered: AtomicBool::new(false),
+            closed: AtomicBool::new(false),
+            timeout,
+        }
+    }
+
+    fn waiting(
+        &self,
+    ) -> std::sync::MutexGuard<'_, HashMap<RequestId, Sender<Result<String, String>>>> {
+        self.waiting.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    pub(crate) fn register(&self) {
+        self.registered.store(true, Ordering::Relaxed);
+    }
+
+    /// Routes an answer to the worker waiting for it; gives the response back when nobody waits for it.
+    pub(crate) fn deliver(&self, response: Response) -> Option<Response> {
+        let Some(waiter) = self.waiting().remove(&response.id) else {
+            return Some(response);
+        };
+        let answer = match response.response_result {
+            Ok(Value::String(text)) => Ok(text),
+            // `if (!content)`: yls reports "No content"
+            Ok(Value::Null) => Ok(String::new()),
+            Ok(other) => Ok(other.to_string()),
+            Err(error) => Err(error.message),
+        };
+        // The worker may have timed out already.
+        let _ = waiter.send(answer);
+        None
+    }
+
+    /// Ends every wait; used when the server stops so that no worker outlives the session.
+    pub(crate) fn close(&self) {
+        self.closed.store(true, Ordering::Relaxed);
+        self.waiting().clear();
+    }
+}
+
+impl ContentClient for ClientContent {
+    fn registered(&self) -> bool {
+        self.registered.load(Ordering::Relaxed)
+    }
+
+    fn content(&self, url: &str) -> Result<String, String> {
+        if self.closed.load(Ordering::Relaxed) {
+            return Err("the server is stopping".to_owned());
+        }
+        let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
+        let (answer, wait) = bounded(1);
+        self.waiting().insert(id.clone(), answer);
+        // `sendRequest(VSCodeContentRequest.type, uri)`: one positional parameter.
+        let request = Request::new(id.clone(), "vscode/content".to_owned(), json!([url]));
+        if self.sender.send(request.into()).is_err() {
+            self.waiting().remove(&id);
+            return Err("the client is gone".to_owned());
+        }
+        match wait.recv_timeout(self.timeout) {
+            Ok(answer) => answer,
+            Err(error) => {
+                self.waiting().remove(&id);
+                Err(match error {
+                    crossbeam_channel::RecvTimeoutError::Timeout => {
+                        format!(
+                            "vscode/content timed out after {} s",
+                            self.timeout.as_secs()
+                        )
+                    }
+                    crossbeam_channel::RecvTimeoutError::Disconnected => {
+                        "the server is stopping".to_owned()
+                    }
+                })
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::thread;
+
+    use super::*;
+
+    fn client(timeout: Duration) -> (Arc<ClientContent>, crossbeam_channel::Receiver<Message>) {
+        let (sender, receiver) = crossbeam_channel::unbounded();
+        let content = ClientContent::new(sender, Arc::new(AtomicI32::new(7)), timeout);
+        (Arc::new(content), receiver)
+    }
+
+    #[test]
+    fn the_answer_reaches_the_waiting_worker() {
+        let (content, sent) = client(Duration::from_secs(10));
+        let worker = {
+            let content = Arc::clone(&content);
+            thread::spawn(move || content.content("https://x/s.json"))
+        };
+        let Ok(Message::Request(request)) = sent.recv() else {
+            panic!("a request was sent");
+        };
+        assert_eq!(request.method, "vscode/content");
+        assert_eq!(request.params, json!(["https://x/s.json"]));
+        assert!(
+            content
+                .deliver(Response::new_ok(request.id.clone(), "{}"))
+                .is_none()
+        );
+        assert_eq!(worker.join().expect("worker"), Ok("{}".to_owned()));
+        // an answer nobody waits for is given back
+        assert!(
+            content
+                .deliver(Response::new_ok(request.id, "{}"))
+                .is_some()
+        );
+    }
+
+    #[test]
+    fn a_client_that_never_answers_does_not_hold_the_worker() {
+        let (content, _sent) = client(Duration::from_millis(50));
+        let answer = content.content("https://x/s.json");
+        assert!(answer.is_err_and(|message| message.contains("timed out")));
+        assert!(content.waiting().is_empty());
+    }
+
+    #[test]
+    fn closing_ends_the_wait_at_once() {
+        let (content, sent) = client(Duration::from_secs(600));
+        let worker = {
+            let content = Arc::clone(&content);
+            thread::spawn(move || content.content("https://x/s.json"))
+        };
+        let _ = sent.recv();
+        content.close();
+        assert!(worker.join().expect("worker").is_err());
+        assert!(content.content("https://x/other.json").is_err());
+    }
+
+    #[test]
+    fn an_error_answer_is_its_message() {
+        let (content, sent) = client(Duration::from_secs(10));
+        let worker = {
+            let content = Arc::clone(&content);
+            thread::spawn(move || content.content("https://x/s.json"))
+        };
+        let Ok(Message::Request(request)) = sent.recv() else {
+            panic!("a request was sent");
+        };
+        let error = Response::new_err(request.id, -32603, "offline".to_owned());
+        assert!(content.deliver(error).is_none());
+        assert_eq!(worker.join().expect("worker"), Err("offline".to_owned()));
     }
 }

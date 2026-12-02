@@ -11,6 +11,8 @@ use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
 use crate::limit_warnings::LimitWarnings;
 use crate::outgoing::Outgoing;
+use crate::schemas::SchemaState;
+use oxyaml_resolver::Workspace;
 
 /// Work a local handler hands to the scheduler's pool once it returns.
 pub(crate) type BackgroundJob = Box<dyn FnOnce() + Send + 'static>;
@@ -86,6 +88,15 @@ pub(crate) struct Session {
     pub(crate) documents: Documents,
     /// The pending `yaml/resultLimitReached` notifications.
     pub(crate) limit_warnings: LimitWarnings,
+    /// `workspace/configuration` requests sent and not answered. Diagnostics wait for them: the settings decide the
+    /// schemas, and yls's 200 ms debounce (DIFFERENCES entry 11) usually lets the first pull finish before it validates.
+    pub(crate) pulls_in_flight: u32,
+    /// When the oldest unanswered settings pull was sent.
+    pub(crate) pull_started: Option<std::time::Instant>,
+    /// `workspaceFolders` and `rootUri` of `initialize`.
+    pub(crate) workspace: Workspace,
+    /// Schema associations and the cache of resolved schemas, shared with snapshots.
+    pub(crate) schemas: Arc<SchemaState>,
     /// Background jobs spawned by the running handler; the scheduler takes them after it returns.
     jobs: Jobs,
 }
@@ -106,14 +117,32 @@ impl Session {
         client: ClientSupport,
         sender: Sender<Message>,
     ) -> Self {
+        let outgoing = Outgoing::new(sender.clone());
+        let settings = Arc::new(Settings::default());
+        let workspace = Workspace::default();
         Self {
             position_encoding,
             client,
-            settings: Arc::new(Settings::default()),
-            limit_warnings: LimitWarnings::new(sender.clone()),
-            outgoing: Outgoing::new(sender),
+            schemas: Arc::new(SchemaState::new(&settings, &workspace, outgoing.content())),
+            settings,
+            workspace,
+            pulls_in_flight: 0,
+            pull_started: None,
+            limit_warnings: LimitWarnings::new(sender),
+            outgoing,
             documents: Documents::default(),
             jobs: Jobs::default(),
+        }
+    }
+
+    /// Rebuilds the schema state when `yaml.schemas` (or what the associations depend on) changed.
+    pub(crate) fn refresh_schemas(&mut self) {
+        if !self.schemas.is_current(&self.settings) {
+            self.schemas = Arc::new(SchemaState::new(
+                &self.settings,
+                &self.workspace,
+                self.outgoing.content(),
+            ));
         }
     }
 
@@ -132,6 +161,7 @@ impl Session {
         Snapshot {
             position_encoding: self.position_encoding,
             settings: Arc::clone(&self.settings),
+            schemas: Arc::clone(&self.schemas),
             documents: self.documents.clone(),
             hierarchical_document_symbols: self.client.hierarchical_document_symbols,
             limit_warnings: self.limit_warnings.clone(),
@@ -144,6 +174,7 @@ impl Session {
 pub(crate) struct Snapshot {
     pub(crate) position_encoding: PositionEncoding,
     pub(crate) settings: Arc<Settings>,
+    pub(crate) schemas: Arc<SchemaState>,
     pub(crate) documents: Documents,
     pub(crate) hierarchical_document_symbols: bool,
     pub(crate) limit_warnings: LimitWarnings,

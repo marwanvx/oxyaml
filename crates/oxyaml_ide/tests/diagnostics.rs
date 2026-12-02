@@ -30,6 +30,7 @@ fn snapshots(dir: &str) {
             },
             &ParseOptions::default(),
             &file,
+            None,
         );
         let mut body = String::new();
         for d in &found {

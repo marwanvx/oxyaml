@@ -9,6 +9,7 @@ mod anchors;
 mod filter;
 mod merge;
 mod positions;
+mod schema;
 
 use std::borrow::Cow;
 use std::collections::HashSet;
@@ -19,6 +20,7 @@ use oxyaml_syntax::{
 
 pub use crate::doc_text::{Document, Range};
 use positions::Positions;
+pub use schema::SchemaInput;
 
 /// `YAML_SOURCE` (`baseValidator.js`).
 pub const SOURCE: &str = "YAML";
@@ -46,8 +48,19 @@ pub struct Diagnostic {
     pub severity: Severity,
     /// `ErrorCode.Undefined` (0) for everything this crate produces.
     pub code: u32,
-    pub source: &'static str,
+    pub source: Cow<'static, str>,
     pub tags: Vec<Tag>,
+    /// `relatedInformation` of a schema problem (`toDiagnostic` in `yamlSchemaService.js`).
+    pub related: Option<Related>,
+    /// `data` of a schema problem: `{ schemaUri, values | properties }`.
+    pub data: Option<serde_json::Value>,
+}
+
+/// One `relatedInformation` entry: a location at the start of `uri` and a message.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Related {
+    pub uri: String,
+    pub message: String,
 }
 
 /// What the language server publishes for a document: `doValidation` and then the handler's tail.
@@ -56,8 +69,9 @@ pub fn diagnostics(
     document: Document<'_>,
     options: &ParseOptions,
     file: &ParsedFile,
+    schema: Option<&SchemaInput<'_>>,
 ) -> Vec<Diagnostic> {
-    let mut diagnostics = do_validation(document, options, file);
+    let mut diagnostics = do_validation(document, options, file, schema);
     // handler: "Convert all warnings to errors"
     for diagnostic in &mut diagnostics {
         if diagnostic.severity == Severity::Warning {
@@ -67,13 +81,15 @@ pub fn diagnostics(
     remove_duplicates(diagnostics)
 }
 
-/// `YAMLValidation.doValidation` with `validationEnabled` true and no schema. `file` is `document.text` parsed with
+/// `YAMLValidation.doValidation` with `validationEnabled` true; `schema` is what `getSchemaForResource` found for the
+/// document. `file` is `document.text` parsed with
 /// `options` (the caller caches it); a whitespace-only text is parsed here instead.
 #[must_use]
 pub fn do_validation(
     document: Document<'_>,
     options: &ParseOptions,
     file: &ParsedFile,
+    schema: Option<&SchemaInput<'_>>,
 ) -> Vec<Diagnostic> {
     // `yamlDocumentsCache.getYamlDocument(textDocument, options, true)`: text with only whitespace is wrapped in `{}`
     // "to force schema selection". Offsets then refer to the wrapped text, positions to the document (see `Positions`).
@@ -105,11 +121,20 @@ pub fn do_validation(
 
     let positions = Positions::new(document, &parsed);
     let mut collected = Vec::new();
+    let mut validator = schema.and_then(SchemaInput::validator);
     for yaml_document in &file.documents {
         // The validators run before anything of this document is pushed: a throw loses this document and the
         // ones after it, but keeps the earlier ones.
         let Ok(validators) = anchors::validate(yaml_document, &parsed, &positions) else {
             break;
+        };
+        // `getSchemaForResource` rejected: yls's `doValidation` catches it, so this document and the rest are lost.
+        let schema_diagnostics = match schema {
+            Some(input) => match input.diagnostics(yaml_document, validator.as_mut(), &positions) {
+                Some(found) => found,
+                None => break,
+            },
+            None => Vec::new(),
         };
         collected.extend(
             yaml_document
@@ -118,7 +143,7 @@ pub fn do_validation(
                 .chain(&yaml_document.warnings)
                 .map(|error| composer_diagnostic(error, &positions)),
         );
-        // M2 seam: `getSchemaDiagnostics` (schema problems) goes here.
+        collected.extend(schema_diagnostics);
         // M2 seam: the style (`yaml.style.*`) and key-order (`yaml.keyOrdering`) validators go here, before the
         // unused-anchors validator, which yls always adds last.
         collected.extend(validators);
@@ -143,8 +168,10 @@ fn composer_diagnostic(error: &YamlError, positions: &Positions<'_>) -> Diagnost
         message: error.message.clone(),
         severity: Severity::Error,
         code: 0,
-        source: SOURCE,
+        source: SOURCE.into(),
         tags: Vec::new(),
+        related: None,
+        data: None,
     }
 }
 
@@ -165,6 +192,9 @@ fn remove_duplicates(mut diagnostics: Vec<Diagnostic>) -> Vec<Diagnostic> {
                 d.severity,
                 d.code,
                 d.tags.as_slice(),
+                d.source.as_ref(),
+                // JSON.stringify of the rest: `Debug` text is equal exactly when the values are.
+                format!("{:?} {:?}", d.related, d.data),
             ))
         })
         .collect::<Vec<_>>()
@@ -189,6 +219,7 @@ mod tests {
             },
             &ParseOptions::default(),
             &file,
+            None,
         )
     }
 

@@ -209,6 +209,10 @@ impl Scheduler {
 
     /// An answer to a request the server sent; runs on the main loop like a notification.
     pub(crate) fn response(&self, session: &mut Session, response: Response) {
+        // A worker waits for the answer to a `vscode/content` request; it is not the main loop's.
+        let Some(response) = session.outgoing.content().deliver(response) else {
+            return;
+        };
         let _ = catch_handler("a response from the client", || {
             settings_intake::response(session, response);
         });

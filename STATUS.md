@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (group 1 done 2026-12-02; M1 archived 2026-12-01). Next action: task 2.2 (wire validation into diagnostics: yaml.schemas globs, picomatch port, vscode/content, yamlValidation.js merge moved from tests/yls_fixtures.rs into the library; call Validator::with_root_url)
+Current milestone: **M2 `m2-schemas`** (group 1 done 2026-12-02; M1 archived 2026-12-01). Next action: task 2.3 (yaml.disableAdditionalProperties, unloadable-schema and invalid-schema diagnostics, yaml.validate toggle for schema diagnostics)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).

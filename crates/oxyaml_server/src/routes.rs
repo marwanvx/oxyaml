@@ -53,6 +53,10 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     None
 }
 
+fn register_content_request(session: &mut Session, _params: &Value) {
+    session.outgoing.content().register();
+}
+
 pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<LocalNotification> {
     match method {
         LspNotificationMethod::Initialized => Some(settings_intake::initialized),
@@ -61,6 +65,10 @@ pub(crate) fn notification_route(method: LspNotificationMethod<'_>) -> Option<Lo
         LspNotificationMethod::TextDocumentDidClose => Some(document_sync::did_close),
         LspNotificationMethod::WorkspaceDidChangeConfiguration => {
             Some(settings_intake::did_change_configuration)
+        }
+        // `VSCodeContentRequestRegistration`: schemas behind http(s) are asked of the client from now on.
+        LspNotificationMethod::Custom("yaml/registerContentRequest") => {
+            Some(register_content_request)
         }
         #[cfg(feature = "test-requests")]
         method => crate::test_requests::notification_route(method),

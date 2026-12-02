@@ -1,20 +1,38 @@
 //! The validation cases harvested from yls's own tests (tools/corpus/yls-schema-tests, expectations recorded from the
 //! oracle) produce the oracle's schema diagnostics: range, message, severity, code and source.
 //!
-//! The harness does what yls does around the validator and nothing more: the association (the modeline or the
-//! document URI), `yamlValidation.js`'s merging of adjacent problems and duplicate removal, and the handler's
-//! warning-to-error conversion. Fixtures needing anything else are skipped for a stated reason; the pass count is
+//! The harness does the association (the modeline or the document URI) and hands the rest to `oxyaml_ide`'s diagnostics
+//! (`yamlValidation.js`'s merging of adjacent problems and duplicate removal, the handler's warning-to-error conversion). Fixtures needing anything else are skipped for a stated reason; the pass count is
 //! asserted, so a regression or a silent skip fails.
 
-mod common;
-
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
 
-use common::MemLoader;
-use oxyaml_schema::{SchemaId, ValidationOptions, Validator, resolve_schema};
+use oxyaml_ide::diagnostics::{Document, SchemaInput, diagnostics, do_validation};
+use oxyaml_schema::{LoadError, SchemaId, SchemaLoader, resolve_schema};
 use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions, Version};
 use serde_json::Value;
+
+/// Schemas by normalized id, as the fixture registered them.
+#[derive(Default)]
+struct MemLoader(HashMap<String, String>);
+
+impl MemLoader {
+    fn with(mut self, url: &str, text: &str) -> Self {
+        self.0
+            .insert(SchemaId::new(url).to_string(), text.to_owned());
+        self
+    }
+}
+
+impl SchemaLoader for MemLoader {
+    fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
+        self.0
+            .get(id.as_str())
+            .cloned()
+            .ok_or_else(|| LoadError::new("no offline copy"))
+    }
+}
 
 /// Fixtures that must pass (the rest are skipped for the reasons printed by the test).
 const EXPECTED_PASSED: usize = 693;
@@ -80,48 +98,6 @@ fn expected_diags(j: &Value) -> Vec<Diag> {
         .collect()
 }
 
-/// `yamlValidation.js` (adjacent equal messages merge, duplicates by position and message go) and the handler
-/// (warnings become errors, identical diagnostics go).
-fn post_process(all: Vec<Diag>, warnings_become_errors: bool) -> Vec<Diag> {
-    let mut kept: Vec<Diag> = Vec::new();
-    let mut signatures = std::collections::HashSet::new();
-    let mut previous: Option<Diag> = None;
-    let mut merged_into: Option<usize> = None;
-    for d in all {
-        if let Some(p) = &previous
-            && p.message == d.message
-            && p.end.0 == d.start.0
-            && p.end.1.abs_diff(d.end.1) >= 1
-        {
-            if let Some(i) = merged_into {
-                kept[i].end = d.end;
-            }
-            if let Some(p) = previous.as_mut() {
-                p.end = d.end;
-            }
-            continue;
-        }
-        previous = Some(d.clone());
-        let sig = (d.start, d.message.clone());
-        if signatures.insert(sig) {
-            kept.push(d);
-            merged_into = Some(kept.len() - 1);
-        } else {
-            merged_into = None;
-        }
-    }
-    let mut out: Vec<Diag> = Vec::new();
-    for mut d in kept {
-        if warnings_become_errors && d.severity == 2 {
-            d.severity = 1;
-        }
-        if !out.contains(&d) {
-            out.push(d);
-        }
-    }
-    out
-}
-
 #[allow(clippy::too_many_lines)] // one linear pipeline: classify, associate, resolve, validate, compare
 fn run(name: &str, j: &Value) -> Outcome {
     let schemas = j["schemas"].as_array().cloned().unwrap_or_default();
@@ -180,47 +156,52 @@ fn run(name: &str, j: &Value) -> Outcome {
     } else {
         Version::V1_2
     };
-    // yamlDocumentsCache.getYamlDocument(doc, options, true): a blank document is wrapped in `{}` to force the schema
-    let wrapped = format!("{{{text}}}");
-    let blank = oxyaml_syntax::js_trim(text).is_empty();
     let file = oxyaml_syntax::parse_with(
-        if blank { &wrapped } else { text },
+        text,
         &ParseOptions::from_settings(version, &tags),
         Some(text),
     );
-    let options = ValidationOptions {
-        is_kubernetes: false,
+    let lines = LineIndex::new(text);
+    let document = Document {
+        text,
+        line_index: &lines,
+        unit: ColumnUnit::Utf16,
+    };
+    let input = SchemaInput {
+        resolved: Ok(&resolved),
+        url: &main,
+        uri: doc_uri,
         disable_additional_properties: settings["disableAdditionalProperties"].as_bool()
             == Some(true)
             || j["disableAdditionalProperties"].as_bool() == Some(true),
     };
-    let mut validator = Validator::new(&resolved.schema, options)
-        .with_root_url(&main)
-        .with_uri(doc_uri);
-    let lines = LineIndex::new(text);
-    let mut got = Vec::new();
-    for doc in &file.documents {
-        for p in validator.validate(&doc.ast) {
-            if !p.source.starts_with("yaml-schema:") {
-                continue;
-            }
-            let at = |o| {
-                let lc = lines.line_col(text, o, ColumnUnit::Utf16);
-                (lc.line, lc.col)
-            };
-            got.push(Diag {
-                start: at(p.range.start()),
-                end: at(p.range.end()),
-                message: p.message,
-                severity: u64::from(p.severity.lsp()),
-                code: u64::from(p.code),
-                source: p.source,
-                schema_uri: p.schema_uri,
-            });
-        }
-    }
+    let options = ParseOptions::from_settings(version, &tags);
     // the settingsHandlers cases were recorded through doValidation, not the validation handler that converts
-    let got = post_process(got, !name.starts_with("settingsHandlers"));
+    let all = if name.starts_with("settingsHandlers") {
+        do_validation(document, &options, &file, Some(&input))
+    } else {
+        diagnostics(document, &options, &file, Some(&input))
+    };
+    let got: Vec<Diag> = all
+        .into_iter()
+        .filter(|d| d.source.starts_with("yaml-schema:"))
+        .map(|d| Diag {
+            start: (d.range.start.line, d.range.start.col),
+            end: (d.range.end.line, d.range.end.col),
+            severity: d.severity as u64,
+            code: u64::from(d.code),
+            schema_uri: d.data.as_ref().map_or_else(Vec::new, |data| {
+                data["schemaUri"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|s| s.as_str().map(str::to_owned))
+                    .collect()
+            }),
+            message: d.message,
+            source: d.source.into_owned(),
+        })
+        .collect();
     let want = expected_diags(j);
     if got == want {
         Outcome::Pass

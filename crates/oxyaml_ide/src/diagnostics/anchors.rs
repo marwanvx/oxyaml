@@ -104,8 +104,10 @@ fn hint(positions: &Positions<'_>, start: usize, end: usize, message: String) ->
         message,
         severity: Severity::Information,
         code: 0,
-        source: SOURCE,
+        source: SOURCE.into(),
         tags: vec![Tag::Unnecessary],
+        related: None,
+        data: None,
     }
 }
 

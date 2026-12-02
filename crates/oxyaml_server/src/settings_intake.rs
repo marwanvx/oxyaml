@@ -61,10 +61,18 @@ pub(crate) fn response(session: &mut Session, response: Response) {
     let Some(purpose) = session.outgoing.complete(&response.id) else {
         return;
     };
+    if purpose == Purpose::PullSettings {
+        session.pulls_in_flight = session.pulls_in_flight.saturating_sub(1);
+        if session.pulls_in_flight == 0 {
+            session.pull_started = None;
+        }
+    }
     match (purpose, response.response_result) {
         (Purpose::PullSettings, Ok(result)) => apply(session, &Sections::from_pull(&result)),
         (Purpose::PullSettings, Err(error)) => {
             tracing::error!(error = %error.message, "settings pull failed");
+            // the documents that waited for the settings are validated with the ones in force
+            crate::diagnostics::revalidate_all(session);
         }
         (Purpose::Register, Err(error)) => {
             tracing::error!(error = %error.message, "registration failed");
@@ -77,6 +85,10 @@ pub(crate) fn response(session: &mut Session, response: Response) {
 }
 
 fn pull(session: &mut Session) {
+    session.pulls_in_flight += 1;
+    session
+        .pull_started
+        .get_or_insert_with(std::time::Instant::now);
     let items = Sections::NAMES
         .iter()
         .map(|name| ConfigurationItem {
@@ -93,6 +105,7 @@ fn pull(session: &mut Session) {
 
 fn apply(session: &mut Session, sections: &Sections) {
     Arc::make_mut(&mut session.settings).apply(sections);
+    session.refresh_schemas();
     // yls revalidates every open document whenever the settings change.
     crate::diagnostics::revalidate_all(session);
 }

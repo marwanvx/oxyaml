@@ -505,12 +505,21 @@ name = "oxyaml_ide"
 version = "0.0.0"
 dependencies = [
  "insta",
+ "oxyaml_schema",
  "oxyaml_syntax",
+ "serde_json",
 ]
 
 [[package]]
 name = "oxyaml_resolver"
 version = "0.0.0"
+dependencies = [
+ "fancy-regex",
+ "oxyaml_schema",
+ "oxyaml_settings",
+ "serde_json",
+ "url",
+]
 
 [[package]]
 name = "oxyaml_schema"
@@ -532,6 +541,7 @@ dependencies = [
  "gen-lsp-types",
  "lsp-server",
  "oxyaml_ide",
+ "oxyaml_resolver",
  "oxyaml_settings",
  "oxyaml_syntax",
  "serde",
