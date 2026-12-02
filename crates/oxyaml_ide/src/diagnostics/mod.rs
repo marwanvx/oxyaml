@@ -10,17 +10,24 @@ mod filter;
 mod merge;
 mod positions;
 mod schema;
+mod style;
 
 use std::borrow::Cow;
 use std::collections::HashSet;
+use std::fmt;
 
 use oxyaml_syntax::{
     ErrorCode, LineCol, ParseOptions, ParsedFile, YamlError, is_js_space, parse_with,
 };
 
 pub use crate::doc_text::{Document, Range};
+pub use oxyaml_settings::FlowStyle;
 use positions::Positions;
 pub use schema::{FileSchemas, SchemaInput};
+pub use style::StyleOptions;
+
+/// The JS exception a validator throws; `doValidation`'s catch swallows it.
+pub(super) struct Thrown;
 
 /// `MATCHES_MULTIPLE` of `yamlValidation.js`, dropped for Kubernetes files.
 const MATCHES_MULTIPLE: &str = "Matches multiple schemas when only one must validate.";
@@ -43,14 +50,41 @@ pub enum Tag {
     Unnecessary = 1,
 }
 
+/// LSP `Diagnostic.code`: numeric (`ErrorCode`, e.g. `0` or schema codes) or string (`"flowMap"`, `"flowSeq"`,
+/// `"mapKeyOrder"`).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum DiagnosticCode {
+    Number(u32),
+    String(&'static str),
+}
+
+impl DiagnosticCode {
+    /// Numeric value when this code is an integer.
+    #[must_use]
+    pub const fn as_u32(self) -> Option<u32> {
+        match self {
+            Self::Number(n) => Some(n),
+            Self::String(_) => None,
+        }
+    }
+}
+
+impl fmt::Display for DiagnosticCode {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Number(n) => write!(f, "{n}"),
+            Self::String(s) => f.write_str(s),
+        }
+    }
+}
+
 /// An LSP `Diagnostic` with positions in the negotiated encoding.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Diagnostic {
     pub range: Range,
     pub message: String,
     pub severity: Severity,
-    /// `ErrorCode.Undefined` (0) for everything this crate produces.
-    pub code: u32,
+    pub code: DiagnosticCode,
     pub source: Cow<'static, str>,
     pub tags: Vec<Tag>,
     /// `relatedInformation` of a schema problem (`toDiagnostic` in `yamlSchemaService.js`).
@@ -73,8 +107,9 @@ pub fn diagnostics(
     options: &ParseOptions,
     file: &ParsedFile,
     schemas: &FileSchemas<'_>,
+    style: StyleOptions,
 ) -> Vec<Diagnostic> {
-    let mut diagnostics = do_validation(document, options, file, schemas);
+    let mut diagnostics = do_validation(document, options, file, schemas, style);
     // handler: "Convert all warnings to errors"
     for diagnostic in &mut diagnostics {
         if diagnostic.severity == Severity::Warning {
@@ -93,6 +128,7 @@ pub fn do_validation(
     options: &ParseOptions,
     file: &ParsedFile,
     schemas: &FileSchemas<'_>,
+    style: StyleOptions,
 ) -> Vec<Diagnostic> {
     // `yamlDocumentsCache.getYamlDocument(textDocument, options, true)`: text with only whitespace is wrapped in `{}`
     // "to force schema selection". Offsets then refer to the wrapped text, positions to the document (see `Positions`).
@@ -130,12 +166,8 @@ pub fn do_validation(
     for (index, yaml_document) in file.documents.iter().enumerate() {
         let input = schemas.documents.get(index).and_then(Option::as_ref);
         suppress_matches_multiple |= input.is_some_and(|input| input.is_kubernetes);
-        // The validators run before anything of this document is pushed: a throw loses this document and the
-        // ones after it, but keeps the earlier ones.
-        let Ok(validators) = anchors::validate(yaml_document, &parsed, &positions) else {
-            break;
-        };
-        // `getSchemaForResource` rejected: yls's `doValidation` catches it, so this document and the rest are lost.
+        // `getSchemaForResource` rejected or an additional validator threw: yls's `doValidation` catches it before
+        // pushing anything for this document, so this document and the ones after it are lost while earlier ones stay.
         let schema_diagnostics = match input {
             Some(input) => {
                 match input.diagnostics(
@@ -150,6 +182,17 @@ pub fn do_validation(
             }
             None => Vec::new(),
         };
+        let Ok(style_diagnostics) = style::validate_style(yaml_document, style, &positions) else {
+            break;
+        };
+        let Ok(key_order_diagnostics) =
+            style::validate_key_order(yaml_document, style, &parsed, &positions)
+        else {
+            break;
+        };
+        let Ok(anchor_diagnostics) = anchors::validate(yaml_document, &parsed, &positions) else {
+            break;
+        };
         collected.extend(
             yaml_document
                 .errors
@@ -158,9 +201,9 @@ pub fn do_validation(
                 .map(|error| composer_diagnostic(error, &positions)),
         );
         collected.extend(schema_diagnostics);
-        // M2 seam: the style (`yaml.style.*`) and key-order (`yaml.keyOrdering`) validators go here, before the
-        // unused-anchors validator, which yls always adds last.
-        collected.extend(validators);
+        collected.extend(style_diagnostics);
+        collected.extend(key_order_diagnostics);
+        collected.extend(anchor_diagnostics);
     }
 
     if suppress_matches_multiple {
@@ -184,7 +227,7 @@ fn composer_diagnostic(error: &YamlError, positions: &Positions<'_>) -> Diagnost
         },
         message: error.message.clone(),
         severity: Severity::Error,
-        code: 0,
+        code: DiagnosticCode::Number(0),
         source: SOURCE.into(),
         tags: Vec::new(),
         related: None,
@@ -237,6 +280,7 @@ mod tests {
             &ParseOptions::default(),
             &file,
             &FileSchemas::default(),
+            StyleOptions::default(),
         )
     }
 

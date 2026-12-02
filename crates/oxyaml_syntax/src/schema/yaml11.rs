@@ -12,7 +12,8 @@
 
 use crate::errors;
 use crate::js::JsString;
-use crate::nodes::{Node, NodeKind, NodeRange, Pair, PairSeq, Scalar, ScalarValue};
+use crate::nodes::{Node, NodeKind, NodeRange, Pair, PairSeq, Scalar, ScalarSrcKind, ScalarValue};
+use text_size::TextSize;
 
 /// `Buffer.from(src, 'base64')` as Node decodes it: URL-safe and standard alphabets, anything else skipped,
 /// `=` ends the data, a unit counts by its low byte (so a high surrogate acts as `=`), a partial group yields its whole bytes.
@@ -242,6 +243,8 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
     match &mut node.kind {
         NodeKind::Seq(seq) => {
             let flow = seq.flow;
+            let flow_token_state = seq.flow_token_state;
+            let flow_end = seq.flow_end;
             let mut pairs = Vec::with_capacity(seq.items.len());
             for item in std::mem::take(&mut seq.items) {
                 let Node {
@@ -266,6 +269,8 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                                     value: ScalarValue::Null,
                                     style: None,
                                     source: None,
+                                    src_token_kind: ScalarSrcKind::None,
+                                    src_token_len: TextSize::new(0),
                                 }),
                             ),
                             value: None,
@@ -303,7 +308,12 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                     },
                 });
             }
-            node.kind = NodeKind::PairSeq(PairSeq { items: pairs, flow });
+            node.kind = NodeKind::PairSeq(PairSeq {
+                items: pairs,
+                flow,
+                flow_token_state,
+                flow_end,
+            });
         }
         NodeKind::PairSeq(_) => {}
         _ => on_error(errors::EXPECTED_SEQ_FOR_TAG),

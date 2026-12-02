@@ -8,8 +8,9 @@ use super::util_map_includes::map_includes;
 use super::{Ctx, Pos, Res, Sink, key_node};
 use crate::cst::{self, Ty};
 use crate::errors::{self, ErrorCode};
-use crate::nodes::{Map, Node, NodeKind, NodeRange, Pair};
+use crate::nodes::{FlowTokenState, Map, Node, NodeKind, NodeRange, Pair};
 use crate::schema::Tag;
+use text_size::TextSize;
 
 pub(crate) fn resolve_block_map(
     ctx: &mut Ctx,
@@ -22,6 +23,8 @@ pub(crate) fn resolve_block_map(
         NodeKind::Map(Map {
             items: Vec::new(),
             flow: false,
+            flow_token_state: FlowTokenState::None,
+            flow_end: TextSize::new(0),
         }),
     );
     let mut items: Vec<Pair> = Vec::new();

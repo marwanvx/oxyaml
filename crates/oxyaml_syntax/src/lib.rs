@@ -24,7 +24,8 @@ pub use js::{
 };
 pub use line_index::{ColumnUnit, LineCol, LineIndex};
 pub use nodes::{
-    Alias, Anchor, Map, Node, NodeKind, NodeRange, Pair, Scalar, ScalarStyle, ScalarValue, Seq,
+    Alias, Anchor, FlowToken, Map, Node, NodeKind, NodeRange, Pair, Scalar, ScalarStyle,
+    ScalarValue, Seq,
 };
 pub use schema::{CustomReturnType, CustomTag, CustomTagKind};
 pub use text_size::{TextRange, TextSize};

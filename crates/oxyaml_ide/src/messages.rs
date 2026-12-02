@@ -14,6 +14,18 @@ pub fn unresolved_alias(alias: &str) -> String {
     format!("Unresolved alias \"*{alias}\"")
 }
 
+/// `l10n.t('Flow style mapping is forbidden')` (`services/validation/yaml-style.js`).
+pub const FLOW_MAPPING_FORBIDDEN: &str = "Flow style mapping is forbidden";
+
+/// `l10n.t('Flow style sequence is forbidden')` (`services/validation/yaml-style.js`).
+pub const FLOW_SEQUENCE_FORBIDDEN: &str = "Flow style sequence is forbidden";
+
+/// `` `Wrong ordering of key "${node.items[i - 1].key}" in mapping` `` (`services/validation/map-key-order.js`).
+#[must_use]
+pub fn wrong_key_order(key: &str) -> String {
+    format!("Wrong ordering of key \"{key}\" in mapping")
+}
+
 /// The JS `TypeError` of `createNormalizedFolding(document, undefined)`.
 pub const FOLDING_EMPTY_DOCUMENT: &str = "Cannot read properties of undefined (reading 'offset')";
 

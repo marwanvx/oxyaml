@@ -366,3 +366,55 @@ fn push_clients_get_no_provider() {
     let result = client.initialize(&json!({"textDocument": {"publishDiagnostics": {}}}));
     assert!(result["capabilities"].get("diagnosticProvider").is_none());
 }
+
+#[test]
+fn style_and_key_ordering_settings() {
+    // Default settings allow flow collections and ignore key order.
+    let mut client = configured(&pulling(), &json!({}), &json!({}));
+    open(&mut client, "b: {d: 1, c: [1, 2]}\na: 1\n", 1);
+    assert_eq!(published(&client)["diagnostics"], json!([]));
+
+    // Enabling flowMapping, flowSequence and keyOrdering revalidates with string diagnostic codes.
+    client.notify("workspace/didChangeConfiguration", &json!({"settings": {}}));
+    answer_pull(
+        &mut client,
+        &json!({
+            "style": {"flowMapping": "forbid", "flowSequence": "forbid"},
+            "keyOrdering": true
+        }),
+        &json!({}),
+    );
+    assert_eq!(
+        published(&client)["diagnostics"],
+        json!([
+            {
+                "range": {"start": {"line": 0, "character": 3}, "end": {"line": 0, "character": 20}},
+                "message": "Flow style mapping is forbidden",
+                "severity": 1,
+                "code": "flowMap",
+                "source": "YAML"
+            },
+            {
+                "range": {"start": {"line": 0, "character": 13}, "end": {"line": 0, "character": 19}},
+                "message": "Flow style sequence is forbidden",
+                "severity": 1,
+                "code": "flowSeq",
+                "source": "YAML"
+            },
+            {
+                "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}},
+                "message": "Wrong ordering of key \"b\" in mapping",
+                "severity": 1,
+                "code": "mapKeyOrder",
+                "source": "YAML"
+            },
+            {
+                "range": {"start": {"line": 0, "character": 4}, "end": {"line": 0, "character": 5}},
+                "message": "Wrong ordering of key \"d\" in mapping",
+                "severity": 1,
+                "code": "mapKeyOrder",
+                "source": "YAML"
+            }
+        ])
+    );
+}

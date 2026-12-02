@@ -44,7 +44,7 @@ pub(super) fn merge_and_dedup(all: Vec<Diagnostic>) -> Vec<Diagnostic> {
 mod tests {
     use oxyaml_syntax::LineCol;
 
-    use super::super::{Range, SOURCE, Severity};
+    use super::super::{DiagnosticCode, Range, SOURCE, Severity};
     use super::*;
 
     fn diag(message: &str, start: (u32, u32), end: (u32, u32)) -> Diagnostic {
@@ -61,7 +61,7 @@ mod tests {
             },
             message: message.to_owned(),
             severity: Severity::Error,
-            code: 0,
+            code: DiagnosticCode::Number(0),
             source: SOURCE.into(),
             tags: Vec::new(),
             related: None,

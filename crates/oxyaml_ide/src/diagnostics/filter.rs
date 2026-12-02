@@ -83,7 +83,7 @@ fn filter_by_line<'a>(
 mod tests {
     use oxyaml_syntax::LineCol;
 
-    use super::super::{Range, SOURCE, Severity};
+    use super::super::{DiagnosticCode, Range, SOURCE, Severity};
     use super::*;
 
     fn diag_on(line: u32, message: &str) -> Diagnostic {
@@ -92,7 +92,7 @@ mod tests {
             range: Range { start: at, end: at },
             message: message.to_owned(),
             severity: Severity::Error,
-            code: 0,
+            code: DiagnosticCode::Number(0),
             source: SOURCE.into(),
             tags: Vec::new(),
             related: None,

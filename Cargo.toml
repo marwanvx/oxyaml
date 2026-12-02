@@ -23,6 +23,7 @@ gen-lsp-types = { version = "0.11", features = ["url"] }
 etcetera = "0.11"
 fancy-regex = "0.20"
 gungraun = "0.20"
+icu_collator = "2"
 indexmap = "2"
 insta = { version = "1.49", features = ["json"] }
 lsp-server = "0.10"
