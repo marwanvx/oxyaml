@@ -5,10 +5,40 @@ mod common;
 
 use common::{Client, QUIET};
 use serde_json::{Value, json};
+use std::path::Path;
+use url::Url;
 
 const URI: &str = "file:///work/ci/a.yaml";
 const SCHEMA: &str = r#"{"type": "object", "properties": {"a": {"type": "string"}}}"#;
 const CONTENT_URL: &str = "https://example.com/schemas/ci.json";
+
+/// `vscode-uri`'s `URI.file(path).toString()` spelling for a native path.
+fn vscode_file_uri(path: &Path) -> String {
+    let uri = Url::from_file_path(path).expect("absolute local path");
+    if cfg!(windows) {
+        let rest = uri
+            .as_str()
+            .strip_prefix("file:///")
+            .expect("Windows file URI");
+        format!(
+            "file:///{}%3A{}",
+            rest[..1].to_ascii_lowercase(),
+            &rest[2..]
+        )
+    } else {
+        uri.to_string()
+    }
+}
+
+/// `vscode-uri`'s `URI.parse(uri).fsPath` spelling, including its lowercase Windows drive.
+fn vscode_fs_path(path: &Path) -> String {
+    let path = path.to_string_lossy().into_owned();
+    if cfg!(windows) {
+        format!("{}{}", path[..1].to_ascii_lowercase(), &path[1..])
+    } else {
+        path
+    }
+}
 
 fn next_request(client: &Client, method: &str) -> Value {
     loop {
@@ -57,8 +87,9 @@ fn answer_yaml(client: &mut Client, yaml: &Value) {
 fn schema_file(name: &str, content: &str) -> (std::path::PathBuf, String) {
     let dir = std::env::temp_dir().join(format!("oxyaml-schema-{name}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("temp dir");
-    std::fs::write(dir.join("s.json"), content).expect("schema file");
-    let uri = format!("file://{}", dir.join("s.json").to_string_lossy());
+    let path = dir.join("s.json");
+    std::fs::write(&path, content).expect("schema file");
+    let uri = vscode_file_uri(&path);
     (dir, uri)
 }
 
@@ -136,7 +167,7 @@ fn diagnostics_wait_for_the_first_settings_pull() {
     std::fs::create_dir_all(&dir).expect("temp dir");
     let schema = dir.join("ci schema.json");
     std::fs::write(&schema, SCHEMA).expect("schema file");
-    let schema_uri = format!("file://{}", schema.to_string_lossy().replace(' ', "%20"));
+    let schema_uri = vscode_file_uri(&schema);
 
     let mut client = Client::spawn_started(&json!({"workspace": {"configuration": true}}));
     open(&mut client, URI, "a: 1\n");
@@ -186,7 +217,7 @@ fn an_invalid_schema_is_reported_with_the_meta_schema_errors() {
         r#"{"$schema": "http://json-schema.org/draft-07/schema#", "type": "number", "exclusiveMinimum": true}"#,
     );
     let diagnostics = diagnostics_with(&json!({"schemas": {uri.clone(): "ci/*.yaml"}}), "a: 1\n");
-    let path = dir.join("s.json").to_string_lossy().into_owned();
+    let path = vscode_fs_path(&dir.join("s.json"));
     let message = format!("Schema '{path}' is not valid: \n/exclusiveMinimum : must be number");
     assert_eq!(diagnostics.as_array().map(Vec::len), Some(1));
     assert_eq!(diagnostics[0]["message"], message);
