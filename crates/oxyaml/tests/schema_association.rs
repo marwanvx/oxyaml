@@ -381,7 +381,10 @@ fn inline_dollar_schema_and_the_none_modeline() {
                 1,
                 1,
                 "YAML",
-                "Unable to load schema from '<ws>/missing.json': No content."
+                format!(
+                    "Unable to load schema from '<ws>{}missing.json': No content.",
+                    std::path::MAIN_SEPARATOR
+                )
             ]]),
         ]
     );
