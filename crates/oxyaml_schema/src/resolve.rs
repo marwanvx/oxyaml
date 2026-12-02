@@ -5,8 +5,8 @@
 //! Differences from yls, all deliberate:
 //! - the JS awaits become plain calls: every external reference is resolved where it is found (yls starts them
 //!   together and joins at the end);
-//! - meta-validation of the schema against its dialect (AJV, `_metaValidateSchemaNode`) is not done, only the draft
-//!   detection (`pickSchemaDraft`) that decides how `$ref` siblings are treated;
+//! - meta-validation of the schema against its dialect (AJV, `_metaValidateSchemaNode`) is a few hand-written checks
+//!   (`meta.rs`), not AJV; the draft detection (`pickSchemaDraft`) is complete;
 //! - a JS exception (`new URL` on a bad URL, `decodeURIComponent`, a missing `$anchor` fragment) aborts the
 //!   resolution as it rejects yls's promise: [`ResolveError::Thrown`];
 //! - bounded work: nesting of external documents ([`MAX_EXTERNAL_DEPTH`]) and total steps, because schemas are
@@ -148,6 +148,8 @@ struct Resolver<'l> {
     lookup_roots: HashMap<SchemaRef, SchemaRef>,
     draft_cache: HashMap<String, Option<u8>>,
     schema: Val,
+    /// The root schema's url: `loc` of `resolveSchemaContent`, in every meta-validation message.
+    root_url: String,
     work: u64,
     depth: usize,
 }
@@ -199,6 +201,7 @@ impl<'l> Resolver<'l> {
             lookup_roots: HashMap::new(),
             draft_cache: HashMap::new(),
             schema: Val::Null,
+            root_url: String::new(),
             work: 0,
             depth: 0,
         }
@@ -224,6 +227,7 @@ impl<'l> Resolver<'l> {
 
     fn resolve_content(mut self, un: Unresolved, url: &str) -> R<ResolvedSchema> {
         self.errors.clone_from(&un.errors);
+        url.clone_into(&mut self.root_url);
         let raw = un.schema;
         if !matches!(raw, Val::Obj(_) | Val::Bool(_)) {
             let got = match raw {
@@ -473,12 +477,22 @@ impl<'l> Resolver<'l> {
                 pre.push((child, base.clone(), source.clone()));
             }
         }
-        // _metaValidateSchemaNode, minus the AJV call: only the draft is recorded
+        // _metaValidateSchemaNode: the draft is recorded, then the meta-schema check (see `meta`)
         for node in order.into_iter().rev() {
             if node == root_id || self.a.get_truthy(node, "$schema").is_some() {
                 let dollar = self.a.get(node, "$schema").cloned();
                 if let Some(d) = self.pick_schema_draft(dollar.as_ref()) {
                     self.a.set(node, "_schemaDraft", Val::Num(d.into()));
+                    let lines = crate::meta::errors(&self.a, node, d);
+                    if !lines.is_empty() {
+                        let msg = format!(
+                            "Schema '{}' is not valid: \n{}",
+                            display_string(&self.root_url),
+                            lines.join("\n")
+                        );
+                        let related = self.root_url.clone();
+                        self.diag(msg, SCHEMA_RESOLVE_ERROR, &related);
+                    }
                 }
             }
         }

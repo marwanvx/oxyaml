@@ -43,8 +43,29 @@ fn configured(schemas: &Value) -> Client {
 }
 
 fn answer_pull(client: &mut Client, schemas: &Value) {
+    answer_yaml(client, &json!({"schemas": schemas}));
+}
+
+fn answer_yaml(client: &mut Client, yaml: &Value) {
     let request = next_request(client, "workspace/configuration");
-    client.respond(&request, &json!([{"schemas": schemas}, {}, {}, {}]));
+    client.respond(&request, &json!([yaml, {}, {}, {}]));
+}
+
+/// A schema file in a fresh temp dir, and its `file:` URI. The dir is not removed on a failed assertion.
+fn schema_file(name: &str, content: &str) -> (std::path::PathBuf, String) {
+    let dir = std::env::temp_dir().join(format!("oxyaml-schema-{name}-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("temp dir");
+    std::fs::write(dir.join("s.json"), content).expect("schema file");
+    let uri = format!("file://{}", dir.join("s.json").to_string_lossy());
+    (dir, uri)
+}
+
+/// Opens `text` with `yaml` as the settings and returns the diagnostics published for it.
+fn diagnostics_with(yaml: &Value, text: &str) -> Value {
+    let mut client = Client::spawn_started(&json!({"workspace": {"configuration": true}}));
+    answer_yaml(&mut client, yaml);
+    open(&mut client, URI, text);
+    published(&client)["diagnostics"].clone()
 }
 
 #[test]
@@ -131,4 +152,93 @@ fn diagnostics_wait_for_the_first_settings_pull() {
     );
     assert_eq!(diagnostics[0]["data"]["schemaUri"], json!([schema_uri]));
     std::fs::remove_dir_all(&dir).expect("clean up");
+}
+
+/// Expected values of this and the next tests: what the oracle published for the same settings and text.
+#[test]
+fn a_missing_schema_file_is_reported_as_unloadable() {
+    let diagnostics = diagnostics_with(
+        &json!({"schemas": {"file:///nonexistent/s.json": "ci/*.yaml"}}),
+        "a: 1\n",
+    );
+    assert_eq!(
+        diagnostics,
+        json!([{
+            "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}},
+            "message": "Unable to load schema from '/nonexistent/s.json': No content.",
+            "severity": 1,
+            "code": 65536,
+            "source": "YAML",
+            "relatedInformation": [{
+                "location": {"uri": "file:///nonexistent/s.json", "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 0}}},
+                "message": "Unable to load schema from '/nonexistent/s.json': No content."
+            }]
+        }])
+    );
+}
+
+#[test]
+fn an_invalid_schema_is_reported_with_the_meta_schema_errors() {
+    let (dir, uri) = schema_file(
+        "invalid",
+        r#"{"$schema": "http://json-schema.org/draft-07/schema#", "type": "number", "exclusiveMinimum": true}"#,
+    );
+    let diagnostics = diagnostics_with(&json!({"schemas": {uri.clone(): "ci/*.yaml"}}), "a: 1\n");
+    let path = dir.join("s.json").to_string_lossy().into_owned();
+    let message = format!("Schema '{path}' is not valid: \n/exclusiveMinimum : must be number");
+    assert_eq!(diagnostics.as_array().map(Vec::len), Some(1));
+    assert_eq!(diagnostics[0]["message"], message);
+    assert_eq!(diagnostics[0]["code"], 65536);
+    assert_eq!(diagnostics[0]["severity"], 1);
+    assert_eq!(diagnostics[0]["source"], "YAML");
+    assert_eq!(diagnostics[0]["relatedInformation"][0]["message"], message);
+    assert_eq!(
+        diagnostics[0]["relatedInformation"][0]["location"]["uri"],
+        uri
+    );
+    std::fs::remove_dir_all(dir).expect("clean up");
+}
+
+#[test]
+fn disable_additional_properties_forbids_unknown_properties() {
+    let (dir, uri) = schema_file("dap", SCHEMA);
+    let schemas = json!({uri.clone(): "ci/*.yaml"});
+    let text = "a: x\nb: 1\n";
+    assert_eq!(
+        diagnostics_with(&json!({"schemas": schemas}), text),
+        json!([])
+    );
+    assert_eq!(
+        diagnostics_with(
+            &json!({"schemas": schemas, "disableAdditionalProperties": false}),
+            text
+        ),
+        json!([])
+    );
+    assert_eq!(
+        diagnostics_with(
+            &json!({"schemas": schemas, "disableAdditionalProperties": true}),
+            text
+        ),
+        json!([{
+            "range": {"start": {"line": 1, "character": 0}, "end": {"line": 1, "character": 1}},
+            "message": "Property b is not allowed.",
+            "severity": 1,
+            "code": 513,
+            "source": format!("yaml-schema: {uri}"),
+            "data": {"schemaUri": [uri]}
+        }])
+    );
+    std::fs::remove_dir_all(dir).expect("clean up");
+}
+
+#[test]
+fn validate_false_hides_schema_diagnostics() {
+    let (dir, uri) = schema_file("validate", SCHEMA);
+    let schemas = json!({uri.clone(): "ci/*.yaml"});
+    let on = diagnostics_with(&json!({"schemas": schemas, "validate": true}), "a: 1\n");
+    assert_eq!(on[0]["message"], "Incorrect type. Expected \"string\".");
+    let off = diagnostics_with(&json!({"schemas": schemas, "validate": false}), "a: 1\n");
+    assert_eq!(off, json!([]));
+    std::fs::remove_dir_all(dir).expect("clean up");
 }

@@ -27,15 +27,17 @@ impl MemLoader {
 
 impl SchemaLoader for MemLoader {
     fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
-        self.0
-            .get(id.as_str())
-            .cloned()
-            .ok_or_else(|| LoadError::new("no offline copy"))
+        match self.0.get(id.as_str()) {
+            Some(text) => Ok(text.clone()),
+            // the real loader reads a missing file as '' ("No content")
+            None if id.as_str().starts_with("file:") => Ok(String::new()),
+            None => Err(LoadError::new("no offline copy")),
+        }
     }
 }
 
 /// Fixtures that must pass (the rest are skipped for the reasons printed by the test).
-const EXPECTED_PASSED: usize = 693;
+const EXPECTED_PASSED: usize = 695;
 
 #[derive(Clone, PartialEq, Debug)]
 struct Diag {
@@ -64,6 +66,12 @@ fn modeline_schema(text: &str) -> Option<String> {
     })
 }
 
+/// Validator problems (`yaml-schema: ...` sources) and the schema's own problems (`addSchemaProblem`: source YAML, code
+/// `ErrorCode.SchemaResolveError` and up).
+fn is_schema_diag(source: &str, code: u64) -> bool {
+    source.starts_with("yaml-schema:") || code >= 0x10000
+}
+
 fn expected_diags(j: &Value) -> Vec<Diag> {
     let pos = |v: &Value| {
         (
@@ -76,10 +84,10 @@ fn expected_diags(j: &Value) -> Vec<Diag> {
         .into_iter()
         .flatten()
         .filter(|d| {
-            d["source"]
-                .as_str()
-                .unwrap_or("")
-                .starts_with("yaml-schema:")
+            is_schema_diag(
+                d["source"].as_str().unwrap_or(""),
+                d["code"].as_u64().unwrap_or(0),
+            )
         })
         .map(|d| Diag {
             start: pos(&d["range"]["start"]),
@@ -137,13 +145,8 @@ fn run(name: &str, j: &Value) -> Outcome {
             loader = loader.with(uri, &body);
         }
     }
-    let resolved = match resolve_schema(&loader, &SchemaId::new(&main)) {
-        Ok(r) if r.errors.is_empty() => r,
-        _ => {
-            return Outcome::Skip(
-                "schema load or resolve error (diagnostic outside the validator)",
-            );
-        }
+    let Ok(resolved) = resolve_schema(&loader, &SchemaId::new(&main)) else {
+        return Outcome::Skip("resolution threw (no diagnostic in yls either)");
     };
     let tags: Vec<String> = settings["customTags"]
         .as_array()
@@ -184,7 +187,7 @@ fn run(name: &str, j: &Value) -> Outcome {
     };
     let got: Vec<Diag> = all
         .into_iter()
-        .filter(|d| d.source.starts_with("yaml-schema:"))
+        .filter(|d| is_schema_diag(&d.source, u64::from(d.code)))
         .map(|d| Diag {
             start: (d.range.start.line, d.range.start.col),
             end: (d.range.end.line, d.range.end.col),

@@ -10,6 +10,7 @@
 mod arena;
 mod fingerprint;
 mod id;
+mod meta;
 mod resolve;
 mod schema;
 mod text;
