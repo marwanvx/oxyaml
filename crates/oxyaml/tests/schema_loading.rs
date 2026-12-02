@@ -54,9 +54,25 @@ fn type_error(url: &str, title: &str, kind: &str) -> Value {
 }
 
 fn file_uri(path: &Path) -> String {
-    Url::from_file_path(path)
+    let uri = Url::from_file_path(path)
         .expect("absolute path")
-        .to_string()
+        .to_string();
+    // Match `SchemaId::new` / yls `normalizeId`: lowercase Windows drive letters (`file:///c:/...`).
+    match uri.strip_prefix("file:///") {
+        Some(rest) if rest.as_bytes().get(1) == Some(&b':') => {
+            format!("file:///{}{}", rest[..1].to_ascii_lowercase(), &rest[1..])
+        }
+        _ => uri,
+    }
+}
+
+fn fs_path(path: &Path) -> String {
+    let path = path.to_string_lossy().into_owned();
+    if cfg!(windows) {
+        format!("{}{}", path[..1].to_ascii_lowercase(), &path[1..])
+    } else {
+        path
+    }
 }
 
 struct TempDir(PathBuf);
@@ -298,7 +314,7 @@ fn watched_schema_changes_revalidate_only_when_used_and_cover_transitive_refs() 
         initial[&doc_missing][0]["message"],
         format!(
             "Unable to load schema from '{}': No content.",
-            ws.path("missing.json").display()
+            fs_path(&ws.path("missing.json"))
         )
     );
 
