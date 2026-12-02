@@ -23,7 +23,7 @@ expression: settings(&mut client)
   ],
   "maxItemsComputed": 5000,
   "schemaStore": {
-    "enable": true,
+    "enable": false,
     "url": "https://www.schemastore.org/api/json/catalog.json"
   },
   "kubernetesCRDStore": {
@@ -51,7 +51,7 @@ expression: settings(&mut client)
   "keyOrdering": false,
   "indentation": "    ",
   "http": {
-    "proxy": "http://proxy.test:3128",
+    "proxy": "http://127.0.0.1:9",
     "proxyStrictSSL": true
   }
 }

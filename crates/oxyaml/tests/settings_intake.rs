@@ -37,8 +37,8 @@ fn pulled_configuration_is_applied() {
     client.respond(
         &request,
         &json!([
-            {"validate": false, "customTags": ["!Ref"], "schemas": {"kubernetes": "*.k8s.yaml"}},
-            {"proxy": "http://proxy.test:3128"},
+            {"validate": false, "customTags": ["!Ref"], "schemas": {"kubernetes": "*.k8s.yaml"}, "schemaStore": {"enable": false}},
+            {"proxy": "http://127.0.0.1:9"},
             {"editor.tabSize": 4},
             {"detectIndentation": false}
         ]),
@@ -50,8 +50,15 @@ fn pulled_configuration_is_applied() {
 fn null_sections_keep_the_defaults() {
     let mut client = Client::spawn_started(&configuration_capabilities());
     let request = client.recv();
+    client.respond(
+        &request,
+        &json!([{"schemaStore": {"enable": false}}, null, null, null]),
+    );
+    client.notify("workspace/didChangeConfiguration", &json!({}));
+    let request = client.recv();
     client.respond(&request, &json!([null, null, null, null]));
-    let defaults = settings(&mut Client::spawn_initialized());
+    let mut defaults = settings(&mut Client::spawn_initialized());
+    defaults["schemaStore"]["enable"] = json!(false);
     assert_eq!(settings(&mut client), defaults);
 }
 
@@ -67,7 +74,10 @@ fn failed_pull_keeps_the_settings_and_the_server_serving() {
 fn did_change_configuration_pulls_again() {
     let mut client = Client::spawn_started(&configuration_capabilities());
     let first = client.recv();
-    client.respond(&first, &json!([{"validate": false}, null, null, null]));
+    client.respond(
+        &first,
+        &json!([{"validate": false, "schemaStore": {"enable": false}}, null, null, null]),
+    );
     assert_eq!(settings(&mut client)["validate"], false);
 
     client.notify("workspace/didChangeConfiguration", &json!({"settings": {}}));
@@ -107,7 +117,7 @@ fn push_only_client_gets_no_request_and_uses_pushed_settings() {
 
     client.notify(
         "workspace/didChangeConfiguration",
-        &json!({"settings": {"yaml": {"validate": false, "hover": false}, "http": {"proxy": "p"}}}),
+        &json!({"settings": {"yaml": {"validate": false, "hover": false, "schemaStore": {"enable": false}}, "http": {"proxy": "p"}}}),
     );
     let pushed = settings(&mut client);
     assert_eq!(pushed["validate"], false);
@@ -119,7 +129,10 @@ fn push_only_client_gets_no_request_and_uses_pushed_settings() {
 fn a_pulling_client_ignores_pushed_values_and_pulls() {
     let mut client = Client::spawn_started(&configuration_capabilities());
     let first = client.recv();
-    client.respond(&first, &json!([null, null, null, null]));
+    client.respond(
+        &first,
+        &json!([{"schemaStore": {"enable": false}}, null, null, null]),
+    );
     client.notify(
         "workspace/didChangeConfiguration",
         &json!({"settings": {"yaml": {"validate": false}}}),

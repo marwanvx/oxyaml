@@ -299,7 +299,27 @@ fn load_yaml(a: &mut Arena, url: &str, content: &str) -> Unresolved {
 
 /// yls `loadSchema(schemaUri)`.
 pub(crate) fn load_schema(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str) -> Unresolved {
-    let content = match loader.load(&SchemaId::new(uri)) {
+    let id = SchemaId::new(uri);
+    if let Some(schema) = loader.registered_schema(&id) {
+        return Unresolved {
+            schema: a.add_json(schema),
+            errors: Vec::new(),
+        };
+    }
+    let unresolved = load_text(a, loader, uri, &id);
+    if let Some(metadata) = loader.metadata(uri)
+        && let Val::Obj(root) = unresolved.schema
+    {
+        for (keyword, value) in metadata {
+            let value = a.add_json(value);
+            a.set(root, keyword, value);
+        }
+    }
+    unresolved
+}
+
+fn load_text(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str, id: &SchemaId) -> Unresolved {
+    let content = match loader.load(id) {
         Err(LoadError { message, code }) => {
             let reason = load_error_reason(&message);
             let loc = display_string(uri);
@@ -325,7 +345,9 @@ pub(crate) fn load_schema(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str) -
         // jsonc gave undefined or a number: yls retries as YAML
         load_json(a, uri, &content).unwrap_or_else(|| load_yaml(a, uri, &content))
     };
-    if let Some(first) = un.errors.first().cloned() {
+    if loader.metadata(uri).is_none()
+        && let Some(first) = un.errors.first().cloned()
+    {
         let mut message = first.message;
         if message.to_lowercase().contains("parse")
             && let Json::Err {

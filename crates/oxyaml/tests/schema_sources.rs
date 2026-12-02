@@ -1,0 +1,238 @@
+//! End-to-end LSP fixtures; expected diagnostics were captured from yls 2.0.0 via `tools/lsp`'s `LspClient`.
+
+mod common;
+
+use std::time::Instant;
+
+use common::http::{HttpServer, reply};
+use common::{Client, QUIET, configuration_capabilities};
+use serde_json::{Value, json};
+
+const WORKFLOW: &str = "file:///work/.github/workflows/ci.yml";
+const WORKFLOW_GLOB: &str = ".github/workflows/*.yml";
+const WORKFLOW_SCHEMA: &str = r#"{"title":"Workflow body","properties":{"n":{"type":"string"}}}"#;
+const SETTINGS_SCHEMA: &str =
+    r#"{"title":"Settings schema","properties":{"n":{"type":"integer"}}}"#;
+const KUBERNETES: &str = "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.1-standalone-strict/all.json";
+const KUBERNETES_SCHEMA: &str =
+    r#"{"title":"Kubernetes fallback","properties":{"n":{"type":"integer"}}}"#;
+const CRD: &str = "/crds/cert-manager.io/certificate_v1.json";
+const CRD_SCHEMA: &str = r#"{"title":"Certificate CRD","properties":{"n":{"type":"string"}}}"#;
+const KUBERNETES_DOC: &str = "file:///work/k8s/r.yaml";
+
+fn answer_settings(client: &mut Client, yaml: &Value) {
+    let request = client.recv();
+    assert_eq!(request["method"], "workspace/configuration");
+    client.respond(&request, &json!([yaml, {}, {}, {}]));
+}
+
+fn open(client: &mut Client, uri: &str, text: &str) {
+    client.notify(
+        "textDocument/didOpen",
+        &json!({"textDocument": {"uri": uri, "languageId": "yaml", "version": 1, "text": text}}),
+    );
+}
+
+fn change(client: &mut Client, uri: &str, text: &str, version: u32) {
+    client.notify(
+        "textDocument/didChange",
+        &json!({"textDocument": {"uri": uri, "version": version}, "contentChanges": [{"text": text}]}),
+    );
+}
+
+fn diagnostics(message: &Value, uri: &str) -> Value {
+    assert_eq!(message["method"], "textDocument/publishDiagnostics");
+    assert_eq!(message["params"]["uri"], uri);
+    message["params"]["diagnostics"].clone()
+}
+
+fn type_error(url: &str, line: u32, end: u32, title: &str, kind: &str) -> Value {
+    json!({
+        "range": {"start": {"line": line, "character": 3}, "end": {"line": line, "character": end}},
+        "message": format!("Incorrect type. Expected \"{kind}\"."),
+        "severity": 1,
+        "code": 0,
+        "source": format!("yaml-schema: {title}"),
+        "data": {"schemaUri": [url]}
+    })
+}
+
+fn catalog(http: &HttpServer) -> String {
+    json!({"schemas": [
+        {"name": "Workflow catalog", "url": http.url("/workflow.json"),
+         "fileMatch": [WORKFLOW_GLOB, "*.json5"]},
+        {"name": "JSON only", "url": http.url("/json-only.json"), "fileMatch": ["*.json"]}
+    ]})
+    .to_string()
+}
+
+#[test]
+fn schema_store_is_nonblocking_and_settings_beat_the_catalog() {
+    let http = HttpServer::bind();
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    // The catalog is fetched directly even if the client serves the schemas it lists.
+    client.notify("yaml/registerContentRequest", &json!({}));
+    let store = json!({"enable": true, "url": http.url("/catalog.json")});
+    let explicit = http.url("/settings.json");
+    answer_settings(
+        &mut client,
+        &json!({"schemaStore": store, "schemas": {explicit.clone(): [".github/workflows/priority.yml"]}}),
+    );
+    let pending = http.request("/catalog.json");
+    let priority_file = "file:///work/.github/workflows/priority.yml";
+    open(&mut client, priority_file, "n: true");
+    assert_eq!(diagnostics(&client.recv(), priority_file), json!([]));
+    client.notify(
+        "textDocument/didClose",
+        &json!({"textDocument": {"uri": priority_file}}),
+    );
+    client.recv();
+    open(&mut client, WORKFLOW, "n: 1");
+    assert_eq!(diagnostics(&client.recv(), WORKFLOW), json!([]));
+    reply(pending, &catalog(&http));
+
+    let deadline = Instant::now() + common::TIMEOUT;
+    let workflow = http.url("/workflow.json");
+    for version in 2.. {
+        // An edit observes the new association once the server has read the catalog.
+        change(&mut client, WORKFLOW, "n: 1", version);
+        let message = client.recv();
+        if message["method"] == "vscode/content" {
+            assert_eq!(message["params"], json!([workflow]));
+            client.respond(&message, &json!(WORKFLOW_SCHEMA));
+            break;
+        }
+        assert_eq!(diagnostics(&message, WORKFLOW), json!([]));
+        assert!(Instant::now() < deadline, "catalog was never applied");
+    }
+    assert_eq!(
+        diagnostics(&client.recv(), WORKFLOW),
+        json!([type_error(&workflow, 0, 4, "Workflow catalog", "string")])
+    );
+
+    // This path matches both the catalog and yaml.schemas; yls chooses the settings schema.
+    open(&mut client, priority_file, "n: true");
+    let request = client.recv();
+    assert_eq!(request["method"], "vscode/content");
+    assert_eq!(request["params"], json!([explicit]));
+    client.respond(&request, &json!(SETTINGS_SCHEMA));
+    assert_eq!(
+        diagnostics(&client.recv(), priority_file),
+        json!([type_error(&explicit, 0, 7, "Settings schema", "integer")])
+    );
+
+    let json_uri = "file:///work/config.json";
+    open(&mut client, json_uri, "n: 1");
+    assert_eq!(diagnostics(&client.recv(), json_uri), json!([]));
+    client.notify(
+        "textDocument/didClose",
+        &json!({"textDocument": {"uri": json_uri}}),
+    );
+    client.recv();
+
+    assert!(http.accept(QUIET).is_none());
+}
+
+#[test]
+fn disabled_schema_store_does_not_fetch_or_associate() {
+    let http = HttpServer::bind();
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    answer_settings(
+        &mut client,
+        &json!({"schemaStore": {"enable": false, "url": http.url("/catalog.json")}}),
+    );
+    open(&mut client, WORKFLOW, "n: 1");
+    assert_eq!(diagnostics(&client.recv(), WORKFLOW), json!([]));
+    assert!(http.accept(QUIET).is_none());
+}
+
+fn open_kubernetes_documents(client: &mut Client, crd_catalog: &str) {
+    client.notify(
+        "json/schemaAssociations",
+        &json!([[{"uri": "kubernetes", "schema": serde_json::from_str::<Value>(KUBERNETES_SCHEMA).unwrap()}]]),
+    );
+    let yaml = json!({
+        "schemaStore": {"enable": false},
+        "schemas": {"kubernetes": ["k8s/**"]},
+        "kubernetesCRDStore": {"enable": true, "url": crd_catalog},
+    });
+    answer_settings(client, &yaml);
+    answer_settings(client, &yaml);
+    open(
+        client,
+        KUBERNETES_DOC,
+        "apiVersion: cert-manager.io/v1\nkind: Certificate\nn: 1\n---\napiVersion: v1\nkind: Other\nn: bad",
+    );
+}
+
+fn assert_crd_diagnostics(client: &Client, crd_url: &str) {
+    assert_eq!(
+        diagnostics(&client.recv(), KUBERNETES_DOC),
+        json!([
+            type_error(crd_url, 2, 4, "Certificate CRD", "string"),
+            type_error(KUBERNETES, 6, 6, "Kubernetes fallback", "integer"),
+        ])
+    );
+}
+
+#[test]
+fn kubernetes_crd_is_selected_per_document() {
+    let http = HttpServer::bind();
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    open_kubernetes_documents(&mut client, &http.url("/crds"));
+    reply(http.request(CRD), CRD_SCHEMA);
+    assert_crd_diagnostics(&client, &http.url(CRD));
+}
+
+#[test]
+fn kubernetes_crd_content_can_be_served_by_the_client() {
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    client.notify("yaml/registerContentRequest", &json!({}));
+    open_kubernetes_documents(&mut client, "https://example.test/crds");
+    let crd_url = format!("https://example.test{CRD}");
+    let request = client.recv();
+    assert_eq!(request["method"], "vscode/content");
+    assert_eq!(request["params"], json!([crd_url]));
+    client.respond(&request, &json!(CRD_SCHEMA));
+    assert_crd_diagnostics(&client, &crd_url);
+}
+
+#[test]
+fn client_notifications_replace_associations_and_accept_inline_schemas() {
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    client.notify("yaml/registerContentRequest", &json!({}));
+    let yaml = json!({"schemaStore": {"enable": false}});
+    answer_settings(&mut client, &yaml);
+
+    let uri = "file:///work/a.foo.yaml";
+    let remote = "https://example.test/client.json";
+    open(&mut client, uri, "n: 1");
+    assert_eq!(diagnostics(&client.recv(), uri), json!([]));
+    client.notify("json/schemaAssociations", &json!({remote: ["*.foo.yaml"]}));
+    answer_settings(&mut client, &yaml);
+    let request = client.recv();
+    assert_eq!(request["method"], "vscode/content");
+    assert_eq!(request["params"], json!([remote]));
+    client.respond(
+        &request,
+        &json!(r#"{"title":"Client map","properties":{"n":{"type":"string"}}}"#),
+    );
+    assert_eq!(
+        diagnostics(&client.recv(), uri),
+        json!([type_error(remote, 0, 4, "Client map", "string")])
+    );
+
+    let inline = "https://example.test/inline.json";
+    client.notify(
+        "json/schemaAssociations",
+        &json!([[{"uri": inline, "fileMatch": ["*.foo.yaml"],
+                 "schema": {"title": "Client array", "properties": {"n": {"type": "integer"}}}}]]),
+    );
+    answer_settings(&mut client, &yaml);
+    assert_eq!(diagnostics(&client.recv(), uri), json!([]));
+    change(&mut client, uri, "n: nope", 2);
+    assert_eq!(
+        diagnostics(&client.recv(), uri),
+        json!([type_error(inline, 0, 7, "Client array", "integer")])
+    );
+}

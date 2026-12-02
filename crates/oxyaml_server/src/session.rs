@@ -6,6 +6,7 @@ use crossbeam_channel::Sender;
 use gen_lsp_types::ClientCapabilities;
 use lsp_server::Message;
 use oxyaml_settings::Settings;
+use serde_json::Value;
 
 use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
@@ -106,6 +107,8 @@ pub(crate) struct Session {
     pub(crate) workspace: Workspace,
     /// Schema associations and the cache of resolved schemas, shared with snapshots.
     pub(crate) schemas: Arc<SchemaState>,
+    /// The last json/schemaAssociations payload. Relative paths resolve on each settings apply.
+    pub(crate) client_associations: Arc<Value>,
     /// Background jobs spawned by the running handler; the scheduler takes them after it returns.
     jobs: Jobs,
 }
@@ -135,23 +138,13 @@ impl Session {
             schemas: Arc::new(SchemaState::new(&settings, &workspace, outgoing.content())),
             settings,
             workspace,
+            client_associations: Arc::new(Value::Null),
             pulls_in_flight: 0,
             pull_started: None,
             limit_warnings: LimitWarnings::new(sender),
             outgoing,
             documents: Documents::default(),
             jobs: Jobs::default(),
-        }
-    }
-
-    /// Rebuilds the schema state when `yaml.schemas` (or what the associations depend on) changed.
-    pub(crate) fn refresh_schemas(&mut self) {
-        if !self.schemas.is_current(&self.settings, &self.workspace) {
-            self.schemas = Arc::new(SchemaState::new(
-                &self.settings,
-                &self.workspace,
-                self.outgoing.content(),
-            ));
         }
     }
 

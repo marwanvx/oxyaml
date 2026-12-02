@@ -76,6 +76,9 @@ fn configured(capabilities: &Value, yaml: &Value, scoped: &Value) -> Client {
 
 fn answer_pull(client: &mut Client, yaml: &Value, scoped: &Value) {
     let request = next_request(client, "workspace/configuration");
+    let mut yaml = yaml.clone();
+    yaml["schemaStore"] = json!({"enable": false});
+    yaml["kubernetesCRDStore"] = json!({"enable": false});
     client.respond(&request, &json!([yaml, {}, scoped, {}]));
 }
 

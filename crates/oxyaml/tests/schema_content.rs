@@ -48,6 +48,8 @@ fn answer_pull(client: &mut Client, schemas: &Value) {
 
 fn answer_yaml(client: &mut Client, yaml: &Value) {
     let request = next_request(client, "workspace/configuration");
+    let mut yaml = yaml.clone();
+    yaml["schemaStore"] = json!({"enable": false});
     client.respond(&request, &json!([yaml, {}, {}, {}]));
 }
 
@@ -143,7 +145,7 @@ fn diagnostics_wait_for_the_first_settings_pull() {
     assert!(client.recv_within(QUIET).is_none());
     client.respond(
         &pull,
-        &json!([{"schemas": {schema_uri.clone(): "ci/*.yaml"}}, {}, {}, {}]),
+        &json!([{"schemas": {schema_uri.clone(): "ci/*.yaml"}, "schemaStore": {"enable": false}}, {}, {}, {}]),
     );
     let diagnostics = published(&client)["diagnostics"].clone();
     assert_eq!(

@@ -184,7 +184,7 @@ fn initialize(connection: &Connection) -> Option<Session> {
                         options,
                     );
                 }
-                session.refresh_schemas();
+                session.refresh_schemas(false);
                 return Some(session);
             }
             Message::Notification(notification) => {

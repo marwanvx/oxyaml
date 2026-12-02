@@ -13,8 +13,9 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
+pub mod http;
 
-const TIMEOUT: Duration = Duration::from_secs(10);
+pub const TIMEOUT: Duration = Duration::from_secs(10);
 
 /// How long to wait to prove that the server sends nothing.
 pub const QUIET: Duration = Duration::from_millis(300);
@@ -47,6 +48,12 @@ impl Client {
     pub fn spawn_with_env(args: &[&str], env: &[(&str, &str)]) -> Self {
         let mut child = Command::new(env!("CARGO_BIN_EXE_oxyaml"))
             .env_remove("OXYAML_LOG")
+            .env("ALL_PROXY", "http://127.0.0.1:9")
+            .env("NO_PROXY", "127.0.0.1")
+            .env(
+                "XDG_CACHE_HOME",
+                std::env::temp_dir().join(format!("oxyaml-test-cache-{}", std::process::id())),
+            )
             .envs(env.iter().copied())
             .args(args)
             .stdin(Stdio::piped())

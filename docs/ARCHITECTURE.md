@@ -60,6 +60,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | schemas applicable to a node (M3) | `SchemaMatch` | oxyaml_schema |
 | validation problem | `Problem` {range, code, severity, message, source schema} | oxyaml_schema |
 | association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd/client} | oxyaml_resolver |
+| registered schema sources | `ClientAssociation` (notification URI, globs and optional inline schema), `CatalogEntry` (store registration and metadata) | oxyaml_resolver |
 | settings | `Settings` mirroring `yaml.*`, `http.*`, `[yaml]`/`editor` 1:1; also read from `.oxyaml.toml` | oxyaml_settings |
 
 ## Dependencies

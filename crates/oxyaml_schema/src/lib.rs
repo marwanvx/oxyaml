@@ -56,6 +56,16 @@ pub trait SchemaLoader {
     /// # Errors
     /// The schema cannot be read; yls shows the message as the reason.
     fn load(&self, id: &SchemaId) -> Result<String, LoadError>;
+
+    /// Schema content registered in memory by the client.
+    fn registered_schema(&self, _id: &SchemaId) -> Option<&serde_json::Value> {
+        None
+    }
+
+    /// `SchemaStore` metadata that overrides the corresponding top-level keywords.
+    fn metadata(&self, _uri: &str) -> Option<&serde_json::Map<String, serde_json::Value>> {
+        None
+    }
 }
 
 /// A problem found while loading or resolving a schema, in yls's order and text (yls `toDiagnostic`).

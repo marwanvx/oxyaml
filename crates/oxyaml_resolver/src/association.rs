@@ -1,8 +1,7 @@
-//! Which schemas apply to a YAML document: `getSchemaForResource`, `getSchemaCandidatesForResource`,
-//! `highestPrioritySchemas` and `createCombinedSchema` of `yamlSchemaService.js`, with the entries
-//! `settingsHandlers.js` registers from `yaml.schemas` and `yaml.disableSchemaDetection`.
+//! Which schemas apply to a YAML document, including modelines and the precedence of registered globs.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 
 use fancy_regex::Regex;
 use oxyaml_schema::SchemaId;
@@ -16,12 +15,17 @@ use crate::paths::{
     EMPTY_SCHEMA_URL, Workspace, check_schema_uri, encode_uri_component, is_kubernetes,
     is_relative_path, relative_to_absolute_path, resolve_schema_ref,
 };
+use crate::sources::{CatalogEntry, ClientAssociation};
 
-/// Where an association came from; the later association sources add their own variants.
+/// Where an association came from.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Source {
     /// An entry of `yaml.schemas` (or of `yaml.disableSchemaDetection`).
     Settings,
+    /// A `SchemaStore` catalog entry.
+    Store,
+    /// A `json/schemaAssociations` entry.
+    Client,
     /// A `# yaml-language-server: $schema=` comment above the document.
     Modeline,
     /// A top-level `$schema` property.
@@ -34,6 +38,8 @@ pub struct Priority(pub u8);
 
 impl Priority {
     pub const NONE: Self = Self(0);
+    pub const STORE: Self = Self(1);
+    pub const CLIENT: Self = Self(2);
     pub const SETTINGS: Self = Self(3);
     pub const DETECTION_DISABLED: Self = Self(4);
 }
@@ -78,7 +84,7 @@ pub struct Registration {
 
 #[derive(Debug)]
 struct Entry {
-    globs: FilePatternAssociation,
+    globs: Arc<FilePatternAssociation>,
     id: SchemaId,
 }
 
@@ -86,16 +92,25 @@ struct Entry {
 #[derive(Debug, Default)]
 pub struct Associations {
     entries: Vec<Entry>,
-    priorities: HashMap<SchemaId, Vec<Priority>>,
+    priorities: HashMap<SchemaId, Priority>,
     /// `specificValidatorPaths`: the globs of the Kubernetes associations.
     kubernetes: Vec<Regex>,
 }
 
 impl Associations {
-    /// `updateConfiguration` for `yaml.disableSchemaDetection` and `yaml.schemas`, in the order yls registers them
-    /// (the client's key order within `yaml.schemas`).
     #[must_use]
     pub fn from_settings(settings: &Settings, workspace: &Workspace) -> Self {
+        Self::from_configuration(settings, workspace, &[], &[])
+    }
+
+    /// `updateConfiguration`: detection exclusions, client associations, settings and then the catalog.
+    #[must_use]
+    pub fn from_configuration(
+        settings: &Settings,
+        workspace: &Workspace,
+        client: &[ClientAssociation],
+        catalog: &[CatalogEntry],
+    ) -> Self {
         let disabled = (!settings.disable_schema_detection.is_empty()).then(|| Registration {
             uri: EMPTY_SCHEMA_URL.to_owned(),
             file_match: settings.disable_schema_detection.clone(),
@@ -112,7 +127,16 @@ impl Associations {
                 priority: Priority::SETTINGS,
             }
         });
-        Self::new(disabled.into_iter().chain(configured))
+        let mut associations = Self::new(
+            disabled
+                .into_iter()
+                .chain(client.iter().map(|entry| entry.registration.clone()))
+                .chain(configured),
+        );
+        for entry in catalog {
+            associations.register(&entry.registration, || Arc::clone(&entry.globs));
+        }
+        associations
     }
 
     /// `configure`: every registration sets its schema's priority; one with globs also adds an association. An entry
@@ -121,27 +145,34 @@ impl Associations {
     pub fn new(registrations: impl IntoIterator<Item = Registration>) -> Self {
         let mut associations = Self::default();
         for registration in registrations {
-            let id = SchemaId::new(&registration.uri);
-            let priorities = associations.priorities.entry(id.clone()).or_default();
-            if !priorities.contains(&registration.priority) {
-                priorities.push(registration.priority);
-            }
-            if is_kubernetes(&registration.uri) {
-                associations.kubernetes.extend(
-                    registration
-                        .file_match
-                        .iter()
-                        .filter_map(|pattern| simple_pattern(pattern)),
-                );
-            }
-            if !registration.file_match.is_empty() {
-                associations.entries.push(Entry {
-                    globs: FilePatternAssociation::new(&registration.file_match),
-                    id,
-                });
-            }
+            associations.register(&registration, || {
+                Arc::new(FilePatternAssociation::new(&registration.file_match))
+            });
         }
         associations
+    }
+
+    fn register(
+        &mut self,
+        registration: &Registration,
+        globs: impl FnOnce() -> Arc<FilePatternAssociation>,
+    ) {
+        let id = SchemaId::new(&registration.uri);
+        self.priorities
+            .entry(id.clone())
+            .and_modify(|priority| *priority = (*priority).max(registration.priority))
+            .or_insert(registration.priority);
+        if registration.priority != Priority::STORE && is_kubernetes(&registration.uri) {
+            self.kubernetes.extend(
+                registration
+                    .file_match
+                    .iter()
+                    .filter_map(|pattern| simple_pattern(pattern)),
+            );
+        }
+        if !registration.file_match.is_empty() {
+            self.entries.push(Entry { globs: globs(), id });
+        }
     }
 
     /// `isKubernetesAssociatedDocument`: the file matches the globs of a Kubernetes association.
@@ -162,6 +193,16 @@ impl Associations {
         document: &YamlDocument,
         custom: impl FnOnce() -> Option<Association>,
     ) -> Option<Association> {
+        self.for_document_with_candidates(resource, document, custom, |_| None)
+    }
+
+    pub(crate) fn for_document_with_candidates(
+        &self,
+        resource: &str,
+        document: &YamlDocument,
+        custom: impl FnOnce() -> Option<Association>,
+        substitute: impl FnMut(&SchemaId) -> Option<String>,
+    ) -> Option<Association> {
         if let Some(reference) = schema_from_modeline(&document.header_comments) {
             if reference.trim().eq_ignore_ascii_case("none") {
                 return None;
@@ -177,46 +218,61 @@ impl Associations {
                 source: Source::Inline,
             });
         }
-        custom().or_else(|| self.for_resource(resource))
+        custom().or_else(|| self.for_resource_with_candidates(resource, substitute))
     }
 
-    /// `getSchemaCandidatesForResource` and `highestPrioritySchemas`; `None` when no pattern matches.
+    /// Schema URIs for a resource from its matching file patterns.
     #[must_use]
     pub fn for_resource(&self, resource: &str) -> Option<Association> {
+        self.for_resource_with_candidates(resource, |_| None)
+    }
+
+    fn for_resource_with_candidates(
+        &self,
+        resource: &str,
+        mut substitute: impl FnMut(&SchemaId) -> Option<String>,
+    ) -> Option<Association> {
         let mut seen = HashSet::new();
-        let candidates: Vec<&SchemaId> = self
+        let candidates = self
             .entries
             .iter()
             .filter(|entry| entry.globs.matches(resource))
             .filter(|entry| seen.insert(&entry.id))
-            .map(|entry| &entry.id)
-            .collect();
-        let schemas = self.highest_priority(&candidates);
-        (!schemas.is_empty()).then_some(Association {
-            schemas,
-            source: Source::Settings,
-        })
+            .map(|entry| {
+                let priority = self
+                    .priorities
+                    .get(&entry.id)
+                    .copied()
+                    .unwrap_or(Priority::NONE);
+                let uri = substitute(&entry.id).unwrap_or_else(|| entry.id.as_str().to_owned());
+                (priority, uri)
+            });
+        Self::highest_priority(candidates)
     }
 
-    /// `highestPrioritySchemas`: a candidate counts once for each priority its schema was registered with.
-    fn highest_priority(&self, candidates: &[&SchemaId]) -> Vec<String> {
-        let mut buckets: Vec<(Priority, Vec<String>)> = Vec::new();
-        for id in candidates {
-            let priorities = self
-                .priorities
-                .get(*id)
-                .map_or(&[Priority::NONE][..], Vec::as_slice);
-            for priority in priorities {
-                match buckets.iter_mut().find(|(p, _)| p == priority) {
-                    Some((_, ids)) => ids.push(id.as_str().to_owned()),
-                    None => buckets.push((*priority, vec![id.as_str().to_owned()])),
-                }
+    /// `highestPrioritySchemas`: a substituted URI inherits the original schema's priority.
+    fn highest_priority(
+        candidates: impl Iterator<Item = (Priority, String)>,
+    ) -> Option<Association> {
+        let mut schemas = Vec::new();
+        let mut highest = Priority::NONE;
+        for (priority, uri) in candidates {
+            if priority > highest {
+                schemas.clear();
+                highest = priority;
+            }
+            if priority == highest {
+                schemas.push(uri);
             }
         }
-        buckets
-            .into_iter()
-            .max_by_key(|(priority, _)| *priority)
-            .map_or_else(Vec::new, |(_, ids)| ids)
+        (!schemas.is_empty()).then_some(Association {
+            schemas,
+            source: match highest {
+                Priority::STORE => Source::Store,
+                Priority::CLIENT => Source::Client,
+                _ => Source::Settings,
+            },
+        })
     }
 }
 

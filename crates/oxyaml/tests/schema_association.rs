@@ -62,6 +62,9 @@ impl Workspace {
         );
         client.notify("initialized", &json!({}));
         let pull = next_request(&client, "workspace/configuration");
+        let mut yaml = yaml.clone();
+        yaml["schemaStore"] = json!({"enable": false});
+        yaml["kubernetesCRDStore"] = json!({"enable": false});
         client.respond(&pull, &json!([yaml, {}, {}, {}]));
         if content.is_some() {
             client.notify("yaml/registerContentRequest", &json!({}));

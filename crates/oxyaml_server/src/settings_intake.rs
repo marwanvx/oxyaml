@@ -43,6 +43,8 @@ pub(crate) fn initialized(session: &mut Session, _params: &Value) {
     }
     if session.client.configuration {
         pull(session);
+    } else {
+        session.refresh_schemas(false);
     }
 }
 
@@ -69,6 +71,17 @@ pub(crate) fn did_change_configuration(session: &mut Session, params: &Value) {
         pull(session);
     } else if let Some(pushed) = params.get("settings") {
         apply(session, &Sections::from_keyed(pushed));
+    }
+}
+
+/// `schemaAssociationNotificationHandler`: replace the client's registrations and pull settings again.
+pub(crate) fn schema_associations(session: &mut Session, params: &Value) {
+    session.client_associations = Arc::new(params.clone());
+    if session.client.configuration {
+        pull(session);
+    } else {
+        session.refresh_schemas(true);
+        crate::diagnostics::revalidate_all(session);
     }
 }
 
@@ -121,7 +134,7 @@ fn pull(session: &mut Session) {
 
 fn apply(session: &mut Session, sections: &Sections) {
     Arc::make_mut(&mut session.settings).apply(sections);
-    session.refresh_schemas();
+    session.refresh_schemas(true);
     // yls revalidates every open document whenever the settings change.
     crate::diagnostics::revalidate_all(session);
 }
