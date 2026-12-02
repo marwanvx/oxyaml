@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas`** (groups 1–2 done 2026-12-02; M1 archived 2026-12-01). Next action: task 4.2 (re-validate open documents when a fetched schema or the catalog arrives and when a watched local schema file changes); 4.3 fuzz_schema prepared for zcode
+Current milestone: **M2 `m2-schemas`** (groups 1–3 and 4.1 done 2026-12-02; M1 archived 2026-12-01). Next action: task 4.2 (re-validate open documents when a fetched schema or the catalog arrives and when a watched local schema file changes); 4.3 fuzz_schema prepared for zcode
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -34,10 +34,11 @@ Peak RSS = kernel high-water mark (`VmHWM`).
 `cargo build && node tools/parity/run.mjs --set <all|full> --replay [--category <c>] -- target/debug/oxyaml --stdio` (2026-12-02):
 syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 793/793 = 100% (all);
 schema-diagnostics 1,093/1,093 = 100% (full, `target/release/oxyaml`: the debug build hits the replay timeout).
+schema-protocol 4/4 (all, full); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
 
 ## Token use per milestone (from `/cost`)
 | Milestone | Opus | Sonnet |
 |---|---|---|
 | M0 | $6.59 | $7.81 (largest: one agent resumed across 5 tasks) |
 | M1 | not recorded | not recorded |
-| M2 | record at milestone end | |
+| M2 | record at milestone end | | (from 3.2 on, implementation runs on Codex gpt-6-luna max; Claude only orchestrates)

@@ -61,6 +61,6 @@ In every other file, `openspec` means the OpenSpec command above.
 - Disk full shows as `ld terminated with signal 7 [Bus error]`: check `df -h /` and remove `target/debug/incremental` (regenerated).
 - Parity runs on `target/release/oxyaml`: the debug build needs over 10 s for some schemas and the replay timeout turns that into false misses (or set `PARITY_DIAGNOSTICS_TIMEOUT_MS=60000`).
 - Parity triage: classify mismatches (no oracle result, schema-only, other) before reading a percentage; re-run a lone
-  `yaml/resultLimitReached` mismatch on an idle machine (2 s debounce).
+  `yaml/resultLimitReached` mismatch on an idle machine (2 s debounce); a lone debug-build miss under load (folding 792/793 once) is re-run before triage.
 - Performance: callgrind (perf is blocked here); Ir ÷ wall time near 1 IPC means work, not memory. Measure RSS once more
   with `MALLOC_ARENA_MAX=1` to split live data from allocator retention.
