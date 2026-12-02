@@ -8,7 +8,9 @@ use oxyaml_settings::{SchemaAssociation, Settings};
 fn schema_file(dir: &std::path::Path, name: &str, body: &str) -> String {
     let path = dir.join(name);
     std::fs::write(&path, body).expect("schema file");
-    format!("file://{}", path.to_string_lossy())
+    url::Url::from_file_path(&path)
+        .expect("absolute local path")
+        .to_string()
 }
 
 #[test]
