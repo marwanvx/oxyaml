@@ -131,7 +131,7 @@ fn compute(
             .map(|found| {
                 found.as_ref().map(|(resolved, is_kubernetes)| SchemaInput {
                     resolved: (*resolved.outcome).as_ref(),
-                    url: &resolved.url,
+                    url: resolved.uri.as_str(),
                     uri: uri.as_str(),
                     disable_additional_properties: settings.disable_additional_properties,
                     is_kubernetes: *is_kubernetes,

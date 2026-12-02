@@ -1,16 +1,64 @@
 //! Schema locations as yls writes them: `utils/paths.js` and `checkSchemaURI` of `utils/schemaUrls.js`.
 
+use std::borrow::{Borrow, Cow};
 use std::fmt::Write as _;
+use std::hash::{Hash, Hasher};
 use std::sync::LazyLock;
 
 use fancy_regex::Regex;
+use oxyaml_schema::SchemaId;
 use url::Url;
 
-/// `EMPTY_SCHEMA_URL`: the schema of the files `yaml.disableSchemaDetection` matches, which accepts everything.
-pub const EMPTY_SCHEMA_URL: &str = "vscode://schemas/empty";
+use crate::association::Source;
+
+pub(crate) const EMPTY_SCHEMA_URL: &str = "vscode://schemas/empty";
+
+/// yls uses the original URI spelling for some diagnostics, metadata lookups and protocol results.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct SchemaUri {
+    id: SchemaId,
+    spelling: Option<String>,
+}
+
+impl Borrow<str> for SchemaUri {
+    fn borrow(&self) -> &str {
+        self.as_str()
+    }
+}
+
+impl Hash for SchemaUri {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.as_str().hash(state);
+    }
+}
+
+impl SchemaUri {
+    #[must_use]
+    pub fn new(uri: impl Into<String>) -> Self {
+        let uri = uri.into();
+        let id = SchemaId::new(&uri);
+        let spelling = (uri != id.as_str()).then_some(uri);
+        Self { id, spelling }
+    }
+
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        self.spelling.as_deref().unwrap_or_else(|| self.id.as_str())
+    }
+
+    #[must_use]
+    pub fn id(&self) -> &SchemaId {
+        &self.id
+    }
+
+    #[must_use]
+    pub fn is_detection_disabled(&self) -> bool {
+        self.as_str() == EMPTY_SCHEMA_URL
+    }
+}
 
 /// `DEFAULT_KUBERNETES_SCHEMA_VERSION`.
-pub const DEFAULT_KUBERNETES_SCHEMA_VERSION: &str = "v1.34.1";
+const DEFAULT_KUBERNETES_SCHEMA_VERSION: &str = "v1.34.1";
 
 /// One workspace folder (`WorkspaceFolder`).
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -22,13 +70,33 @@ pub struct Folder {
 /// `yamlSettings.workspaceFolders` and `workspaceRoot`.
 #[derive(Clone, PartialEq, Eq, Debug, Default)]
 pub struct Workspace {
-    pub root: Option<String>,
+    root: Option<WorkspaceRoot>,
     pub folders: Vec<Folder>,
 }
 
-/// `isRelativePath`: `/^(((\.\.?)|([\w-@. ]+))(\/|\\\\?))*[\w-. ]*\.[\w-]+$/i`.
+#[derive(Clone, PartialEq, Eq, Debug)]
+enum WorkspaceRoot {
+    Url(Url),
+    Path(String),
+}
+
+impl Workspace {
+    #[must_use]
+    pub fn new(root: Option<&str>, folders: Vec<Folder>) -> Self {
+        Self {
+            root: root.map(|root| match Url::parse(root) {
+                Ok(url) => WorkspaceRoot::Url(url),
+                Err(_) => WorkspaceRoot::Path(root.to_owned()),
+            }),
+            folders,
+        }
+    }
+}
+
+/// `isRelativePath` (`utils/paths.js`).
 #[must_use]
-pub fn is_relative_path(path: &str) -> bool {
+fn is_relative_path(path: &str) -> bool {
+    // shortcut: Rust's `\w` includes Unicode, use JS's ASCII class if non-ASCII paths diverge in parity.
     static RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
         Regex::new(r"(?i)^(?:(?:(?:\.\.?)|(?:[\w\-@. ]+))(?:/|\\\\?))*[\w\-. ]*\.[\w\-]+$").ok()
     });
@@ -39,16 +107,17 @@ pub fn is_relative_path(path: &str) -> bool {
 /// `relativeToAbsolutePath`: a path that starts with a workspace folder's name resolves inside that folder, any
 /// other against the workspace root; without a root the path stays relative.
 #[must_use]
-pub fn relative_to_absolute_path(workspace: &Workspace, uri: &str) -> String {
+fn relative_to_absolute_path(workspace: &Workspace, uri: &str) -> String {
     for folder in &workspace.folders {
         if let Some(rest) = uri.strip_prefix(&folder.name)
             && rest.starts_with('/')
         {
-            return file_uri(&join(&fs_path(&folder.uri), rest));
+            return file_uri(&join(&uri_path(&folder.uri), rest));
         }
     }
     match &workspace.root {
-        Some(root) => file_uri(&join(&fs_path(root), uri)),
+        Some(WorkspaceRoot::Url(url)) => file_uri(&join(&fs_path(url), uri)),
+        Some(WorkspaceRoot::Path(path)) => file_uri(&join(path, uri)),
         None => normalize(uri),
     }
 }
@@ -67,9 +136,9 @@ pub fn is_kubernetes(uri: &str) -> bool {
 
 /// `resolveSchemaRef` of `yamlSchemaService.js`: a modeline or `$schema` reference that is neither a `file:` nor an
 /// http(s) URL is a path, relative to the directory of the YAML file, and becomes an unencoded `file:` URI.
-/// shortcut: POSIX paths only, and a non-`file:` resource uses its URL path as the directory.
+/// shortcut: POSIX paths only and non-file resources use the URL path, port platform and virtual workspace handling when those clients require it.
 #[must_use]
-pub fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
+pub(crate) fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
     if schema_ref.starts_with("file:") || schema_ref.starts_with("http") {
         return schema_ref.to_owned();
     }
@@ -87,13 +156,13 @@ pub fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
     let absolute = if path.starts_with('/') {
         path.to_owned()
     } else {
-        let file = fs_path(resource);
+        let file = uri_path(resource);
         let dir = file.rfind('/').map_or("", |at| &file[..at]);
-        let joined = join(dir, path);
+        let mut joined = join(dir, path);
+        if joined.len() > 1 && joined.ends_with('/') {
+            joined.pop();
+        }
         joined
-            .strip_suffix('/')
-            .filter(|rest| !rest.is_empty())
-            .map_or(joined.clone(), str::to_owned)
     };
     // `toString(true)`: only `#` and `?` are escaped
     let mut uri = format!(
@@ -109,11 +178,7 @@ pub fn resolve_schema_ref(resource: &str, schema_ref: &str) -> String {
 
 /// `checkSchemaURI`: the schema URL an entry of `yaml.schemas` stands for.
 #[must_use]
-pub fn check_schema_uri(
-    workspace: &Workspace,
-    uri: &str,
-    kubernetes_version: Option<&str>,
-) -> String {
+fn check_schema_uri(workspace: &Workspace, uri: &str, kubernetes_version: Option<&str>) -> String {
     if uri.trim().eq_ignore_ascii_case("kubernetes") {
         return format!(
             "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/{}-standalone-strict/all.json",
@@ -130,16 +195,33 @@ pub fn check_schema_uri(
     uri.to_owned()
 }
 
+/// `updateConfiguration` resolves settings paths before `configureSchemas` checks them again.
+pub(crate) fn configured_schema_uri(
+    workspace: &Workspace,
+    uri: &str,
+    kubernetes_version: Option<&str>,
+    source: Source,
+) -> SchemaUri {
+    let resolved;
+    let uri = if source == Source::Settings && is_relative_path(uri) {
+        resolved = relative_to_absolute_path(workspace, uri);
+        &resolved
+    } else {
+        uri
+    };
+    SchemaUri::new(check_schema_uri(workspace, uri, kubernetes_version))
+}
+
 /// `URI.file(path).toString()` for a POSIX path: everything but unreserved characters and `/` is percent-encoded.
-/// shortcut: Windows drive paths are not converted.
+/// shortcut: Windows drive paths are not converted, port Windows path handling when testing native Windows workspaces.
 #[must_use]
-pub fn file_uri(path: &str) -> String {
+fn file_uri(path: &str) -> String {
     format!("file://{}", encode(path, |b| b == b'/'))
 }
 
 /// `encodeURIComponent(text)`.
 #[must_use]
-pub fn encode_uri_component(text: &str) -> String {
+pub(crate) fn encode_uri_component(text: &str) -> String {
     encode(text, |b| b"!'()*".contains(&b))
 }
 
@@ -156,14 +238,18 @@ fn encode(text: &str, extra: impl Fn(u8) -> bool) -> String {
 }
 
 /// `URI.parse(uri).fsPath` of a `file:` URL.
-fn fs_path(uri: &str) -> String {
-    let Ok(url) = Url::parse(uri) else {
-        return uri.to_owned();
-    };
+fn fs_path(url: &Url) -> String {
     url.to_file_path().map_or_else(
         |()| url.path().to_owned(),
         |path| path.to_string_lossy().into_owned(),
     )
+}
+
+fn uri_path(uri: &str) -> Cow<'_, str> {
+    match Url::parse(uri) {
+        Ok(url) => Cow::Owned(fs_path(&url)),
+        Err(_) => Cow::Borrowed(uri),
+    }
 }
 
 /// `path.join(base, rest)`.
@@ -205,13 +291,13 @@ mod tests {
     use super::*;
 
     fn workspace() -> Workspace {
-        Workspace {
-            root: Some("file:///work/root".to_owned()),
-            folders: vec![Folder {
+        Workspace::new(
+            Some("file:///work/root"),
+            vec![Folder {
                 name: "api".to_owned(),
                 uri: "file:///work/api".to_owned(),
             }],
-        }
+        )
     }
 
     #[test]

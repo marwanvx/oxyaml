@@ -42,7 +42,7 @@ fn files_resolve_once_and_several_matches_combine() {
         .expect("matches");
     assert_eq!(only.source, Source::Settings);
     let missing_schema = service.resolve(&only, "file:///w/gone/a.yaml");
-    assert_eq!(missing_schema.url, missing);
+    assert_eq!(missing_schema.uri.as_str(), missing);
     let errors = &missing_schema
         .outcome
         .as_ref()
@@ -63,7 +63,8 @@ fn files_resolve_once_and_several_matches_combine() {
     let combined = service.resolve(&both, "file:///w/ci/a.yaml");
     assert!(
         combined
-            .url
+            .uri
+            .as_str()
             .starts_with("schemaservice://combinedSchema/file%3A%2F%2F%2Fw%2Fci%2Fa.yaml")
     );
     let resolved = combined.outcome.as_ref().as_ref().expect("resolved");

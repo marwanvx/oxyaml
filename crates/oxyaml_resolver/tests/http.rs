@@ -7,7 +7,8 @@ use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, channel};
 use std::thread;
 
-use oxyaml_resolver::{Http, HttpConfig};
+use oxyaml_resolver::Http;
+use oxyaml_settings::HttpSettings;
 
 /// Answers each connection with the next canned response; sends every request head to the channel.
 fn serve(responses: Vec<&'static str>) -> (String, Receiver<String>) {
@@ -53,9 +54,9 @@ fn cache_dir(name: &str) -> PathBuf {
 
 fn client(cache: Option<PathBuf>) -> Http {
     Http::new(
-        &HttpConfig {
+        &HttpSettings {
             proxy: String::new(),
-            strict_ssl: true,
+            proxy_strict_ssl: true,
         },
         cache,
     )
@@ -161,9 +162,9 @@ fn a_set_proxy_gets_the_request() {
         let _ = stream.write_all(ok("via proxy").as_bytes());
     });
     let http = Http::new(
-        &HttpConfig {
+        &HttpSettings {
             proxy: format!("http://{proxy}"),
-            strict_ssl: true,
+            proxy_strict_ssl: true,
         },
         None,
     );
@@ -189,9 +190,9 @@ fn a_refused_proxy_is_what_the_error_names() {
         .expect("address")
         .port();
     let http = Http::new(
-        &HttpConfig {
+        &HttpSettings {
             proxy: format!("http://127.0.0.1:{port}"),
-            strict_ssl: true,
+            proxy_strict_ssl: true,
         },
         None,
     );

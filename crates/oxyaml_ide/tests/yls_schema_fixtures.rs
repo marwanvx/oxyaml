@@ -13,7 +13,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use oxyaml_ide::diagnostics::{Document, FileSchemas, SchemaInput, diagnostics, do_validation};
 use oxyaml_resolver::{
-    Associations, CustomSchemaProvider, Priority, Registration, Resolved, SchemaService,
+    Associations, CustomSchemaProvider, Priority, Registration, Resolved, SchemaService, SchemaUri,
     is_kubernetes, schema_from_modeline,
 };
 use oxyaml_schema::{LoadError, SchemaId, SchemaLoader};
@@ -105,7 +105,7 @@ fn registrations(settings: &Value) -> Vec<Registration> {
                     .collect(),
             };
             Some(Registration {
-                uri: entry["uri"].as_str()?.to_owned(),
+                uri: SchemaUri::new(entry["uri"].as_str()?),
                 file_match,
                 priority: Priority(
                     entry["priority"]
@@ -229,7 +229,7 @@ fn run(name: &str, j: &Value) -> Outcome {
     // the yls tests set `specificValidatorPaths` themselves, so the fixture's value is the truth, not the derivation
     // from the schema list (tests/association.rs of oxyaml_resolver covers that)
     let kubernetes = Associations::new([Registration {
-        uri: "kubernetes".to_owned(),
+        uri: SchemaUri::new("kubernetes"),
         file_match: j["specificValidatorPaths"]
             .as_array()
             .into_iter()
@@ -264,7 +264,7 @@ fn run(name: &str, j: &Value) -> Outcome {
             .map(|found| {
                 found.as_ref().map(|(resolved, is_kubernetes)| SchemaInput {
                     resolved: (*resolved.outcome).as_ref(),
-                    url: &resolved.url,
+                    url: resolved.uri.as_str(),
                     uri: doc_uri,
                     disable_additional_properties,
                     is_kubernetes: *is_kubernetes,

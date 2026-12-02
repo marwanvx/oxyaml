@@ -2,11 +2,12 @@
 
 use gen_lsp_types::Uri;
 use lsp_server::ErrorCode;
-use oxyaml_settings::{Settings, YamlVersion};
-use oxyaml_syntax::{ParseOptions, Version};
+use oxyaml_settings::Settings;
+use oxyaml_syntax::ParseOptions;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
+use crate::ide_bridge::version;
 use crate::outgoing::notify;
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
@@ -58,34 +59,47 @@ pub(crate) fn support_schema_selection(session: &mut Session, _params: &Value) {
 /// `setConfiguration`: notify after the schema settings are installed.
 pub(crate) fn settings_applied(session: &mut Session) {
     if session.schema_selection_supported {
-        schema_store_initialized(session);
+        notify(
+            &session.outgoing.sender(),
+            "yaml/schema/store/initialized",
+            json!({}),
+        );
     }
 }
 
-/// `schemaStoreInitialized`: the empty payload is observable to the client.
-fn schema_store_initialized(session: &Session) {
-    notify(
-        &session.outgoing.sender(),
-        "yaml/schema/store/initialized",
-        json!({}),
-    );
-}
-
-/// `getSchema` and `getAllSchemas` accept one positional URI.
-fn schema_selection_uri(params: &Value) -> Result<Uri, lsp_server::ResponseError> {
-    let value = match params.as_array().map(Vec::as_slice) {
+pub(crate) fn positional_param(params: &Value) -> &Value {
+    match params.as_array().map(Vec::as_slice) {
         Some([value]) => value,
         _ => params,
-    };
-    Uri::deserialize(value).map_err(|cause| error(ErrorCode::InvalidParams, &cause.to_string()))
+    }
+}
+
+fn schema_selection_uri(params: &Value) -> Result<Uri, lsp_server::ResponseError> {
+    Uri::deserialize(positional_param(params))
+        .map_err(|cause| error(ErrorCode::InvalidParams, &cause.to_string()))
 }
 
 fn parse_options(settings: &Settings) -> ParseOptions {
-    let version = match settings.yaml_version {
-        YamlVersion::V1_1 => Version::V1_1,
-        YamlVersion::V1_2 => Version::V1_2,
-    };
-    ParseOptions::from_settings(version, &settings.custom_tags)
+    ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags)
+}
+
+/// `MODIFICATION_ACTIONS` (`yamlSchemaService.js`).
+#[derive(Clone, Copy)]
+pub(crate) enum SchemaAction {
+    Delete,
+    Add,
+    DeleteAll,
+}
+
+impl SchemaAction {
+    pub(crate) fn parse(value: &Value) -> Option<Self> {
+        match (value.as_i64(), value.as_str()) {
+            (Some(0), _) | (_, Some("delete")) => Some(Self::Delete),
+            (Some(1), _) | (_, Some("add")) => Some(Self::Add),
+            (Some(2), _) | (_, Some("deleteAll")) => Some(Self::DeleteAll),
+            _ => None,
+        }
+    }
 }
 
 /// `registerSchemaModificationNotificationHandler`: apply a schema edit and invalidate its resolved cache.

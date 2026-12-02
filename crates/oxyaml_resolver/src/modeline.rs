@@ -1,13 +1,9 @@
-//! The schema a YAML document names itself: `getSchemaFromModeline` (`utils/modelineUtil.js`) and `getDollarSchema`
-//! (`utils/dollarUtils.js`).
-
 use oxyaml_syntax::{AstKind, JsValue, YamlDocument, is_js_space};
 
-/// `getSchemaFromModeline`: the schema of the first `# yaml-language-server:` or `# $schema:` comment above the document.
+/// `getSchemaFromModeline` (`utils/modelineUtil.js`) stops at the first modeline even when it has no schema.
 #[must_use]
 pub fn schema_from_modeline(header_comments: &[String]) -> Option<&str> {
     let line = header_comments.iter().find(|line| is_modeline(line))?;
-    // /\$schema(?:=|:[^\S\r\n]*)(\S+)/: the first occurrence that is followed by a value
     let mut from = 0;
     while let Some(at) = line[from..].find("$schema") {
         let after = &line[from + at + "$schema".len()..];
@@ -29,7 +25,6 @@ pub fn schema_from_modeline(header_comments: &[String]) -> Option<&str> {
     None
 }
 
-/// `isModeline`: /^#\s+(?:yaml-language-server\s*:|\$schema:)/.
 fn is_modeline(line: &str) -> bool {
     let Some(rest) = line.strip_prefix('#') else {
         return false;
@@ -44,9 +39,8 @@ fn is_modeline(line: &str) -> bool {
             .is_some_and(|after| after.trim_start_matches(is_js_space).starts_with(':'))
 }
 
-/// `getDollarSchema`: the string value of the first `$schema` property of a mapping root.
-#[must_use]
-pub fn dollar_schema(document: &YamlDocument) -> Option<String> {
+/// `getDollarSchema` (`utils/dollarUtils.js`).
+pub(crate) fn dollar_schema(document: &YamlDocument) -> Option<String> {
     let ast = &document.ast;
     let root = ast.node(ast.root()?);
     let AstKind::Object { properties } = &root.kind else {

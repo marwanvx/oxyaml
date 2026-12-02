@@ -1,44 +1,39 @@
-//! http(s) content of a URL: `request-light`'s `xhr` and `schemaRequestHandler.js`'s retries, with a disk cache yls does not have.
-//!
-//! Every fetch asks the network and, on success, rewrites the cached copy; a failed fetch gives the cached copy when
-//! there is one and the error message yls would show otherwise. Blocking: callers are the diagnostics workers.
+//! HTTP fetches use a disk cache to support offline validation.
 
 use std::path::PathBuf;
 use std::thread::sleep;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use oxyaml_settings::HttpSettings;
 use ureq::config::Config;
 use ureq::tls::{RootCerts, TlsConfig};
 use ureq::{Agent, Proxy};
+use url::Url;
 
-/// Whole request, redirects included. yls sets none (a stuck server blocks it); a worker must not wait forever.
+// shortcut: 20 s total request timeout, make it configurable if legitimate downloads exhaust it.
 const TIMEOUT: Duration = Duration::from_secs(20);
-/// Largest body read (ureq's own default is 10 MB; some catalogs and bundled schemas are bigger).
+// shortcut: read at most 64 MiB per response, stream content if a supported catalog exceeds this cap.
 const MAX_BODY: u64 = 64 * 1024 * 1024;
+// shortcut: at most five redirects, revisit if a supported host needs a longer chain.
+const MAX_REDIRECTS: u32 = 5;
 /// `MAX_RETRIES`, `BASE_RETRY_DELAY_MS`, `MAX_RETRY_DELAY_MS` of `schemaRequestHandler.js`.
 const MAX_RETRIES: u32 = 2;
 const BASE_DELAY_MS: u64 = 200;
 const MAX_DELAY_MS: u64 = 1000;
-
-/// `http.proxy` and `http.proxyStrictSSL`.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct HttpConfig {
-    pub proxy: String,
-    pub strict_ssl: bool,
-}
 
 /// An HTTP client with its disk cache.
 pub struct Http {
     agent: Agent,
     /// "host:port" of the proxy: what a failed connection names.
     proxy_addr: Option<String>,
+    // shortcut: cached bodies have no eviction, add a disk budget when cache growth is a problem.
     cache: Option<PathBuf>,
 }
 
 impl Http {
     /// `cache` is the directory for cached bodies; [`Http::cache_dir`] is the user's.
     #[must_use]
-    pub fn new(config: &HttpConfig, cache: Option<PathBuf>) -> Self {
+    pub fn new(config: &HttpSettings, cache: Option<PathBuf>) -> Self {
         // yls's agent: the setting when it is an http(s) URL, else none at all; no setting means the environment's
         // *_PROXY variables, which ureq reads by itself.
         let proxy = match config.proxy.as_str() {
@@ -49,13 +44,13 @@ impl Http {
         let proxy_addr = proxy.as_ref().map(|p| format!("{}:{}", p.host(), p.port()));
         let tls = TlsConfig::builder()
             .root_certs(RootCerts::PlatformVerifier)
-            .disable_verification(!config.strict_ssl)
+            .disable_verification(!config.proxy_strict_ssl)
             .build();
         let agent: Agent = Config::builder()
             .proxy(proxy)
             .tls_config(tls)
             .http_status_as_error(false)
-            .max_redirects(5)
+            .max_redirects(MAX_REDIRECTS)
             .timeout_global(Some(TIMEOUT))
             .user_agent(concat!("oxyaml/", env!("CARGO_PKG_VERSION")))
             .build()
@@ -86,17 +81,17 @@ impl Http {
     /// # Errors
     /// The message yls shows for a failed `xhr` when nothing is cached.
     pub fn fetch(&self, url: &str) -> Result<String, String> {
+        let path = self.cache_path(url);
         match self.get(url) {
             Ok(body) => {
-                if let Some(path) = self.cache_path(url) {
+                if let Some(path) = path {
                     // a cache that cannot be written only costs offline use
                     let _ = path.parent().map(std::fs::create_dir_all);
                     let _ = std::fs::write(path, &body);
                 }
                 Ok(body)
             }
-            Err(message) => self
-                .cache_path(url)
+            Err(message) => path
                 .and_then(|path| std::fs::read_to_string(path).ok())
                 .ok_or(message),
         }
@@ -110,7 +105,7 @@ impl Http {
         Some(self.cache.as_ref()?.join(format!("{hash:016x}")))
     }
 
-    /// `requestSchemaWithRetry` and the error text of `schemaRequestHandler`, without the cache.
+    /// `requestSchemaWithRetry` (`schemaRequestHandler.js`).
     fn get(&self, url: &str) -> Result<String, String> {
         let mut attempt = 0;
         loop {
@@ -135,22 +130,22 @@ impl Http {
         }
     }
 
-    /// One request: status, `Retry-After` in ms, body. Connection errors are request-light's text.
+    /// `xhr` (`request-light`).
     fn once(&self, url: &str) -> Result<(u16, Option<u64>, String), String> {
-        // request-light's "Unable to connect" text is not what yls shows: the Node error's message is.
+        // yls reports the underlying Node error's message when a connection fails.
         let mut response = self
             .agent
             .get(url)
             .call()
             .map_err(|e| self.node_message(&e, url))?;
         let status = response.status().as_u16();
+        // shortcut: only numeric Retry-After, support HTTP dates if a schema host requires them.
         let retry_after = response
             .headers()
             .get("retry-after")
             .and_then(|v| v.to_str().ok())
             .and_then(|v| v.trim().parse::<f64>().ok())
             .and_then(|s| Duration::try_from_secs_f64(s).ok())
-            // shortcut: the HTTP-date form of Retry-After falls back to the backoff
             .and_then(|d| u64::try_from(d.as_millis()).ok());
         let text = response
             .body_mut()
@@ -161,23 +156,14 @@ impl Http {
             .map_err(|e| self.node_message(&e, url))?;
         Ok((status, retry_after, text))
     }
-}
 
-fn backoff(attempt: u32) -> u64 {
-    let jitter = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |d| u64::from(d.subsec_nanos()) % BASE_DELAY_MS);
-    BASE_DELAY_MS * (1 << attempt) + jitter
-}
-
-impl Http {
-    /// The `Error.message` Node gives for the failure, for the cases it has a fixed text for; the address is the one
-    /// connected to (the proxy's when there is one).
+    /// shortcut: only connection-refused and DNS errors match Node's wording, translate other failures as parity cases appear.
     fn node_message(&self, error: &ureq::Error, url: &str) -> String {
         let address = self.proxy_addr.clone().unwrap_or_else(|| {
-            url::Url::parse(url)
+            Url::parse(url)
                 .ok()
-                .and_then(|u| Some(format!("{}:{}", u.host_str()?, u.port_or_known_default()?)))
+                .as_ref()
+                .and_then(host_and_port)
                 .unwrap_or_default()
         });
         match error {
@@ -192,6 +178,21 @@ impl Http {
             other => other.to_string(),
         }
     }
+}
+
+fn host_and_port(url: &Url) -> Option<String> {
+    Some(format!(
+        "{}:{}",
+        url.host_str()?,
+        url.port_or_known_default()?
+    ))
+}
+
+fn backoff(attempt: u32) -> u64 {
+    let jitter = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| u64::from(d.subsec_nanos()) % BASE_DELAY_MS);
+    BASE_DELAY_MS * (1 << attempt) + jitter
 }
 
 fn enotfound(address: &str) -> String {

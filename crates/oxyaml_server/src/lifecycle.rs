@@ -201,10 +201,10 @@ fn initialize(connection: &Connection) -> Option<Session> {
 
 /// `yamlSettings.workspaceRoot` (`rootUri`) and `workspaceFolders` of the `initialize` params.
 fn workspace_of(params: &serde_json::Value) -> Workspace {
-    Workspace {
-        root: params["rootUri"].as_str().map(str::to_owned),
-        folders: folders_of(&params["workspaceFolders"]),
-    }
+    Workspace::new(
+        params["rootUri"].as_str(),
+        folders_of(&params["workspaceFolders"]),
+    )
 }
 
 /// A JSON array of `WorkspaceFolder`s.

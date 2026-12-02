@@ -46,6 +46,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | byte offset / range | `TextSize`, `TextRange` (`text-size`) | oxyaml_syntax |
 | line/column and UTF-8/UTF-16 position conversion | `LineIndex`, `LineCol`, `ColumnUnit` (own code: yls breaks lines at `\n`, `\r\n` and lone `\r`) | oxyaml_syntax (used at the server edge and by CLI output) |
 | document identity | `Url` (`url::Url`, which is `gen_lsp_types::Uri` through its `url` feature) | everywhere |
+| workspace paths for resolving schema URIs | `Workspace`, `Folder` | oxyaml_resolver::paths |
 | one YAML document in a file | `YamlDocument` | oxyaml_syntax |
 | tree node | `Node` = Mapping / Sequence / Scalar / Alias, with range, tag, anchor | oxyaml_syntax |
 | document as the features read it (text, `LineIndex`, `ColumnUnit`) | `Document` | oxyaml_ide::doc_text |
@@ -55,13 +56,20 @@ This graph is the target. A crate declares a dependency on another only once its
 | path inside a document | `KeyPath` (also renders as JSON Pointer) | oxyaml_syntax |
 | scalar value as JSON | `ScalarValue` (null/bool/int/float/string per YAML 1.1 or 1.2 core schema) | oxyaml_syntax |
 | schema identity | `SchemaId` (normalized URL) | oxyaml_schema |
+| schema URI as reported by yls | `SchemaUri` (a `SchemaId` with its original spelling when different) | oxyaml_resolver::paths |
 | compiled schema | `Schema` (+ `SchemaRef`) | oxyaml_schema |
 | loading a schema by id | trait `SchemaLoader` (`load` uses cacheable content; `load_uncached` follows direct yls `loadSchema` calls) | defined in oxyaml_schema, implemented in oxyaml_resolver |
 | schemas applicable to a node (M3) | `SchemaMatch` | oxyaml_schema |
 | validation problem | `Problem` {range, code, severity, message, source schema} | oxyaml_schema |
-| association result | `Association` {schema ids, source: setting/modeline/inline/store/k8s/crd/client/custom-provider} | oxyaml_resolver |
-| registered schema sources | `ClientAssociation` (notification URI, globs and optional inline schema), `CatalogEntry` (store registration and metadata) | oxyaml_resolver |
+| association result and origin | `Association`, `Source` | oxyaml_resolver::association |
+| file pattern registration | `Registration` (schema URI, globs and `Priority`) | oxyaml_resolver::association |
+| client schema registration | `ClientAssociation` (registration and optional inline schema) | oxyaml_resolver::sources |
+| SchemaStore catalog entry | `CatalogEntry` (registration, compiled globs and metadata) | oxyaml_resolver::sources |
+| Kubernetes schema lookup | `CrdCatalog` (substitutes a built-in or CRD schema by group, version and kind) | oxyaml_resolver::kubernetes |
+| network schema and catalog content | `Http` (proxy, OS trust store and disk cache, configured by `HttpSettings`) | oxyaml_resolver::http |
 | client schema provider | `CustomSchemaProvider` (`custom/schema/request`) and `ContentClient` (`custom/schema/content`, `vscode/content`) | oxyaml_resolver |
+| schema picker metadata | `SchemaDescription` (title, description, versions, catalog origin) | oxyaml_resolver::service |
+| schema modification action | `SchemaAction` (add, delete, delete all) | oxyaml_server::schema_protocol |
 | modified schema content | `Loader`'s in-memory override for `json/schema/modify`, cleared when settings rebuild the schema service | oxyaml_resolver |
 | settings | `Settings` mirroring `yaml.*`, `http.*`, `[yaml]`/`editor` 1:1; also read from `.oxyaml.toml` | oxyaml_settings |
 

@@ -1,10 +1,7 @@
 //! yls's `FilePatternAssociation` (`yamlSchemaService.js`): `fileMatch` globs matched with picomatch (`noglobstar: false`,
 //! `dot: false`) against the document URI, after a `**/` prefix.
 //!
-//! picomatch is ported as a translation to a regular expression. Supported: `*`, `?`, `**` segments, `[...]`
-//! classes and `{a,b}` alternatives. shortcut: extglobs (`+(a|b)`), brace ranges (`{1..3}`) and the optional
-//! trailing slash of a pattern ending in `*` are not translated (a URI of a document never ends in a slash); add them
-//! when a corpus pattern needs one. The regular expressions are checked against picomatch in `tests/glob.rs`.
+//! shortcut: no extglobs, brace ranges or optional trailing slash after `*`, add them when a corpus pattern needs one.
 
 use fancy_regex::Regex;
 
@@ -57,13 +54,31 @@ impl FilePatternAssociation {
         let Some((positive, negative)) = &self.patterns else {
             return false;
         };
-        let any = |regexes: &[Regex]| {
-            regexes
-                .iter()
-                .any(|regex| regex.is_match(file_name).unwrap_or(false))
-        };
-        any(positive) && !any(negative)
+        any_match(positive, file_name) && !any_match(negative, file_name)
     }
+}
+
+/// Kubernetes detection uses `utils/filePatternAssociation.js` instead of picomatch.
+#[derive(Debug, Default)]
+pub(crate) struct SimplePatterns(Vec<Regex>);
+
+impl SimplePatterns {
+    pub(crate) fn extend(&mut self, patterns: &[String]) {
+        self.0.extend(patterns.iter().filter_map(|pattern| {
+            let body: Vec<_> = pattern.split('*').map(fancy_regex::escape).collect();
+            Regex::new(&format!("{}$", body.join(".*"))).ok()
+        }));
+    }
+
+    pub(crate) fn matches(&self, file_name: &str) -> bool {
+        any_match(&self.0, file_name)
+    }
+}
+
+fn any_match(patterns: &[Regex], file_name: &str) -> bool {
+    patterns
+        .iter()
+        .any(|regex| regex.is_match(file_name).unwrap_or(false))
 }
 
 /// A picomatch glob (starting with `**/`) as an anchored regular expression.

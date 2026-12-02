@@ -18,7 +18,7 @@ Order: 4.1 runs before 3.2 (yls fetches the catalog and CRD store itself over ht
 - [x] 3.2 SchemaStore catalog, CRD store by apiVersion/kind, `json/schemaAssociations`; verify scenario tests.
 - [x] 3.2b `schemaSequence` (schema per document index, `finalizeResolvedSchema`; 3 harvested fixtures skip it); verify those fixtures equal the oracle.
 - [x] 3.3 Custom protocol: `yaml/get/jsonSchema`, `yaml/get/all/jsonSchemas`, `yaml/supportSchemaSelection` + `yaml/schema/store/initialized`, `yaml/registerCustomSchemaRequest` + `custom/schema/request` + `custom/schema/content`, `json/schema/modify`; verify a schema-protocol parity category equal to the oracle.
-- [ ] 3.4 Refactor check across oxyaml_resolver; verify `cargo xtask ci`.
+- [x] 3.4 Refactor check across oxyaml_resolver; verify `cargo xtask ci`.
 
 ## 4. Network loading
 - [x] 4.1 Fetch thread, proxy and OS trust store, disk cache (fetch fresh, fall back to the cached copy when the fetch fails); verify integration tests with a local HTTP server.

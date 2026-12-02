@@ -12,8 +12,7 @@ use oxyaml_resolver::{ContentClient, CustomSchemaProvider};
 use serde::Serialize;
 use serde_json::{Value, json};
 
-/// How long a worker waits for the client to answer `vscode/content`. yls waits without limit; a client that never
-/// answers must not hold a worker forever.
+// shortcut: client schema requests time out after 30 s, make the wait configurable if valid clients need longer.
 const CONTENT_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// `connection.sendNotification`: a closed channel means the client is gone, so the result is dropped.

@@ -4,11 +4,12 @@ use std::collections::HashMap;
 use std::sync::{Arc, PoisonError, RwLock};
 
 use oxyaml_schema::{LoadError, SchemaId, SchemaLoader};
+use oxyaml_settings::HttpSettings;
 use serde_json::{Map, Value};
 use url::Url;
 
-use crate::http::{Http, HttpConfig};
-use crate::paths::EMPTY_SCHEMA_URL;
+use crate::http::Http;
+use crate::paths::{EMPTY_SCHEMA_URL, SchemaUri};
 use crate::sources::{CatalogEntry, ClientAssociation};
 
 /// The client's `custom/schema/request` callback, registered by `yaml/registerCustomSchemaRequest`.
@@ -43,24 +44,29 @@ pub trait ContentClient: Send + Sync {
     }
 }
 
-/// The in-memory schemas changed by `json/schema/modify`.
-type SchemaOverrides = Arc<RwLock<HashMap<SchemaId, Value>>>;
-type SchemaContentCache = Arc<RwLock<HashMap<SchemaId, String>>>;
-
 /// Loads `file:` URLs from disk, http(s) URLs through the client when registered, and other schemes through the client.
 pub struct Loader {
     client: Option<Arc<dyn ContentClient>>,
     http: Arc<Http>,
     inline: HashMap<SchemaId, Value>,
-    metadata: HashMap<String, Map<String, Value>>,
-    overrides: SchemaOverrides,
-    content_cache: SchemaContentCache,
+    metadata: HashMap<SchemaUri, Map<String, Value>>,
+    overrides: RwLock<HashMap<SchemaId, Value>>,
+    content_cache: RwLock<HashMap<SchemaId, String>>,
 }
 
 impl Default for Loader {
     /// No client, no cache directory: tests.
     fn default() -> Self {
-        Self::new(None, Arc::new(Http::new(&HttpConfig::default(), None)))
+        Self::new(
+            None,
+            Arc::new(Http::new(
+                &HttpSettings {
+                    proxy: String::new(),
+                    proxy_strict_ssl: false,
+                },
+                None,
+            )),
+        )
     }
 }
 
@@ -72,8 +78,8 @@ impl Loader {
             http,
             inline: HashMap::new(),
             metadata: HashMap::new(),
-            overrides: Arc::default(),
-            content_cache: Arc::default(),
+            overrides: RwLock::default(),
+            content_cache: RwLock::default(),
         }
     }
 
@@ -82,6 +88,7 @@ impl Loader {
     /// # Errors
     ///
     /// The schema content cannot be loaded or is not valid JSON.
+    /// shortcut: edits use JSON only, reuse the schema parser when clients edit YAML or JSONC schemas.
     pub fn schema_value(&self, id: &SchemaId) -> Result<Value, LoadError> {
         if let Some(value) = self.inline.get(id) {
             return Ok(value.clone());
@@ -94,13 +101,7 @@ impl Loader {
         {
             return Ok(value.clone());
         }
-        let content = self
-            .content_cache
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .get(id)
-            .cloned()
-            .map_or_else(|| self.load(id), Ok)?;
+        let content = self.cached_content(id).map_or_else(|| self.load(id), Ok)?;
         serde_json::from_str(&content)
             .map_err(|error| LoadError::new(format!("schema content is not JSON: {error}")))
     }
@@ -135,7 +136,7 @@ impl Loader {
     ) -> Self {
         self.inline = client
             .into_iter()
-            .filter_map(|entry| Some((SchemaId::new(&entry.registration.uri), entry.schema?)))
+            .filter_map(|entry| Some((entry.registration.uri.id().clone(), entry.schema?)))
             .collect();
         // The oracle keeps metadata when it clears the schema handles and their globs.
         if let Some(previous) = previous {
@@ -161,21 +162,11 @@ impl SchemaLoader for Loader {
     }
 
     fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
-        if let Some(value) = self
-            .overrides
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .get(id)
-        {
-            return serde_json::to_string(value).map_err(|error| LoadError::new(error.to_string()));
+        if let Some(content) = self.load_override(id) {
+            return content;
         }
-        if let Some(content) = self
-            .content_cache
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .get(id)
-        {
-            return Ok(content.clone());
+        if let Some(content) = self.cached_content(id) {
+            return Ok(content);
         }
         let content = self.load_source(id)?;
         self.content_cache
@@ -186,19 +177,29 @@ impl SchemaLoader for Loader {
     }
 
     fn load_uncached(&self, id: &SchemaId) -> Result<String, LoadError> {
-        if let Some(value) = self
-            .overrides
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .get(id)
-        {
-            return serde_json::to_string(value).map_err(|error| LoadError::new(error.to_string()));
-        }
-        self.load_source(id)
+        self.load_override(id)
+            .unwrap_or_else(|| self.load_source(id))
     }
 }
 
 impl Loader {
+    fn cached_content(&self, id: &SchemaId) -> Option<String> {
+        self.content_cache
+            .read()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get(id)
+            .cloned()
+    }
+
+    fn load_override(&self, id: &SchemaId) -> Option<Result<String, LoadError>> {
+        let overrides = self
+            .overrides
+            .read()
+            .unwrap_or_else(PoisonError::into_inner);
+        let value = overrides.get(id)?;
+        Some(serde_json::to_string(value).map_err(|error| LoadError::new(error.to_string())))
+    }
+
     fn load_source(&self, id: &SchemaId) -> Result<String, LoadError> {
         let uri = id.as_str();
         let scheme = uri

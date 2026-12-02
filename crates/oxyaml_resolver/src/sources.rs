@@ -5,10 +5,10 @@ use std::sync::Arc;
 use oxyaml_settings::Settings;
 use serde_json::{Map, Value};
 
-use crate::association::{Priority, Registration};
+use crate::association::{Priority, Registration, Source};
 use crate::glob::FilePatternAssociation;
 use crate::http::Http;
-use crate::paths::{Workspace, check_schema_uri};
+use crate::paths::{SchemaUri, Workspace, configured_schema_uri};
 
 /// One entry of the `SchemaStore` catalog.
 #[derive(Debug)]
@@ -23,11 +23,12 @@ impl CatalogEntry {
     #[must_use]
     pub fn fetch(http: &Http, url: &str) -> Option<Vec<Self>> {
         let catalog: Value = serde_json::from_str(&http.fetch(url).ok()?).ok()?;
-        let entries: Vec<&Value> = match &catalog["schemas"] {
-            Value::Array(entries) => entries.iter().collect(),
-            Value::Object(entries) => entries.values().collect(),
-            _ => return Some(Vec::new()),
-        };
+        let schemas = &catalog["schemas"];
+        let entries = schemas
+            .as_array()
+            .into_iter()
+            .flatten()
+            .chain(schemas.as_object().into_iter().flat_map(Map::values));
         let mut result = Vec::new();
         for entry in entries {
             let Some(uri) = entry["url"].as_str().filter(|uri| !uri.is_empty()) else {
@@ -39,20 +40,8 @@ impl CatalogEntry {
                 Value::String(patterns) if patterns.is_empty() => &[],
                 _ => return None,
             };
-            let mut file_match = Vec::new();
-            for pattern in patterns {
-                let pattern = pattern.as_str()?;
-                let basename = pattern
-                    .trim_end_matches('/')
-                    .rsplit('/')
-                    .next()
-                    .unwrap_or("");
-                if !basename.rsplit_once('.').is_some_and(|(stem, ext)| {
-                    !stem.is_empty() && matches!(ext, "json" | "jsonc" | "json5")
-                }) {
-                    file_match.push(pattern.to_owned());
-                }
-            }
+            let mut file_match = string_array(patterns)?;
+            file_match.retain(|pattern| !is_json_pattern(pattern));
             if file_match.is_empty() && !patterns.is_empty() {
                 continue;
             }
@@ -69,7 +58,7 @@ impl CatalogEntry {
             result.push(Self {
                 globs: Arc::new(FilePatternAssociation::new(&file_match)),
                 registration: Registration {
-                    uri: uri.to_owned(),
+                    uri: SchemaUri::new(uri),
                     file_match,
                     priority: Priority::STORE,
                 },
@@ -98,16 +87,14 @@ impl ClientAssociation {
         };
         let make = |uri: &str, globs: &Value, schema: Option<&Value>| Self {
             registration: Registration {
-                uri: check_schema_uri(workspace, uri, settings.kubernetes_version.as_deref()),
+                uri: configured_schema_uri(
+                    workspace,
+                    uri,
+                    settings.kubernetes_version.as_deref(),
+                    Source::Client,
+                ),
                 file_match: match globs {
-                    Value::Array(patterns) => patterns
-                        .iter()
-                        .map(Value::as_str)
-                        .collect::<Option<Vec<_>>>()
-                        .unwrap_or_default()
-                        .into_iter()
-                        .map(str::to_owned)
-                        .collect(),
+                    Value::Array(patterns) => string_array(patterns).unwrap_or_default(),
                     // FilePatternAssociation iterates a string one character at a time.
                     Value::String(patterns) => patterns.chars().map(|c| c.to_string()).collect(),
                     _ => Vec::new(),
@@ -134,4 +121,22 @@ impl ClientAssociation {
             _ => Vec::new(),
         }
     }
+}
+
+fn string_array(values: &[Value]) -> Option<Vec<String>> {
+    values
+        .iter()
+        .map(|value| value.as_str().map(str::to_owned))
+        .collect()
+}
+
+fn is_json_pattern(pattern: &str) -> bool {
+    let basename = pattern
+        .trim_end_matches('/')
+        .rsplit('/')
+        .next()
+        .unwrap_or("");
+    basename
+        .rsplit_once('.')
+        .is_some_and(|(stem, ext)| !stem.is_empty() && matches!(ext, "json" | "jsonc" | "json5"))
 }
