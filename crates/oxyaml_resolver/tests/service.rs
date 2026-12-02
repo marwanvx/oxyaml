@@ -8,9 +8,16 @@ use oxyaml_settings::{SchemaAssociation, Settings};
 fn schema_file(dir: &std::path::Path, name: &str, body: &str) -> String {
     let path = dir.join(name);
     std::fs::write(&path, body).expect("schema file");
-    url::Url::from_file_path(&path)
+    let uri = url::Url::from_file_path(&path)
         .expect("absolute local path")
-        .to_string()
+        .to_string();
+    // yls lowercases a Windows drive letter (`file:///c:/...`)
+    match uri.strip_prefix("file:///") {
+        Some(rest) if rest.as_bytes().get(1) == Some(&b':') => {
+            format!("file:///{}{}", rest[..1].to_ascii_lowercase(), &rest[1..])
+        }
+        _ => uri,
+    }
 }
 
 #[test]
