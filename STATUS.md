@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M1 closed** 2026-12-01 (archived as `openspec/changes/archive/2026-12-01-m1-syntax-and-structure`; exit gate met: syntax-diagnostics, symbols, folding, selection 100% on all and full, 1 h fuzz without crash). Next action: start M2 `m2-schemas`: re-plan its draft design.md/tasks.md against `openspec/specs/` first.
+Current milestone: **M2 `m2-schemas`** (started 2026-12-02). Previous: **M1 closed** 2026-12-01 (archived as `openspec/changes/archive/2026-12-01-m1-syntax-and-structure`; exit gate met: syntax-diagnostics, symbols, folding, selection 100% on all and full, 1 h fuzz without crash). Next action: M2 `m2-schemas` re-planned (design.md, tasks.md); next task 1.1 (schema-diagnostics parity category).
 
 ## Measured numbers
 Machine: the owner's Linux x86-64 workstation, 2026-12-01. Oracle: yaml-language-server 2.0.0 on Node v24.21.0.

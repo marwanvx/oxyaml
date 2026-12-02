@@ -79,11 +79,9 @@ The single home of external dependency choices. Add a row before adding a depend
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |
 | YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; decision and numbers: `m0-foundation` design, Decision 3 | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
 | `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |
-| `referencing` | 0.64 | `$ref`/`$id`/`$dynamicRef` resolution, if its API fits (M2) | own resolution in oxyaml_schema |
-| `jsonschema` | 0.64 | dev-dependency only: test oracle for valid/invalid verdicts | none (validator is a port of yls's) |
+| `fancy-regex` | 0.20 | JSON Schema `pattern`/`patternProperties` are JS regexes; SchemaStore uses lookaround and backreferences, which `regex` lacks (M2) | `regex` (no lookaround), `regress` (JS semantics, far fewer users) |
 | `ureq` | 3, feature `platform-verifier` | blocking HTTP; OS trust store works behind TLS-inspecting corporate proxies | `reqwest` (pulls tokio) |
 | `etcetera` | 0.11 | OS cache dir (as ruff) | `dirs` |
-| `globset` | 0.4 | `yaml.schemas` glob matching | `glob` |
 | `tracing`, `tracing-subscriber` | 0.1, 0.3 (feature `env-filter`) | logging to stderr and `window/logMessage`; `env-filter` gives `OXYAML_LOG` the `RUST_LOG` syntax | `log` + `env_logger` |
 | `clap` | 4 | CLI parsing | `lexopt` |
 | `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
