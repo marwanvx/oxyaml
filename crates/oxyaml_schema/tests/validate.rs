@@ -253,3 +253,64 @@ fn all_of_problem_doubling_stops_at_the_step_limit() {
     let (_, limit_hit) = small_stack(move || validate_text(&schema, "1\n"));
     assert!(limit_hit);
 }
+
+const LARGE_ARRAY_SCHEMA: &str = r#"{"type":"array","items":{"type":"object","properties":{"a":{"type":"number"},"b":{"anyOf":[{"type":"string"},{"type":"integer"}]},"c":{"enum":["x","y"]}},"required":["a"]}}"#;
+
+fn generate_large_array(items: usize) -> String {
+    use std::fmt::Write as _;
+    let mut text = String::with_capacity(items * 26 + 64);
+    text.push_str("# yaml-language-server: $schema=./s.json\n");
+    for i in 0..items {
+        let _ = writeln!(text, "- a: {i}\n  b: s{i}\n  c: x");
+    }
+    text.push_str("- a: oops\n  c: z\n");
+    text
+}
+
+fn assert_large_array_errors(items: usize) -> std::time::Duration {
+    let loader = MemLoader::default().with("file:///s.json", LARGE_ARRAY_SCHEMA);
+    let resolved = resolve_schema(&loader, &SchemaId::new("file:///s.json")).expect("resolves");
+    let text = generate_large_array(items);
+    let file = parse(&text, &ParseOptions::default());
+    let t0 = std::time::Instant::now();
+    let mut validator = Validator::new(&resolved.schema, ValidationOptions::default());
+    let problems: Vec<Problem> = file
+        .documents
+        .iter()
+        .flat_map(|d| validator.validate(&d.ast))
+        .collect();
+    let elapsed = t0.elapsed();
+    assert!(
+        !validator.limit_hit(),
+        "legitimate {items}-item file must not hit the step limit"
+    );
+    assert_eq!(
+        messages(&problems),
+        [
+            "Incorrect type. Expected \"number\".",
+            "Value is not accepted. Valid values: \"x\", \"y\"."
+        ]
+    );
+    let lines: Vec<usize> = problems
+        .iter()
+        .map(|p| text[..usize::from(p.range.start())].matches('\n').count())
+        .collect();
+    assert_eq!(lines, [items * 3 + 1, items * 3 + 2]);
+    elapsed
+}
+
+#[test]
+fn large_array_20k_items_reports_trailing_errors() {
+    let _ = assert_large_array_errors(20_000);
+}
+
+#[test]
+fn large_array_200k_items_reports_trailing_errors() {
+    let elapsed = assert_large_array_errors(200_000);
+    if !cfg!(debug_assertions) {
+        assert!(
+            elapsed < std::time::Duration::from_secs(2),
+            "200k-item validation took {elapsed:?} in release (expected < 2 s)"
+        );
+    }
+}
