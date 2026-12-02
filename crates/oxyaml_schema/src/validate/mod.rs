@@ -47,14 +47,40 @@ use crate::{Schema, SchemaRef, Section, Val};
 
 /// Nesting of `validateNode` calls beyond which validation stops (yls has no limit and overflows the stack).
 pub const MAX_DEPTH: usize = 256;
-/// Work steps per validator beyond which validation stops (bounds hostile schemas and inputs).
+/// Minimum work steps allowed per validator (covers small documents against large schemas); each validated
+/// document adds budget proportional to its non-aliased AST node count so large legitimate files never hit the limit.
 pub const MAX_STEPS: u64 = 250_000;
+/// Additional work steps allowed per schema object (floor) and per non-aliased AST node in each validated document.
+const STEPS_PER_NODE: u64 = 256;
+/// Extra work charge per combinator memo hit or insert (reflects hashing and cloning results).
+const MEMO_OP_COST: u64 = 8;
 /// Maximum memoized `(node, schema)` results kept during one document validation.
 const MAX_MEMO_ENTRIES: usize = 16_384;
 /// Largest result (in problems + evaluated entries + enum values) eligible for memoization.
 const MAX_MEMO_COST: u64 = 64;
 /// Step charge when a regex hits `fancy-regex`'s backtracking limit (bounds repeated `ReDoS` checks).
 const REGEX_BACKTRACK_PENALTY: u64 = 50_000;
+
+/// Schema keywords that recurse into `validate_node`; schemas without any are leaves and skip cycle/memo tracking.
+const COMPOUND_KEYWORDS: &[&str] = &[
+    "allOf",
+    "anyOf",
+    "oneOf",
+    "not",
+    "if",
+    "properties",
+    "patternProperties",
+    "additionalProperties",
+    "dependencies",
+    "dependentSchemas",
+    "propertyNames",
+    "unevaluatedProperties",
+    "items",
+    "prefixItems",
+    "additionalItems",
+    "contains",
+    "unevaluatedItems",
+];
 
 /// yls `options` of `validateDocument` (`isKubernetes`, `disableAdditionalProperties`).
 #[derive(Clone, Copy, Default, Debug)]
@@ -99,6 +125,7 @@ struct Slot {
     url: Option<Arc<str>>,
     closest_title: Option<Arc<str>>,
     bad_type: Option<Arc<str>>,
+    compound: bool,
 }
 
 /// Where a validation step is: the node, the schema and its `originalSchema`.
@@ -167,6 +194,7 @@ pub struct Validator<'s> {
     uri: Option<Arc<str>>,
     regexes: RegexCache,
     steps: u64,
+    step_budget: u64,
     limit_hit: bool,
 }
 
@@ -207,6 +235,7 @@ impl<'s> Validator<'s> {
             Some(Section::Schema(r)) => schema.node(r).schema_draft(),
             _ => None,
         };
+        let schema_budget = (schema.arena().obj_count() as u64).saturating_mul(STEPS_PER_NODE);
         Validator {
             schema,
             options,
@@ -219,6 +248,7 @@ impl<'s> Validator<'s> {
             uri: None,
             regexes: RegexCache::default(),
             steps: 0,
+            step_budget: MAX_STEPS.max(schema_budget),
             limit_hit: false,
         }
     }
@@ -262,6 +292,11 @@ impl<'s> Validator<'s> {
         let (Some(root), Some(Section::Schema(r))) = (ast.root(), section) else {
             return Vec::new();
         };
+        let doc_bytes = u64::from(u32::from(ast.node(root).length)).max(1);
+        let doc_nodes = (ast.len() as u64).min(doc_bytes.saturating_mul(2));
+        self.step_budget = self
+            .step_budget
+            .saturating_add(doc_nodes.saturating_mul(STEPS_PER_NODE));
         let hooks = self.hooks;
         let mut cx = Ctx {
             schema: self.schema,
@@ -353,9 +388,13 @@ impl<'s, 'a> Ctx<'s, 'a> {
     pub fn sch_of(&mut self, r: SchemaRef) -> Sch {
         let at = self.st.slot_of[r.index()];
         let slot = if at == u32::MAX {
-            let url = self.schema.node(r).get_str("url").map(Arc::from);
+            let node = self.schema.node(r);
+            let url = node.get_str("url").map(Arc::from);
+            let map = node.map();
+            let compound = COMPOUND_KEYWORDS.iter().any(|k| map.contains_key(*k));
             let id = self.new_slot(Slot {
                 url,
+                compound,
                 ..Slot::default()
             });
             self.st.slot_of[r.index()] = id;
@@ -508,11 +547,11 @@ impl<'s, 'a> Ctx<'s, 'a> {
         self.problem_at(site.schema, site.original, n.offset, n.length, message)
     }
 
-    /// Accounts `cost` units of work against [`MAX_STEPS`]; returns `false` once the budget is exhausted.
+    /// Accounts `cost` units of work against the validator's step budget; returns `false` once exhausted.
     #[inline]
     pub fn charge(&mut self, cost: u64) -> bool {
         self.st.steps = self.st.steps.saturating_add(cost);
-        if self.st.steps >= MAX_STEPS {
+        if self.st.steps >= self.st.step_budget {
             self.st.limit_hit = true;
             return false;
         }
@@ -521,7 +560,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
 
     #[inline]
     pub fn limit_exceeded(&self) -> bool {
-        self.st.steps >= MAX_STEPS
+        self.st.steps >= self.st.step_budget
     }
 
     pub fn enter_combinator(&mut self) {
@@ -534,7 +573,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
 
     /// Evaluates `getNodeValue` against the remaining step budget.
     pub fn node_value(&mut self, node: AstId, depth: usize) -> JVal {
-        let rem = MAX_STEPS.saturating_sub(self.st.steps);
+        let rem = self.st.step_budget.saturating_sub(self.st.steps);
         let mut budget = rem;
         let val = value::node_value(self.ast, node, depth, &mut budget);
         let spent = rem - budget;
@@ -546,7 +585,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
 
     /// Evaluates `equals(one, other)` against the remaining step budget.
     pub fn value_equals(&mut self, one: &JVal, other: &Val) -> bool {
-        let rem = MAX_STEPS.saturating_sub(self.st.steps);
+        let rem = self.st.step_budget.saturating_sub(self.st.steps);
         let mut budget = rem;
         let eq = value::equals(one, other, self.schema.arena(), 0, &mut budget);
         let spent = rem - budget;
@@ -592,9 +631,14 @@ impl<'s, 'a> Ctx<'s, 'a> {
         let closest = title.or_else(|| self.closest_title(original));
         self.slot_mut(schema).closest_title = closest;
 
-        let active_key = match schema.content {
-            Content::Ref(r) => Some((node, r, effective_draft)),
-            _ => None,
+        let compound = self.slot(schema).compound;
+        let active_key = if compound {
+            match schema.content {
+                Content::Ref(r) => Some((node, r, effective_draft)),
+                _ => None,
+            }
+        } else {
+            None
         };
         if let Some(ak) = active_key
             && self.active.contains(&ak)
@@ -603,7 +647,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
             return;
         }
 
-        let memo_key = if fresh && self.combinator_depth > 0 {
+        let memo_key = if fresh && compound && self.combinator_depth > 0 {
             if let Content::Ref(r) = schema.content {
                 Some(MemoKey {
                     node,
@@ -621,9 +665,9 @@ impl<'s, 'a> Ctx<'s, 'a> {
         if let Some(ref key) = memo_key
             && let Some(cached) = self.memo.get(key)
         {
-            let cost = cached.work_cost();
-            if self.st.steps.saturating_add(cost) >= MAX_STEPS {
-                self.st.steps = MAX_STEPS;
+            let cost = MEMO_OP_COST.saturating_add(cached.work_cost().saturating_mul(MEMO_OP_COST));
+            if self.st.steps.saturating_add(cost) >= self.st.step_budget {
+                self.st.steps = self.st.step_budget;
                 self.st.limit_hit = true;
                 return;
             }
@@ -654,10 +698,13 @@ impl<'s, 'a> Ctx<'s, 'a> {
             && !self.limit_exceeded()
             && res.work_cost() <= MAX_MEMO_COST
         {
-            if self.memo.len() >= MAX_MEMO_ENTRIES {
-                self.memo.clear();
+            let cost = MEMO_OP_COST.saturating_add(res.work_cost().saturating_mul(MEMO_OP_COST));
+            if self.charge(cost) {
+                if self.memo.len() >= MAX_MEMO_ENTRIES {
+                    self.memo.clear();
+                }
+                self.memo.insert(key, res.clone());
             }
-            self.memo.insert(key, res.clone());
         }
     }
 
