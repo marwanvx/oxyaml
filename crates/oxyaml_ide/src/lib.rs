@@ -12,6 +12,7 @@ pub mod folding;
 pub mod hover;
 pub mod links;
 pub mod messages;
+pub mod on_type;
 pub mod rename;
 pub mod selection_ranges;
 pub mod symbols;

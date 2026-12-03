@@ -11,6 +11,13 @@ pub struct Range {
     pub end: LineCol,
 }
 
+/// A single replacement, insertion or deletion in a document.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct TextEdit {
+    pub range: Range,
+    pub new_text: String,
+}
+
 /// One open document as the features see it.
 #[derive(Clone, Copy, Debug)]
 pub struct Document<'a> {

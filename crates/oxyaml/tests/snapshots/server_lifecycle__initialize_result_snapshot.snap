@@ -12,6 +12,9 @@ expression: result
     "definitionProvider": true,
     "documentSymbolProvider": true,
     "documentLinkProvider": {},
+    "documentOnTypeFormattingProvider": {
+      "firstTriggerCharacter": "\n"
+    },
     "renameProvider": {
       "prepareProvider": true
     },

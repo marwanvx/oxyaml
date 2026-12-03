@@ -9,6 +9,7 @@ use crate::diagnostics;
 use crate::document_sync;
 use crate::hover;
 use crate::navigation;
+use crate::on_type;
 use crate::schema_protocol;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
@@ -67,6 +68,9 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentDocumentLink {
         return Some(RequestRoute::Background(navigation::document_link));
+    }
+    if method == LspRequestMethod::TextDocumentOnTypeFormatting {
+        return Some(RequestRoute::Background(on_type::format_on_type));
     }
     if method == LspRequestMethod::Custom("yaml/get/jsonSchema") {
         return Some(RequestRoute::Background(schema_protocol::get_schema));

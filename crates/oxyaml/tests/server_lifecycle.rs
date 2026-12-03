@@ -88,6 +88,7 @@ fn capabilities_per_milestone() {
             "definitionProvider",
             "documentSymbolProvider",
             "documentLinkProvider",
+            "documentOnTypeFormattingProvider",
             "renameProvider",
             "foldingRangeProvider",
             "selectionRangeProvider",

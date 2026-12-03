@@ -7,12 +7,7 @@ use crate::anchors::{AnchorEntry, AnchorIndex, node_from_position};
 use crate::cursor::match_offset_to_document;
 use crate::doc_text::{Document, Range, Text, to_size};
 
-/// A single `TextEdit` within the renamed document.
-#[derive(Clone, PartialEq, Eq, Debug)]
-pub struct TextEdit {
-    pub range: Range,
-    pub new_text: String,
-}
+pub use crate::doc_text::TextEdit;
 
 /// Errors returned by [`rename`], matching yls's `ResponseError`.
 #[derive(Clone, PartialEq, Eq, Debug, Error)]

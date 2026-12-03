@@ -17,6 +17,7 @@ mod lifecycle;
 mod limit_warnings;
 mod logging;
 mod navigation;
+mod on_type;
 mod outgoing;
 mod routes;
 mod scheduler;
