@@ -20,7 +20,7 @@
     clippy::unused_self
 )]
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -89,8 +89,40 @@ const DRAFT_7: u8 = 7;
 const DRAFT_2019: u8 = 19;
 const DRAFT_2020: u8 = 20;
 
-type Scope = HashMap<String, Vec<SchemaRef>>;
-type Stack = Rc<HashSet<String>>;
+type Scope = BTreeMap<String, Vec<SchemaRef>>;
+type Stack = Rc<BTreeSet<String>>;
+
+#[derive(Clone, PartialEq, Eq, Hash)]
+struct CloneKey {
+    source: SchemaRef,
+    base: String,
+    rab: Option<String>,
+    scope: Option<Rc<Scope>>,
+    draft: Option<u8>,
+    stack: Stack,
+}
+
+#[derive(Clone, Copy)]
+struct CloneCtx<'c> {
+    base: &'c str,
+    rab: Option<&'c str>,
+    scope: &'c Option<Rc<Scope>>,
+    draft: Option<u8>,
+    stack: &'c Stack,
+}
+
+impl CloneCtx<'_> {
+    fn key(self, source: SchemaRef) -> CloneKey {
+        CloneKey {
+            source,
+            base: self.base.to_owned(),
+            rab: self.rab.map(str::to_owned),
+            scope: self.scope.clone(),
+            draft: self.draft,
+            stack: self.stack.clone(),
+        }
+    }
+}
 
 #[derive(Clone, PartialEq, Eq, Debug)]
 enum DepsKey {
@@ -147,6 +179,7 @@ struct Resolver<'l> {
     index: HashMap<String, ResEntry>,
     lookup_roots: HashMap<SchemaRef, SchemaRef>,
     draft_cache: HashMap<String, Option<u8>>,
+    clone_cache: HashMap<CloneKey, SchemaRef>,
     schema: Val,
     /// The root schema's url: `loc` of `resolveSchemaContent`, in every meta-validation message.
     root_url: String,
@@ -200,6 +233,7 @@ impl<'l> Resolver<'l> {
             index: HashMap::new(),
             lookup_roots: HashMap::new(),
             draft_cache: HashMap::new(),
+            clone_cache: HashMap::new(),
             schema: Val::Null,
             root_url: String::new(),
             work: 0,
@@ -248,7 +282,7 @@ impl<'l> Resolver<'l> {
         self.schema = raw;
         let schema = self.schema.clone();
         self.index_schema_resources(&schema, url)?;
-        let mut stack = HashSet::new();
+        let mut stack = BTreeSet::new();
         let root_resource = match &self.schema {
             Val::Obj(o) => self
                 .a
@@ -557,7 +591,7 @@ impl<'l> Resolver<'l> {
         source_root: &Val,
         source_uri: &str,
         ref_path: &str,
-        clone: bool,
+        clone: Option<CloneCtx<'_>>,
     ) -> R<()> {
         let section = self.find_section(source_root, ref_path, source_uri)?;
         match section {
@@ -568,14 +602,22 @@ impl<'l> Resolver<'l> {
                 }
             }
             Some(Val::Obj(sid)) => {
-                let source = if clone {
-                    match self
-                        .a
-                        .clone_deep(&Val::Obj(sid), &mut self.work, WORK_LIMIT)
-                    {
-                        Some(Val::Obj(c)) => c,
-                        Some(_) => sid,
-                        None => return Err(ResolveError::WorkLimit),
+                let source = if let Some(ctx) = clone {
+                    let key = ctx.key(sid);
+                    if let Some(&cached) = self.clone_cache.get(&key) {
+                        cached
+                    } else {
+                        match self
+                            .a
+                            .clone_deep(&Val::Obj(sid), &mut self.work, WORK_LIMIT)
+                        {
+                            Some(Val::Obj(c)) => {
+                                self.clone_cache.insert(key, c);
+                                c
+                            }
+                            Some(_) => sid,
+                            None => return Err(ResolveError::WorkLimit),
+                        }
                     }
                 } else {
                     sid
@@ -772,20 +814,21 @@ impl<'l> Resolver<'l> {
         scope: &Option<Rc<Scope>>,
     ) -> R<()> {
         self.add_dep(parent_deps, schema_uri);
-        self.merge(
-            node,
-            schema_root,
-            schema_uri,
-            link_path,
-            scope.is_some() || rab.is_some(),
-        )?;
+        let mut next = (**stack).clone();
+        next.insert(schema_uri.to_owned());
+        let next: Stack = Rc::new(next);
+        let clone = (scope.is_some() || rab.is_some()).then_some(CloneCtx {
+            base: schema_uri,
+            rab,
+            scope,
+            draft: None,
+            stack: &next,
+        });
+        self.merge(node, schema_root, schema_uri, link_path, clone)?;
         if rab.is_none() || self.a.get_truthy(node, "_baseUri").is_none() {
             self.a.set(node, "_baseUri", Val::str(schema_uri));
         }
         self.a.set(node, "url", Val::str(schema_uri));
-        let mut next = (**stack).clone();
-        next.insert(schema_uri.to_owned());
-        let next: Stack = Rc::new(next);
         let env = Env {
             parent: schema_root,
             url: schema_uri,
@@ -974,6 +1017,7 @@ impl<'l> Resolver<'l> {
         &mut self,
         next: SchemaRef,
         st: &NodeState,
+        current_scope: &Option<Rc<Scope>>,
         env: Env<'_>,
         seen_refs: &mut HashSet<String>,
         reference: &str,
@@ -987,13 +1031,14 @@ impl<'l> Resolver<'l> {
             return Ok(false);
         };
         if !seen_refs.contains(reference) {
-            self.merge(
-                next,
-                &Val::Obj(source),
-                resolved_resource,
-                frag,
-                st.rab.is_some(),
-            )?;
+            let clone = st.rab.as_deref().map(|rab| CloneCtx {
+                base: &st.base,
+                rab: Some(rab),
+                scope: current_scope,
+                draft: st.draft,
+                stack: env.stack,
+            });
+            self.merge(next, &Val::Obj(source), resolved_resource, frag, clone)?;
             seen_refs.insert(reference.to_owned());
         }
         Ok(true)
@@ -1110,7 +1155,7 @@ impl<'l> Resolver<'l> {
                             .and_then(|e| e.root)
                             .map_or_else(|| env.parent.clone(), Val::Obj);
                         if !seen_refs.contains(&reference) {
-                            self.merge(next, &source_root, &recursive_base, "", false)?;
+                            self.merge(next, &source_root, &recursive_base, "", None)?;
                             seen_refs.insert(reference.clone());
                         }
                         continue;
@@ -1163,7 +1208,7 @@ impl<'l> Resolver<'l> {
                     && (resolve_resource == st.base || env.stack.contains(&resolve_resource))
                 {
                     if !seen_refs.contains(&reference) {
-                        self.merge(next, &Val::Obj(t), &resolve_resource, "", false)?;
+                        self.merge(next, &Val::Obj(t), &resolve_resource, "", None)?;
                         seen_refs.insert(reference.clone());
                     }
                     continue;
@@ -1172,6 +1217,7 @@ impl<'l> Resolver<'l> {
                     if self.merge_if_in_stack(
                         next,
                         &st,
+                        &current_scope,
                         env,
                         &mut seen_refs,
                         &reference,
@@ -1200,6 +1246,7 @@ impl<'l> Resolver<'l> {
                 if self.merge_if_in_stack(
                     next,
                     &st,
+                    &current_scope,
                     env,
                     &mut seen_refs,
                     &reference,
@@ -1225,13 +1272,14 @@ impl<'l> Resolver<'l> {
             // local $ref or $dynamicRef
             if !seen_refs.contains(&reference) {
                 let parent = env.parent.clone();
-                self.merge(
-                    next,
-                    &parent,
-                    &st.base,
-                    frag,
-                    is_dynamic && current_scope.is_some(),
-                )?;
+                let clone = (is_dynamic && current_scope.is_some()).then_some(CloneCtx {
+                    base: &st.base,
+                    rab: st.rab.as_deref(),
+                    scope: &current_scope,
+                    draft: st.draft,
+                    stack: env.stack,
+                });
+                self.merge(next, &parent, &st.base, frag, clone)?;
                 seen_refs.insert(reference.clone());
             }
         }
