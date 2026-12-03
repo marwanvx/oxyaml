@@ -1,0 +1,158 @@
+[
+  {
+    "name": "force-single-line-in-mapping-value.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "no-whitesapce: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n\nwhitespace: longlonglonglonglonglonglonglonglonglonglong longlonglonglonglonglonglonglonglonglonglong\n\nliteral-newline: longlonglonglonglonglonglonglonglonglonglong\n  longlonglonglonglonglonglonglonglonglonglong\n\nnewline: longlonglonglonglonglonglonglonglonglonglong\n\n  longlonglonglonglonglonglonglonglonglonglong\n",
+    "output": "no-whitesapce: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n\nwhitespace:\n  longlonglonglonglonglonglonglonglonglonglong\n  longlonglonglonglonglonglonglonglonglonglong\n\nliteral-newline:\n  longlonglonglonglonglonglonglonglonglonglong\n  longlonglonglonglonglonglonglonglonglonglong\n\nnewline: longlonglonglonglonglonglonglonglonglonglong\n\n  longlonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "force-single-line-in-mapping-value.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "no-whitesapce: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n\nwhitespace: longlonglonglonglonglonglonglonglonglonglong longlonglonglonglonglonglonglonglonglonglong\n\nliteral-newline: longlonglonglonglonglonglonglonglonglonglong\n  longlonglonglonglonglonglonglonglonglonglong\n\nnewline: longlonglonglonglonglonglonglonglonglonglong\n\n  longlonglonglonglonglonglonglonglonglonglong\n",
+    "output": "no-whitesapce: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n\nwhitespace: longlonglonglonglonglonglonglonglonglonglong longlonglonglonglonglonglonglonglonglonglong\n\nliteral-newline: longlonglonglonglonglonglonglonglonglonglong longlonglonglonglonglonglonglonglonglonglong\n\nnewline: longlonglonglonglonglonglonglonglonglonglong\n\n  longlonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "force-single-line-in-mapping-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "no-whitesapce: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n\nwhitespace: longlonglonglonglonglonglonglonglonglonglong longlonglonglonglonglonglonglonglonglonglong\n\nliteral-newline: longlonglonglonglonglonglonglonglonglonglong\n  longlonglonglonglonglonglonglonglonglonglong\n\nnewline: longlonglonglonglonglonglonglonglonglonglong\n\n  longlonglonglonglonglonglonglonglonglonglong\n",
+    "output": "no-whitesapce: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n\nwhitespace: longlonglonglonglonglonglonglonglonglonglong longlonglonglonglonglonglonglonglonglonglong\n\nliteral-newline: longlonglonglonglonglonglonglonglonglonglong\n  longlonglonglonglonglonglonglonglonglonglong\n\nnewline: longlonglonglonglonglonglonglonglonglonglong\n\n  longlonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "!!str # comment\nhello\n",
+    "output": "!!str # comment\nhello\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "!!str # comment\nhello\n",
+    "output": "!!str # comment\nhello\n"
+  },
+  {
+    "name": "middle-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!str # comment\nhello\n",
+    "output": "!!str # comment\nhello\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "!!str # comment 1\n# comment 2\nhello\n",
+    "output": "!!str\n# comment 1\n# comment 2\nhello\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "!!str # comment 1\n# comment 2\nhello\n",
+    "output": "!!str\n# comment 1\n# comment 2\nhello\n"
+  },
+  {
+    "name": "middle-comments.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!str # comment 1\n# comment 2\nhello\n",
+    "output": "!!str\n# comment 1\n# comment 2\nhello\n"
+  },
+  {
+    "name": "multiline.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "b:    \n  123123123123123123123123123   \n       123123123123123123123123123   \n         123123123123123123123123123\t\t\t\t\n    123123123123123123123123123   \n      123123123123123123123123123   \n  123123123123123123123123123   \n            123123123123123123123123123\t\t\t\t\n         \n         123123123123123123123123123   \n         \n         \n         123123123123123123123123123      \n         \n         \n         \n         \n         123123123123123123123123123  \n    \n",
+    "output": "b: 123123123123123123123123123 123123123123123123123123123\n  123123123123123123123123123 123123123123123123123123123\n  123123123123123123123123123 123123123123123123123123123\n  123123123123123123123123123\n\n  123123123123123123123123123\n\n\n  123123123123123123123123123\n\n\n\n\n  123123123123123123123123123\n"
+  },
+  {
+    "name": "multiline.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "b:    \n  123123123123123123123123123   \n       123123123123123123123123123   \n         123123123123123123123123123\t\t\t\t\n    123123123123123123123123123   \n      123123123123123123123123123   \n  123123123123123123123123123   \n            123123123123123123123123123\t\t\t\t\n         \n         123123123123123123123123123   \n         \n         \n         123123123123123123123123123      \n         \n         \n         \n         \n         123123123123123123123123123  \n    \n",
+    "output": "b:\n  123123123123123123123123123 123123123123123123123123123 123123123123123123123123123 123123123123123123123123123 123123123123123123123123123 123123123123123123123123123 123123123123123123123123123\n\n  123123123123123123123123123\n\n\n  123123123123123123123123123\n\n\n\n\n  123123123123123123123123123\n"
+  },
+  {
+    "name": "multiline.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "b:    \n  123123123123123123123123123   \n       123123123123123123123123123   \n         123123123123123123123123123\t\t\t\t\n    123123123123123123123123123   \n      123123123123123123123123123   \n  123123123123123123123123123   \n            123123123123123123123123123\t\t\t\t\n         \n         123123123123123123123123123   \n         \n         \n         123123123123123123123123123      \n         \n         \n         \n         \n         123123123123123123123123123  \n    \n",
+    "output": "b: 123123123123123123123123123\n  123123123123123123123123123\n  123123123123123123123123123\n  123123123123123123123123123\n  123123123123123123123123123\n  123123123123123123123123123\n  123123123123123123123123123\n\n  123123123123123123123123123\n\n\n  123123123123123123123123123\n\n\n\n\n  123123123123123123123123123\n"
+  },
+  {
+    "name": "true.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "hello\n",
+    "output": "hello\n"
+  },
+  {
+    "name": "true.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "hello\n",
+    "output": "hello\n"
+  },
+  {
+    "name": "true.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "hello\n",
+    "output": "hello\n"
+  },
+  {
+    "name": "verbatim.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "!<hello> hello\n",
+    "output": "!<hello> hello\n"
+  },
+  {
+    "name": "verbatim.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "!<hello> hello\n",
+    "output": "!<hello> hello\n"
+  },
+  {
+    "name": "verbatim.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!<hello> hello\n",
+    "output": "!<hello> hello\n"
+  }
+]

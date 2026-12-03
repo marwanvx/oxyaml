@@ -1,0 +1,121 @@
+[
+  {
+    "name": "items.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "- 123\n- 456\n- 789\n",
+    "output": "- 123\n- 456\n- 789\n"
+  },
+  {
+    "name": "items.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- 123\n- 456\n- 789\n",
+    "output": "- 123\n- 456\n- 789\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!set # comment\n- 123\n",
+    "output": "!!set # comment\n- 123\n"
+  },
+  {
+    "name": "middle-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!set # comment\n- 123\n",
+    "output": "!!set # comment\n- 123\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!set # comment 1\n# comment 2\n- 123\n",
+    "output": "!!set\n# comment 1\n# comment 2\n- 123\n"
+  },
+  {
+    "name": "middle-comments.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!set # comment 1\n# comment 2\n- 123\n",
+    "output": "!!set\n# comment 1\n# comment 2\n- 123\n"
+  },
+  {
+    "name": "nested.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "- 1\n- - 2-1\n  - 2-2\n- - - 3-1-1\n    - 3-2-1\n",
+    "output": "- 1\n- - 2-1\n  - 2-2\n- - - 3-1-1\n    - 3-2-1\n"
+  },
+  {
+    "name": "nested.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- 1\n- - 2-1\n  - 2-2\n- - - 3-1-1\n    - 3-2-1\n",
+    "output": "- 1\n- - 2-1\n  - 2-2\n- - - 3-1-1\n    - 3-2-1\n"
+  },
+  {
+    "name": "null-item.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "-\n",
+    "output": "-\n"
+  },
+  {
+    "name": "null-item.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "-\n",
+    "output": "-\n"
+  },
+  {
+    "name": "props.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "--- !!set &anchor\n- 123\n- 456\n",
+    "output": "---\n!!set &anchor\n- 123\n- 456\n"
+  },
+  {
+    "name": "props.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "--- !!set &anchor\n- 123\n- 456\n",
+    "output": "---\n!!set &anchor\n- 123\n- 456\n"
+  },
+  {
+    "name": "props-in-map.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "a: !!set &anchor\n- 123\n- 456\n",
+    "output": "a: !!set &anchor\n    - 123\n    - 456\n"
+  },
+  {
+    "name": "props-in-map.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: !!set &anchor\n- 123\n- 456\n",
+    "output": "a: !!set &anchor\n  - 123\n  - 456\n"
+  }
+]

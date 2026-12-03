@@ -1,0 +1,223 @@
+[
+  {
+    "name": "clip.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "|\n    123\n    456\n    789\n\n\n",
+    "output": "|\n  123\n  456\n  789\n"
+  },
+  {
+    "name": "clip.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "|\n    123\n    456\n    789\n\n\n",
+    "output": "|\n  123\n  456\n  789\n"
+  },
+  {
+    "name": "indent.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "|2-\n    123\n   456\n  789\n\n\n",
+    "output": "|2-\n    123\n   456\n  789\n"
+  },
+  {
+    "name": "indent.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "|2-\n    123\n   456\n  789\n\n\n",
+    "output": "|2-\n    123\n   456\n  789\n"
+  },
+  {
+    "name": "keep.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "|+\n    123\n    456\n    789\n\n\n",
+    "output": "|+\n  123\n  456\n  789\n\n\n"
+  },
+  {
+    "name": "keep.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "|+\n    123\n    456\n    789\n\n\n",
+    "output": "|+\n  123\n  456\n  789\n\n\n"
+  },
+  {
+    "name": "map.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "a: |\n  123\n  456\n  789\nb: |1\n    123\n   456\n  789\nd: |\n  123\n  456\n  789\n\nc: 0\n",
+    "output": "a: |\n  123\n  456\n  789\nb: |1\n    123\n   456\n  789\nd: |\n  123\n  456\n  789\n\nc: 0\n"
+  },
+  {
+    "name": "map.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: |\n  123\n  456\n  789\nb: |1\n    123\n   456\n  789\nd: |\n  123\n  456\n  789\n\nc: 0\n",
+    "output": "a: |\n  123\n  456\n  789\nb: |1\n    123\n   456\n  789\nd: |\n  123\n  456\n  789\n\nc: 0\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "!!str #comment\n|\n  123\n",
+    "output": "!!str #comment\n|\n  123\n"
+  },
+  {
+    "name": "middle-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!str #comment\n|\n  123\n",
+    "output": "!!str #comment\n|\n  123\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "!!str # comment 1\n# comment 2\n|\n  123\n",
+    "output": "!!str\n# comment 1\n# comment 2\n|\n  123\n"
+  },
+  {
+    "name": "middle-comments.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!str # comment 1\n# comment 2\n|\n  123\n",
+    "output": "!!str\n# comment 1\n# comment 2\n|\n  123\n"
+  },
+  {
+    "name": "newline.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "- |+\n  123\n  456\n  789\n\n\n\n- 0\n",
+    "output": "- |+\n  123\n  456\n  789\n\n\n\n- 0\n"
+  },
+  {
+    "name": "newline.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- |+\n  123\n  456\n  789\n\n\n\n- 0\n",
+    "output": "- |+\n  123\n  456\n  789\n\n\n\n- 0\n"
+  },
+  {
+    "name": "newline-unaligned.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "|\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n\n    3\n    4\n\n  5\n  6\n",
+    "output": "|\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n\n    3\n    4\n\n  5\n  6\n"
+  },
+  {
+    "name": "newline-unaligned.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "|\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n\n    3\n    4\n\n  5\n  6\n",
+    "output": "|\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n\n  1\n  2\n    3\n    4\n  5\n  6\n\n  1\n  2\n\n    3\n    4\n\n  5\n  6\n"
+  },
+  {
+    "name": "props.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "!!str &anchor |\n  123\n",
+    "output": "!!str &anchor |\n  123\n"
+  },
+  {
+    "name": "props.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!str &anchor |\n  123\n",
+    "output": "!!str &anchor |\n  123\n"
+  },
+  {
+    "name": "props-in-map.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "a: !!str &anchor |\n  123\n",
+    "output": "a: !!str &anchor |\n  123\n"
+  },
+  {
+    "name": "props-in-map.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: !!str &anchor |\n  123\n",
+    "output": "a: !!str &anchor |\n  123\n"
+  },
+  {
+    "name": "seq.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "- |\n  123\n  456\n  789\n- |1\n    123\n   456\n  789\n- 0\n",
+    "output": "- |\n  123\n  456\n  789\n- |1\n    123\n   456\n  789\n- 0\n"
+  },
+  {
+    "name": "seq.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- |\n  123\n  456\n  789\n- |1\n    123\n   456\n  789\n- 0\n",
+    "output": "- |\n  123\n  456\n  789\n- |1\n    123\n   456\n  789\n- 0\n"
+  },
+  {
+    "name": "strip.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "|-\n    123\n    456\n    789\n\n\n",
+    "output": "|-\n  123\n  456\n  789\n"
+  },
+  {
+    "name": "strip.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "|-\n    123\n    456\n    789\n\n\n",
+    "output": "|-\n  123\n  456\n  789\n"
+  },
+  {
+    "name": "trailing-comment.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "a: !!str | # hello\n  hello\n",
+    "output": "a: !!str | # hello\n  hello\n"
+  },
+  {
+    "name": "trailing-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: !!str | # hello\n  hello\n",
+    "output": "a: !!str | # hello\n  hello\n"
+  }
+]

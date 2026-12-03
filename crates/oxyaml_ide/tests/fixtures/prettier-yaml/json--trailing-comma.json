@@ -1,0 +1,28 @@
+[
+  {
+    "name": "json.yml - {\"trailingComma\":\"all\"} format 1",
+    "options": {
+      "trailingComma": "all",
+      "printWidth": 80
+    },
+    "input": "[\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  },\n  {\n    \"object-fits-within-print-width\": \"\",\n    \"TEST\": \"comma NOT here\"\n  },\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  },\n  [\n    \"object-does-not-fit-within-print-width\", \"------\",\n    \"TEST\", \"comma IS added here\"\n  ],\n  [\n    \"object-fits-within-print-width\", \"\",\n    \"TEST\", \"comma NOT here\"\n  ],\n  [\n    \"object-does-not-fit-within-print-width\", \"------\",\n    \"TEST\", \"comma NOT here — but object's now a string due to '>'\"\n  ]\n]\n",
+    "output": "[\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\",\n  },\n  { \"object-fits-within-print-width\": \"\", \"TEST\": \"comma NOT here\" },\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\",\n  },\n  [\n    \"object-does-not-fit-within-print-width\",\n    \"------\",\n    \"TEST\",\n    \"comma IS added here\",\n  ],\n  [\"object-fits-within-print-width\", \"\", \"TEST\", \"comma NOT here\"],\n  [\n    \"object-does-not-fit-within-print-width\",\n    \"------\",\n    \"TEST\",\n    \"comma NOT here — but object's now a string due to '>'\",\n  ],\n]\n"
+  },
+  {
+    "name": "json.yml - {\"trailingComma\":\"none\"} format 1",
+    "options": {
+      "trailingComma": "none",
+      "printWidth": 80
+    },
+    "input": "[\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  },\n  {\n    \"object-fits-within-print-width\": \"\",\n    \"TEST\": \"comma NOT here\"\n  },\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  },\n  [\n    \"object-does-not-fit-within-print-width\", \"------\",\n    \"TEST\", \"comma IS added here\"\n  ],\n  [\n    \"object-fits-within-print-width\", \"\",\n    \"TEST\", \"comma NOT here\"\n  ],\n  [\n    \"object-does-not-fit-within-print-width\", \"------\",\n    \"TEST\", \"comma NOT here — but object's now a string due to '>'\"\n  ]\n]\n",
+    "output": "[\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  },\n  { \"object-fits-within-print-width\": \"\", \"TEST\": \"comma NOT here\" },\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  },\n  [\n    \"object-does-not-fit-within-print-width\",\n    \"------\",\n    \"TEST\",\n    \"comma IS added here\"\n  ],\n  [\"object-fits-within-print-width\", \"\", \"TEST\", \"comma NOT here\"],\n  [\n    \"object-does-not-fit-within-print-width\",\n    \"------\",\n    \"TEST\",\n    \"comma NOT here — but object's now a string due to '>'\"\n  ]\n]\n"
+  },
+  {
+    "name": "json.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "[\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  },\n  {\n    \"object-fits-within-print-width\": \"\",\n    \"TEST\": \"comma NOT here\"\n  },\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  },\n  [\n    \"object-does-not-fit-within-print-width\", \"------\",\n    \"TEST\", \"comma IS added here\"\n  ],\n  [\n    \"object-fits-within-print-width\", \"\",\n    \"TEST\", \"comma NOT here\"\n  ],\n  [\n    \"object-does-not-fit-within-print-width\", \"------\",\n    \"TEST\", \"comma NOT here — but object's now a string due to '>'\"\n  ]\n]\n",
+    "output": "[\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\",\n  },\n  { \"object-fits-within-print-width\": \"\", \"TEST\": \"comma NOT here\" },\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\",\n  },\n  [\n    \"object-does-not-fit-within-print-width\",\n    \"------\",\n    \"TEST\",\n    \"comma IS added here\",\n  ],\n  [\"object-fits-within-print-width\", \"\", \"TEST\", \"comma NOT here\"],\n  [\n    \"object-does-not-fit-within-print-width\",\n    \"------\",\n    \"TEST\",\n    \"comma NOT here — but object's now a string due to '>'\",\n  ],\n]\n"
+  }
+]

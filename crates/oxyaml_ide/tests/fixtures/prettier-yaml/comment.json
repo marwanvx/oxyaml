@@ -1,0 +1,162 @@
+[
+  {
+    "name": "collection.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: # a.trailingComment\n  123\n  # implicitMappingValue\n\n? b\n  # explicitMappingKey\n: c\n  # explicitMappingValue\n\nd:\n  - 123\n  # sequence\n\ne:\n  - 123\n    # sequenceItem\n\nf:\n  - a\n  # b.leadingComments\n  - b\n    # b.endComments\n  - c\n    # c.endComments\n  # sequence.endComments\n# documentBody.children\n\nempty_content:\n  # hello world\n",
+    "output": "a: # a.trailingComment\n  123\n  # implicitMappingValue\n\n? b\n  # explicitMappingKey\n: c\n  # explicitMappingValue\n\nd:\n  - 123\n  # sequence\n\ne:\n  - 123\n    # sequenceItem\n\nf:\n  - a\n  # b.leadingComments\n  - b\n    # b.endComments\n  - c\n    # c.endComments\n  # sequence.endComments\n# documentBody.children\n\nempty_content:\n  # hello world\n"
+  },
+  {
+    "name": "end-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "parent:\n  one: 1\n  # two: 2\n\na:\n  b:\n   #b\n #a\n\nA:\n  B:\n #A\n   #A\n",
+    "output": "parent:\n  one: 1\n  # two: 2\n\na:\n  b:\n    #b\n  #a\n\nA:\n  B:\n  #A\n  #A\n"
+  },
+  {
+    "name": "flow-sequence-mapping.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "    a:\n      [\n        check-format, check-lint,\n        check-spelling,\n        # coverage,\n        # install-and-run-from-git,\n      ]\n\n    b:\n      {\n        a: check-format, b: check-lint,\n        c: check-spelling,\n        # d: coverage,\n        # e: install-and-run-from-git,\n      }\n\n    d:\n      # prettier-ignore\n      [\n        check-format, check-lint,\n        check-spelling,\n        # coverage,\n        # install-and-run-from-git,\n      ]\n\n    e:\n      # prettier-ignore\n      {\n        a: check-format, b: check-lint,\n        c: check-spelling,\n        # d: coverage,\n        # e: install-and-run-from-git,\n      }\n",
+    "output": "a: [\n    check-format,\n    check-lint,\n    check-spelling,\n    # coverage,\n    # install-and-run-from-git,\n  ]\n\nb: {\n    a: check-format,\n    b: check-lint,\n    c: check-spelling,\n    # d: coverage,\n    # e: install-and-run-from-git,\n  }\n\nd:\n  # prettier-ignore\n  [\n        check-format, check-lint,\n        check-spelling,\n        # coverage,\n        # install-and-run-from-git,\n      ]\n\ne:\n  # prettier-ignore\n  {\n        a: check-format, b: check-lint,\n        c: check-spelling,\n        # d: coverage,\n        # e: install-and-run-from-git,\n      }\n"
+  },
+  {
+    "name": "in-empty-item-without-newlline.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a:\n  #123",
+    "output": "a:\n  #123\n"
+  },
+  {
+    "name": "issue-8378.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "# --- comments ---\n",
+    "output": "# --- comments ---\n"
+  },
+  {
+    "name": "issue-9130.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- foo: 0\n  bar: 1\n\n  # baz: 2\n- quux: 3\n\n- foo: 0\n  bar: 1\n\n  # baz: 2\n\n  # baz: 3\n- quux: 3\n",
+    "output": "- foo: 0\n  bar: 1\n\n  # baz: 2\n- quux: 3\n\n- foo: 0\n  bar: 1\n\n  # baz: 2\n\n  # baz: 3\n- quux: 3\n"
+  },
+  {
+    "name": "issue-10922.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: bar\n\n# End Comment - Don't remove previous empty line\n",
+    "output": "foo: bar\n\n# End Comment - Don't remove previous empty line\n"
+  },
+  {
+    "name": "issue-16074.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "---\nmyDict: {}\n  # exampleKey1: value\n  # exampleKey2: value\n\nmyList: []\n  # - name: example\n  #   value: example\n\nmyOtherMap:\n  1: example\n  2: example\n  # 3: example\n\nmyOtherList:\n  - example1\n  - example2\n  # - example3\n",
+    "output": "---\nmyDict: {}\n  # exampleKey1: value\n  # exampleKey2: value\n\nmyList: []\n  # - name: example\n  #   value: example\n\nmyOtherMap:\n  1: example\n  2: example\n  # 3: example\n\nmyOtherList:\n  - example1\n  - example2\n  # - example3\n"
+  },
+  {
+    "name": "issue-20370.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: 1\nb: 2 # comment\n\n# end comment\n",
+    "output": "a: 1\nb: 2 # comment\n\n# end comment\n"
+  },
+  {
+    "name": "issue-20370-2.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "---\na: 1\n\n# end comment\n---\ntop:\n  b: 2 # comment\n\n# end comment\n---\na: {x: 1} # comment\n\n# end comment\n---\na: # comment\n\n# end comment\n",
+    "output": "---\na: 1\n\n# end comment\n---\ntop:\n  b: 2 # comment\n\n# end comment\n---\na: { x: 1 } # comment\n\n# end comment\n---\na: # comment\n\n# end comment\n"
+  },
+  {
+    "name": "issue-20370-ignore.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: 1\n# prettier-ignore\nb:   2 # comment\n\n# end comment\n",
+    "output": "a: 1\n# prettier-ignore\nb:   2 # comment\n\n# end comment\n"
+  },
+  {
+    "name": "map.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo1:\n  - foo: item1\n    bar: item1\n\n  # - foo: item2\n  #   bar: item2\n\n  # - foo: item3\n  #   bar: item3\n\n  - foo: item4\n    bar: item4\n\nfoo2:\n  - foo: item11\n    bar: item11\n\n  # - foo: item22\n  #   bar: item22\n\n  # - foo: item33\n  #   bar: item33\n",
+    "output": "foo1:\n  - foo: item1\n    bar: item1\n\n  # - foo: item2\n  #   bar: item2\n\n  # - foo: item3\n  #   bar: item3\n\n  - foo: item4\n    bar: item4\n\nfoo2:\n  - foo: item11\n    bar: item11\n\n  # - foo: item22\n  #   bar: item22\n\n  # - foo: item33\n  #   bar: item33\n"
+  },
+  {
+    "name": "map-2.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo1:\n  - foo\n\n  # - foo\n\n  # - foo\n\n  - foo\n\nfoo2:\n  - foo2\n\n  # - foo2\n\n\n\n\n  \n\n  # - foo2\n  # - foo2\n",
+    "output": "foo1:\n  - foo\n\n  # - foo\n\n  # - foo\n\n  - foo\n\nfoo2:\n  - foo2\n\n  # - foo2\n\n  # - foo2\n  # - foo2\n"
+  },
+  {
+    "name": "map-3.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo1:\n  - foo\n\n  # - foo\n\n  # - foo\n\n  - foo\n\nfoo2:\n  - foo2\n\n  # first line\n  # next line\n",
+    "output": "foo1:\n  - foo\n\n  # - foo\n\n  # - foo\n\n  - foo\n\nfoo2:\n  - foo2\n\n  # first line\n  # next line\n"
+  },
+  {
+    "name": "map-4.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "before:\n\n  # before.comment\nafter:\n  # after.comment\n\nbefore-after:\n\n  # before-after.comment\n\nnone:\n  # none.comment\nbefore(2 line):\n\n\n  # before.comment\nafter(2 line):\n  # after.comment\n\n\nbefore-after(2 line):\n\n\n  # before-after.comment\n\n\nnone(2):\n  # none.comment",
+    "output": "before:\n\n  # before.comment\nafter:\n  # after.comment\n\nbefore-after:\n\n  # before-after.comment\n\nnone:\n  # none.comment\nbefore(2 line):\n\n  # before.comment\nafter(2 line):\n  # after.comment\n\nbefore-after(2 line):\n\n  # before-after.comment\n\nnone(2):\n  # none.comment\n"
+  },
+  {
+    "name": "object.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "#6445\n\nobj:\n  # before\n\n\n  # before\n\n\n  key: value\n\n\n  # after\n\n\n  # after\n",
+    "output": "#6445\n\nobj:\n  # before\n\n  # before\n\n  key: value\n\n  # after\n\n  # after\n"
+  },
+  {
+    "name": "root.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "#hello world\n",
+    "output": "#hello world\n"
+  },
+  {
+    "name": "sequence.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "-  - a\n\n   # - b\n\n   # - c\n\n   - e\n\n-  - a\n\n   # - b\n\n   # - c\n",
+    "output": "- - a\n\n  # - b\n\n  # - c\n\n  - e\n\n- - a\n\n  # - b\n\n  # - c\n"
+  },
+  {
+    "name": "sequence-2.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- before\n\n  # before.comment\n- after\n  # after.comment\n\n- before-after\n\n  # before-after.comment\n\n- none:\n  # none.comment\n- before(2 line)\n\n\n  # before.comment\n- after(2 line)\n  # after.comment\n\n\n- before-after(2 line)\n\n\n  # before-after.comment\n\n\n- none(2)\n  # none.comment",
+    "output": "- before\n\n  # before.comment\n- after\n  # after.comment\n\n- before-after\n\n  # before-after.comment\n\n- none:\n  # none.comment\n- before(2 line)\n\n  # before.comment\n- after(2 line)\n  # after.comment\n\n- before-after(2 line)\n\n  # before-after.comment\n\n- none(2)\n  # none.comment\n"
+  },
+  {
+    "name": "set.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- 123\n  # 456\n",
+    "output": "- 123\n  # 456\n"
+  }
+]

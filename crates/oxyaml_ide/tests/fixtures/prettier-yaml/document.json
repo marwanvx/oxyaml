@@ -1,0 +1,58 @@
+[
+  {
+    "name": "directives-and-comments.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "# 123\n%YAML 1.2\n# 456\n---\n# 789\ntest\n# 000\n",
+    "output": "# 123\n%YAML 1.2\n# 456\n---\n# 789\ntest\n# 000\n"
+  },
+  {
+    "name": "end-mark.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "---\nkey: value\n...\nxxxxxxxx\n",
+    "output": "---\nkey: value\n...\nxxxxxxxx\n"
+  },
+  {
+    "name": "end-mark-2.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "---\nkey: value\n...\n---\nxxxxxxxx\n",
+    "output": "---\nkey: value\n...\n---\nxxxxxxxx\n"
+  },
+  {
+    "name": "separator.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a\n---\nb\n...\nc\n... #\nd\n...\n---\ne\n...\n#\n---\nf\n--- #\ng\n",
+    "output": "a\n---\nb\n...\nc\n... #\nd\n...\n---\ne\n...\n#\n---\nf\n--- #\ng\n"
+  },
+  {
+    "name": "with-document-head.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "---\n123\n",
+    "output": "---\n123\n"
+  },
+  {
+    "name": "with-document-head-like.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "---666\n123\n",
+    "output": "---666\n123\n"
+  },
+  {
+    "name": "without-document-head.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "123\n",
+    "output": "123\n"
+  }
+]

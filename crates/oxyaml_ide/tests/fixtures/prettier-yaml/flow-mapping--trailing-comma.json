@@ -1,0 +1,28 @@
+[
+  {
+    "name": "flow-mapping.yml - {\"trailingComma\":\"all\"} format 1",
+    "options": {
+      "trailingComma": "all",
+      "printWidth": 80
+    },
+    "input": "failing:\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  }\n\nexpected:\n  {\n    \"object-fits-within-print-width\": \"\",\n    \"TEST\": \"comma NOT here\"\n  }\n\n---\n\ndoes not suffice: >\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  }\n",
+    "output": "failing:\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\",\n  }\n\nexpected: { \"object-fits-within-print-width\": \"\", \"TEST\": \"comma NOT here\" }\n\n---\ndoes not suffice: >\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  }\n"
+  },
+  {
+    "name": "flow-mapping.yml - {\"trailingComma\":\"none\"} format 1",
+    "options": {
+      "trailingComma": "none",
+      "printWidth": 80
+    },
+    "input": "failing:\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  }\n\nexpected:\n  {\n    \"object-fits-within-print-width\": \"\",\n    \"TEST\": \"comma NOT here\"\n  }\n\n---\n\ndoes not suffice: >\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  }\n",
+    "output": "failing:\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  }\n\nexpected: { \"object-fits-within-print-width\": \"\", \"TEST\": \"comma NOT here\" }\n\n---\ndoes not suffice: >\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  }\n"
+  },
+  {
+    "name": "flow-mapping.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "failing:\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\"\n  }\n\nexpected:\n  {\n    \"object-fits-within-print-width\": \"\",\n    \"TEST\": \"comma NOT here\"\n  }\n\n---\n\ndoes not suffice: >\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  }\n",
+    "output": "failing:\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma IS added here\",\n  }\n\nexpected: { \"object-fits-within-print-width\": \"\", \"TEST\": \"comma NOT here\" }\n\n---\ndoes not suffice: >\n  {\n    \"object-does-not-fit-within-print-width\": \"------\",\n    \"TEST\": \"comma NOT here — but object's now a string due to '>'\"\n  }\n"
+  }
+]
