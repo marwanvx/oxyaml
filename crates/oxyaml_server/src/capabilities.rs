@@ -1,8 +1,8 @@
 //! Capability negotiation: the one place that decides what the server advertises.
 
 use gen_lsp_types::{
-    ClientCapabilities, InitializeResult, PositionEncodingKind, ServerCapabilities, ServerInfo,
-    TextDocumentSyncKind,
+    ClientCapabilities, DocumentLinkOptions, InitializeResult, PositionEncodingKind, RenameOptions,
+    ServerCapabilities, ServerInfo, TextDocumentSyncKind,
 };
 use oxyaml_syntax::ColumnUnit;
 
@@ -72,6 +72,15 @@ fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> Se
         }))
         .ok(),
         document_symbol_provider: Some(true.into()),
+        definition_provider: Some(true.into()),
+        rename_provider: Some(
+            RenameOptions {
+                prepare_provider: Some(true),
+                ..RenameOptions::default()
+            }
+            .into(),
+        ),
+        document_link_provider: Some(DocumentLinkOptions::default()),
         folding_range_provider: Some(true.into()),
         selection_range_provider: Some(true.into()),
         ..ServerCapabilities::default()

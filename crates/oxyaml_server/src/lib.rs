@@ -14,6 +14,7 @@ mod ide_bridge;
 mod lifecycle;
 mod limit_warnings;
 mod logging;
+mod navigation;
 mod outgoing;
 mod routes;
 mod scheduler;
