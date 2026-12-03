@@ -5,15 +5,18 @@ use std::fmt::Write as _;
 
 use indexmap::IndexSet;
 
-use oxyaml_schema::{Schema, SchemaMatch, SchemaRef, Val};
-use oxyaml_syntax::{Ast, Source, js_trim};
+use oxyaml_schema::{Schema, SchemaMatch, SchemaNode, SchemaRef, Val};
+use oxyaml_syntax::{Ast, NodeKind, Source, js_trim};
 use serde_json::{Value, json};
 
 use super::CompletionOptions;
 use super::context::{CompletionContext, CompletionObject, same_source};
 use super::insert_text::{
-    InsertOptions, get_insert_text_for_property, plain_text_from_snippet, reindex_snippets,
+    InsertOptions, SnippetSettings, get_insert_text_for_property, plain_text_from_snippet,
+    reindex_snippets,
 };
+
+use super::value::{ValueTypes, is_composite};
 
 struct ParentGroup {
     schema: SchemaRef,
@@ -31,9 +34,9 @@ pub(super) fn get_property_completions(
     sources: &[Source<'_>],
     object: &CompletionObject<'_>,
     matching_schemas: &[SchemaMatch],
-    context: &CompletionContext<'_>,
-    options: CompletionOptions<'_>,
-) -> Vec<Value> {
+    collector: &mut Collector<'_>,
+    ignore_scalars: bool,
+) {
     let source = |node| sources[ast.node(node).source.index()];
     let is_original = |candidate| {
         object
@@ -46,87 +49,144 @@ pub(super) fn get_property_completions(
                 .schema
                 .is_some_and(|schema_ref| schema.node(schema_ref).get("properties").is_some())
     });
-    let mut collector = PropertyCollector {
-        context,
-        options,
-        items: Vec::new(),
-        proposed: HashMap::new(),
-        parents: Vec::new(),
-        existing: existing_keys(object),
-        one_of_schema_matches: one_of_schema_matches(schema, matching_schemas),
-        indent_compensation: object.indent_compensation(context),
-        object_count: object.properties.len(),
-        has_colon: context.overwrite_line().contains(':'),
-        original_is_empty: object.original_is_empty,
-    };
+    collector.existing.extend(existing_keys(object));
+    collector.one_of_schema_matches = one_of_schema_matches(schema, matching_schemas);
+    collector.indent_compensation = object.indent_compensation(collector.context);
+    let has_colon = collector.context.overwrite_line().contains(':');
     for matching in matching_schemas {
+        if collector.halted {
+            break;
+        }
         let node_source = source(matching.node);
         let matches_completion_node = (!match_original
             && object
                 .node
                 .is_some_and(|node| same_source(node_source, Source::Node(node))))
-            || (!collector.has_colon
+            || (!has_colon
                 && (is_original(node_source)
                     || ast
                         .node(matching.node)
                         .parent
                         .is_some_and(|parent| is_original(source(parent)))));
-        if matches_completion_node
-            && !matching.inverted
-            && let Some(schema_ref) = matching.schema
+        let Some(schema_ref) = matching.schema else {
+            continue;
+        };
+        if matches_completion_node && !matching.inverted {
+            collector.add_schema(
+                schema,
+                schema_ref,
+                matching.closest_title.as_deref(),
+                object,
+                ignore_scalars,
+            );
+        }
+        if object
+            .parent
+            .is_some_and(|parent| same_source(node_source, parent))
         {
-            collector.add_schema(schema, schema_ref, matching.closest_title.as_deref());
+            let first_array_item = object.properties.len() == 1;
+            collector.collect_default_snippets(
+                schema,
+                schema_ref,
+                SnippetSettings {
+                    new_line_first: false,
+                    indent_first_object: !first_array_item,
+                    should_indent_with_tab: first_array_item,
+                },
+                1,
+            );
         }
     }
-
-    collector.finish()
 }
 
-struct PropertyCollector<'a> {
-    context: &'a CompletionContext<'a>,
-    options: CompletionOptions<'a>,
+pub(super) struct Collector<'a> {
+    pub(super) context: &'a CompletionContext<'a>,
+    pub(super) options: CompletionOptions<'a>,
     items: Vec<Value>,
     proposed: HashMap<String, usize>,
     parents: Vec<ParentGroup>,
-    existing: HashSet<String>,
+    pub(super) existing: HashSet<String>,
+    pub(super) halted: bool,
     one_of_schema_matches: bool,
     indent_compensation: String,
-    object_count: usize,
-    has_colon: bool,
-    original_is_empty: bool,
 }
 
-impl PropertyCollector<'_> {
-    fn add_schema(&mut self, schema: &Schema, schema_ref: SchemaRef, closest_title: Option<&str>) {
+impl<'a> Collector<'a> {
+    pub(super) fn new(context: &'a CompletionContext<'a>, options: CompletionOptions<'a>) -> Self {
+        Self {
+            context,
+            options,
+            items: Vec::new(),
+            proposed: HashMap::new(),
+            parents: Vec::new(),
+            existing: HashSet::new(),
+            halted: false,
+            one_of_schema_matches: false,
+            indent_compensation: String::new(),
+        }
+    }
+
+    pub(super) fn insert_options(&self) -> InsertOptions<'a> {
+        InsertOptions {
+            indentation: self.options.indentation,
+            single_quote: self.options.single_quote,
+            disable_default_properties: self.options.disable_default_properties,
+        }
+    }
+
+    fn add_schema(
+        &mut self,
+        schema: &Schema,
+        schema_ref: SchemaRef,
+        closest_title: Option<&str>,
+        object: &CompletionObject<'_>,
+        ignore_scalars: bool,
+    ) {
+        self.collect_default_snippets(
+            schema,
+            schema_ref,
+            SnippetSettings {
+                new_line_first: false,
+                indent_first_object: false,
+                should_indent_with_tab: self.context.overwrite_line().trim_start().starts_with('-'),
+            },
+            0,
+        );
         let node = schema.node(schema_ref);
         let max_properties = node.get("maxProperties").and_then(number_as_usize);
         let has_room = max_properties.is_none_or(|max| {
-            self.object_count < max
-                || (self.object_count == max && !js_trim(self.context.overwrite_line()).is_empty())
+            object.properties.len() < max
+                || (object.properties.len() == max
+                    && !js_trim(self.context.overwrite_line()).is_empty())
         });
 
         if has_room && let Some(Val::Obj(properties)) = node.get("properties") {
             let properties = schema.node(*properties);
             let required = string_array(schema, node.get("required"));
-            let insert_options = InsertOptions {
-                indentation: self.options.indentation,
-                single_quote: self.options.single_quote,
-                disable_default_properties: self.options.disable_default_properties,
-            };
+            let insert_options = self.insert_options();
             let indent = format!("{}{}", self.indent_compensation, self.options.indentation);
             for key in properties.keys() {
                 let Some(Val::Obj(property_ref)) = properties.get(&key) else {
                     continue;
                 };
                 let property_node = schema.node(*property_ref);
-                if self.existing.contains(key.as_ref())
-                    || truthy(property_node.get("deprecationMessage"))
+                if truthy(property_node.get("deprecationMessage"))
                     || truthy(property_node.get("doNotSuggest"))
                 {
                     continue;
                 }
+                self.add_array_property_proposal(
+                    schema,
+                    &property_node,
+                    object,
+                    &key,
+                    ignore_scalars,
+                );
+                if self.existing.contains(key.as_ref()) {
+                    continue;
+                }
                 let is_required = required.iter().any(|required| required == key.as_ref());
-                let insert_text = get_insert_text_for_property(
+                let Some(insert_text) = get_insert_text_for_property(
                     schema,
                     &key,
                     Some(*property_ref),
@@ -134,32 +194,41 @@ impl PropertyCollector<'_> {
                     &indent,
                     is_required,
                     insert_options,
-                );
+                ) else {
+                    self.halted = true;
+                    return;
+                };
                 let documentation = completion_documentation(
                     property_node.get_str("markdownDescription"),
                     property_node.get_str("description"),
                     self.options.markdown_support,
                 );
                 if !(self.options.parent_skeleton_selected_first
-                    && self.original_is_empty
+                    && object.original_is_empty
                     && !required.is_empty())
                 {
-                    let mut text =
-                        if key.starts_with(self.context.existing_key_text) && self.has_colon {
-                            key.to_string()
-                        } else {
-                            insert_text.clone()
-                        };
-                    if let Some(trimmed) = text.strip_suffix("$1") {
-                        text.truncate(trimmed.len());
-                    }
-                    text.insert_str(0, self.context.array_prefix_indentation);
-                    self.add(&key, &text, documentation, true);
+                    self.add_key_completion(&key, &insert_text, &documentation);
+                }
+                if self.halted {
+                    return;
                 }
                 if is_required {
                     self.add_to_parent(schema, schema_ref, closest_title, &key, insert_text);
                 }
             }
+        }
+
+        if matches!(object.parent, Some(Source::Node(parent)) if matches!(parent.kind, NodeKind::Seq(_)))
+            && node.get_str("type") != Some("object")
+            && !is_composite(&node)
+        {
+            self.add_schema_value_completions(
+                schema,
+                schema_ref,
+                &mut ValueTypes::default(),
+                ignore_scalars,
+                false,
+            );
         }
 
         if node.get_str("type") == Some("object")
@@ -169,10 +238,62 @@ impl PropertyCollector<'_> {
         }
     }
 
-    fn add(&mut self, label: &str, text: &str, documentation: Value, snippet_support: bool) {
-        if label.is_empty() || self.existing.contains(label) {
+    fn add_key_completion(&mut self, key: &str, insert_text: &str, documentation: &Value) {
+        let text = if key.starts_with(self.context.existing_key_text)
+            && self.context.overwrite_line().contains(':')
+        {
+            key
+        } else {
+            insert_text
+        };
+        self.add(
+            json!({
+                "kind": 10, "label": key, "insertText": text,
+                "insertTextFormat": 2, "documentation": documentation
+            }),
+            self.one_of_schema_matches,
+        );
+    }
+
+    fn add_array_property_proposal(
+        &mut self,
+        schema: &Schema,
+        property: &SchemaNode<'_>,
+        object: &CompletionObject<'_>,
+        key: &str,
+        ignore_scalars: bool,
+    ) {
+        if property.get_str("type") != Some("array")
+            || !self.context.has_empty_array_property(object, key)
+        {
             return;
         }
+        match property.get("items") {
+            Some(Val::Arr(items)) => {
+                if let Some(Val::Obj(item)) = schema.items(*items).first() {
+                    self.add_schema_value_completions(
+                        schema,
+                        *item,
+                        &mut ValueTypes::default(),
+                        ignore_scalars,
+                        true,
+                    );
+                }
+            }
+            Some(Val::Obj(item)) if schema.node(*item).get_str("type") == Some("object") => {
+                self.add_array_item_value_completion(schema, *item);
+            }
+            _ => {}
+        }
+    }
+
+    pub(super) fn add(&mut self, mut item: Value, one_of_schema_matches: bool) {
+        if self.halted {
+            return;
+        }
+        let Some(label) = item["label"].as_str().filter(|label| !label.is_empty()) else {
+            return;
+        };
         let label = label.replace('\n', "↵").replace("\\n", "↵");
         let label = if label.encode_utf16().count() > 60 {
             let short_label = format!(
@@ -189,20 +310,65 @@ impl PropertyCollector<'_> {
         } else {
             label
         };
-        let item = item_json(
-            &label,
-            text,
-            10,
-            documentation,
-            self.context,
-            snippet_support,
-        );
+        let regex = label.eq_ignore_ascii_case("regular expression");
+        let (label, text) = if regex {
+            // YLS exits the entire request's proposal loop if the documentation lookup or JSON.parse throws.
+            let Some(expression) = self.regular_expression(&item) else {
+                self.halted = true;
+                return;
+            };
+            (expression.clone(), expression)
+        } else {
+            let Some(text) = item["insertText"].as_str() else {
+                return;
+            };
+            let text = self
+                .quote_single_character(text)
+                .unwrap_or_else(|| text.strip_suffix("$1").unwrap_or(text).to_owned());
+            (label, text)
+        };
+        if self.existing.contains(&label) {
+            return;
+        }
+        let text = format!("{}{text}", self.context.array_prefix_indentation);
+        item["label"] = json!(label);
+        item["insertText"] = json!(text);
+        set_text_edit(&mut item, &text, self.context, regex);
         collect_completion_item(
             &mut self.items,
             &mut self.proposed,
             item,
-            self.one_of_schema_matches,
+            one_of_schema_matches,
         );
+    }
+
+    fn quote(&self) -> char {
+        if self.options.single_quote { '\'' } else { '"' }
+    }
+
+    fn regular_expression(&self, item: &Value) -> Option<String> {
+        let docs = item["documentation"]["value"].as_str()?;
+        let encoded = docs.split(':').nth(1)?;
+        let expression = serde_json::from_str::<Value>(encoded).ok()?;
+        let quote = self.quote();
+        Some(format!(
+            "{quote}\\{}{quote}",
+            json_value_as_string(&expression)
+        ))
+    }
+
+    fn quote_single_character(&self, text: &str) -> Option<String> {
+        if !text.contains(':') {
+            return None;
+        }
+        let rendered = snippet_markdown(text);
+        let (key, value) = rendered.split_once(':')?;
+        let value = value.trim_start_matches(oxyaml_syntax::is_js_space);
+        if key.is_empty() || key.contains('"') || !matches!(value, "'" | "\"" | "\\") {
+            return None;
+        }
+        let quote = self.quote();
+        Some(format!("{key}: {quote}\\{value}{quote}"))
     }
 
     fn add_to_parent(
@@ -241,7 +407,7 @@ impl PropertyCollector<'_> {
     }
 
     /// `YAMLCompletion.finalizeParentCompletion` (yamlCompletion.js).
-    fn finish(mut self) -> Vec<Value> {
+    pub(super) fn finish(mut self) -> Vec<Value> {
         for parent in self.parents {
             let mut offset = 0;
             let mut pieces = Vec::with_capacity(parent.insert_texts.len());
@@ -330,27 +496,30 @@ impl PropertyCollector<'_> {
         };
         if let Some(candidates) = candidates {
             for key in candidates {
-                self.add(
-                    key,
-                    &format!("{}{key}: ", self.context.array_prefix_indentation),
-                    documentation.clone(),
-                    false,
-                );
+                let mut item = json!({
+                    "kind": 10, "label": key, "insertText": format!("{key}: "),
+                    "insertTextFormat": 1
+                });
+                if !documentation.is_null() {
+                    item["documentation"] = documentation.clone();
+                }
+                self.add(item, self.one_of_schema_matches);
             }
         } else {
-            let text = format!("${{1:{label}}}: ");
-            self.add(
-                label,
-                &format!("{}{text}", self.context.array_prefix_indentation),
-                documentation,
-                true,
-            );
+            let mut item = json!({
+                "kind": 10, "label": label, "insertText": format!("${{1:{label}}}: "),
+                "insertTextFormat": 2
+            });
+            if !documentation.is_null() {
+                item["documentation"] = documentation;
+            }
+            self.add(item, self.one_of_schema_matches);
         }
     }
 }
 
 /// Placeholder rendering in `YAMLCompletion.finalizeParentCompletion` (yamlCompletion.js).
-fn snippet_markdown(text: &str) -> String {
+pub(super) fn snippet_markdown(text: &str) -> String {
     let mut rendered = String::new();
     for line in text.split_inclusive(['\n', '\r', '\u{2028}', '\u{2029}']) {
         let placeholder = line.match_indices("${").find_map(|(start, _)| {
@@ -596,7 +765,15 @@ fn item_json(
         "insertText": text,
         "insertTextFormat": if snippet_support { 2 } else { 1 }
     });
-    if context.overwrite_range.start.line == context.overwrite_range.end.line {
+    set_text_edit(&mut item, text, context, false);
+    if !documentation.is_null() {
+        item["documentation"] = documentation;
+    }
+    item
+}
+
+fn set_text_edit(item: &mut Value, text: &str, context: &CompletionContext<'_>, force: bool) {
+    if force || context.overwrite_range.start.line == context.overwrite_range.end.line {
         item["textEdit"] = json!({
             "newText": text,
             "range": {
@@ -605,10 +782,28 @@ fn item_json(
             }
         });
     }
-    if !documentation.is_null() {
-        item["documentation"] = documentation;
+}
+
+fn json_value_as_string(value: &Value) -> String {
+    match value {
+        Value::String(value) => value.clone(),
+        Value::Object(_) => "[object Object]".to_owned(),
+        Value::Array(values) => values
+            .iter()
+            .map(|value| {
+                if value.is_null() {
+                    String::new()
+                } else {
+                    json_value_as_string(value)
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Number(value) => value
+            .as_f64()
+            .map_or_else(|| value.to_string(), oxyaml_syntax::number_to_string),
+        _ => value.to_string(),
     }
-    item
 }
 
 fn completion_documentation(
@@ -622,7 +817,7 @@ fn completion_documentation(
     json!(description.unwrap_or_default())
 }
 
-fn schema_type_name(
+pub(super) fn schema_type_name(
     schema: &Schema,
     schema_ref: SchemaRef,
     closest_title: Option<&str>,

@@ -1,20 +1,22 @@
-//! Completion context and key completion, ported from yls `services/yamlCompletion.js`.
+//! Completion context and proposals from yls `services/yamlCompletion.ts`.
 
 mod context;
 mod indentation;
 mod insert_text;
 mod property;
+mod value;
 
 use std::sync::Arc;
 
 use oxyaml_schema::{ResolveError, ResolvedSchema, ValidationOptions, Validator};
 use oxyaml_syntax::{LineCol, ParseOptions, ParsedFile, Version, js_trim, parse_with};
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::doc_text::{Document, Text};
 
 use self::context::CompletionContext;
-use self::property::get_property_completions;
+use self::property::{Collector, get_property_completions};
+use self::value::get_value_completions;
 
 /// Settings and client capabilities used by `yamlCompletion.doComplete`.
 #[derive(Clone, Copy, Debug)]
@@ -50,22 +52,22 @@ pub struct CompletionList {
     pub items: Vec<Value>,
 }
 
-/// `doComplete` (`services/yamlCompletion.js`), currently collecting key/property items; value items are task 3.2.
+/// `YamlCompletion.doComplete` at the negotiated LSP position.
 pub fn complete(
     document: Document<'_>,
     file: &ParsedFile,
     position: LineCol,
     options: CompletionOptions<'_>,
     resolve_schema: impl FnOnce(usize) -> Option<CompletionSchema>,
+    registered_schemas: impl FnOnce() -> Vec<Value>,
 ) -> CompletionList {
     if !options.completion {
         return CompletionList::default();
     }
     let text = Text::new(document);
-    let mut result = CompletionList::default();
     let offset = text.offset_at(position);
     if text.text().as_bytes().get(offset.wrapping_sub(1)) == Some(&b':') {
-        return result;
+        return CompletionList::default();
     }
     let wrapped;
     let file = if js_trim(text.text()).is_empty() {
@@ -76,41 +78,8 @@ pub fn complete(
         file
     };
     let Some((doc_index, yaml_doc)) = match_offset_to_document(offset, file) else {
-        return result;
+        return CompletionList::default();
     };
-    let Some(schema_input) = resolve_schema(doc_index) else {
-        get_value_completions_stub();
-        return inline_schema_completion(document, position, result);
-    };
-    let resolved = schema_input.outcome.as_ref();
-    let Ok(resolved) = resolved else {
-        get_value_completions_stub();
-        return inline_schema_completion(document, position, result);
-    };
-    let selected = resolved.schema.sequence_item(doc_index);
-    if (selected.is_none() || schema_input.include_errors_for_sequence)
-        && !resolved.errors.is_empty()
-    {
-        return inline_schema_completion(document, position, result);
-    }
-    if let Some(line) = text.line_content(position.line)
-        && (line.contains("$schema=") || line.contains("$schema:"))
-        && (is_modeline(line) || oxyaml_syntax::cst::is_in_comment(text.text(), offset))
-    {
-        get_value_completions_stub();
-        return result;
-    }
-    let mut validator = Validator::new(
-        &resolved.schema,
-        ValidationOptions {
-            is_kubernetes: options.is_kubernetes,
-            disable_additional_properties: false,
-        },
-    )
-    .with_root_url(&schema_input.url)
-    .with_uri(&schema_input.uri)
-    .with_sequence_index(doc_index);
-
     let guessed;
     let options = if options.detect_indentation {
         guessed = indentation::guess_indentation(text, options.indentation);
@@ -123,23 +92,98 @@ pub fn complete(
     };
     let (context, selection) =
         CompletionContext::detect(text, yaml_doc, position, options.indentation.len());
-    if let Some(prepared) = context.prepare(text, yaml_doc, selection)
-        && let Some(object) = prepared.object()
+    let mut collector = Collector::new(&context, options);
+    collector.add_custom_tag_value_completions();
+
+    let schema_input = resolve_schema(doc_index);
+    let resolved = schema_input.as_ref().and_then(|input| {
+        let resolved = input.outcome.as_ref().as_ref().ok()?;
+        let selected = resolved.schema.sequence_item(doc_index);
+        (resolved.errors.is_empty() || (selected.is_some() && !input.include_errors_for_sequence))
+            .then_some((input, resolved, selected))
+    });
+    let line = text.line_content(position.line).unwrap_or_default();
+    let marker = schema_marker_end(line)
+        .filter(|_| is_modeline(line) || oxyaml_syntax::cst::is_in_comment(text.text(), offset));
+    if resolved.is_none() || marker.is_some() {
+        let mut result = CompletionList {
+            items: collector.finish(),
+        };
+        if resolved.is_none() {
+            result = inline_schema_completion(document, position, result);
+        }
+        if marker.is_some_and(|end| text.line_start(position.line as usize) + end <= offset) {
+            result
+                .items
+                .extend(registered_schemas().iter().filter_map(schema_url_item));
+        }
+        return result;
+    }
+    if let Some((schema_input, resolved, selected)) = resolved
+        && let Some(prepared) = context.prepare(text, yaml_doc, selection)
     {
         let ast = prepared.ast(text.text());
-        let matching_schemas = validator.matching_schemas(&ast, None, None, true);
-        result.items = get_property_completions(
-            &resolved.schema,
+        let schema = &resolved.schema;
+        let sources = prepared.sources();
+        let matching_schemas = Validator::new(
+            schema,
+            ValidationOptions {
+                is_kubernetes: options.is_kubernetes,
+                disable_additional_properties: false,
+            },
+        )
+        .with_root_url(&schema_input.url)
+        .with_uri(&schema_input.uri)
+        .with_sequence_index(doc_index)
+        .matching_schemas(&ast, None, None, true);
+        if let Some(object) = prepared.object() {
+            get_property_completions(
+                schema,
+                &ast,
+                &sources,
+                &object,
+                &matching_schemas,
+                &mut collector,
+                prepared.ignore_scalars,
+            );
+        }
+        get_value_completions(
+            schema,
+            selected.unwrap_or_else(|| schema.root()),
             &ast,
-            &prepared.sources(),
-            &object,
+            &sources,
+            prepared.value_target(offset),
             &matching_schemas,
-            &context,
-            options,
+            offset,
+            prepared.ignore_scalars,
+            &mut collector,
         );
     }
-    get_value_completions_stub();
-    result
+    CompletionList {
+        items: collector.finish(),
+    }
+}
+
+fn schema_marker_end(line: &str) -> Option<usize> {
+    line.match_indices("$schema").find_map(|(start, marker)| {
+        let end = start + marker.len();
+        matches!(line.as_bytes().get(end), Some(b'=' | b':')).then_some(end + 1)
+    })
+}
+
+fn schema_url_item(schema: &Value) -> Option<Value> {
+    let uri = schema["uri"].as_str()?;
+    let mut item = json!({
+        "kind": 21,
+        "label": schema["name"].as_str().unwrap_or(uri),
+        "insertText": uri,
+        "insertTextFormat": 1,
+        "insertTextMode": 1,
+    });
+    if let Some(detail) = schema["description"].as_str() {
+        item["detail"] = json!(detail);
+    }
+    Some(item)
 }
 
 fn inline_schema_completion(
@@ -190,6 +234,3 @@ fn match_offset_to_document(
     }
     (file.documents.len() == 1).then(|| (0, &file.documents[0]))
 }
-
-/// `getValueCompletions` is reserved for task 3.2.
-fn get_value_completions_stub() {}

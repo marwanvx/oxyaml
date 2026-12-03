@@ -22,7 +22,7 @@ pub use arena::{Arena, ArrRef, Map, SchemaRef, Val};
 pub use fingerprint::{Fingerprint, fingerprint};
 pub use id::SchemaId;
 pub use resolve::{MAX_EXTERNAL_DEPTH, ResolveError, resolve_schema};
-pub use schema::{Schema, Section};
+pub use schema::{Node as SchemaNode, Schema, Section};
 pub use text::{parse_schema_json, parse_schema_value};
 pub use validate::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, MAX_DEPTH,

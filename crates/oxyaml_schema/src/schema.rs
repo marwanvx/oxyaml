@@ -72,6 +72,12 @@ impl Schema {
         self.arena.arr(r)
     }
 
+    /// Render a schema value with JavaScript's JSON key ordering and number formatting.
+    #[must_use]
+    pub fn stringify_value(&self, value: &Val) -> String {
+        crate::validate::json_stringify_val(&self.arena, value)
+    }
+
     /// yls `asSchema`.
     #[must_use]
     pub fn as_section(&self, v: &Val) -> Option<Section> {

@@ -1,5 +1,7 @@
-//! Builders for the property and parent-object insert text in yls `yamlCompletion.js`.
+//! Insert text builders from yls `yamlCompletion.ts`.
 
+use std::borrow::{Borrow, Cow};
+use std::collections::HashSet;
 use std::fmt::Write as _;
 
 use oxyaml_schema::{Schema, SchemaRef, Val};
@@ -31,7 +33,7 @@ pub(super) fn get_insert_text_for_property(
     indent: &str,
     is_required: bool,
     options: InsertOptions<'_>,
-) -> String {
+) -> Option<String> {
     let property_text = snippet_escape(&to_yaml_string_scalar(key, options.single_quote));
     let result_text = format!("{property_text}:");
     let has_required_default = property
@@ -47,16 +49,17 @@ pub(super) fn get_insert_text_for_property(
                 && let Val::Obj(snippet) = &snippets[0]
                 && let Some(body) = schema.node(*snippet).get("body")
             {
-                let snippet_type = schema
-                    .node(*snippet)
-                    .get_str("type")
-                    .or(schema_type.as_deref());
-                let mut insert_text = get_insert_text_for_snippet_value(
+                let mut insert_text = SnippetStringifier {
                     schema,
-                    body,
-                    options.indentation,
-                    snippet_type == Some("array"),
-                );
+                    indentation: options.indentation,
+                    settings: SnippetSettings {
+                        new_line_first: true,
+                        indent_first_object: false,
+                        should_indent_with_tab: false,
+                    },
+                    existing: &HashSet::new(),
+                }
+                .value(body, 1)?;
                 if !matches!(insert_text.chars().next(), Some(' ' | '\n')) {
                     insert_text.insert(0, ' ');
                 }
@@ -130,7 +133,7 @@ pub(super) fn get_insert_text_for_property(
             proposal_count = proposal_count.saturating_add(examples.len());
         }
         if property_node.get("properties").is_some() {
-            return format!(
+            return Some(format!(
                 "{result_text}\n{}",
                 get_insert_text_for_object(
                     schema,
@@ -142,14 +145,14 @@ pub(super) fn get_insert_text_for_property(
                     0
                 )
                 .text
-            );
+            ));
         }
         if let Some(items) = property_node.get("items") {
             if matches!(schema_type.as_deref(), Some("array"))
                 && let Some(Val::Arr(default)) = property_node.get("default")
             {
                 if schema.items(*default).is_empty() {
-                    return format!("{result_text} []{separator_after}");
+                    return Some(format!("{result_text} []{separator_after}"));
                 }
                 let mut insert_index = 1;
                 let insert_text = get_insert_template_for_value(
@@ -159,12 +162,13 @@ pub(super) fn get_insert_text_for_property(
                     &mut insert_index,
                     options,
                     separator_after,
+                    0,
                 );
-                return format!("{result_text}{}", insert_text.trim_end());
+                return Some(format!("{result_text}{}", insert_text.trim_end()));
             }
             let item_text =
                 get_insert_text_for_array(schema, items, separator_after, 1, indent, options, 0);
-            return format!("{result_text}\n{indent}- {}", item_text.text);
+            return Some(format!("{result_text}\n{indent}- {}", item_text.text));
         }
         if proposal_count == 0 {
             value = Some(match schema_type.as_deref() {
@@ -173,24 +177,24 @@ pub(super) fn get_insert_text_for_property(
                 Some("array") => format!("\n{indent}- "),
                 Some("number" | "integer") => " ${1:0}".to_owned(),
                 Some("null") => " ${1:null}".to_owned(),
-                _ => return property_text,
+                _ => return Some(property_text),
             });
         }
     }
     if value.is_none() || (proposal_count > 1 && !has_required_default) {
         value = Some(" $1".to_owned());
     }
-    format!(
+    Some(format!(
         "{result_text}{}{separator_after}",
         value.unwrap_or_default()
-    )
+    ))
 }
 
 #[allow(
     clippy::too_many_lines,
     reason = "keeps the oracle's skeleton rules in order"
 )]
-fn get_insert_text_for_object(
+pub(super) fn get_insert_text_for_object(
     schema: &Schema,
     object: SchemaRef,
     separator_after: &str,
@@ -393,6 +397,7 @@ fn get_insert_text_for_array(
     }
 }
 
+/// `YamlCompletion.getInsertTextForGuessedValue`.
 fn get_insert_text_for_guessed_value(
     schema: &Schema,
     value: &Val,
@@ -401,27 +406,40 @@ fn get_insert_text_for_guessed_value(
 ) -> String {
     match value {
         Val::Null => "${1:null}".to_owned(),
+        Val::Str(value) if matches!(type_name, Some("number" | "integer")) => {
+            format!("${{1:{value}}}")
+        }
         Val::Str(value) => {
-            let value = if matches!(type_name, Some("number" | "integer")) {
-                value.to_string()
-            } else {
-                to_yaml_string_scalar(value, false)
-            };
+            let value = to_yaml_string_scalar(value, false);
             format!("${{1:{}}}", snippet_escape(&value))
         }
         Val::Bool(value) => format!("${{1:{value}}}"),
         Val::Num(value) => format!("${{1:{}}}", number_as_text(value)),
-        Val::Obj(_) | Val::Arr(_) => {
-            let mut index = 1;
-            get_insert_template_for_value(
-                schema,
-                value,
-                options.indentation,
-                &mut index,
-                options,
-                "",
-            )
+        Val::Obj(_) | Val::Arr(_) => get_insert_text_for_value(schema, value, type_name, options),
+    }
+}
+
+/// `YamlCompletion.getInsertTextForValue`.
+pub(super) fn get_insert_text_for_value(
+    schema: &Schema,
+    value: &Val,
+    type_name: Option<&str>,
+    options: InsertOptions<'_>,
+) -> String {
+    match value {
+        Val::Obj(_) | Val::Arr(_) => get_insert_template_for_value(
+            schema,
+            value,
+            options.indentation,
+            &mut 1,
+            options,
+            "",
+            0,
+        ),
+        Val::Str(value) if type_name == Some("string") => {
+            snippet_escape(&to_yaml_string_scalar(value, options.single_quote))
         }
+        _ => snippet_escape(&val_as_scalar_text(value).unwrap_or_default()),
     }
 }
 
@@ -432,18 +450,18 @@ fn get_insert_template_for_value(
     index: &mut usize,
     options: InsertOptions<'_>,
     separator_after: &str,
+    depth: usize,
 ) -> String {
+    if depth >= oxyaml_syntax::MAX_DEPTH {
+        return String::new();
+    }
     match value {
         Val::Arr(values) => {
             let mut text = String::from("\n");
             for value in schema.items(*values) {
                 let slot = *index;
                 *index = index.saturating_add(1);
-                let value = match value {
-                    Val::Obj(_) => "[object Object]".to_owned(),
-                    Val::Arr(_) => String::new(),
-                    _ => val_as_scalar_text(value).unwrap_or_default(),
-                };
+                let value = js_value_as_string(schema, value);
                 let _ = writeln!(text, "{indent}- ${{{slot}:{value}}}");
             }
             text
@@ -467,6 +485,7 @@ fn get_insert_template_for_value(
                         index,
                         options,
                         separator_after,
+                        depth + 1,
                     ));
                 } else {
                     let value = val_as_scalar_text(value).unwrap_or_default();
@@ -485,217 +504,194 @@ fn get_insert_template_for_value(
     }
 }
 
-fn get_insert_text_for_snippet_value(
-    schema: &Schema,
-    value: &Val,
-    indentation: &str,
-    array_root: bool,
-) -> String {
-    stringify_snippet_value(
-        schema,
-        value,
-        "",
-        1,
-        indentation,
-        true,
-        false,
-        false,
-        array_root,
-        0,
-    )
+#[derive(Clone, Copy)]
+pub(super) struct SnippetSettings {
+    pub(super) new_line_first: bool,
+    pub(super) indent_first_object: bool,
+    pub(super) should_indent_with_tab: bool,
 }
 
-#[allow(clippy::too_many_arguments)]
-#[allow(
-    clippy::too_many_lines,
-    clippy::fn_params_excessive_bools,
-    reason = "mirrors the oracle's stringifyObject options"
-)]
-fn stringify_snippet_value(
-    schema: &Schema,
-    value: &Val,
-    indent: &str,
-    depth: usize,
-    indentation: &str,
-    new_line_first: bool,
-    indent_first_object: bool,
-    should_indent_with_tab: bool,
-    array_root: bool,
-    consecutive_arrays: usize,
-) -> String {
-    let new_indent = if (depth == 0 && should_indent_with_tab) || depth > 0 {
-        format!("{indent}{indentation}")
-    } else {
-        String::new()
+impl SnippetSettings {
+    pub(super) const VALUE: Self = Self {
+        new_line_first: true,
+        indent_first_object: true,
+        should_indent_with_tab: true,
     };
-    match value {
-        Val::Arr(values) if array_root => {
-            let entries = schema
-                .items(*values)
-                .iter()
-                .enumerate()
-                .map(|(index, value)| {
-                    let key = if index == 0 {
-                        format!("- {index}")
-                    } else {
-                        format!("  {index}")
-                    };
-                    (key, value)
-                })
-                .collect::<Vec<_>>();
-            stringify_snippet_entries(
-                schema,
-                entries,
-                indent,
-                depth,
-                &new_indent,
-                indentation,
-                new_line_first,
-                indent_first_object,
-                should_indent_with_tab,
-                consecutive_arrays,
-            )
+}
+
+/// `stringifyObject` (yls `utils/json.ts`), preserving the first object's indentation within an array.
+pub(super) struct SnippetStringifier<'a> {
+    pub(super) schema: &'a Schema,
+    pub(super) indentation: &'a str,
+    pub(super) settings: SnippetSettings,
+    pub(super) existing: &'a HashSet<String>,
+}
+
+impl SnippetStringifier<'_> {
+    fn new_indent(&self, indent: &str, depth: usize) -> String {
+        if depth > 0 || self.settings.should_indent_with_tab {
+            format!("{indent}{}", self.indentation)
+        } else {
+            String::new()
         }
-        Val::Arr(values) => {
-            let values = schema.items(*values);
-            if values.is_empty() {
-                return String::new();
-            }
-            let mut result = String::new();
-            for value in values {
-                match value {
-                    Val::Obj(object) => {
-                        let prefix = "- ".repeat(consecutive_arrays + 1);
-                        let entries = object_entries(schema, *object)
-                            .into_iter()
-                            .enumerate()
-                            .map(|(index, (key, value))| {
-                                let prefix = if index == 0 {
-                                    prefix.clone()
-                                } else {
-                                    "  ".repeat(consecutive_arrays + 1)
-                                };
-                                (format!("{prefix}{key}"), value)
-                            })
-                            .collect::<Vec<_>>();
-                        result.push_str(&stringify_snippet_entries(
-                            schema,
-                            entries,
-                            indent,
-                            depth.saturating_add(1),
-                            &format!("{indent}{indentation}"),
-                            indentation,
-                            new_line_first,
-                            indent_first_object,
-                            should_indent_with_tab,
-                            consecutive_arrays.saturating_add(1),
-                        ));
-                    }
-                    Val::Arr(_) => result.push_str(&stringify_snippet_value(
-                        schema,
-                        value,
-                        indent,
-                        depth.saturating_add(1),
-                        indentation,
-                        new_line_first,
-                        indent_first_object,
-                        should_indent_with_tab,
-                        false,
-                        consecutive_arrays.saturating_add(1),
-                    )),
-                    _ => {
-                        let _ = write!(result, "\n{new_indent}- {}", snippet_literal(value));
+    }
+
+    /// `YamlCompletion.getInsertTextForSnippetValue`.
+    pub(super) fn value(&self, value: &Val, depth: usize) -> Option<String> {
+        self.stringify(value, "", depth, 0, 0)
+    }
+
+    pub(super) fn entries(&self, entries: Vec<(String, impl Borrow<Val>)>) -> Option<String> {
+        self.entries_at(entries, "", 0, 0)
+    }
+
+    fn stringify(
+        &self,
+        value: &Val,
+        indent: &str,
+        depth: usize,
+        arrays: usize,
+        nesting: usize,
+    ) -> Option<String> {
+        if nesting >= oxyaml_syntax::MAX_DEPTH {
+            return None;
+        }
+        let result = match value {
+            Val::Arr(items) => {
+                let mut depth = depth;
+                let new_indent = self.new_indent(indent, depth);
+                let mut result = String::new();
+                for value in self.schema.items(*items) {
+                    match value {
+                        Val::Obj(object) => {
+                            depth += 1;
+                            let entries = object_entries(self.schema, *object)
+                                .into_iter()
+                                .enumerate()
+                                .map(|(index, (key, value))| {
+                                    let prefix = if index == 0 { "- " } else { "  " };
+                                    (format!("{}{key}", prefix.repeat(arrays + 1)), value)
+                                })
+                                .collect();
+                            result.push_str(&self.entries_at(
+                                entries,
+                                indent,
+                                depth,
+                                nesting + 1,
+                            )?);
+                        }
+                        Val::Arr(_) => {
+                            depth += 1;
+                            result.push_str(&self.stringify(
+                                value,
+                                indent,
+                                depth,
+                                arrays + 1,
+                                nesting + 1,
+                            )?);
+                        }
+                        // Object.keys(null) fails in the oracle's prependToObject.
+                        Val::Null => return None,
+                        _ => {
+                            let _ = write!(result, "\n{new_indent}- {}", snippet_literal(value));
+                        }
                     }
                 }
+                result
             }
-            result
+            Val::Obj(object) => {
+                self.entries_at(object_entries(self.schema, *object), indent, depth, nesting)?
+            }
+            _ => snippet_literal(value),
+        };
+        Some(result)
+    }
+
+    fn entries_at(
+        &self,
+        entries: Vec<(String, impl Borrow<Val>)>,
+        indent: &str,
+        depth: usize,
+        nesting: usize,
+    ) -> Option<String> {
+        if entries.is_empty() {
+            return Some(String::new());
         }
-        Val::Obj(object) => stringify_snippet_entries(
-            schema,
-            if array_root {
-                object_entries(schema, *object)
-                    .into_iter()
-                    .enumerate()
-                    .map(|(index, (key, value))| {
-                        let key = if index == 0 && !key.starts_with('-') {
-                            format!("- {key}")
-                        } else {
-                            format!("  {key}")
-                        };
-                        (key, value)
-                    })
-                    .collect()
+        let new_indent = self.new_indent(indent, depth);
+        let mut result = if depth > 0 || self.settings.new_line_first {
+            String::from("\n")
+        } else {
+            String::new()
+        };
+        let mut is_first = true;
+        for (key, value) in entries {
+            if depth == 0 && self.existing.contains(&key) {
+                continue;
+            }
+            let value = value.borrow();
+            let is_object = matches!(value, Val::Obj(_) | Val::Arr(_) | Val::Null);
+            let colon = if is_object { ":" } else { ": " };
+            let array_compensation = if is_object
+                && (key.starts_with(oxyaml_syntax::is_js_space) || key.contains('-'))
+            {
+                self.indentation
             } else {
-                object_entries(schema, *object)
-            },
-            indent,
-            depth,
-            &new_indent,
-            indentation,
-            new_line_first,
-            indent_first_object,
-            should_indent_with_tab,
-            consecutive_arrays,
-        ),
-        _ => snippet_literal(value),
+                ""
+            };
+            let object_indent = format!("{new_indent}{array_compensation}");
+            let line_break = if is_first { "" } else { "\n" };
+            let line_indent = if depth == 0 && is_first && !self.settings.indent_first_object {
+                indent
+            } else {
+                &new_indent
+            };
+            let _ = write!(result, "{line_break}{line_indent}{key}{colon}");
+            result.push_str(&self.stringify(value, &object_indent, depth + 1, 0, nesting + 1)?);
+            is_first = false;
+        }
+        Some(result)
     }
 }
 
-#[allow(clippy::too_many_arguments)]
-fn stringify_snippet_entries<'a>(
+pub(super) fn array_snippet_entries<'a>(
     schema: &'a Schema,
-    entries: Vec<(String, &'a Val)>,
-    indent: &str,
-    depth: usize,
-    new_indent: &str,
-    indentation: &str,
-    new_line_first: bool,
-    indent_first_object: bool,
-    should_indent_with_tab: bool,
-    consecutive_arrays: usize,
-) -> String {
-    if entries.is_empty() {
-        return String::new();
-    }
-    let mut result = if (depth == 0 && new_line_first) || depth > 0 {
-        String::from("\n")
-    } else {
-        String::new()
+    value: &'a Val,
+) -> Vec<(String, Cow<'a, Val>)> {
+    let entries: Vec<_> = match value {
+        Val::Obj(object) => object_entries(schema, *object)
+            .into_iter()
+            .map(|(key, value)| (key, Cow::Borrowed(value)))
+            .collect(),
+        Val::Arr(items) => schema
+            .items(*items)
+            .iter()
+            .enumerate()
+            .map(|(index, value)| (index.to_string(), Cow::Borrowed(value)))
+            .collect(),
+        Val::Str(value) => value
+            .chars()
+            .enumerate()
+            .map(|(index, value)| {
+                (
+                    index.to_string(),
+                    Cow::Owned(Val::Str(value.to_string().into())),
+                )
+            })
+            .collect(),
+        _ => Vec::new(),
     };
-    let mut is_first = true;
-    for (key, value) in entries {
-        let is_object = matches!(value, Val::Obj(_) | Val::Arr(_) | Val::Null);
-        let colon = if is_object { ":" } else { ": " };
-        let array_compensation = if is_object
-            && (key.chars().next().is_some_and(char::is_whitespace) || key.starts_with('-'))
-        {
-            indentation
-        } else {
-            ""
-        };
-        let object_indent = format!("{new_indent}{array_compensation}");
-        let line_break = if is_first { "" } else { "\n" };
-        if depth == 0 && is_first && !indent_first_object {
-            let _ = write!(result, "{line_break}{indent}{key}{colon}");
-        } else {
-            let _ = write!(result, "{line_break}{new_indent}{key}{colon}");
-        }
-        result.push_str(&stringify_snippet_value(
-            schema,
-            value,
-            &object_indent,
-            depth.saturating_add(1),
-            indentation,
-            new_line_first,
-            indent_first_object,
-            should_indent_with_tab,
-            false,
-            0,
-        ));
-        is_first = false;
-    }
-    let _ = consecutive_arrays;
-    result
+    entries
+        .into_iter()
+        .enumerate()
+        .map(|(index, (key, value))| {
+            let prefix = if index == 0 && !key.starts_with('-') {
+                "- "
+            } else {
+                "  "
+            };
+            (format!("{prefix}{key}"), value)
+        })
+        .collect()
 }
 
 fn object_entries(schema: &Schema, object: SchemaRef) -> Vec<(String, &Val)> {
@@ -778,26 +774,30 @@ fn value_as_text(schema: &Schema, value: &Val, single_quote: bool) -> String {
     to_yaml_string_scalar(&js_value_as_string(schema, value), single_quote)
 }
 
-fn js_value_as_string(schema: &Schema, value: &Val) -> String {
-    match value {
-        Val::Null => "null".to_owned(),
-        Val::Bool(value) => value.to_string(),
-        Val::Num(value) => number_as_text(value),
-        Val::Str(value) => value.to_string(),
-        Val::Obj(_) => "[object Object]".to_owned(),
-        Val::Arr(items) => schema
-            .items(*items)
-            .iter()
-            .map(|value| {
-                if matches!(value, Val::Null) {
-                    String::new()
-                } else {
-                    js_value_as_string(schema, value)
+pub(super) fn js_value_as_string(schema: &Schema, value: &Val) -> String {
+    fn append(schema: &Schema, value: &Val, depth: usize, output: &mut String) {
+        if depth >= oxyaml_syntax::MAX_DEPTH {
+            return;
+        }
+        match value {
+            Val::Obj(_) => output.push_str("[object Object]"),
+            Val::Arr(items) => {
+                for (index, item) in schema.items(*items).iter().enumerate() {
+                    if index > 0 {
+                        output.push(',');
+                    }
+                    if !matches!(item, Val::Null) {
+                        append(schema, item, depth + 1, output);
+                    }
                 }
-            })
-            .collect::<Vec<_>>()
-            .join(","),
+            }
+            _ => output.push_str(&val_as_scalar_text(value).unwrap_or_default()),
+        }
     }
+
+    let mut output = String::new();
+    append(schema, value, 0, &mut output);
+    output
 }
 
 pub(super) fn plain_snippet_value(value: String) -> String {

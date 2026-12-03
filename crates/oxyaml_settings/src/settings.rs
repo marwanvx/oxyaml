@@ -132,6 +132,9 @@ pub struct Settings {
     pub key_ordering: bool,
     /// The indentation string derived from `[yaml] editor.tabSize`; `None` until one is set.
     pub indentation: Option<String>,
+    /// A global `editor.tabSize` applies only to completion.
+    #[serde(skip)]
+    pub global_completion_indentation: Option<String>,
     /// Completion detects document indentation unless an editor setting disables detection.
     #[serde(skip)]
     pub detect_completion_indentation: bool,
@@ -183,6 +186,7 @@ impl Default for Settings {
             },
             key_ordering: false,
             indentation: None,
+            global_completion_indentation: None,
             detect_completion_indentation: true,
             http: HttpSettings {
                 proxy: String::new(),
@@ -271,6 +275,13 @@ impl Settings {
     #[must_use]
     pub fn validation_enabled(&self) -> bool {
         self.scoped_validate.unwrap_or(self.validate)
+    }
+
+    #[must_use]
+    pub fn completion_indentation(&self) -> Option<&str> {
+        self.global_completion_indentation
+            .as_deref()
+            .or(self.indentation.as_deref())
     }
 
     fn apply_yaml(&mut self, yaml: &Map<String, Value>) {
@@ -381,7 +392,13 @@ impl Settings {
                 reason = "clamped to 0..=MAX_INDENT first"
             )]
             let count = width.clamp(0.0, MAX_INDENT) as usize;
-            self.indentation = Some(" ".repeat(count));
+            let indentation = " ".repeat(count);
+            if scoped_tab_size.is_some() {
+                self.indentation = Some(indentation);
+                self.global_completion_indentation = None;
+            } else {
+                self.global_completion_indentation = Some(indentation);
+            }
         }
     }
 }
@@ -654,7 +671,7 @@ mod tests {
             editor,
             ..Sections::default()
         });
-        settings.indentation
+        settings.completion_indentation().map(str::to_owned)
     }
 
     #[test]

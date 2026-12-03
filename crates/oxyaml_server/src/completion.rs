@@ -53,7 +53,7 @@ pub(crate) fn complete(snapshot: &Snapshot, token: &CancelToken, params: Value) 
         completion: settings.completion,
         disable_default_properties: settings.disable_default_properties,
         parent_skeleton_selected_first: settings.suggest.parent_skeleton_selected_first,
-        indentation: settings.indentation.as_deref().unwrap_or("  "),
+        indentation: settings.completion_indentation().unwrap_or("  "),
         detect_indentation: settings.detect_completion_indentation,
         snippet_support: snapshot.completion_snippet_support,
         markdown_support: snapshot.completion_markdown_support,
@@ -62,16 +62,23 @@ pub(crate) fn complete(snapshot: &Snapshot, token: &CancelToken, params: Value) 
         custom_tags: &settings.custom_tags,
         is_kubernetes: snapshot.schemas.is_kubernetes_document(uri.as_str()),
     };
-    let result = completion::complete(ide, &file, position, options, |doc_index| {
-        let yaml_doc = file.documents.get(doc_index)?;
-        let resolved = snapshot.schemas.resolve_document(&uri, yaml_doc)?;
-        Some(CompletionSchema {
-            outcome: resolved.outcome,
-            url: resolved.uri.as_str().to_owned(),
-            uri: uri.as_str().to_owned(),
-            include_errors_for_sequence: resolved.include_errors_for_sequence,
-        })
-    });
+    let result = completion::complete(
+        ide,
+        &file,
+        position,
+        options,
+        |doc_index| {
+            let yaml_doc = file.documents.get(doc_index)?;
+            let resolved = snapshot.schemas.resolve_document(&uri, yaml_doc)?;
+            Some(CompletionSchema {
+                outcome: resolved.outcome,
+                url: resolved.uri.as_str().to_owned(),
+                uri: uri.as_str().to_owned(),
+                include_errors_for_sequence: resolved.include_errors_for_sequence,
+            })
+        },
+        || snapshot.schemas.all_registered_schemas(),
+    );
     if token.is_cancelled() {
         return Err(cancelled_error());
     }

@@ -42,6 +42,7 @@ pub(crate) use collector::Collector;
 pub(crate) use drafts::DraftHooks;
 pub(crate) use object::Seen;
 pub(crate) use result::ValidationResult as Res;
+pub(crate) use value::json_stringify_val;
 
 use regex::RegexCache;
 use value::JVal;
