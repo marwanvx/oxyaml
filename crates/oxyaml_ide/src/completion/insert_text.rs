@@ -1,5 +1,7 @@
 //! Builders for the property and parent-object insert text in yls `yamlCompletion.js`.
 
+use std::fmt::Write as _;
+
 use oxyaml_schema::{Schema, SchemaRef, Val};
 use oxyaml_syntax::number_to_string;
 
@@ -17,6 +19,10 @@ pub(super) struct InsertOptions<'a> {
     pub(super) disable_default_properties: bool,
 }
 
+#[allow(
+    clippy::too_many_lines,
+    reason = "keeps the oracle's insertion rules in order"
+)]
 pub(super) fn get_insert_text_for_property(
     schema: &Schema,
     key: &str,
@@ -60,7 +66,7 @@ pub(super) fn get_insert_text_for_property(
         }
         if let Some(Val::Arr(enums)) = property_node.get("enum") {
             let values = schema.items(*enums);
-            if values.len() == 1 {
+            if values.len() == 1 && value.is_none() {
                 value = Some(format!(
                     " {}",
                     get_insert_text_for_guessed_value(
@@ -126,8 +132,16 @@ pub(super) fn get_insert_text_for_property(
         if property_node.get("properties").is_some() {
             return format!(
                 "{result_text}\n{}",
-                get_insert_text_for_object(schema, property, separator_after, indent, 1, options)
-                    .text
+                get_insert_text_for_object(
+                    schema,
+                    property,
+                    separator_after,
+                    indent,
+                    1,
+                    options,
+                    0
+                )
+                .text
             );
         }
         if let Some(items) = property_node.get("items") {
@@ -149,14 +163,14 @@ pub(super) fn get_insert_text_for_property(
                 return format!("{result_text}{}", insert_text.trim_end());
             }
             let item_text =
-                get_insert_text_for_array(schema, items, separator_after, 1, indent, options);
+                get_insert_text_for_array(schema, items, separator_after, 1, indent, options, 0);
             return format!("{result_text}\n{indent}- {}", item_text.text);
         }
         if proposal_count == 0 {
             value = Some(match schema_type.as_deref() {
                 Some("boolean" | "string" | "anyOf") => " $1".to_owned(),
                 Some("object") => format!("\n{indent}"),
-                Some("array") => format!("\n{indent}- $1"),
+                Some("array") => format!("\n{indent}- "),
                 Some("number" | "integer") => " ${1:0}".to_owned(),
                 Some("null") => " ${1:null}".to_owned(),
                 _ => return property_text,
@@ -172,14 +186,25 @@ pub(super) fn get_insert_text_for_property(
     )
 }
 
-pub(super) fn get_insert_text_for_object(
+#[allow(
+    clippy::too_many_lines,
+    reason = "keeps the oracle's skeleton rules in order"
+)]
+fn get_insert_text_for_object(
     schema: &Schema,
     object: SchemaRef,
     separator_after: &str,
     indent: &str,
     mut insert_index: usize,
     options: InsertOptions<'_>,
+    depth: usize,
 ) -> InsertText {
+    if depth >= oxyaml_syntax::MAX_DEPTH {
+        return InsertText {
+            text: String::new(),
+            next_index: insert_index,
+        };
+    }
     let object_node = schema.node(object);
     let Some(Val::Obj(properties)) = object_node.get("properties") else {
         return InsertText {
@@ -208,9 +233,9 @@ pub(super) fn get_insert_text_for_object(
                         } else {
                             val_as_scalar_text(value).unwrap_or_default()
                         };
-                        text.push_str(&format!("{indent}{key}: ${{{insert_index}:{}}}\n", value));
+                        let _ = writeln!(text, "{indent}{key}: ${{{insert_index}:{value}}}");
                     } else {
-                        text.push_str(&format!("{indent}{key}: ${insert_index}\n"));
+                        let _ = writeln!(text, "{indent}{key}: ${insert_index}");
                     }
                     insert_index = insert_index.saturating_add(1);
                 }
@@ -223,6 +248,7 @@ pub(super) fn get_insert_text_for_object(
                         insert_index,
                         indent,
                         options,
+                        depth + 1,
                     );
                     let mut array_text = array.text;
                     if array_text.contains('\n') {
@@ -240,10 +266,11 @@ pub(super) fn get_insert_text_for_object(
                             .collect::<Vec<_>>()
                             .join("\n");
                     }
-                    text.push_str(&format!(
-                        "{indent}{key}:\n{indent}{}- {array_text}\n",
+                    let _ = writeln!(
+                        text,
+                        "{indent}{key}:\n{indent}{}- {array_text}",
                         options.indentation
-                    ));
+                    );
                     insert_index = array.next_index;
                 }
                 Some("object") => {
@@ -254,8 +281,9 @@ pub(super) fn get_insert_text_for_object(
                         &format!("{indent}{}", options.indentation),
                         insert_index,
                         options,
+                        depth + 1,
                     );
-                    text.push_str(&format!("{indent}{key}:\n{}\n", nested.text));
+                    let _ = writeln!(text, "{indent}{key}:\n{}", nested.text);
                     insert_index = nested.next_index;
                 }
                 _ => {}
@@ -271,12 +299,12 @@ pub(super) fn get_insert_text_for_object(
                         key.to_string()
                     };
                     let value = val_as_scalar_text(default).unwrap_or_default();
-                    text.push_str(&format!("{indent}{name}: ${{{insert_index}:{}}}\n", value));
+                    let _ = writeln!(text, "{indent}{name}: ${{{insert_index}:{value}}}");
                     insert_index = insert_index.saturating_add(1);
                 }
                 Some("string") => {
                     let value = value_as_text(schema, default, false);
-                    text.push_str(&format!("{indent}{key}: ${{{insert_index}:{}}}\n", value));
+                    let _ = writeln!(text, "{indent}{key}: ${{{insert_index}:{value}}}");
                     insert_index = insert_index.saturating_add(1);
                 }
                 _ => {}
@@ -302,6 +330,7 @@ fn get_insert_text_for_array(
     mut insert_index: usize,
     indent: &str,
     options: InsertOptions<'_>,
+    depth: usize,
 ) -> InsertText {
     if matches!(item, Val::Null) {
         return InsertText {
@@ -351,6 +380,7 @@ fn get_insert_text_for_array(
                 &format!("{indent}  "),
                 insert_index,
                 options,
+                depth + 1,
             );
             insert_index = nested.next_index;
             nested.text.trim_start().to_owned()
@@ -411,10 +441,10 @@ fn get_insert_template_for_value(
                 *index = index.saturating_add(1);
                 let value = match value {
                     Val::Obj(_) => "[object Object]".to_owned(),
-                    Val::Arr(_) => "".to_owned(),
+                    Val::Arr(_) => String::new(),
                     _ => val_as_scalar_text(value).unwrap_or_default(),
                 };
-                text.push_str(&format!("{indent}- ${{{slot}:{value}}}\n"));
+                let _ = writeln!(text, "{indent}- ${{{slot}:{value}}}");
             }
             text
         }
@@ -426,7 +456,7 @@ fn get_insert_template_for_value(
                 };
                 let key_slot = *index;
                 *index = index.saturating_add(1);
-                text.push_str(&format!("{indent}${{{key_slot}:{key}}}:"));
+                let _ = write!(text, "{indent}${{{key_slot}:{key}}}:");
                 if matches!(value, Val::Null) {
                     text.push('\n');
                 } else if matches!(value, Val::Obj(_) | Val::Arr(_)) {
@@ -443,7 +473,7 @@ fn get_insert_template_for_value(
                     let value = snippet_escape(&format!("{value}{separator_after}"));
                     let value_slot = *index;
                     *index = index.saturating_add(1);
-                    text.push_str(&format!(" ${{{value_slot}:{value}}}\n"));
+                    let _ = writeln!(text, " ${{{value_slot}:{value}}}");
                 }
             }
             text
@@ -476,6 +506,11 @@ fn get_insert_text_for_snippet_value(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[allow(
+    clippy::too_many_lines,
+    clippy::fn_params_excessive_bools,
+    reason = "mirrors the oracle's stringifyObject options"
+)]
 fn stringify_snippet_value(
     schema: &Schema,
     value: &Val,
@@ -530,7 +565,7 @@ fn stringify_snippet_value(
             for value in values {
                 match value {
                     Val::Obj(object) => {
-                        let prefix = format!("{}", "- ".repeat(consecutive_arrays + 1));
+                        let prefix = "- ".repeat(consecutive_arrays + 1);
                         let entries = object_entries(schema, *object)
                             .into_iter()
                             .enumerate()
@@ -568,7 +603,9 @@ fn stringify_snippet_value(
                         false,
                         consecutive_arrays.saturating_add(1),
                     )),
-                    _ => result.push_str(&format!("\n{new_indent}- {}", snippet_literal(value))),
+                    _ => {
+                        let _ = write!(result, "\n{new_indent}- {}", snippet_literal(value));
+                    }
                 }
             }
             result
@@ -639,9 +676,9 @@ fn stringify_snippet_entries<'a>(
         let object_indent = format!("{new_indent}{array_compensation}");
         let line_break = if is_first { "" } else { "\n" };
         if depth == 0 && is_first && !indent_first_object {
-            result.push_str(&format!("{line_break}{indent}{key}{colon}"));
+            let _ = write!(result, "{line_break}{indent}{key}{colon}");
         } else {
-            result.push_str(&format!("{line_break}{new_indent}{key}{colon}"));
+            let _ = write!(result, "{line_break}{new_indent}{key}{colon}");
         }
         result.push_str(&stringify_snippet_value(
             schema,
@@ -734,8 +771,7 @@ fn val_as_scalar_text(value: &Val) -> Option<String> {
 fn number_as_text(value: &serde_json::Number) -> String {
     value
         .as_f64()
-        .map(number_to_string)
-        .unwrap_or_else(|| value.to_string())
+        .map_or_else(|| value.to_string(), number_to_string)
 }
 
 fn value_as_text(schema: &Schema, value: &Val, single_quote: bool) -> String {
@@ -770,7 +806,7 @@ pub(super) fn plain_snippet_value(value: String) -> String {
         let body_start = start + "${1:".len();
         if let Some(end) = value[body_start..].rfind('}') {
             let replacement = value[body_start..body_start + end].to_owned();
-            value.replace_range(start..body_start + end + 1, &replacement);
+            value.replace_range(start..=body_start + end, &replacement);
         }
     }
     value

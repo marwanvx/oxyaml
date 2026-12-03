@@ -3,7 +3,6 @@
 use super::index::{Index, NONE, Source, SourceId};
 use super::{Ast, AstId, AstKind, AstNode};
 use crate::cst;
-use crate::doc::YamlDocument;
 use crate::js::JsString;
 use crate::nodes::{Node, NodeKind, NodeRange, Pair, ScalarValue};
 use std::collections::HashMap;
@@ -86,8 +85,12 @@ pub(crate) fn collect_flow_map_range(pairs: &[Pair]) -> (usize, usize) {
 }
 
 /// `SingleYAMLDocument.updateFromInternalDocument`: `convertAST(null, doc.contents, doc, lineCounter)`.
-pub(crate) fn convert_document(doc: &YamlDocument, text: &str, lines: Option<&[usize]>) -> Ast {
-    let Some(contents) = &doc.contents else {
+pub(crate) fn convert_document(
+    contents: Option<&Node>,
+    text: &str,
+    lines: Option<&[usize]>,
+) -> Ast {
+    let Some(contents) = contents else {
         return Ast::default();
     };
     let index = Index::build(contents);

@@ -50,9 +50,9 @@ impl Fixture {
         self.client_with_settings(
             content,
             json!({}),
-            Value::Null,
-            Value::Null,
-            common::editor_capabilities(),
+            &Value::Null,
+            &Value::Null,
+            &common::editor_capabilities(),
         )
     }
 
@@ -78,11 +78,11 @@ impl Fixture {
         &self,
         content: &str,
         yaml_extra: Value,
-        yaml_editor: Value,
-        editor: Value,
-        capabilities: Value,
+        yaml_editor: &Value,
+        editor: &Value,
+        capabilities: &Value,
     ) -> Client {
-        let mut client = Client::spawn_started(&capabilities);
+        let mut client = Client::spawn_started(capabilities);
         let mut yaml = json!({
             "schemas": {self.schema_uri.clone(): "*.yaml"},
             "schemaStore": {"enable": false}
@@ -449,7 +449,7 @@ fn unknown_property_names_suggest_the_documented_placeholder() {
         }}}
     });
     let mut client =
-        fixture.client_with_settings("", json!({}), Value::Null, Value::Null, capabilities);
+        fixture.client_with_settings("", json!({}), &Value::Null, &Value::Null, &capabilities);
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     assert_eq!(result["items"].as_array().map(Vec::len), Some(1));
     assert_eq!(result["items"][0]["insertText"], json!("${1:property}: "));
@@ -474,9 +474,9 @@ fn optional_default_properties_are_omitted_from_a_disabled_default_skeleton() {
     let mut client = fixture.client_with_settings(
         "",
         json!({"disableDefaultProperties": true}),
-        Value::Null,
-        Value::Null,
-        common::editor_capabilities(),
+        &Value::Null,
+        &Value::Null,
+        &common::editor_capabilities(),
     );
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     assert_eq!(result["items"][0]["insertText"], json!("scripts:\n  "));
@@ -498,9 +498,9 @@ fn required_properties_remain_in_a_disabled_default_skeleton() {
     let mut client = fixture.client_with_settings(
         "",
         json!({"disableDefaultProperties": true}),
-        Value::Null,
-        Value::Null,
-        common::editor_capabilities(),
+        &Value::Null,
+        &Value::Null,
+        &common::editor_capabilities(),
     );
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     assert_eq!(
@@ -523,9 +523,9 @@ fn parent_skeleton_selected_first_returns_the_required_object() {
     let mut client = fixture.client_with_settings(
         "",
         json!({"suggest": {"parentSkeletonSelectedFirst": true}}),
-        Value::Null,
-        Value::Null,
-        common::editor_capabilities(),
+        &Value::Null,
+        &Value::Null,
+        &common::editor_capabilities(),
     );
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     assert_eq!(result["items"].as_array().map(Vec::len), Some(1));
@@ -546,9 +546,9 @@ fn completion_off_returns_an_empty_list() {
     let mut client = fixture.client_with_settings(
         "",
         json!({"completion": false}),
-        Value::Null,
-        Value::Null,
-        common::editor_capabilities(),
+        &Value::Null,
+        &Value::Null,
+        &common::editor_capabilities(),
     );
     assert_eq!(
         completion(&mut client, &fixture.document_uri, 0, 0),
@@ -583,9 +583,9 @@ fn plain_text_clients_do_not_receive_snippet_placeholders() {
     let mut client = fixture.client_with_settings(
         "",
         json!({}),
-        Value::Null,
-        Value::Null,
-        json!({"textDocument": {"completion": {"completionItem": {"snippetSupport": false}}}}),
+        &Value::Null,
+        &Value::Null,
+        &json!({"textDocument": {"completion": {"completionItem": {"snippetSupport": false}}}}),
     );
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     assert_eq!(result["items"][0]["insertText"], json!("name: "));
@@ -607,9 +607,9 @@ fn plain_text_clients_get_all_parent_tabstops_removed() {
     let mut client = fixture.client_with_settings(
         "",
         json!({}),
-        Value::Null,
-        Value::Null,
-        json!({"textDocument": {"completion": {"completionItem": {"snippetSupport": false}}}}),
+        &Value::Null,
+        &Value::Null,
+        &json!({"textDocument": {"completion": {"completionItem": {"snippetSupport": false}}}}),
     );
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     let parent = result["items"]
@@ -633,10 +633,247 @@ fn configured_tab_size_indents_nested_required_properties() {
     let mut client = fixture.client_with_settings(
         "",
         json!({}),
-        json!({"editor.tabSize": 4}),
-        json!({"detectIndentation": false}),
-        common::editor_capabilities(),
+        &json!({"editor.tabSize": 4}),
+        &json!({"detectIndentation": false}),
+        &common::editor_capabilities(),
     );
     let result = completion(&mut client, &fixture.document_uri, 0, 0);
     assert_eq!(result["items"][0]["insertText"], json!("spec:\n    name: "));
+}
+
+#[test]
+fn blank_line_uses_cursor_indentation_to_select_the_mapping() {
+    let fixture = Fixture::new(&json!({
+        "properties": {
+            "rootKey": {"type": "string"},
+            "outer": {
+                "properties": {
+                    "old": {"type": "string"},
+                    "nestedKey": {"type": "string"}
+                }
+            }
+        }
+    }));
+    let mut client = fixture.client("outer:\n  old: yes\n  \n");
+    let nested = completion(&mut client, &fixture.document_uri, 2, 2);
+    assert_eq!(
+        nested["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|item| &item["label"])
+            .collect::<Vec<_>>(),
+        [json!("nestedKey")].iter().collect::<Vec<_>>()
+    );
+    let root = completion(&mut client, &fixture.document_uri, 3, 0);
+    assert_eq!(root["items"][0]["label"], "rootKey");
+    assert_eq!(root["items"].as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn property_names_collect_candidates_across_schema_combinators() {
+    // autoCompletionFix.test.ts: propertyNames alternatives and intersections.
+    for (property_names, expected) in [
+        (
+            json!({"oneOf": [{"const": "Event1"}, {"const": "Event2"}]}),
+            vec!["Event1: ", "Event2: "],
+        ),
+        (
+            json!({"anyOf": [{"const": "Event1"}, {"enum": ["Event2", "Event3"]}]}),
+            vec!["Event1: ", "Event2: ", "Event3: "],
+        ),
+        (
+            json!({"allOf": [{"const": "One"}, {"enum": ["One", "Two"]}]}),
+            vec!["One: "],
+        ),
+        (
+            json!({"allOf": [{"const": "One"}, {"const": "Two"}]}),
+            vec![],
+        ),
+    ] {
+        let fixture = Fixture::new(&json!({"type": "object", "propertyNames": property_names}));
+        let mut client = fixture.client("");
+        let result = completion(&mut client, &fixture.document_uri, 0, 0);
+        let items = result["items"].as_array().unwrap();
+        assert_eq!(
+            items
+                .iter()
+                .map(|item| item["insertText"].as_str().unwrap())
+                .collect::<Vec<_>>(),
+            expected,
+            "{property_names}"
+        );
+        assert!(
+            items
+                .iter()
+                .all(|item| item["kind"] == 10 && item["insertTextFormat"] == 1)
+        );
+    }
+}
+
+#[test]
+fn array_item_completion_respects_max_properties() {
+    // autoCompletion.test.ts: arrayMaxPropertiesSchema.
+    let fixture = Fixture::new(&json!({
+        "type": "array",
+        "items": {
+            "type": "object",
+            "maxProperties": 2,
+            "properties": {
+                "prop1": {"type": "string"},
+                "prop2": {"type": "string"},
+                "prop3": {"type": "string"}
+            }
+        }
+    }));
+    for (yaml, line, col, labels) in [
+        ("- ", 0, 2, vec!["prop1", "prop2", "prop3"]),
+        ("- prop1:\n  ", 1, 2, vec!["prop2", "prop3"]),
+        ("- prop1:\n  p", 1, 3, vec!["prop2", "prop3"]),
+        ("- prop1:\n  prop2:\n  ", 2, 2, vec![]),
+    ] {
+        let mut client = fixture.client(yaml);
+        let result = completion(&mut client, &fixture.document_uri, line, col);
+        let items = result["items"].as_array().unwrap();
+        assert_eq!(
+            items
+                .iter()
+                .map(|item| item["label"].as_str().unwrap())
+                .collect::<Vec<_>>(),
+            labels
+        );
+    }
+}
+
+#[test]
+fn array_property_defaults_use_separate_parent_tab_stops() {
+    // autoCompletion.test.ts: parent skeleton array defaults.
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "title": "dummy",
+        "properties": {
+            "bar": {"type": "string", "default": "hello"},
+            "num": {"type": "number", "default": "42"},
+            "foo-two-default": {"type": "array", "default": ["foo-two-default"], "items": {"type": "string", "default": "item-default"}},
+            "foo-default-in-items": {"type": "array", "items": {"type": "string", "default": "foo-default-in-items"}},
+            "foo-default-outside": {"type": "array", "default": ["foo-default-outside"], "items": {"type": "string"}}
+        },
+        "required": ["foo-two-default", "foo-default-in-items", "foo-default-outside", "bar", "num"]
+    }));
+    let mut client = fixture.client("dummy");
+    let result = completion(&mut client, &fixture.document_uri, 0, 3);
+    let parent = result["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["label"] == "dummy")
+        .unwrap();
+    assert_eq!(
+        parent["textEdit"]["newText"],
+        concat!(
+            "bar: hello\nnum: 42\n",
+            "foo-two-default:\n  - ${1:foo-two-default}\n",
+            "foo-default-in-items:\n  - ${2:foo-default-in-items}\n",
+            "foo-default-outside:\n  - ${3:foo-default-outside}",
+        )
+    );
+}
+
+#[test]
+fn property_names_resolve_references_inside_an_empty_nested_object() {
+    // autoCompletionFix.test.ts: propertyNames keys from definitions $ref.
+    let fixture = Fixture::new(&json!({
+        "definitions": {"EventName": {"type": "string", "enum": ["None", "Event1", "Event2"]}},
+        "type": "object",
+        "properties": {"events": {"type": "object", "propertyNames": {"$ref": "#/definitions/EventName"}}},
+        "required": ["events"]
+    }));
+    let mut client = fixture.client("events:\n  ");
+    let result = completion(&mut client, &fixture.document_uri, 1, 2);
+    assert_eq!(
+        result["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|item| item["label"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        ["None", "Event1", "Event2"]
+    );
+}
+
+#[test]
+fn partial_key_on_second_document_uses_that_document() {
+    // autoCompletion.test.ts: completion on a scalar in a multi-document file.
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {"timeout": {"type": "number", "default": 60000}}
+    }));
+    let mut client = fixture.client("---\ntimeout: 10\n...\n---\ntime \n...");
+    let result = completion(&mut client, &fixture.document_uri, 4, 3);
+    assert_eq!(result["items"][0]["insertText"], "timeout: ${1:60000}");
+    assert_eq!(
+        result["items"][0]["textEdit"]["range"],
+        json!({
+            "start": {"line": 4, "character": 0},
+            "end": {"line": 4, "character": 4}
+        })
+    );
+}
+
+#[test]
+fn plain_text_clients_get_the_first_merged_choice() {
+    let fixture = Fixture::new(&json!({
+        "allOf": [
+            {"properties": {"name": {"type": "string", "default": "first"}}},
+            {"properties": {"name": {"type": "string", "default": "second"}}}
+        ]
+    }));
+    let mut client = fixture.client_with_settings(
+        "",
+        json!({}),
+        &Value::Null,
+        &Value::Null,
+        &json!({"textDocument": {"completion": {"completionItem": {"snippetSupport": false}}}}),
+    );
+    let result = completion(&mut client, &fixture.document_uri, 0, 0);
+    assert_eq!(result["items"].as_array().unwrap().len(), 1);
+    let item = &result["items"][0];
+    assert_eq!(item["insertTextFormat"], 1);
+    assert_eq!(item["insertText"], "name: first");
+    assert_eq!(item["textEdit"]["newText"], "name: first");
+}
+
+#[test]
+fn schema_modeline_does_not_suggest_yaml_properties() {
+    let fixture = Fixture::new(&json!({"properties": {"other": {"type": "string"}}}));
+    let yaml = format!(
+        "# yaml-language-server: $schema={}\nname: test\n",
+        fixture.schema_uri
+    );
+    let mut client = fixture.client(&yaml);
+    assert_eq!(
+        completion(&mut client, &fixture.document_uri, 0, 0)["items"],
+        json!([])
+    );
+}
+
+#[test]
+fn partial_pair_value_inside_root_sequence_keeps_the_original_schema_match() {
+    let fixture = Fixture::new(&json!({
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {"nested": {
+                "anyOf": [
+                    {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"], "title": "object A"},
+                    {"type": "string", "properties": {"other": {"type": "string"}}, "title": "object B"}
+                ]
+            }}
+        }
+    }));
+    let mut client = fixture.client("- nested:\n    n\n");
+    let result = completion(&mut client, &fixture.document_uri, 1, 5);
+    assert_eq!(result["items"].as_array().unwrap().len(), 1);
+    assert_eq!(result["items"][0]["label"], "other");
+    assert_eq!(result["items"][0]["insertText"], "other: ");
 }

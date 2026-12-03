@@ -132,6 +132,9 @@ pub struct Settings {
     pub key_ordering: bool,
     /// The indentation string derived from `[yaml] editor.tabSize`; `None` until one is set.
     pub indentation: Option<String>,
+    /// Completion detects document indentation unless an editor setting disables detection.
+    #[serde(skip)]
+    pub detect_completion_indentation: bool,
     pub http: HttpSettings,
     /// `[yaml]` `yaml.validate` when the client sent a boolean there. yls asks for it per document
     /// (`resolveValidationState`) and it wins over `yaml.validate`.
@@ -180,6 +183,7 @@ impl Default for Settings {
             },
             key_ordering: false,
             indentation: None,
+            detect_completion_indentation: true,
             http: HttpSettings {
                 proxy: String::new(),
                 proxy_strict_ssl: true,
@@ -354,6 +358,8 @@ impl Settings {
     fn apply_indentation(&mut self, yaml_editor: &Value, editor: &Value) {
         let scoped_tab_size = yaml_editor.get("editor.tabSize").filter(|v| js::truthy(v));
         let global_tab_size = editor.get("tabSize").filter(|v| js::truthy(v));
+        self.detect_completion_indentation = scoped_tab_size.is_none()
+            && editor.get("detectIndentation").and_then(Value::as_bool) != Some(false);
         let width = if let Some(size) = scoped_tab_size {
             let uses_tab_size = js::truthy(editor)
                 && !js::truthy(editor.get("detectIndentation").unwrap_or(&Value::Null));

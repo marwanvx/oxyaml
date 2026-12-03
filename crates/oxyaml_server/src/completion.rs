@@ -54,6 +54,7 @@ pub(crate) fn complete(snapshot: &Snapshot, token: &CancelToken, params: Value) 
         disable_default_properties: settings.disable_default_properties,
         parent_skeleton_selected_first: settings.suggest.parent_skeleton_selected_first,
         indentation: settings.indentation.as_deref().unwrap_or("  "),
+        detect_indentation: settings.detect_completion_indentation,
         snippet_support: snapshot.completion_snippet_support,
         markdown_support: snapshot.completion_markdown_support,
         single_quote: settings.format.single_quote,
@@ -82,5 +83,5 @@ fn cancelled_error() -> lsp_server::ResponseError {
 }
 
 fn completion_list_json(items: Vec<Value>) -> Value {
-    json!({"isIncomplete": false, "items": items})
+    json!({"isIncomplete": false, "items": Value::Array(items)})
 }

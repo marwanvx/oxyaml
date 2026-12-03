@@ -1,650 +1,758 @@
-//! Position and patch information needed to expose an incomplete key to schema matching.
+//! Cursor selection over the composed YAML nodes and the temporary edits used for schema matching.
 
-use oxyaml_syntax::{Ast, AstId, AstKind, LineCol, ParsedFile};
+use std::{borrow::Cow, ptr};
 
-use crate::doc_text::{Document, Range, Text};
+use oxyaml_syntax::{
+    Ast, LineCol, Node, NodeKind, NodeRange, Pair, ScalarValue, Source, YamlDocument, js_trim,
+};
 
-pub(super) struct CompletionContext {
-    pub(super) doc_index: usize,
-    pub(super) line_content: String,
+use crate::doc_text::{Range, Text, to_size};
+
+pub(super) struct CompletionContext<'a> {
+    text: Text<'a>,
+    line_content: &'a str,
     pub(super) overwrite_range: Range,
-    pub(super) existing_key_text: String,
-    pub(super) current_property_key: Option<String>,
-    pub(super) has_colon: bool,
-    pub(super) synthetic_key: Option<String>,
-    pub(super) patched_text: Option<String>,
-    pub(super) array_prefix_indentation: String,
-    pub(super) sequence_indent_compensation: String,
-    pub(super) original_node: Option<AstId>,
-    pub(super) current_key_is_falsey: bool,
-    pub(super) empty_node: bool,
-    pub(super) is_key_position: bool,
-    pub(super) skip: bool,
+    pub(super) existing_key_text: &'a str,
+    pub(super) array_prefix_indentation: &'static str,
 }
 
-impl CompletionContext {
-    pub(super) fn detect(
-        document: Document<'_>,
-        file: &ParsedFile,
-        position: LineCol,
-        indentation: &str,
-    ) -> Option<Self> {
-        let text = Text::new(document);
-        let offset = text.offset_at(position);
-        let doc_index = file
-            .documents
-            .iter()
-            .position(|doc| {
-                let start = usize::from(doc.range.start);
-                let end = usize::from(doc.range.end);
-                start <= offset && offset <= end
-            })
-            .or_else(|| (file.documents.len() == 1).then_some(0))?;
-        let line_content = text.line_content(position.line)?.to_owned();
-        let line_start = text.line_start(position.line as usize);
-        let cursor = offset.saturating_sub(line_start).min(line_content.len());
-        let suffix = line_content.get(cursor..)?;
-        let current_word = current_word(document.text, offset);
-        let word_start = offset.saturating_sub(current_word.len());
-        let word_end = word_end(document.text, offset);
-        let after_spaces = !suffix.is_empty() && suffix.bytes().all(|byte| byte == b' ');
-        let flow_key_position = flow_map_key_context(document.text, offset);
-        let is_key_position = flow_key_position
-            || (!has_unquoted_colon(&line_content[..cursor])
-                && !line_content.trim_start().starts_with('#'));
-        let skip = offset > 0 && document.text.as_bytes().get(offset - 1) == Some(&b':');
-        let line_colon = find_unquoted_colon(&line_content);
-        let has_colon = line_content.contains(':');
-        let current_property_key = (!flow_key_position
-            && is_key_position
-            && line_colon.is_some_and(|colon| colon >= cursor))
-        .then(|| line_colon.map(|colon| property_name(&line_content, colon)))
-        .flatten();
-        let ast = &file.documents[doc_index].ast;
-        let current_key_is_falsey =
-            current_property_key.is_some() && is_falsey_map_key_at_offset(ast, offset);
-        let original_node = if line_content.trim().is_empty() {
-            find_closest_node_before_offset(ast, text, position, indentation)
-        } else {
-            u32::try_from(offset)
-                .ok()
-                .and_then(|offset| ast.node_from_offset(oxyaml_syntax::TextSize::new(offset), true))
-        };
-        let array_prefix_indentation = if line_content.trim() == "-"
-            && cursor == line_content.len()
-            && !line_content.ends_with(' ')
-        {
-            " ".to_owned()
-        } else {
-            String::new()
-        };
+pub(super) struct CompletionObject<'a> {
+    pub(super) node: Option<&'a Node>,
+    pub(super) parent: Option<Source<'a>>,
+    pub(super) original: Option<&'a Node>,
+    pub(super) original_is_empty: bool,
+    pub(super) current_property: Option<&'a Pair>,
+    pub(super) properties: Vec<&'a Pair>,
+}
 
-        let line_end = line_start.saturating_add(line_content.len());
-        let (edit_start, edit_end, end_at_line_length) = if line_content.trim() == "-"
-            && cursor == line_content.len()
-            && !line_content.ends_with(' ')
-        {
-            (offset, offset, false)
-        } else if is_key_position && (!current_word.is_empty() || word_end > offset) {
-            (
-                word_start,
-                if after_spaces { line_end } else { word_end },
-                after_spaces,
-            )
-        } else {
-            (
-                offset,
-                if after_spaces { line_end } else { offset },
-                after_spaces,
-            )
-        };
-        let mut overwrite_range = Range {
-            start: text.position_at(edit_start),
-            end: if end_at_line_length {
-                LineCol {
-                    line: position.line,
-                    col: text.line_length(position.line),
-                }
-            } else if current_word.is_empty() && word_end == offset {
-                position
-            } else {
-                text.position_at(edit_end)
-            },
-        };
-        let scalar_node = u32::try_from(offset).ok().and_then(|offset| {
-            file.documents[doc_index]
-                .ast
-                .node_from_offset(oxyaml_syntax::TextSize::new(offset), true)
-        });
-        if is_key_position
-            && !flow_key_position
-            && current_property_key.is_none()
-            && line_content.trim() != "-"
-            && let Some(node) = scalar_node
-            && file.documents[doc_index]
-                .ast
-                .node(node)
-                .parent
-                .is_some_and(|parent| {
-                    matches!(
-                        file.documents[doc_index].ast.node(parent).kind,
-                        AstKind::Array { .. }
-                    )
-                })
+impl CompletionObject<'_> {
+    pub(super) fn indent_compensation(&self, context: &CompletionContext<'_>) -> String {
+        let text = context.text;
+        let mut compensation = String::new();
+        if self.properties.len() <= 1
+            && !js_trim(context.overwrite_line()).is_empty()
             && matches!(
-                file.documents[doc_index].ast.node(node).kind,
-                AstKind::String(_)
-                    | AstKind::Number { .. }
-                    | AstKind::Boolean { .. }
-                    | AstKind::Null
+                self.parent,
+                Some(Source::Node(Node {
+                    kind: NodeKind::Seq(_),
+                    ..
+                }))
             )
+            && let Some(node) = self.node
+            && let Some(dash) = text.text()[..usize::from(node.range.start)].rfind('-')
         {
-            let node = file.documents[doc_index].ast.node(node);
-            let node_start = usize::from(node.offset);
-            let node_end = usize::from(node.end());
-            if node_start <= offset && offset <= node_end {
-                overwrite_range = Range {
-                    start: text.position_at(node_start),
-                    end: text.position_at(node_end),
+            compensation.push(' ');
+            let overwritten = context
+                .overwrite_range
+                .end
+                .col
+                .saturating_sub(context.overwrite_range.start.col)
+                as usize;
+            let end = usize::from(node.range.value_end);
+            let mut end = text.text()[..end].chars().rev();
+            let mut bytes = usize::from(node.range.value_end);
+            let mut units = 0;
+            while units < overwritten {
+                let Some(ch) = end.next() else { break };
+                bytes -= ch.len_utf8();
+                units += match text.unit() {
+                    oxyaml_syntax::ColumnUnit::Utf16 => ch.len_utf16(),
+                    oxyaml_syntax::ColumnUnit::Utf8 => ch.len_utf8(),
                 };
             }
+            compensation.push_str(text.text().get(dash + 1..bytes).unwrap_or_default());
         }
-        let existing_key_text = text
-            .get_text(
-                text.offset_at(overwrite_range.start),
-                text.offset_at(overwrite_range.end),
-            )
-            .to_owned();
-        let sequence_indent_compensation = sequence_item_indent_compensation(
-            &file.documents[doc_index].ast,
-            offset,
-            document.text,
-            overwrite_range,
-        );
-        let empty_node = original_node.is_none_or(|node| {
-            matches!(ast.node(node).kind, AstKind::Null)
-                || matches!(
-                    &ast.node(node).kind,
-                    AstKind::Object { properties } if properties.is_empty()
-                )
-        });
+        compensation.push_str(context.array_prefix_indentation);
+        compensation
+    }
+}
 
-        let (synthetic_key, patched_text) = if flow_key_position && !skip {
-            let sentinel = unique_sentinel(document.text);
-            let mut patched = String::with_capacity(document.text.len() + sentinel.len() + 8);
-            patched.push_str(&document.text[..word_start]);
-            patched.push_str(&sentinel);
-            if !flow_has_key_colon(document.text, word_end) {
-                patched.push_str(": null");
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Step {
+    Item(usize),
+    Key,
+    Value,
+}
+
+#[derive(Default, Clone, PartialEq, Eq)]
+struct Path(Vec<Step>);
+
+impl Path {
+    fn parent(&self) -> Option<Self> {
+        let (_, parent) = self.0.split_last()?;
+        Some(Self(parent.to_vec()))
+    }
+
+    fn child(&self, step: Step) -> Self {
+        let mut path = self.clone();
+        path.0.push(step);
+        path
+    }
+
+    fn get<'a>(&self, root: &'a Node) -> Option<Source<'a>> {
+        let mut current = Source::Node(root);
+        for &step in &self.0 {
+            current = match (current, step) {
+                (Source::Pair(pair), Step::Key) => Source::Node(&pair.key),
+                (Source::Pair(pair), Step::Value) => Source::Node(pair.value.as_ref()?),
+                (Source::Node(node), Step::Item(i)) => match &node.kind {
+                    NodeKind::Map(map) => Source::Pair(map.items.get(i)?),
+                    NodeKind::Seq(seq) => Source::Node(seq.items.get(i)?),
+                    NodeKind::PairSeq(seq) => Source::Pair(seq.items.get(i)?),
+                    _ => return None,
+                },
+                _ => return None,
+            };
+        }
+        Some(current)
+    }
+
+    fn node<'a>(&self, root: &'a Node) -> Option<&'a Node> {
+        match self.get(root)? {
+            Source::Node(node) => Some(node),
+            Source::Pair(_) => None,
+        }
+    }
+
+    fn node_mut<'a>(&self, root: &'a mut Node) -> Option<&'a mut Node> {
+        let mut node = root;
+        let mut steps = self.0.iter();
+        while let Some(&step) = steps.next() {
+            let Step::Item(i) = step else { return None };
+            let pair = match &mut node.kind {
+                NodeKind::Map(map) => map.items.get_mut(i)?,
+                NodeKind::PairSeq(seq) => seq.items.get_mut(i)?,
+                NodeKind::Seq(seq) => {
+                    node = seq.items.get_mut(i)?;
+                    continue;
+                }
+                _ => return None,
+            };
+            node = match steps.next()? {
+                Step::Key => &mut pair.key,
+                Step::Value => pair.value.as_mut()?,
+                Step::Item(_) => return None,
+            };
+        }
+        Some(node)
+    }
+}
+
+fn visit(source: Source<'_>, path: &mut Path, visitor: &mut impl FnMut(&Path, &Node) -> bool) {
+    match source {
+        Source::Node(node) => {
+            if !visitor(path, node) {
+                return;
             }
-            patched.push_str(&document.text[word_end..]);
-            (Some(sentinel), Some(patched))
-        } else if line_content.trim().is_empty() && !document.text.trim().is_empty() {
-            (None, None)
-        } else if is_key_position && !skip && current_property_key.is_some() {
-            (None, None)
-        } else if is_key_position && !skip {
-            let sentinel = unique_sentinel(document.text);
-            let indent_len = line_content.len() - line_content.trim_start().len();
-            let indent = if indent_len == 0 && line_content.is_empty() {
-                infer_blank_line_indentation(text, position.line, indentation)
-            } else {
-                line_content[..indent_len].to_owned()
+            let pairs = match &node.kind {
+                NodeKind::Map(map) => &map.items,
+                NodeKind::PairSeq(seq) => &seq.items,
+                NodeKind::Seq(seq) => {
+                    for (i, item) in seq.items.iter().enumerate() {
+                        path.0.push(Step::Item(i));
+                        visit(Source::Node(item), path, visitor);
+                        path.0.pop();
+                    }
+                    return;
+                }
+                _ => return,
             };
-            let trimmed = &line_content[indent_len..];
-            let has_dash = trimmed.starts_with('-')
-                && trimmed[1..].chars().next().is_none_or(char::is_whitespace);
-            let prefix = if has_dash {
-                format!("{indent}- ")
-            } else {
-                indent
-            };
-            let line_start = line_start.min(document.text.len());
-            let line_end = line_end.min(document.text.len());
-            let mut patched = String::with_capacity(document.text.len() + sentinel.len() + 8);
-            patched.push_str(&document.text[..line_start]);
-            patched.push_str(&prefix);
-            patched.push_str(&sentinel);
-            patched.push(':');
-            patched.push_str(&document.text[line_end..]);
-            (Some(sentinel), Some(patched))
-        } else {
-            (None, None)
-        };
+            for (i, pair) in pairs.iter().enumerate() {
+                path.0.push(Step::Item(i));
+                visit(Source::Pair(pair), path, visitor);
+                path.0.pop();
+            }
+        }
+        Source::Pair(pair) => {
+            path.0.push(Step::Key);
+            visit(Source::Node(&pair.key), path, visitor);
+            path.0.pop();
+            if let Some(value) = &pair.value {
+                path.0.push(Step::Value);
+                visit(Source::Node(value), path, visitor);
+                path.0.pop();
+            }
+        }
+    }
+}
 
-        Some(Self {
-            doc_index,
-            line_content,
-            overwrite_range,
-            existing_key_text,
-            current_property_key,
-            has_colon,
-            synthetic_key,
-            patched_text,
-            array_prefix_indentation,
-            sequence_indent_compensation,
-            original_node,
-            current_key_is_falsey,
-            empty_node,
-            is_key_position,
-            skip,
+/// `SingleYAMLDocument.getNodeFromPosition` (yaml-documents.js).
+fn node_from_position(root: &Node, offset: usize, suffix_spaces: Option<usize>) -> Option<Path> {
+    let mut selected = None;
+    visit(
+        Source::Node(root),
+        &mut Path::default(),
+        &mut |path, node| {
+            let range = node.range;
+            let contains =
+                usize::from(range.start) <= offset && offset <= usize::from(range.value_end);
+            let null_at_line_end = suffix_spaces
+                .is_some_and(|spaces| is_null(node) && offset + spaces == usize::from(range.end));
+            if contains || null_at_line_end {
+                selected = Some(path.clone());
+                true
+            } else {
+                false
+            }
+        },
+    );
+    selected
+}
+
+/// `SingleYAMLDocument.findClosestNode` (yaml-documents.js).
+fn find_closest_node(
+    root: &Node,
+    doc_range: NodeRange,
+    text: Text<'_>,
+    offset: usize,
+    indentation: usize,
+) -> Option<Path> {
+    let mut distance = usize::from(doc_range.end);
+    let mut max_start = usize::from(doc_range.start);
+    let mut closest = None;
+    visit(
+        Source::Node(root),
+        &mut Path::default(),
+        &mut |path, node| {
+            let start = usize::from(node.range.start);
+            if start >= max_start
+                && let Some(diff) = offset.checked_sub(usize::from(node.range.value_end))
+                && diff <= distance
+            {
+                distance = diff;
+                max_start = start;
+                closest = Some(path.clone());
+            }
+            true
+        },
+    );
+
+    let position = text.position_at(offset);
+    let line_start = text.line_start(position.line as usize);
+    if text.text()[line_start..offset]
+        .bytes()
+        .all(|b| matches!(b, b' ' | b'\t'))
+        && !closest
+            .as_ref()
+            .and_then(|path| path.node(root))
+            .is_some_and(is_null)
+    {
+        return Some(proper_parent_by_indentation(
+            root,
+            text,
+            position.col as usize,
+            indentation,
+            closest,
+        ));
+    }
+    closest
+}
+
+/// `SingleYAMLDocument.getProperParentByIndentation` (yaml-documents.js).
+fn proper_parent_by_indentation(
+    root: &Node,
+    text: Text<'_>,
+    indentation: usize,
+    configured_indentation: usize,
+    closest: Option<Path>,
+) -> Path {
+    let mut path = closest.unwrap_or_default();
+    let mut root_pair = None;
+    let mut current_line = "";
+    let configured_indentation = if configured_indentation == 0 {
+        2
+    } else {
+        configured_indentation
+    };
+    loop {
+        let parent = path.parent();
+        match path.get(root) {
+            Some(Source::Node(node)) => {
+                let start = text.position_at(node.range.start);
+                let line = js_trim(text.line_content(start.line).unwrap_or_default());
+                if current_line.is_empty() {
+                    current_line = line;
+                }
+                let mut column = start.col as usize;
+                if current_line.starts_with('-')
+                    && indentation == configured_indentation
+                    && current_line == line
+                {
+                    column += indentation;
+                }
+                if column > indentation
+                    && let Some(parent) = parent
+                {
+                    path = parent;
+                    continue;
+                }
+                if column < indentation {
+                    for pair in [parent.as_ref(), root_pair.as_ref()].into_iter().flatten() {
+                        if matches!(
+                            pair.get(root),
+                            Some(Source::Pair(Pair { value: Some(_), .. }))
+                        ) {
+                            return pair.child(Step::Value);
+                        }
+                    }
+                }
+                return path;
+            }
+            Some(Source::Pair(_)) => {
+                root_pair = Some(path);
+                path = parent.unwrap_or_default();
+            }
+            None => return path,
+        }
+    }
+}
+
+pub(super) struct SelectedNode<'a> {
+    node: Option<Path>,
+    found_by_closest: bool,
+    position: LineCol,
+    offset: usize,
+    word: &'a str,
+}
+
+impl<'a> CompletionContext<'a> {
+    pub(super) fn overwrite_line(&self) -> &'a str {
+        self.text
+            .line_with_break(self.overwrite_range.start.line as usize)
+            .unwrap_or(self.text.text())
+    }
+
+    /// Node selection and overwrite range from `YAMLCompletion.doComplete`.
+    pub(super) fn detect(
+        text: Text<'a>,
+        doc: &YamlDocument,
+        position: LineCol,
+        indentation: usize,
+    ) -> (Self, SelectedNode<'a>) {
+        let offset = text.offset_at(position);
+        let whole_line = text
+            .line_with_break(position.line as usize)
+            .unwrap_or(text.text());
+        let line_start = text.line_start(position.line as usize);
+        let cursor = offset.saturating_sub(line_start).min(whole_line.len());
+        let (prefix, suffix) = whole_line.split_at(cursor);
+        let after = suffix.strip_suffix('\n').unwrap_or(suffix);
+        let suffix_spaces =
+            (!after.is_empty() && after.bytes().all(|b| b == b' ')).then_some(after.len());
+        let found_by_closest = js_trim(whole_line).is_empty();
+        let node = doc.contents.as_ref().and_then(|root| {
+            if found_by_closest {
+                find_closest_node(root, doc.range, text, offset, indentation)
+            } else {
+                node_from_position(root, offset, suffix_spaces)
+            }
+        });
+        let scalar = doc
+            .contents
+            .as_ref()
+            .and_then(|root| node.as_ref()?.node(root))
+            .and_then(|node| Some((node.range, &node.as_scalar()?.value)));
+        let word = current_word(text.text(), offset);
+        let mut array_prefix_indentation = "";
+        let overwrite_range = if suffix_spaces.is_some() {
+            let mut start = position;
+            if scalar.is_some() && !found_by_closest && js_trim(whole_line) != "-" {
+                let partial = unfinished_scalar(prefix);
+                start = text.position_at(offset - partial.len());
+            }
+            Range {
+                start,
+                end: LineCol {
+                    line: position.line,
+                    col: text.line_length(position.line),
+                },
+            }
+        } else if let Some((range, _)) = scalar.filter(|(_, value)| is_text_null(value)) {
+            let mut start = text.position_at(range.start);
+            let mut end = text.position_at(range.end);
+            start.col += 1;
+            end.col += 1;
+            Range { start, end }
+        } else if let Some((range, _)) = scalar.filter(|(_, value)| value.js_value().truthy()) {
+            Range {
+                start: text.position_at(range.start),
+                end: text.position_at(range.value_end),
+            }
+        } else if matches!(scalar, Some((_, ScalarValue::Null))) && word == "-" {
+            array_prefix_indentation = " ";
+            Range {
+                start: position,
+                end: position,
+            }
+        } else {
+            let mut start = offset - word.len();
+            if start > 0 && text.text().as_bytes()[start - 1] == b'"' {
+                start -= 1;
+            }
+            Range {
+                start: text.position_at(start),
+                end: position,
+            }
+        };
+        let existing_key_text = text.get_text(
+            text.offset_at(overwrite_range.start),
+            text.offset_at(overwrite_range.end),
+        );
+        let line_content = whole_line.strip_suffix('\n').unwrap_or(whole_line);
+        (
+            Self {
+                text,
+                line_content,
+                overwrite_range,
+                existing_key_text,
+                array_prefix_indentation,
+            },
+            SelectedNode {
+                node,
+                found_by_closest,
+                position,
+                offset,
+                word,
+            },
+        )
+    }
+
+    /// The AST edits performed by `YAMLCompletion.doComplete` before collecting items.
+    #[allow(
+        clippy::too_many_lines,
+        reason = "keeps the oracle's node selection branches in order"
+    )]
+    pub(super) fn prepare(
+        &self,
+        text: Text<'a>,
+        doc: &'a YamlDocument,
+        selection: SelectedNode<'a>,
+    ) -> Option<PreparedDocument<'a>> {
+        let SelectedNode {
+            mut node,
+            mut found_by_closest,
+            position,
+            offset,
+            word,
+        } = selection;
+        let mut contents = doc.contents.as_ref().map(Cow::Borrowed);
+        if node.is_none() {
+            if let Some(root) = contents
+                .as_deref()
+                .filter(|root| root.as_scalar().is_none())
+            {
+                node = find_closest_node(root, doc.range, text, offset, 2);
+                found_by_closest = true;
+            } else {
+                let end = to_size(offset.saturating_add(1).min(text.text().len()));
+                contents = Some(Cow::Owned(Node::mapping(
+                    NodeRange {
+                        start: to_size(offset),
+                        value_end: end,
+                        end,
+                    },
+                    Vec::new(),
+                )));
+                node = Some(Path::default());
+            }
+        }
+        let mut original = node?;
+        let root = contents.as_mut()?;
+        let selected = original.node(root)?;
+        let original_is_empty = is_null(selected)
+            || matches!(&selected.kind, NodeKind::Map(map) if map.items.is_empty());
+        let mut target = original.clone();
+        let mut current_property = None;
+        let mut detached = None;
+        let mut original_replaced = false;
+        let whitespace = js_trim(self.line_content).is_empty();
+        let after_dash = text.text().as_bytes().get(offset.wrapping_sub(1)) == Some(&b'-');
+        if self.line_content.is_empty() {
+            target = Path::default();
+        } else if let Some(parent) = original.parent() {
+            if let Some(scalar) = selected.as_scalar() {
+                let truthy = scalar.value.js_value().truthy();
+                let null = matches!(scalar.value, ScalarValue::Null);
+                match parent.get(root)? {
+                    Source::Pair(pair) => {
+                        let map_path = parent.parent()?;
+                        if original.0.last() == Some(&Step::Key) {
+                            if !truthy {
+                                return None;
+                            }
+                            target = map_path;
+                            current_property = Some(parent);
+                        } else if (truthy && whitespace)
+                            || (null
+                                && found_by_closest
+                                && contains_empty_pair(map_path.node(root)?))
+                        {
+                            target = map_path;
+                        } else if (truthy && !self.line_content.contains(':'))
+                            || (null
+                                && position.line != text.position_at(pair.key.range.start).line
+                                && position.col > text.position_at(pair.key.range.start).col)
+                        {
+                            let map = temp_object(word, selected.range);
+                            if truthy
+                                && matches!(root.kind, NodeKind::Seq(_) | NodeKind::PairSeq(_))
+                            {
+                                // The root sequence's indexOf(pair) can't find a pair inside an item map.
+                                detached = Some(DetachedObject::PartialKey(map));
+                            } else {
+                                let index = map_property_index(map_path.node(root)?, pair)?;
+                                let NodeKind::Map(parent_map) =
+                                    &mut map_path.node_mut(root.to_mut())?.kind
+                                else {
+                                    return None;
+                                };
+                                parent_map.items.get_mut(index)?.value = Some(map);
+                                target = map_path.child(Step::Item(index)).child(Step::Value);
+                                original_replaced = target == original;
+                                current_property = Some(target.child(Step::Item(0)));
+                            }
+                        } else if null && position.col == text.position_at(pair.key.range.start).col
+                        {
+                            target = map_path;
+                        }
+                    }
+                    Source::Node(Node {
+                        kind: NodeKind::Seq(_),
+                        ..
+                    }) => {
+                        if null || (truthy && !whitespace) {
+                            let map = temp_object(
+                                if null && after_dash { "" } else { word },
+                                selected.range,
+                            );
+                            let delete = sequence_index(&scalar.value);
+                            let NodeKind::Seq(seq) = &mut parent.node_mut(root.to_mut())?.kind
+                            else {
+                                return None;
+                            };
+                            if let Some(index) = delete.filter(|i| *i < seq.items.len()) {
+                                seq.items.remove(index);
+                                if let Some(Step::Item(selected)) = original.0.last_mut() {
+                                    original_replaced = *selected == index;
+                                    *selected -= usize::from(*selected > index);
+                                }
+                            }
+                            target = parent.child(Step::Item(seq.items.len()));
+                            seq.items.push(map);
+                        } else if truthy {
+                            target = parent;
+                        }
+                    }
+                    Source::Node(_) => {}
+                }
+            }
+        } else {
+            match &selected.kind {
+                NodeKind::Scalar(_) => {
+                    let map = temp_object(word, selected.range);
+                    *root = Cow::Owned(map);
+                    original_replaced = true;
+                    current_property = Some(Path::default().child(Step::Item(0)));
+                }
+                NodeKind::Map(map) => {
+                    if let Some(index) = map.items.iter().rposition(|pair| {
+                        pair.value
+                            .as_ref()
+                            .is_some_and(|value| usize::from(value.range.start) == offset + 1)
+                    }) {
+                        target = target.child(Step::Item(index)).child(Step::Value);
+                    }
+                }
+                NodeKind::Seq(_) if !after_dash => detached = Some(DetachedObject::ArrayItems),
+                _ => {}
+            }
+        }
+        let object = target.node(root)?;
+        if detached.is_none() && !matches!(object.kind, NodeKind::Map(_)) {
+            return None;
+        }
+        Some(PreparedDocument {
+            contents: contents?,
+            ast: &doc.ast,
+            target,
+            original: (!original_replaced).then_some(original),
+            original_is_empty,
+            current_property,
+            detached,
         })
     }
 }
 
-fn is_falsey_map_key_at_offset(ast: &Ast, offset: usize) -> bool {
-    ast.ids().any(|id| {
-        let AstKind::Property { key: Some(key), .. } = ast.node(id).kind else {
-            return false;
+/// AST identities for completion are source nodes. Resolved aliases can have the same source as their anchors.
+pub(super) fn same_source(left: Source<'_>, right: Source<'_>) -> bool {
+    match (left, right) {
+        (Source::Node(a), Source::Node(b)) => ptr::eq(a, b),
+        (Source::Pair(a), Source::Pair(b)) => ptr::eq(a, b),
+        _ => false,
+    }
+}
+
+pub(super) struct PreparedDocument<'a> {
+    contents: Cow<'a, Node>,
+    ast: &'a Ast,
+    target: Path,
+    original: Option<Path>,
+    original_is_empty: bool,
+    current_property: Option<Path>,
+    detached: Option<DetachedObject>,
+}
+
+enum DetachedObject {
+    ArrayItems,
+    PartialKey(Node),
+}
+
+impl PreparedDocument<'_> {
+    pub(super) fn ast(&self, text: &str) -> Cow<'_, Ast> {
+        match &self.contents {
+            Cow::Borrowed(_) => Cow::Borrowed(self.ast),
+            Cow::Owned(contents) => Cow::Owned(Ast::from_contents(contents, text)),
+        }
+    }
+
+    pub(super) fn sources(&self) -> Vec<Source<'_>> {
+        self.contents.sources()
+    }
+
+    pub(super) fn object(&self) -> Option<CompletionObject<'_>> {
+        let root = &self.contents;
+        let target = self.target.node(root)?;
+        let node = match &self.detached {
+            Some(DetachedObject::ArrayItems) => None,
+            Some(DetachedObject::PartialKey(node)) => Some(node),
+            None => Some(target),
         };
-        let node = ast.node(key);
-        if offset < usize::from(node.offset) || offset > usize::from(node.end()) {
-            return false;
-        }
-        match &node.kind {
-            AstKind::String(value) => value.to_lossy().is_empty(),
-            AstKind::Number { value, .. } => *value == 0.0 || value.is_nan(),
-            AstKind::Boolean { value, .. } => !value,
-            AstKind::Null => true,
-            _ => false,
-        }
+        let properties: Vec<&Pair> = match node.map_or(&target.kind, |node| &node.kind) {
+            NodeKind::Map(map) => map.items.iter().collect(),
+            NodeKind::Seq(seq) if node.is_none() => seq
+                .items
+                .iter()
+                .filter_map(|item| match &item.kind {
+                    NodeKind::Map(map) => Some(&map.items),
+                    _ => None,
+                })
+                .flatten()
+                .collect(),
+            _ => return None,
+        };
+        let current_property = if matches!(self.detached, Some(DetachedObject::PartialKey(_))) {
+            properties.first().copied()
+        } else {
+            self.current_property
+                .as_ref()
+                .and_then(|path| match path.get(root) {
+                    Some(Source::Pair(pair)) => Some(pair),
+                    _ => None,
+                })
+        };
+        Some(CompletionObject {
+            node,
+            parent: if self.detached.is_none() {
+                self.target.parent().and_then(|path| path.get(root))
+            } else {
+                None
+            },
+            original: self.original.as_ref().and_then(|path| path.node(root)),
+            original_is_empty: self.original_is_empty,
+            current_property,
+            properties,
+        })
+    }
+}
+
+/// `YAMLMap.set` uses the first matching key, even when the YAML has duplicate keys.
+fn map_property_index(node: &Node, pair: &Pair) -> Option<usize> {
+    let NodeKind::Map(map) = &node.kind else {
+        return None;
+    };
+    map.items.iter().position(|candidate| {
+        ptr::eq(candidate, pair)
+            || pair
+                .key
+                .as_scalar()
+                .zip(candidate.key.as_scalar())
+                .is_some_and(|(key, other)| key.value.js_strict_eq(&other.value))
     })
 }
 
-fn find_closest_node_before_offset(
-    ast: &Ast,
-    text: Text<'_>,
-    position: LineCol,
-    indentation: &str,
-) -> Option<AstId> {
-    let source = text.text();
-    let offset = text.offset_at(position);
-    let offset = u32::try_from(offset).ok()?;
-    let closest = ast
-        .ids()
-        .filter(|id| effective_node_end(ast.node(*id), source) <= offset)
-        .min_by_key(|id| {
-            let node = ast.node(*id);
-            (
-                offset.saturating_sub(effective_node_end(node, source)),
-                u32::MAX.saturating_sub(u32::from(node.offset)),
-            )
-        })?;
-    if matches!(ast.node(closest).kind, AstKind::Null) {
-        return Some(closest);
-    }
-    Some(find_proper_parent_by_indentation(
-        ast,
-        text,
-        position.col as usize,
-        indentation.len(),
-        closest,
-    ))
+fn is_text_null(value: &ScalarValue) -> bool {
+    matches!(value, ScalarValue::String(text) if text == "null")
 }
 
-fn find_proper_parent_by_indentation(
-    ast: &Ast,
-    text: Text<'_>,
-    indentation: usize,
-    configured_indentation: usize,
-    mut node: AstId,
-) -> AstId {
-    let mut root_parent = None;
-    let start_position = text.position_at(ast.node(node).offset);
-    let current_line = text
-        .line_content(start_position.line)
-        .unwrap_or_default()
-        .trim()
-        .to_owned();
-    loop {
-        if matches!(ast.node(node).kind, AstKind::Property { .. }) {
-            root_parent = Some(node);
-            let Some(parent) = ast.node(node).parent else {
-                return node;
-            };
-            node = parent;
-            continue;
-        }
-
-        let start = ast.node(node).offset;
-        let start_position = text.position_at(start);
-        let line = text.line_content(start_position.line).unwrap_or_default();
-        let mut node_indentation = start_position.col as usize;
-        if current_line.starts_with('-')
-            && indentation == configured_indentation
-            && current_line == line.trim()
-        {
-            node_indentation = node_indentation.saturating_add(indentation);
-        }
-        if node_indentation > indentation && node_indentation > 0 {
-            if let Some(parent) = ast.node(node).parent {
-                node = parent;
-                continue;
-            }
-        } else if node_indentation < indentation {
-            if let Some(value) = ast
-                .node(node)
-                .parent
-                .and_then(|parent| property_value(ast, parent))
-            {
-                return value;
-            }
-            if let Some(value) = root_parent.and_then(|parent| property_value(ast, parent)) {
-                return value;
-            }
-        } else {
-            return node;
-        }
-        return node;
-    }
-}
-
-fn property_value(ast: &Ast, property: AstId) -> Option<AstId> {
-    match ast.node(property).kind {
-        AstKind::Property { value, .. } => value,
-        _ => None,
-    }
-}
-
-fn effective_node_end(node: &oxyaml_syntax::AstNode, source: &str) -> u32 {
-    let end = usize::from(node.end()).min(source.len());
-    let end = source[..end].trim_end_matches(['\r', '\n']).len();
-    u32::try_from(end).unwrap_or(u32::MAX)
-}
-
-fn infer_blank_line_indentation(text: Text<'_>, line: u32, indentation: &str) -> String {
-    for previous in (0..line).rev() {
-        let Some(content) = text.line_content(previous) else {
-            continue;
-        };
-        let trimmed = content.trim_end();
-        if trimmed.trim().is_empty() || trimmed.trim_start().starts_with('#') {
-            continue;
-        }
-        let indent_len = content.len() - content.trim_start().len();
-        let current_indent = &content[..indent_len];
-        if trimmed.ends_with(':') || trimmed.trim_start() == "-" {
-            return format!("{current_indent}{indentation}");
-        }
-        break;
-    }
-    let mut next = line.saturating_add(1);
-    while let Some(content) = text.line_content(next) {
-        let trimmed = content.trim_start();
-        if trimmed.is_empty() || trimmed.starts_with('#') {
-            next = next.saturating_add(1);
-            continue;
-        }
-        let indent_len = content.len() - trimmed.len();
-        return content[..indent_len].to_owned();
-    }
-    String::new()
-}
-
-fn sequence_item_indent_compensation(
-    ast: &Ast,
-    offset: usize,
-    source: &str,
-    overwrite_range: Range,
-) -> String {
-    let Ok(offset) = u32::try_from(offset) else {
-        return String::new();
-    };
-    let Some(mut item) = ast.node_from_offset(oxyaml_syntax::TextSize::new(offset), true) else {
-        return String::new();
-    };
-    loop {
-        let Some(parent) = ast.node(item).parent else {
-            return String::new();
-        };
-        if matches!(ast.node(parent).kind, AstKind::Array { .. }) {
-            break;
-        }
-        item = parent;
-    }
-    let node = ast.node(item);
-    let start = usize::from(node.offset);
-    let end = usize::from(node.end());
-    let Some(dash) = source
-        .get(..start.min(source.len()))
-        .and_then(|prefix| prefix.rfind('-'))
-    else {
-        return String::new();
-    };
-    let overwritten_units = overwrite_range
-        .end
-        .col
-        .saturating_sub(overwrite_range.start.col) as usize;
-    let node_end = end.min(source.len());
-    let node_end_units = source[..node_end].encode_utf16().count();
-    let compensation_end_units = node_end_units.saturating_sub(overwritten_units);
-    let compensation_end = byte_offset_at_utf16(source, compensation_end_units);
-    let suffix = source
-        .get(dash.saturating_add(1)..compensation_end)
-        .unwrap_or_default();
-    format!(" {suffix}")
-}
-
-fn byte_offset_at_utf16(source: &str, wanted_units: usize) -> usize {
-    let mut units = 0_usize;
-    for (offset, ch) in source.char_indices() {
-        let next_units = units.saturating_add(ch.len_utf16());
-        if next_units > wanted_units {
-            return offset;
-        }
-        units = next_units;
-        if units == wanted_units {
-            return offset.saturating_add(ch.len_utf8());
-        }
-    }
-    source.len()
-}
-
-fn current_word(text: &str, offset: usize) -> String {
-    let end = offset.min(text.len());
-    let start = text[..end]
-        .char_indices()
-        .rev()
-        .take_while(|(_, ch)| !is_word_delimiter(*ch))
-        .last()
-        .map_or(end, |(idx, _)| idx);
-    text.get(start..end).unwrap_or_default().to_owned()
-}
-
-fn word_end(text: &str, offset: usize) -> usize {
-    let mut end = offset.min(text.len());
-    for (relative, ch) in text.get(end..).unwrap_or_default().char_indices() {
-        if is_word_delimiter(ch) {
-            break;
-        }
-        end = offset
-            .saturating_add(relative)
-            .saturating_add(ch.len_utf8());
-    }
-    end
-}
-
-fn is_word_delimiter(ch: char) -> bool {
+fn is_null(node: &Node) -> bool {
     matches!(
-        ch,
-        ' ' | '\t' | '\n' | '\r' | '\u{000b}' | '"' | ':' | '{' | '[' | ',' | ']' | '}'
+        node.as_scalar().map(|scalar| &scalar.value),
+        Some(ScalarValue::Null)
     )
 }
 
-fn has_unquoted_colon(text: &str) -> bool {
-    find_unquoted_colon(text).is_some()
-}
-
-fn find_unquoted_colon(text: &str) -> Option<usize> {
-    let mut quote = None;
-    let mut escaped = false;
-    for (index, byte) in text.bytes().enumerate() {
-        if let Some(q) = quote {
-            if q == b'"' && byte == b'\\' && !escaped {
-                escaped = true;
-                continue;
-            }
-            if byte == q && !escaped {
-                quote = None;
-            }
-            escaped = false;
-            continue;
-        }
-        match byte {
-            b'\'' | b'"' => quote = Some(byte),
-            b':' => return Some(index),
-            _ => {}
-        }
-    }
-    None
-}
-
-fn property_name(line: &str, colon: usize) -> String {
-    let indent_len = line.len() - line.trim_start().len();
-    let mut key = line[indent_len..colon].trim();
-    if let Some(after_dash) = key.strip_prefix('-')
-        && after_dash.starts_with(char::is_whitespace)
-    {
-        key = after_dash.trim_start();
-    }
-    if key.len() >= 2 {
-        let first = key.as_bytes()[0];
-        let last = key.as_bytes()[key.len() - 1];
-        if matches!((first, last), (b'\'', b'\'') | (b'"', b'"')) {
-            key = &key[1..key.len() - 1];
-        }
-    }
-    key.to_owned()
-}
-
-fn unique_sentinel(text: &str) -> String {
-    let mut sentinel = "__oxyaml_completion_key__".to_owned();
-    while text.contains(&sentinel) {
-        sentinel.push('_');
-    }
-    sentinel
-}
-
-fn flow_map_key_context(text: &str, offset: usize) -> bool {
-    let offset = offset.min(text.len());
-    let bytes = text.as_bytes();
-    let mut stack = Vec::new();
-    let mut quote = None;
-    let mut escaped = false;
-    let mut comment = false;
-    let mut last_boundary = None;
-    for (index, byte) in bytes[..offset].iter().copied().enumerate() {
-        if comment {
-            if byte == b'\n' {
-                comment = false;
-            }
-            continue;
-        }
-        if let Some(q) = quote {
-            if q == b'"' && byte == b'\\' && !escaped {
-                escaped = true;
-                continue;
-            }
-            if byte == q && !escaped {
-                quote = None;
-            }
-            escaped = false;
-            continue;
-        }
-        match byte {
-            b'\'' | b'"' => quote = Some(byte),
-            b'#' => comment = true,
-            b'{' => {
-                stack.push((b'{', index));
-                last_boundary = Some(index);
-            }
-            b'[' => stack.push((b'[', index)),
-            b'}' if stack.last().is_some_and(|(open, _)| *open == b'{') => {
-                stack.pop();
-                last_boundary = None;
-            }
-            b']' if stack.last().is_some_and(|(open, _)| *open == b'[') => {
-                stack.pop();
-                last_boundary = None;
-            }
-            b',' if !stack.is_empty() => last_boundary = Some(index),
-            _ => {}
-        }
-    }
-    if stack.last().is_none_or(|(open, _)| *open != b'{') {
-        return false;
-    }
-    let Some(boundary) = last_boundary else {
+fn contains_empty_pair(node: &Node) -> bool {
+    let NodeKind::Map(map) = &node.kind else {
         return false;
     };
-    !text[boundary.saturating_add(1)..offset].contains(':')
+    let [pair] = map.items.as_slice() else {
+        return false;
+    };
+    matches!(pair.key.as_scalar().map(|scalar| &scalar.value), Some(ScalarValue::String(s)) if s.is_empty())
+        && pair
+            .value
+            .as_ref()
+            .and_then(Node::as_scalar)
+            .is_some_and(|s| !s.value.js_value().truthy())
 }
 
-fn flow_has_key_colon(text: &str, offset: usize) -> bool {
-    let text = text.get(offset.min(text.len())..).unwrap_or_default();
-    let end = text
-        .char_indices()
-        .find_map(|(index, ch)| matches!(ch, ',' | '}').then_some(index))
-        .unwrap_or(text.len());
-    text[..end].contains(':')
+/// `YAMLCompletion.createTempObjNode` shares the original range across the map, key and value.
+fn temp_object(word: &str, range: NodeRange) -> Node {
+    Node::mapping(
+        range,
+        vec![Pair {
+            key: Node::scalar(range, ScalarValue::String(word.to_owned())),
+            value: Some(Node::scalar(range, ScalarValue::Null)),
+        }],
+    )
 }
 
-pub(super) fn find_synthetic_object(ast: &Ast, key: &str) -> Option<AstId> {
-    ast.ids().find_map(|id| {
-        let AstKind::Property {
-            key: Some(key_id), ..
-        } = ast.node(id).kind
-        else {
-            return None;
-        };
-        let AstKind::String(value) = &ast.node(key_id).kind else {
-            return None;
-        };
-        (value.to_lossy().as_ref() == key)
-            .then(|| ast.node(id).parent)
-            .flatten()
-    })
-}
-
-pub(super) fn find_object_for_existing_property(ast: &Ast, offset: usize) -> Option<AstId> {
-    ast.ids().find_map(|id| {
-        let AstKind::Property {
-            key: Some(key_id), ..
-        } = ast.node(id).kind
-        else {
-            return None;
-        };
-        let key_node = ast.node(key_id);
-        if usize::from(key_node.offset) > offset || usize::from(key_node.end()) < offset {
-            return None;
-        }
-        ast.node(id)
-            .parent
-            .filter(|parent| matches!(ast.node(*parent).kind, AstKind::Object { .. }))
-    })
-}
-
-pub(super) fn find_object_for_blank_position(ast: &Ast, offset: usize) -> Option<AstId> {
-    let offset = u32::try_from(offset).ok()?;
-    let previous = ast
-        .ids()
-        .filter(|id| u32::from(ast.node(*id).end()) <= offset)
-        .min_by_key(|id| {
-            let node = ast.node(*id);
-            (
-                offset.saturating_sub(u32::from(node.end())),
-                u32::from(node.length),
-            )
-        })?;
-    if matches!(ast.node(previous).kind, AstKind::Object { .. }) {
-        return Some(previous);
+fn sequence_index(value: &ScalarValue) -> Option<usize> {
+    let number = match value {
+        ScalarValue::Number(n) => *n,
+        ScalarValue::String(s) if !s.is_empty() && js_trim(s).is_empty() => 0.0,
+        ScalarValue::String(s) => js_trim(s).parse().ok()?,
+        _ => return None,
+    };
+    if number >= 0.0 && number.fract() == 0.0 {
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        Some(number as usize)
+    } else {
+        None
     }
-    let mut node = previous;
-    while let Some(parent) = ast.node(node).parent {
-        if matches!(ast.node(parent).kind, AstKind::Object { .. }) {
-            return Some(parent);
-        }
-        node = parent;
+}
+
+fn unfinished_scalar(prefix: &str) -> &str {
+    if !prefix.contains(':') {
+        return prefix.trim_start_matches(|ch| oxyaml_syntax::is_js_space(ch) || ch == '-');
     }
-    None
+    for (index, _) in prefix.match_indices(':') {
+        let rest = &prefix[index + 1..];
+        if let Some(value) = rest.strip_prefix([' ', '\t'])
+            && !value.starts_with(": ")
+            && !value.starts_with(":\t")
+        {
+            return value;
+        }
+    }
+    ""
+}
+
+fn current_word(text: &str, offset: usize) -> &str {
+    text[..offset]
+        .rsplit([
+            ' ', '\t', '\n', '\r', '\u{000b}', '"', ':', '{', '[', ',', ']', '}',
+        ])
+        .next()
+        .unwrap_or_default()
 }

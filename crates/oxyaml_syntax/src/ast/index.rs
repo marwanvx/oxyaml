@@ -113,8 +113,14 @@ impl YamlDocument {
     /// back references are needed.
     #[must_use]
     pub fn sources(&self) -> Vec<Source<'_>> {
-        self.contents
-            .as_ref()
-            .map_or_else(Vec::new, |c| Index::build(c).src)
+        self.contents.as_ref().map_or_else(Vec::new, Node::sources)
+    }
+}
+
+impl Node {
+    /// Every composed node and pair in the same order used by AST conversion.
+    #[must_use]
+    pub fn sources(&self) -> Vec<Source<'_>> {
+        Index::build(self).src
     }
 }

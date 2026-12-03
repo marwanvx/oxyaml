@@ -23,6 +23,51 @@ pub use lexer::{BOM, DOCUMENT, FLOW_END, SCALAR};
 pub use parser::{ParseResult, line_pos, parse};
 pub use tokens::*;
 
+/// `isInComment` (yls utils/yamlAstUtils.js), used for completion on schema modelines.
+#[must_use]
+pub fn is_in_comment(text: &str, offset: usize) -> bool {
+    let bump = bumpalo::Bump::new();
+    let cst = parse(text, false, &bump);
+    let includes_offset = |token: &Tok<'_>| {
+        token.ty == Ty::Comment
+            && token.offset <= offset
+            && offset <= token.offset + token.source.len()
+    };
+    for token in &cst.tokens {
+        match token {
+            Node::Source(token) if includes_offset(token) => return true,
+            Node::Document(doc) => {
+                let mut pending: Vec<_> = doc.value.as_deref().into_iter().collect();
+                while let Some(node) = pending.pop() {
+                    let items = match node {
+                        Node::BlockMap(block) | Node::BlockSeq(block) => &block.items,
+                        Node::Flow(flow) => &flow.items,
+                        _ => continue,
+                    };
+                    for item in items {
+                        if let Some(Node::Source(comment)) = item.value.as_deref()
+                            && comment.ty == Ty::Comment
+                            && doc.offset <= offset
+                            && offset <= comment.offset + comment.source.len()
+                        {
+                            return true;
+                        }
+                        if item.sep.iter().flatten().any(includes_offset) {
+                            return true;
+                        }
+                        if let Key::Node(key) = &item.key {
+                            pending.push(&**key);
+                        }
+                        pending.extend(item.value.as_deref());
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    false
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -288,6 +288,35 @@ pub struct Node {
 }
 
 impl Node {
+    /// A synthetic YAML mapping with the supplied source range.
+    #[must_use]
+    pub fn mapping(range: NodeRange, items: Vec<Pair>) -> Self {
+        Self::new(
+            range,
+            NodeKind::Map(Map {
+                items,
+                flow: false,
+                flow_token_state: FlowTokenState::None,
+                flow_end: TextSize::new(0),
+            }),
+        )
+    }
+
+    /// A synthetic YAML scalar with the supplied source range.
+    #[must_use]
+    pub fn scalar(range: NodeRange, value: ScalarValue) -> Self {
+        Self::new(
+            range,
+            NodeKind::Scalar(Scalar {
+                value,
+                style: None,
+                source: None,
+                src_token_kind: ScalarSrcKind::None,
+                src_token_len: TextSize::new(0),
+            }),
+        )
+    }
+
     pub(crate) fn new(range: NodeRange, kind: NodeKind) -> Self {
         Node {
             range,
