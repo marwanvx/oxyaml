@@ -39,8 +39,9 @@ node tools/bench/gate.mjs --self-test
 [PLAN.md budget](../../docs/PLAN.md#performance-budgets) for startup, warm open, edit, completion,
 hover, and peak RSS. It exits 1 and names every file and metric that misses its budget.
 Parse-only and `oxyaml check` use separate benchmarks and appear as “not gated here”. Pass
-`--plan path/to/PLAN.md` before `--` to test different budgets. `--self-test` checks the table
-parser without starting a server.
+`--plan path/to/PLAN.md` before `--` to test different budgets, or `--json report.json` to save
+the measurements and budgets alongside the printed table. `--self-test` checks the table parser
+without starting a server.
 
 ## Instruction-count benchmarks (gungraun)
 `cargo bench -p oxyaml_benchmark` counts instructions (Ir) of `oxyaml_syntax::parse` on small

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const defaultPlan = new URL('../../docs/PLAN.md', import.meta.url);
 const drive = fileURLToPath(new URL('./drive.mjs', import.meta.url));
@@ -77,8 +78,9 @@ function measure(size, command) {
   return JSON.parse(result.stdout);
 }
 
-function gate(budgets, command) {
+function gate(budgets, command, jsonPath) {
   const results = Object.fromEntries(sizes.map((size) => [size, measure(size, command)]));
+  if (jsonPath !== undefined) fs.writeFileSync(jsonPath, `${JSON.stringify({ results, budgets }, null, 2)}\n`);
   const misses = [];
   console.log(`| Metric (median of ${runs}) | small median / budget | big median / budget |`);
   console.log('|---|---:|---:|');
@@ -101,20 +103,33 @@ function gate(budgets, command) {
   return misses.length ? 1 : 0;
 }
 
-const args = process.argv.slice(2);
-const sep = args.indexOf('--');
-if (args.length === 1 && args[0] === '--self-test') {
-  selfTest();
-} else if (sep === -1 || sep === args.length - 1 || (sep !== 0 && (sep !== 2 || args[0] !== '--plan'))) {
-  console.error('usage: node gate.mjs [--plan <PLAN.md>] -- <server command> [args...]\n       node gate.mjs --self-test');
-  process.exitCode = 2;
-} else {
-  const planPath = sep === 2 ? args[1] : defaultPlan;
+function main(args) {
+  if (args.length === 1 && args[0] === '--self-test') {
+    selfTest();
+    return 0;
+  }
+
+  const sep = args.indexOf('--');
+  let options;
   try {
-    const budgets = parseBudgets(fs.readFileSync(planPath, 'utf8'));
-    process.exitCode = gate(budgets, args.slice(sep + 1));
+    if (sep === -1 || sep === args.length - 1) throw new Error('expected a server command after --');
+    ({ values: options } = parseArgs({
+      args: args.slice(0, sep),
+      options: { plan: { type: 'string' }, json: { type: 'string' } },
+    }));
+  } catch (error) {
+    console.error(error.message);
+    console.error('usage: node gate.mjs [--plan <PLAN.md>] [--json <report.json>] -- <server command> [args...]\n       node gate.mjs --self-test');
+    return 2;
+  }
+
+  try {
+    const budgets = parseBudgets(fs.readFileSync(options.plan ?? defaultPlan, 'utf8'));
+    return gate(budgets, args.slice(sep + 1), options.json);
   } catch (error) {
     console.error(`gate: ${error.message}`);
-    process.exitCode = 1;
+    return 1;
   }
 }
+
+process.exitCode = main(process.argv.slice(2));
