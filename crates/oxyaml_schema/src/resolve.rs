@@ -20,6 +20,7 @@
     clippy::unused_self
 )]
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -135,9 +136,9 @@ enum DepsKey {
 
 struct Item {
     node: SchemaRef,
-    base: String,
-    source: String,
-    rab: Option<String>,
+    base: Arc<str>,
+    source: Arc<str>,
+    rab: Option<Arc<str>>,
     scope: Option<Rc<Scope>>,
     draft: Option<u8>,
     sib: Option<Rc<HashSet<String>>>,
@@ -203,10 +204,10 @@ struct Env<'e> {
 
 /// The per-node values `_handleRef` receives.
 struct NodeState {
-    base: String,
-    source: String,
+    base: Arc<str>,
+    source: Arc<str>,
     draft: Option<u8>,
-    rab: Option<String>,
+    rab: Option<Arc<str>>,
     scope: Option<Rc<Scope>>,
     sib: Option<Rc<HashSet<String>>>,
 }
@@ -384,12 +385,6 @@ impl<'l> Resolver<'l> {
         resolve_relative(base, reference).or_else(|m| thrown(&m))
     }
 
-    fn set_source_uri(&mut self, node: SchemaRef, uri: &Val) {
-        if uri.truthy() {
-            self.a.set(node, "_sourceUri", uri.clone());
-        }
-    }
-
     fn preserve_lookup_root(&mut self, root: &Val) {
         if let Val::Obj(o) = root
             && !self.lookup_roots.contains_key(o)
@@ -414,51 +409,65 @@ impl<'l> Resolver<'l> {
     }
 
     /// `collectSchemaNodes`: the objects among the values, arrays flattened.
-    fn collect_nodes(&self, values: &[Val]) -> Vec<SchemaRef> {
-        let mut out = Vec::new();
+    fn collect_nodes<'a>(
+        &'a self,
+        values: impl IntoIterator<Item = &'a Val>,
+        mut push: impl FnMut(SchemaRef),
+    ) {
         let mut seen_arrays = HashSet::new();
-        let mut stack: Vec<&Val> = values.iter().rev().collect();
-        while let Some(v) = stack.pop() {
-            match v {
-                Val::Obj(o) => out.push(*o),
-                Val::Arr(r) if seen_arrays.insert(*r) => stack.extend(self.a.arr(*r).iter().rev()),
-                _ => {}
+        let mut stack = Vec::new();
+        for mut value in values {
+            loop {
+                match value {
+                    Val::Obj(o) => push(*o),
+                    Val::Arr(r) if seen_arrays.insert(*r) => {
+                        stack.extend(self.a.arr(*r).iter().rev());
+                    }
+                    _ => {}
+                }
+                let Some(entry) = stack.pop() else { break };
+                value = entry;
             }
         }
-        out
     }
 
     /// The child schemas yls walks, in its argument order. `with_defs` adds `definitions` and `$defs` (indexing does).
-    fn child_nodes(&self, node: SchemaRef, with_defs: bool) -> Vec<SchemaRef> {
-        let single = |k: &str| self.a.get(node, k).cloned();
-        let map_values = |k: &str| self.a.get(node, k).and_then(|v| self.a.values_of(v));
-        let mut vals: Vec<Val> = Vec::new();
-        for k in [
-            "not",
-            "if",
-            "then",
-            "else",
-            "contains",
-            "propertyNames",
-            "additionalProperties",
-            "items",
-            "additionalItems",
-            "prefixItems",
-        ] {
-            vals.extend(single(k));
+    fn child_nodes(&self, node: SchemaRef, with_defs: bool, push: impl FnMut(SchemaRef)) {
+        let mut single = [None; 10];
+        let mut maps = [None; 6];
+        let mut lists = [None; 4];
+        for (key, value) in self.a.obj(node) {
+            let slot = match key.as_ref() {
+                "not" => &mut single[0],
+                "if" => &mut single[1],
+                "then" => &mut single[2],
+                "else" => &mut single[3],
+                "contains" => &mut single[4],
+                "propertyNames" => &mut single[5],
+                "additionalProperties" => &mut single[6],
+                "items" => &mut single[7],
+                "additionalItems" => &mut single[8],
+                "prefixItems" => &mut single[9],
+                "properties" => &mut maps[0],
+                "patternProperties" => &mut maps[1],
+                "definitions" if with_defs => &mut maps[2],
+                "$defs" if with_defs => &mut maps[3],
+                "dependentSchemas" => &mut maps[4],
+                "dependencies" => &mut maps[5],
+                "allOf" => &mut lists[0],
+                "anyOf" => &mut lists[1],
+                "oneOf" => &mut lists[2],
+                "schemaSequence" => &mut lists[3],
+                _ => continue,
+            };
+            *slot = Some(value);
         }
-        vals.extend(map_values("properties").unwrap_or_default());
-        vals.extend(map_values("patternProperties").unwrap_or_default());
-        if with_defs {
-            vals.extend(map_values("definitions").unwrap_or_default());
-            vals.extend(map_values("$defs").unwrap_or_default());
-        }
-        vals.extend(map_values("dependentSchemas").unwrap_or_default());
-        vals.extend(map_values("dependencies").unwrap_or_default());
-        for k in ["allOf", "anyOf", "oneOf", "schemaSequence"] {
-            vals.extend(single(k));
-        }
-        self.collect_nodes(&vals)
+        let values = single
+            .into_iter()
+            .flatten()
+            .chain(maps.into_iter().flatten().flat_map(|v| self.a.values_of(v)))
+            .chain(lists.into_iter().flatten());
+        self.collect_nodes(values, push);
     }
 
     // ---- draft detection (pickSchemaDraft) -----------------------------------------------------------------------
@@ -503,25 +512,30 @@ impl<'l> Resolver<'l> {
             return Ok(());
         };
         let root_id = *root_id;
-        let mut pre: Vec<(SchemaRef, String, String)> =
-            vec![(root_id, initial_base.to_owned(), initial_base.to_owned())];
+        let source = Arc::<str>::from(initial_base);
+        let source_key = Arc::<str>::from("_sourceUri");
+        let mut pre = vec![(root_id, source.clone())];
         let mut seen: HashSet<SchemaRef> = HashSet::new();
         let mut order: Vec<SchemaRef> = Vec::new();
-        while let Some((node, mut base, source)) = pre.pop() {
+        while let Some((node, mut base)) = pre.pop() {
             self.tick()?;
             if !seen.insert(node) {
                 continue;
             }
             order.push(node);
-            self.set_source_uri(node, &Val::str(&source));
+            if !source.is_empty() {
+                self.a
+                    .obj_mut(node)
+                    .insert(source_key.clone(), Val::Str(source.clone()));
+            }
             let id = self
                 .a
                 .get_truthy(node, "$id")
                 .or_else(|| self.a.get_truthy(node, "id"));
             if let Some(id) = id {
                 let id = self.a.js_string(&id);
-                let resolved = self.resolve_against_base(&base, &id)?;
-                self.a.set(node, "_baseUri", Val::str(&resolved));
+                let resolved = Arc::<str>::from(self.resolve_against_base(&base, &id)?);
+                self.a.set(node, "_baseUri", Val::Str(resolved.clone()));
                 match resolved.find('#') {
                     Some(h) if h < resolved.len() - 1 => {
                         let frag = resolved[h + 1..].to_owned();
@@ -534,8 +548,8 @@ impl<'l> Resolver<'l> {
                         );
                     }
                     _ => {
-                        base.clone_from(&resolved);
-                        self.register_resource_root(&resolved, node);
+                        base = resolved;
+                        self.register_resource_root(&base, node);
                     }
                 }
             }
@@ -552,7 +566,7 @@ impl<'l> Resolver<'l> {
                 );
             }
             if let Some(Val::Str(anchor)) = self.a.get_truthy(node, "$dynamicAnchor") {
-                self.a.set(node, "_baseUri", Val::str(&base));
+                self.a.set(node, "_baseUri", Val::Str(base.clone()));
                 self.res_entry(&base).fragments.insert(
                     anchor.to_string(),
                     Frag {
@@ -561,9 +575,7 @@ impl<'l> Resolver<'l> {
                     },
                 );
             }
-            for child in self.child_nodes(node, true) {
-                pre.push((child, base.clone(), source.clone()));
-            }
+            self.child_nodes(node, true, |child| pre.push((child, base.clone())));
         }
         // _metaValidateSchemaNode: the draft is recorded, then the meta-schema check (see `meta`)
         for node in order.into_iter().rev() {
@@ -594,24 +606,28 @@ impl<'l> Resolver<'l> {
             return Ok(Some(root.clone()));
         }
         if let Some(pointer) = ref_path.strip_prefix('/') {
-            let mut cur = Some(match root {
-                Val::Obj(o) => Val::Obj(self.lookup_roots.get(o).copied().unwrap_or(*o)),
-                other => other.clone(),
-            });
+            let snapshot = match root {
+                Val::Obj(o) => self.lookup_roots.get(o).copied().map(Val::Obj),
+                _ => None,
+            };
+            let mut cur = snapshot.as_ref().unwrap_or(root);
             for part in pointer.split('/') {
-                let key = part.replace("~1", "/").replace("~0", "~");
-                cur = match cur {
-                    Some(Val::Obj(o)) => self.a.get(o, &key).cloned(),
-                    Some(Val::Arr(r)) => {
-                        canonical_index(&key).and_then(|i| self.a.arr(r).get(i).cloned())
-                    }
+                let key = if part.contains('~') {
+                    Cow::Owned(part.replace("~1", "/").replace("~0", "~"))
+                } else {
+                    Cow::Borrowed(part)
+                };
+                let value = match cur {
+                    Val::Obj(o) => self.a.get(*o, &key),
+                    Val::Arr(r) => canonical_index(&key).and_then(|i| self.a.arr(*r).get(i)),
                     _ => None,
                 };
-                if cur == Some(Val::Null) {
+                let Some(value) = value.filter(|v| !matches!(v, Val::Null)) else {
                     return Ok(None);
-                }
+                };
+                cur = value;
             }
-            return Ok(cur);
+            return Ok(Some(cur.clone()));
         }
         match self
             .index
@@ -660,15 +676,15 @@ impl<'l> Resolver<'l> {
                 } else {
                     sid
                 };
-                for key in self.a.js_keys(source) {
-                    if !self.a.obj(target).contains_key(&key)
-                        && let Some(v) = self.a.get(source, &key).cloned()
-                    {
-                        self.a.set(target, &key, v);
-                    }
-                }
-                if let Some(su) = self.a.get(source, "_sourceUri").cloned() {
-                    self.set_source_uri(target, &su);
+                self.a.copy_missing(target, source, None);
+                if let Some((key, value)) = self
+                    .a
+                    .obj(source)
+                    .get_key_value("_sourceUri")
+                    .filter(|(_, value)| value.truthy())
+                {
+                    let (key, value) = (key.clone(), value.clone());
+                    self.a.obj_mut(target).insert(key, value);
                 }
             }
             Some(Val::Arr(r)) => {
@@ -870,7 +886,7 @@ impl<'l> Resolver<'l> {
             stack: &next,
         };
         self.depth += 1;
-        let r = self.resolve_refs(&Val::Obj(node), env, rab.map(str::to_owned), scope.clone());
+        let r = self.resolve_refs(&Val::Obj(node), env, rab.map(Arc::from), scope.clone());
         self.depth -= 1;
         r
     }
@@ -881,20 +897,21 @@ impl<'l> Resolver<'l> {
         &mut self,
         node: &Val,
         env: Env<'_>,
-        rab: Option<String>,
+        rab: Option<Arc<str>>,
         scope: Option<Rc<Scope>>,
     ) -> R<()> {
         let Val::Obj(node_id) = node else {
             return Ok(());
         };
+        let base = Arc::<str>::from(env.url);
         let source = self
             .a
-            .get_truthy(*node_id, "_sourceUri")
-            .and_then(|v| v.as_str().map(str::to_owned))
-            .unwrap_or_else(|| env.url.to_owned());
+            .get_str(*node_id, "_sourceUri")
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| base.clone());
         let mut walk = vec![Item {
             node: *node_id,
-            base: env.url.to_owned(),
+            base,
             source,
             rab: rab.clone(),
             scope: scope.clone(),
@@ -931,15 +948,8 @@ impl<'l> Resolver<'l> {
                     &scope,
                 )?;
                 self.run_pending(vec![p])?;
-                if let Val::Obj(old) = self.schema.clone() {
-                    for key in self.a.js_keys(old) {
-                        if &*key == "required" || self.a.obj(new_schema).contains_key(&key) {
-                            continue;
-                        }
-                        if let Some(v) = self.a.get(old, &key).cloned() {
-                            self.a.set(new_schema, &key, v);
-                        }
-                    }
+                if let Val::Obj(old) = self.schema {
+                    self.a.copy_missing(new_schema, old, Some("required"));
                 }
                 self.schema = Val::Obj(new_schema);
             }
@@ -947,16 +957,18 @@ impl<'l> Resolver<'l> {
         while let Some(item) = walk.pop() {
             self.tick()?;
             let next = item.node;
+            if !seen.insert(next) {
+                continue;
+            }
             let base = self
                 .a
                 .get_str(next, "_baseUri")
                 .filter(|s| !s.is_empty())
-                .map_or(item.base, |s| s.to_string());
+                .unwrap_or(item.base);
             let source = self
                 .a
                 .get_str(next, "_sourceUri")
                 .filter(|s| !s.is_empty())
-                .map(|s| s.to_string())
                 .or_else(|| Some(item.source).filter(|s| !s.is_empty()))
                 .unwrap_or_else(|| base.clone());
             let draft = match self.a.get(next, "_schemaDraft") {
@@ -969,9 +981,6 @@ impl<'l> Resolver<'l> {
                     .get_truthy(next, "$recursiveAnchor")
                     .map(|_| base.clone())
             });
-            if !seen.insert(next) {
-                continue;
-            }
             let st = NodeState {
                 base,
                 source,
@@ -1090,10 +1099,11 @@ impl<'l> Resolver<'l> {
         let current_scope = self.add_resource_dynamic_anchors(&st.scope, &st.base);
         let defs = self
             .a
-            .get_truthy(next, "definitions")
-            .or_else(|| self.a.get(next, "$defs").cloned());
-        if let Some(vals) = defs.and_then(|d| self.a.values_of(&d)) {
-            for n in self.collect_nodes(&vals) {
+            .get(next, "definitions")
+            .filter(|v| v.truthy())
+            .or_else(|| self.a.get(next, "$defs"));
+        if let Some(defs) = defs {
+            self.collect_nodes(self.a.values_of(defs), |n| {
                 walk.push(Item {
                     node: n,
                     base: st.base.clone(),
@@ -1103,7 +1113,7 @@ impl<'l> Resolver<'l> {
                     draft: None,
                     sib: None,
                 });
-            }
+            });
         }
         let mut seen_refs: HashSet<String> = HashSet::new();
         loop {
@@ -1125,22 +1135,25 @@ impl<'l> Resolver<'l> {
                 .find(|v| *v != Val::Null);
             let Some(Val::Str(raw)) = raw else { break };
             self.a.set(next, "_$ref", Val::Str(raw.clone()));
-            let Ok(reference) = oxyaml_syntax::decode_uri_component(&raw) else {
-                return thrown("URI malformed");
+            let reference = if raw.contains('%') {
+                Cow::Owned(
+                    oxyaml_syntax::decode_uri_component(&raw)
+                        .or_else(|()| thrown("URI malformed"))?,
+                )
+            } else {
+                Cow::Borrowed(raw.as_ref())
             };
             let (base_uri, frag) = split2(&reference);
-            let resolved_key = format!(
-                "{}#{frag}",
-                if base_uri.is_empty() {
-                    st.base.clone()
-                } else {
-                    self.resolve_against_base(&st.base, base_uri)?
-                }
-            );
+            let resource = if base_uri.is_empty() {
+                Cow::Borrowed(st.base.as_ref())
+            } else {
+                Cow::Owned(self.resolve_against_base(&st.base, base_uri)?)
+            };
             if self.has_ref_siblings(next) {
                 if matches!(st.draft, Some(DRAFT_4 | DRAFT_7)) {
                     self.delete_non_constraint(next);
                 } else {
+                    let resolved_key = format!("{resource}#{frag}");
                     if st.sib.as_ref().is_some_and(|s| s.contains(&resolved_key)) {
                         break;
                     }
@@ -1174,29 +1187,29 @@ impl<'l> Resolver<'l> {
             }
             if is_recursive && (reference == "#" || reference.is_empty()) {
                 // Draft-2019+: $recursiveRef
-                let target_root = self.index.get(&st.base).and_then(|e| e.root);
+                let target_root = self.index.get(st.base.as_ref()).and_then(|e| e.root);
                 let root_has_anchor =
                     target_root.is_some_and(|r| self.a.get_truthy(r, "$recursiveAnchor").is_some());
                 let recursive_base = match (&st.rab, root_has_anchor) {
-                    (Some(b), true) => b.clone(),
-                    _ => st.base.clone(),
+                    (Some(b), true) => b.as_ref(),
+                    _ => st.base.as_ref(),
                 };
                 if !recursive_base.is_empty() {
-                    if env.stack.contains(&recursive_base) || recursive_base == st.base {
+                    if env.stack.contains(recursive_base) || recursive_base == st.base.as_ref() {
                         let source_root = self
                             .index
-                            .get(&recursive_base)
+                            .get(recursive_base)
                             .and_then(|e| e.root)
                             .map_or_else(|| env.parent.clone(), Val::Obj);
-                        if !seen_refs.contains(&reference) {
-                            self.merge(next, &source_root, &recursive_base, "", None)?;
-                            seen_refs.insert(reference.clone());
+                        if !seen_refs.contains(reference.as_ref()) {
+                            self.merge(next, &source_root, recursive_base, "", None)?;
+                            seen_refs.insert(reference.into_owned());
                         }
                         continue;
                     }
                     let p = self.launch(
                         next,
-                        &recursive_base,
+                        recursive_base,
                         "",
                         &st.base,
                         &st.source,
@@ -1211,15 +1224,10 @@ impl<'l> Resolver<'l> {
                 continue;
             } else if is_dynamic {
                 // Draft-2020+: $dynamicRef
-                let target_resource = if base_uri.is_empty() {
-                    st.base.clone()
-                } else {
-                    self.resolve_against_base(&st.base, base_uri)?
-                };
                 let target_has_dynamic = !frag.is_empty()
                     && self
                         .index
-                        .get(&target_resource)
+                        .get(resource.as_ref())
                         .and_then(|e| e.fragments.get(frag))
                         .is_some_and(|f| f.dynamic);
                 let dynamic_target = if target_has_dynamic {
@@ -1231,19 +1239,16 @@ impl<'l> Resolver<'l> {
                 } else {
                     None
                 };
-                let resolve_resource = match dynamic_target {
-                    Some(t) => self
-                        .a
-                        .get_str(t, "_baseUri")
-                        .map_or_else(String::new, |s| s.to_string()),
-                    None => target_resource,
-                };
+                let dynamic_base =
+                    dynamic_target.map(|t| self.a.get_str(t, "_baseUri").unwrap_or_default());
+                let resolve_resource = dynamic_base.as_deref().unwrap_or(&resource);
                 if let Some(t) = dynamic_target
-                    && (resolve_resource == st.base || env.stack.contains(&resolve_resource))
+                    && (resolve_resource == st.base.as_ref()
+                        || env.stack.contains(resolve_resource))
                 {
-                    if !seen_refs.contains(&reference) {
-                        self.merge(next, &Val::Obj(t), &resolve_resource, "", None)?;
-                        seen_refs.insert(reference.clone());
+                    if !seen_refs.contains(reference.as_ref()) {
+                        self.merge(next, &Val::Obj(t), resolve_resource, "", None)?;
+                        seen_refs.insert(reference.into_owned());
                     }
                     continue;
                 }
@@ -1255,14 +1260,14 @@ impl<'l> Resolver<'l> {
                         env,
                         &mut seen_refs,
                         &reference,
-                        &resolve_resource,
+                        resolve_resource,
                         frag,
                     )? {
                         continue;
                     }
                     let p = self.launch(
                         next,
-                        &resolve_resource,
+                        resolve_resource,
                         frag,
                         &st.base,
                         &st.source,
@@ -1276,7 +1281,6 @@ impl<'l> Resolver<'l> {
                 }
             } else if !base_uri.is_empty() {
                 // normal $ref with external baseUri
-                let resolved_base = self.resolve_against_base(&st.base, base_uri)?;
                 if self.merge_if_in_stack(
                     next,
                     &st,
@@ -1284,7 +1288,7 @@ impl<'l> Resolver<'l> {
                     env,
                     &mut seen_refs,
                     &reference,
-                    &resolved_base,
+                    &resource,
                     frag,
                 )? {
                     continue;
@@ -1304,7 +1308,7 @@ impl<'l> Resolver<'l> {
                 return Ok(());
             }
             // local $ref or $dynamicRef
-            if !seen_refs.contains(&reference) {
+            if !seen_refs.contains(reference.as_ref()) {
                 let parent = env.parent.clone();
                 let clone = (is_dynamic && current_scope.is_some()).then_some(CloneCtx {
                     base: &st.base,
@@ -1314,21 +1318,21 @@ impl<'l> Resolver<'l> {
                     stack: env.stack,
                 });
                 self.merge(next, &parent, &st.base, frag, clone)?;
-                seen_refs.insert(reference.clone());
+                seen_refs.insert(reference.into_owned());
             }
         }
         // recursively process children
         let base = self
             .a
-            .get_truthy(next, "_baseUri")
-            .and_then(|v| v.as_str().map(str::to_owned))
-            .unwrap_or_else(|| st.base.clone());
+            .get_str(next, "_baseUri")
+            .filter(|s| !s.is_empty())
+            .unwrap_or(st.base);
         let source = self
             .a
-            .get_truthy(next, "_sourceUri")
-            .and_then(|v| v.as_str().map(str::to_owned))
-            .unwrap_or_else(|| st.source.clone());
-        for n in self.child_nodes(next, false) {
+            .get_str(next, "_sourceUri")
+            .filter(|s| !s.is_empty())
+            .unwrap_or(st.source);
+        self.child_nodes(next, false, |n| {
             walk.push(Item {
                 node: n,
                 base: base.clone(),
@@ -1338,7 +1342,7 @@ impl<'l> Resolver<'l> {
                 draft: st.draft,
                 sib: None,
             });
-        }
+        });
         Ok(())
     }
 

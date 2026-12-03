@@ -4,8 +4,9 @@
 //! lines are AJV's `${instancePath} : ${message}`.
 
 use std::collections::HashSet;
+use std::fmt::Write;
 
-use crate::arena::{Arena, SchemaRef, Val};
+use crate::arena::{Arena, SchemaRef, Val, js_entries};
 
 const SIMPLE_TYPES: [&str; 7] = [
     "array", "boolean", "integer", "null", "number", "object", "string",
@@ -16,19 +17,38 @@ const ENUM: &str = "must be equal to one of the allowed values";
 /// is left to its own check (yls replaces it with `{}` before validating).
 pub(crate) fn errors(a: &Arena, node: SchemaRef, draft: u8) -> Vec<String> {
     let mut out = Vec::new();
-    walk(a, node, draft, "", true, &mut HashSet::new(), &mut out);
+    walk(
+        a,
+        node,
+        draft,
+        &mut String::new(),
+        true,
+        &mut HashSet::new(),
+        &mut out,
+    );
     out
 }
 
-fn pointer_part(key: &str) -> String {
-    key.replace('~', "~0").replace('/', "~1")
+enum Member<'a> {
+    Key(&'a str),
+    Index(usize),
+}
+
+fn append_pointer_key(path: &mut String, key: &str) {
+    let mut start = 0;
+    for (i, escaped) in key.match_indices(['~', '/']) {
+        path.push_str(&key[start..i]);
+        path.push_str(if escaped == "~" { "~0" } else { "~1" });
+        start = i + 1;
+    }
+    path.push_str(&key[start..]);
 }
 
 fn walk(
     a: &Arena,
     node: SchemaRef,
     draft: u8,
-    path: &str,
+    path: &mut String,
     root: bool,
     seen: &mut HashSet<SchemaRef>,
     out: &mut Vec<String>,
@@ -37,9 +57,23 @@ fn walk(
         return;
     }
     check_keywords(a, node, draft, path, out);
-    let mut child = |value: &Val, at: String| {
+    let parent_len = path.len();
+    let mut child = |value: &Val, keyword: &str, member: Option<Member<'_>>| {
         if let Val::Obj(c) = value {
-            walk(a, *c, draft, &at, false, seen, out);
+            path.push('/');
+            path.push_str(keyword);
+            match member {
+                Some(Member::Key(key)) => {
+                    path.push('/');
+                    append_pointer_key(path, key);
+                }
+                Some(Member::Index(i)) => {
+                    let _ = write!(path, "/{i}");
+                }
+                None => {}
+            }
+            walk(a, *c, draft, path, false, seen, out);
+            path.truncate(parent_len);
         }
     };
     for key in [
@@ -56,35 +90,32 @@ fn walk(
         match a.get(node, key) {
             Some(Val::Arr(items)) if key == "items" => {
                 for (i, item) in a.arr(*items).iter().enumerate() {
-                    child(item, format!("{path}/items/{i}"));
+                    child(item, key, Some(Member::Index(i)));
                 }
             }
-            Some(value) => child(value, format!("{path}/{key}")),
+            Some(value) => child(value, key, None),
             None => {}
         }
     }
-    let mut maps = vec![
+    let maps = [
         "properties",
         "patternProperties",
         "definitions",
         "dependencies",
+        "$defs",
+        "dependentSchemas",
     ];
-    if draft >= 19 {
-        maps.extend(["$defs", "dependentSchemas"]);
-    }
-    for key in maps {
+    for &key in if draft >= 19 { &maps[..] } else { &maps[..4] } {
         if let Some(Val::Obj(map)) = a.get(node, key) {
-            for name in a.js_keys(*map) {
-                if let Some(value) = a.get(*map, &name) {
-                    child(value, format!("{path}/{key}/{}", pointer_part(&name)));
-                }
+            for (name, value) in js_entries(a.obj(*map)) {
+                child(value, key, Some(Member::Key(name)));
             }
         }
     }
     for key in ["allOf", "anyOf", "oneOf", "prefixItems"] {
         if let Some(Val::Arr(items)) = a.get(node, key) {
             for (i, item) in a.arr(*items).iter().enumerate() {
-                child(item, format!("{path}/{key}/{i}"));
+                child(item, key, Some(Member::Index(i)));
             }
         }
     }
