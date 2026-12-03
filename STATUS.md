@@ -240,13 +240,19 @@ scanning + push protection, Dependabot alerts and security fixes, private vulner
 Since then (M5 1.1–1.3): `cargo xtask done` merges through auto-merge PRs and protection binds admins; an arm64 Linux
 test job; fuzzing on Actions (manual and per PR with ClusterFuzzLite).
 Since then (M5 6.1): `cargo-dist` 0.34.0 configured in `dist-workspace.toml` and `.github/workflows/release.yml`
-(`allow-dirty = ["ci"]`, SHA-pinned actions with version comments, `workflow_dispatch` restricted to plan-only mode)
+(`allow-dirty = ["ci"]`, SHA-pinned actions with version comments, `workflow_dispatch` defaults to plan-only mode)
 for all 8 targets (`linux-{gnu,musl}`, `darwin`, `windows-msvc` on x86-64/aarch64), `shell`/`powershell`/`npm`/`homebrew`
 (`marwanvx/homebrew-tap`, formula `oxyaml`) installers, `sha256` checksums, and GitHub artifact attestations.
 Local verify (`taskset -c 0-2,4-6`): `dist plan`, `dist build --target=x86_64-unknown-linux-gnu --artifacts=local`
 (3m 41s, `oxyaml-x86_64-unknown-linux-gnu.tar.xz` 3.2 MB + `.sha256`), and `dist build --artifacts=global` (`oxyaml-installer.sh`,
 `oxyaml-installer.ps1`, `oxyaml.rb`, `oxyaml-npm-package.tar.gz`, `sha256.sum`).
-Next: release-plz + publish jobs (PyPI/winget/npm/tap) and immutable releases.
+M5 6.2 adds PyPI wheels for the same 8 targets with `pyproject.toml` and `build-wheels.yml`. Run the wheel matrix
+without publishing via `gh workflow run release.yml --ref m5/pypi -f build-wheels=true`. The release tag job uploads
+through PyPI Trusted Publishing. Before the first tag, register `marwanvx/oxyaml`, `release.yml` and environment `pypi`
+as the publisher for `oxyaml` (use a pending publisher if the project has yet to be created).
+Local smoke commands: `maturin build --release`, then `uvx --from <wheel> oxyaml --version` and
+`uvx --from <wheel> oxyaml check <file.yaml>`.
+Next: release-plz + publish jobs (winget/npm/tap) and immutable releases.
 
 ### CI wall time
 
