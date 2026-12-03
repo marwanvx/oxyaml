@@ -34,8 +34,9 @@ In every other file, `openspec` means the OpenSpec command above.
 - Commits: Conventional Commits, one task each, no AI attribution of any kind. Git identity: `marwanvx`, GitHub noreply email.
 
 ## Agents and cost
-- The orchestrator (Opus) plans, decides, integrates and triages parity. Fully specified tasks go to one fresh Sonnet
-  subagent each (`model: sonnet`), never one resumed across tasks. Brief: task id and text, spec section, the exact
+- The orchestrator (Opus) leads: plans, briefs, checks, merges; it works hands-on only when no agent can. Fully specified
+  tasks go to one fresh agent each, never one resumed across tasks, in this order: Codex `gpt-6.2-sol` at xhigh; agy when
+  Sol is at its usage limit; a Sonnet subagent only when both are. Brief: task id and text, spec section, the exact
   files to read and the yls source to translate, done-criteria, verification command, a cap ("at most ~60 tool calls,
   batch commands"). Report: at most 15 lines, plus every deviation, surprising oracle behaviour and open risk in full.
 - Check depth follows what automatic checks cannot see. Code equal to the oracle on a corpus gets its diff stat, API and
