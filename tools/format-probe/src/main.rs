@@ -8,8 +8,9 @@ use std::panic;
 use std::path::Path;
 use std::time::Instant;
 
-use pretty_yaml::config::{FormatOptions, ProseWrap, Quotes};
+use pretty_yaml::config::{DashSpacing, FormatOptions, ProseWrap, Quotes};
 use pretty_yaml::format_text;
+use yaml_parser::{SyntaxError, SyntaxKind};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let [corpus, output, indent_width, print_width, single_quote, bracket_spacing, prose_wrap, trailing_comma]: [String; 8] =
@@ -26,6 +27,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     // Prettier's bracketSpacing controls flow maps. Its flow sequences never pad brackets.
     options.language.brace_spacing = bracket_spacing.parse()?;
+    // tabWidth controls nesting. The gap after a block sequence dash is always one space.
+    options.language.indent_block_sequence_in_map = true;
+    options.language.dash_spacing = DashSpacing::OneSpace;
+    options.language.prefer_single_line = true;
+    options.language.trim_trailing_whitespaces = false;
     options.language.prose_wrap = match prose_wrap.as_str() {
         "always" => ProseWrap::Always,
         "preserve" => ProseWrap::Preserve,
@@ -43,7 +49,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     for path in paths.split_terminator('\0') {
         let text = fs::read_to_string(Path::new(&corpus).join(path))?;
         let start = Instant::now();
-        let formatted = panic::catch_unwind(|| format_text(&text, &options));
+        let formatted = panic::catch_unwind(|| format(&text, &options));
         let nanos = start.elapsed().as_nanos();
         let status = match formatted {
             Ok(Ok(formatted)) if formatted == text => "unchanged",
@@ -61,4 +67,61 @@ fn main() -> Result<(), Box<dyn Error>> {
         println!("{status}\t{nanos}");
     }
     Ok(())
+}
+
+fn format(text: &str, options: &FormatOptions) -> Result<String, SyntaxError> {
+    if text.trim_matches([' ', '\t', '\r', '\n']).is_empty() {
+        return Ok(String::new());
+    }
+
+    // Rewrite scalar tokens only. Comments, plain scalars and block scalar bodies can
+    // contain the same characters. Leave ignored input alone in this prepass.
+    let may_need_rewrite = text.contains(r#"\""#)
+        || text
+            .as_bytes()
+            .windows(3)
+            .any(|bytes| matches!(bytes, [b'|' | b'>', b'+' | b'-', b'1'..=b'9']));
+    if !may_need_rewrite || text.contains("prettier-ignore") {
+        return format_text(text, options);
+    }
+    let syntax = yaml_parser::parse(text)?;
+    let edits: Vec<_> = syntax
+        .descendants_with_tokens()
+        .filter_map(|element| match element.kind() {
+            SyntaxKind::DOUBLE_QUOTED_SCALAR => {
+                let token = element.into_token()?;
+                let inner = token.text().strip_prefix('"')?.strip_suffix('"')?;
+                // Prettier switches to single quotes when every escape is a double quote.
+                if !inner.contains(r#"\""#) || inner.split(r#"\""#).any(|part| part.contains('\\'))
+                {
+                    return None;
+                }
+                let inner = inner.replace(r#"\""#, "\"").replace('\'', "''");
+                Some((token.text_range(), format!("'{inner}'")))
+            }
+            SyntaxKind::CHOMPING_INDICATOR => {
+                let chomp = element.into_node()?;
+                let indent = chomp.next_sibling_or_token()?;
+                if indent.kind() != SyntaxKind::INDENT_INDICATOR {
+                    return None;
+                }
+                Some((
+                    chomp.text_range().cover(indent.text_range()),
+                    format!("{indent}{chomp}"),
+                ))
+            }
+            _ => None,
+        })
+        .collect();
+    if edits.is_empty() {
+        return format_text(text, options);
+    }
+    let mut text = text.to_owned();
+    for (range, replacement) in edits.into_iter().rev() {
+        text.replace_range(
+            usize::from(range.start())..usize::from(range.end()),
+            &replacement,
+        );
+    }
+    format_text(&text, options)
 }

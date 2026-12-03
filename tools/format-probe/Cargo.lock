@@ -25,6 +25,7 @@ name = "oxyaml-format-probe"
 version = "0.0.0"
 dependencies = [
  "pretty_yaml",
+ "yaml_parser",
 ]
 
 [[package]]
