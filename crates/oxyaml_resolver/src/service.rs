@@ -1,6 +1,7 @@
 //! Each schema is loaded and resolved once and shared: `SchemaHandle` of `yamlSchemaService.js`.
 
 use std::collections::HashMap;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
@@ -341,10 +342,16 @@ impl<L: SchemaLoader> SchemaService<L> {
                     });
                 }
             } else {
+                // A blocking resolver may have created this slot without a fetch to wake push diagnostics.
+                let task = slot.waiters.is_empty().then(|| FetchTask {
+                    key,
+                    slot_id: slot.id,
+                    ready: Arc::clone(&slot.ready),
+                });
                 if !slot.waiters.contains(waiter) {
                     slot.waiters.push(waiter.clone());
                 }
-                return ResolveAttempt::Pending(None);
+                return ResolveAttempt::Pending(task);
             }
         }
         let (slot_id, ready) = self.insert_slot(&mut slots, &key, Some(waiter.clone()));
@@ -359,11 +366,15 @@ impl<L: SchemaLoader> SchemaService<L> {
     #[must_use]
     pub fn run_fetch(&self, task: &FetchTask) -> Vec<Waiter> {
         let outcome = task.ready.get_or_init(|| {
-            Arc::new(resolve_root(
-                &self.loader,
-                &task.key.0,
-                task.key.1.as_deref(),
-            ))
+            let result = catch_unwind(AssertUnwindSafe(|| {
+                resolve_root(&self.loader, &task.key.0, task.key.1.as_deref())
+            }))
+            .unwrap_or_else(|_| {
+                Err(ResolveError::Thrown(
+                    "schema resolution panicked".to_owned(),
+                ))
+            });
+            Arc::new(result)
         });
         let failed_at = (!is_ok_outcome(outcome)).then(Instant::now);
         let mut slots = self.slots();

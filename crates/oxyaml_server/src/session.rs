@@ -1,6 +1,7 @@
 //! Session state: owned by the main loop, read by background tasks through a [`Snapshot`].
 
 use std::sync::{Arc, Weak};
+use std::time::{Duration, Instant};
 
 use crossbeam_channel::Sender;
 use gen_lsp_types::{ClientCapabilities, LspRequestMethod, MarkupKind};
@@ -11,6 +12,7 @@ use serde_json::Value;
 
 use crate::cancel::CancelToken;
 use crate::capabilities::{PositionEncoding, formatting_registers};
+use crate::diagnostics::DiagnosticEvent;
 use crate::documents::Documents;
 use crate::formatting::FormatterRegistration;
 use crate::limit_warnings::LimitWarnings;
@@ -21,8 +23,9 @@ use crate::schemas::{SchemaConfiguration, SchemaSettingsSnapshot, SchemaState};
 /// Work a local handler hands to the scheduler's pool once it returns.
 pub(crate) type BackgroundJob = Box<dyn FnOnce() + Send + 'static>;
 
-/// Notifications sent from background fetch workers back to the main loop.
+/// Notifications sent from workers back to the main loop.
 pub(crate) enum InternalEvent {
+    Diagnostics(DiagnosticEvent),
     CatalogLoaded {
         state: Weak<SchemaState>,
     },
@@ -32,6 +35,9 @@ pub(crate) enum InternalEvent {
         waiters: Vec<Waiter>,
     },
 }
+
+/// Maximum initial wait for settings-dependent diagnostics and code lenses.
+const SETTINGS_WAIT: Duration = Duration::from_secs(2);
 
 /// The client capabilities the server's own behaviour depends on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -144,7 +150,7 @@ pub(crate) struct Session {
     pub(crate) pulls_in_flight: u32,
     pub(crate) action_settings_configured: bool,
     /// When the oldest unanswered settings pull was sent.
-    pub(crate) pull_started: Option<std::time::Instant>,
+    pub(crate) pull_started: Option<Instant>,
     /// `yaml/supportSchemaSelection` arrived, so settings application sends the store initialized notification.
     pub(crate) schema_selection_supported: bool,
     /// `workspaceFolders` and `rootUri` of `initialize`.
@@ -190,7 +196,8 @@ impl Session {
         client: ClientSupport,
         sender: Sender<Message>,
     ) -> Self {
-        let outgoing = Outgoing::new(sender.clone());
+        let outgoing = Outgoing::new(sender);
+        let limit_warnings = LimitWarnings::new(Arc::downgrade(outgoing.sender()));
         let settings = Arc::new(Settings::default());
         let workspace = Workspace::default();
         Self {
@@ -206,7 +213,7 @@ impl Session {
             action_settings_configured: false,
             pull_started: None,
             schema_selection_supported: false,
-            limit_warnings: LimitWarnings::new(sender),
+            limit_warnings,
             outgoing,
             formatter_registration: FormatterRegistration::default(),
             documents: Documents::default(),
@@ -223,10 +230,6 @@ impl Session {
     ) {
         self.fetch_tx = Some(fetch_tx);
         self.internal_tx = Some(internal_tx);
-    }
-
-    pub(crate) fn fetch_sender(&self) -> Option<Sender<BackgroundJob>> {
-        self.fetch_tx.clone()
     }
 
     pub(crate) fn internal_sender(&self) -> Option<Sender<InternalEvent>> {
@@ -252,6 +255,7 @@ impl Session {
         std::mem::take(&mut self.jobs.0)
     }
 
+    /// `codeLensHandler` (yls `languageserver/handlers/languageHandlers.ts`) awaits configuration.
     pub(crate) fn defer_after_pull(
         &mut self,
         request: Request,
@@ -259,6 +263,27 @@ impl Session {
         handler: BackgroundRequest,
     ) {
         self.pending_after_pull.0.push((request, token, handler));
+    }
+
+    pub(crate) fn waiting_for_settings(&self) -> bool {
+        self.settings_deadline()
+            .is_some_and(|deadline| Instant::now() < deadline)
+    }
+
+    fn settings_deadline(&self) -> Option<Instant> {
+        self.pull_started.map(|started| started + SETTINGS_WAIT)
+    }
+
+    pub(crate) fn deferred_settings_deadline(&self) -> Option<Instant> {
+        (!self.pending_after_pull.0.is_empty())
+            .then_some(self.settings_deadline())
+            .flatten()
+    }
+
+    pub(crate) fn drop_cancelled_after_pull(&mut self) {
+        self.pending_after_pull
+            .0
+            .retain(|(_, token, _)| !token.is_cancelled());
     }
 
     pub(crate) fn take_pending_after_pull(

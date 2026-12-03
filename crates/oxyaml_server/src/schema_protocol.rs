@@ -60,7 +60,7 @@ pub(crate) fn support_schema_selection(session: &mut Session, _params: &Value) {
 pub(crate) fn settings_applied(session: &mut Session) {
     if session.schema_selection_supported {
         notify(
-            &session.outgoing.sender(),
+            session.outgoing.sender(),
             "yaml/schema/store/initialized",
             json!({}),
         );

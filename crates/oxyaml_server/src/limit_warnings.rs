@@ -7,7 +7,7 @@
 
 use std::collections::HashMap;
 use std::path::Path;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError, Weak};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -56,12 +56,12 @@ struct State {
 /// Shared by the main loop (which cancels) and the workers (which report).
 #[derive(Debug, Clone)]
 pub(crate) struct LimitWarnings {
-    sender: Sender<Message>,
+    sender: Weak<Sender<Message>>,
     state: Arc<Mutex<State>>,
 }
 
 impl LimitWarnings {
-    pub(crate) fn new(sender: Sender<Message>) -> Self {
+    pub(crate) fn new(sender: Weak<Sender<Message>>) -> Self {
         Self {
             sender,
             state: Arc::default(),
@@ -132,11 +132,9 @@ impl LimitWarnings {
                     let message =
                         messages::result_limit_reached(&basename(uri), &labels, pending.limit);
                     drop(state);
-                    notify(
-                        &self.sender,
-                        METHOD,
-                        Value::Array(vec![Value::String(message)]),
-                    );
+                    if let Some(sender) = self.sender.upgrade() {
+                        notify(&sender, METHOD, Value::Array(vec![Value::String(message)]));
+                    }
                     return;
                 }
                 pending.deadline - now

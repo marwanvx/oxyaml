@@ -80,6 +80,48 @@ fn changes_in_one_notification_apply_in_order() {
 }
 
 #[test]
+fn a_large_batch_of_descending_edits_keeps_the_main_loop_responsive() {
+    let mut client = Client::spawn_started(&json!({"textDocument": {"diagnostic": {}}}));
+    let before = "item: something\n".repeat(50_000);
+    open(&mut client, &before, 1);
+    let changes = (40_000..50_000)
+        .rev()
+        .map(|line| edit((line, 6), (line, 15), "new"))
+        .collect::<Vec<_>>();
+    change(&mut client, 2, &json!(changes));
+    client.send(&json!({
+        "jsonrpc": "2.0", "id": 42, "method": "oxyaml/test/document", "params": {"uri": URI}
+    }));
+    let response = client
+        .recv_within(std::time::Duration::from_secs(3))
+        .expect("the main loop applies all edits within the deadline");
+    let expected = "item: something\n".repeat(40_000) + &"item: new\n".repeat(10_000);
+    assert_eq!(response["id"], 42);
+    assert!(
+        response["result"]["text"] == expected,
+        "incorrect edited text"
+    );
+}
+
+#[test]
+fn a_batch_handles_crlf_joining_and_reversed_ranges() {
+    let mut client = Client::spawn_started(&json!({"textDocument": {"diagnostic": {}}}));
+    open(&mut client, "a\rb\r\nc\nd", 1);
+    change(
+        &mut client,
+        2,
+        &json!([
+            edit((3, 1), (3, 0), "😀"),
+            edit((2, 0), (2, 1), "ccc"),
+            edit((1, 0), (1, 0), "\n"),
+            edit((1, 1), (1, 0), "bee"),
+            edit((0, 100), (0, 100), "!"),
+        ]),
+    );
+    assert_eq!(text(&mut client), "a!\r\nbee\r\nccc\n😀");
+}
+
+#[test]
 fn full_content_change_replaces_the_text() {
     let mut client = Client::spawn_started(&json!({}));
     open(&mut client, "old: 1\n", 1);

@@ -69,6 +69,11 @@ pub fn serve(connection: &Connection, client_log: &ClientLog) -> Result<ExitStat
     tracing::info!(version = env!("CARGO_PKG_VERSION"), "oxyaml initialized");
     let mut phase = Phase::Running;
     let status = loop {
+        let settings_timeout = match phase {
+            Phase::Running => session.deferred_settings_deadline(),
+            Phase::ShuttingDown => None,
+        }
+        .map_or_else(crossbeam_channel::never, crossbeam_channel::at);
         let message = crossbeam_channel::select! {
             recv(connection.receiver) -> message => {
                 let Ok(message) = message else {
@@ -80,6 +85,10 @@ pub fn serve(connection: &Connection, client_log: &ClientLog) -> Result<ExitStat
                 if let Ok(event) = event && phase == Phase::Running {
                     scheduler.internal(&mut session, event);
                 }
+                continue;
+            }
+            recv(settings_timeout) -> _ => {
+                scheduler.flush_deferred(&mut session);
                 continue;
             }
         };

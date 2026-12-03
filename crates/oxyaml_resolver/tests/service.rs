@@ -207,3 +207,89 @@ fn reset_schema_clears_transitive_dependents_and_content_cache() {
 
     std::fs::remove_dir_all(&dir).expect("clean up");
 }
+
+#[test]
+fn a_panicking_fetch_completes_the_slot_and_releases_waiters() {
+    use oxyaml_schema::{LoadError, SchemaLoader};
+
+    struct PanickingLoader;
+    impl SchemaLoader for PanickingLoader {
+        fn load(&self, _: &SchemaId) -> Result<String, LoadError> {
+            panic!("simulated schema loader panic");
+        }
+    }
+
+    let service = SchemaService::new(PanickingLoader);
+    let association = oxyaml_resolver::Association {
+        schemas: vec![oxyaml_resolver::SchemaUri::new(
+            "https://example.test/schema.json",
+        )],
+        source: Source::Settings,
+    };
+    let waiter = Waiter {
+        resource: "file:///work/a.yaml".to_owned(),
+        document_id: 1,
+    };
+    let ResolveAttempt::Pending(Some(task)) =
+        service.try_resolve(&association, &waiter.resource, &waiter)
+    else {
+        panic!("the uncached schema needs fetching");
+    };
+    assert_eq!(
+        service.run_fetch(&task).as_slice(),
+        std::slice::from_ref(&waiter)
+    );
+    let ResolveAttempt::Ready(resolved) =
+        service.try_resolve(&association, &waiter.resource, &waiter)
+    else {
+        panic!("the slot stayed pending after its fetch panicked");
+    };
+    assert!(resolved.outcome.is_err());
+}
+
+#[test]
+fn a_push_waiter_is_woken_when_a_blocking_request_started_the_load() {
+    use std::sync::mpsc::{Sender, SyncSender, channel, sync_channel};
+    use std::time::Duration;
+
+    use oxyaml_schema::{LoadError, SchemaLoader};
+
+    const TIMEOUT: Duration = Duration::from_secs(5);
+    struct BlockingLoader(Sender<SyncSender<()>>);
+    impl SchemaLoader for BlockingLoader {
+        fn load(&self, _: &SchemaId) -> Result<String, LoadError> {
+            let (release, wait) = sync_channel(1);
+            self.0.send(release).unwrap();
+            wait.recv_timeout(TIMEOUT).expect("release the schema load");
+            Ok("{}".to_owned())
+        }
+    }
+
+    let (started, loading) = channel();
+    let service = SchemaService::new(BlockingLoader(started));
+    let association = oxyaml_resolver::Association {
+        schemas: vec![oxyaml_resolver::SchemaUri::new(
+            "https://example.test/schema.json",
+        )],
+        source: Source::Settings,
+    };
+    let waiter = Waiter {
+        resource: "file:///work/a.yaml".to_owned(),
+        document_id: 1,
+    };
+    std::thread::scope(|scope| {
+        let blocking = scope.spawn(|| service.resolve(&association, &waiter.resource));
+        let release = loading.recv_timeout(TIMEOUT).expect("schema load started");
+        let attempt = service.try_resolve(&association, &waiter.resource, &waiter);
+        release.send(()).unwrap();
+        let resolved = blocking.join().unwrap();
+        let ResolveAttempt::Pending(Some(task)) = attempt else {
+            panic!("the first push waiter needs a fetch task to receive a wakeup");
+        };
+        assert_eq!(
+            service.run_fetch(&task).as_slice(),
+            std::slice::from_ref(&waiter)
+        );
+        assert!(resolved.outcome.is_ok());
+    });
+}

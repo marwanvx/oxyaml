@@ -5,6 +5,7 @@ mod common;
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use common::http::{HttpServer, reply};
 use common::{Client, QUIET, configuration_capabilities};
@@ -21,6 +22,14 @@ fn open(client: &mut Client, uri: &str, text: &str) {
     client.notify(
         "textDocument/didOpen",
         &json!({"textDocument": {"uri": uri, "languageId": "yaml", "version": 1, "text": text}}),
+    );
+}
+
+fn open_with_schema(client: &mut Client, uri: &str, schema: &str) {
+    open(
+        client,
+        uri,
+        &format!("# yaml-language-server: $schema={schema}\na: 1\n"),
     );
 }
 
@@ -155,6 +164,132 @@ fn remote_schema_arrival_validates_waiting_documents_without_blocking_others() {
     assert_eq!(published.get(slow1), Some(&expected));
     assert_eq!(published.get(slow2), Some(&expected));
     // `other.yaml` is not re-published and neither slow document publishes twice.
+    assert!(client.recv_within(QUIET).is_none());
+}
+
+#[test]
+fn schema_requests_leave_workers_free_and_do_not_hold_exit() {
+    let http = HttpServer::bind();
+    let slow_url = http.url("/slow.json");
+    let mut client = Client::spawn_started(&json!({
+        "workspace": {"configuration": true},
+        "textDocument": {"diagnostic": {}}
+    }));
+    answer_settings(
+        &mut client,
+        &json!({"schemaStore": {"enable": false}, "kubernetesCRDStore": {"enable": false}}),
+    );
+    let slow = "file:///work/slow.yaml";
+    open_with_schema(&mut client, slow, &slow_url);
+    let other = "file:///work/other.yaml";
+    open(&mut client, other, "b: 2");
+    let methods = [
+        "textDocument/diagnostic",
+        "textDocument/hover",
+        "textDocument/completion",
+        "textDocument/codeLens",
+    ];
+    for (id, method) in (100..112).zip(methods.into_iter().cycle()) {
+        client.send(&json!({
+            "jsonrpc": "2.0", "id": id, "method": method,
+            "params": {"textDocument": {"uri": slow}, "position": {"line": 1, "character": 0}}
+        }));
+    }
+    let pending = http.request("/slow.json");
+    client.send(&json!({
+        "jsonrpc": "2.0", "id": 200, "method": "textDocument/documentSymbol",
+        "params": {"textDocument": {"uri": other}}
+    }));
+    let response = client
+        .recv_within(Duration::from_secs(3))
+        .expect("documentSymbol answers while schema-dependent requests are waiting");
+    assert_eq!(response["id"], 200);
+    assert!(response["result"].is_array());
+
+    client.notify("$/cancelRequest", &json!({"id": 100}));
+    let cancelled = client.recv();
+    assert_eq!(cancelled["id"], 100);
+    assert_eq!(cancelled["error"]["code"], -32800);
+
+    reply(
+        pending,
+        r#"{"title":"Slow","type":"object","properties":{"a":{"type":"string","description":"Example field"}}}"#,
+    );
+    let mut results = HashMap::new();
+    for _ in 101..112 {
+        let response = client.recv();
+        let id = response["id"].as_i64().expect("request id");
+        assert!(response.get("result").is_some(), "{response}");
+        assert!(id != 100 && results.insert(id, response["result"].clone()).is_none());
+    }
+    assert_eq!(
+        results[&104]["items"][0]["message"],
+        "Incorrect type. Expected \"string\"."
+    );
+    assert!(
+        results[&101]["contents"]["value"]
+            .as_str()
+            .unwrap()
+            .contains("Example field")
+    );
+    assert!(results[&102]["items"].is_array());
+    assert!(
+        results[&103][0]["command"]["title"]
+            .as_str()
+            .unwrap()
+            .contains("Slow")
+    );
+
+    open_with_schema(&mut client, slow, &http.url("/failed.json"));
+    client.send(&json!({
+        "jsonrpc": "2.0", "id": 201, "method": "textDocument/diagnostic",
+        "params": {"textDocument": {"uri": slow}}
+    }));
+    reply(http.request("/failed.json"), "");
+    let failure = client.recv();
+    assert_eq!(failure["id"], 201);
+    assert!(
+        failure["result"]["items"][0]["message"]
+            .as_str()
+            .unwrap()
+            .contains("No content")
+    );
+
+    open_with_schema(&mut client, slow, &http.url("/never.json"));
+    client.send(&json!({
+        "jsonrpc": "2.0", "id": 202, "method": "textDocument/diagnostic",
+        "params": {"textDocument": {"uri": slow}}
+    }));
+    let never = http.request("/never.json");
+    let start = Instant::now();
+    client.shutdown();
+    client.exit();
+    assert_eq!(client.wait_exit().code, Some(0));
+    assert!(start.elapsed() < Duration::from_secs(3));
+    drop(never);
+}
+
+#[test]
+fn closing_before_schema_arrival_keeps_diagnostics_cleared() {
+    let http = HttpServer::bind();
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    let url = http.url("/close.json");
+    answer_settings(
+        &mut client,
+        &json!({"schemaStore": {"enable": false}, "schemas": {url: ["slow.yaml"]}}),
+    );
+    let slow = "file:///work/slow.yaml";
+    open(&mut client, slow, "a: 1\n");
+    let pending = http.request("/close.json");
+    client.notify(
+        "textDocument/didClose",
+        &json!({"textDocument": {"uri": slow}}),
+    );
+    assert_eq!(recv_diagnostics(&client, 1)[slow], json!([]));
+    reply(
+        pending,
+        r#"{"type":"object","properties":{"a":{"type":"string"}}}"#,
+    );
     assert!(client.recv_within(QUIET).is_none());
 }
 

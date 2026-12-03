@@ -124,6 +124,25 @@ fn waits_for_configuration_update_before_providing_code_lens() {
 }
 
 #[test]
+fn unanswered_configuration_does_not_hold_code_lens() {
+    let mut client = Client::spawn_started(&configuration_capabilities());
+    next_request(&client, "workspace/configuration");
+    open(&mut client, DOC_URI, "foo: bar\n");
+    client.send(&json!({
+        "jsonrpc": "2.0",
+        "id": 42,
+        "method": "textDocument/codeLens",
+        "params": {"textDocument": {"uri": DOC_URI}}
+    }));
+    assert_eq!(client.recv_within(QUIET), None);
+    let response = client
+        .recv_within(std::time::Duration::from_secs(5))
+        .expect("codeLens answers even without a configuration response");
+    assert_eq!(response["id"], 42);
+    assert_eq!(response["result"], json!([]));
+}
+
+#[test]
 fn schemastore_catalog_provides_name_and_description_in_code_lens_title() {
     let http = HttpServer::bind();
     let mut client = Client::spawn_started(&configuration_capabilities());

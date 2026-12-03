@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError, Weak};
 use std::time::Duration;
 
 use crossbeam_channel::{Sender, bounded};
@@ -37,7 +37,7 @@ pub(crate) enum Purpose {
 
 #[derive(Debug)]
 pub(crate) struct Outgoing {
-    sender: Sender<Message>,
+    sender: Arc<Sender<Message>>,
     next_id: Arc<AtomicI32>,
     pending: HashMap<RequestId, Purpose>,
     content: Arc<ClientContent>,
@@ -45,10 +45,11 @@ pub(crate) struct Outgoing {
 
 impl Outgoing {
     pub(crate) fn new(sender: Sender<Message>) -> Self {
+        let sender = Arc::new(sender);
         let next_id = Arc::new(AtomicI32::new(0));
         Self {
             content: Arc::new(ClientContent::new(
-                sender.clone(),
+                Arc::downgrade(&sender),
                 Arc::clone(&next_id),
                 CONTENT_TIMEOUT,
             )),
@@ -64,8 +65,8 @@ impl Outgoing {
     }
 
     /// A sender for messages that need no answer (notifications from background tasks).
-    pub(crate) fn sender(&self) -> Sender<Message> {
-        self.sender.clone()
+    pub(crate) fn sender(&self) -> &Arc<Sender<Message>> {
+        &self.sender
     }
 
     /// Sends a request; its answer arrives as a response that [`complete`](Self::complete) matches.
@@ -94,7 +95,8 @@ impl Outgoing {
 /// client's answer to it ([`deliver`](Self::deliver)), so the main loop never waits.
 #[derive(Debug)]
 pub(crate) struct ClientContent {
-    sender: Sender<Message>,
+    // A detached schema fetch must not keep the transport open after exit.
+    sender: Weak<Sender<Message>>,
     next_id: Arc<AtomicI32>,
     waiting: Mutex<HashMap<RequestId, Sender<Result<Value, String>>>>,
     /// `yaml/registerContentRequest` arrived (`yamlSettings.useVSCodeContentRequest`).
@@ -107,7 +109,7 @@ pub(crate) struct ClientContent {
 }
 
 impl ClientContent {
-    pub(crate) fn new(sender: Sender<Message>, next_id: Arc<AtomicI32>, timeout: Duration) -> Self {
+    fn new(sender: Weak<Sender<Message>>, next_id: Arc<AtomicI32>, timeout: Duration) -> Self {
         Self {
             sender,
             next_id,
@@ -170,14 +172,21 @@ impl ContentClient for ClientContent {
 
 impl ClientContent {
     pub(crate) fn request(&self, method: &str, params: Value) -> Result<Value, String> {
-        if self.closed.load(Ordering::Relaxed) {
-            return Err("the server is stopping".to_owned());
-        }
         let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
         let (answer, wait) = bounded(1);
-        self.waiting().insert(id.clone(), answer);
+        {
+            let mut waiting = self.waiting();
+            if self.closed.load(Ordering::Relaxed) {
+                return Err("the server is stopping".to_owned());
+            }
+            waiting.insert(id.clone(), answer);
+        }
         let request = Request::new(id.clone(), method.to_owned(), params);
-        if self.sender.send(request.into()).is_err() {
+        if self
+            .sender
+            .upgrade()
+            .is_none_or(|sender| sender.send(request.into()).is_err())
+        {
             self.waiting().remove(&id);
             return Err("the client is gone".to_owned());
         }
@@ -203,7 +212,9 @@ impl ClientContent {
         }
         let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
         let request = Request::new(id, method.as_str().to_owned(), params);
-        let _ = self.sender.send(request.into());
+        if let Some(sender) = self.sender.upgrade() {
+            let _ = sender.send(request.into());
+        }
     }
 }
 
@@ -239,17 +250,19 @@ mod tests {
 
     use super::*;
 
-    fn client(timeout: Duration) -> (Arc<ClientContent>, crossbeam_channel::Receiver<Message>) {
+    fn client(timeout: Duration) -> (Outgoing, crossbeam_channel::Receiver<Message>) {
         let (sender, receiver) = crossbeam_channel::unbounded();
-        let content = ClientContent::new(sender, Arc::new(AtomicI32::new(7)), timeout);
-        (Arc::new(content), receiver)
+        let mut outgoing = Outgoing::new(sender);
+        Arc::get_mut(&mut outgoing.content).unwrap().timeout = timeout;
+        (outgoing, receiver)
     }
 
     #[test]
     fn the_answer_reaches_the_waiting_worker() {
-        let (content, sent) = client(Duration::from_secs(10));
+        let (outgoing, sent) = client(Duration::from_secs(10));
+        let content = outgoing.content();
         let worker = {
-            let content = Arc::clone(&content);
+            let content = Arc::clone(content);
             thread::spawn(move || content.content("https://x/s.json"))
         };
         let Ok(Message::Request(request)) = sent.recv() else {
@@ -273,7 +286,8 @@ mod tests {
 
     #[test]
     fn a_client_that_never_answers_does_not_hold_the_worker() {
-        let (content, _sent) = client(Duration::from_millis(50));
+        let (outgoing, _sent) = client(Duration::from_millis(50));
+        let content = outgoing.content();
         let answer = content.content("https://x/s.json");
         assert!(answer.is_err_and(|message| message.contains("timed out")));
         assert!(content.waiting().is_empty());
@@ -281,9 +295,10 @@ mod tests {
 
     #[test]
     fn closing_ends_the_wait_at_once() {
-        let (content, sent) = client(Duration::from_secs(600));
+        let (outgoing, sent) = client(Duration::from_secs(600));
+        let content = outgoing.content();
         let worker = {
-            let content = Arc::clone(&content);
+            let content = Arc::clone(content);
             thread::spawn(move || content.content("https://x/s.json"))
         };
         let _ = sent.recv();
@@ -294,9 +309,10 @@ mod tests {
 
     #[test]
     fn an_error_answer_is_its_message() {
-        let (content, sent) = client(Duration::from_secs(10));
+        let (outgoing, sent) = client(Duration::from_secs(10));
+        let content = outgoing.content();
         let worker = {
-            let content = Arc::clone(&content);
+            let content = Arc::clone(content);
             thread::spawn(move || content.content("https://x/s.json"))
         };
         let Ok(Message::Request(request)) = sent.recv() else {
@@ -309,10 +325,11 @@ mod tests {
 
     #[test]
     fn custom_schema_provider_sends_the_resource_as_one_parameter() {
-        let (content, sent) = client(Duration::from_secs(10));
+        let (outgoing, sent) = client(Duration::from_secs(10));
+        let content = outgoing.content();
         content.register_custom_schema_provider();
         let worker = {
-            let content = Arc::clone(&content);
+            let content = Arc::clone(content);
             thread::spawn(move || content.schemas("file:///workspace/manifest.yaml"))
         };
         let Ok(Message::Request(request)) = sent.recv() else {

@@ -133,8 +133,7 @@ impl Document {
         self.generation.advance();
     }
 
-    /// The document after `changes`, applied in order like `TextDocument.update`. The new document
-    /// shares this one's generation, which is advanced.
+    /// Applies changes in order like `FullTextDocument.update` (`vscode-languageserver-textdocument/lib/esm/main.js`).
     pub(crate) fn updated(
         &self,
         changes: &[TextDocumentContentChangeEvent],
@@ -142,24 +141,21 @@ impl Document {
         unit: ColumnUnit,
     ) -> Self {
         let mut text = self.text.clone();
-        // `rebuilt` is the index of the current text once an edit has made `self.line_index` stale.
         let mut rebuilt: Option<LineIndex> = None;
-        let mut edited = false;
+        let mut unchanged_lines = self.line_index.line_count();
         for change in changes {
             match change {
                 TextDocumentContentChangeEvent::TextDocumentContentChangeWholeDocument(whole) => {
                     text.clone_from(&whole.text);
-                    rebuilt = None;
-                    edited = true;
+                    unchanged_lines = 0;
                 }
                 TextDocumentContentChangeEvent::TextDocumentContentChangePartial(partial) => {
-                    if edited && rebuilt.is_none() {
+                    let Range { start, end } = partial.range;
+                    if start.line.max(end.line) as usize >= unchanged_lines {
                         rebuilt = Some(LineIndex::new(&text));
                     }
                     let index = rebuilt.as_ref().unwrap_or(&self.line_index);
-                    apply_partial(&mut text, index, partial, unit);
-                    rebuilt = None;
-                    edited = true;
+                    unchanged_lines = apply_partial(&mut text, index, partial, unit);
                 }
             }
         }
@@ -226,7 +222,7 @@ fn apply_partial(
     index: &LineIndex,
     change: &TextDocumentContentChangePartial,
     unit: ColumnUnit,
-) {
+) -> usize {
     // `getWellformedRange`: a reversed range is read the other way round.
     let Range { start, end } = change.range;
     let (start, end) = if (start.line, start.character) > (end.line, end.character) {
@@ -236,7 +232,13 @@ fn apply_partial(
     };
     let start = usize::from(index.offset(text, line_col(start), unit));
     let end = usize::from(index.offset(text, line_col(end), unit));
-    text.replace_range(start.min(end)..end.max(start), &change.text);
+    let start_byte = start.min(end);
+    let (line, _) = index.raw_line_start(start_byte);
+    text.replace_range(start_byte..end.max(start), &change.text);
+    // Earlier lines can reuse their bounds unless the edit joins a lone CR with an LF.
+    let joins_crlf =
+        start_byte > 0 && text.as_bytes().get(start_byte - 1..=start_byte) == Some(b"\r\n");
+    line.saturating_sub(usize::from(joins_crlf))
 }
 
 const fn line_col(position: Position) -> LineCol {

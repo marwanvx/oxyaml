@@ -202,12 +202,12 @@ impl Scheduler {
             }
             RequestRoute::Background(handler) => {
                 if method_kind == LspRequestMethod::TextDocumentCodeLens
-                    && session.pulls_in_flight > 0
+                    && session.waiting_for_settings()
                 {
                     session.defer_after_pull(Request { id, method, params }, token, handler);
                     return;
                 }
-                self.dispatch_background(session, id, method, params, token, handler);
+                self.dispatch_background(session, Request { id, method, params }, token, handler);
             }
         }
     }
@@ -215,21 +215,33 @@ impl Scheduler {
     fn dispatch_background(
         &self,
         session: &Session,
-        id: RequestId,
-        method: String,
-        params: Value,
+        request: Request,
         token: CancelToken,
         handler: BackgroundRequest,
     ) {
+        let Request { id, method, params } = request;
+        // These handlers may wait for schema I/O, including the schema picker's descriptions.
+        let pool = match LspRequestMethod::from(method.as_str()) {
+            LspRequestMethod::TextDocumentDiagnostic
+            | LspRequestMethod::TextDocumentCompletion
+            | LspRequestMethod::TextDocumentHover
+            | LspRequestMethod::TextDocumentCodeLens
+            | LspRequestMethod::Custom(
+                "yaml/get/jsonSchema" | "yaml/get/all/jsonSchemas" | "json/schema/modify",
+            ) => &self.fetch_pool,
+            _ => &self.pool,
+        };
         let snapshot = session.snapshot();
-        let responder = Arc::clone(&self.responder);
-        self.pool.execute(Box::new(move || {
+        let responder = Arc::downgrade(&self.responder);
+        pool.execute(Box::new(move || {
             // Cancelled while queued: already answered, nothing to compute.
             if token.is_cancelled() {
                 return;
             }
             let result = guarded(&method, &id, || handler(&snapshot, &token, params));
-            responder.respond(id, result);
+            if let Some(responder) = responder.upgrade() {
+                responder.respond(id, result);
+            }
         }));
     }
 
@@ -239,6 +251,7 @@ impl Scheduler {
         if method_kind == LspNotificationMethod::CancelRequest {
             if let Some(id) = request_id(&params) {
                 self.responder.cancel(&id);
+                session.drop_cancelled_after_pull();
             }
             return;
         }
@@ -260,26 +273,23 @@ impl Scheduler {
         let _ = catch_handler("a response from the client", || {
             settings_intake::response(session, response);
         });
-        if session.pulls_in_flight == 0 {
-            for (request, token, handler) in session.take_pending_after_pull() {
-                if !token.is_cancelled() {
-                    self.dispatch_background(
-                        session,
-                        request.id,
-                        request.method,
-                        request.params,
-                        token,
-                        handler,
-                    );
-                }
-            }
-        }
+        self.flush_deferred(session);
         self.run_jobs(session, "a response from the client");
     }
 
-    /// Handles a completion notification from a fetch worker on the main loop.
+    pub(crate) fn flush_deferred(&self, session: &mut Session) {
+        if session.waiting_for_settings() {
+            return;
+        }
+        for (request, token, handler) in session.take_pending_after_pull() {
+            self.dispatch_background(session, request, token, handler);
+        }
+    }
+
+    /// Handles a completion notification from a worker on the main loop.
     pub(crate) fn internal(&self, session: &mut Session, event: InternalEvent) {
         let _ = catch_handler("internal event", || match event {
+            InternalEvent::Diagnostics(event) => event.apply(session),
             InternalEvent::CatalogLoaded { state } => {
                 if state
                     .upgrade()

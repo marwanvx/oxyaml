@@ -4,11 +4,10 @@
 //! the older text. A client that supports `textDocument/diagnostic` pulls instead and gets no push (docs/DIFFERENCES.md
 //! entry 2). No artificial delay: yls waits `validationDelayMs` (200 ms) after each change (DIFFERENCES entry 11).
 
-use std::sync::Arc;
+use std::sync::{Arc, Weak};
 
-use crossbeam_channel::Sender;
 use gen_lsp_types::{LspNotificationMethod, LspRequestMethod, Uri};
-use lsp_server::{ErrorCode, Message};
+use lsp_server::{ErrorCode, Notification};
 use oxyaml_ide::diagnostics::{
     self, Diagnostic, DiagnosticCode, FileSchemas, SchemaInput, StyleOptions,
 };
@@ -20,7 +19,7 @@ use serde_json::{Value, json};
 use crate::cancel::CancelToken;
 use crate::documents::Document;
 use crate::ide_bridge::{ide_document, range_json, version};
-use crate::outgoing::{Purpose, notify};
+use crate::outgoing::Purpose;
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
 use crate::schemas::{FileResolution, ResolutionAttempt, SchemaConfiguration, SchemaState};
@@ -53,19 +52,9 @@ impl BatchDiagnostics {
     }
 }
 
-/// How long diagnostics wait for an unanswered settings pull; a client that never answers gets them on the next change.
-const SETTINGS_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
-
-fn waiting_for_settings(session: &Session) -> bool {
-    session.pulls_in_flight > 0
-        && session
-            .pull_started
-            .is_some_and(|t| t.elapsed() < SETTINGS_WAIT)
-}
-
 /// Starts diagnostics for the current text of `uri`.
 pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
-    if session.client.pull_diagnostics || waiting_for_settings(session) {
+    if session.client.pull_diagnostics || session.waiting_for_settings() {
         return;
     }
     let Some(document) = session.documents.get(uri).map(Arc::clone) else {
@@ -74,54 +63,90 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
     let settings = Arc::clone(&session.settings);
     let schemas = Arc::clone(&session.schemas);
     let unit = session.position_encoding.column_unit();
-    let sender = session.outgoing.sender();
-    let fetch = session.fetch_sender();
-    let internal = session.internal_sender();
+    let Some(internal) = session.internal_sender() else {
+        return;
+    };
     let token = document.token();
     let run = document.diagnostics_token();
     let uri = uri.clone();
-    if schemas.has_custom_schema_provider()
-        && let Some(fetch) = fetch
-    {
-        let _ = fetch.send(Box::new(move || {
-            let cancelled = || token.is_cancelled() || run.is_cancelled();
-            if cancelled() {
-                return;
-            }
-            let published = compute(&document, &uri, &settings, &schemas, unit);
-            if !cancelled() && document.mark_published() {
-                publish(&sender, &uri, &published);
-            }
-        }));
-        return;
-    }
-    session.spawn(Box::new(move || {
-        let cancelled = || token.is_cancelled() || run.is_cancelled();
-        if cancelled() {
+    let blocking = schemas.has_custom_schema_provider();
+    let job = Box::new(move || {
+        if token.is_cancelled() || run.is_cancelled() {
             return;
         }
-        match compute_nonblocking(&document, &uri, &settings, &schemas, unit) {
-            ComputeOutcome::Ready(published) => {
-                if !cancelled() && document.mark_published() {
-                    publish(&sender, &uri, &published);
-                }
-            }
+        let outcome = if blocking {
+            ComputeOutcome::Ready(compute(&document, &uri, &settings, &schemas, unit))
+        } else {
+            compute_nonblocking(&document, &uri, &settings, &schemas, unit)
+        };
+        let event = match outcome {
+            ComputeOutcome::Ready(diagnostics) => DiagnosticEvent::Ready {
+                notification: publish_notification(&uri, &diagnostics),
+                uri,
+                document_id: document.id(),
+                run,
+            },
             ComputeOutcome::Pending {
                 configuration,
                 tasks,
+            } => DiagnosticEvent::Pending {
+                state: Arc::downgrade(&schemas),
+                configuration,
+                tasks,
+            },
+        };
+        let _ = internal.send(InternalEvent::Diagnostics(event));
+    });
+    if blocking {
+        session.spawn_fetch(job);
+    } else {
+        session.spawn(job);
+    }
+}
+
+pub(crate) enum DiagnosticEvent {
+    Ready {
+        uri: Uri,
+        document_id: u64,
+        run: CancelToken,
+        notification: Notification,
+    },
+    Pending {
+        state: Weak<SchemaState>,
+        configuration: Arc<SchemaConfiguration>,
+        tasks: Vec<FetchTask>,
+    },
+}
+
+impl DiagnosticEvent {
+    pub(crate) fn apply(self, session: &Session) {
+        match self {
+            Self::Ready {
+                uri,
+                document_id,
+                run,
+                notification,
             } => {
-                if cancelled() {
-                    return;
+                if session.documents.get(&uri).is_some_and(|document| {
+                    document.id() == document_id && !run.is_cancelled() && document.mark_published()
+                }) {
+                    let _ = session.outgoing.sender().send(notification.into());
                 }
-                let (Some(fetch), Some(internal)) = (fetch, internal) else {
-                    tracing::warn!("fetch pool unavailable; skipping schema fetch");
+            }
+            Self::Pending {
+                state,
+                configuration,
+                tasks,
+            } => {
+                let Some(internal) = session.internal_sender() else {
                     return;
                 };
+                // Every reservation needs a fetch, even when the document closed or changed.
                 for task in tasks {
-                    let state = Arc::downgrade(&schemas);
+                    let state = state.clone();
                     let configuration = Arc::clone(&configuration);
                     let internal = internal.clone();
-                    let _ = fetch.send(Box::new(move || {
+                    session.spawn_fetch(Box::new(move || {
                         let waiters = configuration.service.run_fetch(&task);
                         if !waiters.is_empty() {
                             let _ = internal.send(InternalEvent::SchemaLoaded {
@@ -134,15 +159,18 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
                 }
             }
         }
-    }));
+    }
 }
 
-/// `onDidClose`: the diagnostics of a closed document are cleared.
+/// `onDidClose` (yls `languageserver/handlers/validationHandlers.ts`) clears the closed document's diagnostics.
 pub(crate) fn clear(session: &Session, uri: &Uri) {
     if session.client.pull_diagnostics {
         return;
     }
-    publish(&session.outgoing.sender(), uri, &[]);
+    let _ = session
+        .outgoing
+        .sender()
+        .send(publish_notification(uri, &[]).into());
 }
 
 /// The settings changed: yls revalidates every open document. A pull client is told to ask again.
@@ -321,13 +349,135 @@ pub fn diagnostic_json(diagnostic: &Diagnostic) -> Value {
     value
 }
 
-/// `connection.sendDiagnostics({ uri, diagnostics })`: no `version`, as yls.
-fn publish(sender: &Sender<Message>, uri: &Uri, diagnostics: &[Diagnostic]) {
+/// `connection.sendDiagnostics` (yls `languageserver/handlers/validationHandlers.ts`) omits the version.
+fn publish_notification(uri: &Uri, diagnostics: &[Diagnostic]) -> Notification {
     let diagnostics: Vec<_> = diagnostics.iter().map(diagnostic_json).collect();
-    // A closed channel means the client is gone; the main loop notices on its next read.
-    notify(
-        sender,
-        LspNotificationMethod::TextDocumentPublishDiagnostics.as_str(),
-        json!({"uri": uri, "diagnostics": diagnostics}),
-    );
+    Notification {
+        method: LspNotificationMethod::TextDocumentPublishDiagnostics
+            .as_str()
+            .to_owned(),
+        params: json!({"uri": uri, "diagnostics": diagnostics}),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::capabilities::PositionEncoding;
+    use crate::document_sync;
+    use crate::session::{BackgroundJob, ClientSupport};
+    use crossbeam_channel::{Receiver, unbounded};
+    use lsp_server::Message;
+
+    const URI: &str = "file:///work/test.yaml";
+
+    fn session() -> (
+        Session,
+        Receiver<Message>,
+        Receiver<BackgroundJob>,
+        Receiver<InternalEvent>,
+    ) {
+        let (sender, messages) = unbounded();
+        let (fetch, fetches) = unbounded();
+        let (internal, events) = unbounded();
+        let mut session = Session::new(
+            PositionEncoding::Utf16,
+            ClientSupport::from_capabilities(&gen_lsp_types::ClientCapabilities::default()),
+            sender,
+        );
+        session.arm_workers(fetch, internal);
+        (session, messages, fetches, events)
+    }
+
+    fn open(session: &mut Session, text: &str) {
+        document_sync::did_open(
+            session,
+            &json!({
+                "textDocument": {"uri": URI, "languageId": "yaml", "version": 1, "text": text}
+            }),
+        );
+    }
+
+    fn close(session: &mut Session) {
+        document_sync::did_close(session, &json!({"textDocument": {"uri": URI}}));
+    }
+
+    fn compute_diagnostics(
+        session: &mut Session,
+        events: &Receiver<InternalEvent>,
+    ) -> DiagnosticEvent {
+        session.take_jobs().pop().expect("diagnostics worker job")();
+        let InternalEvent::Diagnostics(event) = events.try_recv().expect("diagnostics event")
+        else {
+            panic!("expected a diagnostics event");
+        };
+        event
+    }
+
+    fn published(messages: &Receiver<Message>) -> Value {
+        let Message::Notification(message) = messages.try_recv().expect("published diagnostics")
+        else {
+            panic!("expected a diagnostics notification");
+        };
+        assert_eq!(
+            message.method,
+            LspNotificationMethod::TextDocumentPublishDiagnostics.as_str()
+        );
+        message.params["diagnostics"].clone()
+    }
+
+    #[test]
+    fn serialized_results_cannot_publish_after_close_or_replacement() {
+        let (mut session, messages, _, events) = session();
+        open(&mut session, "a: [\n");
+        let closed_result = compute_diagnostics(&mut session, &events);
+        close(&mut session);
+        assert_eq!(published(&messages), json!([]));
+        closed_result.apply(&session);
+        assert!(messages.is_empty());
+
+        open(&mut session, "a: [\n");
+        let replaced_result = compute_diagnostics(&mut session, &events);
+        document_sync::did_change(
+            &mut session,
+            &json!({
+                "textDocument": {"uri": URI, "version": 2},
+                "contentChanges": [{"text": "a: 1\n"}]
+            }),
+        );
+        compute_diagnostics(&mut session, &events).apply(&session);
+        assert_eq!(published(&messages), json!([]));
+        replaced_result.apply(&session);
+        assert!(messages.is_empty());
+    }
+
+    #[test]
+    fn closing_a_document_does_not_drop_its_reserved_fetch() {
+        let (mut session, messages, fetches, events) = session();
+        let schema = "https://example.test/inline.json";
+        session.client_associations = Arc::new(json!([[{
+            "uri": schema, "schema": {"properties": {"a": {"type": "string"}}}
+        }]]));
+        session.refresh_schemas(false);
+        let text = format!("# yaml-language-server: $schema={schema}\na: 1\n");
+        open(&mut session, &text);
+        let pending = compute_diagnostics(&mut session, &events);
+        close(&mut session);
+        assert_eq!(published(&messages), json!([]));
+        pending.apply(&session);
+        fetches
+            .try_recv()
+            .expect("reserved fetch survives cancellation")();
+        assert!(matches!(
+            events.try_recv(),
+            Ok(InternalEvent::SchemaLoaded { .. })
+        ));
+
+        open(&mut session, &text);
+        compute_diagnostics(&mut session, &events).apply(&session);
+        assert_eq!(
+            published(&messages)[0]["message"],
+            "Incorrect type. Expected \"string\"."
+        );
+    }
 }
