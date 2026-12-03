@@ -1,0 +1,652 @@
+[
+  {
+    "name": "alias-key.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{&123 foo, *123 : 456}\n",
+    "output": "{&123 foo, *123 : 456}\n"
+  },
+  {
+    "name": "alias-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{&123 foo, *123 : 456}\n",
+    "output": "{ &123 foo, *123 : 456 }\n"
+  },
+  {
+    "name": "alias-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{&123 foo, *123 : 456}\n",
+    "output": "{ &123 foo, *123 : 456 }\n"
+  },
+  {
+    "name": "array-key.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n}\n"
+  },
+  {
+    "name": "array-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n    [\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n    ],\n    [\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n    ],\n    [\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n    ],\n}\n"
+  },
+  {
+    "name": "array-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],? [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n}\n"
+  },
+  {
+    "name": "array-key-array-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  ? [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ]\n  : [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  ? [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ]\n  : [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  ? [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ]\n  : [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n}\n"
+  },
+  {
+    "name": "array-key-array-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n    ? [\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n      ]\n    : [\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n      ],\n    ? [\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n      ]\n    : [\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n      ],\n    ? [\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n      ]\n    : [\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n          longlonglonglonglonglonglonglonglonglonglong,\n      ],\n}\n"
+  },
+  {
+    "name": "array-key-array-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  ? [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ]\n  : [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  ? [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ]\n  : [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  ? [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ]\n  : [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n}\n"
+  },
+  {
+    "name": "array-plain.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n}\n"
+  },
+  {
+    "name": "array-plain.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n    [\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n    ],\n    [\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n    ],\n    [\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n        longlonglonglonglonglonglonglonglonglonglong,\n    ],\n}\n"
+  },
+  {
+    "name": "array-plain.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],[longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n  [\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglong,\n  ],\n}\n"
+  },
+  {
+    "name": "array-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{a: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],b: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],c: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  a:\n    [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  b:\n    [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  c:\n    [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n}\n"
+  },
+  {
+    "name": "array-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{a: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],b: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],c: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n    a:\n        [\n            longlonglonglonglonglonglonglonglonglonglong,\n            longlonglonglonglonglonglonglonglonglonglong,\n            longlonglonglonglonglonglonglonglonglonglong,\n        ],\n    b:\n        [\n            longlonglonglonglonglonglonglonglonglonglong,\n            longlonglonglonglonglonglonglonglonglonglong,\n            longlonglonglonglonglonglonglonglonglonglong,\n        ],\n    c:\n        [\n            longlonglonglonglonglonglonglonglonglonglong,\n            longlonglonglonglonglonglonglonglonglonglong,\n            longlonglonglonglonglonglonglonglonglonglong,\n        ],\n}\n"
+  },
+  {
+    "name": "array-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{a: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],b: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong],c: [longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong, longlonglonglonglonglonglonglonglonglonglong]}\n",
+    "output": "{\n  a:\n    [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  b:\n    [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n  c:\n    [\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n      longlonglonglonglonglonglonglonglonglonglong,\n    ],\n}\n"
+  },
+  {
+    "name": "comment-between.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{\n? 123\n# comment\n: 456\n}\n",
+    "output": "{\n  ? 123\n  # comment\n  : 456,\n}\n"
+  },
+  {
+    "name": "comment-between.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{\n? 123\n# comment\n: 456\n}\n",
+    "output": "{\n    ? 123\n    # comment\n    : 456,\n}\n"
+  },
+  {
+    "name": "comment-between.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{\n? 123\n# comment\n: 456\n}\n",
+    "output": "{\n  ? 123\n  # comment\n  : 456,\n}\n"
+  },
+  {
+    "name": "comment-trailing.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{123, # comment\n}\n",
+    "output": "{\n  123, # comment\n}\n"
+  },
+  {
+    "name": "comment-trailing.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{123, # comment\n}\n",
+    "output": "{\n    123, # comment\n}\n"
+  },
+  {
+    "name": "comment-trailing.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{123, # comment\n}\n",
+    "output": "{\n  123, # comment\n}\n"
+  },
+  {
+    "name": "empty.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{}\n",
+    "output": "{}\n"
+  },
+  {
+    "name": "empty.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{}\n",
+    "output": "{}\n"
+  },
+  {
+    "name": "empty.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{}\n",
+    "output": "{}\n"
+  },
+  {
+    "name": "empty-item-colon.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{ : }\n",
+    "output": "{: }\n"
+  },
+  {
+    "name": "empty-item-colon.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{ : }\n",
+    "output": "{ : }\n"
+  },
+  {
+    "name": "empty-item-colon.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{ : }\n",
+    "output": "{ : }\n"
+  },
+  {
+    "name": "empty-line.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, \n\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb }\n",
+    "output": "{\n  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,\n\n  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,\n}\n"
+  },
+  {
+    "name": "empty-line.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, \n\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb }\n",
+    "output": "{\n    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,\n\n    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,\n}\n"
+  },
+  {
+    "name": "empty-line.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, \n\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb }\n",
+    "output": "{\n  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,\n\n  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,\n}\n"
+  },
+  {
+    "name": "empty-line-collapse.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{ aaa, \n\nbbb }\n",
+    "output": "{aaa, bbb}\n"
+  },
+  {
+    "name": "empty-line-collapse.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{ aaa, \n\nbbb }\n",
+    "output": "{ aaa, bbb }\n"
+  },
+  {
+    "name": "empty-line-collapse.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{ aaa, \n\nbbb }\n",
+    "output": "{ aaa, bbb }\n"
+  },
+  {
+    "name": "long-key.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3}\n",
+    "output": "{\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3,\n}\n"
+  },
+  {
+    "name": "long-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3}\n",
+    "output": "{\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3,\n}\n"
+  },
+  {
+    "name": "long-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3}\n",
+    "output": "{\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3,\n}\n"
+  },
+  {
+    "name": "long-key-long-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong}\n",
+    "output": "{\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n}\n"
+  },
+  {
+    "name": "long-key-long-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong}\n",
+    "output": "{\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n}\n"
+  },
+  {
+    "name": "long-key-long-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong}\n",
+    "output": "{\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n}\n"
+  },
+  {
+    "name": "long-plain.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3}\n",
+    "output": "{\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3,\n}\n"
+  },
+  {
+    "name": "long-plain.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3}\n",
+    "output": "{\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,\n    longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3,\n}\n"
+  },
+  {
+    "name": "long-plain.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3}\n",
+    "output": "{\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong1,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,\n  longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3,\n}\n"
+  },
+  {
+    "name": "long-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong}\n",
+    "output": "{\n  1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n}\n"
+  },
+  {
+    "name": "long-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong}\n",
+    "output": "{\n    1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n    2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n    3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n}\n"
+  },
+  {
+    "name": "long-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong}\n",
+    "output": "{\n  1: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n  3: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglong,\n}\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "!!map #comment\n{}\n",
+    "output": "!!map #comment\n{}\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!map #comment\n{}\n",
+    "output": "!!map #comment\n{}\n"
+  },
+  {
+    "name": "middle-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!map #comment\n{}\n",
+    "output": "!!map #comment\n{}\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "!!map # comment 1\n# comment 2\n{}\n",
+    "output": "!!map\n# comment 1\n# comment 2\n{}\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!map # comment 1\n# comment 2\n{}\n",
+    "output": "!!map\n# comment 1\n# comment 2\n{}\n"
+  },
+  {
+    "name": "middle-comments.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!map # comment 1\n# comment 2\n{}\n",
+    "output": "!!map\n# comment 1\n# comment 2\n{}\n"
+  },
+  {
+    "name": "next-empty-line.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 123, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 123, \n\nc: 123\n}\n",
+    "output": "{\n  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 123,\n  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 123,\n\n  c: 123,\n}\n"
+  },
+  {
+    "name": "next-empty-line.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 123, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 123, \n\nc: 123\n}\n",
+    "output": "{\n    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 123,\n    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 123,\n\n    c: 123,\n}\n"
+  },
+  {
+    "name": "next-empty-line.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 123, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 123, \n\nc: 123\n}\n",
+    "output": "{\n  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 123,\n  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: 123,\n\n  c: 123,\n}\n"
+  },
+  {
+    "name": "props.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "!!map &anchor {a: 1}\n",
+    "output": "!!map &anchor {a: 1}\n"
+  },
+  {
+    "name": "props.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!map &anchor {a: 1}\n",
+    "output": "!!map &anchor { a: 1 }\n"
+  },
+  {
+    "name": "props.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!map &anchor {a: 1}\n",
+    "output": "!!map &anchor { a: 1 }\n"
+  },
+  {
+    "name": "props-in-map.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "a: !!map &anchor {a: 1}\n",
+    "output": "a: !!map &anchor {a: 1}\n"
+  },
+  {
+    "name": "props-in-map.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "a: !!map &anchor {a: 1}\n",
+    "output": "a: !!map &anchor { a: 1 }\n"
+  },
+  {
+    "name": "props-in-map.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: !!map &anchor {a: 1}\n",
+    "output": "a: !!map &anchor { a: 1 }\n"
+  },
+  {
+    "name": "short-key.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{? 1,? 2,? 3}\n",
+    "output": "{1, 2, 3}\n"
+  },
+  {
+    "name": "short-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{? 1,? 2,? 3}\n",
+    "output": "{ 1, 2, 3 }\n"
+  },
+  {
+    "name": "short-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{? 1,? 2,? 3}\n",
+    "output": "{ 1, 2, 3 }\n"
+  },
+  {
+    "name": "short-key-short-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{1: a,2: b,3: c}\n",
+    "output": "{1: a, 2: b, 3: c}\n"
+  },
+  {
+    "name": "short-key-short-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{1: a,2: b,3: c}\n",
+    "output": "{ 1: a, 2: b, 3: c }\n"
+  },
+  {
+    "name": "short-key-short-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{1: a,2: b,3: c}\n",
+    "output": "{ 1: a, 2: b, 3: c }\n"
+  },
+  {
+    "name": "short-plain.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{1,2,3}\n",
+    "output": "{1, 2, 3}\n"
+  },
+  {
+    "name": "short-plain.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{1,2,3}\n",
+    "output": "{ 1, 2, 3 }\n"
+  },
+  {
+    "name": "short-plain.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{1,2,3}\n",
+    "output": "{ 1, 2, 3 }\n"
+  },
+  {
+    "name": "short-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{1: 1,2: 2,3: 3}\n",
+    "output": "{1: 1, 2: 2, 3: 3}\n"
+  },
+  {
+    "name": "short-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{1: 1,2: 2,3: 3}\n",
+    "output": "{ 1: 1, 2: 2, 3: 3 }\n"
+  },
+  {
+    "name": "short-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{1: 1,2: 2,3: 3}\n",
+    "output": "{ 1: 1, 2: 2, 3: 3 }\n"
+  },
+  {
+    "name": "very-long-value.yml - {\"bracketSpacing\":false} format 1",
+    "options": {
+      "bracketSpacing": false,
+      "printWidth": 80
+    },
+    "input": "{\nx: 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890\n}\n",
+    "output": "{\n  x: 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890,\n}\n"
+  },
+  {
+    "name": "very-long-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "{\nx: 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890\n}\n",
+    "output": "{\n    x: 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890,\n}\n"
+  },
+  {
+    "name": "very-long-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{\nx: 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890\n}\n",
+    "output": "{\n  x: 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890,\n}\n"
+  }
+]

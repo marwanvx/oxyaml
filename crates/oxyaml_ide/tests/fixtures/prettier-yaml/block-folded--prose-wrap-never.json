@@ -1,0 +1,29 @@
+[
+  {
+    "name": "github-actions.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "jobs:\n  check:\n    name: Format, Schema, and Examples\n    runs-on: ubuntu-latest\n    # Internal branches are handled by the push event; only run for pull requests from forks.\n    if: >-\n      github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository\n\n    steps:\n      - uses: actions/checkout@v7\n",
+    "output": "jobs:\n  check:\n    name: Format, Schema, and Examples\n    runs-on: ubuntu-latest\n    # Internal branches are handled by the push event; only run for pull requests from forks.\n    if: >-\n      github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository\n\n    steps:\n      - uses: actions/checkout@v7\n"
+  },
+  {
+    "name": "nested.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "a:\n  b: >-\n    value\n\n  c: next\n",
+    "output": "a:\n  b: >-\n    value\n\n  c: next\n"
+  },
+  {
+    "name": "root.yml - {\"proseWrap\":\"never\"} format 1",
+    "options": {
+      "proseWrap": "never",
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  value\n\nbar: baz\n",
+    "output": "foo: >-\n  value\n\nbar: baz\n"
+  }
+]

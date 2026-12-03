@@ -1,0 +1,373 @@
+[
+  {
+    "name": "3-style.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4
+    },
+    "input": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "output": null
+  },
+  {
+    "name": "3-style.yml format 1",
+    "options": {},
+    "input": "[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "output": null
+  },
+  {
+    "name": "anchor.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "key1: &default\n\n  subkey1: value1\n\nkey2:\n  <<: *default\n",
+    "output": "key1: &default\n    subkey1: value1\n\nkey2:\n    <<: *default\n"
+  },
+  {
+    "name": "anchor.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "key1: &default\n\n  subkey1: value1\n\nkey2:\n  <<: *default\n",
+    "output": "key1: &default\n  subkey1: value1\n\nkey2:\n  <<: *default\n"
+  },
+  {
+    "name": "anchor2.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "key1: &default\n\n  # This key ...\n  subkey1: value1\n\nkey2:\n  <<: *default\n",
+    "output": "key1: &default # This key ...\n    subkey1: value1\n\nkey2:\n    <<: *default\n"
+  },
+  {
+    "name": "anchor2.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "key1: &default\n\n  # This key ...\n  subkey1: value1\n\nkey2:\n  <<: *default\n",
+    "output": "key1: &default # This key ...\n  subkey1: value1\n\nkey2:\n  <<: *default\n"
+  },
+  {
+    "name": "anchor3.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "key1: &default\n# This key\n  subkey1: value1\n\nkey2:\n  <<: *default\n",
+    "output": "key1: &default # This key\n    subkey1: value1\n\nkey2:\n    <<: *default\n"
+  },
+  {
+    "name": "anchor3.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "key1: &default\n# This key\n  subkey1: value1\n\nkey2:\n  <<: *default\n",
+    "output": "key1: &default # This key\n  subkey1: value1\n\nkey2:\n  <<: *default\n"
+  },
+  {
+    "name": "array-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "[1, 2, 3]: 123\n",
+    "output": "[1, 2, 3]: 123\n"
+  },
+  {
+    "name": "array-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "[1, 2, 3]: 123\n",
+    "output": "[1, 2, 3]: 123\n"
+  },
+  {
+    "name": "array-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "123: [1, 2, 3]\n",
+    "output": "123: [1, 2, 3]\n"
+  },
+  {
+    "name": "array-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "123: [1, 2, 3]\n",
+    "output": "123: [1, 2, 3]\n"
+  },
+  {
+    "name": "comment.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "? key\n# comment\n: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n",
+    "output": "? key\n# comment\n: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "? key\n# comment\n: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n",
+    "output": "? key\n# comment\n: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "comment-value.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "123: # hello\n",
+    "output": "123: # hello\n"
+  },
+  {
+    "name": "comment-value.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "123: # hello\n",
+    "output": "123: # hello\n"
+  },
+  {
+    "name": "comment-value-align.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "123: # hello\n  # comment\n",
+    "output": "123: # hello\n    # comment\n"
+  },
+  {
+    "name": "comment-value-align.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "123: # hello\n  # comment\n",
+    "output": "123: # hello\n  # comment\n"
+  },
+  {
+    "name": "common.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "key1: value\nkey2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n",
+    "output": "key1: value\nkey2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "common.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "key1: value\nkey2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n",
+    "output": "key1: value\nkey2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n"
+  },
+  {
+    "name": "explicit-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "? key1\n: value\n? key2\n: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n: value\n? solongitshouldbreakbutitcannot_longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n: # Comment\n  foo: bar\n? multiline\n  scalar\n  key\n: value\n",
+    "output": "key1: value\nkey2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\nlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong: value\nsolongitshouldbreakbutitcannot_longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong:\n    # Comment\n    foo: bar\n? multiline\n  scalar\n  key\n: value\n"
+  },
+  {
+    "name": "explicit-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "? key1\n: value\n? key2\n: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n? longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n: value\n? solongitshouldbreakbutitcannot_longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\n: # Comment\n  foo: bar\n? multiline\n  scalar\n  key\n: value\n",
+    "output": "key1: value\nkey2: longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong\nlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong: value\nsolongitshouldbreakbutitcannot_longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong:\n  # Comment\n  foo: bar\n? multiline\n  scalar\n  key\n: value\n"
+  },
+  {
+    "name": "in-sequence.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "- a: b\n  c: d\n",
+    "output": "- a: b\n  c: d\n"
+  },
+  {
+    "name": "in-sequence.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- a: b\n  c: d\n",
+    "output": "- a: b\n  c: d\n"
+  },
+  {
+    "name": "key-with-leading-comment.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "? # comment\n  key\n: value\n",
+    "output": "? # comment\n  key\n: value\n"
+  },
+  {
+    "name": "key-with-leading-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "? # comment\n  key\n: value\n",
+    "output": "? # comment\n  key\n: value\n"
+  },
+  {
+    "name": "mapping.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "key:\n  key: value\n",
+    "output": "key:\n    key: value\n"
+  },
+  {
+    "name": "mapping.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "key:\n  key: value\n",
+    "output": "key:\n  key: value\n"
+  },
+  {
+    "name": "merge-twice.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": ".anchors:\n  - &anchor1\n    key: value\n  - &anchor2\n    another: prop\n\nfoo:\n  bar: baz\n  <<: *anchor1\n  <<: *anchor2\n",
+    "output": ".anchors:\n    - &anchor1\n      key: value\n    - &anchor2\n      another: prop\n\nfoo:\n    bar: baz\n    <<: *anchor1\n    <<: *anchor2\n"
+  },
+  {
+    "name": "merge-twice.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": ".anchors:\n  - &anchor1\n    key: value\n  - &anchor2\n    another: prop\n\nfoo:\n  bar: baz\n  <<: *anchor1\n  <<: *anchor2\n",
+    "output": ".anchors:\n  - &anchor1\n    key: value\n  - &anchor2\n    another: prop\n\nfoo:\n  bar: baz\n  <<: *anchor1\n  <<: *anchor2\n"
+  },
+  {
+    "name": "middle-comment.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!map # comment\na: 123\n",
+    "output": "!!map # comment\na: 123\n"
+  },
+  {
+    "name": "middle-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!map # comment\na: 123\n",
+    "output": "!!map # comment\na: 123\n"
+  },
+  {
+    "name": "middle-comments.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "!!map # comment 1\n# comment 2\na: 123\n",
+    "output": "!!map\n# comment 1\n# comment 2\na: 123\n"
+  },
+  {
+    "name": "middle-comments.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "!!map # comment 1\n# comment 2\na: 123\n",
+    "output": "!!map\n# comment 1\n# comment 2\na: 123\n"
+  },
+  {
+    "name": "props.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "--- !!map &anchor\na: 123\n",
+    "output": "---\n!!map &anchor\na: 123\n"
+  },
+  {
+    "name": "props.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "--- !!map &anchor\na: 123\n",
+    "output": "---\n!!map &anchor\na: 123\n"
+  },
+  {
+    "name": "props-in-map.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "a: !!map &anchor\n  a: 123\n",
+    "output": "a: !!map &anchor\n    a: 123\n"
+  },
+  {
+    "name": "props-in-map.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "a: !!map &anchor\n  a: 123\n",
+    "output": "a: !!map &anchor\n  a: 123\n"
+  },
+  {
+    "name": "quote-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "\"a\": 123\n'b': 123\n",
+    "output": "\"a\": 123\n\"b\": 123\n"
+  },
+  {
+    "name": "quote-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "\"a\": 123\n'b': 123\n",
+    "output": "\"a\": 123\n\"b\": 123\n"
+  },
+  {
+    "name": "sequence.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "key:\n- value\n",
+    "output": "key:\n    - value\n"
+  },
+  {
+    "name": "sequence.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "key:\n- value\n",
+    "output": "key:\n  - value\n"
+  },
+  {
+    "name": "tag-key.yml - {\"tabWidth\":4} format 1",
+    "options": {
+      "tabWidth": 4,
+      "printWidth": 80
+    },
+    "input": "? !!tag key\n: value\n",
+    "output": "!!tag key: value\n"
+  },
+  {
+    "name": "tag-key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "? !!tag key\n: value\n",
+    "output": "!!tag key: value\n"
+  }
+]

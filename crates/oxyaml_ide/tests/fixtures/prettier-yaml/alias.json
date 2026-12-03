@@ -1,0 +1,10 @@
+[
+  {
+    "name": "common.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "- &abc a\n- *abc\n",
+    "output": "- &abc a\n- *abc\n"
+  }
+]

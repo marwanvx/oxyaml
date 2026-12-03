@@ -1,0 +1,42 @@
+[
+  {
+    "name": "document.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "# prettier-ignore\n---\naaaaa:\n           bbbbb\n...\naaaaa:\n           bbbbb\n",
+    "output": "# prettier-ignore\n---\naaaaa:\n           bbbbb\n...\naaaaa: bbbbb\n"
+  },
+  {
+    "name": "leading-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "abc:     123\n# prettier-ignore\ndef:     456\n",
+    "output": "abc: 123\n# prettier-ignore\ndef:     456\n"
+  },
+  {
+    "name": "middle-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "abc:  !!str #   hello\n   123\n# prettier-ignore\ndef:  !!str #   hello\n   456\n",
+    "output": "abc: !!str #   hello\n  123\n# prettier-ignore\ndef:  !!str #   hello\n   456\n"
+  },
+  {
+    "name": "trailing-comma.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "[\n  # prettier-ignore\n             {  sss  },       # 123\n    {  qqqq },\n  \n  # prettier-ignore\n          [ccc    ]       # 777\n  , [ddd    ]\n]\n",
+    "output": "[\n  # prettier-ignore\n  {  sss  }, # 123\n  { qqqq },\n\n  # prettier-ignore\n  [ccc    ], # 777\n  [ddd],\n]\n"
+  },
+  {
+    "name": "trailing-comment.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "abc:     123 # hello\n# prettier-ignore\ndef:     456 # hello\n",
+    "output": "abc: 123 # hello\n# prettier-ignore\ndef:     456 # hello\n"
+  }
+]

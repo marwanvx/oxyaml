@@ -1,0 +1,19 @@
+[
+  {
+    "name": "test.yml - {\"proseWrap\":\"always\"} format 1",
+    "options": {
+      "proseWrap": "always",
+      "printWidth": 80
+    },
+    "input": "long long long long long long long long long long long long long long long long long long key: bar\n",
+    "output": "? long long long long long long long long long long long long long long long\n  long long long key\n: bar\n"
+  },
+  {
+    "name": "test.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "long long long long long long long long long long long long long long long long long long key: bar\n",
+    "output": "long long long long long long long long long long long long long long long long long long key: bar\n"
+  }
+]

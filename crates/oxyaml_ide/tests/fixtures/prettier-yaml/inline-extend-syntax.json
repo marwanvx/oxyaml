@@ -1,0 +1,10 @@
+[
+  {
+    "name": "inline-extend-syntax.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "# 8876\n\nfoo:\n <<: &anchor\n   K1: \"One\"\n K2: \"Two\"\n\nbar:\n <<: *anchor\n K3: \"Three\"\n",
+    "output": "# 8876\n\nfoo:\n  <<: &anchor\n    K1: \"One\"\n  K2: \"Two\"\n\nbar:\n  <<: *anchor\n  K3: \"Three\"\n"
+  }
+]
