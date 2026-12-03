@@ -104,7 +104,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `tracing`, `tracing-subscriber` | 0.1, 0.3 (feature `env-filter`) | logging to stderr and `window/logMessage`; `env-filter` gives `OXYAML_LOG` the `RUST_LOG` syntax | `log` + `env_logger` |
 | `clap` | 4 | CLI parsing | `lexopt` |
 | `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
-| `serde-sarif` | rejected (hand-written serde types) | evaluated in M4: `0.8.0` (2025-05-09, 3,384,100 downloads / 769,962 recent on crates.io) is >18 months old and runs `schemafy_lib`/`syn`/`prettyplease` build-time codegen plus `strum`/`typed-builder` for types only needed in `oxyaml check --format sarif` | small hand-written `serde` structs in `crates/oxyaml/src/sarif.rs`, validated against `sarif-2.1.0.json` in tests |
+| `serde-sarif` | rejected (hand-written serde types) | evaluated in M4: `0.8.0` (2025-05-09, 3,384,100 downloads / 769,962 recent on crates.io) is >18 months old and runs `schemafy_lib`/`syn`/`prettyplease` build-time codegen plus `strum`/`typed-builder` for types only needed in `oxyaml check --format sarif` | small hand-written `serde` structs in `src/sarif.rs`, validated against `sarif-2.1.0.json` in tests |
 | `insta` | 1.49 | snapshot tests | `expect-test` |
 | `gungraun` | 0.20 | instruction-count benchmarks, stable on CI (Linux); needs valgrind and the `gungraun-runner` binary of the same version | `criterion` (wall time, noisy on CI) |
 | `cargo-fuzz` | tool, nightly | fuzz targets in `fuzz/` | `afl.rs` |

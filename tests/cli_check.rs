@@ -192,20 +192,20 @@ fn corpus_diagnostics_match_server_publications_with_the_same_settings() {
     let fixtures = [
         (
             "broken-duplicate.yaml",
-            include_str!("../../../tools/corpus/broken/07-duplicate-key.yaml"),
+            include_str!("../tools/corpus/broken/07-duplicate-key.yaml"),
         ),
         (
             "broken-multidoc.yaml",
-            include_str!("../../../tools/corpus/broken/26-error-in-second-document.yaml"),
+            include_str!("../tools/corpus/broken/26-error-in-second-document.yaml"),
         ),
         (
             "unicode.yaml",
-            include_str!("../../../tools/corpus/unicode/08-flow-multibyte-keys.yaml"),
+            include_str!("../tools/corpus/unicode/08-flow-multibyte-keys.yaml"),
         ),
         (
             "deployment.yaml",
             include_str!(
-                "../../../tools/corpus/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+                "../tools/corpus/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
             ),
         ),
     ];

@@ -1,0 +1,7 @@
+- id: oxyaml-check
+  name: oxyaml check
+  entry: oxyaml check
+  args: [--]
+  language: rust
+  language_version: system
+  types: [yaml]

@@ -75,7 +75,7 @@ fn walk(root: &Path, dir: &str, ext: &str) -> Vec<String> {
 }
 
 fn cargo_tomls(root: &Path) -> Vec<String> {
-    let mut out = vec!["xtask/Cargo.toml".to_owned()];
+    let mut out = vec!["Cargo.toml".to_owned(), "xtask/Cargo.toml".to_owned()];
     if let Ok(entries) = fs::read_dir(root.join("crates")) {
         for entry in entries.flatten() {
             out.push(format!(
@@ -238,7 +238,8 @@ fn differences_tests(root: &Path, errors: &mut Vec<String>) {
         .flatten()
         .map(|e| e.file_name().to_string_lossy().into_owned())
         .collect();
-    let tests = walk(root, "crates", ".rs");
+    let mut tests = walk(root, "crates", ".rs");
+    tests.extend(walk(root, "tests", ".rs"));
     for row in differences_rows(&read(root, "docs/DIFFERENCES.md")) {
         let at = format!("docs/DIFFERENCES.md:{}", row.line);
         if row.planned {
@@ -252,16 +253,17 @@ fn differences_tests(root: &Path, errors: &mut Vec<String>) {
             }
             continue;
         }
-        let suffix = format!("/tests/{}.rs", row.module);
+        let test_path = format!("tests/{}.rs", row.module);
+        let suffix = format!("/{test_path}");
         let needle = format!("fn {}(", row.function);
         let found = tests
             .iter()
-            .filter(|p| p.ends_with(&suffix))
+            .filter(|p| *p == &test_path || p.ends_with(&suffix))
             .any(|p| read(root, p).contains(&needle));
         if !found {
             errors.push(format!(
-                "{at}: test `{}::{}` not found in crates/*/tests/{}.rs; fix the name or add `test:` while it is planned",
-                row.module, row.function, row.module
+                "{at}: test `{}::{}` not found in {test_path} or crates/*/{test_path}; fix the name or add `test:` while it is planned",
+                row.module, row.function
             ));
         }
     }
@@ -281,8 +283,10 @@ fn lsp_literal(line: &str) -> Option<&str> {
 }
 
 fn lsp_method_literals(root: &Path, errors: &mut Vec<String>) {
-    for rel in walk(root, "crates", ".rs") {
-        if !rel.contains("/src/") {
+    let mut files = walk(root, "crates", ".rs");
+    files.extend(walk(root, "src", ".rs"));
+    for rel in files {
+        if !rel.starts_with("src/") && !rel.contains("/src/") {
             continue;
         }
         for (index, line) in read(root, &rel).lines().enumerate() {
@@ -375,6 +379,7 @@ fn is_pinned(reference: &str) -> bool {
 fn actions_pinned(root: &Path, errors: &mut Vec<String>) {
     let mut files = walk(root, ".github/workflows", ".yml");
     files.extend(walk(root, ".github/workflows", ".yaml"));
+    files.extend(["action.yml".to_owned(), "action.yaml".to_owned()]);
     for rel in files {
         for (index, line) in read(root, &rel).lines().enumerate() {
             if let Some(reference) = uses_ref(line)
@@ -400,7 +405,7 @@ fn no_test_requests_in_release(root: &Path, errors: &mut Vec<String>) {
         Ok(out) if out.status.success() => {
             if String::from_utf8_lossy(&out.stdout).contains("test-requests") {
                 errors.push(
-                    "crates/oxyaml/Cargo.toml:1: `test-requests` is enabled in the release build; enable it only through a dev-dependency".to_owned(),
+                    "Cargo.toml:1: `test-requests` is enabled in the release build; enable it only through a dev-dependency".to_owned(),
                 );
             }
         }

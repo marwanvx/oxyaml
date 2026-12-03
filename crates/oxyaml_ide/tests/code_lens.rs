@@ -1,5 +1,5 @@
 //! Translation of `/home/marwan/yls-src/test/yamlCodeLens.test.ts` (except the configuration-pull
-//! waiting test, which lives in `crates/oxyaml/tests/code_lens.rs`) plus SchemaStore/command cases.
+//! waiting test, which lives in `tests/code_lens.rs`) plus SchemaStore/command cases.
 
 use std::collections::HashMap;
 use std::sync::Arc;
