@@ -1,0 +1,69 @@
+{
+  "positions": [
+    {
+      "character": 6,
+      "line": 0
+    },
+    {
+      "character": 6,
+      "line": 1
+    },
+    {
+      "character": 6,
+      "line": 2
+    }
+  ],
+  "results": [
+    null,
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 0,
+            "line": 1
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 19,
+            "line": 0
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/yamlRename-2.yaml"
+      }
+    ],
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 0,
+            "line": 1
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 19,
+            "line": 0
+          },
+          "start": {
+            "character": 14,
+            "line": 0
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/yamlRename-2.yaml"
+      }
+    ]
+  ]
+}

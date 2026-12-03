@@ -1,0 +1,33 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 3,
+      "line": 0
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 3,
+      "line": 0
+    },
+    {
+      "character": 3,
+      "line": 1
+    },
+    {
+      "character": 3,
+      "line": 2
+    },
+    {
+      "character": 3,
+      "line": 3
+    }
+  ],
+  "results": "n=4 b=1389 sha256=46ec27d1f2c8153475c9c5b683ab87651ea5339011c00bbbc3bd17d0fc279a9f"
+}

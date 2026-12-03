@@ -221,6 +221,15 @@ function compare(oracle, candidate) {
       const bad = mismatches.filter((m) => schemaFree.includes(m.key));
       summary.push({ category: 'syntax-diagnostics', derived: true, total: schemaFree.length, passed: schemaFree.length - bad.length, mismatches: [] });
     }
+    if (cat.name === 'completion') {
+      // M3 gate (docs/PLAN.md): label, kind, insertText, filterText, sortText and textEdit.newText of each item.
+      const bad = mismatches.filter((m) => {
+        if (m.note) return true;
+        const { oracle: no, candidate: nc } = applyDifferences(oracle[cat.name][m.key], candidate[cat.name][m.key], { category: 'completion-core', input: m.key });
+        return diff({ positions: no?.positions, core: no?.core }, { positions: nc?.positions, core: nc?.core }).length > 0;
+      });
+      summary.push({ category: 'completion-core', derived: true, total: keys.length, passed: keys.length - bad.length, mismatches: [] });
+    }
   }
   return summary;
 }

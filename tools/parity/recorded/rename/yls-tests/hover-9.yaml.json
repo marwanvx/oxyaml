@@ -1,0 +1,61 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 10,
+      "line": 2
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 10,
+      "line": 2
+    },
+    {
+      "character": 14,
+      "line": 7
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 23,
+          "line": 2
+        },
+        "start": {
+          "character": 10,
+          "line": 2
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/hover-9.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 2
+                },
+                "start": {
+                  "character": 10,
+                  "line": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": null,
+      "rename": null
+    }
+  ]
+}

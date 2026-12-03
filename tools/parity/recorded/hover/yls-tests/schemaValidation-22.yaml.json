@@ -1,0 +1,107 @@
+{
+  "default": [
+    null,
+    {
+      "contents": {
+        "kind": "markdown",
+        "value": "```yaml\nouter:\n  akey: avalue\n\n```"
+      },
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 4
+        },
+        "start": {
+          "character": 8,
+          "line": 1
+        }
+      }
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "contents": {
+        "kind": "markdown",
+        "value": "```yaml\nouter:\n  akey: avalue\n\n```"
+      },
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 6
+        },
+        "start": {
+          "character": 10,
+          "line": 6
+        }
+      }
+    },
+    {
+      "contents": {
+        "kind": "markdown",
+        "value": "```yaml\nouter:\n  akey: avalue\n\n```"
+      },
+      "range": {
+        "end": {
+          "character": 18,
+          "line": 6
+        },
+        "start": {
+          "character": 10,
+          "line": 6
+        }
+      }
+    }
+  ],
+  "noSourceNoAnchor": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "positions": [
+    {
+      "character": 8,
+      "line": 1
+    },
+    {
+      "character": 13,
+      "line": 1
+    },
+    {
+      "character": 10,
+      "line": 2
+    },
+    {
+      "character": 12,
+      "line": 3
+    },
+    {
+      "character": 18,
+      "line": 3
+    },
+    {
+      "character": 8,
+      "line": 5
+    },
+    {
+      "character": 10,
+      "line": 6
+    },
+    {
+      "character": 14,
+      "line": 6
+    },
+    {
+      "character": 15,
+      "line": 6
+    }
+  ]
+}
