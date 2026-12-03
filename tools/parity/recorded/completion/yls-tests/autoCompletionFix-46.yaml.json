@@ -1,0 +1,43 @@
+{
+  "core": [
+    {
+      "items": [
+        {
+          "insertText": "# yaml-language-server: $schema=",
+          "kind": 1,
+          "label": "Inline schema"
+        }
+      ]
+    },
+    {
+      "items": []
+    }
+  ],
+  "positions": [
+    {
+      "character": 0,
+      "line": 0
+    },
+    {
+      "character": 18,
+      "line": 1
+    }
+  ],
+  "results": [
+    {
+      "isIncomplete": false,
+      "items": [
+        {
+          "insertText": "# yaml-language-server: $schema=",
+          "insertTextFormat": 1,
+          "kind": 1,
+          "label": "Inline schema"
+        }
+      ]
+    },
+    {
+      "isIncomplete": false,
+      "items": []
+    }
+  ]
+}

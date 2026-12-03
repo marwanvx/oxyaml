@@ -37,6 +37,14 @@ impl<'a> Text<'a> {
         self.doc.text
     }
 
+    pub(crate) const fn unit(&self) -> ColumnUnit {
+        self.doc.unit
+    }
+
+    pub(crate) const fn line_index(&self) -> &'a LineIndex {
+        self.doc.line_index
+    }
+
     /// `positionAt(offset)` in the negotiated encoding.
     pub(crate) fn position_at(&self, offset: impl Into<usize>) -> LineCol {
         self.doc
@@ -67,13 +75,13 @@ impl<'a> Text<'a> {
     }
 
     /// Byte offset of the start of `line` (the end of the text for a line that does not exist).
-    fn line_start(&self, line: usize) -> usize {
+    pub(crate) fn line_start(&self, line: usize) -> usize {
         let line = u32::try_from(line).unwrap_or(u32::MAX);
         self.offset_at(LineCol { line, col: 0 })
     }
 
     /// The text of `line` including its line break; `None` past the last line.
-    fn line_with_break(&self, line: usize) -> Option<&'a str> {
+    pub(crate) fn line_with_break(&self, line: usize) -> Option<&'a str> {
         let count = self.doc.line_index.line_count();
         if line >= count {
             return None;

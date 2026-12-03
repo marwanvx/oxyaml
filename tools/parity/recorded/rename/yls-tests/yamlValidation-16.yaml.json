@@ -1,0 +1,53 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 6,
+      "line": 1
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 6,
+      "line": 1
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 9,
+          "line": 1
+        },
+        "start": {
+          "character": 6,
+          "line": 1
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/yamlValidation-16.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 9,
+                  "line": 1
+                },
+                "start": {
+                  "character": 6,
+                  "line": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

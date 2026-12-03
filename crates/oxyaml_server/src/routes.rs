@@ -7,6 +7,7 @@ use crate::cancel::CancelToken;
 use crate::diagnostics;
 use crate::document_sync;
 use crate::hover;
+use crate::navigation;
 use crate::schema_protocol;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
@@ -50,6 +51,18 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentHover {
         return Some(RequestRoute::Background(hover::hover));
+    }
+    if method == LspRequestMethod::TextDocumentDefinition {
+        return Some(RequestRoute::Background(navigation::definition));
+    }
+    if method == LspRequestMethod::TextDocumentPrepareRename {
+        return Some(RequestRoute::Background(navigation::prepare_rename));
+    }
+    if method == LspRequestMethod::TextDocumentRename {
+        return Some(RequestRoute::Background(navigation::rename));
+    }
+    if method == LspRequestMethod::TextDocumentDocumentLink {
+        return Some(RequestRoute::Background(navigation::document_link));
     }
     if method == LspRequestMethod::Custom("yaml/get/jsonSchema") {
         return Some(RequestRoute::Background(schema_protocol::get_schema));

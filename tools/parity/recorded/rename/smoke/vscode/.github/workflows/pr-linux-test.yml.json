@@ -1,0 +1,2501 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 12,
+      "line": 94
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 12,
+      "line": 94
+    },
+    {
+      "character": 12,
+      "line": 699
+    },
+    {
+      "character": 12,
+      "line": 714
+    },
+    {
+      "character": 12,
+      "line": 725
+    },
+    {
+      "character": 12,
+      "line": 738
+    },
+    {
+      "character": 12,
+      "line": 753
+    },
+    {
+      "character": 12,
+      "line": 765
+    },
+    {
+      "character": 12,
+      "line": 777
+    },
+    {
+      "character": 12,
+      "line": 788
+    },
+    {
+      "character": 12,
+      "line": 806
+    },
+    {
+      "character": 12,
+      "line": 817
+    },
+    {
+      "character": 12,
+      "line": 829
+    },
+    {
+      "character": 12,
+      "line": 839
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 94
+        },
+        "start": {
+          "character": 12,
+          "line": 94
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 699
+        },
+        "start": {
+          "character": 12,
+          "line": 699
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 714
+        },
+        "start": {
+          "character": 12,
+          "line": 714
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 725
+        },
+        "start": {
+          "character": 12,
+          "line": 725
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 738
+        },
+        "start": {
+          "character": 12,
+          "line": 738
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 753
+        },
+        "start": {
+          "character": 12,
+          "line": 753
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 765
+        },
+        "start": {
+          "character": 12,
+          "line": 765
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 777
+        },
+        "start": {
+          "character": 12,
+          "line": 777
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 788
+        },
+        "start": {
+          "character": 12,
+          "line": 788
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 806
+        },
+        "start": {
+          "character": 12,
+          "line": 806
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 817
+        },
+        "start": {
+          "character": 12,
+          "line": 817
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 829
+        },
+        "start": {
+          "character": 12,
+          "line": 829
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 839
+        },
+        "start": {
+          "character": 12,
+          "line": 839
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-linux-test.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 94
+                },
+                "start": {
+                  "character": 12,
+                  "line": 94
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 699
+                },
+                "start": {
+                  "character": 12,
+                  "line": 699
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 714
+                },
+                "start": {
+                  "character": 12,
+                  "line": 714
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 725
+                },
+                "start": {
+                  "character": 12,
+                  "line": 725
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 738
+                },
+                "start": {
+                  "character": 12,
+                  "line": 738
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 753
+                },
+                "start": {
+                  "character": 12,
+                  "line": 753
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 765
+                },
+                "start": {
+                  "character": 12,
+                  "line": 765
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 777
+                },
+                "start": {
+                  "character": 12,
+                  "line": 777
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 788
+                },
+                "start": {
+                  "character": 12,
+                  "line": 788
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 806
+                },
+                "start": {
+                  "character": 12,
+                  "line": 806
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 817
+                },
+                "start": {
+                  "character": 12,
+                  "line": 817
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 829
+                },
+                "start": {
+                  "character": 12,
+                  "line": 829
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 839
+                },
+                "start": {
+                  "character": 12,
+                  "line": 839
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

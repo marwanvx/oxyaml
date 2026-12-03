@@ -71,8 +71,8 @@ fn server_info() {
 
 #[test]
 fn capabilities_per_milestone() {
-    // Only what is built is advertised: text synchronisation, hover, symbols, folding and selection, and
-    // (M2 3.1) workspace folders.
+    // Only what is built is advertised: text synchronisation, since M1 3.2-3.4 symbols, folding and selection,
+    // (M2 3.1) workspace folders, and (M3) hover, definition, document links and rename.
     let mut client = Client::spawn(&["--stdio"]);
     let capabilities = client.start()["capabilities"].clone();
     let advertised: Vec<&String> = capabilities
@@ -85,7 +85,10 @@ fn capabilities_per_milestone() {
         [
             "textDocumentSync",
             "hoverProvider",
+            "definitionProvider",
             "documentSymbolProvider",
+            "documentLinkProvider",
+            "renameProvider",
             "foldingRangeProvider",
             "selectionRangeProvider",
             "workspace"

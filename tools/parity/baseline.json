@@ -1,6 +1,21 @@
 {
   "sets": {
     "all": {
+      "completion": {
+        "passed": 0,
+        "total": 793,
+        "percent": 0
+      },
+      "completion-core": {
+        "passed": 0,
+        "total": 793,
+        "percent": 0
+      },
+      "definition": {
+        "passed": 793,
+        "total": 793,
+        "percent": 100
+      },
       "diagnostics": {
         "passed": 793,
         "total": 793,
@@ -16,9 +31,24 @@
         "total": 793,
         "percent": 100
       },
+      "hover": {
+        "passed": 91,
+        "total": 793,
+        "percent": 11.5
+      },
       "lifecycle": {
         "passed": 3,
         "total": 3,
+        "percent": 100
+      },
+      "links": {
+        "passed": 793,
+        "total": 793,
+        "percent": 100
+      },
+      "rename": {
+        "passed": 793,
+        "total": 793,
         "percent": 100
       },
       "schema-protocol": {

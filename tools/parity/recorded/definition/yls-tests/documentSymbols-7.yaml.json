@@ -1,0 +1,40 @@
+{
+  "positions": [
+    {
+      "character": 17,
+      "line": 3
+    },
+    {
+      "character": 17,
+      "line": 7
+    }
+  ],
+  "results": [
+    null,
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 26,
+            "line": 3
+          },
+          "start": {
+            "character": 22,
+            "line": 3
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 26,
+            "line": 3
+          },
+          "start": {
+            "character": 22,
+            "line": 3
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/documentSymbols-7.yaml"
+      }
+    ]
+  ]
+}

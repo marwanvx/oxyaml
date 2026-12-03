@@ -46,10 +46,11 @@ export function relativizeUris(v, { corpusRoot, repoRoot }) {
   const reps = [];
   if (corpusRoot) reps.push([pathToFileURL(corpusRoot).href, 'file://<corpus>'], [corpusRoot, '<corpus>']);
   if (repoRoot) reps.push([pathToFileURL(repoRoot).href, 'file://<repo>'], [repoRoot, '<repo>']);
+  const rep = (s) => reps.reduce((acc, [a, b]) => acc.split(a).join(b), s);
   const walk = (x) => {
-    if (typeof x === 'string') return reps.reduce((s, [a, b]) => s.split(a).join(b), x);
+    if (typeof x === 'string') return rep(x);
     if (Array.isArray(x)) return x.map(walk);
-    if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, walk(y)]));
+    if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, y]) => [rep(k), walk(y)]));
     return x;
   };
   return walk(v);

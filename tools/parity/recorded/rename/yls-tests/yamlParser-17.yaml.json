@@ -1,0 +1,245 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 4,
+      "line": 1
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 4,
+      "line": 1
+    },
+    {
+      "character": 4,
+      "line": 3
+    },
+    {
+      "character": 7,
+      "line": 4
+    },
+    {
+      "character": 4,
+      "line": 5
+    },
+    {
+      "character": 7,
+      "line": 6
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 4,
+          "line": 1
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/yamlParser-17.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 8,
+                  "line": 4
+                },
+                "start": {
+                  "character": 7,
+                  "line": 4
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 5,
+          "line": 3
+        },
+        "start": {
+          "character": 4,
+          "line": 3
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/yamlParser-17.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 8,
+                  "line": 6
+                },
+                "start": {
+                  "character": 7,
+                  "line": 6
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 8,
+          "line": 4
+        },
+        "start": {
+          "character": 7,
+          "line": 4
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/yamlParser-17.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 8,
+                  "line": 4
+                },
+                "start": {
+                  "character": 7,
+                  "line": 4
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 5,
+          "line": 5
+        },
+        "start": {
+          "character": 4,
+          "line": 5
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/yamlParser-17.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 5
+                },
+                "start": {
+                  "character": 4,
+                  "line": 5
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 8,
+          "line": 6
+        },
+        "start": {
+          "character": 7,
+          "line": 6
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/yamlParser-17.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 3
+                },
+                "start": {
+                  "character": 4,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 8,
+                  "line": 6
+                },
+                "start": {
+                  "character": 7,
+                  "line": 6
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

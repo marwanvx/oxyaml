@@ -25,14 +25,14 @@ const NOT_OPEN: Value = Value::Null;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct Identifier {
-    uri: Uri,
+pub(crate) struct Identifier {
+    pub(crate) uri: Uri,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct DocumentParams {
-    text_document: Identifier,
+pub(crate) struct DocumentParams {
+    pub(crate) text_document: Identifier,
 }
 
 #[derive(Deserialize)]
@@ -43,12 +43,12 @@ struct SelectionParams {
 }
 
 #[derive(Deserialize)]
-struct Position {
-    line: u32,
-    character: u32,
+pub(crate) struct Position {
+    pub(crate) line: u32,
+    pub(crate) character: u32,
 }
 
-fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
+pub(crate) fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
     error(ErrorCode::InvalidParams, &cause.to_string())
 }
 

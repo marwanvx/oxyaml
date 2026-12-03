@@ -45,6 +45,12 @@ pub fn unhandled_method(method: &str) -> String {
 pub const DOCUMENT_SYMBOLS: &str = "document symbols";
 pub const FOLDING_RANGES: &str = "folding ranges";
 
+/// `yamlRename.js`: ``new ResponseError(ErrorCodes.InvalidParams, `Anchor name cannot contain '${invalidChar}'`)``.
+#[must_use]
+pub fn invalid_anchor_char(ch: &str) -> String {
+    format!("Anchor name cannot contain '{ch}'")
+}
+
 /// `yaml/resultLimitReached`: `file` is the document's basename, `features` the names that hit `limit`.
 #[must_use]
 pub fn result_limit_reached(file: &str, features: &[&str], limit: u32) -> String {
