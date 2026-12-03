@@ -4,7 +4,7 @@ packages = ["oxyaml"]
 
 # Config for 'dist'
 [dist]
-# Allow manual edits to release.yml (pinned action version comments, workflow_dispatch)
+# Allow manual edits to release.yml (SHA comments, workflow_dispatch, PyPI jobs)
 allow-dirty = ["ci"]
 # The preferred dist version to use in CI (Cargo.toml SemVer syntax)
 cargo-dist-version = "0.34.0"

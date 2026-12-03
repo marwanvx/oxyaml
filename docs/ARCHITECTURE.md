@@ -134,3 +134,4 @@ The single home of external dependency choices. Add a row before adding a depend
   into `tools/corpus/data/` by `cargo xtask corpus`; CI caches it by manifest hash.
 - `tools/bench`: `gen.mjs` inputs and the `drive.mjs` LSP timing client (usage: `tools/bench/README.md`).
 - Release: `cargo-dist` 0.34 (`dist-workspace.toml`, `.github/workflows/release.yml` with `allow-dirty = ["ci"]` for SHA-pinned actions and `workflow_dispatch` plan runs); verify with `dist plan` and `dist build --target=<triple> --artifacts=local`.
+- PyPI: `pyproject.toml` packages the `oxyaml` binary with maturin using the `dist` profile. The release workflow builds wheels for the cargo-dist targets and publishes through PyPI Trusted Publishing on tag pushes.
