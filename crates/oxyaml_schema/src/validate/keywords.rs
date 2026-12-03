@@ -6,7 +6,7 @@ use super::format;
 use super::problem::l10n;
 use super::uri;
 use super::value::{float_safe_remainder, has_duplicates};
-use super::{Ctx, Res, Site};
+use super::{Collector, Ctx, Res, Site};
 use crate::Val;
 
 fn js_len(s: &JsString) -> usize {
@@ -142,7 +142,12 @@ impl<'a> Ctx<'_, 'a> {
     }
 
     /// yls `BaseValidator.validateArrayNode` (draft-07 tuple arrays: `items: []` and `additionalItems`).
-    pub fn base_validate_array_node(&mut self, site: Site, res: &mut Res) {
+    pub fn base_validate_array_node(
+        &mut self,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
         let Site { node, schema, .. } = site;
         let kw = self.kw(schema);
         let items = self.array_items(node);
@@ -158,7 +163,7 @@ impl<'a> Ctx<'_, 'a> {
                     if let Some(item) = items.get(index).copied() {
                         let mut ir = self.new_result();
                         if let Some(s) = sub_schema {
-                            self.validate_node(item, s, schema, &mut ir);
+                            self.validate_node(item, s, schema, &mut ir, collector);
                         }
                         self.charge(ir.work_cost());
                         res.merge_property_match(&mut ir, false);
@@ -190,7 +195,7 @@ impl<'a> Ctx<'_, 'a> {
                                 }
                                 let mut ir = self.new_result();
                                 if let Some(s) = self.raw_schema(additional) {
-                                    self.validate_node(*item, s, schema, &mut ir);
+                                    self.validate_node(*item, s, schema, &mut ir, collector);
                                 }
                                 self.charge(ir.work_cost());
                                 res.merge_property_match(&mut ir, false);
@@ -214,7 +219,7 @@ impl<'a> Ctx<'_, 'a> {
                             break;
                         }
                         let mut ir = self.new_result();
-                        self.validate_node(*item, item_schema, schema, &mut ir);
+                        self.validate_node(*item, item_schema, schema, &mut ir, collector);
                         self.charge(ir.work_cost());
                         res.merge_property_match(&mut ir, false);
                         res.merge_enum_values(&ir, self.schema.arena());
@@ -252,7 +257,7 @@ impl<'a> Ctx<'_, 'a> {
                 break;
             }
             let mut ir = self.new_result();
-            self.validate_node(*item, sub, site.schema, &mut ir);
+            self.validate_node(*item, sub, site.schema, &mut ir, &mut Collector::NoOp);
             if !ir.has_problems() {
                 found = true;
                 break;

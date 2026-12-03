@@ -5,7 +5,7 @@
 //! `BaseValidator`'s) and [`hooks_for`] returns it.
 
 use super::draft2019::{Draft2019, Draft2020};
-use super::{Ctx, Kw, Res, Seen, Site};
+use super::{Collector, Ctx, Kw, Res, Seen, Site};
 
 /// yls `SchemaDraft` (the drafts a `$schema` can select).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -66,16 +66,29 @@ pub(crate) trait DraftHooks: Sync {
         false
     }
 
-    fn validate_array_node(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res) {
-        cx.base_validate_array_node(site, res);
+    fn validate_array_node(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
+        cx.base_validate_array_node(site, res, collector);
     }
 
     fn apply_contains(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res) {
         cx.base_apply_contains(site, res);
     }
 
-    fn apply_dependencies(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res, seen: &Seen) {
-        cx.base_apply_dependencies(site, res, seen);
+    fn apply_dependencies(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+        seen: &Seen,
+    ) {
+        cx.base_apply_dependencies(site, res, collector, seen);
     }
 
     fn apply_unevaluated_properties(
@@ -83,11 +96,19 @@ pub(crate) trait DraftHooks: Sync {
         _cx: &mut Ctx<'_, '_>,
         _site: Site,
         _res: &mut Res,
+        _collector: &mut Collector,
         _seen: &Seen,
     ) {
     }
 
-    fn apply_unevaluated_items(&self, _cx: &mut Ctx<'_, '_>, _site: Site, _res: &mut Res) {}
+    fn apply_unevaluated_items(
+        &self,
+        _cx: &mut Ctx<'_, '_>,
+        _site: Site,
+        _res: &mut Res,
+        _collector: &mut Collector,
+    ) {
+    }
 }
 
 /// yls `Draft04Validator`: `exclusiveMinimum`/`exclusiveMaximum` are booleans on `minimum`/`maximum`.

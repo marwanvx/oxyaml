@@ -71,6 +71,7 @@ fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> Se
             "workspaceFolders": {"changeNotifications": true, "supported": true}
         }))
         .ok(),
+        hover_provider: Some(true.into()),
         document_symbol_provider: Some(true.into()),
         folding_range_provider: Some(true.into()),
         selection_range_provider: Some(true.into()),

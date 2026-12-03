@@ -739,12 +739,14 @@ name = "oxyaml_ide"
 version = "0.0.0"
 dependencies = [
  "icu_collator",
+ "indexmap",
  "insta",
  "oxyaml_resolver",
  "oxyaml_schema",
  "oxyaml_settings",
  "oxyaml_syntax",
  "serde_json",
+ "url",
 ]
 
 [[package]]

@@ -5,6 +5,7 @@ expression: result
 {
   "capabilities": {
     "textDocumentSync": 2,
+    "hoverProvider": true,
     "documentSymbolProvider": true,
     "foldingRangeProvider": true,
     "selectionRangeProvider": true,

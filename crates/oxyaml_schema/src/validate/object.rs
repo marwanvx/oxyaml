@@ -8,7 +8,7 @@ use super::problem::{
     ERROR_CODE_PROPERTY_EXPECTED, ProblemData, ProblemType, l10n, warning_message,
 };
 use super::value::key_string;
-use super::{Ctx, Res, Site};
+use super::{Collector, Ctx, Res, Site};
 use crate::Val;
 
 /// yls's `seenKeys` (key to value node) and `unprocessedProperties` (the keys in the order yls collects them).
@@ -90,16 +90,16 @@ impl Ctx<'_, '_> {
     }
 
     /// yls `validateObjectNode`.
-    pub fn validate_object_node(&mut self, site: Site, res: &mut Res) {
+    pub fn validate_object_node(&mut self, site: Site, res: &mut Res, collector: &mut Collector) {
         let seen = self.collect_seen_keys(site.node);
         let mut done: HashSet<String> = HashSet::new();
         let hooks = self.hooks;
         self.apply_required(site, res, &seen);
-        self.apply_properties(site, res, &seen, &mut done);
-        self.apply_pattern_properties(site, res, &seen, &mut done);
-        self.apply_additional_properties(site, res, &seen, &done);
+        self.apply_properties(site, res, collector, &seen, &mut done);
+        self.apply_pattern_properties(site, res, collector, &seen, &mut done);
+        self.apply_additional_properties(site, res, collector, &seen, &done);
         self.apply_property_count(site, res);
-        hooks.apply_dependencies(self, site, res, &seen);
+        hooks.apply_dependencies(self, site, res, collector, &seen);
         self.apply_property_names(site, res);
     }
 
@@ -160,6 +160,7 @@ impl Ctx<'_, '_> {
         &mut self,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         child: AstId,
         sub: &Val,
         set_url: bool,
@@ -172,7 +173,7 @@ impl Ctx<'_, '_> {
                     .or_else(|| self.url_of(site.original));
                 self.set_url(s, url);
             }
-            self.validate_node(child, s, site.schema, &mut pr);
+            self.validate_node(child, s, site.schema, &mut pr, collector);
         }
         self.charge(pr.work_cost());
         res.merge_property_match(&mut pr, false);
@@ -183,6 +184,7 @@ impl Ctx<'_, '_> {
         &mut self,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         seen: &Seen,
         done: &mut HashSet<String>,
     ) {
@@ -211,7 +213,7 @@ impl Ctx<'_, '_> {
                     res.properties_matches = res.properties_matches.saturating_add(1);
                     res.properties_value_matches = res.properties_value_matches.saturating_add(1);
                 }
-                _ => self.validate_property(site, res, child, sub, true),
+                _ => self.validate_property(site, res, collector, child, sub, true),
             }
         }
     }
@@ -220,6 +222,7 @@ impl Ctx<'_, '_> {
         &mut self,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         seen: &Seen,
         done: &mut HashSet<String>,
     ) {
@@ -264,7 +267,7 @@ impl Ctx<'_, '_> {
                         res.properties_value_matches =
                             res.properties_value_matches.saturating_add(1);
                     }
-                    _ => self.validate_property(site, res, child, sub, false),
+                    _ => self.validate_property(site, res, collector, child, sub, false),
                 }
             }
         }
@@ -274,6 +277,7 @@ impl Ctx<'_, '_> {
         &mut self,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         seen: &Seen,
         done: &HashSet<String>,
     ) {
@@ -291,7 +295,7 @@ impl Ctx<'_, '_> {
                 if self.tracks_evaluated() {
                     res.add_evaluated_property(name);
                 }
-                self.validate_property(site, res, child, sub, false);
+                self.validate_property(site, res, collector, child, sub, false);
             }
             return;
         }
@@ -391,7 +395,13 @@ impl Ctx<'_, '_> {
     }
 
     /// yls `BaseValidator.applyDependencies` (the `dependencies` keyword).
-    pub fn base_apply_dependencies(&mut self, site: Site, res: &mut Res, seen: &Seen) {
+    pub fn base_apply_dependencies(
+        &mut self,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+        seen: &Seen,
+    ) {
         let kw = self.kw(site.schema);
         let Some(Val::Obj(deps)) = kw.truthy("dependencies") else {
             return;
@@ -424,7 +434,7 @@ impl Ctx<'_, '_> {
             } else if let Some(sub) = self.as_schema(dep) {
                 self.enter_combinator();
                 let mut pr = self.new_result();
-                self.validate_node(site.node, sub, site.schema, &mut pr);
+                self.validate_node(site.node, sub, site.schema, &mut pr, collector);
                 self.leave_combinator();
                 self.charge(pr.work_cost());
                 res.merge_property_match(&mut pr, true);
@@ -449,7 +459,7 @@ impl Ctx<'_, '_> {
                 break;
             }
             if let AstKind::Property { key: Some(k), .. } = &self.n(*p).kind {
-                self.validate_node_into(*k, sub, site.schema, res);
+                self.validate_node_into(*k, sub, site.schema, res, &mut Collector::NoOp);
             }
         }
     }

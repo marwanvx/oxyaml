@@ -13,6 +13,7 @@
     clippy::format_push_string
 )]
 
+mod collector;
 mod draft2019;
 mod drafts;
 mod format;
@@ -30,12 +31,14 @@ use std::sync::Arc;
 
 use oxyaml_syntax::{Ast, AstId, AstKind, AstNode, TextRange, TextSize};
 
+pub use collector::SchemaMatch;
 pub use drafts::SchemaDraft;
 pub use problem::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, Problem,
     ProblemData, Severity,
 };
 
+pub(crate) use collector::Collector;
 pub(crate) use drafts::DraftHooks;
 pub(crate) use object::Seen;
 pub(crate) use result::ValidationResult as Res;
@@ -118,6 +121,7 @@ fn type_val(i: u8) -> &'static Val {
 pub(crate) struct Sch {
     pub content: Content,
     slot: u32,
+    pub identity: u32,
 }
 
 #[derive(Clone, Default, Debug)]
@@ -211,6 +215,13 @@ struct MemoKey {
     draft: u8,
     url: Option<Arc<str>>,
     closest_title: Option<Arc<str>>,
+    collecting: bool,
+}
+
+#[derive(Clone)]
+struct MemoValue {
+    res: Res,
+    matches: Option<(u32, Vec<SchemaMatch>)>,
 }
 
 /// What the traversal works on; the hooks of a draft get it.
@@ -219,12 +230,14 @@ pub(crate) struct Ctx<'s, 'a> {
     pub ast: &'a Ast,
     st: &'a mut Validator<'s>,
     hooks: &'static dyn DraftHooks,
+    call_from_auto_complete: bool,
+    next_identity: u32,
     depth: usize,
     combinator_depth: usize,
     /// `(node, schema, draft)` frames currently on the call stack (breaks zero-progress recursion cycles).
     active: Vec<(AstId, SchemaRef, u8)>,
     /// Memoized results for repeated `(node, schema)` validations inside combinators.
-    memo: HashMap<MemoKey, Res>,
+    memo: HashMap<MemoKey, MemoValue>,
 }
 
 impl<'s> Validator<'s> {
@@ -285,12 +298,39 @@ impl<'s> Validator<'s> {
 
     /// yls `validateDocument(root, ...)`: the problems of one document, in yls's order.
     pub fn validate(&mut self, ast: &Ast) -> Vec<Problem> {
+        let mut collector = Collector::NoOp;
+        self.run_traversal(ast, &mut collector, false).problems
+    }
+
+    /// yls `BaseValidator.getMatchingSchemas(root, schema, options, focusOffset, exclude)`: schemas
+    /// applicable to nodes of `ast`, in post-order.
+    ///
+    /// Pass `focus_offset = None` for yls's `-1`, and `call_from_auto_complete = true` for completion
+    /// (`enum`, `const`, `if`, and `oneOf`/`anyOf` rules).
+    pub fn matching_schemas(
+        &mut self,
+        ast: &Ast,
+        focus_offset: Option<TextSize>,
+        exclude: Option<AstId>,
+        call_from_auto_complete: bool,
+    ) -> Vec<SchemaMatch> {
+        let mut collector = Collector::active(focus_offset, exclude);
+        self.run_traversal(ast, &mut collector, call_from_auto_complete);
+        collector.into_schemas()
+    }
+
+    fn run_traversal(
+        &mut self,
+        ast: &Ast,
+        collector: &mut Collector,
+        call_from_auto_complete: bool,
+    ) -> Res {
         let section = match self.root_selection {
             RootSelection::Original => self.schema.root_section(),
             RootSelection::Sequence(section) => section,
         };
         let (Some(root), Some(Section::Schema(r))) = (ast.root(), section) else {
-            return Vec::new();
+            return Res::new(self.options.is_kubernetes);
         };
         let doc_bytes = u64::from(u32::from(ast.node(root).length)).max(1);
         let doc_nodes = (ast.len() as u64).min(doc_bytes.saturating_mul(2));
@@ -298,11 +338,14 @@ impl<'s> Validator<'s> {
             .step_budget
             .saturating_add(doc_nodes.saturating_mul(STEPS_PER_NODE));
         let hooks = self.hooks;
+        let next_identity = u32::try_from(self.schema.arena().obj_count()).unwrap_or(u32::MAX / 2);
         let mut cx = Ctx {
             schema: self.schema,
             ast,
             st: self,
             hooks,
+            call_from_auto_complete,
+            next_identity,
             depth: 0,
             combinator_depth: 0,
             active: Vec::new(),
@@ -313,9 +356,9 @@ impl<'s> Validator<'s> {
             cx.set_url(sch, Some(url));
         }
         let mut res = Res::new(cx.st.options.is_kubernetes);
-        cx.validate_node(root, sch, sch, &mut res);
+        cx.validate_node(root, sch, sch, &mut res, collector);
         self.temps.clear();
-        res.problems
+        res
     }
 
     /// True when a limit ([`MAX_DEPTH`], [`MAX_STEPS`]) cut a validation short.
@@ -384,6 +427,12 @@ impl<'s, 'a> Ctx<'s, 'a> {
         }
     }
 
+    fn alloc_identity(&mut self) -> u32 {
+        let id = self.next_identity;
+        self.next_identity = self.next_identity.wrapping_add(1);
+        id
+    }
+
     /// The schema object of an arena node, with its persistent state.
     pub fn sch_of(&mut self, r: SchemaRef) -> Sch {
         let at = self.st.slot_of[r.index()];
@@ -405,12 +454,18 @@ impl<'s, 'a> Ctx<'s, 'a> {
         Sch {
             content: Content::Ref(r),
             slot,
+            identity: u32::try_from(r.index()).unwrap_or(0),
         }
     }
 
     fn temp(&mut self, content: Content) -> Sch {
         let slot = self.new_temp(Slot::default());
-        Sch { content, slot }
+        let identity = self.alloc_identity();
+        Sch {
+            content,
+            slot,
+            identity,
+        }
     }
 
     /// `asSchema(v)`: `None` for what yls leaves `null` (a `null` value); a string or number becomes `{ type: v }`.
@@ -438,9 +493,11 @@ impl<'s, 'a> Ctx<'s, 'a> {
             bad_type: Some(text),
             ..Slot::default()
         });
+        let identity = self.alloc_identity();
         Sch {
             content: Content::BadType,
             slot,
+            identity,
         }
     }
 
@@ -465,7 +522,12 @@ impl<'s, 'a> Ctx<'s, 'a> {
             None => (Content::Always, Slot::default()),
         };
         let slot = self.new_temp(state);
-        Sch { content, slot }
+        let identity = self.alloc_identity();
+        Sch {
+            content,
+            slot,
+            identity,
+        }
     }
 
     /// Releases the slots made after `mark` (copies and temporaries that cannot be reached any more).
@@ -595,13 +657,27 @@ impl<'s, 'a> Ctx<'s, 'a> {
     }
 
     /// yls `validateNode` into a freshly created `res` (eligible for combinator memoization).
-    pub fn validate_node(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
-        self.validate_node_inner(node, schema, original, res, true);
+    pub fn validate_node(
+        &mut self,
+        node: AstId,
+        schema: Sch,
+        original: Sch,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
+        self.validate_node_inner(node, schema, original, res, collector, true);
     }
 
     /// yls `validateNode` accumulating directly into an existing `res` (not memoized).
-    pub fn validate_node_into(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
-        self.validate_node_inner(node, schema, original, res, false);
+    pub fn validate_node_into(
+        &mut self,
+        node: AstId,
+        schema: Sch,
+        original: Sch,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
+        self.validate_node_inner(node, schema, original, res, collector, false);
     }
 
     fn validate_node_inner(
@@ -610,6 +686,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
         schema: Sch,
         original: Sch,
         res: &mut Res,
+        collector: &mut Collector,
         fresh: bool,
     ) {
         if self.depth >= MAX_DEPTH || !self.charge(1) {
@@ -646,6 +723,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
             return;
         }
 
+        let collecting = collector.is_active();
         let memo_key = if fresh && compound && self.combinator_depth > 0 {
             if let Content::Ref(r) = schema.content {
                 Some(MemoKey {
@@ -654,6 +732,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
                     draft: effective_draft,
                     url: self.url_of(schema).filter(|u| !u.is_empty()),
                     closest_title: self.closest_title(schema),
+                    collecting,
                 })
             } else {
                 None
@@ -664,17 +743,23 @@ impl<'s, 'a> Ctx<'s, 'a> {
         if let Some(ref key) = memo_key
             && let Some(cached) = self.memo.get(key)
         {
-            let cost = MEMO_OP_COST.saturating_add(cached.work_cost().saturating_mul(MEMO_OP_COST));
+            let match_len = cached.matches.as_ref().map_or(0, |(_, m)| m.len() as u64);
+            let cost = MEMO_OP_COST
+                .saturating_add((cached.res.work_cost() + match_len).saturating_mul(MEMO_OP_COST));
             if self.st.steps.saturating_add(cost) >= self.st.step_budget {
                 self.st.steps = self.st.step_budget;
                 self.st.limit_hit = true;
                 return;
             }
             self.st.steps = self.st.steps.saturating_add(cost);
-            res.clone_from(cached);
+            res.clone_from(&cached.res);
+            if let Some((root_id, matches)) = &cached.matches {
+                collector.extend_with_root_identity(matches, *root_id, schema.identity);
+            }
             return;
         }
 
+        let match_start = collector.len();
         if let Some(ak) = active_key {
             self.active.push(ak);
         }
@@ -683,10 +768,10 @@ impl<'s, 'a> Ctx<'s, 'a> {
             Some(d) if d != self.hooks.draft().number() => {
                 let previous = self.hooks;
                 self.hooks = drafts::hooks_for(Some(d));
-                self.validate_node_body(node, schema, original, res);
+                self.validate_node_body(node, schema, original, res, collector);
                 self.hooks = previous;
             }
-            _ => self.validate_node_body(node, schema, original, res),
+            _ => self.validate_node_body(node, schema, original, res, collector),
         }
         self.depth -= 1;
         if active_key.is_some() {
@@ -695,19 +780,36 @@ impl<'s, 'a> Ctx<'s, 'a> {
 
         if let Some(key) = memo_key
             && !self.limit_exceeded()
-            && res.work_cost() <= MAX_MEMO_COST
         {
-            let cost = MEMO_OP_COST.saturating_add(res.work_cost().saturating_mul(MEMO_OP_COST));
-            if self.charge(cost) {
-                if self.memo.len() >= MAX_MEMO_ENTRIES {
-                    self.memo.clear();
+            let added = collector.slice_from(match_start);
+            let total_cost = res.work_cost().saturating_add(added.len() as u64);
+            if total_cost <= MAX_MEMO_COST {
+                let cost = MEMO_OP_COST.saturating_add(total_cost.saturating_mul(MEMO_OP_COST));
+                if self.charge(cost) {
+                    if self.memo.len() >= MAX_MEMO_ENTRIES {
+                        self.memo.clear();
+                    }
+                    let matches = collecting.then(|| (schema.identity, added.to_vec()));
+                    self.memo.insert(
+                        key,
+                        MemoValue {
+                            res: res.clone(),
+                            matches,
+                        },
+                    );
                 }
-                self.memo.insert(key, res.clone());
             }
         }
     }
 
-    fn validate_node_body(&mut self, node: AstId, schema: Sch, original: Sch, res: &mut Res) {
+    fn validate_node_body(
+        &mut self,
+        node: AstId,
+        schema: Sch,
+        original: Sch,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
         let site = Site {
             node,
             schema,
@@ -715,29 +817,42 @@ impl<'s, 'a> Ctx<'s, 'a> {
         };
         let hooks = self.hooks;
         match &self.n(node).kind {
-            AstKind::Object { .. } => self.validate_object_node(site, res),
-            AstKind::Array { .. } => hooks.validate_array_node(self, site, res),
+            AstKind::Object { .. } => self.validate_object_node(site, res, collector),
+            AstKind::Array { .. } => hooks.validate_array_node(self, site, res, collector),
             AstKind::String(_) => self.validate_string_node(site, res),
             AstKind::Number { .. } => self.validate_number_node(site, res),
             AstKind::Property { value: Some(v), .. } => {
-                self.validate_node(*v, schema, schema, res);
+                self.validate_node(*v, schema, schema, res, collector);
             }
             _ => {}
         }
         if self.limit_exceeded() {
             return;
         }
-        self.validate_generic_node(site, res);
+        self.validate_generic_node(site, res, collector);
         if self.limit_exceeded() {
             return;
         }
-        hooks.apply_unevaluated_items(self, site, res);
+        if collector.is_active() {
+            let schema_ref = match schema.content {
+                Content::Ref(r) => Some(r),
+                _ => None,
+            };
+            collector.add(SchemaMatch {
+                node,
+                schema: schema_ref,
+                inverted: false,
+                closest_title: self.closest_title(schema),
+                identity: schema.identity,
+            });
+        }
+        hooks.apply_unevaluated_items(self, site, res, collector);
         if !self.limit_exceeded()
             && matches!(self.n(node).kind, AstKind::Object { .. })
             && hooks.collects_seen_keys()
         {
             let seen = self.collect_seen_keys(node);
-            hooks.apply_unevaluated_properties(self, site, res, &seen);
+            hooks.apply_unevaluated_properties(self, site, res, collector, &seen);
         }
     }
 

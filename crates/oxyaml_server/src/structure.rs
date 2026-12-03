@@ -2,8 +2,6 @@
 //! `languageserver/handlers/languageHandlers.js`: a background task over the snapshot's document; the answer for a
 //! document that is not open is null.
 
-use std::sync::Arc;
-
 use gen_lsp_types::{LspRequestMethod, Uri};
 use lsp_server::ErrorCode;
 use oxyaml_ide::doc_text::Range;
@@ -11,13 +9,12 @@ use oxyaml_ide::folding;
 use oxyaml_ide::messages;
 use oxyaml_ide::selection_ranges;
 use oxyaml_ide::symbols::{self, FlatSymbol, HierarchicalSymbol, JsValue};
-use oxyaml_syntax::{LineCol, ParseOptions, ParsedFile};
+use oxyaml_syntax::LineCol;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
 use crate::cancel::CancelToken;
-use crate::documents::Document;
-use crate::ide_bridge::{ide_document, range_json, version};
+use crate::ide_bridge::{ide_document, parsed_for_ide, range_json};
 use crate::limit_warnings::LimitedFeature;
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
@@ -55,18 +52,6 @@ fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
     error(ErrorCode::InvalidParams, &cause.to_string())
 }
 
-/// The tree yls's `yamlDocumentsCache.getYamlDocument(document)` hands to these features: parsed with the options of the
-/// last validation unless it used custom tags, which this call's default options replace.
-fn parsed(snapshot: &Snapshot, document: &Document) -> Arc<ParsedFile> {
-    let settings = &snapshot.settings;
-    let options = if settings.custom_tags.is_empty() {
-        ParseOptions::from_settings::<String>(version(settings.yaml_version), &[])
-    } else {
-        ParseOptions::default()
-    };
-    document.parsed(&options)
-}
-
 fn cancelled_error() -> lsp_server::ResponseError {
     error(ErrorCode::RequestCanceled, "Request cancelled.")
 }
@@ -82,7 +67,7 @@ pub(crate) fn document_symbol(
         return Ok(NOT_OPEN);
     };
     let limit = snapshot.settings.max_items_computed;
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let cancelled = || token.is_cancelled();
     if snapshot.hierarchical_document_symbols {
@@ -187,7 +172,7 @@ pub(crate) fn folding_range(
     };
     // `maxItemsComputed || capabilities.rangeLimit`: the setting is never 0, so the client's limit never applies.
     let limit = snapshot.settings.max_items_computed;
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let found = folding::folding_ranges(&file, ide, limit, &|| token.is_cancelled());
     match found {
@@ -236,7 +221,7 @@ pub(crate) fn selection_range(
             col: p.character,
         })
         .collect();
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let Some(chains) =
         selection_ranges::selection_ranges(&file, ide, &positions, &|| token.is_cancelled())

@@ -5,6 +5,8 @@
 pub mod diagnostics;
 pub mod doc_text;
 pub mod folding;
+pub mod hover;
 pub mod messages;
 pub mod selection_ranges;
 pub mod symbols;
+mod yaml_scalar;

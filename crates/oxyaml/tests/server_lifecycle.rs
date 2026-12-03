@@ -71,7 +71,7 @@ fn server_info() {
 
 #[test]
 fn capabilities_per_milestone() {
-    // Only what is built is advertised: text synchronisation, since M1 3.2-3.4 symbols, folding and selection, and
+    // Only what is built is advertised: text synchronisation, hover, symbols, folding and selection, and
     // (M2 3.1) workspace folders.
     let mut client = Client::spawn(&["--stdio"]);
     let capabilities = client.start()["capabilities"].clone();
@@ -84,6 +84,7 @@ fn capabilities_per_milestone() {
         advertised,
         [
             "textDocumentSync",
+            "hoverProvider",
             "documentSymbolProvider",
             "foldingRangeProvider",
             "selectionRangeProvider",
@@ -167,7 +168,7 @@ fn request_before_initialize_server_not_initialized() {
 fn unhandled_request_method_not_found() {
     let mut client = Client::spawn(&["--stdio"]);
     client.start();
-    let response = client.request("textDocument/hover", &json!({}));
+    let response = client.request("textDocument/codeLens", &json!({}));
     assert_eq!(response["error"]["code"], METHOD_NOT_FOUND);
 }
 

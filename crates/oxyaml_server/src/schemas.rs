@@ -135,6 +135,23 @@ impl SchemaState {
         self.configuration().service.has_custom_schema_provider()
     }
 
+    /// Blocking schema resolution for a single document (e.g. `textDocument/hover`).
+    pub(crate) fn resolve_document(
+        &self,
+        uri: &Uri,
+        document: &oxyaml_syntax::YamlDocument,
+    ) -> Option<Resolved> {
+        let configuration = self.configuration();
+        let resource = uri.as_str();
+        let association = configuration.service.associate(
+            &configuration.associations,
+            resource,
+            document,
+            self.crd_catalog.as_ref(),
+        )?;
+        Some(configuration.service.resolve(&association, resource))
+    }
+
     /// Blocking schema resolution for pull diagnostics (`textDocument/diagnostic`).
     pub(crate) fn resolve(&self, uri: &Uri, file: &ParsedFile) -> FileResolution {
         let configuration = self.configuration();
