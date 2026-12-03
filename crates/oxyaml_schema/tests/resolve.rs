@@ -51,6 +51,23 @@ fn local_ref_is_merged_into_the_referencing_node() {
 }
 
 #[test]
+fn duplicate_anchors_follow_schema_child_and_js_property_order() {
+    let r = resolve(
+        r##"{"patternProperties":{"^shadow$":{"$anchor":"shared","type":"object"}},
+             "properties":{"10":{"$anchor":"shared","type":"integer"},
+                           "01":{"$anchor":"shared","type":"boolean"},
+                           "2":{"$anchor":"shared","type":"string"},
+                           "value":{"$ref":"#shared"}}}"##,
+        &[],
+    )
+    .unwrap();
+    assert_eq!(
+        at(&r.schema, "/properties/value/type"),
+        Some(Val::str_for_test("string"))
+    );
+}
+
+#[test]
 fn unresolvable_ref_and_failed_load_use_yls_texts() {
     let r = resolve(
         r##"{"properties":{"a":{"$ref":"#/definitions/nope"},"b":{"$ref":"other.json#/definitions/x"}}}"##,

@@ -69,8 +69,9 @@ The small edit budget passes. The big edit budget remains open for parse-speed w
 
 ## Open performance work (M5)
 - **CLI throughput** (M4 numbers above): 16× vs the 50× budget. A fresh run refetches remote modeline schemas and recompiles every schema; use the disk cache when fresh and cache compiled schemas, then find the serial wait (wall 5 s vs 7.5 s CPU on 6 threads).
-- **Schema load** (M2 numbers above): open→diag on small is ~600 ms, almost all of it compiling the 665 KB Kubernetes schema on
-  first use; budget 15 ms assumes a cached schema, so cache the compiled schema (per URI + content hash).
+- **Schema load**. The cold-open breakdown below measures compilation and the remote meta-schema request. The 15 ms
+  open→diag budget assumes the running server has already compiled the schema. Big edit→diag at the M4 baseline is
+  465 ms vs 60 ms with full re-validation on every edit.
 - **Parse** (budget 20 ms on big): whole parse 144–150 ms, CST build + drop 57–62 ms, 653.4M Ir
   (`target/release/examples/dump run tools/bench/results/big.yaml` after `cargo build --release -p oxyaml_syntax --example dump`;
   Ir: `cargo bench -p oxyaml_benchmark`). The CST build is instruction-bound (~190 Ir/byte at ~1 IPC): fewer instructions in
@@ -79,6 +80,64 @@ The small edit budget passes. The big edit budget remains open for parse-speed w
   Same drive command, allocator via env: glibc `MALLOC_ARENA_MAX=1` 216/190 ms, 139 MB; jemalloc (decay 0) 213/266 ms, 131 MB;
   mimalloc default 142/179 ms, 263–279 MB (open→diag/edit→diag, RSS on big). None wins both, so first shrink the tree and AST
   (~100 bytes per input byte), then pick the allocator.
+
+### Cold schema compile (M5 3.3, 2026-12-03)
+
+Linux x86-64, Core i7-2600, Rust 1.100.1, affinity `0-2,4-6`. Baseline `10683962` with the same example added.
+The compile times are medians of five fresh release processes. The example includes local file reads and times through
+`resolve_schema` returning. Callgrind counts the whole profiling process, including schema drop, without remote I/O.
+
+| Schema | Compile before (ms) | Compile after (ms) |
+|---|---:|---:|
+| Kubernetes Deployment | 13.4 | 8.4 |
+| Kestra 0.18.0 | 620.4 | 265.3 |
+| Kestra 0.18.1 | 599.2 | 266.4 |
+| Kestra 0.18.2 | 613.1 | 266.8 |
+| Kestra 0.18.3 | 624.3 | 267.4 |
+| Kestra 0.19.0 | 660.4 | 282.0 |
+
+| Callgrind sample | Before (Ir) | After (Ir) |
+|---|---:|---:|
+| Kubernetes Deployment | 69,323,027 | 36,187,459 |
+| Kestra 0.19.0 | 3,483,903,028 | 1,615,481,507 |
+
+The baseline spent about 24% of instructions discovering child schemas in each sample. The resolver now scans schema
+keywords once per visit, traverses borrowed entries in JS order, and shares URI strings. JSONC preprocessing runs only
+when plain JSON parsing fails, and meta-schema validation uses one reusable diagnostic pointer buffer.
+
+```sh
+cargo build --release -p oxyaml -p oxyaml_schema --bin oxyaml --example compile_schema
+cargo build --profile profiling -p oxyaml_schema --example compile_schema
+node tools/bench/gen.mjs
+# Repeat five times for deployment.json and each tools/corpus/data/schemastore/src/schemas/json/kestra-*.json.
+target/release/examples/compile_schema "$schema"
+# Profile deployment.json and kestra-0.19.0.json.
+valgrind --tool=callgrind --callgrind-out-file=target/schema.callgrind target/profiling/examples/compile_schema "$schema"
+callgrind_annotate --inclusive=yes --tree=calling target/schema.callgrind
+```
+
+The Deployment schema declares `http://json-schema.org/schema#`. The resolver fetches that alias to infer its draft.
+The controlled run seeds the alias response in a worktree-local disk cache and uses an immediately refused proxy.
+The server still compiles the Deployment schema on the first open of each process.
+
+| Small file, median of five (ms) | Before | After |
+|---|---:|---:|
+| Cold open→diag, cached meta-schema | 23.9 (23.0–28.7) | 20.2 (19.4–25.9) |
+| Warm open→diag, cached meta-schema | 5.0 | 5.1 |
+| Cold open→diag, default HTTP settings | 2,882.8 (1,792.1–18,077.1) | 4,965.7 (2,099.7–20,521.3) |
+
+The default cold-open runs still spend most of their time on the remote draft lookup. Both runs diagnosed the invalid
+`replicas` edit and reported zero errors on the initial open.
+
+```sh
+node tools/bench/drive.mjs --runs 5 tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
+bench_cache="$PWD/target/schema-bench-cache"
+mkdir -p "$bench_cache/oxyaml/http"
+{ printf '%s\n' 'https://json-schema.org/schema'; curl -fsSL https://json-schema.org/schema; } \
+  > "$bench_cache/oxyaml/http/2aacd48a4cf8679e.cache"
+XDG_CACHE_HOME="$bench_cache" HTTPS_PROXY=http://127.0.0.1:1 \
+  node tools/bench/drive.mjs --runs 5 tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
+```
 
 ## Open infra work (repo public since 2026-12-02: Actions minutes are free, runners 4 vCPU/16 GB)
 Done: branch protection on main (8 required checks, no force push), auto-merge allowed, branches deleted on merge, secret
