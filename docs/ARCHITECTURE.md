@@ -133,3 +133,4 @@ The single home of external dependency choices. Add a row before adding a depend
   (`tools/corpus/smoke`) and the hand-written `broken/` and `unicode/` sets and `yls-tests/` (inputs harvested from yls's own tests by `tools/corpus/harvest-yls-tests.mjs`) and `yls-schema-tests/` (schema validation cases from yls's tests run against the oracle, with the oracle's diagnostics as expectations: `tools/corpus/harvest-yls-schema-tests.mjs`). Full data is fetched
   into `tools/corpus/data/` by `cargo xtask corpus`; CI caches it by manifest hash.
 - `tools/bench`: `gen.mjs` inputs and the `drive.mjs` LSP timing client (usage: `tools/bench/README.md`).
+- Release: `cargo-dist` 0.34 (`dist-workspace.toml`, `.github/workflows/release.yml` with `allow-dirty = ["ci"]` for SHA-pinned actions and `workflow_dispatch` plan runs); verify with `dist plan` and `dist build --target=<triple> --artifacts=local`.
