@@ -3,10 +3,7 @@
 
 use std::collections::HashMap;
 
-use oxyaml_syntax::{
-    Anchor, ColumnUnit, Node, NodeKind, Pair, ParsedFile, ScalarValue, TextSize, YamlDocument,
-    js_trim,
-};
+use oxyaml_syntax::{Anchor, ColumnUnit, Node, NodeKind, Pair, ScalarValue, YamlDocument, js_trim};
 
 use crate::doc_text::{Text, to_size};
 
@@ -172,22 +169,6 @@ fn parent_anchor_token<'a>(
         }
         Parent::FlowSeq => Err(Thrown),
     }
-}
-
-/// `matchOffsetToDocument(offset, yamlDocuments)` (`utils/arrUtils.js`).
-pub(crate) fn match_offset_to_document(
-    offset: TextSize,
-    file: &ParsedFile,
-) -> Option<&YamlDocument> {
-    for doc in &file.documents {
-        if doc.range.start <= offset && doc.range.end >= offset {
-            return Some(doc);
-        }
-    }
-    if file.documents.len() == 1 {
-        return Some(&file.documents[0]);
-    }
-    None
 }
 
 /// `SingleYAMLDocument.getNodeFromPosition(positionOffset, textBuffer)` (`parser/yaml-documents.js`).

@@ -2,25 +2,21 @@
 
 use std::collections::VecDeque;
 use std::fmt::Write as _;
-use std::sync::Arc;
 
 use indexmap::IndexMap;
-use oxyaml_schema::{
-    Arena, ResolveError, ResolvedSchema, Schema, SchemaMatch, SchemaRef, Section, Val,
-    ValidationOptions, Validator,
-};
+use oxyaml_schema::{Schema, SchemaMatch, SchemaRef, Section, Val, ValidationOptions};
 use oxyaml_syntax::{
-    Ast, AstId, AstKind, JsString, Node, NodeKind, ParsedFile, ScalarValue, Source, TextSize,
-    YamlDocument, json_stringify, number_to_string,
+    Ast, AstId, AstKind, JsString, Node, NodeKind, Pair, ParsedFile, Source, TextSize,
 };
 
-use crate::doc_text::{Document, Range, Text};
-use crate::yaml_scalar::{YamlVal, stringify_yaml, to_yaml_string_scalar};
+use crate::cursor::{CursorOptions, DocumentCursor, DocumentSchema, SchemaMatches, truthy_string};
+use crate::doc_text::{Document, Range};
+use crate::yaml_scalar::{YamlVal, js_value_as_string, stringify_yaml, to_yaml_string_scalar};
 
 const MAX_MERGE_RECURSION_LEVEL: usize = 10;
 
 /// Settings that control hover (`yaml.hover`, `yaml.hoverAnchor`, `yaml.hoverSchemaSource`,
-/// `indentation`, `yaml.disableAdditionalProperties`).
+/// `yaml.disableAdditionalProperties`, and shared [`CursorOptions`]).
 #[derive(Clone, Copy, Debug)]
 #[allow(
     clippy::struct_excessive_bools,
@@ -30,8 +26,8 @@ pub struct HoverOptions<'a> {
     pub hover: bool,
     pub hover_anchor: bool,
     pub hover_schema_source: bool,
-    pub indentation: Option<&'a str>,
     pub disable_additional_properties: bool,
+    pub context: CursorOptions<'a>,
 }
 
 impl Default for HoverOptions<'_> {
@@ -40,21 +36,10 @@ impl Default for HoverOptions<'_> {
             hover: true,
             hover_anchor: true,
             hover_schema_source: true,
-            indentation: None,
             disable_additional_properties: false,
+            context: CursorOptions::default(),
         }
     }
-}
-
-/// The resolved schema for the hovered YAML document.
-#[derive(Clone, Debug)]
-pub struct HoverSchema {
-    pub outcome: Arc<Result<ResolvedSchema, ResolveError>>,
-    /// `schemaHandle.uri` (`schema.schema.url`), used for `Source: [name](url)`.
-    pub url: String,
-    /// `yamlDocument.uri`.
-    pub uri: String,
-    pub include_errors_for_sequence: bool,
 }
 
 /// LSP `Hover` with `MarkupKind::Markdown` content.
@@ -85,42 +70,22 @@ pub fn hover(
     file: &ParsedFile,
     position: oxyaml_syntax::LineCol,
     options: HoverOptions<'_>,
-    resolve_schema: impl FnOnce(usize) -> Option<HoverSchema>,
+    resolve_schema: impl FnOnce(usize) -> Option<DocumentSchema>,
 ) -> Option<Hover> {
     if !options.hover {
         return None;
     }
-    let text = Text::new(document);
-    let offset = text.offset_at(position);
-    let (doc_index, yaml_doc) = match_offset_to_document(offset, file)?;
-    get_hover(&text, yaml_doc, doc_index, offset, options, resolve_schema)
-}
-
-/// `matchOffsetToDocument` (`utils/arrUtils.js`).
-fn match_offset_to_document(offset: usize, file: &ParsedFile) -> Option<(usize, &YamlDocument)> {
-    for (idx, doc) in file.documents.iter().enumerate() {
-        let start = usize::from(doc.range.start);
-        let end = usize::from(doc.range.end);
-        if start <= offset && offset <= end {
-            return Some((idx, doc));
-        }
-    }
-    if file.documents.len() == 1 {
-        return Some((0, &file.documents[0]));
-    }
-    None
+    let cursor = DocumentCursor::locate(document, file, position)?;
+    get_hover(&cursor, options, resolve_schema)
 }
 
 fn get_hover(
-    text: &Text<'_>,
-    doc: &YamlDocument,
-    doc_index: usize,
-    offset: usize,
+    cursor: &DocumentCursor<'_>,
     options: HoverOptions<'_>,
-    resolve_schema: impl FnOnce(usize) -> Option<HoverSchema>,
+    resolve_schema: impl FnOnce(usize) -> Option<DocumentSchema>,
 ) -> Option<Hover> {
-    let ast = &doc.ast;
-    let offset_size = TextSize::try_from(offset).ok()?;
+    let ast = &cursor.yaml_doc.ast;
+    let offset_size = TextSize::try_from(cursor.offset).ok()?;
     let mut node_id = ast.node_from_offset(offset_size, false)?;
     let n = ast.node(node_id);
     let offset_u32 = u32::from(offset_size);
@@ -146,7 +111,7 @@ fn get_hover(
         node_id = value?;
     }
 
-    let hover_range = text.range_of(ast.node(hover_range_node).range());
+    let hover_range = cursor.text.range_of(ast.node(hover_range_node).range());
 
     if options.hover_anchor
         && let AstKind::Property {
@@ -155,7 +120,7 @@ fn get_hover(
         } = ast.node(node_id).kind
         && matches!(ast.node(val_id).kind, AstKind::Object { .. })
     {
-        let sources = doc.sources();
+        let sources = cursor.yaml_doc.sources();
         let resolved = resolve_merge_keys(ast, &sources, val_id, 0);
         let contents = format!("```yaml\n{}\n```", stringify_yaml(&YamlVal::Obj(resolved)));
         return Some(Hover {
@@ -164,54 +129,37 @@ fn get_hover(
         });
     }
 
-    let schema_input = resolve_schema(doc_index)?;
-    let resolved = schema_input.outcome.as_ref().as_ref().ok()?;
-    let selected = resolved.schema.sequence_item(doc_index);
-    if (selected.is_none() || schema_input.include_errors_for_sequence)
-        && !resolved.errors.is_empty()
-    {
-        return None;
-    }
-
+    let schema_input = resolve_schema(cursor.doc_index)?;
+    let focus = ast.node(node_id).offset;
     // yls `doHover` calls `setKubernetesParserOption(doc.documents, false)`.
-    let mut validator = Validator::new(
-        &resolved.schema,
+    let matched = SchemaMatches::collect(
+        &schema_input,
+        cursor.doc_index,
+        ast,
+        Some(focus),
         ValidationOptions {
             is_kubernetes: false,
             disable_additional_properties: options.disable_additional_properties,
         },
-    )
-    .with_root_url(&schema_input.url)
-    .with_uri(&schema_input.uri)
-    .with_sequence_index(doc_index);
+        false,
+        options.context.indentation,
+    )?;
 
-    let focus = ast.node(node_id).offset;
-    let matching_schemas = validator.matching_schemas(ast, Some(focus), None, false);
-
-    let root_url = if selected.is_some() {
-        match selected {
-            Some(Val::Obj(r)) => resolved.schema.node(*r).get_str("url"),
-            _ => None,
-        }
-    } else {
-        (!schema_input.url.is_empty()).then_some(schema_input.url.as_str())
+    let root_url = match matched.selected {
+        Some(Val::Obj(r)) => matched.schema.node(*r).get_str("url"),
+        Some(_) => None,
+        None => (!matched.url.is_empty()).then_some(matched.url),
     };
-    let root_title = match selected {
-        Some(Val::Obj(r)) => truthy_string(&resolved.schema, *r, "title"),
-        None => match resolved.schema.root_section() {
-            Some(Section::Schema(r)) => truthy_string(&resolved.schema, r, "title"),
+    let root_title = match matched.selected {
+        Some(Val::Obj(r)) => truthy_string(matched.schema, *r, "title"),
+        None => match matched.schema.root_section() {
+            Some(Section::Schema(r)) => truthy_string(matched.schema, r, "title"),
             _ => None,
         },
         _ => None,
     };
 
-    let collected = collect_schema_hover(
-        ast,
-        node_id,
-        &resolved.schema,
-        &matching_schemas,
-        options.indentation,
-    );
+    let collected = collect_schema_hover(ast, node_id, &matched);
     let contents = format_hover_markdown(collected, root_url, root_title.as_deref(), options);
 
     Some(Hover {
@@ -228,13 +176,9 @@ struct CollectedHover {
     enum_idx: EnumIdx,
 }
 
-fn collect_schema_hover(
-    ast: &Ast,
-    node_id: AstId,
-    schema: &Schema,
-    matching_schemas: &[SchemaMatch],
-    indentation: Option<&str>,
-) -> CollectedHover {
+fn collect_schema_hover(ast: &Ast, node_id: AstId, matched: &SchemaMatches<'_>) -> CollectedHover {
+    let schema = matched.schema;
+    let indentation = matched.indentation;
     let value_of_prop = match ast.node(node_id).kind {
         AstKind::Property { value, .. } => value,
         _ => None,
@@ -247,14 +191,9 @@ fn collect_schema_hover(
     let mut markdown_enums: Vec<MarkdownEnum> = Vec::new();
     let mut enum_idx = EnumIdx::None;
 
-    for m in matching_schemas {
-        let node_matches = m.node == node_id || value_of_prop.is_some_and(|v| v == m.node);
-        let Some(s_ref) = m.schema else {
-            continue;
-        };
-        if !node_matches || m.inverted {
-            continue;
-        }
+    for (s_ref, m) in
+        matched.iter_matching(|m| m.node == node_id || value_of_prop.is_some_and(|v| v == m.node))
+    {
         let s_node = schema.node(s_ref);
 
         if title.as_deref().is_none_or(str::is_empty) {
@@ -266,13 +205,7 @@ fn collect_schema_hover(
             });
         }
         if markdown_description.as_deref().is_none_or(str::is_empty) {
-            markdown_description =
-                truthy_string(schema, s_ref, "markdownDescription").or_else(|| {
-                    to_markdown(
-                        truthy_string(schema, s_ref, "description").as_deref(),
-                        indentation,
-                    )
-                });
+            markdown_description = schema_markdown_description(schema, s_ref, indentation);
         }
 
         if let Some(Val::Arr(enum_arr)) = s_node.get("enum") {
@@ -288,13 +221,18 @@ fn collect_schema_hover(
                     arena
                         .arr(*md_descs)
                         .iter()
-                        .map(|v| truthy_val_string(arena, v))
+                        .map(|v| v.truthy().then(|| js_value_as_string(arena, v)))
                         .collect()
                 } else if let Some(Val::Arr(plain_descs)) = s_node.get("enumDescriptions") {
                     arena
                         .arr(*plain_descs)
                         .iter()
-                        .map(|v| to_markdown(truthy_val_string(arena, v).as_deref(), indentation))
+                        .map(|v| {
+                            to_markdown(
+                                v.truthy().then(|| js_value_as_string(arena, v)).as_deref(),
+                                indentation,
+                            )
+                        })
                         .collect()
                 } else {
                     Vec::new()
@@ -303,7 +241,7 @@ fn collect_schema_hover(
             for (idx, enum_val) in enum_items.iter().enumerate() {
                 let formatted = match enum_val {
                     Val::Str(s) => to_yaml_string_scalar(s, false),
-                    other => json_stringify_arena(arena, other),
+                    other => schema.stringify_value(other),
                 };
                 let desc = descs.get(idx).and_then(Clone::clone);
                 if let Some(existing) = markdown_enums.iter_mut().find(|me| me.value == formatted) {
@@ -320,7 +258,7 @@ fn collect_schema_hover(
         }
 
         if let Some(Val::Arr(any_of_arr)) = s_node.get("anyOf")
-            && is_all_schemas_matched(node_id, matching_schemas, m, schema, *any_of_arr)
+            && is_all_schemas_matched(node_id, &matched.matches, m, schema, *any_of_arr)
         {
             let (joined_title, joined_desc) =
                 join_any_of(schema, s_ref, m, *any_of_arr, indentation);
@@ -342,6 +280,19 @@ fn collect_schema_hover(
         markdown_enums,
         enum_idx,
     }
+}
+
+fn schema_markdown_description(
+    schema: &Schema,
+    s_ref: SchemaRef,
+    indentation: Option<&str>,
+) -> Option<String> {
+    truthy_string(schema, s_ref, "markdownDescription").or_else(|| {
+        to_markdown(
+            truthy_string(schema, s_ref, "description").as_deref(),
+            indentation,
+        )
+    })
 }
 
 fn join_any_of(
@@ -368,12 +319,7 @@ fn join_any_of(
         })
         .unwrap_or_default();
         let child_desc = match child_val {
-            Val::Obj(r) => truthy_string(schema, *r, "markdownDescription").or_else(|| {
-                to_markdown(
-                    truthy_string(schema, *r, "description").as_deref(),
-                    indentation,
-                )
-            }),
+            Val::Obj(r) => schema_markdown_description(schema, *r, indentation),
             _ => None,
         }
         .unwrap_or_default();
@@ -395,7 +341,7 @@ fn format_hover_markdown(
 ) -> String {
     let mut result = String::new();
     if let Some(t) = collected.title.as_deref().filter(|s| !s.is_empty())
-        && let Some(md) = to_markdown(Some(t), options.indentation)
+        && let Some(md) = to_markdown(Some(t), options.context.indentation)
     {
         result = format!("#### {md}");
     }
@@ -447,33 +393,6 @@ fn format_hover_markdown(
     result
 }
 
-fn truthy_string(schema: &Schema, r: SchemaRef, key: &str) -> Option<String> {
-    let val = schema.node(r).get(key)?;
-    truthy_val_string(schema.arena(), val)
-}
-
-fn truthy_val_string(arena: &Arena, val: &Val) -> Option<String> {
-    if !val.truthy() {
-        return None;
-    }
-    Some(match val {
-        Val::Str(s) => s.to_string(),
-        Val::Bool(b) => b.to_string(),
-        Val::Num(n) => n.as_f64().map_or_else(|| n.to_string(), number_to_string),
-        Val::Null => "null".to_owned(),
-        Val::Obj(_) => "[object Object]".to_owned(),
-        Val::Arr(a) => arena
-            .arr(*a)
-            .iter()
-            .map(|x| match x {
-                Val::Null => String::new(),
-                other => truthy_val_string(arena, other).unwrap_or_default(),
-            })
-            .collect::<Vec<_>>()
-            .join(","),
-    })
-}
-
 fn enum_index_of(items: &[Val], ast: &Ast, node_id: AstId) -> Option<usize> {
     let node = ast.node(node_id);
     items.iter().position(|item| match (&node.kind, item) {
@@ -483,44 +402,6 @@ fn enum_index_of(items: &[Val], ast: &Ast, node_id: AstId) -> Option<usize> {
         (AstKind::String(JsString::Valid(a)), Val::Str(b)) => a.as_str() == &**b,
         _ => false,
     })
-}
-
-fn json_stringify_arena(arena: &Arena, val: &Val) -> String {
-    match val {
-        Val::Null => "null".to_owned(),
-        Val::Bool(b) => if *b { "true" } else { "false" }.to_owned(),
-        Val::Num(n) => n.as_f64().map_or_else(
-            || "null".to_owned(),
-            |f| {
-                if f.is_finite() {
-                    number_to_string(f)
-                } else {
-                    "null".to_owned()
-                }
-            },
-        ),
-        Val::Str(s) => json_stringify(s),
-        Val::Arr(a) => {
-            let parts: Vec<String> = arena
-                .arr(*a)
-                .iter()
-                .map(|x| json_stringify_arena(arena, x))
-                .collect();
-            format!("[{}]", parts.join(","))
-        }
-        Val::Obj(o) => {
-            let parts: Vec<String> = arena
-                .js_keys(*o)
-                .into_iter()
-                .filter_map(|k| {
-                    arena.obj(*o).get(&k).map(|v| {
-                        format!("{}:{}", json_stringify(&k), json_stringify_arena(arena, v))
-                    })
-                })
-                .collect();
-            format!("{{{}}}", parts.join(","))
-        }
-    }
 }
 
 fn remove_pipe(value: &str) -> String {
@@ -771,40 +652,38 @@ fn ast_node_to_value(
     }
 }
 
+fn pairs_to_value(items: &[Pair]) -> YamlVal {
+    let mut map = IndexMap::new();
+    for pair in items {
+        if let Some(v) = &pair.value
+            && let YamlVal::Str(k) = node_to_value(&pair.key)
+        {
+            map.insert(k, node_to_value(v));
+        }
+    }
+    YamlVal::Obj(map)
+}
+
 fn node_to_value(node: &Node) -> YamlVal {
     match &node.kind {
         NodeKind::Alias(a) => YamlVal::Str(a.source.clone()),
-        NodeKind::Map(m) => {
-            let mut map = IndexMap::new();
-            for pair in &m.items {
-                if let Some(v) = &pair.value
-                    && let YamlVal::Str(k) = node_to_value(&pair.key)
-                {
-                    map.insert(k, node_to_value(v));
-                }
-            }
-            YamlVal::Obj(map)
-        }
-        NodeKind::PairSeq(s) => {
-            let mut map = IndexMap::new();
-            for pair in &s.items {
-                if let Some(v) = &pair.value
-                    && let YamlVal::Str(k) = node_to_value(&pair.key)
-                {
-                    map.insert(k, node_to_value(v));
-                }
-            }
-            YamlVal::Obj(map)
-        }
+        NodeKind::Map(m) => pairs_to_value(&m.items),
+        NodeKind::PairSeq(s) => pairs_to_value(&s.items),
         NodeKind::Seq(s) => YamlVal::Arr(s.items.iter().map(node_to_value).collect()),
         NodeKind::Scalar(s) => match &s.value {
-            ScalarValue::Null | ScalarValue::Undefined | ScalarValue::MergeKey => YamlVal::Null,
-            ScalarValue::Bool(b) => YamlVal::Bool(*b),
-            ScalarValue::Number(n) => YamlVal::Num(*n),
-            ScalarValue::String(text) => YamlVal::Str(text.clone()),
-            ScalarValue::LoneSurrogateString(u) => YamlVal::Str(String::from_utf16_lossy(u)),
-            ScalarValue::Binary(b) => YamlVal::Str(String::from_utf8_lossy(b).into_owned()),
-            ScalarValue::Timestamp(ms) => YamlVal::Num(*ms),
+            oxyaml_syntax::ScalarValue::Null
+            | oxyaml_syntax::ScalarValue::Undefined
+            | oxyaml_syntax::ScalarValue::MergeKey => YamlVal::Null,
+            oxyaml_syntax::ScalarValue::Bool(b) => YamlVal::Bool(*b),
+            oxyaml_syntax::ScalarValue::Number(n) => YamlVal::Num(*n),
+            oxyaml_syntax::ScalarValue::String(text) => YamlVal::Str(text.clone()),
+            oxyaml_syntax::ScalarValue::LoneSurrogateString(u) => {
+                YamlVal::Str(String::from_utf16_lossy(u))
+            }
+            oxyaml_syntax::ScalarValue::Binary(b) => {
+                YamlVal::Str(String::from_utf8_lossy(b).into_owned())
+            }
+            oxyaml_syntax::ScalarValue::Timestamp(ms) => YamlVal::Num(*ms),
         },
     }
 }

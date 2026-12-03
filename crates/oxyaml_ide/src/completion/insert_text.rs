@@ -5,9 +5,11 @@ use std::collections::HashSet;
 use std::fmt::Write as _;
 
 use oxyaml_schema::{Schema, SchemaRef, Val};
-use oxyaml_syntax::number_to_string;
 
-use crate::yaml_scalar::to_yaml_string_scalar;
+use crate::cursor::{first_type_name, string_array};
+use crate::yaml_scalar::{
+    js_value_as_string, number_as_text, to_yaml_string_scalar, val_as_scalar_text,
+};
 
 pub(super) struct InsertText {
     pub(super) text: String,
@@ -461,7 +463,7 @@ fn get_insert_template_for_value(
             for value in schema.items(*values) {
                 let slot = *index;
                 *index = index.saturating_add(1);
-                let value = js_value_as_string(schema, value);
+                let value = js_value_as_string(schema.arena(), value);
                 let _ = writeln!(text, "{indent}- ${{{slot}:{value}}}");
             }
             text
@@ -720,15 +722,8 @@ fn snippet_literal(value: &Val) -> String {
 
 fn schema_type(schema: &Schema, schema_ref: SchemaRef) -> Option<String> {
     let node = schema.node(schema_ref);
-    if let Some(Val::Str(kind)) = node.get("type") {
-        return Some(kind.to_string());
-    }
-    if let Some(Val::Arr(types)) = node.get("type") {
-        return schema
-            .items(*types)
-            .first()
-            .and_then(Val::as_str)
-            .map(str::to_owned);
+    if let Some(kind) = first_type_name(schema, node.get("type")) {
+        return Some(kind.to_owned());
     }
     if node.get("properties").is_some() {
         return Some("object".to_owned());
@@ -742,62 +737,8 @@ fn schema_type(schema: &Schema, schema_ref: SchemaRef) -> Option<String> {
     None
 }
 
-fn string_array(schema: &Schema, value: Option<&Val>) -> Vec<String> {
-    let Some(Val::Arr(items)) = value else {
-        return Vec::new();
-    };
-    schema
-        .items(*items)
-        .iter()
-        .filter_map(Val::as_str)
-        .map(str::to_owned)
-        .collect()
-}
-
-fn val_as_scalar_text(value: &Val) -> Option<String> {
-    match value {
-        Val::Null => Some("null".to_owned()),
-        Val::Bool(value) => Some(value.to_string()),
-        Val::Num(value) => Some(number_as_text(value)),
-        Val::Str(value) => Some(value.to_string()),
-        Val::Obj(_) | Val::Arr(_) => None,
-    }
-}
-
-fn number_as_text(value: &serde_json::Number) -> String {
-    value
-        .as_f64()
-        .map_or_else(|| value.to_string(), number_to_string)
-}
-
 fn value_as_text(schema: &Schema, value: &Val, single_quote: bool) -> String {
-    to_yaml_string_scalar(&js_value_as_string(schema, value), single_quote)
-}
-
-pub(super) fn js_value_as_string(schema: &Schema, value: &Val) -> String {
-    fn append(schema: &Schema, value: &Val, depth: usize, output: &mut String) {
-        if depth >= oxyaml_syntax::MAX_DEPTH {
-            return;
-        }
-        match value {
-            Val::Obj(_) => output.push_str("[object Object]"),
-            Val::Arr(items) => {
-                for (index, item) in schema.items(*items).iter().enumerate() {
-                    if index > 0 {
-                        output.push(',');
-                    }
-                    if !matches!(item, Val::Null) {
-                        append(schema, item, depth + 1, output);
-                    }
-                }
-            }
-            _ => output.push_str(&val_as_scalar_text(value).unwrap_or_default()),
-        }
-    }
-
-    let mut output = String::new();
-    append(schema, value, 0, &mut output);
-    output
+    to_yaml_string_scalar(&js_value_as_string(schema.arena(), value), single_quote)
 }
 
 pub(super) fn plain_snippet_value(value: String) -> String {

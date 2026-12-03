@@ -2,17 +2,19 @@
 
 use std::{collections::HashSet, fmt::Write as _};
 
-use oxyaml_schema::{Schema, SchemaMatch, SchemaNode, SchemaRef, Val};
+use oxyaml_schema::{Schema, SchemaNode, SchemaRef, Val};
 use oxyaml_syntax::{Ast, CustomTag, NodeKind, Source, json_stringify};
 use serde_json::{Value, json};
+
+use crate::cursor::{SchemaMatches, completion_documentation, first_type_name, markdown_item};
+use crate::yaml_scalar::{js_value_as_string, to_yaml_string_scalar};
 
 use super::context::{ValueTarget, same_source};
 use super::insert_text::{
     SnippetSettings, SnippetStringifier, array_snippet_entries, get_insert_text_for_object,
-    get_insert_text_for_value, js_value_as_string,
+    get_insert_text_for_value,
 };
 use super::property::{Collector, schema_type_name, snippet_markdown};
-use crate::yaml_scalar::to_yaml_string_scalar;
 
 #[derive(Default)]
 pub(super) struct ValueTypes {
@@ -21,21 +23,17 @@ pub(super) struct ValueTypes {
 }
 
 /// `YamlCompletion.getValueCompletions`, including tuple selection and fallback property schemas.
-#[allow(
-    clippy::too_many_arguments,
-    reason = "shares the prepared AST and schema matches with key completion"
-)]
 pub(super) fn get_value_completions(
-    schema: &Schema,
-    root: &Val,
     ast: &Ast,
     sources: &[Source<'_>],
     target: ValueTarget<'_>,
-    matching_schemas: &[SchemaMatch],
+    matched: &SchemaMatches<'_>,
     offset: usize,
     ignore_scalars: bool,
     collector: &mut Collector<'_>,
 ) {
+    let schema = matched.schema;
+    let root = matched.selected.unwrap_or_else(|| schema.root());
     let mut types = ValueTypes::default();
     let (node, key) = match target {
         ValueTarget::None => return,
@@ -47,20 +45,11 @@ pub(super) fn get_value_completions(
         }
         ValueTarget::Node { node, key } => (node, key),
     };
-    for matched in matching_schemas {
+    for (reference, _) in matched.iter_matching(|m| {
+        same_source(sources[ast.node(m.node).source.index()], Source::Node(node))
+    }) {
         if collector.halted {
             return;
-        }
-        let Some(reference) = matched.schema else {
-            continue;
-        };
-        if matched.inverted
-            || !same_source(
-                sources[ast.node(matched.node).source.index()],
-                Source::Node(node),
-            )
-        {
-            continue;
         }
         let section = schema.node(reference);
         if let Some(items) = section.get("items").filter(|items| items.truthy()) {
@@ -220,7 +209,7 @@ impl Collector<'_> {
     ) {
         let section = schema.node(reference);
         let doc = self.value_documentation(&section);
-        let kind = type_name(schema, section.get("type"));
+        let kind = first_type_name(schema, section.get("type"));
         let should_offer = |value: &Val| !ignore_scalars || is_object(value);
         if let Some(value) = section.get("const").filter(|value| should_offer(value)) {
             let item = self.schema_value_item(schema, value, kind, doc.clone(), 0, false);
@@ -258,7 +247,7 @@ impl Collector<'_> {
                 break;
             }
             let section = schema.node(reference);
-            let name = type_name(schema, section.get("type"));
+            let name = first_type_name(schema, section.get("type"));
             let default = section.get("default");
             if let Some(value) = default {
                 let item =
@@ -307,7 +296,7 @@ impl Collector<'_> {
             match value {
                 Val::Arr(_) => schema.stringify_value(value),
                 Val::Str(value) => to_yaml_string_scalar(value, self.options.single_quote),
-                _ => js_value_as_string(schema, value),
+                _ => js_value_as_string(schema.arena(), value),
             }
         };
         let text = if array_depth > 0 {
@@ -315,9 +304,9 @@ impl Collector<'_> {
             let element = if array_depth > 1 && matches!(value, Val::Null) {
                 String::new()
             } else {
-                js_value_as_string(schema, value)
+                js_value_as_string(schema.arena(), value)
             };
-            format!("\n{}- ${{1:{element}}}\n", self.options.indentation)
+            format!("\n{}- ${{1:{element}}}\n", self.options.indentation())
         } else {
             get_insert_text_for_value(schema, value, name, self.insert_options())
         };
@@ -348,12 +337,12 @@ impl Collector<'_> {
                 continue;
             };
             let snippet = schema.node(*snippet);
-            let mut name = type_name(schema, section.get("type"));
+            let mut name = first_type_name(schema, section.get("type"));
             let explicit_label = snippet.get_str("label").filter(|label| !label.is_empty());
             let (label, text, filter_text) = if let Some(body) = snippet.get("body") {
                 let stringifier = SnippetStringifier {
                     schema,
-                    indentation: self.options.indentation,
+                    indentation: self.options.indentation(),
                     settings,
                     existing: &self.existing,
                 };
@@ -378,7 +367,7 @@ impl Collector<'_> {
                 }
                 (label, text, None)
             } else if let Some(body) = snippet.get_str("bodyText") {
-                let text = snippet_body_text(body, array_depth, self.options.indentation);
+                let text = snippet_body_text(body, array_depth, self.options.indentation());
                 if array_depth > 0 {
                     name = Some("array");
                 }
@@ -424,7 +413,7 @@ impl Collector<'_> {
             schema,
             reference,
             "",
-            self.options.indentation,
+            self.options.indentation(),
             1,
             self.insert_options(),
             0,
@@ -447,7 +436,7 @@ impl Collector<'_> {
         };
         self.add(
             value_item(
-                suggestion_kind(type_name(schema, section.get("type"))),
+                suggestion_kind(first_type_name(schema, section.get("type"))),
                 &format!(
                     "- (array item) {}",
                     type_title.as_deref().unwrap_or("undefined")
@@ -461,7 +450,7 @@ impl Collector<'_> {
 
     /// `YamlCompletion.getCustomTagValueCompletions` and `addCustomTagValueCompletion`.
     pub(super) fn add_custom_tag_value_completions(&mut self) {
-        for tag in CustomTag::from_settings(self.options.custom_tags) {
+        for tag in CustomTag::from_settings(self.options.context.custom_tags) {
             self.add(
                 value_item(12, &tag.tag, &format!("{} ", tag.tag), json!("")),
                 false,
@@ -481,14 +470,12 @@ impl Collector<'_> {
     }
 
     fn value_documentation(&self, section: &SchemaNode<'_>) -> Value {
-        if self.options.markdown_support
-            && let Some(markdown) = section
-                .get_str("markdownDescription")
-                .filter(|text| !text.is_empty())
-        {
-            return markdown_item(Some(markdown));
-        }
-        json!(section.get_str("description"))
+        completion_documentation(
+            section.get_str("markdownDescription"),
+            section.get_str("description"),
+            self.options.markdown_support,
+            false,
+        )
     }
 }
 
@@ -531,13 +518,6 @@ fn array_element<'a>(schema: &'a Schema, value: Option<&Val>, index: usize) -> O
     schema.items(*values).get(index)
 }
 
-fn type_name<'a>(schema: &'a Schema, value: Option<&'a Val>) -> Option<&'a str> {
-    match value? {
-        Val::Arr(types) => schema.items(*types).first().and_then(Val::as_str),
-        value => value.as_str(),
-    }
-}
-
 fn suggestion_kind(name: Option<&str>) -> u8 {
     match name {
         Some("object") => 9,
@@ -554,13 +534,6 @@ fn value_item(kind: u8, label: &str, text: &str, documentation: Value) -> Value 
         item["documentation"] = documentation;
     }
     item
-}
-
-fn markdown_item(text: Option<&str>) -> Value {
-    text.filter(|text| !text.is_empty()).map_or(
-        Value::Null,
-        |text| json!({"kind": "markdown", "value": text}),
-    )
 }
 
 fn wrap_array(value: &str, depth: usize) -> String {

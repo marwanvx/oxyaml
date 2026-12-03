@@ -1,44 +1,26 @@
 //! `textDocument/hover` (`languageserver/handlers/languageHandlers.js` `hoverHandler`).
 
-use gen_lsp_types::Uri;
-use lsp_server::ErrorCode;
-use oxyaml_ide::hover::{self, HoverOptions, HoverSchema};
+use oxyaml_ide::hover::{self, HoverOptions};
 use oxyaml_syntax::LineCol;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::cancel::CancelToken;
-use crate::ide_bridge::{ide_document, parsed_for_ide, range_json};
+use crate::ide_bridge::{
+    TextDocumentPositionParams, cancelled_error, cursor_options, ide_document, parsed_for_ide,
+    range_json, resolve_document_schema,
+};
 use crate::routes::HandlerResult;
-use crate::scheduler::error;
 use crate::session::Snapshot;
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct Identifier {
-    uri: Uri,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct HoverParams {
-    text_document: Identifier,
-    position: Position,
-}
-
-#[derive(Deserialize)]
-struct Position {
-    line: u32,
-    character: u32,
-}
+use crate::structure::invalid;
 
 #[allow(
     clippy::needless_pass_by_value,
     reason = "the signature is fixed by the BackgroundRequest handler type"
 )]
 pub(crate) fn hover(snapshot: &Snapshot, token: &CancelToken, params: Value) -> HandlerResult {
-    let params = HoverParams::deserialize(params)
-        .map_err(|cause| error(ErrorCode::InvalidParams, &cause.to_string()))?;
+    let params =
+        TextDocumentPositionParams::deserialize(params).map_err(|cause| invalid(&cause))?;
     let uri = params.text_document.uri;
     let Some(document) = snapshot.documents.get(&uri) else {
         return Ok(Value::Null);
@@ -47,7 +29,7 @@ pub(crate) fn hover(snapshot: &Snapshot, token: &CancelToken, params: Value) -> 
         return Ok(Value::Null);
     }
     if token.is_cancelled() {
-        return Err(error(ErrorCode::RequestCanceled, "Request cancelled."));
+        return Err(cancelled_error());
     }
     let settings = &snapshot.settings;
     let file = parsed_for_ide(snapshot, document);
@@ -60,21 +42,14 @@ pub(crate) fn hover(snapshot: &Snapshot, token: &CancelToken, params: Value) -> 
         hover: settings.hover,
         hover_anchor: settings.hover_anchor,
         hover_schema_source: settings.hover_schema_source,
-        indentation: settings.indentation.as_deref(),
         disable_additional_properties: settings.disable_additional_properties,
+        context: cursor_options(settings, settings.indentation.as_deref()),
     };
     let result = hover::hover(ide, &file, position, options, |doc_index| {
-        let yaml_doc = file.documents.get(doc_index)?;
-        let resolved = snapshot.schemas.resolve_document(&uri, yaml_doc)?;
-        Some(HoverSchema {
-            outcome: resolved.outcome,
-            url: resolved.uri.as_str().to_owned(),
-            uri: uri.as_str().to_owned(),
-            include_errors_for_sequence: resolved.include_errors_for_sequence,
-        })
+        resolve_document_schema(snapshot, &uri, &file, doc_index)
     });
     if token.is_cancelled() {
-        return Err(error(ErrorCode::RequestCanceled, "Request cancelled."));
+        return Err(cancelled_error());
     }
     match result {
         Some(found) => Ok(json!({

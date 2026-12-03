@@ -2,8 +2,9 @@
 
 use oxyaml_syntax::{LineCol, NodeKind, ParsedFile, TextRange};
 
-use crate::anchors::{AnchorIndex, match_offset_to_document, node_from_position};
-use crate::doc_text::{Document, Range, Text, to_size};
+use crate::anchors::{AnchorIndex, node_from_position};
+use crate::cursor::match_offset_to_document;
+use crate::doc_text::{Document, Range, Text};
 
 /// A `LocationLink` within the requested document (`targetUri` is added by the server).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -21,7 +22,7 @@ pub fn definition(
 ) -> Option<Vec<DefinitionLink>> {
     let text = Text::new(document);
     let offset = text.offset_at(position);
-    let current_doc = match_offset_to_document(to_size(offset), file)?;
+    let (_, current_doc) = match_offset_to_document(offset, file)?;
     let node = node_from_position(current_doc, text, offset)?;
     if !matches!(node.kind, NodeKind::Alias(_)) {
         return None;

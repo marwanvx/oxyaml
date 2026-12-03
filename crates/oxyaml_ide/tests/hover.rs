@@ -3,8 +3,9 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use oxyaml_ide::cursor::{CursorOptions, DocumentSchema};
 use oxyaml_ide::doc_text::Document;
-use oxyaml_ide::hover::{Hover, HoverOptions, HoverSchema, hover};
+use oxyaml_ide::hover::{Hover, HoverOptions, hover};
 use oxyaml_schema::{LoadError, ResolveError, SchemaId, SchemaLoader, resolve_schema};
 use oxyaml_syntax::{ColumnUnit, LineIndex, ParseOptions, Version, parse_with};
 use serde_json::{Value, json};
@@ -84,7 +85,7 @@ fn run_hover_at(
         Arc::new(resolve_schema(&loader, &SchemaId::new(SCHEMA_URL)))
     });
     hover(doc, &file, pos, options, |_| {
-        outcome.as_ref().map(|o| HoverSchema {
+        outcome.as_ref().map(|o| DocumentSchema {
             outcome: Arc::clone(o),
             url: SCHEMA_URL.to_owned(),
             uri: SCHEMA_ID.to_owned(),
@@ -514,7 +515,10 @@ fn hover_on_value_with_multiline_indentation_and_special_string() {
         offset,
         Version::V1_2,
         HoverOptions {
-            indentation: Some("  "),
+            context: CursorOptions {
+                indentation: Some("  "),
+                ..CursorOptions::default()
+            },
             ..HoverOptions::default()
         },
     )
@@ -767,7 +771,7 @@ fn hover_returns_none_on_bad_schema_and_binary_without_schema() {
         oxyaml_syntax::LineCol { line: 0, col: 1 },
         HoverOptions::default(),
         |_| {
-            Some(HoverSchema {
+            Some(DocumentSchema {
                 outcome: Arc::clone(&failed),
                 url: "http://google.com".to_owned(),
                 uri: "bad-schema.yaml".to_owned(),

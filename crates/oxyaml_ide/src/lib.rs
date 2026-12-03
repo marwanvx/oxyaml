@@ -4,6 +4,7 @@
 
 mod anchors;
 pub mod completion;
+pub mod cursor;
 pub mod definition;
 pub mod diagnostics;
 pub mod doc_text;

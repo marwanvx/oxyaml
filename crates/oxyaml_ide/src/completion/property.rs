@@ -15,6 +15,7 @@ use super::insert_text::{
     InsertOptions, SnippetSettings, get_insert_text_for_property, plain_text_from_snippet,
     reindex_snippets,
 };
+use crate::cursor::{SchemaMatches, completion_documentation, non_empty_description, string_array};
 
 use super::value::{ValueTypes, is_composite};
 
@@ -29,14 +30,15 @@ struct ParentGroup {
 
 /// `YAMLCompletion.addPropertyCompletions` (yamlCompletion.js).
 pub(super) fn get_property_completions(
-    schema: &Schema,
     ast: &Ast,
     sources: &[Source<'_>],
     object: &CompletionObject<'_>,
-    matching_schemas: &[SchemaMatch],
+    matched: &SchemaMatches<'_>,
     collector: &mut Collector<'_>,
     ignore_scalars: bool,
 ) {
+    let schema = matched.schema;
+    let matching_schemas = &matched.matches;
     let source = |node| sources[ast.node(node).source.index()];
     let is_original = |candidate| {
         object
@@ -128,7 +130,7 @@ impl<'a> Collector<'a> {
 
     pub(super) fn insert_options(&self) -> InsertOptions<'a> {
         InsertOptions {
-            indentation: self.options.indentation,
+            indentation: self.options.indentation(),
             single_quote: self.options.single_quote,
             disable_default_properties: self.options.disable_default_properties,
         }
@@ -164,7 +166,7 @@ impl<'a> Collector<'a> {
             let properties = schema.node(*properties);
             let required = string_array(schema, node.get("required"));
             let insert_options = self.insert_options();
-            let indent = format!("{}{}", self.indent_compensation, self.options.indentation);
+            let indent = format!("{}{}", self.indent_compensation, self.options.indentation());
             for key in properties.keys() {
                 let Some(Val::Obj(property_ref)) = properties.get(&key) else {
                     continue;
@@ -202,6 +204,7 @@ impl<'a> Collector<'a> {
                     property_node.get_str("markdownDescription"),
                     property_node.get_str("description"),
                     self.options.markdown_support,
+                    true,
                 );
                 if !(self.options.parent_skeleton_selected_first
                     && object.original_is_empty
@@ -395,12 +398,7 @@ impl<'a> Collector<'a> {
             schema: schema_ref,
             sort_text: format!("_{}", type_name.as_deref().unwrap_or("undefined")),
             title: type_name.unwrap_or_else(|| key.to_owned()),
-            description: node
-                .get_str("markdownDescription")
-                .filter(|text| !text.is_empty())
-                .or_else(|| node.get_str("description"))
-                .filter(|text| !text.is_empty())
-                .map(str::to_owned),
+            description: non_empty_description(&node).map(str::to_owned),
             indent: self.indent_compensation.clone(),
             insert_texts: vec![insert_text],
         });
@@ -461,13 +459,7 @@ impl<'a> Collector<'a> {
                 if truthy(names.get("deprecationMessage")) || truthy(names.get("doNotSuggest")) {
                     return;
                 }
-                description.push_str(
-                    names
-                        .get_str("markdownDescription")
-                        .filter(|s| !s.is_empty())
-                        .or_else(|| names.get_str("description"))
-                        .unwrap_or_default(),
-                );
+                description.push_str(non_empty_description(&names).unwrap_or_default());
                 if let Some(pattern) = names.get_str("pattern").filter(|s| !s.is_empty()) {
                     let _ = write!(description, "\n\n**Pattern:** `{pattern}`");
                 }
@@ -806,17 +798,6 @@ fn json_value_as_string(value: &Value) -> String {
     }
 }
 
-fn completion_documentation(
-    markdown: Option<&str>,
-    description: Option<&str>,
-    markdown_support: bool,
-) -> Value {
-    if markdown_support && let Some(markdown) = markdown.filter(|text| !text.is_empty()) {
-        return json!({"kind": "markdown", "value": markdown});
-    }
-    json!(description.unwrap_or_default())
-}
-
 pub(super) fn schema_type_name(
     schema: &Schema,
     schema_ref: SchemaRef,
@@ -862,18 +843,6 @@ pub(super) fn schema_type_name(
     closest_title
         .filter(|title| !title.is_empty())
         .map(str::to_owned)
-}
-
-fn string_array(schema: &Schema, value: Option<&Val>) -> Vec<String> {
-    let Some(Val::Arr(items)) = value else {
-        return Vec::new();
-    };
-    schema
-        .items(*items)
-        .iter()
-        .filter_map(Val::as_str)
-        .map(str::to_owned)
-        .collect()
 }
 
 fn number_as_usize(value: &Val) -> Option<usize> {

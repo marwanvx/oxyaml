@@ -437,10 +437,10 @@ impl<'a> CompletionContext<'a> {
     )]
     pub(super) fn prepare(
         &self,
-        text: Text<'a>,
         doc: &'a YamlDocument,
         selection: SelectedNode<'a>,
     ) -> Option<PreparedDocument<'a>> {
+        let text = self.text;
         let SelectedNode {
             mut node,
             mut found_by_closest,

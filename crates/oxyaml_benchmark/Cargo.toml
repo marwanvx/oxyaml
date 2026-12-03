@@ -14,7 +14,7 @@ workspace = true
 [lib]
 bench = false # nothing to bench in the library; `cargo bench` runs only benches/
 
-[dependencies]
+[dev-dependencies]
 gungraun.workspace = true
 oxyaml_syntax.workspace = true
 

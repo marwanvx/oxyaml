@@ -9,7 +9,49 @@ use std::sync::OnceLock;
 use indexmap::IndexMap;
 use oxyaml_schema::{Arena, Val};
 use oxyaml_syntax::schema::{Schema as YamlTagSchema, TagDefault};
-use oxyaml_syntax::{Version, is_js_space, json_stringify, number_to_string};
+use oxyaml_syntax::{MAX_DEPTH, Version, is_js_space, json_stringify, number_to_string};
+
+pub(crate) fn number_as_text(value: &serde_json::Number) -> String {
+    value
+        .as_f64()
+        .map_or_else(|| value.to_string(), number_to_string)
+}
+
+pub(crate) fn val_as_scalar_text(value: &Val) -> Option<String> {
+    match value {
+        Val::Null => Some("null".to_owned()),
+        Val::Bool(value) => Some(value.to_string()),
+        Val::Num(value) => Some(number_as_text(value)),
+        Val::Str(value) => Some(value.to_string()),
+        Val::Obj(_) | Val::Arr(_) => None,
+    }
+}
+
+pub(crate) fn js_value_as_string(arena: &Arena, value: &Val) -> String {
+    fn append(arena: &Arena, value: &Val, depth: usize, output: &mut String) {
+        if depth >= MAX_DEPTH {
+            return;
+        }
+        match value {
+            Val::Obj(_) => output.push_str("[object Object]"),
+            Val::Arr(items) => {
+                for (index, item) in arena.arr(*items).iter().enumerate() {
+                    if index > 0 {
+                        output.push(',');
+                    }
+                    if !matches!(item, Val::Null) {
+                        append(arena, item, depth + 1, output);
+                    }
+                }
+            }
+            _ => output.push_str(&val_as_scalar_text(value).unwrap_or_default()),
+        }
+    }
+
+    let mut output = String::new();
+    append(arena, value, 0, &mut output);
+    output
+}
 
 /// `toYamlStringScalar(s, preferSingleQuote)` (`utils/yamlScalar.js`).
 #[must_use]

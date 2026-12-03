@@ -3,7 +3,8 @@
 use oxyaml_syntax::{LineCol, NodeKind, ParsedFile, TextRange, YamlDocument};
 use thiserror::Error;
 
-use crate::anchors::{AnchorEntry, AnchorIndex, match_offset_to_document, node_from_position};
+use crate::anchors::{AnchorEntry, AnchorIndex, node_from_position};
+use crate::cursor::match_offset_to_document;
 use crate::doc_text::{Document, Range, Text, to_size};
 
 /// A single `TextEdit` within the renamed document.
@@ -92,7 +93,7 @@ fn find_target<'a>(
     position: LineCol,
 ) -> Option<RenameTarget<'a>> {
     let offset = text.offset_at(position);
-    let yaml_doc = match_offset_to_document(to_size(offset), file)?;
+    let (_, yaml_doc) = match_offset_to_document(offset, file)?;
     let index = AnchorIndex::build(yaml_doc);
 
     if let Some(node) = node_from_position(yaml_doc, text, offset) {
