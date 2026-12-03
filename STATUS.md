@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 1.1b.4+1.1b.5 (printer) and 2.1 (code actions) in progress; 3.2 JSON/SARIF next
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 1.1b.6 (formatting request), 2.1+2.3 (code actions merge), 3.2 (JSON/SARIF) in progress
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
