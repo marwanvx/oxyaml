@@ -191,8 +191,8 @@ impl Session {
         self.jobs.0.push(job);
     }
 
-    /// Runs a schema/catalog fetch on the dedicated fetch pool, falling back to `spawn` if unarmed.
-    pub(crate) fn spawn_fetch(&mut self, job: BackgroundJob) {
+    /// Runs a schema/catalog fetch on the dedicated fetch pool, or skips it when unavailable.
+    pub(crate) fn spawn_fetch(&self, job: BackgroundJob) {
         if let Some(fetch_tx) = &self.fetch_tx
             && fetch_tx.send(job).is_ok()
         {

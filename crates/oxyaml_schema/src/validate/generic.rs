@@ -258,7 +258,7 @@ impl Ctx<'_, '_> {
                 let mut p = self.problem_on_node(site, m);
                 p.code = ERROR_CODE_ENUM_VALUE_MISMATCH;
                 p.data =
-                    ProblemData::Values(values.iter().map(|v| val_to_json(arena, v, 0)).collect());
+                    ProblemData::Values(values.iter().map(|v| val_to_json(arena, v)).collect());
                 res.problems.push(p);
             }
         }
@@ -282,7 +282,7 @@ impl Ctx<'_, '_> {
                 p.kind = Some(ProblemType::Const);
                 p.args = vec![text];
                 p.custom_message = custom_message;
-                p.data = ProblemData::Values(vec![val_to_json(arena, c, 0)]);
+                p.data = ProblemData::Values(vec![val_to_json(arena, c)]);
                 res.problems.push(p);
                 res.enum_value_match = false;
             }

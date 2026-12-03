@@ -571,28 +571,27 @@ impl<'s, 'a> Ctx<'s, 'a> {
         self.combinator_depth -= 1;
     }
 
-    /// Evaluates `getNodeValue` against the remaining step budget.
-    pub fn node_value(&mut self, node: AstId, depth: usize) -> JVal {
+    fn run_budgeted<T>(&mut self, f: impl FnOnce(&mut u64) -> T) -> T {
         let rem = self.st.step_budget.saturating_sub(self.st.steps);
         let mut budget = rem;
-        let val = value::node_value(self.ast, node, depth, &mut budget);
+        let out = f(&mut budget);
         let spent = rem - budget;
         if spent > 0 {
             self.charge(spent);
         }
-        val
+        out
+    }
+
+    /// Evaluates `getNodeValue` against the remaining step budget.
+    pub fn node_value(&mut self, node: AstId, depth: usize) -> JVal {
+        let ast = self.ast;
+        self.run_budgeted(|budget| value::node_value(ast, node, depth, budget))
     }
 
     /// Evaluates `equals(one, other)` against the remaining step budget.
     pub fn value_equals(&mut self, one: &JVal, other: &Val) -> bool {
-        let rem = self.st.step_budget.saturating_sub(self.st.steps);
-        let mut budget = rem;
-        let eq = value::equals(one, other, self.schema.arena(), 0, &mut budget);
-        let spent = rem - budget;
-        if spent > 0 {
-            self.charge(spent);
-        }
-        eq
+        let arena = self.schema.arena();
+        self.run_budgeted(|budget| value::equals(one, other, arena, 0, budget))
     }
 
     /// yls `validateNode` into a freshly created `res` (eligible for combinator memoization).

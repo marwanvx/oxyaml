@@ -198,9 +198,9 @@ fn stringify(arena: &Arena, v: &Val, depth: usize, budget: &mut usize, out: &mut
 }
 
 /// An arena value as `serde_json` (for `Problem.data`).
-pub(crate) fn val_to_json(arena: &Arena, v: &Val, depth: usize) -> serde_json::Value {
+pub(crate) fn val_to_json(arena: &Arena, v: &Val) -> serde_json::Value {
     let mut budget = MAX_SERIALIZE_NODES;
-    val_to_json_budgeted(arena, v, depth, &mut budget)
+    val_to_json_budgeted(arena, v, 0, &mut budget)
 }
 
 fn val_to_json_budgeted(

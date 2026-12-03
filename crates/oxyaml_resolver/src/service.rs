@@ -129,6 +129,21 @@ impl<L: SchemaLoader> SchemaService<L> {
         &self.loader
     }
 
+    fn custom_provider_association(&self, resource: &str) -> Option<Association> {
+        let provider = self
+            .custom_schema_provider
+            .as_ref()
+            .filter(|provider| provider.registered())?;
+        let schemas = provider.schemas(resource).unwrap_or_default();
+        if schemas.is_empty() {
+            return None;
+        }
+        Some(Association {
+            schemas: schemas.into_iter().map(SchemaUri::new).collect(),
+            source: Source::CustomProvider,
+        })
+    }
+
     /// `getSchemaCandidatesForResource` (`yamlSchemaService.js`) selects Kubernetes schemas before comparing priorities.
     #[must_use]
     pub fn associate(
@@ -138,21 +153,10 @@ impl<L: SchemaLoader> SchemaService<L> {
         document: &YamlDocument,
         crd_catalog: Option<&CrdCatalog>,
     ) -> Option<Association> {
-        let provider = self.custom_schema_provider.as_ref();
         associations.for_document_with_candidates(
             resource,
             document,
-            || {
-                let provider = provider.filter(|provider| provider.registered())?;
-                let schemas = provider.schemas(resource).unwrap_or_default();
-                if schemas.is_empty() {
-                    return None;
-                }
-                Some(Association {
-                    schemas: schemas.into_iter().map(SchemaUri::new).collect(),
-                    source: Source::CustomProvider,
-                })
-            },
+            || self.custom_provider_association(resource),
             |id| {
                 let catalog = crd_catalog?;
                 let uri = id.as_str();
@@ -177,23 +181,12 @@ impl<L: SchemaLoader> SchemaService<L> {
         crd_catalog: Option<&CrdCatalog>,
         waiter: &Waiter,
     ) -> AssociateAttempt {
-        let provider = self.custom_schema_provider.as_ref();
         let mut waiting = false;
         let mut pending = Vec::new();
         let association = associations.for_document_with_candidates(
             resource,
             document,
-            || {
-                let provider = provider.filter(|provider| provider.registered())?;
-                let schemas = provider.schemas(resource).unwrap_or_default();
-                if schemas.is_empty() {
-                    return None;
-                }
-                Some(Association {
-                    schemas: schemas.into_iter().map(SchemaUri::new).collect(),
-                    source: Source::CustomProvider,
-                })
-            },
+            || self.custom_provider_association(resource),
             |id| {
                 let catalog = crd_catalog?;
                 let uri = id.as_str();
