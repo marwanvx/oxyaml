@@ -10,7 +10,7 @@
 ## 3. Completion
 - [x] 3.1 Completion context and property items (yamlCompletion.js: doComplete, getPropertyCompletions, skeletons, `disableDefaultProperties`, `parentSkeletonSelectedFirst`, tab sizes, `yaml.completion` off); verify key positions of the completion category.
 - [x] 3.2 Value items (getValueCompletions: enums, consts, booleans, defaults, examples, defaultSnippets, `$schema` and modeline URLs); verify the completion parity category meets its gate.
-- [ ] 3.3 Refactor check; verify `cargo xtask ci` and one completion-context type shared by completion and hover.
+- [x] 3.3 Refactor check; verify `cargo xtask ci` and one completion-context type shared by completion and hover.
 
 ## 4. Anchors and links
 - [x] 4.1 Definition and rename for anchors (yamlDefinition.js, yamlRename.js); verify the definition and rename categories (until 1.1 lands: oracle LSP comparison over set all, 1,479/1,479 positions).
