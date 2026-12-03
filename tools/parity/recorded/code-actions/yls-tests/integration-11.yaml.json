@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/integration-11.yaml": [
+              {
+                "newText": "apiVersion: v1\nkind: Deployment\nmetadata:\n  name: test\nspec:\n   ",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/integration-11.yaml": [
+              {
+                "newText": "apiVersion: v1\nkind: Deployment\nmetadata:\n  name: test\nspec:\n   ",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

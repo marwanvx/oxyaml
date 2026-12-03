@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/custom_filters.yml": [
+              {
+                "newText": "hosts: all\n  name: Demonstrate custom jinja2 filters\n  tasks:\n  - template: src=templates/custom-filters.j2 dest=/tmp/custom-filters.txt\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/custom_filters.yml": [
+              {
+                "newText": "hosts: all\n  name: Demonstrate custom jinja2 filters\n  tasks:\n  - template: src=templates/custom-filters.j2 dest=/tmp/custom-filters.txt\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

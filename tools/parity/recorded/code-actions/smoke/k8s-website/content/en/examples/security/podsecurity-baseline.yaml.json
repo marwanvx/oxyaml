@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/security/podsecurity-baseline.yaml": [
+              {
+                "newText": "labels:\n    pod-security.kubernetes.io/enforce: baseline\n    pod-security.kubernetes.io/enforce-version: latest\n    pod-security.kubernetes.io/warn: baseline\n    pod-security.kubernetes.io/warn-version: latest\n  name: my-baseline-namespace",
+                "range": {
+                  "end": {
+                    "character": 51,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/security/podsecurity-baseline.yaml": [
+              {
+                "newText": "labels:\n    pod-security.kubernetes.io/enforce: baseline\n    pod-security.kubernetes.io/enforce-version: latest\n    pod-security.kubernetes.io/warn: baseline\n    pod-security.kubernetes.io/warn-version: latest\n  name: my-baseline-namespace",
+                "range": {
+                  "end": {
+                    "character": 51,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

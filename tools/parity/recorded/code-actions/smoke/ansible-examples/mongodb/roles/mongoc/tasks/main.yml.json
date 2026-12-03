@@ -1,0 +1,196 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "file: path={{ mongodb_datadir_prefix }}/configdb state=directory owner=mongod group=mongod\n  name: Create data directory for mongoc configuration server\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "copy: src=roles/mongod/files/secret dest={{ mongodb_datadir_prefix }}/secret owner=mongod group=mongod mode=0400\n  name: Copy the keyfile for authentication\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "command: creates=/var/lock/subsys/mongoc /etc/init.d/mongoc start\n  name: Start the mongo configuration server service\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "ignore_errors: yes\n  mongodb_user: database=admin name=admin password={{ mongo_admin_pass }} login_port={{ mongoc_port }} state=present\n  name: add the admin user\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "file: path={{ mongodb_datadir_prefix }}/configdb state=directory owner=mongod group=mongod\n  name: Create data directory for mongoc configuration server\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "copy: src=roles/mongod/files/secret dest={{ mongodb_datadir_prefix }}/secret owner=mongod group=mongod mode=0400\n  name: Copy the keyfile for authentication\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "command: creates=/var/lock/subsys/mongoc /etc/init.d/mongoc start\n  name: Start the mongo configuration server service\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/mongodb/roles/mongoc/tasks/main.yml": [
+              {
+                "newText": "ignore_errors: yes\n  mongodb_user: database=admin name=admin password={{ mongo_admin_pass }} login_port={{ mongoc_port }} state=present\n  name: add the admin user\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

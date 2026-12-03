@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/05-utf8-bom.yaml": [
+              {
+                "newText": "items:\n  - 🎈\n  - é\nname: bom-file",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/05-utf8-bom.yaml": [
+              {
+                "newText": "items:\n  - 🎈\n  - é\nname: bom-file",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

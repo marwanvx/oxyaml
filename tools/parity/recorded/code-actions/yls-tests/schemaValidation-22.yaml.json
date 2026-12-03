@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-22.yaml": [
+              {
+                "newText": "dest:\n          <<: *src\n        src: &src\n          outer:\n            akey: avalue",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-22.yaml": [
+              {
+                "newText": "dest:\n          <<: *src\n        src: &src\n          outer:\n            akey: avalue",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

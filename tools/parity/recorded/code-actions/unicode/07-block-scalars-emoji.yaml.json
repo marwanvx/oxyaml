@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/07-block-scalars-emoji.yaml": [
+              {
+                "newText": "after: ok\nfolded: >\n  folded 😀 text that\n  continues here ✨\nkeep: |+\n  trailing 🚀\n\nliteral: |\n  line one 🎉\n  line two 🌈\n    indented 🔥\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/07-block-scalars-emoji.yaml": [
+              {
+                "newText": "after: ok\nfolded: >\n  folded 😀 text that\n  continues here ✨\nkeep: |+\n  trailing 🚀\n\nliteral: |\n  line one 🎉\n  line two 🌈\n    indented 🔥\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

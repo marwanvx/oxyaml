@@ -1,0 +1,5 @@
+{
+  "custom": "{\n    'schemas':\n        [\n            {\n                'name':\n                    'Butane config\n                    schema',\n                'description':\n                    'Schema to validate\n                    butane files for\n                    Fedora CoreOS',\n                'fileMatch': ['*.bu'],\n                'url': 'https://raw.githubusercontent.com/Relativ-IT/Butane-Schemas/Release/Butane-Schema.json'\n            }\n        ]\n}\n",
+  "default": "{\n  \"schemas\":\n    [\n      {\n        \"name\": \"Butane config schema\",\n        \"description\": \"Schema to validate butane files for Fedora CoreOS\",\n        \"fileMatch\": [\"*.bu\"],\n        \"url\": \"https://raw.githubusercontent.com/Relativ-IT/Butane-Schemas/Release/Butane-Schema.json\",\n      },\n    ],\n}\n",
+  "disabled": "no-edit"
+}

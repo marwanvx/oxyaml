@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/01-bad-indent-mapping.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 14,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/01-bad-indent-mapping.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 14,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

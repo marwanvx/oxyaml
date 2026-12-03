@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/defaultSnippets-18.yaml": [
+              {
+                "newText": "name: $1\n  params:\n    - name: manifest_dir\n      value: $2  resources:\n    inputs:\n      - name: source\n        resource: $3\n  taskRef:\n    name: apply-manifests",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/defaultSnippets-18.yaml": [
+              {
+                "newText": "name: $1\n  params:\n    - name: manifest_dir\n      value: $2  resources:\n    inputs:\n      - name: source\n        resource: $3\n  taskRef:\n    name: apply-manifests",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

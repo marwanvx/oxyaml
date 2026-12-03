@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/spring-postgres/compose.yaml": [
+              {
+                "newText": "networks:\n  spring-postgres:\nsecrets:\n  db-password:\n    file: db/password.txtservices:\n  backend:\n    build: backend\n    ports:\n      - 8080:8080\n    environment:\n      - POSTGRES_DB=example\n    networks:\n      - spring-postgres\n  db:\n    image: postgres:alpine\n    restart: always\n    secrets:\n      - db-password\n    volumes:\n      - db-data:/var/lib/postgresql\n    networks:\n      - spring-postgres\n    environment:\n      - POSTGRES_DB=example\n      - POSTGRES_PASSWORD_FILE=/run/secrets/db-password\n    expose:\n      - 5432\nvolumes:\n  db-data:\n",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/spring-postgres/compose.yaml": [
+              {
+                "newText": "build: backend\n    environment:\n      - POSTGRES_DB=example\n    networks:\n      - spring-postgres\n    ports:\n      - 8080:8080\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/spring-postgres/compose.yaml": [
+              {
+                "newText": "environment:\n      - POSTGRES_DB=example\n      - POSTGRES_PASSWORD_FILE=/run/secrets/db-password\n    expose:\n      - 5432\n    image: postgres:alpine    networks:\n      - spring-postgres\n    restart: always    secrets:\n      - db-password\n    volumes:\n      - db-data:/var/lib/postgresql\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/spring-postgres/compose.yaml": [
+              {
+                "newText": "networks:\n  spring-postgres:\nsecrets:\n  db-password:\n    file: db/password.txtservices:\n  backend:\n    build: backend\n    ports:\n      - 8080:8080\n    environment:\n      - POSTGRES_DB=example\n    networks:\n      - spring-postgres\n  db:\n    image: postgres:alpine\n    restart: always\n    secrets:\n      - db-password\n    volumes:\n      - db-data:/var/lib/postgresql\n    networks:\n      - spring-postgres\n    environment:\n      - POSTGRES_DB=example\n      - POSTGRES_PASSWORD_FILE=/run/secrets/db-password\n    expose:\n      - 5432\nvolumes:\n  db-data:\n",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/spring-postgres/compose.yaml": [
+              {
+                "newText": "build: backend\n    environment:\n      - POSTGRES_DB=example\n    networks:\n      - spring-postgres\n    ports:\n      - 8080:8080\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/spring-postgres/compose.yaml": [
+              {
+                "newText": "environment:\n      - POSTGRES_DB=example\n      - POSTGRES_PASSWORD_FILE=/run/secrets/db-password\n    expose:\n      - 5432\n    image: postgres:alpine    networks:\n      - spring-postgres\n    restart: always    secrets:\n      - db-password\n    volumes:\n      - db-data:/var/lib/postgresql\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/bosh-deploy-config.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "BOSH CLI Deploy Config - A config to enable `bosh deploy` flags on a BOSH Director-wide or per-deployment basis. (bosh-deploy-config.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

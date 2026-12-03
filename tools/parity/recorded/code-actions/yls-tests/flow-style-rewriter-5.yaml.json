@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/flow-style-rewriter-5.yaml": [
+              {
+                "newText": "\nundefined- dog \nundefined- cat \nundefined- mouse",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/flow-style-rewriter-5.yaml": [
+              {
+                "newText": "\nundefined- dog \nundefined- cat \nundefined- mouse",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

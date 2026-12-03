@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-10.yaml": [
+              {
+                "newText": "\nundefinedb: 1\nundefineda: 2",
+                "range": {
+                  "end": {
+                    "character": 21,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-10.yaml": [
+              {
+                "newText": "key 1: val\n  key 2: v\n  key 5: {b: 1, a: 2}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-10.yaml": [
+              {
+                "newText": "{a: 2, b: 1}\n",
+                "range": {
+                  "end": {
+                    "character": 21,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-10.yaml": [
+              {
+                "newText": "\nundefinedb: 1\nundefineda: 2",
+                "range": {
+                  "end": {
+                    "character": 21,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-10.yaml": [
+              {
+                "newText": "key 1: val\n  key 2: v\n  key 5: {b: 1, a: 2}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-10.yaml": [
+              {
+                "newText": "{a: 2, b: 1}\n",
+                "range": {
+                  "end": {
+                    "character": 21,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

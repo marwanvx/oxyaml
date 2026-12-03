@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlSchemaService-9.yaml": [
+              {
+                "newText": "children:\n  - name: childname: root",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlSchemaService-9.yaml": [
+              {
+                "newText": "children:\n  - name: childname: root",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

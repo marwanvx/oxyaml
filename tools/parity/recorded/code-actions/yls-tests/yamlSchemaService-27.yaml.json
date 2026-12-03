@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlSchemaService-27.yaml": [
+              {
+                "newText": "age: -1\nname: John",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlSchemaService-27.yaml": [
+              {
+                "newText": "age: -1\nname: John",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/buf.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "buf.yaml - buf.yaml is used to define a module. It's the primary configuration file, and is responsible for the module's name, dependencies, and lint and breaking configuration. (buf.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 3
+      },
+      "start": {
+        "character": 0,
+        "line": 3
+      }
+    }
+  }
+]

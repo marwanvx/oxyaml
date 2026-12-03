@@ -1,0 +1,5 @@
+{
+  "custom": "${1:KEY}: ${2:VALUE}\n${3:KEY2}:\n    ${4:TEST}: ${5:TEST2}\n${6:KEY3}:\n    - ${7:Test}\n    - ${8:Test2}\n",
+  "default": "${1:KEY}: ${2:VALUE}\n${3:KEY2}:\n  ${4:TEST}: ${5:TEST2}\n${6:KEY3}:\n  - ${7:Test}\n  - ${8:Test2}\n",
+  "disabled": "no-edit"
+}

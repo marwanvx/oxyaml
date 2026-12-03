@@ -1,0 +1,190 @@
+{
+  "default": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-4.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-4.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      }
+    ]
+  },
+  "style": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-4.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 13,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-4.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      }
+    ]
+  }
+}

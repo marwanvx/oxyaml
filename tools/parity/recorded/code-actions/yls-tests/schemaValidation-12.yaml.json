@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-12.yaml": [
+              {
+                "newText": "postinstall: test2\n  preinstall: test1",
+                "range": {
+                  "end": {
+                    "character": 20,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-12.yaml": [
+              {
+                "newText": "postinstall: test2\n  preinstall: test1",
+                "range": {
+                  "end": {
+                    "character": 20,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

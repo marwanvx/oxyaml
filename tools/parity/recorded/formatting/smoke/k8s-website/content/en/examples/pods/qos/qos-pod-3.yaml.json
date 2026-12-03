@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Pod\nmetadata:\n    name: qos-demo-3\n    namespace: qos-example\nspec:\n    containers:\n        - name: qos-demo-3-ctr\n          image: nginx\n",
+  "default": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: qos-demo-3\n  namespace: qos-example\nspec:\n  containers:\n    - name: qos-demo-3-ctr\n      image: nginx\n",
+  "disabled": "no-edit"
+}

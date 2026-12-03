@@ -1,0 +1,288 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "'$schema': ParticipantConfiguration.schema.json\nCanControllers:\n  - Name: CanController1\n    Network: Can1\nDataPublishers:\n  - Name: DataPublisher1\n    Topic: Topic1\nDataSubscribers:\n  - Name: DataSubscriber1\n    Topic: Topic2\nDescription: Sample Participant Configuration using all fieldsEthernetControllers:\n  - Name: EthernetController1\n    Network: Ethernet1\n    UseTraceSinks:\n      - TraceSink1\nFlexrayControllers:\n  - Name: FlexrayController1\n    Network: Flexray1\n    ClusterParameters:\n      gColdstartAttempts: 2\n      gCycleCountMax: 7\n      gdActionPointOffset: 1\n      gdDynamicSlotIdlePhase: 0\n      gdMiniSlot: 2\n      gdMiniSlotActionPointOffset: 1\n      gdStaticSlot: 3\n      gdSymbolWindow: 0\n      gdSymbolWindowActionPointOffset: 1\n      gdTSSTransmitter: 1\n      gdWakeupTxActive: 15\n      gdWakeupTxIdle: 45\n      gListenNoise: 2\n      gMacroPerCycle: 8\n      gMaxWithoutClockCorrectionFatal: 1\n      gMaxWithoutClockCorrectionPassive: 1\n      gNumberOfMiniSlots: 0\n      gNumberOfStaticSlots: 2\n      gPayloadLengthStatic: 0\n      gSyncFrameIDCountMax: 2\n    NodeParameters:\n      pAllowHaltDueToClock: 0\n      pAllowPassiveToActive: 0\n      pChannels: A\n      pClusterDriftDamping: 0\n      pdAcceptedStartupRange: 29\n      pdListenTimeout: 1926\n      pdMicrotick: 12.5ns\n      pKeySlotId: 0\n      pKeySlotOnlyEnabled: 0\n      pKeySlotUsedForStartup: 0\n      pKeySlotUsedForSync: 0\n      pLatestTx: 0\n      pMacroInitialOffsetA: 2\n      pMacroInitialOffsetB: 2\n      pMicroInitialOffsetA: 0\n      pMicroInitialOffsetB: 0\n      pMicroPerCycle: 960\n      pOffsetCorrectionOut: 15\n      pOffsetCorrectionStart: 7\n      pRateCorrectionOut: 3\n      pSamplesPerMicrotick: 1\n      pWakeupChannel: A\n      pWakeupPattern: 0\n    TxBufferConfigurations:\n      - channels: A\n        headerCrc: 0\n        offset: 0\n        PPindicator: true\n        repetition: 0\n        slotId: 0\n        transmissionMode: Continuous\nHealthCheck:\n  HardResponseTimeout: 3000\n  SoftResponseTimeout: 1000Includes:\n  SearchPathHints:\n    - ConfigSnippets/\n  Files:\n    - generated.silkit.yaml\nLinControllers:\n  - Name: LinController1\n    Network: Lin1\nLogging:\n  Sinks:\n    - Level: Trace\n      LogName: Trace\n      Type: File\n    - Level: Info\n      Type: Stdout\n    - Level: Error\n      Type: Remote\n  LogFromRemotes: true\n  FlushLevel: WarnParticipantName: Participant1RpcClients:\n  - Name: RpcClient1\n    FunctionName: ServerFunction1\nRpcServers:\n  - Name: RpcServer1\n    FunctionName: ServerFunction1\nschemaVersion: 1\nTracing:\n  TraceSinks:\n    - Name: TraceSink1\n      OutputPath: Sink1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 108
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "ClusterParameters:\n      gColdstartAttempts: 2\n      gCycleCountMax: 7\n      gdActionPointOffset: 1\n      gdDynamicSlotIdlePhase: 0\n      gdMiniSlot: 2\n      gdMiniSlotActionPointOffset: 1\n      gdStaticSlot: 3\n      gdSymbolWindow: 0\n      gdSymbolWindowActionPointOffset: 1\n      gdTSSTransmitter: 1\n      gdWakeupTxActive: 15\n      gdWakeupTxIdle: 45\n      gListenNoise: 2\n      gMacroPerCycle: 8\n      gMaxWithoutClockCorrectionFatal: 1\n      gMaxWithoutClockCorrectionPassive: 1\n      gNumberOfMiniSlots: 0\n      gNumberOfStaticSlots: 2\n      gPayloadLengthStatic: 0\n      gSyncFrameIDCountMax: 2\n    Name: FlexrayController1\n    Network: Flexray1\n    NodeParameters:\n      pAllowHaltDueToClock: 0\n      pAllowPassiveToActive: 0\n      pChannels: A\n      pClusterDriftDamping: 0\n      pdAcceptedStartupRange: 29\n      pdListenTimeout: 1926\n      pdMicrotick: 12.5ns\n      pKeySlotId: 0\n      pKeySlotOnlyEnabled: 0\n      pKeySlotUsedForStartup: 0\n      pKeySlotUsedForSync: 0\n      pLatestTx: 0\n      pMacroInitialOffsetA: 2\n      pMacroInitialOffsetB: 2\n      pMicroInitialOffsetA: 0\n      pMicroInitialOffsetB: 0\n      pMicroPerCycle: 960\n      pOffsetCorrectionOut: 15\n      pOffsetCorrectionStart: 7\n      pRateCorrectionOut: 3\n      pSamplesPerMicrotick: 1\n      pWakeupChannel: A\n      pWakeupPattern: 0\n    TxBufferConfigurations:\n      - channels: A\n        headerCrc: 0\n        offset: 0\n        PPindicator: true\n        repetition: 0\n        slotId: 0\n        transmissionMode: Continuous\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "FunctionName: ServerFunction1\n    Name: RpcServer1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 82
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 80
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "FunctionName: ServerFunction1\n    Name: RpcClient1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 83
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "Files:\n    - generated.silkit.yaml\n  SearchPathHints:\n    - ConfigSnippets/\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 90
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 86
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "FlushLevel: Warn  LogFromRemotes: true\n  Sinks:\n    - Level: Trace\n      LogName: Trace\n      Type: File\n    - Level: Info\n      Type: Stdout\n    - Level: Error\n      Type: Remote\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 105
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "'$schema': ParticipantConfiguration.schema.json\nCanControllers:\n  - Name: CanController1\n    Network: Can1\nDataPublishers:\n  - Name: DataPublisher1\n    Topic: Topic1\nDataSubscribers:\n  - Name: DataSubscriber1\n    Topic: Topic2\nDescription: Sample Participant Configuration using all fieldsEthernetControllers:\n  - Name: EthernetController1\n    Network: Ethernet1\n    UseTraceSinks:\n      - TraceSink1\nFlexrayControllers:\n  - Name: FlexrayController1\n    Network: Flexray1\n    ClusterParameters:\n      gColdstartAttempts: 2\n      gCycleCountMax: 7\n      gdActionPointOffset: 1\n      gdDynamicSlotIdlePhase: 0\n      gdMiniSlot: 2\n      gdMiniSlotActionPointOffset: 1\n      gdStaticSlot: 3\n      gdSymbolWindow: 0\n      gdSymbolWindowActionPointOffset: 1\n      gdTSSTransmitter: 1\n      gdWakeupTxActive: 15\n      gdWakeupTxIdle: 45\n      gListenNoise: 2\n      gMacroPerCycle: 8\n      gMaxWithoutClockCorrectionFatal: 1\n      gMaxWithoutClockCorrectionPassive: 1\n      gNumberOfMiniSlots: 0\n      gNumberOfStaticSlots: 2\n      gPayloadLengthStatic: 0\n      gSyncFrameIDCountMax: 2\n    NodeParameters:\n      pAllowHaltDueToClock: 0\n      pAllowPassiveToActive: 0\n      pChannels: A\n      pClusterDriftDamping: 0\n      pdAcceptedStartupRange: 29\n      pdListenTimeout: 1926\n      pdMicrotick: 12.5ns\n      pKeySlotId: 0\n      pKeySlotOnlyEnabled: 0\n      pKeySlotUsedForStartup: 0\n      pKeySlotUsedForSync: 0\n      pLatestTx: 0\n      pMacroInitialOffsetA: 2\n      pMacroInitialOffsetB: 2\n      pMicroInitialOffsetA: 0\n      pMicroInitialOffsetB: 0\n      pMicroPerCycle: 960\n      pOffsetCorrectionOut: 15\n      pOffsetCorrectionStart: 7\n      pRateCorrectionOut: 3\n      pSamplesPerMicrotick: 1\n      pWakeupChannel: A\n      pWakeupPattern: 0\n    TxBufferConfigurations:\n      - channels: A\n        headerCrc: 0\n        offset: 0\n        PPindicator: true\n        repetition: 0\n        slotId: 0\n        transmissionMode: Continuous\nHealthCheck:\n  HardResponseTimeout: 3000\n  SoftResponseTimeout: 1000Includes:\n  SearchPathHints:\n    - ConfigSnippets/\n  Files:\n    - generated.silkit.yaml\nLinControllers:\n  - Name: LinController1\n    Network: Lin1\nLogging:\n  Sinks:\n    - Level: Trace\n      LogName: Trace\n      Type: File\n    - Level: Info\n      Type: Stdout\n    - Level: Error\n      Type: Remote\n  LogFromRemotes: true\n  FlushLevel: WarnParticipantName: Participant1RpcClients:\n  - Name: RpcClient1\n    FunctionName: ServerFunction1\nRpcServers:\n  - Name: RpcServer1\n    FunctionName: ServerFunction1\nschemaVersion: 1\nTracing:\n  TraceSinks:\n    - Name: TraceSink1\n      OutputPath: Sink1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 108
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "ClusterParameters:\n      gColdstartAttempts: 2\n      gCycleCountMax: 7\n      gdActionPointOffset: 1\n      gdDynamicSlotIdlePhase: 0\n      gdMiniSlot: 2\n      gdMiniSlotActionPointOffset: 1\n      gdStaticSlot: 3\n      gdSymbolWindow: 0\n      gdSymbolWindowActionPointOffset: 1\n      gdTSSTransmitter: 1\n      gdWakeupTxActive: 15\n      gdWakeupTxIdle: 45\n      gListenNoise: 2\n      gMacroPerCycle: 8\n      gMaxWithoutClockCorrectionFatal: 1\n      gMaxWithoutClockCorrectionPassive: 1\n      gNumberOfMiniSlots: 0\n      gNumberOfStaticSlots: 2\n      gPayloadLengthStatic: 0\n      gSyncFrameIDCountMax: 2\n    Name: FlexrayController1\n    Network: Flexray1\n    NodeParameters:\n      pAllowHaltDueToClock: 0\n      pAllowPassiveToActive: 0\n      pChannels: A\n      pClusterDriftDamping: 0\n      pdAcceptedStartupRange: 29\n      pdListenTimeout: 1926\n      pdMicrotick: 12.5ns\n      pKeySlotId: 0\n      pKeySlotOnlyEnabled: 0\n      pKeySlotUsedForStartup: 0\n      pKeySlotUsedForSync: 0\n      pLatestTx: 0\n      pMacroInitialOffsetA: 2\n      pMacroInitialOffsetB: 2\n      pMicroInitialOffsetA: 0\n      pMicroInitialOffsetB: 0\n      pMicroPerCycle: 960\n      pOffsetCorrectionOut: 15\n      pOffsetCorrectionStart: 7\n      pRateCorrectionOut: 3\n      pSamplesPerMicrotick: 1\n      pWakeupChannel: A\n      pWakeupPattern: 0\n    TxBufferConfigurations:\n      - channels: A\n        headerCrc: 0\n        offset: 0\n        PPindicator: true\n        repetition: 0\n        slotId: 0\n        transmissionMode: Continuous\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "FunctionName: ServerFunction1\n    Name: RpcServer1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 82
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 80
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "FunctionName: ServerFunction1\n    Name: RpcClient1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 83
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "Files:\n    - generated.silkit.yaml\n  SearchPathHints:\n    - ConfigSnippets/\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 90
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 86
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/sil-kit-participant-configuration/full.silkit.yaml": [
+              {
+                "newText": "FlushLevel: Warn  LogFromRemotes: true\n  Sinks:\n    - Level: Trace\n      LogName: Trace\n      Type: File\n    - Level: Info\n      Type: Stdout\n    - Level: Error\n      Type: Remote\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 105
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 95
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

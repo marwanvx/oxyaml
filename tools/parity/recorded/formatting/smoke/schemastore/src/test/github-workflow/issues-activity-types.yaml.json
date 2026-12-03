@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/github-workflow.json\nname: Issues activity types\non:\n    issues:\n        types:\n            - opened\n            - edited\n            - deleted\n            - transferred\n            - pinned\n            - unpinned\n            - closed\n            - reopened\n            - assigned\n            - unassigned\n            - labeled\n            - unlabeled\n            - locked\n            - unlocked\n            - milestoned\n            - demilestoned\n            - typed\n            - untyped\n            - field_added\n            - field_removed\n            - status_changed\njobs:\n    triage:\n        runs-on: ubuntu-latest\n        steps:\n            - name:\n                  Report the issue type\n              run:\n                  echo \"${{\n                  github.event.issue.type.name\n                  }}\"\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

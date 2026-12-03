@@ -1,4 +1,4 @@
-// Deterministic position sampling for completion, hover, definition and rename parity categories.
+// Deterministic position sampling for completion, hover, definition, rename and on-type parity categories.
 import crypto from 'node:crypto';
 import { mulberry32 } from './categories/selection.mjs';
 
@@ -160,5 +160,16 @@ export function hoverPositions(rel, text) {
 export function anchorPositions(rel, text) {
   const { anchors, aliases } = scanDocument(text);
   const pool = dedupe([...anchors, ...aliases]);
+  return samplePool(pool, CAP, rngFor(rel)).sort(cmpPos);
+}
+
+/** Starts of lines following a newline-formatting trigger (cap 20). */
+export function onTypePositions(rel, text) {
+  const lines = text.split(/\r\n|\r|\n/);
+  const pool = [];
+  for (let line = 1; line < lines.length; line++) {
+    const previous = lines[line - 1];
+    if (/[:|]$/.test(previous.trimEnd()) || previous.includes(' - ')) pool.push({ line, character: 0 });
+  }
   return samplePool(pool, CAP, rngFor(rel)).sort(cmpPos);
 }

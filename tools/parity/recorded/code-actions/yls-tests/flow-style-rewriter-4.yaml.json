@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/flow-style-rewriter-4.yaml": [
+              {
+                "newText": "\nundefined\"foo bar\": \"baz\" ",
+                "range": {
+                  "end": {
+                    "character": 32,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/flow-style-rewriter-4.yaml": [
+              {
+                "newText": "\nundefined\"foo bar\": \"baz\" ",
+                "range": {
+                  "end": {
+                    "character": 32,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/buf.policy.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "buf.policy.yaml - buf.policy.yaml defines a policy containing a subset of Buf configuration focused on lint, breaking change detection, and plugins. Policies can be shared across modules in the Buf Schema Registry. (buf.policy.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

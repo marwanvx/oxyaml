@@ -1,0 +1,67 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 129
+                  },
+                  "start": {
+                    "character": 14,
+                    "line": 129
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/calico-policy-controller/bgpconfigurations-crd.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 20,
+                    "line": 130
+                  },
+                  "start": {
+                    "character": 18,
+                    "line": 130
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  }
+}

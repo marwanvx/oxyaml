@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: admissionregistration.k8s.io/v1\nkind: MutatingAdmissionPolicy\nmetadata:\n    name: irrelevant\nspec:\n    foo2: bar\n    failurePolicy: Fail\n",
+  "default": "apiVersion: admissionregistration.k8s.io/v1\nkind: MutatingAdmissionPolicy\nmetadata:\n  name: irrelevant\nspec:\n  foo2: bar\n  failurePolicy: Fail\n",
+  "disabled": "no-edit"
+}

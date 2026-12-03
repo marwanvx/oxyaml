@@ -6,9 +6,24 @@
 // URI after didOpen is the answer. No answer in time is recorded as { timeout: true }, never skipped.
 // After CONSECUTIVE_TIMEOUTS timeouts in a row on a replayed candidate the rest of the files get
 // { timeout: true, skipped: true } at once (a server without diagnostics would otherwise cost one timeout per file).
+import { withDocument } from '../structure.mjs';
+
 const TIMEOUT_MS = Number(process.env.PARITY_DIAGNOSTICS_TIMEOUT_MS) || 30000;
 const REPLAY_TIMEOUT_MS = Number(process.env.PARITY_DIAGNOSTICS_TIMEOUT_MS) || 10000;
 const CONSECUTIVE_TIMEOUTS = 2;
+
+export async function withPublishedDiagnostics(ctx, client, input, run) {
+  const timeoutMs = ctx.mode === 'replay' ? REPLAY_TIMEOUT_MS : TIMEOUT_MS;
+  const logsBefore = client.logs.length;
+  const published = client.diagnostics(input.uri, 1, { timeoutMs });
+  return withDocument(client, input, async () => {
+    const msg = await published;
+    // Network guard: a schema that needs http(s) would make results depend on the network.
+    const net = client.logs.slice(logsBefore).filter((l) => /https?:\/\//.test(l.message ?? ''));
+    if (net.length) console.error('warning: network-looking log for ' + input.rel + ': ' + net[0].message.slice(0, 200));
+    return msg ? run(msg.params.diagnostics) : { timeout: true };
+  });
+}
 
 export default {
   name: 'diagnostics',
@@ -20,21 +35,10 @@ export default {
     return caps;
   },
   async run(ctx, input) {
-    const { client } = ctx;
     const st = (ctx.state ??= { timeouts: 0 });
     if (ctx.mode !== 'record' && st.timeouts >= CONSECUTIVE_TIMEOUTS) return { timeout: true, skipped: true };
-    const timeoutMs = ctx.mode === 'replay' ? REPLAY_TIMEOUT_MS : TIMEOUT_MS;
-    const logsBefore = client.logs.length;
-    const published = client.diagnostics(input.uri, 1, { timeoutMs });
-    client.notify('textDocument/didOpen', { textDocument: { uri: input.uri, languageId: 'yaml', version: 1, text: input.text } });
-    const msg = await published;
-    // Network guard: a schema that needs http(s) would make results depend on the network.
-    const net = client.logs.slice(logsBefore).filter((l) => /https?:\/\//.test(l.message ?? ''));
-    if (net.length) console.error('warning: network-looking log for ' + input.rel + ': ' + net[0].message.slice(0, 200));
-    client.notify('textDocument/didClose', { textDocument: { uri: input.uri } });
-    if (!msg) { st.timeouts++; return { timeout: true }; }
-    st.timeouts = 0;
-    // The close publishes an empty list for this URI; it must not be taken for the next open (other URI), nothing to drain.
-    return { diagnostics: msg.params.diagnostics };
+    const result = await withPublishedDiagnostics(ctx, ctx.client, input, (diagnostics) => ({ diagnostics }));
+    st.timeouts = result.timeout ? st.timeouts + 1 : 0;
+    return result;
   },
 };

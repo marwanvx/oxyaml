@@ -1,0 +1,5 @@
+{
+  "custom": "services:\n    redis:\n        image: redis:alpine\n        ports:\n            - '6379:6379'\n    web:\n        build:\n            context: .\n            target: builder\n        # flask requires SIGINT to stop gracefully\n        # (default stop signal from Compose is SIGTERM)\n        stop_signal: SIGINT\n        ports:\n            - '8000:8000'\n        volumes:\n            - .:/code\n        depends_on:\n            - redis\n",
+  "default": "services:\n  redis:\n    image: redis:alpine\n    ports:\n      - \"6379:6379\"\n  web:\n    build:\n      context: .\n      target: builder\n    # flask requires SIGINT to stop gracefully\n    # (default stop signal from Compose is SIGTERM)\n    stop_signal: SIGINT\n    ports:\n      - \"8000:8000\"\n    volumes:\n      - .:/code\n    depends_on:\n      - redis\n",
+  "disabled": "no-edit"
+}

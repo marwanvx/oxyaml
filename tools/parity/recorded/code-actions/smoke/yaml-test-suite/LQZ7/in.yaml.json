@@ -1,0 +1,20 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'offset')"
+      }
+    },
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'offset')"
+      }
+    }
+  }
+}

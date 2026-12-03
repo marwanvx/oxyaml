@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/cloudfoundry-application-manifest.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "Cloud Foundry Application Manifest - A manifest describes a Cloud Foundry application and can be used to deploy it to a Foundation. For authoritative reference, see https://docs.cloudfoundry.org/devguide/deploy-apps/manifest-attributes.html. (cloudfoundry-application-manifest.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 2
+      },
+      "start": {
+        "character": 0,
+        "line": 2
+      }
+    }
+  }
+]

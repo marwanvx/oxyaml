@@ -1,0 +1,196 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "\nundefined- ubuntu-24.04\nundefined- macos-26\nundefined- windows-2025",
+                "range": {
+                  "end": {
+                    "character": 50,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "concurrency:\n  group: chat-lib-tests-${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n# Pull requests run chat-lib through the chat-lib jobs in pr.yml. This workflow allows\n# running the same checks on demand, for example on a branch without a pull request.\njobs:\n  test:\n    name: chat-lib manual tests (${{ matrix.os }})\n    runs-on: ${{ matrix.os }}\n    timeout-minutes: 30\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-24.04, macos-26, windows-2025]\n    steps:\n      - name: Checkout\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Test chat-lib\n        uses: ./.github/actions/test-chat-lib\nname: chat-lib tests (manual)\non:\n  workflow_dispatch:\n\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: chat-lib-tests-${{ github.workflow }}-${{ github.ref }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "name: chat-lib manual tests (${{ matrix.os }})\n    runs-on: ${{ matrix.os }}\n    steps:\n      - name: Checkout\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Test chat-lib\n        uses: ./.github/actions/test-chat-lib\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-24.04, macos-26, windows-2025]\n    timeout-minutes: 30",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "\nundefined- ubuntu-24.04\nundefined- macos-26\nundefined- windows-2025",
+                "range": {
+                  "end": {
+                    "character": 50,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "concurrency:\n  group: chat-lib-tests-${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n# Pull requests run chat-lib through the chat-lib jobs in pr.yml. This workflow allows\n# running the same checks on demand, for example on a branch without a pull request.\njobs:\n  test:\n    name: chat-lib manual tests (${{ matrix.os }})\n    runs-on: ${{ matrix.os }}\n    timeout-minutes: 30\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-24.04, macos-26, windows-2025]\n\n    steps:\n      - name: Checkout\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Test chat-lib\n        uses: ./.github/actions/test-chat-lib\nname: chat-lib tests (manual)\non:\n  workflow_dispatch:\n\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: chat-lib-tests-${{ github.workflow }}-${{ github.ref }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/chat-lib-package.yml": [
+              {
+                "newText": "name: chat-lib manual tests (${{ matrix.os }})\n    runs-on: ${{ matrix.os }}\n    steps:\n      - name: Checkout\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Test chat-lib\n        uses: ./.github/actions/test-chat-lib\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-24.04, macos-26, windows-2025]\n    timeout-minutes: 30",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

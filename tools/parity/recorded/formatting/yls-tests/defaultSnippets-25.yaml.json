@@ -1,0 +1,5 @@
+{
+  "custom": "apple:\n    - name: source\n      resource:\n          prop1: value1\n          prop2: value2\n",
+  "default": "apple:\n  - name: source\n    resource:\n      prop1: value1\n      prop2: value2\n",
+  "disabled": "no-edit"
+}

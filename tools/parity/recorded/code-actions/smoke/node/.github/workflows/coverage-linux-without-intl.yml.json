@@ -1,0 +1,380 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "\nundefined- opened\nundefined- synchronize\nundefined- reopened\nundefined- ready_for_review",
+                "range": {
+                  "end": {
+                    "character": 60,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "concurrency:\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n  cancel-in-progress: true\nenv:\n  PYTHON_VERSION: '3.15'\n  FLAKY_TESTS: keep_retrying\n  CLANG_VERSION: '19'\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n  CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}jobs:\n  coverage-linux-without-intl:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Install Clang ${{ env.CLANG_VERSION }}\n        uses: $/.github/actions/install-clang\n        with:\n          clang-version: ${{ env.CLANG_VERSION }}\n      - name: Set up Python ${{ env.PYTHON_VERSION }}\n        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0\n        with:\n          python-version: ${{ env.PYTHON_VERSION }}\n          allow-prereleases: true\n      - name: Set up sccache\n        if: github.base_ref == 'main' || github.ref_name == 'main'\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n      - name: Install gcovr\n        run: pip install gcovr==7.2\n      - name: Configure\n        run: ./configure --verbose --error-on-warn --coverage --without-intl\n      # TODO(bcoe): fix the couple tests that fail with the inspector enabled.\n      # The cause is most likely coverage's use of the inspector.\n      - name: Build and test\n        run: NODE_V8_COVERAGE=coverage/tmp make test-cov -j4 V=1 TEST_CI_ARGS=\"-p dots  --measure-flakiness 9\" || exit 0\n      - name: Report JS\n        run: npx c8 report --check-coverage\n        env:\n          NODE_OPTIONS: --max-old-space-size=8192\n      - name: Report C++\n        run: gcovr --object-directory=out -v --filter src --xml -o ./coverage/coverage-cxx.xml --root=./ --gcov-executable=\"llvm-cov-18 gcov\"\n      # Clean temporary output from gcov and c8, so that it's not uploaded:\n      - name: Clean tmp\n        run: rm -rf coverage/tmp && rm -rf out\n      - name: Upload\n        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1\n        with:\n          directory: ./coverage\nname: Coverage Linux (without intl)\non:\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - lib/**/*.js\n      - Makefile\n      - src/**/*.cc\n      - src/**/*.h\n      - test/**\n      - tools/gyp/**\n      - tools/test.py\n      - .github/workflows/coverage-linux-without-intl.yml\n      - codecov.yml\n      - .nycrc\n  push:\n    branches:\n      - main\n    paths:\n      - lib/**/*.js\n      - Makefile\n      - src/**/*.cc\n      - src/**/*.h\n      - test/**\n      - tools/gyp/**\n      - tools/test.py\n      - .github/workflows/coverage-linux-without-intl.yml\n      - codecov.yml\n      - .nycrc\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 91
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "paths:\n      - lib/**/*.js\n      - Makefile\n      - src/**/*.cc\n      - src/**/*.h\n      - test/**\n      - tools/gyp/**\n      - tools/test.py\n      - .github/workflows/coverage-linux-without-intl.yml\n      - codecov.yml\n      - .nycrc\n    types: [opened, synchronize, reopened, ready_for_review]",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CLANG_VERSION: '19'\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  FLAKY_TESTS: keep_retrying\n  PYTHON_VERSION: '3.15'\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 36
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "allow-prereleases: true\n          python-version: ${{ env.PYTHON_VERSION }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 65
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 63
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "if: github.base_ref == 'main' || github.ref_name == 'main'\n        name: Set up sccache\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 65
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "env:\n          NODE_OPTIONS: --max-old-space-size=8192\n        name: Report JS\n        run: npx c8 report --check-coverage\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 82
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 78
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "\nundefined- opened\nundefined- synchronize\nundefined- reopened\nundefined- ready_for_review",
+                "range": {
+                  "end": {
+                    "character": 60,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "concurrency:\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n  cancel-in-progress: true\nenv:\n  PYTHON_VERSION: '3.15'\n  FLAKY_TESTS: keep_retrying\n  CLANG_VERSION: '19'\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n  CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}jobs:\n  coverage-linux-without-intl:\n    if: github.event.pull_request.draft == false\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Install Clang ${{ env.CLANG_VERSION }}\n        uses: $/.github/actions/install-clang\n        with:\n          clang-version: ${{ env.CLANG_VERSION }}\n      - name: Set up Python ${{ env.PYTHON_VERSION }}\n        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0\n        with:\n          python-version: ${{ env.PYTHON_VERSION }}\n          allow-prereleases: true\n      - name: Set up sccache\n        if: github.base_ref == 'main' || github.ref_name == 'main'\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n      - name: Install gcovr\n        run: pip install gcovr==7.2\n      - name: Configure\n        run: ./configure --verbose --error-on-warn --coverage --without-intl\n      # TODO(bcoe): fix the couple tests that fail with the inspector enabled.\n      # The cause is most likely coverage's use of the inspector.\n      - name: Build and test\n        run: NODE_V8_COVERAGE=coverage/tmp make test-cov -j4 V=1 TEST_CI_ARGS=\"-p dots  --measure-flakiness 9\" || exit 0\n      - name: Report JS\n        run: npx c8 report --check-coverage\n        env:\n          NODE_OPTIONS: --max-old-space-size=8192\n      - name: Report C++\n        run: gcovr --object-directory=out -v --filter src --xml -o ./coverage/coverage-cxx.xml --root=./ --gcov-executable=\"llvm-cov-18 gcov\"\n      # Clean temporary output from gcov and c8, so that it's not uploaded:\n      - name: Clean tmp\n        run: rm -rf coverage/tmp && rm -rf out\n      - name: Upload\n        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1\n        with:\n          directory: ./coverage\nname: Coverage Linux (without intl)\non:\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - lib/**/*.js\n      - Makefile\n      - src/**/*.cc\n      - src/**/*.h\n      - test/**\n      - tools/gyp/**\n      - tools/test.py\n      - .github/workflows/coverage-linux-without-intl.yml\n      - codecov.yml\n      - .nycrc\n  push:\n    branches:\n      - main\n    paths:\n      - lib/**/*.js\n      - Makefile\n      - src/**/*.cc\n      - src/**/*.h\n      - test/**\n      - tools/gyp/**\n      - tools/test.py\n      - .github/workflows/coverage-linux-without-intl.yml\n      - codecov.yml\n      - .nycrc\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 91
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "paths:\n      - lib/**/*.js\n      - Makefile\n      - src/**/*.cc\n      - src/**/*.h\n      - test/**\n      - tools/gyp/**\n      - tools/test.py\n      - .github/workflows/coverage-linux-without-intl.yml\n      - codecov.yml\n      - .nycrc\n    types: [opened, synchronize, reopened, ready_for_review]",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CLANG_VERSION: '19'\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  FLAKY_TESTS: keep_retrying\n  PYTHON_VERSION: '3.15'\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 36
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "allow-prereleases: true\n          python-version: ${{ env.PYTHON_VERSION }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 65
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 63
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "if: github.base_ref == 'main' || github.ref_name == 'main'\n        name: Set up sccache\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 65
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/coverage-linux-without-intl.yml": [
+              {
+                "newText": "env:\n          NODE_OPTIONS: --max-old-space-size=8192\n        name: Report JS\n        run: npx c8 report --check-coverage\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 82
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 78
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

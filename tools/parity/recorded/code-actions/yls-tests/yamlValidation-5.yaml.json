@@ -1,0 +1,764 @@
+{
+  "default": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&a\"",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &a"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&aa\"",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 4,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &aa"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&e\"",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 4,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &e"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&a\"",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &a"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&aa\"",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 4,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &aa"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&e\"",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 4,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &e"
+      }
+    ]
+  },
+  "style": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&a\"",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &a"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&aa\"",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 4,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &aa"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&e\"",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 4,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &e"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "aaa: some\ndd: *ba\nee: *gff: \n  - s\n  - &g o\n  - &e m\n  - e\n&aa foo: &bar   doesome: \n  &a ss: ss",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&bar\"",
+            "range": {
+              "end": {
+                "character": 12,
+                "line": 0
+              },
+              "start": {
+                "character": 5,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &bar"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&a\"",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 2,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &a"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&aa\"",
+            "range": {
+              "end": {
+                "character": 4,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 4,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &aa"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&e\"",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 4,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &e"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-5.yaml": [
+              {
+                "newText": "aaa: some\ndd: *ba\nee: *gff: \n  - s\n  - &g o\n  - &e m\n  - e\n&aa foo: &bar   doesome: \n  &a ss: ss",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

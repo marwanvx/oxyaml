@@ -1,0 +1,242 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 14,
+                    "line": 12
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 16,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "pullPolicy: IfNotPresent\n  repository: k8s.gcr.io/spartakus-amd64\n  tag: v1.0.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 14,
+                    "line": 12
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 18,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 16,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/spartakus/values.yaml": [
+              {
+                "newText": "pullPolicy: IfNotPresent\n  repository: k8s.gcr.io/spartakus-amd64\n  tag: v1.0.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

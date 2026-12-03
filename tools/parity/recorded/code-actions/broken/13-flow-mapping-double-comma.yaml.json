@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/13-flow-mapping-double-comma.yaml": [
+              {
+                "newText": "\nundefinedname: settings\nundefinednamespace: default",
+                "range": {
+                  "end": {
+                    "character": 47,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/13-flow-mapping-double-comma.yaml": [
+              {
+                "newText": "\nundefineda: 1",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/13-flow-mapping-double-comma.yaml": [
+              {
+                "newText": "apiVersion: v1\ndata: {a: 1}\nkind: ConfigMap\nmetadata: {name: settings,, namespace: default}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/13-flow-mapping-double-comma.yaml": [
+              {
+                "newText": "\nundefinedname: settings\nundefinednamespace: default",
+                "range": {
+                  "end": {
+                    "character": 47,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/13-flow-mapping-double-comma.yaml": [
+              {
+                "newText": "\nundefineda: 1",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/13-flow-mapping-double-comma.yaml": [
+              {
+                "newText": "apiVersion: v1\ndata: {a: 1}\nkind: ConfigMap\nmetadata: {name: settings,, namespace: default}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

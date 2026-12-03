@@ -1,0 +1,5 @@
+{
+  "custom": "scripts:\n    sample: ${1:test}\n    objectSample: $2\n",
+  "default": "scripts:\n  sample: ${1:test}\n  objectSample: $2\n",
+  "disabled": "no-edit"
+}

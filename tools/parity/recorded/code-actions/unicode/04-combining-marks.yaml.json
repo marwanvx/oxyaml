@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/04-combining-marks.yaml": [
+              {
+                "newText": "café: crème brûlée\ndev: \"नमस्ते\"\nflag: 🇫🇷 and 👨‍👩‍👧‍👦 and 👍🏽\nñ: mañana\nzalgo: \"z͜͡a̴l̶g̸o\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/04-combining-marks.yaml": [
+              {
+                "newText": "café: crème brûlée\ndev: \"नमस्ते\"\nflag: 🇫🇷 and 👨‍👩‍👧‍👦 and 👍🏽\nñ: mañana\nzalgo: \"z͜͡a̴l̶g̸o\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "arr: &a\n    - 1\n    - 2\nobj:\n    <<: *a\n    arr2:\n        - << *a\n",
+  "default": "arr: &a\n  - 1\n  - 2\nobj:\n  <<: *a\n  arr2:\n    - << *a\n",
+  "disabled": "no-edit"
+}

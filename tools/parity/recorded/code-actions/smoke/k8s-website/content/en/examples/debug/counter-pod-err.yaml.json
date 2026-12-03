@@ -1,0 +1,67 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/debug/counter-pod-err.yaml": [
+              {
+                "newText": "\nundefined- /bin/sh\nundefined- -c\nundefined- 'i=0; while true; do echo \"$i: $(date)\"; echo \"$i: err\" >&2 ; i=$((i+1)); sleep 1; done'",
+                "range": {
+                  "end": {
+                    "character": 101,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/debug/counter-pod-err.yaml": [
+              {
+                "newText": "args: [/bin/sh, -c,\n            'i=0; while true; do echo \"$i: $(date)\"; echo \"$i: err\" >&2 ; i=$((i+1)); sleep 1; done']\n    image: busybox:1.28\n    name: count\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  }
+}

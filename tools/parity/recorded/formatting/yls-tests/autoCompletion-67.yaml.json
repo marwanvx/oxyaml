@@ -1,0 +1,5 @@
+{
+  "custom": "fooBar:\n    name: $1\n    aaa:\n        - $2\n",
+  "default": "fooBar:\n  name: $1\n  aaa:\n    - $2\n",
+  "disabled": "no-edit"
+}

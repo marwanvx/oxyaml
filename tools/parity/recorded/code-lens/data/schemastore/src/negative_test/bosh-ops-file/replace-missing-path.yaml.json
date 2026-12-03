@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/bosh-ops-file.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "BOSH Ops File - A collection of operations for interpolating a YAML file.\n\nDocs: https://bosh.io/docs/cli-ops-files/ (bosh-ops-file.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

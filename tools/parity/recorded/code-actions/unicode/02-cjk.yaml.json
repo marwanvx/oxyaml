@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/02-cjk.yaml": [
+              {
+                "newText": "설명: 한국어 문서입니다\n名前: 山田太郎\n都市: 東京\n项目:\n  - 名称: 中文测试\n    说明: \"引号内的文本\"\n  - 名称: ひらがなカタカナ\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/02-cjk.yaml": [
+              {
+                "newText": "설명: 한국어 문서입니다\n名前: 山田太郎\n都市: 東京\n项目:\n  - 名称: 中文测试\n    说明: \"引号内的文本\"\n  - 名称: ひらがなカタカナ\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

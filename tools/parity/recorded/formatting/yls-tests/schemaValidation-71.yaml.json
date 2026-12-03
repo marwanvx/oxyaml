@@ -1,0 +1,5 @@
+{
+  "custom": "container:\n    image: alpine\n    command:\n        - aaa\n        - bbb\n        - dddddd\n        - ccc\n",
+  "default": "container:\n  image: alpine\n  command:\n    - aaa\n    - bbb\n    - dddddd\n    - ccc\n",
+  "disabled": "no-edit"
+}

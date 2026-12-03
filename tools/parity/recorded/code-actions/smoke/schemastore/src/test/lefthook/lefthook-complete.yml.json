@@ -1,0 +1,334 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "rubocop:\n      tags: backend style\n      glob: '*.rb'\n      exclude: 'application.rb|routes.rb'\n      run: bundle exec rubocop --force-exclusion {all_files}\n    stylelint:\n      tags: frontend style\n      glob: '*.js'\n      run: yarn stylelint {staged_files}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "glob: '*.js'\n      run: yarn stylelint {staged_files}\n      tags: frontend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "exclude: 'application.rb|routes.rb'\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {all_files}\n      tags: backend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "commands:\n    stylelint:\n      tags: frontend style\n      files: git diff --name-only master\n      glob: '*.js'\n      run: yarn stylelint {files}\n    rubocop:\n      tags: backend style\n      files: git diff --name-only master\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {files}\n  parallel: true\n  scripts:\n    'verify':\n      runner: sh\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "rubocop:\n      tags: backend style\n      files: git diff --name-only master\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {files}\n    stylelint:\n      tags: frontend style\n      files: git diff --name-only master\n      glob: '*.js'\n      run: yarn stylelint {files}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "files: git diff --name-only master\n      glob: '*.js'\n      run: yarn stylelint {files}\n      tags: frontend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "files: git diff --name-only master\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {files}\n      tags: backend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "rubocop:\n      tags: backend style\n      glob: '*.rb'\n      exclude: 'application.rb|routes.rb'\n      run: bundle exec rubocop --force-exclusion {all_files}\n    stylelint:\n      tags: frontend style\n      glob: '*.js'\n      run: yarn stylelint {staged_files}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "glob: '*.js'\n      run: yarn stylelint {staged_files}\n      tags: frontend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "exclude: 'application.rb|routes.rb'\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {all_files}\n      tags: backend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "commands:\n    stylelint:\n      tags: frontend style\n      files: git diff --name-only master\n      glob: '*.js'\n      run: yarn stylelint {files}\n    rubocop:\n      tags: backend style\n      files: git diff --name-only master\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {files}\n  parallel: true\n  scripts:\n    'verify':\n      runner: sh\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "rubocop:\n      tags: backend style\n      files: git diff --name-only master\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {files}\n    stylelint:\n      tags: frontend style\n      files: git diff --name-only master\n      glob: '*.js'\n      run: yarn stylelint {files}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "files: git diff --name-only master\n      glob: '*.js'\n      run: yarn stylelint {files}\n      tags: frontend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/lefthook/lefthook-complete.yml": [
+              {
+                "newText": "files: git diff --name-only master\n      glob: '*.rb'\n      run: bundle exec rubocop --force-exclusion {files}\n      tags: backend style\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

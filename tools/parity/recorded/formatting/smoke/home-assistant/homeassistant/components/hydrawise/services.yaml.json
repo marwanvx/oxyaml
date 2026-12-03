@@ -1,0 +1,5 @@
+{
+  "custom": "start_watering:\n    target:\n        entity:\n            integration: hydrawise\n            domain: binary_sensor\n            device_class: running\n    fields:\n        duration:\n            required: false\n            selector:\n                number:\n                    min: 0\n                    max: 1440\n                    unit_of_measurement: min\n                    mode: box\nsuspend:\n    target:\n        entity:\n            integration: hydrawise\n            domain: binary_sensor\n            device_class: running\n    fields:\n        until:\n            required: true\n            selector:\n                datetime:\nresume:\n    target:\n        entity:\n            integration: hydrawise\n            domain: binary_sensor\n            device_class: running\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

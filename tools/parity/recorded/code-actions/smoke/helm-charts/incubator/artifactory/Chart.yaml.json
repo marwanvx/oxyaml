@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/artifactory/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 5.2.0\ndeprecated: true\ndescription: DEPRECATED Universal Repository Manager supporting all major packaging formats, build tools and CI servers.\nhome: https://www.jfrog.com/artifactory/\nkeywords:\n- artifactory\n- jfrog\nname: artifactorysources:\n  - https://bintray.com/jfrog/product/JFrog-Artifactory-Pro/view\n  - https://github.com/JFrogDev\n## Deprecated following https://github.com/helm/charts/blob/master/PROCESSES.md#deprecating-a-chart\n## Chart is now maintained in https://github.com/jfrog/charts\nversion: 5.2.2\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/artifactory/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 5.2.0\ndeprecated: true\ndescription: DEPRECATED Universal Repository Manager supporting all major packaging formats, build tools and CI servers.\nhome: https://www.jfrog.com/artifactory/\nkeywords:\n- artifactory\n- jfrog\nname: artifactorysources:\n  - https://bintray.com/jfrog/product/JFrog-Artifactory-Pro/view\n  - https://github.com/JFrogDev\n## Deprecated following https://github.com/helm/charts/blob/master/PROCESSES.md#deprecating-a-chart\n## Chart is now maintained in https://github.com/jfrog/charts\nversion: 5.2.2\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

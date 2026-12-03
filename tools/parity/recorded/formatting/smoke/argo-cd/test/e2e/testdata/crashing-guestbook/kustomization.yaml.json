@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\n\nresources:\n    - ../guestbook\n\npatches:\n    - path: guestbook-deployment.yaml\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

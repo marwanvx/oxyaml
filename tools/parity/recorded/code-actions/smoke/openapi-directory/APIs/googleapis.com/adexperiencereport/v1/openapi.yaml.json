@@ -1,0 +1,90 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/openapi-directory/APIs/googleapis.com/adexperiencereport/v1/openapi.yaml": [
+              {
+                "newText": "components:\n  parameters:\n    _.xgafv:\n      description: V1 error format.\n      in: query\n      name: $.xgafv\n      schema:\n        enum:\n          - \"1\"\n          - \"2\"\n        type: string\n    access_token:\n      description: OAuth access token.\n      in: query\n      name: access_token\n      schema:\n        type: string\n    alt:\n      description: Data format for response.\n      in: query\n      name: alt\n      schema:\n        enum:\n          - json\n          - media\n          - proto\n        type: string\n    callback:\n      description: JSONP\n      in: query\n      name: callback\n      schema:\n        type: string\n    fields:\n      description: Selector specifying which fields to include in a partial response.\n      in: query\n      name: fields\n      schema:\n        type: string\n    key:\n      description: API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.\n      in: query\n      name: key\n      schema:\n        type: string\n    oauth_token:\n      description: OAuth 2.0 token for the current user.\n      in: query\n      name: oauth_token\n      schema:\n        type: string\n    prettyPrint:\n      description: Returns response with indentations and line breaks.\n      in: query\n      name: prettyPrint\n      schema:\n        type: boolean\n    quotaUser:\n      description: Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.\n      in: query\n      name: quotaUser\n      schema:\n        type: string\n    uploadType:\n      description: Legacy upload protocol for media (e.g. \"media\", \"multipart\").\n      in: query\n      name: uploadType\n      schema:\n        type: string\n    upload_protocol:\n      description: Upload protocol for media (e.g. \"raw\", \"multipart\").\n      in: query\n      name: upload_protocol\n      schema:\n        type: string\n  schemas:\n    PlatformSummary:\n      description: A site's Ad Experience Report summary on a single platform.\n      properties:\n        betterAdsStatus:\n          description: The site's Ad Experience Report status on this platform.\n          enum:\n            - UNKNOWN\n            - PASSING\n            - WARNING\n            - FAILING\n          type: string\n          x-enumDeprecated:\n            - false\n            - false\n            - true\n            - false\n        enforcementTime:\n          description: The time at which [enforcement](https://support.google.com/webtools/answer/7308033) against the site began or will begin on this platform. Not set when the filter_status is OFF.\n          format: google-datetime\n          type: string\n        filterStatus:\n          description: The site's [enforcement status](https://support.google.com/webtools/answer/7308033) on this platform.\n          enum:\n            - UNKNOWN\n            - ON\n            - OFF\n            - PAUSED\n            - PENDING\n          type: string\n        lastChangeTime:\n          description: The time at which the site's status last changed on this platform.\n          format: google-datetime\n          type: string\n        region:\n          deprecated: true\n          description: The site's regions on this platform. No longer populated, because there is no longer any semantic difference between sites in different regions.\n          items:\n            enum:\n              - REGION_UNKNOWN\n              - REGION_A\n              - REGION_B\n              - REGION_C\n            type: string\n          type: array\n        reportUrl:\n          description: A link to the full Ad Experience Report for the site on this platform.. Not set in ViolatingSitesResponse. Note that you must complete the [Search Console verification process](https://support.google.com/webmasters/answer/9008080) for the site before you can access the full report.\n          type: string\n        underReview:\n          description: Whether the site is currently under review on this platform.\n          type: boolean\n      type: object\n    SiteSummaryResponse:\n      description: Response message for GetSiteSummary.\n      properties:\n        desktopSummary:\n          $ref: \"#/components/schemas/PlatformSummary\"\n          description: The site's Ad Experience Report summary on desktop.\n        mobileSummary:\n          $ref: \"#/components/schemas/PlatformSummary\"\n          description: The site's Ad Experience Report summary on mobile.\n        reviewedSite:\n          description: The name of the reviewed site, e.g. `google.com`.\n          type: string\n      type: object\n    ViolatingSitesResponse:\n      description: Response message for ListViolatingSites.\n      properties:\n        violatingSites:\n          description: The list of violating sites.\n          items:\n            $ref: \"#/components/schemas/SiteSummaryResponse\"\n          type: array\n      type: object\nexternalDocs:\n  url: https://developers.google.com/ad-experience-report/info:\n  contact:\n    name: Google\n    url: https://google.com\n    x-twitter: youtube\n  description: Views Ad Experience Report data, and gets a list of sites that have a significant number of annoying ads.\n  license:\n    name: Creative Commons Attribution 3.0\n    url: http://creativecommons.org/licenses/by/3.0/\n  termsOfService: https://developers.google.com/terms/\n  title: Ad Experience Report API\n  version: v1\n  x-apiClientRegistration:\n    url: https://console.developers.google.com\n  x-apisguru-categories:\n    - analytics\n    - media\n  x-logo:\n    url: https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png\n  x-origin:\n    - converter:\n        url: https://github.com/mermade/oas-kit\n        version: 7.0.4\n      format: google\n      url: https://adexperiencereport.googleapis.com/$discovery/rest?version=v1\n      version: v1\n  x-providerName: googleapis.com\n  x-serviceName: adexperiencereport\nopenapi: 3.0.0\npaths:\n  /v1/violatingSites:\n    get:\n      description: Lists sites that are failing in the Ad Experience Report on at least one platform.\n      operationId: adexperiencereport.violatingSites.list\n      responses:\n        \"200\":\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ViolatingSitesResponse\"\n          description: Successful response\n      tags:\n        - violatingSites\n    parameters:\n      - $ref: \"#/components/parameters/_.xgafv\"\n      - $ref: \"#/components/parameters/access_token\"\n      - $ref: \"#/components/parameters/alt\"\n      - $ref: \"#/components/parameters/callback\"\n      - $ref: \"#/components/parameters/fields\"\n      - $ref: \"#/components/parameters/key\"\n      - $ref: \"#/components/parameters/oauth_token\"\n      - $ref: \"#/components/parameters/prettyPrint\"\n      - $ref: \"#/components/parameters/quotaUser\"\n      - $ref: \"#/components/parameters/upload_protocol\"\n      - $ref: \"#/components/parameters/uploadType\"\n  /v1/{name}:\n    get:\n      description: Gets a site's Ad Experience Report summary.\n      operationId: adexperiencereport.sites.get\n      parameters:\n        - description: \"Required. The name of the site whose summary to get, e.g. `sites/http%3A%2F%2Fwww.google.com%2F`. Format: `sites/{site}`\"\n          in: path\n          name: name\n          required: true\n          schema:\n            type: string\n      responses:\n        \"200\":\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/SiteSummaryResponse\"\n          description: Successful response\n      tags:\n        - sites\n    parameters:\n      - $ref: \"#/components/parameters/_.xgafv\"\n      - $ref: \"#/components/parameters/access_token\"\n      - $ref: \"#/components/parameters/alt\"\n      - $ref: \"#/components/parameters/callback\"\n      - $ref: \"#/components/parameters/fields\"\n      - $ref: \"#/components/parameters/key\"\n      - $ref: \"#/components/parameters/oauth_token\"\n      - $ref: \"#/components/parameters/prettyPrint\"\n      - $ref: \"#/components/parameters/quotaUser\"\n      - $ref: \"#/components/parameters/upload_protocol\"\n      - $ref: \"#/components/parameters/uploadType\"\nservers:\n  - url: https://adexperiencereport.googleapis.com/\ntags:\n  - name: sites\n  - name: violatingSites\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 243
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/openapi-directory/APIs/googleapis.com/adexperiencereport/v1/openapi.yaml": [
+              {
+                "newText": "/v1/{name}:\n    get:\n      description: Gets a site's Ad Experience Report summary.\n      operationId: adexperiencereport.sites.get\n      parameters:\n        - description: \"Required. The name of the site whose summary to get, e.g. `sites/http%3A%2F%2Fwww.google.com%2F`. Format: `sites/{site}`\"\n          in: path\n          name: name\n          required: true\n          schema:\n            type: string\n      responses:\n        \"200\":\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/SiteSummaryResponse\"\n          description: Successful response\n      tags:\n        - sites\n    parameters:\n      - $ref: \"#/components/parameters/_.xgafv\"\n      - $ref: \"#/components/parameters/access_token\"\n      - $ref: \"#/components/parameters/alt\"\n      - $ref: \"#/components/parameters/callback\"\n      - $ref: \"#/components/parameters/fields\"\n      - $ref: \"#/components/parameters/key\"\n      - $ref: \"#/components/parameters/oauth_token\"\n      - $ref: \"#/components/parameters/prettyPrint\"\n      - $ref: \"#/components/parameters/quotaUser\"\n      - $ref: \"#/components/parameters/upload_protocol\"\n      - $ref: \"#/components/parameters/uploadType\"\n  /v1/violatingSites:\n    get:\n      description: Lists sites that are failing in the Ad Experience Report on at least one platform.\n      operationId: adexperiencereport.violatingSites.list\n      responses:\n        \"200\":\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ViolatingSitesResponse\"\n          description: Successful response\n      tags:\n        - violatingSites\n    parameters:\n      - $ref: \"#/components/parameters/_.xgafv\"\n      - $ref: \"#/components/parameters/access_token\"\n      - $ref: \"#/components/parameters/alt\"\n      - $ref: \"#/components/parameters/callback\"\n      - $ref: \"#/components/parameters/fields\"\n      - $ref: \"#/components/parameters/key\"\n      - $ref: \"#/components/parameters/oauth_token\"\n      - $ref: \"#/components/parameters/prettyPrint\"\n      - $ref: \"#/components/parameters/quotaUser\"\n      - $ref: \"#/components/parameters/upload_protocol\"\n      - $ref: \"#/components/parameters/uploadType\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 94
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 37
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/openapi-directory/APIs/googleapis.com/adexperiencereport/v1/openapi.yaml": [
+              {
+                "newText": "_.xgafv:\n      description: V1 error format.\n      in: query\n      name: $.xgafv\n      schema:\n        enum:\n          - \"1\"\n          - \"2\"\n        type: string\n    access_token:\n      description: OAuth access token.\n      in: query\n      name: access_token\n      schema:\n        type: string\n    alt:\n      description: Data format for response.\n      in: query\n      name: alt\n      schema:\n        enum:\n          - json\n          - media\n          - proto\n        type: string\n    callback:\n      description: JSONP\n      in: query\n      name: callback\n      schema:\n        type: string\n    fields:\n      description: Selector specifying which fields to include in a partial response.\n      in: query\n      name: fields\n      schema:\n        type: string\n    key:\n      description: API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.\n      in: query\n      name: key\n      schema:\n        type: string\n    oauth_token:\n      description: OAuth 2.0 token for the current user.\n      in: query\n      name: oauth_token\n      schema:\n        type: string\n    prettyPrint:\n      description: Returns response with indentations and line breaks.\n      in: query\n      name: prettyPrint\n      schema:\n        type: boolean\n    quotaUser:\n      description: Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.\n      in: query\n      name: quotaUser\n      schema:\n        type: string\n    upload_protocol:\n      description: Upload protocol for media (e.g. \"raw\", \"multipart\").\n      in: query\n      name: upload_protocol\n      schema:\n        type: string\n    uploadType:\n      description: Legacy upload protocol for media (e.g. \"media\", \"multipart\").\n      in: query\n      name: uploadType\n      schema:\n        type: string\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 169
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 96
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  }
+}

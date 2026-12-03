@@ -1,0 +1,5 @@
+{
+  "custom": "kind: Foo\napiVersion: company.com/v1\nmetadata:\n    name: test\n    labels:\n        pruneGroup: 'true'\nsomeField: field1\notherField: field2\nnestedField:\n    someSubfield: subfield1\n    otherSubfield: subfield2\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

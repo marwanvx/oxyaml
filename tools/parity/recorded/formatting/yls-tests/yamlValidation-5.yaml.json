@@ -1,0 +1,5 @@
+{
+  "custom": "foo: &bar doe\naaa: some\ndd: *ba\nsome:\n    &a ss: ss\n&aa ff:\n    - s\n    - &g o\n    - &e m\n    - e\nee: *g\n",
+  "default": "foo: &bar doe\naaa: some\ndd: *ba\nsome:\n  &a ss: ss\n&aa ff:\n  - s\n  - &g o\n  - &e m\n  - e\nee: *g\n",
+  "disabled": "no-edit"
+}

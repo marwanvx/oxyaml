@@ -1,0 +1,5 @@
+{
+  "custom": "%FOO bar baz # Should be ignored\n# with a warning.\n---\n'foo'\n",
+  "default": "%FOO bar baz # Should be ignored\n# with a warning.\n---\n\"foo\"\n",
+  "disabled": "no-edit"
+}

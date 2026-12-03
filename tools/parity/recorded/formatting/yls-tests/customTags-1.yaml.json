@@ -1,0 +1,5 @@
+{
+  "custom": "resolvers: !Ref\n    - test\n",
+  "default": "resolvers: !Ref\n  - test\n",
+  "disabled": "no-edit"
+}

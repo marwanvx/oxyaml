@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/g2/values.yaml": [
+              {
+                "newText": "g2:\n  image: appscode/gearmand\n  pullPolicy: IfNotPresent\n  tag: 0.5.0\n  serviceType: ClusterIP\nrbac:\n  install: false\n  apiVersion: v1beta1\nreplicaCount: 1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/g2/values.yaml": [
+              {
+                "newText": "image: appscode/gearmand\n  pullPolicy: IfNotPresent\n  serviceType: ClusterIP\n  tag: 0.5.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/g2/values.yaml": [
+              {
+                "newText": "apiVersion: v1beta1\n  install: false\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/g2/values.yaml": [
+              {
+                "newText": "g2:\n  image: appscode/gearmand\n  pullPolicy: IfNotPresent\n  tag: 0.5.0\n  serviceType: ClusterIP\nrbac:\n  install: false\n  apiVersion: v1beta1\nreplicaCount: 1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/g2/values.yaml": [
+              {
+                "newText": "image: appscode/gearmand\n  pullPolicy: IfNotPresent\n  serviceType: ClusterIP\n  tag: 0.5.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/g2/values.yaml": [
+              {
+                "newText": "apiVersion: v1beta1\n  install: false\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

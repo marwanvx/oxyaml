@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file:///dir/my-schema.yaml"
+      ],
+      "command": "jumpToSchema",
+      "title": "my-schema.yaml"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

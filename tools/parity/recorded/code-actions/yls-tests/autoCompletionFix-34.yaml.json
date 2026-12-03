@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/autoCompletionFix-34.yaml": [
+              {
+                "newText": "jobs:\n  foo:\n    uses: repo/test.yml@main\nname: Check configuration schema changeson:\n  workflow_dispatch:\n    inputs:\n      sdaf:\n        \n\n",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/autoCompletionFix-34.yaml": [
+              {
+                "newText": "jobs:\n  foo:\n    uses: repo/test.yml@main\nname: Check configuration schema changeson:\n  workflow_dispatch:\n    inputs:\n      sdaf:\n        \n\n",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

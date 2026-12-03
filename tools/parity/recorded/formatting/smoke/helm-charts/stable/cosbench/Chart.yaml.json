@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nname: cosbench\nversion: 1.0.3\nappVersion: 0.0.6\nkubeVersion: '^1.8.0-0'\ndescription:\n    DEPRECATED A benchmark tool for\n    cloud object storage services\nhome: https://github.com/intel-cloud/cosbench\nsources:\n    - https://github.com/intel-cloud/cosbench\n    - https://github.com/scality/zenko-cosbench\ndeprecated: true\nengine: gotpl\n",
+  "default": "apiVersion: v1\nname: cosbench\nversion: 1.0.3\nappVersion: 0.0.6\nkubeVersion: \"^1.8.0-0\"\ndescription: DEPRECATED A benchmark tool for cloud object storage services\nhome: https://github.com/intel-cloud/cosbench\nsources:\n  - https://github.com/intel-cloud/cosbench\n  - https://github.com/scality/zenko-cosbench\ndeprecated: true\nengine: gotpl\n",
+  "disabled": "no-edit"
+}

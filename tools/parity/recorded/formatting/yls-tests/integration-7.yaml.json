@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: apps/v1\nkind: Deployment\nspec:\n    paused:\n",
+  "default": "apiVersion: apps/v1\nkind: Deployment\nspec:\n  paused:\n",
+  "disabled": "no-edit"
+}

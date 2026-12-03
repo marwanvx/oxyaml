@@ -1,0 +1,518 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 64
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 64
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "agentIngress:\n  enabled: false\n  # Used to create Ingress record (should used with service.type: ClusterIP).\n  hosts:\n    - agent-web-page-test.local\n  annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n  tls:\n    # Secrets must be manually created in the namespace.\n    - secretName: agent-web-page-test.local-tls\n      hosts:\n        - agent-web-page-test.local\nec2Locations:\n  # This enables ec2 setup and locations\n  enabled: false\n  # Create secret from the data below, or use custom name instead. See README.md\n  customUserDataSecret: false\n  # Content of the secret\n  userData:\n    ec2_key: ''\n    ec2_secret: ''\n    headless: 0\n    'EC2.default': 'eu-west-1'\nimage:\n  repository: timothyclarke/wptserver\n  tag: \"2018-03-08\"\n  pullPolicy: IfNotPresent\n# Front end for users.\ningress:\n  enabled: false\n  # Used to create Ingress record (should used with service.type: ClusterIP).\n  hosts:\n    - web-page-test.local\n  # It's best to add annotations to restrict who can access\n  annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n    # ingress.kubernetes.io/force-ssl-redirect: \"true\"\n    # ingress.kubernetes.io/whitelist-source-range: '127.0.0.1/32,192.168.0.0/24'\n  tls:\n    # Secrets must be manually created in the namespace.\n    - secretName: web-page-test.local-tls\n      hosts:\n        - web-page-test.local\n# Front end for agents to collect their work from. This one will probably be wide open so agents can collect their work\npersistence:\n  enabled: true\n  ## Used to store test reports.\n  ## Persistent Volume Storage Class\n  ## If defined, storageClassName: <storageClass>\n  ## If set to \"-\", storageClassName: \"\", which disables dynamic provisioning\n  ## If undefined (the default) or set to null, no storageClassName spec is\n  ##   set, choosing the default provisioner.  (gp2 on AWS, standard on\n  ##   GKE, AWS & OpenStack)\n  ##\n  # storageClass: \"-\"\n  accessMode: ReadWriteOnce\n  size: 10Gi## Enable persistence using Persistent Volume Claims\n## ref: http://kubernetes.io/docs/user-guide/persistent-volumes/\n##\nreplicaCount: 1\nresources: {}\n  # We usually recommend not to specify default resources and to leave this as a conscious\n  # choice for the user. This also increases chances charts run on environments with little\n  # resources, such as Minikube. If you do want to specify resources, uncomment the following\n  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.\n  # limits:\n  #  cpu: 100m\n  #  memory: 128Mi\n  # requests:\n  #  cpu: 100m\n  #  memory: 128Mi\nservice:\n  name: webpagetest-server\n  type: ClusterIP\n  externalPort: 80\n  internalPort: 80\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 88
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "pullPolicy: IfNotPresent\n  repository: timothyclarke/wptserver\n  tag: \"2018-03-08\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "externalPort: 80\n  internalPort: 80\n  name: webpagetest-server\n  type: ClusterIP\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n    # ingress.kubernetes.io/force-ssl-redirect: \"true\"\n    # ingress.kubernetes.io/whitelist-source-range: '127.0.0.1/32,192.168.0.0/24'\n    # Used to create Ingress record (should used with service.type: ClusterIP).\n  enabled: false  # It's best to add annotations to restrict who can access\n  hosts:\n    - web-page-test.local\ntls:\n    # Secrets must be manually created in the namespace.\n    - secretName: web-page-test.local-tls\n      hosts:\n        - web-page-test.local\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "hosts:\n        - web-page-test.local\n      secretName: web-page-test.local-tls",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 28
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n    # Used to create Ingress record (should used with service.type: ClusterIP).\n  enabled: false  hosts:\n    - agent-web-page-test.local\ntls:\n    # Secrets must be manually created in the namespace.\n    - secretName: agent-web-page-test.local-tls\n      hosts:\n        - agent-web-page-test.local\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 46
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 34
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "hosts:\n        - agent-web-page-test.local\n      secretName: agent-web-page-test.local-tls",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 46
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 43
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "accessMode: ReadWriteOnce\n  ## Used to store test reports.\n  ## Persistent Volume Storage Class\n  ## If defined, storageClassName: <storageClass>\n  ## If set to \"-\", storageClassName: \"\", which disables dynamic provisioning\n  ## If undefined (the default) or set to null, no storageClassName spec is\n  ##   set, choosing the default provisioner.  (gp2 on AWS, standard on\n  ##   GKE, AWS & OpenStack)\n  ##\n  # storageClass: \"-\"\n  enabled: true\n  size: 10Gi\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 63
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 51
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "customUserDataSecret: false\n  # Create secret from the data below, or use custom name instead. See README.md\n  enabled: false\n  # Content of the secret\n  userData:\n    ec2_key: ''\n    ec2_secret: ''\n    headless: 0\n    'EC2.default': 'eu-west-1'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 88
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 79
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "'EC2.default': 'eu-west-1'\n    ec2_key: ''\n    ec2_secret: ''\n    headless: 0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 88
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 84
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 64
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 64
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "agentIngress:\n  enabled: false\n  # Used to create Ingress record (should used with service.type: ClusterIP).\n  hosts:\n    - agent-web-page-test.local\n  annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n  tls:\n    # Secrets must be manually created in the namespace.\n    - secretName: agent-web-page-test.local-tls\n      hosts:\n        - agent-web-page-test.local\nec2Locations:\n  # This enables ec2 setup and locations\n  enabled: false\n  # Create secret from the data below, or use custom name instead. See README.md\n  customUserDataSecret: false\n  # Content of the secret\n  userData:\n    ec2_key: ''\n    ec2_secret: ''\n    headless: 0\n    'EC2.default': 'eu-west-1'\nimage:\n  repository: timothyclarke/wptserver\n  tag: \"2018-03-08\"\n  pullPolicy: IfNotPresent\n# Front end for users.\ningress:\n  enabled: false\n  # Used to create Ingress record (should used with service.type: ClusterIP).\n  hosts:\n    - web-page-test.local\n  # It's best to add annotations to restrict who can access\n  annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n    # ingress.kubernetes.io/force-ssl-redirect: \"true\"\n    # ingress.kubernetes.io/whitelist-source-range: '127.0.0.1/32,192.168.0.0/24'\n  tls:\n    # Secrets must be manually created in the namespace.\n    - secretName: web-page-test.local-tls\n      hosts:\n        - web-page-test.local\n# Front end for agents to collect their work from. This one will probably be wide open so agents can collect their work\npersistence:\n  enabled: true\n  ## Used to store test reports.\n  ## Persistent Volume Storage Class\n  ## If defined, storageClassName: <storageClass>\n  ## If set to \"-\", storageClassName: \"\", which disables dynamic provisioning\n  ## If undefined (the default) or set to null, no storageClassName spec is\n  ##   set, choosing the default provisioner.  (gp2 on AWS, standard on\n  ##   GKE, AWS & OpenStack)\n  ##\n  # storageClass: \"-\"\n  accessMode: ReadWriteOnce\n  size: 10Gi## Enable persistence using Persistent Volume Claims\n## ref: http://kubernetes.io/docs/user-guide/persistent-volumes/\n##\nreplicaCount: 1\nresources: {}\n  # We usually recommend not to specify default resources and to leave this as a conscious\n  # choice for the user. This also increases chances charts run on environments with little\n  # resources, such as Minikube. If you do want to specify resources, uncomment the following\n  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.\n  # limits:\n  #  cpu: 100m\n  #  memory: 128Mi\n  # requests:\n  #  cpu: 100m\n  #  memory: 128Mi\nservice:\n  name: webpagetest-server\n  type: ClusterIP\n  externalPort: 80\n  internalPort: 80\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 88
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "pullPolicy: IfNotPresent\n  repository: timothyclarke/wptserver\n  tag: \"2018-03-08\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "externalPort: 80\n  internalPort: 80\n  name: webpagetest-server\n  type: ClusterIP\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n    # ingress.kubernetes.io/force-ssl-redirect: \"true\"\n    # ingress.kubernetes.io/whitelist-source-range: '127.0.0.1/32,192.168.0.0/24'\n    # Used to create Ingress record (should used with service.type: ClusterIP).\n  enabled: false  # It's best to add annotations to restrict who can access\n  hosts:\n    - web-page-test.local\ntls:\n    # Secrets must be manually created in the namespace.\n    - secretName: web-page-test.local-tls\n      hosts:\n        - web-page-test.local\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "hosts:\n        - web-page-test.local\n      secretName: web-page-test.local-tls",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 28
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "annotations:\n    # kubernetes.io/ingress.class: nginx\n    # kubernetes.io/tls-acme: \"true\"\n    # Used to create Ingress record (should used with service.type: ClusterIP).\n  enabled: false  hosts:\n    - agent-web-page-test.local\ntls:\n    # Secrets must be manually created in the namespace.\n    - secretName: agent-web-page-test.local-tls\n      hosts:\n        - agent-web-page-test.local\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 46
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 34
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "hosts:\n        - agent-web-page-test.local\n      secretName: agent-web-page-test.local-tls",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 46
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 43
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "accessMode: ReadWriteOnce\n  ## Used to store test reports.\n  ## Persistent Volume Storage Class\n  ## If defined, storageClassName: <storageClass>\n  ## If set to \"-\", storageClassName: \"\", which disables dynamic provisioning\n  ## If undefined (the default) or set to null, no storageClassName spec is\n  ##   set, choosing the default provisioner.  (gp2 on AWS, standard on\n  ##   GKE, AWS & OpenStack)\n  ##\n  # storageClass: \"-\"\n  enabled: true\n  size: 10Gi\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 63
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 51
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "customUserDataSecret: false\n  # Create secret from the data below, or use custom name instead. See README.md\n  enabled: false\n  # Content of the secret\n  userData:\n    ec2_key: ''\n    ec2_secret: ''\n    headless: 0\n    'EC2.default': 'eu-west-1'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 88
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 79
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/webpagetest-server/values.yaml": [
+              {
+                "newText": "'EC2.default': 'eu-west-1'\n    ec2_key: ''\n    ec2_secret: ''\n    headless: 0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 88
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 84
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

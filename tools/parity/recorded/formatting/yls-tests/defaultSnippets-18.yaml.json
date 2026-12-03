@@ -1,0 +1,5 @@
+{
+  "custom": "longSnippet:\n    name: $1\n    taskRef:\n        name: apply-manifests\n    resources:\n        inputs:\n            - name: source\n              resource: $3\n    params:\n        - name: manifest_dir\n          value: $2\n",
+  "default": "longSnippet:\n  name: $1\n  taskRef:\n    name: apply-manifests\n  resources:\n    inputs:\n      - name: source\n        resource: $3\n  params:\n    - name: manifest_dir\n      value: $2\n",
+  "disabled": "no-edit"
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "name: $1\ntaskRef:\n    name: apply-manifests\nresources:\n    inputs:\n        - name: source\n          resource: $3\nparams:\n    - name: manifest_dir\n      value: $2\n",
+  "default": "name: $1\ntaskRef:\n  name: apply-manifests\nresources:\n  inputs:\n    - name: source\n      resource: $3\nparams:\n  - name: manifest_dir\n    value: $2\n",
+  "disabled": "no-edit"
+}

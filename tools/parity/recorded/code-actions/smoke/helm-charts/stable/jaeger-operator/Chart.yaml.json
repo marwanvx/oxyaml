@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/jaeger-operator/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 1.15.1\ndeprecated: true\ndescription: jaeger-operator Helm chart for Kubernetes\nhome: https://www.jaegertracing.io/\nicon: https://www.jaegertracing.io/img/jaeger-icon-reverse-color.svg\nname: jaeger-operator\nsource: https://github.com/jaegertracing/jaeger-operator\nversion: 2.12.2\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/jaeger-operator/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 1.15.1\ndeprecated: true\ndescription: jaeger-operator Helm chart for Kubernetes\nhome: https://www.jaegertracing.io/\nicon: https://www.jaegertracing.io/img/jaeger-icon-reverse-color.svg\nname: jaeger-operator\nsource: https://github.com/jaegertracing/jaeger-operator\nversion: 2.12.2\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

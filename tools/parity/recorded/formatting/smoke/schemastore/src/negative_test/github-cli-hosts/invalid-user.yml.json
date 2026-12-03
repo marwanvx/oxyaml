@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/github-cli-hosts.json\ngithub.com:\n    users:\n        example-user: enabled\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

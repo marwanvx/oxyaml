@@ -1,0 +1,5 @@
+{
+  "custom": "settings:\n    data:\n        arrayItems:\n            - show: ${1:true}\n              id: $2\n",
+  "default": "settings:\n  data:\n    arrayItems:\n      - show: ${1:true}\n        id: $2\n",
+  "disabled": "no-edit"
+}

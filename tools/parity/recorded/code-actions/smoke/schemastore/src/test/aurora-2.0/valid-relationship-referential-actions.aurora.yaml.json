@@ -1,0 +1,426 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "aggregateName: LibraryBook\naggregateProperties:\n  - name: id\n    type: id\n    primaryKey: true\n    nullable: false\n  - name: rowId\n    type: bigint\n    index: unique\n    autoIncrement: true\n    nullable: false\n  - name: name\n    type: varchar\n    maxLength: 255\n    nullable: false\n  - name: authorId\n    type: id\n    nullable: false\n    relationship:\n      type: many-to-one\n      aggregateName: LibraryAuthor\n      modulePath: library/author\n      key: id\n      field: author\n      avoidConstraint: false\n      onDelete: cascade\n      onUpdate: set-null\n  - name: createdAt\n    type: timestamp\n    nullable: true\n  - name: updatedAt\n    type: timestamp\n    nullable: true\n  - name: deletedAt\n    type: timestamp\n    nullable: true\nboundedContextName: library\nhasAuditing: false\nhasOAuth: true\nhasTenant: false\nmoduleName: book\nmoduleNames: books\nversion: 0.0.1",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: id\n    nullable: false\n    primaryKey: true\n    type: id\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "autoIncrement: true\n    index: unique\n    name: rowId\n    nullable: false\n    type: bigint\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "maxLength: 255\n    name: name\n    nullable: false\n    type: varchar\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 19
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: authorId\n    nullable: false\n    relationship:\n      type: many-to-one\n      aggregateName: LibraryAuthor\n      modulePath: library/author\n      key: id\n      field: author\n      avoidConstraint: false\n      onDelete: cascade\n      onUpdate: set-null\n    type: id\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "aggregateName: LibraryAuthor\n      avoidConstraint: false\n      field: author\n      key: id\n      modulePath: library/author\n      onDelete: cascade\n      onUpdate: set-null\n      type: many-to-one\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 27
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: createdAt\n    nullable: true\n    type: timestamp\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 38
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 35
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: updatedAt\n    nullable: true\n    type: timestamp\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 41
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 38
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: deletedAt\n    nullable: true\n    type: timestamp\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "aggregateName: LibraryBook\naggregateProperties:\n  - name: id\n    type: id\n    primaryKey: true\n    nullable: false\n  - name: rowId\n    type: bigint\n    index: unique\n    autoIncrement: true\n    nullable: false\n  - name: name\n    type: varchar\n    maxLength: 255\n    nullable: false\n  - name: authorId\n    type: id\n    nullable: false\n    relationship:\n      type: many-to-one\n      aggregateName: LibraryAuthor\n      modulePath: library/author\n      key: id\n      field: author\n      avoidConstraint: false\n      onDelete: cascade\n      onUpdate: set-null\n  - name: createdAt\n    type: timestamp\n    nullable: true\n  - name: updatedAt\n    type: timestamp\n    nullable: true\n  - name: deletedAt\n    type: timestamp\n    nullable: true\nboundedContextName: library\nhasAuditing: false\nhasOAuth: true\nhasTenant: false\nmoduleName: book\nmoduleNames: books\nversion: 0.0.1",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: id\n    nullable: false\n    primaryKey: true\n    type: id\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "autoIncrement: true\n    index: unique\n    name: rowId\n    nullable: false\n    type: bigint\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "maxLength: 255\n    name: name\n    nullable: false\n    type: varchar\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 19
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: authorId\n    nullable: false\n    relationship:\n      type: many-to-one\n      aggregateName: LibraryAuthor\n      modulePath: library/author\n      key: id\n      field: author\n      avoidConstraint: false\n      onDelete: cascade\n      onUpdate: set-null\n    type: id\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "aggregateName: LibraryAuthor\n      avoidConstraint: false\n      field: author\n      key: id\n      modulePath: library/author\n      onDelete: cascade\n      onUpdate: set-null\n      type: many-to-one\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 27
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: createdAt\n    nullable: true\n    type: timestamp\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 38
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 35
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: updatedAt\n    nullable: true\n    type: timestamp\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 41
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 38
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/aurora-2.0/valid-relationship-referential-actions.aurora.yaml": [
+              {
+                "newText": "name: deletedAt\n    nullable: true\n    type: timestamp\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

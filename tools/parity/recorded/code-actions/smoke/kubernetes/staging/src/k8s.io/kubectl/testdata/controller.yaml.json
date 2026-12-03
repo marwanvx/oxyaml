@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 22,
+                    "line": 56
+                  },
+                  "start": {
+                    "character": 20,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml": [
+              {
+                "newText": "command:\n            - /run.sh\n          env:\n            - name: MAX_HEAP_SIZE\n              value: 512M\n            - name: HEAP_NEWSIZE\n              value: 100M\n            - name: CASSANDRA_SEED_PROVIDER\n              value: \"io.k8s.cassandra.KubernetesSeedProvider\"\n            - name: POD_NAMESPACE\n              valueFrom:\n                fieldRef:\n                  fieldPath: metadata.namespace\n            - name: POD_IP\n              valueFrom:\n                fieldRef:\n                  fieldPath: status.podIP\n          image: gcr.io/google-samples/cassandra:v13          name: cassandra\n          ports:\n            - containerPort: 7000\n              name: intra-node\n            - containerPort: 7001\n              name: tls-intra-node\n            - containerPort: 7199\n              name: jmx\n            - containerPort: 9042\n              name: cql\n          resources:\n            limits:\n              cpu: 0.5          volumeMounts:\n            - mountPath: /cassandra_data\n              name: data\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml": [
+              {
+                "newText": "emptyDir: {}\n          name: data\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 57
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 55
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 22,
+                    "line": 56
+                  },
+                  "start": {
+                    "character": 20,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml": [
+              {
+                "newText": "command:\n            - /run.sh\n          env:\n            - name: MAX_HEAP_SIZE\n              value: 512M\n            - name: HEAP_NEWSIZE\n              value: 100M\n            - name: CASSANDRA_SEED_PROVIDER\n              value: \"io.k8s.cassandra.KubernetesSeedProvider\"\n            - name: POD_NAMESPACE\n              valueFrom:\n                fieldRef:\n                  fieldPath: metadata.namespace\n            - name: POD_IP\n              valueFrom:\n                fieldRef:\n                  fieldPath: status.podIP\n          image: gcr.io/google-samples/cassandra:v13          name: cassandra\n          ports:\n            - containerPort: 7000\n              name: intra-node\n            - containerPort: 7001\n              name: tls-intra-node\n            - containerPort: 7199\n              name: jmx\n            - containerPort: 9042\n              name: cql\n          resources:\n            limits:\n              cpu: 0.5          volumeMounts:\n            - mountPath: /cassandra_data\n              name: data\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/staging/src/k8s.io/kubectl/testdata/controller.yaml": [
+              {
+                "newText": "emptyDir: {}\n          name: data\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 57
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 55
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

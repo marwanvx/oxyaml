@@ -1,0 +1,196 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "\nundefinedcpu: 1\nundefinedmemory: 2Gi\nundefinedcpu: 2",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "\nundefineda: 1",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "limits: {a: 1}\nresources: {cpu: 1, memory: 2Gi, cpu: 2}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "{cpu: 1, cpu: 2, memory: 2Gi}\n",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "\nundefinedcpu: 1\nundefinedmemory: 2Gi\nundefinedcpu: 2",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "\nundefineda: 1",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "limits: {a: 1}\nresources: {cpu: 1, memory: 2Gi, cpu: 2}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/20-duplicate-key-in-flow-mapping.yaml": [
+              {
+                "newText": "{cpu: 1, cpu: 2, memory: 2Gi}\n",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

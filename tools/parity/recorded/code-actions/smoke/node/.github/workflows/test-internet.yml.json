@@ -1,0 +1,380 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "\nundefined- opened\nundefined- synchronize\nundefined- reopened\nundefined- ready_for_review",
+                "range": {
+                  "end": {
+                    "character": 60,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "concurrency:\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n  cancel-in-progress: true\nenv:\n  PYTHON_VERSION: '3.15'\n  FLAKY_TESTS: keep_retrying\n  CLANG_VERSION: '19'\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n  CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}jobs:\n  test-internet:\n    if: (github.event_name == 'schedule' && github.repository == 'nodejs/node') || (github.event.pull_request && github.event.pull_request.draft == false)\n    runs-on: ubuntu-24.04-arm\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Install Clang ${{ env.CLANG_VERSION }}\n        uses: $/.github/actions/install-clang\n        with:\n          clang-version: ${{ env.CLANG_VERSION }}\n      - name: Set up Python ${{ env.PYTHON_VERSION }}\n        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0\n        with:\n          python-version: ${{ env.PYTHON_VERSION }}\n          allow-prereleases: true\n      - name: Set up sccache\n        if: github.base_ref == 'main' || github.ref_name == 'main'\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n      - name: Build\n        run: make build-ci -j4 V=1 CONFIG_FLAGS=\"--error-on-warn\"\n      - name: Test Internet\n        run: make test-internet -j4 V=1;\nname: Test internet\non:\n  workflow_dispatch:\n  schedule:\n    - cron: 5 0 * * *\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\n  push:\n    branches:\n      - main\n      - canary\n      - v[0-9]+.x-staging\n      - v[0-9]+.x\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 79
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\npush:\n    branches:\n      - main\n      - canary\n      - v[0-9]+.x-staging\n      - v[0-9]+.x\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\n  schedule:\n    - cron: 5 0 * * *\n  workflow_dispatch:\n  ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\n    types: [opened, synchronize, reopened, ready_for_review]",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 39
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 37
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CLANG_VERSION: '19'\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  FLAKY_TESTS: keep_retrying\n  PYTHON_VERSION: '3.15'\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 49
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "allow-prereleases: true\n          python-version: ${{ env.PYTHON_VERSION }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 68
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "if: github.base_ref == 'main' || github.ref_name == 'main'\n        name: Set up sccache\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 75
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "\nundefined- opened\nundefined- synchronize\nundefined- reopened\nundefined- ready_for_review",
+                "range": {
+                  "end": {
+                    "character": 60,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "concurrency:\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n  cancel-in-progress: true\nenv:\n  PYTHON_VERSION: '3.15'\n  FLAKY_TESTS: keep_retrying\n  CLANG_VERSION: '19'\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n  CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}jobs:\n  test-internet:\n    if: (github.event_name == 'schedule' && github.repository == 'nodejs/node') || (github.event.pull_request && github.event.pull_request.draft == false)\n    runs-on: ubuntu-24.04-arm\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Install Clang ${{ env.CLANG_VERSION }}\n        uses: $/.github/actions/install-clang\n        with:\n          clang-version: ${{ env.CLANG_VERSION }}\n      - name: Set up Python ${{ env.PYTHON_VERSION }}\n        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0\n        with:\n          python-version: ${{ env.PYTHON_VERSION }}\n          allow-prereleases: true\n      - name: Set up sccache\n        if: github.base_ref == 'main' || github.ref_name == 'main'\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n      - name: Build\n        run: make build-ci -j4 V=1 CONFIG_FLAGS=\"--error-on-warn\"\n      - name: Test Internet\n        run: make test-internet -j4 V=1;\nname: Test internet\non:\n  workflow_dispatch:\n  schedule:\n    - cron: 5 0 * * *\n\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\n  push:\n    branches:\n      - main\n      - canary\n      - v[0-9]+.x-staging\n      - v[0-9]+.x\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 79
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\npush:\n    branches:\n      - main\n      - canary\n      - v[0-9]+.x-staging\n      - v[0-9]+.x\n    paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\n  schedule:\n    - cron: 5 0 * * *\n  workflow_dispatch:\n  ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "paths:\n      - .github/workflows/test-internet.yml\n      - test/internet/**\n      - test/common/internet.js\n      - internal/dns/**\n      - lib/dns.js\n      - lib/internal/dns/**\n      - lib/net.js\n      - src/cares_wrap.cc\n      - src/cares_wrap.h\n    types: [opened, synchronize, reopened, ready_for_review]",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 39
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 37
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "CARGO_BUILD_RUSTC_WRAPPER: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }}\n  CC: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang-19\n  CLANG_VERSION: '19'\n  CXX: ${{ (github.base_ref == 'main' || github.ref_name == 'main') && 'sccache' || '' }} clang++-19\n  FLAKY_TESTS: keep_retrying\n  PYTHON_VERSION: '3.15'\n  SCCACHE_GHA_ENABLED: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}\n  SCCACHE_IDLE_TIMEOUT: '0'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 49
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "allow-prereleases: true\n          python-version: ${{ env.PYTHON_VERSION }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 68
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/test-internet.yml": [
+              {
+                "newText": "if: github.base_ref == 'main' || github.ref_name == 'main'\n        name: Set up sccache\n        uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba  # v0.0.11\n        with:\n          version: v0.19.0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 75
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

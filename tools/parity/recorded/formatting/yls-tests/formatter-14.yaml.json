@@ -1,0 +1,5 @@
+{
+  "custom": "- name: Example task\n  set_fact:\n      my_var:\n          \"{{ content |\n          regex_replace('\\\\\\\\n', '\\n')\n          }}\"\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

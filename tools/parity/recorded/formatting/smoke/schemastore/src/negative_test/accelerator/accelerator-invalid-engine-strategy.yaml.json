@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/accelerator.json\naccelerator:\n    displayName: Hello\n\nengine:\n    type: Merge\n    sources:\n        - type: Include\n          patterns: ['**/*.yaml']\n        - type: UniquePath\n          strategy: InvalidStrategy\n",
+  "default": "# yaml-language-server: $schema=../../schemas/json/accelerator.json\naccelerator:\n  displayName: Hello\n\nengine:\n  type: Merge\n  sources:\n    - type: Include\n      patterns: [\"**/*.yaml\"]\n    - type: UniquePath\n      strategy: InvalidStrategy\n",
+  "disabled": "no-edit"
+}

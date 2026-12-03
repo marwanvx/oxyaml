@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/drupal-services.json\nservices:\n    #Defines a service with autoconfiguration but uses string.\n    Drupal\\Test\\Negative\\WithAutoconfigure\\String:\n        autoconfigure: 'ok'\n\n    #Defines a service with autoconfiguration but uses integer.\n    Drupal\\Test\\Negative\\WithAutoconfigure\\Integer:\n        autoconfigure: 1\n",
+  "default": "# yaml-language-server: $schema=../../schemas/json/drupal-services.json\nservices:\n  #Defines a service with autoconfiguration but uses string.\n  Drupal\\Test\\Negative\\WithAutoconfigure\\String:\n    autoconfigure: \"ok\"\n\n  #Defines a service with autoconfiguration but uses integer.\n  Drupal\\Test\\Negative\\WithAutoconfigure\\Integer:\n    autoconfigure: 1\n",
+  "disabled": "no-edit"
+}

@@ -1,0 +1,242 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "extract_media_url:\n  fields:\n    url:\n      required: true\n      example: \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n      selector:\n        text:\n    format_query:\n      example: \"best\"\n      selector:\n        text:\nplay_media:\n  target:\n    entity:\n      domain: media_player\n  fields:\n    media_content_id:\n      required: true\n      example: \"https://soundcloud.com/bruttoband/brutto-11\"\n      selector:\n        text:\n    media_content_type:\n      required: true\n      selector:\n        select:\n          options:\n            - \"CHANNEL\"\n            - \"EPISODE\"\n            - \"PLAYLIST MUSIC\"\n            - \"MUSIC\"\n            - \"TVSHOW\"\n            - \"VIDEO\"\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "fields:\n    media_content_id:\n      required: true\n      example: \"https://soundcloud.com/bruttoband/brutto-11\"\n      selector:\n        text:\n    media_content_type:\n      required: true\n      selector:\n        select:\n          options:\n            - \"CHANNEL\"\n            - \"EPISODE\"\n            - \"PLAYLIST MUSIC\"\n            - \"MUSIC\"\n            - \"TVSHOW\"\n            - \"VIDEO\"\n  target:\n    entity:\n      domain: media_player",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "example: \"https://soundcloud.com/bruttoband/brutto-11\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "format_query:\n      example: \"best\"\n      selector:\n        text:\nurl:\n      required: true\n      example: \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "example: \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "extract_media_url:\n  fields:\n    url:\n      required: true\n      example: \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n      selector:\n        text:\n    format_query:\n      example: \"best\"\n      selector:\n        text:\nplay_media:\n  target:\n    entity:\n      domain: media_player\n  fields:\n    media_content_id:\n      required: true\n      example: \"https://soundcloud.com/bruttoband/brutto-11\"\n      selector:\n        text:\n    media_content_type:\n      required: true\n      selector:\n        select:\n          options:\n            - \"CHANNEL\"\n            - \"EPISODE\"\n            - \"PLAYLIST MUSIC\"\n            - \"MUSIC\"\n            - \"TVSHOW\"\n            - \"VIDEO\"\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "fields:\n    media_content_id:\n      required: true\n      example: \"https://soundcloud.com/bruttoband/brutto-11\"\n      selector:\n        text:\n    media_content_type:\n      required: true\n      selector:\n        select:\n          options:\n            - \"CHANNEL\"\n            - \"EPISODE\"\n            - \"PLAYLIST MUSIC\"\n            - \"MUSIC\"\n            - \"TVSHOW\"\n            - \"VIDEO\"\n  target:\n    entity:\n      domain: media_player",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "example: \"https://soundcloud.com/bruttoband/brutto-11\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "format_query:\n      example: \"best\"\n      selector:\n        text:\nurl:\n      required: true\n      example: \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/media_extractor/services.yaml": [
+              {
+                "newText": "example: \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

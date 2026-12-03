@@ -1,0 +1,20 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Symbol(<<) could not be cloned."
+      }
+    },
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Symbol(<<) could not be cloned."
+      }
+    }
+  }
+}

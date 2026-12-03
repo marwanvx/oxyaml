@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml": [
+              {
+                "newText": "apiGroups:\n  - certificates.k8s.io\n  resourceNames:\n  - example.com/my-signer-name # example.com/* can be used to authorize for all signers in the 'example.com' domain\n  resources:\n  - signers\n  verbs:\n  - approve\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 19
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/access/certificate-signing-request/clusterrole-approve.yaml": [
+              {
+                "newText": "apiGroups:\n  - certificates.k8s.io\n  resourceNames:\n  - example.com/my-signer-name # example.com/* can be used to authorize for all signers in the 'example.com' domain\n  resources:\n  - signers\n  verbs:\n  - approve\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 19
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

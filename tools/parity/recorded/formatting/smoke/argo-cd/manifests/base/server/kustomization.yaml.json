@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\n\nresources:\n    - argocd-server-deployment.yaml\n    - argocd-server-role.yaml\n    - argocd-server-rolebinding.yaml\n    - argocd-server-sa.yaml\n    - argocd-server-service.yaml\n    - argocd-server-metrics.yaml\n    - argocd-server-network-policy.yaml\n",
+  "default": "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\n\nresources:\n  - argocd-server-deployment.yaml\n  - argocd-server-role.yaml\n  - argocd-server-rolebinding.yaml\n  - argocd-server-sa.yaml\n  - argocd-server-service.yaml\n  - argocd-server-metrics.yaml\n  - argocd-server-network-policy.yaml\n",
+  "disabled": "no-edit"
+}

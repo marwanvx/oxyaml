@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/github-workflow/issues-activity-types.yaml": [
+              {
+                "newText": "jobs:\n  triage:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Report the issue type\n        run: echo \"${{ github.event.issue.type.name }}\"\nname: Issues activity typeson:\n  issues:\n    types:\n      - opened\n      - edited\n      - deleted\n      - transferred\n      - pinned\n      - unpinned\n      - closed\n      - reopened\n      - assigned\n      - unassigned\n      - labeled\n      - unlabeled\n      - locked\n      - unlocked\n      - milestoned\n      - demilestoned\n      - typed\n      - untyped\n      - field_added\n      - field_removed\n      - status_changed\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/github-workflow/issues-activity-types.yaml": [
+              {
+                "newText": "jobs:\n  triage:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Report the issue type\n        run: echo \"${{ github.event.issue.type.name }}\"\nname: Issues activity typeson:\n  issues:\n    types:\n      - opened\n      - edited\n      - deleted\n      - transferred\n      - pinned\n      - unpinned\n      - closed\n      - reopened\n      - assigned\n      - unassigned\n      - labeled\n      - unlabeled\n      - locked\n      - unlocked\n      - milestoned\n      - demilestoned\n      - typed\n      - untyped\n      - field_added\n      - field_removed\n      - status_changed\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

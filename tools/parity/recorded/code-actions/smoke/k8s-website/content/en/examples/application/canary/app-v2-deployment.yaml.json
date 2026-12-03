@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/application/canary/app-v2-deployment.yaml": [
+              {
+                "newText": "labels:\n    app.kubernetes.io/name: rollout-demo\n    track: canary\n  name: rollout-demo-canary\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/application/canary/app-v2-deployment.yaml": [
+              {
+                "newText": "env:\n        - name: VERSION\n          value: \"v2\"\n        image: gcr.io/google-samples/hello-app:2.0\n        name: rollout-demo        ports:\n        - containerPort: 8080\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/application/canary/app-v2-deployment.yaml": [
+              {
+                "newText": "labels:\n    app.kubernetes.io/name: rollout-demo\n    track: canary\n  name: rollout-demo-canary\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/application/canary/app-v2-deployment.yaml": [
+              {
+                "newText": "env:\n        - name: VERSION\n          value: \"v2\"\n        image: gcr.io/google-samples/hello-app:2.0\n        name: rollout-demo        ports:\n        - containerPort: 8080\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

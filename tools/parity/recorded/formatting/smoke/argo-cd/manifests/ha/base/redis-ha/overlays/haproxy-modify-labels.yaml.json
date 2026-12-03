@@ -1,0 +1,5 @@
+{
+  "custom": "- op: replace\n  path: /metadata/labels\n  value:\n      app.kubernetes.io/name: argocd-redis-ha-haproxy\n      app.kubernetes.io/component: redis\n      app.kubernetes.io/part-of: argocd\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

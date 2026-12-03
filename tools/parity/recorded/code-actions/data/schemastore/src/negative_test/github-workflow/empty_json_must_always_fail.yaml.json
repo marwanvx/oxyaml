@@ -1,0 +1,20 @@
+{
+  "default": {
+    "firstLine": "n=1 b=877 sha256=82743a603fcc4399db8d91bc182305bf86cbb52ce63509cd081c2da08346187c",
+    "wholeFile": "n=1 b=877 sha256=82743a603fcc4399db8d91bc182305bf86cbb52ce63509cd081c2da08346187c"
+  },
+  "style": {
+    "firstLine": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of null (reading 'type')"
+      }
+    },
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of null (reading 'type')"
+      }
+    }
+  }
+}

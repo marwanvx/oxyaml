@@ -1,0 +1,288 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "\nundefined- \"sleep\"\nundefined- \"infinity\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "name: podcertificate-pod\n  namespace: default\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "containers:\n  - image: debian\n    name: main\n    command: [\"sleep\", \"infinity\"]\n    volumeMounts:\n    - name: my-x509-credentials\n      mountPath: /var/run/my-x509-credentials\n  serviceAccountName: default  volumes:\n  - name: my-x509-credentials\n    projected:\n      defaultMode: 0644\n      sources:\n      - podCertificate:\n          keyType: ED25519\n          signerName: coolcert.example.com/foo\n          credentialBundlePath: credentialbundle.pem\n          userAnnotations:\n            example.com/annotation1: \"value1\"\n            example.com/annotation2: \"value2\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "command: [\"sleep\", \"infinity\"]\n    image: debian\n    name: main\n    volumeMounts:\n    - name: my-x509-credentials\n      mountPath: /var/run/my-x509-credentials\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "mountPath: /var/run/my-x509-credentials\n      name: my-x509-credentials\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "credentialBundlePath: credentialbundle.pem\n          keyType: ED25519\n          signerName: coolcert.example.com/foo\n          userAnnotations:\n            example.com/annotation1: \"value1\"\n            example.com/annotation2: \"value2\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "\nundefined- \"sleep\"\nundefined- \"infinity\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "name: podcertificate-pod\n  namespace: default\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "containers:\n  - image: debian\n    name: main\n    command: [\"sleep\", \"infinity\"]\n    volumeMounts:\n    - name: my-x509-credentials\n      mountPath: /var/run/my-x509-credentials\n  serviceAccountName: default  volumes:\n  - name: my-x509-credentials\n    projected:\n      defaultMode: 0644\n      sources:\n      - podCertificate:\n          keyType: ED25519\n          signerName: coolcert.example.com/foo\n          credentialBundlePath: credentialbundle.pem\n          userAnnotations:\n            example.com/annotation1: \"value1\"\n            example.com/annotation2: \"value2\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "command: [\"sleep\", \"infinity\"]\n    image: debian\n    name: main\n    volumeMounts:\n    - name: my-x509-credentials\n      mountPath: /var/run/my-x509-credentials\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "mountPath: /var/run/my-x509-credentials\n      name: my-x509-credentials\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/storage/projected-podcertificate.yaml": [
+              {
+                "newText": "credentialBundlePath: credentialbundle.pem\n          keyType: ED25519\n          signerName: coolcert.example.com/foo\n          userAnnotations:\n            example.com/annotation1: \"value1\"\n            example.com/annotation2: \"value2\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

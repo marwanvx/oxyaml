@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/autoCompletion-34.yaml": [
+              {
+                "newText": "```Create an item of an array type `object`\n ```\n- name: test",
+                "range": {
+                  "end": {
+                    "character": 3,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/autoCompletion-34.yaml": [
+              {
+                "newText": "```Create an item of an array type `object`\n ```\n- name: test",
+                "range": {
+                  "end": {
+                    "character": 3,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

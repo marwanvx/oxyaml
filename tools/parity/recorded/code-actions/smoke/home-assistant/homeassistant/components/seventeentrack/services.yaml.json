@@ -1,0 +1,196 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "add_package:\n  fields:\n    package_tracking_number:\n      required: true\n      selector:\n        text:\n    package_friendly_name:\n      required: true\n      selector:\n        text:\n    config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\narchive_package:\n  fields:\n    package_tracking_number:\n      required: true\n      selector:\n        text:\n    config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\nget_packages:\n  fields:\n    package_state:\n      selector:\n        select:\n          multiple: true\n          options:\n            - \"not_found\"\n            - \"in_transit\"\n            - \"expired\"\n            - \"ready_to_be_picked_up\"\n            - \"undelivered\"\n            - \"delivered\"\n            - \"alert\"\n          translation_key: package_state\n    config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 47
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\n    package_state:\n      selector:\n        select:\n          multiple: true\n          options:\n            - \"not_found\"\n            - \"in_transit\"\n            - \"expired\"\n            - \"ready_to_be_picked_up\"\n            - \"undelivered\"\n            - \"delivered\"\n            - \"alert\"\n          translation_key: package_state\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrackpackage_friendly_name:\n      required: true\n      selector:\n        text:\n    package_tracking_number:\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrackpackage_tracking_number:\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 47
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 38
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "add_package:\n  fields:\n    package_tracking_number:\n      required: true\n      selector:\n        text:\n    package_friendly_name:\n      required: true\n      selector:\n        text:\n    config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\narchive_package:\n  fields:\n    package_tracking_number:\n      required: true\n      selector:\n        text:\n    config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\nget_packages:\n  fields:\n    package_state:\n      selector:\n        select:\n          multiple: true\n          options:\n            - \"not_found\"\n            - \"in_transit\"\n            - \"expired\"\n            - \"ready_to_be_picked_up\"\n            - \"undelivered\"\n            - \"delivered\"\n            - \"alert\"\n          translation_key: package_state\n    config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 47
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrack\n    package_state:\n      selector:\n        select:\n          multiple: true\n          options:\n            - \"not_found\"\n            - \"in_transit\"\n            - \"expired\"\n            - \"ready_to_be_picked_up\"\n            - \"undelivered\"\n            - \"delivered\"\n            - \"alert\"\n          translation_key: package_state\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrackpackage_friendly_name:\n      required: true\n      selector:\n        text:\n    package_tracking_number:\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/seventeentrack/services.yaml": [
+              {
+                "newText": "config_entry_id:\n      required: true\n      selector:\n        config_entry:\n          integration: seventeentrackpackage_tracking_number:\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 47
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 38
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-23.yaml": [
+              {
+                "newText": "aa:  cc: 1\n  gg: 2",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-23.yaml": [
+              {
+                "newText": "aa:  cc: 1\n  gg: 2",
+                "range": {
+                  "end": {
+                    "character": 5,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

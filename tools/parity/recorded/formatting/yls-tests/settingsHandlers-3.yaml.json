@@ -1,0 +1,5 @@
+{
+  "custom": "{\n    'schemas':\n        [\n            {\n                'name':\n                    'JSON config schema',\n                'description':\n                    'Schema to validate\n                    JSON config files',\n                'fileMatch':\n                    [\n                        '*.json',\n                        '*.jsonc',\n                        '*.json5'\n                    ],\n                'url': 'https://example.com/config.schema.json'\n            }\n        ]\n}\n",
+  "default": "{\n  \"schemas\":\n    [\n      {\n        \"name\": \"JSON config schema\",\n        \"description\": \"Schema to validate JSON config files\",\n        \"fileMatch\": [\"*.json\", \"*.jsonc\", \"*.json5\"],\n        \"url\": \"https://example.com/config.schema.json\",\n      },\n    ],\n}\n",
+  "disabled": "no-edit"
+}

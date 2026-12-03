@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-10.yaml": [
+              {
+                "newText": "one:\n  child: moo\nthree:\n  child: moo\ntwo:\n  mild: meh\n  child: moo",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-10.yaml": [
+              {
+                "newText": "child: moo\n  mild: meh",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-10.yaml": [
+              {
+                "newText": "one:\n  child: moo\nthree:\n  child: moo\ntwo:\n  mild: meh\n  child: moo",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-10.yaml": [
+              {
+                "newText": "child: moo\n  mild: meh",
+                "range": {
+                  "end": {
+                    "character": 12,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

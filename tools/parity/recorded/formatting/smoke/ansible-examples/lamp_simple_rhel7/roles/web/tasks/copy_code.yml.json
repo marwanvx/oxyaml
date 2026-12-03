@@ -1,0 +1,5 @@
+{
+  "custom": "---\n# These tasks are responsible for copying the latest dev/production code from\n# the version control system.\n\n- name: Copy the code from repository\n  git:\n      repo={{ repository }}\n      dest=/var/www/html/\n\n- name: Creates the index.php file\n  template:\n      src=index.php.j2\n      dest=/var/www/html/index.php\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

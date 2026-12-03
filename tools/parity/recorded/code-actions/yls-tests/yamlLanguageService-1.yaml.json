@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlLanguageService-1.yaml": [
+              {
+                "newText": "\nundefined- my.schema.uri",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlLanguageService-1.yaml": [
+              {
+                "newText": "\nundefined- my.schema.uri",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

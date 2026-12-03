@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 5.0.1\ndeprecated: true\ndescription: DEPRECATED Apache Kafka is publish-subscribe messaging rethought as a distributed\n  commit log.\nhome: https://kafka.apache.org/\nicon: https://kafka.apache.org/images/logo.pngkeywords:\n- kafka\n- zookeeper\n- kafka statefulset\nname: kafkasources:\n- https://github.com/kubernetes/charts/tree/master/incubator/zookeeper\n- https://github.com/Yolean/kubernetes-kafka\n- https://github.com/confluentinc/cp-docker-images\n- https://github.com/apache/kafka\nversion: 0.21.5\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/incubator/kafka/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 5.0.1\ndeprecated: true\ndescription: DEPRECATED Apache Kafka is publish-subscribe messaging rethought as a distributed\n  commit log.\nhome: https://kafka.apache.org/\nicon: https://kafka.apache.org/images/logo.pngkeywords:\n- kafka\n- zookeeper\n- kafka statefulset\nname: kafkasources:\n- https://github.com/kubernetes/charts/tree/master/incubator/zookeeper\n- https://github.com/Yolean/kubernetes-kafka\n- https://github.com/confluentinc/cp-docker-images\n- https://github.com/apache/kafka\nversion: 0.21.5\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "{\n    'oneOf':\n        [\n            {\n                '$ref': '_definitions.json#/definitions/io.k8s.api.rbac.v1.RoleBinding'\n            }\n        ]\n}\n",
+  "default": "{\n  \"oneOf\":\n    [\n      {\n        \"$ref\": \"_definitions.json#/definitions/io.k8s.api.rbac.v1.RoleBinding\",\n      },\n    ],\n}\n",
+  "disabled": "no-edit"
+}

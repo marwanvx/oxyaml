@@ -1,0 +1,242 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "fields:\n    summary:\n      required: true\n      example: \"Department Party\"\n      selector:\n        text:\n    description:\n      example: \"Meeting to provide technical review for 'Phoenix' design.\"\n      selector:\n        text:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n    end_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    start_date:\n      example: \"2022-03-22\"\n      selector:\n        date:\n    end_date:\n      example: \"2022-03-23\"\n      selector:\n        date:\n    in:\n      example: '{\"days\": 2} or {\"weeks\": 2}'\n    location:\n      example: \"Conference Room - F123, Bldg. 002\"\n      selector:\n        text:\n  target:\n    entity:\n      domain: calendar\n      supported_features:\n        - calendar.CalendarEntityFeature.CREATE_EVENT\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "description:\n      example: \"Meeting to provide technical review for 'Phoenix' design.\"\n      selector:\n        text:\n    end_date:\n      example: \"2022-03-23\"\n      selector:\n        date:\n    end_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    in:\n      example: '{\"days\": 2} or {\"weeks\": 2}'location:\n      example: \"Conference Room - F123, Bldg. 002\"\n      selector:\n        text:\nstart_date:\n      example: \"2022-03-22\"\n      selector:\n        date:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n        summary:\n      required: true\n      example: \"Department Party\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "example: \"Department Party\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "fields:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n    end_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    duration:\n      selector:\n        duration:\n  target:\n    entity:\n      domain: calendar",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 39
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "duration:\n      selector:\n        duration:\nend_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n    ",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 43
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "fields:\n    summary:\n      required: true\n      example: \"Department Party\"\n      selector:\n        text:\n    description:\n      example: \"Meeting to provide technical review for 'Phoenix' design.\"\n      selector:\n        text:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n    end_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    start_date:\n      example: \"2022-03-22\"\n      selector:\n        date:\n    end_date:\n      example: \"2022-03-23\"\n      selector:\n        date:\n    in:\n      example: '{\"days\": 2} or {\"weeks\": 2}'\n    location:\n      example: \"Conference Room - F123, Bldg. 002\"\n      selector:\n        text:\n  target:\n    entity:\n      domain: calendar\n      supported_features:\n        - calendar.CalendarEntityFeature.CREATE_EVENT\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "description:\n      example: \"Meeting to provide technical review for 'Phoenix' design.\"\n      selector:\n        text:\n    end_date:\n      example: \"2022-03-23\"\n      selector:\n        date:\n    end_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    in:\n      example: '{\"days\": 2} or {\"weeks\": 2}'location:\n      example: \"Conference Room - F123, Bldg. 002\"\n      selector:\n        text:\nstart_date:\n      example: \"2022-03-22\"\n      selector:\n        date:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n        summary:\n      required: true\n      example: \"Department Party\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "example: \"Department Party\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "fields:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n    end_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    duration:\n      selector:\n        duration:\n  target:\n    entity:\n      domain: calendar",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 39
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/calendar/services.yaml": [
+              {
+                "newText": "duration:\n      selector:\n        duration:\nend_date_time:\n      example: \"2022-03-22 22:00:00\"\n      selector:\n        datetime:\n    start_date_time:\n      example: \"2022-03-22 20:00:00\"\n      selector:\n        datetime:\n    ",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 43
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

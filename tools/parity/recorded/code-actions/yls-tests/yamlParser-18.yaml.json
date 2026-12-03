@@ -1,0 +1,366 @@
+{
+  "default": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&c\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 5
+              },
+              "start": {
+                "character": 3,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &c"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&o\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 8
+              },
+              "start": {
+                "character": 3,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &o"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&c\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 5
+              },
+              "start": {
+                "character": 3,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &c"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&o\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 8
+              },
+              "start": {
+                "character": 3,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &o"
+      }
+    ]
+  },
+  "style": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&c\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 5
+              },
+              "start": {
+                "character": 3,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &c"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&o\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 8
+              },
+              "start": {
+                "character": 3,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &o"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&c\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 5
+              },
+              "start": {
+                "character": 3,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &c"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&o\"",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 8
+              },
+              "start": {
+                "character": 3,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlParser-18.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 3,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &o"
+      }
+    ]
+  }
+}

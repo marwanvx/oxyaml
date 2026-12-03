@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Namespace\nmetadata:\n    name: my-baseline-namespace\n    labels:\n        pod-security.kubernetes.io/enforce: baseline\n        pod-security.kubernetes.io/enforce-version: latest\n        pod-security.kubernetes.io/warn: baseline\n        pod-security.kubernetes.io/warn-version: latest\n",
+  "default": "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: my-baseline-namespace\n  labels:\n    pod-security.kubernetes.io/enforce: baseline\n    pod-security.kubernetes.io/enforce-version: latest\n    pod-security.kubernetes.io/warn: baseline\n    pod-security.kubernetes.io/warn-version: latest\n",
+  "disabled": "no-edit"
+}

@@ -1,0 +1,426 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "multi-ecosystem-groups:\n  infrastructure:\n    schedule:\n      interval: weekly\n      day: monday\n      time: '09:00'\n      timezone: America/New_York\n    assignees:\n      - platform-team\n    labels:\n      - infrastructure\n      - dependencies\n    milestone: 10\n    target-branch: develop\n    commit-message:\n      prefix: infra\n      include: scope\n    pull-request-branch-name:\n      separator: '-'\n  full-stack:\n    schedule:\n      interval: daily\n    assignees:\n      - full-stack-team\n    labels:\n      - full-stack\nupdates:\n  - package-ecosystem: docker\n    directory: /\n    schedule:\n      interval: daily\n    patterns:\n      - '*'\n    assignees:\n      - docker-admin\n    labels:\n      - docker\n    multi-ecosystem-group: infrastructure\n\n  - package-ecosystem: npm\n    directory: /frontend\n    schedule:\n      interval: daily\n    patterns:\n      - react\n      - lodash\n      - '@types/*'\n    labels:\n      - frontend\n    multi-ecosystem-group: full-stack\n\n  - package-ecosystem: bundler\n    directory: /backend\n    schedule:\n      interval: daily\n    patterns:\n      - rails\n      - pg\n      - sidekiq\n    assignees:\n      - backend-dev\n    multi-ecosystem-group: full-stack\nversion: 2",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 67
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "full-stack:\n    schedule:\n      interval: daily\n    assignees:\n      - full-stack-team\n    labels:\n      - full-stack\n  infrastructure:\n    schedule:\n      interval: weekly\n      day: monday\n      time: '09:00'\n      timezone: America/New_York\n    assignees:\n      - platform-team\n    labels:\n      - infrastructure\n      - dependencies\n    milestone: 10\n    target-branch: develop\n    commit-message:\n      prefix: infra\n      include: scope\n    pull-request-branch-name:\n      separator: '-'",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - platform-team\n    commit-message:\n      prefix: infra\n      include: scope    labels:\n      - infrastructure\n      - dependencies\n    milestone: 10\n    pull-request-branch-name:\n      separator: '-'\n    schedule:\n      interval: weekly\n      day: monday\n      time: '09:00'\n      timezone: America/New_York\n    target-branch: develop\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "day: monday\n      interval: weekly\n      time: '09:00'\n      timezone: America/New_York\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "include: scope\n      prefix: infra\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - full-stack-team\n    labels:\n      - full-stack\n    schedule:\n      interval: daily",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - docker-admin\n    directory: /\n    labels:\n      - docker\n    multi-ecosystem-group: infrastructure    package-ecosystem: docker    patterns:\n      - '*'\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "directory: /frontend\n    labels:\n      - frontend\n    multi-ecosystem-group: full-stack\n    package-ecosystem: npm    patterns:\n      - react\n      - lodash\n      - '@types/*'\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 55
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 44
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - backend-dev\n    directory: /backend\n    multi-ecosystem-group: full-stack\n    package-ecosystem: bundler    patterns:\n      - rails\n      - pg\n      - sidekiq\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 67
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "multi-ecosystem-groups:\n  infrastructure:\n    schedule:\n      interval: weekly\n      day: monday\n      time: '09:00'\n      timezone: America/New_York\n    assignees:\n      - platform-team\n    labels:\n      - infrastructure\n      - dependencies\n    milestone: 10\n    target-branch: develop\n    commit-message:\n      prefix: infra\n      include: scope\n    pull-request-branch-name:\n      separator: '-'\n\n  full-stack:\n    schedule:\n      interval: daily\n    assignees:\n      - full-stack-team\n    labels:\n      - full-stack\nupdates:\n  - package-ecosystem: docker\n    directory: /\n    schedule:\n      interval: daily\n    patterns:\n      - '*'\n    assignees:\n      - docker-admin\n    labels:\n      - docker\n    multi-ecosystem-group: infrastructure\n\n  - package-ecosystem: npm\n    directory: /frontend\n    schedule:\n      interval: daily\n    patterns:\n      - react\n      - lodash\n      - '@types/*'\n    labels:\n      - frontend\n    multi-ecosystem-group: full-stack\n\n  - package-ecosystem: bundler\n    directory: /backend\n    schedule:\n      interval: daily\n    patterns:\n      - rails\n      - pg\n      - sidekiq\n    assignees:\n      - backend-dev\n    multi-ecosystem-group: full-stack\nversion: 2",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 67
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "full-stack:\n    schedule:\n      interval: daily\n    assignees:\n      - full-stack-team\n    labels:\n      - full-stack\n  infrastructure:\n    schedule:\n      interval: weekly\n      day: monday\n      time: '09:00'\n      timezone: America/New_York\n    assignees:\n      - platform-team\n    labels:\n      - infrastructure\n      - dependencies\n    milestone: 10\n    target-branch: develop\n    commit-message:\n      prefix: infra\n      include: scope\n    pull-request-branch-name:\n      separator: '-'",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - platform-team\n    commit-message:\n      prefix: infra\n      include: scope    labels:\n      - infrastructure\n      - dependencies\n    milestone: 10\n    pull-request-branch-name:\n      separator: '-'\n    schedule:\n      interval: weekly\n      day: monday\n      time: '09:00'\n      timezone: America/New_York\n    target-branch: develop\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "day: monday\n      interval: weekly\n      time: '09:00'\n      timezone: America/New_York\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "include: scope\n      prefix: infra\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - full-stack-team\n    labels:\n      - full-stack\n    schedule:\n      interval: daily",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - docker-admin\n    directory: /\n    labels:\n      - docker\n    multi-ecosystem-group: infrastructure    package-ecosystem: docker    patterns:\n      - '*'\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "directory: /frontend\n    labels:\n      - frontend\n    multi-ecosystem-group: full-stack\n    package-ecosystem: npm    patterns:\n      - react\n      - lodash\n      - '@types/*'\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 55
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 44
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/dependabot-2.0/multi-ecosystem-groups.full-featured.yaml": [
+              {
+                "newText": "assignees:\n      - backend-dev\n    directory: /backend\n    multi-ecosystem-group: full-stack\n    package-ecosystem: bundler    patterns:\n      - rails\n      - pg\n      - sidekiq\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 67
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

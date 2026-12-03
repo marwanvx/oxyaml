@@ -1,0 +1,380 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "archive:\n  - some-file.txt\n  - target/*.jar\nenvironment:\n  my_env_var: value\n  ANOTHER_VAR: value\n  __CFBundleIdentifier: some valuejenkinsEnvironment:\n  - SOME_VALID_VALUE\noutput:\n  docker:\n    dockerfile: path/to/Dockerfile\n    image_name: my-image\n    publish:\n      branch: '^master$'\n      registry: http://my-docker-registry.com\n      credentials: SECRET\n\n  helm:\n    path: k8s/project-name\n    updates:\n      - file: Chart.yaml\n        properties:\n          - key: chartVersion\n            value: asdf\n      - file: Another.yaml\n        properties:\n          - key: something\n            env: SOME_VALID_VALUE\n    publish:\n      branch: '^master$|^release/.+$'\n      repository: http://remote-host.com/image-name:tag\n      credentials: SECRETproject:\n  name: some-project\n  type: npmservices:\n  - Elasticsearch\n  - Mysql\n  - Mssql\nstages:\n  my stage:\n    steps:\n      - echo first\n  another:\n    steps:\n      - npm run lint\n  Another step:\n    when:\n      branch: '^master$'\n    steps:\n      - echo last\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "__CFBundleIdentifier: some value\n  ANOTHER_VAR: value\n  my_env_var: value\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "another:\n    steps:\n      - npm run lint\n  Another step:\n    when:\n      branch: '^master$'\n    steps:\n      - echo last\n  my stage:\n    steps:\n      - echo first\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "steps:\n      - echo last\n    when:\n      branch: '^master$'",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "branch: '^master$'\n      credentials: SECRET\n      registry: http://my-docker-registry.com\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 40
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "path: k8s/project-name\n    publish:\n      branch: '^master$|^release/.+$'\n      repository: http://remote-host.com/image-name:tag\n      credentials: SECRET    updates:\n      - file: Chart.yaml\n        properties:\n          - key: chartVersion\n            value: asdf\n      - file: Another.yaml\n        properties:\n          - key: something\n            env: SOME_VALID_VALUE\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "env: SOME_VALID_VALUE\n            key: something\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 55
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 53
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "branch: '^master$|^release/.+$'\n      credentials: SECRET\n      repository: http://remote-host.com/image-name:tag\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "archive:\n  - some-file.txt\n  - target/*.jar\nenvironment:\n  my_env_var: value\n  ANOTHER_VAR: value\n  __CFBundleIdentifier: some valuejenkinsEnvironment:\n  - SOME_VALID_VALUE\noutput:\n  docker:\n    dockerfile: path/to/Dockerfile\n    image_name: my-image\n    publish:\n      branch: '^master$'\n      registry: http://my-docker-registry.com\n      credentials: SECRET\n\n  helm:\n    path: k8s/project-name\n    updates:\n      - file: Chart.yaml\n        properties:\n          - key: chartVersion\n            value: asdf\n      - file: Another.yaml\n        properties:\n          - key: something\n            env: SOME_VALID_VALUE\n    publish:\n      branch: '^master$|^release/.+$'\n      repository: http://remote-host.com/image-name:tag\n      credentials: SECRETproject:\n  name: some-project\n  type: npmservices:\n  - Elasticsearch\n  - Mysql\n  - Mssql\nstages:\n  my stage:\n    steps:\n      - echo first\n  another:\n    steps:\n      - npm run lint\n  Another step:\n    when:\n      branch: '^master$'\n    steps:\n      - echo last\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "__CFBundleIdentifier: some value\n  ANOTHER_VAR: value\n  my_env_var: value\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "another:\n    steps:\n      - npm run lint\n  Another step:\n    when:\n      branch: '^master$'\n    steps:\n      - echo last\n  my stage:\n    steps:\n      - echo first\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "steps:\n      - echo last\n    when:\n      branch: '^master$'",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "branch: '^master$'\n      credentials: SECRET\n      registry: http://my-docker-registry.com\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 40
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "path: k8s/project-name\n    publish:\n      branch: '^master$|^release/.+$'\n      repository: http://remote-host.com/image-name:tag\n      credentials: SECRET    updates:\n      - file: Chart.yaml\n        properties:\n          - key: chartVersion\n            value: asdf\n      - file: Another.yaml\n        properties:\n          - key: something\n            env: SOME_VALID_VALUE\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "env: SOME_VALID_VALUE\n            key: something\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 55
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 53
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/bxci.schema-1.0.1/bxci-no-config.yml": [
+              {
+                "newText": "branch: '^master$|^release/.+$'\n      credentials: SECRET\n      repository: http://remote-host.com/image-name:tag\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "extraArgs: {}\n\n## Container image\n##\nimage:\n    repository: k8s.gcr.io/spartakus-amd64\n    tag: v1.0.0\n    pullPolicy: IfNotPresent\n\n## Node labels for pod assignment\n## Ref: https://kubernetes.io/docs/user-guide/node-selection/\n##\nnodeSelector: {}\n\n## Annotations to be added to pods\n##\npodAnnotations: {}\n\nreplicaCount: 1\n\n## Resource requests and limits\n## Ref: http://kubernetes.io/docs/user-guide/compute-resources/\n##\nresources: {}\n    # limits:\n    #   cpu: 2m\n    #   memory: 8Mi\n    # requests:\n    #   cpu: 2m\n    #   memory: 8Mi\n\n## A version 4 UUID to uniquely identify the cluster\n## If not provided, Helm will generate automatically at install-time.\n##\nuuid: ''\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

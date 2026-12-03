@@ -1,0 +1,1116 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "reset_gateway:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n\nsend_transparent_command:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    transp_cmd:\n      required: true\n      selector:\n        text:\n    transp_arg:\n      required: true\n      selector:\n        text:\nset_central_heating_ovrd:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    ch_override:\n      required: true\n      selector:\n        boolean:\n\nset_clock:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    date:\n      example: \"2018-10-23\"\n      selector:\n        text:\n    time:\n      example: \"19:34\"\n      selector:\n        text:\n\nset_control_setpoint:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 90\n          step: 0.1\n          unit_of_measurement: \"°\"set_gpio_mode:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    id:\n      required: true\n      selector:\n        select:\n          options:\n            - \"A\"\n            - \"B\"\n    mode:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 7\nset_hot_water_ovrd:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    dhw_override:\n      required: true\n      example: \"1\"\n      selector:\n        text:\n\nset_hot_water_setpoint:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 90\n          step: 0.1\n          unit_of_measurement: \"°\"set_led_mode:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    id:\n      required: true\n      selector:\n        select:\n          options:\n            - \"A\"\n            - \"B\"\n            - \"C\"\n            - \"D\"\n            - \"E\"\n            - \"F\"\n    mode:\n      required: true\n      selector:\n        select:\n          options:\n            - \"B\"\n            - \"C\"\n            - \"E\"\n            - \"F\"\n            - \"H\"\n            - \"M\"\n            - \"O\"\n            - \"P\"\n            - \"R\"\n            - \"T\"\n            - \"W\"\n            - \"X\"\nset_max_modulation:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    level:\n      required: true\n      selector:\n        number:\n          min: -1\n          max: 100\nset_outside_temperature:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: -40\n          max: 99\n          unit_of_measurement: \"°\"\nset_setback_temperature:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 30\n          step: 0.1\n          unit_of_measurement: \"°\"",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 199
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "ch_override:\n      required: true\n      selector:\n        boolean:\n\ngateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 12
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "date:\n      example: \"2018-10-23\"\n      selector:\n        text:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    time:\n      example: \"19:34\"\n      selector:\n        text:\n\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 36
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 28
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 90\n          min: 0\n          step: 0.1\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 49
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "dhw_override:\n      required: true\n      example: \"1\"\n      selector:\n        text:\n\ngateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 65
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 60
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 57
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"1\"\n      required: true\n      selector:\n        text:\n\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 65
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 62
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 73
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 90\n          min: 0\n          step: 0.1\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 82
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 78
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 89
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 86
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 7\n          min: 0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 103
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 101
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 110
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 107
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 146
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 143
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 100\n          min: -1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 153
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 151
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 160
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 157
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 99\n          min: -40\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 168
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 165
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 175
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 172
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 30\n          min: 0\n          step: 0.1\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 184
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 180
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    transp_arg:\n      required: true\n      selector:\n        text:\ntransp_cmd:\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 199
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 187
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 191
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 188
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "reset_gateway:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n\nsend_transparent_command:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    transp_cmd:\n      required: true\n      selector:\n        text:\n    transp_arg:\n      required: true\n      selector:\n        text:\nset_central_heating_ovrd:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    ch_override:\n      required: true\n      selector:\n        boolean:\n\nset_clock:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    date:\n      example: \"2018-10-23\"\n      selector:\n        text:\n    time:\n      example: \"19:34\"\n      selector:\n        text:\n\nset_control_setpoint:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 90\n          step: 0.1\n          unit_of_measurement: \"°\"set_gpio_mode:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    id:\n      required: true\n      selector:\n        select:\n          options:\n            - \"A\"\n            - \"B\"\n    mode:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 7\nset_hot_water_ovrd:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    dhw_override:\n      required: true\n      example: \"1\"\n      selector:\n        text:\n\nset_hot_water_setpoint:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 90\n          step: 0.1\n          unit_of_measurement: \"°\"set_led_mode:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    id:\n      required: true\n      selector:\n        select:\n          options:\n            - \"A\"\n            - \"B\"\n            - \"C\"\n            - \"D\"\n            - \"E\"\n            - \"F\"\n    mode:\n      required: true\n      selector:\n        select:\n          options:\n            - \"B\"\n            - \"C\"\n            - \"E\"\n            - \"F\"\n            - \"H\"\n            - \"M\"\n            - \"O\"\n            - \"P\"\n            - \"R\"\n            - \"T\"\n            - \"W\"\n            - \"X\"\nset_max_modulation:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    level:\n      required: true\n      selector:\n        number:\n          min: -1\n          max: 100\nset_outside_temperature:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: -40\n          max: 99\n          unit_of_measurement: \"°\"\nset_setback_temperature:\n  fields:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    temperature:\n      required: true\n      selector:\n        number:\n          min: 0\n          max: 30\n          step: 0.1\n          unit_of_measurement: \"°\"",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 199
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "ch_override:\n      required: true\n      selector:\n        boolean:\n\ngateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 12
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "date:\n      example: \"2018-10-23\"\n      selector:\n        text:\n    gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    time:\n      example: \"19:34\"\n      selector:\n        text:\n\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 36
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 28
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 90\n          min: 0\n          step: 0.1\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 49
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "dhw_override:\n      required: true\n      example: \"1\"\n      selector:\n        text:\n\ngateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 65
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 60
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 57
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"1\"\n      required: true\n      selector:\n        text:\n\n",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 65
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 62
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 73
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 90\n          min: 0\n          step: 0.1\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 82
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 78
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 89
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 86
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 7\n          min: 0\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 103
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 101
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 110
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 107
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 146
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 143
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 100\n          min: -1\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 153
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 151
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 160
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 157
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 99\n          min: -40\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 168
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 165
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 175
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 172
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "max: 30\n          min: 0\n          step: 0.1\n          unit_of_measurement: \"°\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 184
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 180
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "gateway_id:\n      required: true\n      example: \"opentherm_gateway\"\n      selector:\n        text:\n    transp_arg:\n      required: true\n      selector:\n        text:\ntransp_cmd:\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 199
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 187
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/opentherm_gw/services.yaml": [
+              {
+                "newText": "example: \"opentherm_gateway\"\n      required: true\n      selector:\n        text:\n    ",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 191
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 188
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

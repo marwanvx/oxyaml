@@ -1,0 +1,5 @@
+{
+  "custom": "foo-two-default:\n    - ${1:foo-two-default}\n",
+  "default": "foo-two-default:\n  - ${1:foo-two-default}\n",
+  "disabled": "no-edit"
+}

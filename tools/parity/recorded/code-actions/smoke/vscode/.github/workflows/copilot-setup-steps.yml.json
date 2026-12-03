@@ -1,0 +1,564 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "jobs:\n  # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.\n  copilot-setup-steps:\n    runs-on: vscode-large-runners-ubuntu-8-core\n    # Set the permissions to the lowest permissions possible needed for your steps.\n    # Copilot will be given its own token for its operations.\n    permissions:\n      # If you want to clone the repository as part of your setup steps, for example to install dependencies, you'll need the `contents: read` permission. If you don't clone the repository in your setup steps, Copilot will do this for you automatically after the steps complete.\n      contents: read\n    # You can define any steps you want, and they will run before the agent starts.\n    # If you do not check out your code, Copilot will do this for you.\n    steps:\n      - name: Checkout microsoft/vscode\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version-file: .nvmrc\n\n      - name: Setup pnpm\n        uses: ./.github/actions/setup-pnpm\n\n      - name: Setup system services\n        run: |\n          set -e\n          # Start X server\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config \\\n            xvfb \\\n            libgtk-3-0 \\\n            libxkbfile-dev \\\n            libkrb5-dev \\\n            libgbm1 \\\n            rpm\n          sudo cp build/azure-pipelines/linux/xvfb.init /etc/init.d/xvfb\n          sudo chmod +x /etc/init.d/xvfb\n          sudo update-rc.d xvfb defaults\n          sudo service xvfb start\n\n      - name: Restore pnpm store cache\n        # Copilot runs these steps from main against the pull request head. A head from before\n        # this action existed, or a release branch without it, installs without the cached store.\n        if: hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''\n        uses: ./.github/actions/restore-pnpm-store\n        with:\n          key-prefix: pnpm-store-linux\n\n      - name: Install build dependencies\n        working-directory: build\n        run: |\n          set -e\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Install dependencies\n        run: |\n          set -e\n\n          source ./build/azure-pipelines/linux/setup-env.sh\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          npm_config_arch: x64\n          VSCODE_ARCH: x64\n          ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Create .build folder\n        run: mkdir -p .build\n\n      - name: Prepare built-in extensions cache key\n        run: node build/azure-pipelines/common/computeBuiltInDepsCacheKey.ts > .build/builtindepshash\n\n      - name: Restore built-in extensions cache\n        id: cache-builtin-extensions\n        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n        with:\n          enableCrossOsArchive: true\n          path: .build/builtInExtensions\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n\n      - name: Download built-in extensions\n        if: steps.cache-builtin-extensions.outputs.cache-hit != 'true'\n        run: node build/lib/builtInExtensions.ts\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Download Electron and Playwright\n        run: |\n          set -e\n\n          for i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n            if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n              echo \"Download successful on attempt $i\"\n              break\n            fi\n\n            if [ $i -eq 3 ]; then\n              echo \"Download failed after 3 attempts\" >&2\n              exit 1\n            fi\n\n            echo \"Download failed on attempt $i, retrying...\"\n            sleep 5 # optional: add a small delay between retries\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n# Automatically run the setup steps when they are changed to allow for easy validation, and\n# allow manual testing through the repository's \"Actions\" tab\nname: \"Copilot Setup Steps\"on:\n  workflow_dispatch:\n  push:\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\n  pull_request:\n    branches:\n      - main\n      - 'release/*'\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\npermissions: {}",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 147
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "pull_request:\n    branches:\n      - main\n      - 'release/*'\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\npush:\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\n  workflow_dispatch:\n  ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "permissions:\n      # If you want to clone the repository as part of your setup steps, for example to install dependencies, you'll need the `contents: read` permission. If you don't clone the repository in your setup steps, Copilot will do this for you automatically after the steps complete.\n      contents: read\n    # Set the permissions to the lowest permissions possible needed for your steps.\n    # Copilot will be given its own token for its operations.\n    runs-on: vscode-large-runners-ubuntu-8-core\n    # You can define any steps you want, and they will run before the agent starts.\n    # If you do not check out your code, Copilot will do this for you.\n    steps:\n      - name: Checkout microsoft/vscode\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version-file: .nvmrc\n\n      - name: Setup pnpm\n        uses: ./.github/actions/setup-pnpm\n\n      - name: Setup system services\n        run: |\n          set -e\n          # Start X server\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config \\\n            xvfb \\\n            libgtk-3-0 \\\n            libxkbfile-dev \\\n            libkrb5-dev \\\n            libgbm1 \\\n            rpm\n          sudo cp build/azure-pipelines/linux/xvfb.init /etc/init.d/xvfb\n          sudo chmod +x /etc/init.d/xvfb\n          sudo update-rc.d xvfb defaults\n          sudo service xvfb start\n\n      - name: Restore pnpm store cache\n        # Copilot runs these steps from main against the pull request head. A head from before\n        # this action existed, or a release branch without it, installs without the cached store.\n        if: hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''\n        uses: ./.github/actions/restore-pnpm-store\n        with:\n          key-prefix: pnpm-store-linux\n\n      - name: Install build dependencies\n        working-directory: build\n        run: |\n          set -e\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Install dependencies\n        run: |\n          set -e\n\n          source ./build/azure-pipelines/linux/setup-env.sh\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          npm_config_arch: x64\n          VSCODE_ARCH: x64\n          ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Create .build folder\n        run: mkdir -p .build\n\n      - name: Prepare built-in extensions cache key\n        run: node build/azure-pipelines/common/computeBuiltInDepsCacheKey.ts > .build/builtindepshash\n\n      - name: Restore built-in extensions cache\n        id: cache-builtin-extensions\n        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n        with:\n          enableCrossOsArchive: true\n          path: .build/builtInExtensions\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n\n      - name: Download built-in extensions\n        if: steps.cache-builtin-extensions.outputs.cache-hit != 'true'\n        run: node build/lib/builtInExtensions.ts\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Download Electron and Playwright\n        run: |\n          set -e\n\n          for i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n            if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n              echo \"Download successful on attempt $i\"\n              break\n            fi\n\n            if [ $i -eq 3 ]; then\n              echo \"Download failed after 3 attempts\" >&2\n              exit 1\n            fi\n\n            echo \"Download failed on attempt $i, retrying...\"\n            sleep 5 # optional: add a small delay between retries\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 147
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "if: hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''\n        # Copilot runs these steps from main against the pull request head. A head from before\n        # this action existed, or a release branch without it, installs without the cached store.\n        name: Restore pnpm store cache\n        uses: ./.github/actions/restore-pnpm-store\n        with:\n          key-prefix: pnpm-store-linux\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 69
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 62
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        name: Install build dependencies\n        run: |\n          set -e\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        working-directory: build\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          npm_config_arch: x64\n          VSCODE_ARCH: x64\n          ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        name: Install dependencies\n        run: |\n          set -e\n\n          source ./build/azure-pipelines/linux/setup-env.sh\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 106
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 86
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          npm_config_arch: x64\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          VSCODE_ARCH: x64\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 106
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 101
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "id: cache-builtin-extensions\n        name: Restore built-in extensions cache\n        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n        with:\n          enableCrossOsArchive: true\n          path: .build/builtInExtensions\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 120
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 113
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "enableCrossOsArchive: true\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n          path: .build/builtInExtensions\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 120
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 117
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        if: steps.cache-builtin-extensions.outputs.cache-hit != 'true'\n        name: Download built-in extensions\n        run: node build/lib/builtInExtensions.ts\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 126
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 121
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        name: Download Electron and Playwright\n        run: |\n          set -e\n\n          for i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n            if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n              echo \"Download successful on attempt $i\"\n              break\n            fi\n\n            if [ $i -eq 3 ]; then\n              echo \"Download failed after 3 attempts\" >&2\n              exit 1\n            fi\n\n            echo \"Download failed on attempt $i, retrying...\"\n            sleep 5 # optional: add a small delay between retries\n          done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 147
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 127
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "jobs:\n  # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.\n  copilot-setup-steps:\n    runs-on: vscode-large-runners-ubuntu-8-core\n\n    # Set the permissions to the lowest permissions possible needed for your steps.\n    # Copilot will be given its own token for its operations.\n    permissions:\n      # If you want to clone the repository as part of your setup steps, for example to install dependencies, you'll need the `contents: read` permission. If you don't clone the repository in your setup steps, Copilot will do this for you automatically after the steps complete.\n      contents: read\n\n    # You can define any steps you want, and they will run before the agent starts.\n    # If you do not check out your code, Copilot will do this for you.\n    steps:\n      - name: Checkout microsoft/vscode\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version-file: .nvmrc\n\n      - name: Setup pnpm\n        uses: ./.github/actions/setup-pnpm\n\n      - name: Setup system services\n        run: |\n          set -e\n          # Start X server\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config \\\n            xvfb \\\n            libgtk-3-0 \\\n            libxkbfile-dev \\\n            libkrb5-dev \\\n            libgbm1 \\\n            rpm\n          sudo cp build/azure-pipelines/linux/xvfb.init /etc/init.d/xvfb\n          sudo chmod +x /etc/init.d/xvfb\n          sudo update-rc.d xvfb defaults\n          sudo service xvfb start\n\n      - name: Restore pnpm store cache\n        # Copilot runs these steps from main against the pull request head. A head from before\n        # this action existed, or a release branch without it, installs without the cached store.\n        if: hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''\n        uses: ./.github/actions/restore-pnpm-store\n        with:\n          key-prefix: pnpm-store-linux\n\n      - name: Install build dependencies\n        working-directory: build\n        run: |\n          set -e\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Install dependencies\n        run: |\n          set -e\n\n          source ./build/azure-pipelines/linux/setup-env.sh\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          npm_config_arch: x64\n          VSCODE_ARCH: x64\n          ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Create .build folder\n        run: mkdir -p .build\n\n      - name: Prepare built-in extensions cache key\n        run: node build/azure-pipelines/common/computeBuiltInDepsCacheKey.ts > .build/builtindepshash\n\n      - name: Restore built-in extensions cache\n        id: cache-builtin-extensions\n        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n        with:\n          enableCrossOsArchive: true\n          path: .build/builtInExtensions\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n\n      - name: Download built-in extensions\n        if: steps.cache-builtin-extensions.outputs.cache-hit != 'true'\n        run: node build/lib/builtInExtensions.ts\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Download Electron and Playwright\n        run: |\n          set -e\n\n          for i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n            if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n              echo \"Download successful on attempt $i\"\n              break\n            fi\n\n            if [ $i -eq 3 ]; then\n              echo \"Download failed after 3 attempts\" >&2\n              exit 1\n            fi\n\n            echo \"Download failed on attempt $i, retrying...\"\n            sleep 5 # optional: add a small delay between retries\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n# Automatically run the setup steps when they are changed to allow for easy validation, and\n# allow manual testing through the repository's \"Actions\" tab\nname: \"Copilot Setup Steps\"on:\n  workflow_dispatch:\n  push:\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\n  pull_request:\n    branches:\n      - main\n      - 'release/*'\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\npermissions: {}",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 147
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "pull_request:\n    branches:\n      - main\n      - 'release/*'\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\npush:\n    paths:\n      - .github/workflows/copilot-setup-steps.yml\n  workflow_dispatch:\n  ",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "permissions:\n      # If you want to clone the repository as part of your setup steps, for example to install dependencies, you'll need the `contents: read` permission. If you don't clone the repository in your setup steps, Copilot will do this for you automatically after the steps complete.\n      contents: read\n    # Set the permissions to the lowest permissions possible needed for your steps.\n    # Copilot will be given its own token for its operations.\n    runs-on: vscode-large-runners-ubuntu-8-core\n    # You can define any steps you want, and they will run before the agent starts.\n    # If you do not check out your code, Copilot will do this for you.\n    steps:\n      - name: Checkout microsoft/vscode\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version-file: .nvmrc\n\n      - name: Setup pnpm\n        uses: ./.github/actions/setup-pnpm\n\n      - name: Setup system services\n        run: |\n          set -e\n          # Start X server\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update\n          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config \\\n            xvfb \\\n            libgtk-3-0 \\\n            libxkbfile-dev \\\n            libkrb5-dev \\\n            libgbm1 \\\n            rpm\n          sudo cp build/azure-pipelines/linux/xvfb.init /etc/init.d/xvfb\n          sudo chmod +x /etc/init.d/xvfb\n          sudo update-rc.d xvfb defaults\n          sudo service xvfb start\n\n      - name: Restore pnpm store cache\n        # Copilot runs these steps from main against the pull request head. A head from before\n        # this action existed, or a release branch without it, installs without the cached store.\n        if: hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''\n        uses: ./.github/actions/restore-pnpm-store\n        with:\n          key-prefix: pnpm-store-linux\n\n      - name: Install build dependencies\n        working-directory: build\n        run: |\n          set -e\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Install dependencies\n        run: |\n          set -e\n\n          source ./build/azure-pipelines/linux/setup-env.sh\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        env:\n          npm_config_arch: x64\n          VSCODE_ARCH: x64\n          ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Create .build folder\n        run: mkdir -p .build\n\n      - name: Prepare built-in extensions cache key\n        run: node build/azure-pipelines/common/computeBuiltInDepsCacheKey.ts > .build/builtindepshash\n\n      - name: Restore built-in extensions cache\n        id: cache-builtin-extensions\n        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n        with:\n          enableCrossOsArchive: true\n          path: .build/builtInExtensions\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n\n      - name: Download built-in extensions\n        if: steps.cache-builtin-extensions.outputs.cache-hit != 'true'\n        run: node build/lib/builtInExtensions.ts\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Download Electron and Playwright\n        run: |\n          set -e\n\n          for i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n            if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n              echo \"Download successful on attempt $i\"\n              break\n            fi\n\n            if [ $i -eq 3 ]; then\n              echo \"Download failed after 3 attempts\" >&2\n              exit 1\n            fi\n\n            echo \"Download failed on attempt $i, retrying...\"\n            sleep 5 # optional: add a small delay between retries\n          done\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 147
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "if: hashFiles('.github/actions/restore-pnpm-store/action.yml') != ''\n        # Copilot runs these steps from main against the pull request head. A head from before\n        # this action existed, or a release branch without it, installs without the cached store.\n        name: Restore pnpm store cache\n        uses: ./.github/actions/restore-pnpm-store\n        with:\n          key-prefix: pnpm-store-linux\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 69
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 62
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        name: Install build dependencies\n        run: |\n          set -e\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n        working-directory: build\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          npm_config_arch: x64\n          VSCODE_ARCH: x64\n          ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        name: Install dependencies\n        run: |\n          set -e\n\n          source ./build/azure-pipelines/linux/setup-env.sh\n\n          for i in {1..5}; do # try 5 times\n            pnpm install --frozen-lockfile && break\n            if [ $i -eq 5 ]; then\n              echo \"pnpm install failed too many times\" >&2\n              exit 1\n            fi\n            echo \"pnpm install failed $i, trying again...\"\n          done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 106
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 86
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "ELECTRON_SKIP_BINARY_DOWNLOAD: 1\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          npm_config_arch: x64\n          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1\n          VSCODE_ARCH: x64\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 106
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 101
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "id: cache-builtin-extensions\n        name: Restore built-in extensions cache\n        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0\n        with:\n          enableCrossOsArchive: true\n          path: .build/builtInExtensions\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 120
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 113
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "enableCrossOsArchive: true\n          key: \"builtin-extensions-${{ hashFiles('.build/builtindepshash') }}\"\n          path: .build/builtInExtensions\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 120
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 117
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        if: steps.cache-builtin-extensions.outputs.cache-hit != 'true'\n        name: Download built-in extensions\n        run: node build/lib/builtInExtensions.ts\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 126
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 121
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/vscode/.github/workflows/copilot-setup-steps.yml": [
+              {
+                "newText": "env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        name: Download Electron and Playwright\n        run: |\n          set -e\n\n          for i in {1..3}; do # try 3 times (matching retryCountOnTaskFailure: 3)\n            if pnpm exec npm-run-all2 -lp \"electron x64\" \"playwright-install\"; then\n              echo \"Download successful on attempt $i\"\n              break\n            fi\n\n            if [ $i -eq 3 ]; then\n              echo \"Download failed after 3 attempts\" >&2\n              exit 1\n            fi\n\n            echo \"Download failed on attempt $i, retrying...\"\n            sleep 5 # optional: add a small delay between retries\n          done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 147
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 127
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

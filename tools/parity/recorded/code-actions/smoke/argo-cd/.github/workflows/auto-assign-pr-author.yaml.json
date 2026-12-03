@@ -1,0 +1,334 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "\nundefined- opened\nundefined- reopened",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "env:\n  # a workaround to disable harden runner\n  STEP_SECURITY_HARDEN_RUNNER: ${{ vars.disable_harden_runner }}\njobs:\n  assign-author:\n    permissions:\n      pull-requests: write # to add the PR author as an assignee\n    name: Assign PR Author\n    # Bot accounts (Renovate, Dependabot, GitHub Apps) cannot be assigned.\n    if: github.event.pull_request.user.type != 'Bot'\n    runs-on: ubuntu-24.04\n    steps:\n      - name: Harden the runner (Audit all outbound calls)\n        if: ${{ vars.disable_harden_runner != 'true' }}\n        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0\n        with:\n          egress-policy: audit\n\n      - name: Assign PR author\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPO: ${{ github.repository }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n        run: |\n          gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n            -f \"assignees[]=${PR_AUTHOR}\" \\\n            --jq '.assignees[].login' > assignees.txt\n          # The API silently drops users who cannot be assigned, so check the result.\n          if ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n            echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\n          fi\nname: Auto Assign PR Author\non:\n  # pull_request_target is required so the token can write to PRs opened from\n  # forks. This workflow never checks out or executes code from the PR; it only\n  # calls the GitHub API with the PR number and author login from the event.\n  pull_request_target:\n    types: [opened, reopened]\npermissions: {}",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "if: github.event.pull_request.user.type != 'Bot'\n    name: Assign PR Author\n    # Bot accounts (Renovate, Dependabot, GitHub Apps) cannot be assigned.\n    permissions:\n      pull-requests: write # to add the PR author as an assignee\n    runs-on: ubuntu-24.04\n    steps:\n      - name: Harden the runner (Audit all outbound calls)\n        if: ${{ vars.disable_harden_runner != 'true' }}\n        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0\n        with:\n          egress-policy: audit\n\n      - name: Assign PR author\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPO: ${{ github.repository }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n        run: |\n          gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n            -f \"assignees[]=${PR_AUTHOR}\" \\\n            --jq '.assignees[].login' > assignees.txt\n          # The API silently drops users who cannot be assigned, so check the result.\n          if ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n            echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\n          fi\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "if: ${{ vars.disable_harden_runner != 'true' }}\n        name: Harden the runner (Audit all outbound calls)\n        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0\n        with:\n          egress-policy: audit\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPO: ${{ github.repository }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n        name: Assign PR author\n        run: |\n          gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n            -f \"assignees[]=${PR_AUTHOR}\" \\\n            --jq '.assignees[].login' > assignees.txt\n          # The API silently drops users who cannot be assigned, so check the result.\n          if ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n            echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\n          fi\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          REPO: ${{ github.repository }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 36
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "\nundefined- opened\nundefined- reopened",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "env:\n  # a workaround to disable harden runner\n  STEP_SECURITY_HARDEN_RUNNER: ${{ vars.disable_harden_runner }}\njobs:\n  assign-author:\n    permissions:\n      pull-requests: write # to add the PR author as an assignee\n    name: Assign PR Author\n    # Bot accounts (Renovate, Dependabot, GitHub Apps) cannot be assigned.\n    if: github.event.pull_request.user.type != 'Bot'\n    runs-on: ubuntu-24.04\n    steps:\n      - name: Harden the runner (Audit all outbound calls)\n        if: ${{ vars.disable_harden_runner != 'true' }}\n        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0\n        with:\n          egress-policy: audit\n\n      - name: Assign PR author\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPO: ${{ github.repository }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n        run: |\n          gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n            -f \"assignees[]=${PR_AUTHOR}\" \\\n            --jq '.assignees[].login' > assignees.txt\n          # The API silently drops users who cannot be assigned, so check the result.\n          if ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n            echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\n          fi\nname: Auto Assign PR Author\non:\n  # pull_request_target is required so the token can write to PRs opened from\n  # forks. This workflow never checks out or executes code from the PR; it only\n  # calls the GitHub API with the PR number and author login from the event.\n  pull_request_target:\n    types: [opened, reopened]\npermissions: {}",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "if: github.event.pull_request.user.type != 'Bot'\n    name: Assign PR Author\n    # Bot accounts (Renovate, Dependabot, GitHub Apps) cannot be assigned.\n    permissions:\n      pull-requests: write # to add the PR author as an assignee\n    runs-on: ubuntu-24.04\n    steps:\n      - name: Harden the runner (Audit all outbound calls)\n        if: ${{ vars.disable_harden_runner != 'true' }}\n        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0\n        with:\n          egress-policy: audit\n\n      - name: Assign PR author\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPO: ${{ github.repository }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n        run: |\n          gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n            -f \"assignees[]=${PR_AUTHOR}\" \\\n            --jq '.assignees[].login' > assignees.txt\n          # The API silently drops users who cannot be assigned, so check the result.\n          if ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n            echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\n          fi\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "if: ${{ vars.disable_harden_runner != 'true' }}\n        name: Harden the runner (Audit all outbound calls)\n        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0\n        with:\n          egress-policy: audit\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          REPO: ${{ github.repository }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n        name: Assign PR author\n        run: |\n          gh api --method POST \"repos/${REPO}/issues/${PR_NUMBER}/assignees\" \\\n            -f \"assignees[]=${PR_AUTHOR}\" \\\n            --jq '.assignees[].login' > assignees.txt\n          # The API silently drops users who cannot be assigned, so check the result.\n          if ! grep -qxF \"${PR_AUTHOR}\" assignees.txt; then\n            echo \"::warning::Could not assign ${PR_AUTHOR} to #${PR_NUMBER}\"\n          fi\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/argo-cd/.github/workflows/auto-assign-pr-author.yaml": [
+              {
+                "newText": "GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          PR_AUTHOR: ${{ github.event.pull_request.user.login }}\n          PR_NUMBER: ${{ github.event.pull_request.number }}\n          REPO: ${{ github.repository }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 36
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

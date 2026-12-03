@@ -1,0 +1,472 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "undefinedusername: user1undefinedpassword: changeme ",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "undefinedusername: user2undefinedpassword: changeme ",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "become: true\n  become_method: sudo\n  handlers:\n  - name: restart rabbitmq\n    service: name=rabbitmq-server state=restarted\n  hosts: rabbitmq\n  tasks:\n  - name: ensure python-software-properties is installed\n    apt: pkg=python-software-properties state=installed\n\n  - name: add rabbitmq official apt repository\n    apt_repository: repo='deb http://www.rabbitmq.com/debian/ testing main' state=present\n\n  - name: add trusted key\n    apt_key: url=https://www.rabbitmq.com/rabbitmq-signing-key-public.asc state=present\n\n  - name: install package\n    apt: name={{ item }} update_cache=yes state=installed\n    with_items:\n      - rabbitmq-server\n\n  - name: enable rabbitmq plugins\n    rabbitmq_plugin: names=rabbitmq_management,rabbitmq_tracing,rabbitmq_federation state=enabled\n    notify:\n    - restart rabbitmq\n\n  - name: add users\n    rabbitmq_user: user={{item.username}} password={{item.password}} tags=administrator,{{item.username}} vhost=/ configure_priv=.* write_priv=.* read_priv=.* state=present\n    with_items:\n    - { username: user1, password: changeme }\n    - { username: user2, password: changeme }\n\n  - name: remove default guest user\n    rabbitmq_user: user=guest state=absent\n\n  - name: ensure vhost /test is present\n    rabbitmq_vhost: name=/test state=present\n  vars:\n    rabbitmq_version: 3.0.2-1",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 42
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt: pkg=python-software-properties state=installed\n    name: ensure python-software-properties is installed\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt_repository: repo='deb http://www.rabbitmq.com/debian/ testing main' state=present\n    name: add rabbitmq official apt repository\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt_key: url=https://www.rabbitmq.com/rabbitmq-signing-key-public.asc state=present\n    name: add trusted key\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt: name={{ item }} update_cache=yes state=installed\n    name: install package\n    with_items:\n      - rabbitmq-server\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "name: enable rabbitmq plugins\n    notify:\n    - restart rabbitmq\n    rabbitmq_plugin: names=rabbitmq_management,rabbitmq_tracing,rabbitmq_federation state=enabled",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "{ password: changeme , username: user1}\n",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "{ password: changeme , username: user2}\n",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "undefinedusername: user1undefinedpassword: changeme ",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "undefinedusername: user2undefinedpassword: changeme ",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "become: true\n  become_method: sudo\n  handlers:\n  - name: restart rabbitmq\n    service: name=rabbitmq-server state=restarted\n  hosts: rabbitmq\n  tasks:\n  - name: ensure python-software-properties is installed\n    apt: pkg=python-software-properties state=installed\n\n  - name: add rabbitmq official apt repository\n    apt_repository: repo='deb http://www.rabbitmq.com/debian/ testing main' state=present\n\n  - name: add trusted key\n    apt_key: url=https://www.rabbitmq.com/rabbitmq-signing-key-public.asc state=present\n\n  - name: install package\n    apt: name={{ item }} update_cache=yes state=installed\n    with_items:\n      - rabbitmq-server\n\n  - name: enable rabbitmq plugins\n    rabbitmq_plugin: names=rabbitmq_management,rabbitmq_tracing,rabbitmq_federation state=enabled\n    notify:\n    - restart rabbitmq\n\n  - name: add users\n    rabbitmq_user: user={{item.username}} password={{item.password}} tags=administrator,{{item.username}} vhost=/ configure_priv=.* write_priv=.* read_priv=.* state=present\n    with_items:\n    - { username: user1, password: changeme }\n    - { username: user2, password: changeme }\n\n  - name: remove default guest user\n    rabbitmq_user: user=guest state=absent\n\n  - name: ensure vhost /test is present\n    rabbitmq_vhost: name=/test state=present\n  vars:\n    rabbitmq_version: 3.0.2-1",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 42
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt: pkg=python-software-properties state=installed\n    name: ensure python-software-properties is installed\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt_repository: repo='deb http://www.rabbitmq.com/debian/ testing main' state=present\n    name: add rabbitmq official apt repository\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt_key: url=https://www.rabbitmq.com/rabbitmq-signing-key-public.asc state=present\n    name: add trusted key\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 16
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "apt: name={{ item }} update_cache=yes state=installed\n    name: install package\n    with_items:\n      - rabbitmq-server\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "name: enable rabbitmq plugins\n    notify:\n    - restart rabbitmq\n    rabbitmq_plugin: names=rabbitmq_management,rabbitmq_tracing,rabbitmq_federation state=enabled",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "{ password: changeme , username: user1}\n",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/language_features/rabbitmq.yml": [
+              {
+                "newText": "{ password: changeme , username: user2}\n",
+                "range": {
+                  "end": {
+                    "character": 45,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

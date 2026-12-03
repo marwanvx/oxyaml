@@ -1,0 +1,159 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml": [
+              {
+                "newText": "hosts: tag_ansible_group_webservers\n  post_tasks:\n  - name: wait for webserver to come up\n    wait_for: 'host={{ inventory_hostname }} port=80 state=started timeout=80'\n\n  - name: enable the server in haproxy\n    haproxy: 'state=enabled backend=myapplb host={{ inventory_hostname }} socket=/var/lib/haproxy/stats'\n    delegate_to: \"{{ item }}\"\n    with_items: \"{{ groups.tag_ansible_group_lbservers }}\"\n\n  - name: re-enable nagios alerts\n    nagios: 'action=enable_alerts host={{ inventory_hostname }} services=webserver'\n    delegate_to: \"{{ item }}\"\n    with_items: \"{{ groups.tag_ansible_group_monitoring }}\"\n  # These are the tasks to run before applying updates:\n  pre_tasks:\n  - name: disable nagios alerts for this host webserver service\n    nagios: 'action=disable_alerts host={{ inventory_hostname }} services=webserver'\n    delegate_to: \"{{ item }}\"\n    with_items: \"{{ groups.tag_ansible_group_monitoring }}\"\n\n  - name: disable the server in haproxy\n    haproxy: 'state=disabled backend=myapplb host={{ inventory_hostname }} socket=/var/lib/haproxy/stats'\n    delegate_to: \"{{ item }}\"\n    with_items: \"{{ groups.tag_ansible_group_lbservers }}\"\n  roles:\n  - web\n  ## Optionally, re-run the common and base-apache roles\n  #- common\n  #- base-apache\n\n  # These tasks run after the roles:\n  serial: 1",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml": [
+              {
+                "newText": "delegate_to: \"{{ item }}\"\n    nagios: 'action=disable_alerts host={{ inventory_hostname }} services=webserver'\n    name: disable nagios alerts for this host webserver service\n    with_items: \"{{ groups.tag_ansible_group_monitoring }}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml": [
+              {
+                "newText": "delegate_to: \"{{ item }}\"\n    haproxy: 'state=disabled backend=myapplb host={{ inventory_hostname }} socket=/var/lib/haproxy/stats'\n    name: disable the server in haproxy\n    with_items: \"{{ groups.tag_ansible_group_lbservers }}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml": [
+              {
+                "newText": "delegate_to: \"{{ item }}\"\n    haproxy: 'state=enabled backend=myapplb host={{ inventory_hostname }} socket=/var/lib/haproxy/stats'\n    name: enable the server in haproxy\n    with_items: \"{{ groups.tag_ansible_group_lbservers }}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 39
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/lamp_haproxy/aws/rolling_update.yml": [
+              {
+                "newText": "delegate_to: \"{{ item }}\"\n    nagios: 'action=enable_alerts host={{ inventory_hostname }} services=webserver'\n    name: re-enable nagios alerts\n    with_items: \"{{ groups.tag_ansible_group_monitoring }}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 44
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  }
+}

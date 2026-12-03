@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n    name: test-deployment-retainkeys\n    labels:\n        app: nginx\nspec:\n    replicas: 1\n    selector:\n        matchLabels:\n            app: nginx\n    template:\n        metadata:\n            labels:\n                app: nginx\n        spec:\n            containers:\n                - name: nginx\n                  image: nginx\n                  ports:\n                      - containerPort: 80\n            volumes:\n                - name: test-volume\n",
+  "default": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: test-deployment-retainkeys\n  labels:\n    app: nginx\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: nginx\n  template:\n    metadata:\n      labels:\n        app: nginx\n    spec:\n      containers:\n        - name: nginx\n          image: nginx\n          ports:\n            - containerPort: 80\n      volumes:\n        - name: test-volume\n",
+  "disabled": "no-edit"
+}

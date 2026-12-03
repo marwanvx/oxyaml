@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml": [
+              {
+                "newText": "multi-ecosystem-groups:\n  dependencies:\n    schedule:\n      interval: daily\n    pull-request-branch-name:\n      branch-name-case: titlecase\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    multi-ecosystem-group: dependencies\n    patterns:\n      - '*'\nversion: 2",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml": [
+              {
+                "newText": "pull-request-branch-name:\n      branch-name-case: titlecase\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml": [
+              {
+                "newText": "directory: /\n    multi-ecosystem-group: dependencies\n    package-ecosystem: npm\n    patterns:\n      - '*'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml": [
+              {
+                "newText": "multi-ecosystem-groups:\n  dependencies:\n    schedule:\n      interval: daily\n    pull-request-branch-name:\n      branch-name-case: titlecase\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    multi-ecosystem-group: dependencies\n    patterns:\n      - '*'\nversion: 2",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml": [
+              {
+                "newText": "pull-request-branch-name:\n      branch-name-case: titlecase\n    schedule:\n      interval: daily\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/dependabot-2.0/multi-ecosystem-groups.x.pull-request-branch-name.branch-name-case-wrong-value.yaml": [
+              {
+                "newText": "directory: /\n    multi-ecosystem-group: dependencies\n    package-ecosystem: npm\n    patterns:\n      - '*'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

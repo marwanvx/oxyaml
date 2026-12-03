@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Pod\n---\napiVersion: admissionregistration.k8s.io/v1\nkind: MutatingAdmissionPolicy\n",
+  "default": "apiVersion: v1\nkind: Pod\n---\napiVersion: admissionregistration.k8s.io/v1\nkind: MutatingAdmissionPolicy\n",
+  "disabled": "no-edit"
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/enonic-xp-service-8.0.0-B5.json\nkind: 'Service'\ntitle: 'My Service'\nallow:\n    - 'role:system.admin'\n    - 'role:cms.admin'\n",
+  "default": "# yaml-language-server: $schema=../../schemas/json/enonic-xp-service-8.0.0-B5.json\nkind: \"Service\"\ntitle: \"My Service\"\nallow:\n  - \"role:system.admin\"\n  - \"role:cms.admin\"\n",
+  "disabled": "no-edit"
+}

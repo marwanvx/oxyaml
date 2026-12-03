@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Pod\nmetadata:\n    name: foo\nspec:\n    containers:\n        - name: test\n\n          image: alpine\n",
+  "default": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: foo\nspec:\n  containers:\n    - name: test\n\n      image: alpine\n",
+  "disabled": "no-edit"
+}

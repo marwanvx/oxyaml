@@ -1,0 +1,5 @@
+{
+  "custom": "a: &a\n    foo: 'web'\nb: &b\n    <<: *a\nc: &c\n    <<: *b\n",
+  "default": "a: &a\n  foo: \"web\"\nb: &b\n  <<: *a\nc: &c\n  <<: *b\n",
+  "disabled": "no-edit"
+}

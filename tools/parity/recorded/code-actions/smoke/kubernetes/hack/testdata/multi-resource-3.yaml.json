@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/hack/testdata/multi-resource-3.yaml": [
+              {
+                "newText": "image: registry.k8s.io/pause:3.10.1\n    name: kubernetes-pause\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/hack/testdata/multi-resource-3.yaml": [
+              {
+                "newText": "image: registry.k8s.io/pause:3.10.1\n    name: kubernetes-pause\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/hack/testdata/multi-resource-3.yaml": [
+              {
+                "newText": "image: registry.k8s.io/pause:3.10.1\n    name: kubernetes-pause\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 27
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/hack/testdata/multi-resource-3.yaml": [
+              {
+                "newText": "image: registry.k8s.io/pause:3.10.1\n    name: kubernetes-pause\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/hack/testdata/multi-resource-3.yaml": [
+              {
+                "newText": "image: registry.k8s.io/pause:3.10.1\n    name: kubernetes-pause\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/hack/testdata/multi-resource-3.yaml": [
+              {
+                "newText": "image: registry.k8s.io/pause:3.10.1\n    name: kubernetes-pause\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 29
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 27
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

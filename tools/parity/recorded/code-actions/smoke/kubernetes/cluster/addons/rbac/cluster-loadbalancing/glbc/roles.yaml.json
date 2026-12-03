@@ -1,0 +1,2036 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"configmaps\"",
+                "range": {
+                  "end": {
+                    "character": 27,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 19
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"secrets\"",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"events\"",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 24
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 25
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"endpoints\"\nundefined- \"services\"\nundefined- \"pods\"\nundefined- \"nodes\"\nundefined- \"namespaces\"",
+                "range": {
+                  "end": {
+                    "character": 69,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 26
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 27
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"services\"\nundefined- \"services/status\"",
+                "range": {
+                  "end": {
+                    "character": 44,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"update\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 33
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 33
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"extensions\"\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 48,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 34
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingresses\"",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 35
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 36
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 36
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"extensions\"\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 48,
+                    "line": 40
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 40
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingresses\"",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 41
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"update\"",
+                "range": {
+                  "end": {
+                    "character": 19,
+                    "line": 42
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 42
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"extensions\"\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 48,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 43
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingresses/status\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 44
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"update\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 45
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"apiextensions.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 37,
+                    "line": 52
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 52
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"customresourcedefinitions\"",
+                "range": {
+                  "end": {
+                    "character": 42,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 53
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 54
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"cloud.google.com\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 55
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 55
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"backendconfigs\"",
+                "range": {
+                  "end": {
+                    "character": 31,
+                    "line": 56
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 57
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 57
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"networking.gke.io\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 58
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 58
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"servicenetworkendpointgroups\"\nundefined- \"gcpingressparams\"",
+                "range": {
+                  "end": {
+                    "character": 64,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 59
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 60
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 60
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 62
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 62
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingressclasses\"",
+                "range": {
+                  "end": {
+                    "character": 31,
+                    "line": 63
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 63
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 64
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 64
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"coordination.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 36,
+                    "line": 66
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 66
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"leases\"",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 67
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 67
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"create\"\nundefined- \"update\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 68
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 68
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"discovery.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"endpointslices\"",
+                "range": {
+                  "end": {
+                    "character": 31,
+                    "line": 71
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 71
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"",
+                "range": {
+                  "end": {
+                    "character": 32,
+                    "line": 72
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 72
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "labels:\n    addonmanager.kubernetes.io/mode: Reconcile\n  name: system:controller:glbc\n  namespace: kube-system\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "labels:\n    addonmanager.kubernetes.io/mode: Reconcile\n  name: system:controller:glbc\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"configmaps\"",
+                "range": {
+                  "end": {
+                    "character": 27,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 9
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 19
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 19
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"secrets\"",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 20
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 22
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 22
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"events\"",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 24
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 24
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 25
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"endpoints\"\nundefined- \"services\"\nundefined- \"pods\"\nundefined- \"nodes\"\nundefined- \"namespaces\"",
+                "range": {
+                  "end": {
+                    "character": 69,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 26
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 27
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"\"",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 31
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"services\"\nundefined- \"services/status\"",
+                "range": {
+                  "end": {
+                    "character": 44,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 32
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"update\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 33
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 33
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"extensions\"\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 48,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 34
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingresses\"",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 35
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 35
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 36
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 36
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"extensions\"\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 48,
+                    "line": 40
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 40
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingresses\"",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 41
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 41
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"update\"",
+                "range": {
+                  "end": {
+                    "character": 19,
+                    "line": 42
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 42
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"extensions\"\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 48,
+                    "line": 43
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 43
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingresses/status\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 44
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 44
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"update\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 45
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"apiextensions.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 37,
+                    "line": 52
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 52
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"customresourcedefinitions\"",
+                "range": {
+                  "end": {
+                    "character": 42,
+                    "line": 53
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 53
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 54
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"cloud.google.com\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 55
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 55
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"backendconfigs\"",
+                "range": {
+                  "end": {
+                    "character": 31,
+                    "line": 56
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 56
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 57
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 57
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"networking.gke.io\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 58
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 58
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"servicenetworkendpointgroups\"\nundefined- \"gcpingressparams\"",
+                "range": {
+                  "end": {
+                    "character": 64,
+                    "line": 59
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 59
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 60
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 60
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"networking.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 62
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 62
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"ingressclasses\"",
+                "range": {
+                  "end": {
+                    "character": 31,
+                    "line": 63
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 63
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"\nundefined- \"update\"\nundefined- \"create\"\nundefined- \"patch\"",
+                "range": {
+                  "end": {
+                    "character": 62,
+                    "line": 64
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 64
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"coordination.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 36,
+                    "line": 66
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 66
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"leases\"",
+                "range": {
+                  "end": {
+                    "character": 23,
+                    "line": 67
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 67
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"create\"\nundefined- \"update\"",
+                "range": {
+                  "end": {
+                    "character": 34,
+                    "line": 68
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 68
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"discovery.k8s.io\"",
+                "range": {
+                  "end": {
+                    "character": 33,
+                    "line": 70
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 70
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"endpointslices\"",
+                "range": {
+                  "end": {
+                    "character": 31,
+                    "line": 71
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 71
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "\nundefined- \"get\"\nundefined- \"list\"\nundefined- \"watch\"",
+                "range": {
+                  "end": {
+                    "character": 32,
+                    "line": 72
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 72
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "labels:\n    addonmanager.kubernetes.io/mode: Reconcile\n  name: system:controller:glbc\n  namespace: kube-system\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/cluster/addons/rbac/cluster-loadbalancing/glbc/roles.yaml": [
+              {
+                "newText": "labels:\n    addonmanager.kubernetes.io/mode: Reconcile\n  name: system:controller:glbc\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

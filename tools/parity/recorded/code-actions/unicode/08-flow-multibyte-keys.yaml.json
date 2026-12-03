@@ -1,0 +1,334 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefined名前: 太郎\nundefined🔑: 🌍\nundefined\"ключ\": значение",
+                "range": {
+                  "end": {
+                    "character": 39,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefined- 🍎\nundefined- 🍌\nundefined- \"日本語\"\nundefined- émoji😀",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefineda: [😀, {🔥: 1}]",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefined- 😀\nundefined- {🔥: 1}",
+                "range": {
+                  "end": {
+                    "character": 25,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "undefined🔥: 1",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 17,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "inline: {a: [😀, {🔥: 1}]}\nmap: {名前: 太郎, 🔑: 🌍, \"ключ\": значение}\nseq: [🍎, 🍌, \"日本語\", émoji😀]\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "{\"ключ\": значение, 🔑: 🌍, 名前: 太郎}\n",
+                "range": {
+                  "end": {
+                    "character": 39,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefined名前: 太郎\nundefined🔑: 🌍\nundefined\"ключ\": значение",
+                "range": {
+                  "end": {
+                    "character": 39,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefined- 🍎\nundefined- 🍌\nundefined- \"日本語\"\nundefined- émoji😀",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefineda: [😀, {🔥: 1}]",
+                "range": {
+                  "end": {
+                    "character": 26,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "\nundefined- 😀\nundefined- {🔥: 1}",
+                "range": {
+                  "end": {
+                    "character": 25,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "undefined🔥: 1",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 17,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "inline: {a: [😀, {🔥: 1}]}\nmap: {名前: 太郎, 🔑: 🌍, \"ключ\": значение}\nseq: [🍎, 🍌, \"日本語\", émoji😀]\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/08-flow-multibyte-keys.yaml": [
+              {
+                "newText": "{\"ключ\": значение, 🔑: 🌍, 名前: 太郎}\n",
+                "range": {
+                  "end": {
+                    "character": 39,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 5,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

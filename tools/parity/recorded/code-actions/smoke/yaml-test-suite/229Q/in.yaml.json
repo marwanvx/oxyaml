@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/yaml-test-suite/229Q/in.yaml": [
+              {
+                "newText": "avg:  0.278\n  hr:   65\n  name: Mark McGwire\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/yaml-test-suite/229Q/in.yaml": [
+              {
+                "newText": "avg:  0.288\n  hr:   63\n  name: Sammy Sosa\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/yaml-test-suite/229Q/in.yaml": [
+              {
+                "newText": "avg:  0.278\n  hr:   65\n  name: Mark McGwire\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/yaml-test-suite/229Q/in.yaml": [
+              {
+                "newText": "avg:  0.288\n  hr:   63\n  name: Sammy Sosa\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

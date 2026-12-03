@@ -1,0 +1,5 @@
+{
+  "custom": "get_minute_forecast:\n    target:\n        entity:\n            domain: weather\n            integration: tomorrowio\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

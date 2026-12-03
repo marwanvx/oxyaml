@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-1.yaml": [
+              {
+                "newText": "undefinedtotally: \"anything\" ",
+                "range": {
+                  "end": {
+                    "character": 25,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-1.yaml": [
+              {
+                "newText": "undefinedtotally: \"anything\" ",
+                "range": {
+                  "end": {
+                    "character": 25,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      }
+    ]
+  }
+}

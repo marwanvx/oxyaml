@@ -1,0 +1,196 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "\nundefinedlocation: canada \nundefinedcab: 15",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "\nundefined- dog \nundefined- cat \nundefined- mouse",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "animals: [dog , cat , mouse]  \ndatacenter: {location: canada , cab: 15}  \nhost: phl-42  ",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "{cab: 15, location: canada }  \n",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "\nundefinedlocation: canada \nundefinedcab: 15",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "\nundefined- dog \nundefined- cat \nundefined- mouse",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "animals: [dog , cat , mouse]  \ndatacenter: {location: canada , cab: 15}  \nhost: phl-42  ",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-7.yaml": [
+              {
+                "newText": "{cab: 15, location: canada }  \n",
+                "range": {
+                  "end": {
+                    "character": 40,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

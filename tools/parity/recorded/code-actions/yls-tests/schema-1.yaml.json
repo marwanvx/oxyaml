@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema-1.yaml": [
+              {
+                "newText": "address:\n  address: \"123 King St\"\n  city: \"San Francisco\"\n  postalCode: \"12345-6789\"\n  state: \"CA\"\nname: \"Customer1\"\nphone: \"123-123-1234\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema-1.yaml": [
+              {
+                "newText": "address:\n  address: \"123 King St\"\n  city: \"San Francisco\"\n  postalCode: \"12345-6789\"\n  state: \"CA\"\nname: \"Customer1\"\nphone: \"123-123-1234\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

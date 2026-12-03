@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/07-duplicate-key.yaml": [
+              {
+                "newText": "ports:\n    - port: 80\n  ports:\n    - port: 443\n  selector:\n    app: web",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/07-duplicate-key.yaml": [
+              {
+                "newText": "ports:\n    - port: 80\n  ports:\n    - port: 443\n  selector:\n    app: web",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

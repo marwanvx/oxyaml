@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/typo3-set-config.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "TYPO3 site set configuration - Site set in Configuration/Sets/<SetFolder>/config.yaml. (typo3-set-config.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 2
+      },
+      "start": {
+        "character": 0,
+        "line": 2
+      }
+    }
+  }
+]

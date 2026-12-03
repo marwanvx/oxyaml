@@ -1,0 +1,196 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "access_token: YOUR_ACCESS_TOKEN\n  host: https://api.phrase.com/v2\n  locale_mapping:\n    en: en-US\n    fr: fr-FR\n  project_id: YOUR_PROJECT_ID\n  pull:\n    targets:\n      - file: ./config/locales/<locale_name>.yml\n        project_id: PROJECT_ID\n        params:\n          use_last_reviewed_version: true\n          include_empty_translations: true\n          exclude_empty_zero_forms: true\n          custom_metadata_filters:\n            character: 'John Doe'\n          format_options:\n            column_separator: ','\n  push:\n    sources:\n      - file: ./config/locales/en.yml\n        params:\n          branch: main\n          locale_id: en\n          file_format: yml\n          translation_key_prefix: 'prefix.'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "branch: main\n          file_format: yml\n          locale_id: en\n          translation_key_prefix: 'prefix.'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "file: ./config/locales/<locale_name>.yml\n        params:\n          use_last_reviewed_version: true\n          include_empty_translations: true\n          exclude_empty_zero_forms: true\n          custom_metadata_filters:\n            character: 'John Doe'\n          format_options:\n            column_separator: ','\n        project_id: PROJECT_ID\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "custom_metadata_filters:\n            character: 'John Doe'\n          exclude_empty_zero_forms: true\n          format_options:\n            column_separator: ','\n          include_empty_translations: true\n          use_last_reviewed_version: true\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "access_token: YOUR_ACCESS_TOKEN\n  host: https://api.phrase.com/v2\n  locale_mapping:\n    en: en-US\n    fr: fr-FR\n  project_id: YOUR_PROJECT_ID\n  pull:\n    targets:\n      - file: ./config/locales/<locale_name>.yml\n        project_id: PROJECT_ID\n        params:\n          use_last_reviewed_version: true\n          include_empty_translations: true\n          exclude_empty_zero_forms: true\n          custom_metadata_filters:\n            character: 'John Doe'\n          format_options:\n            column_separator: ','\n  push:\n    sources:\n      - file: ./config/locales/en.yml\n        params:\n          branch: main\n          locale_id: en\n          file_format: yml\n          translation_key_prefix: 'prefix.'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "branch: main\n          file_format: yml\n          locale_id: en\n          translation_key_prefix: 'prefix.'\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 14
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "file: ./config/locales/<locale_name>.yml\n        params:\n          use_last_reviewed_version: true\n          include_empty_translations: true\n          exclude_empty_zero_forms: true\n          custom_metadata_filters:\n            character: 'John Doe'\n          format_options:\n            column_separator: ','\n        project_id: PROJECT_ID\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 20
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/test/phrase/.phrase.yml": [
+              {
+                "newText": "custom_metadata_filters:\n            character: 'John Doe'\n          exclude_empty_zero_forms: true\n          format_options:\n            column_separator: ','\n          include_empty_translations: true\n          use_last_reviewed_version: true\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 30
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 23
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "!test\nhello: !test world\nsequence: !ref\n    - item1\n",
+  "default": "!test\nhello: !test world\nsequence: !ref\n  - item1\n",
+  "disabled": "no-edit"
+}

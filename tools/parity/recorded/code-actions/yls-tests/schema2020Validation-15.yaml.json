@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-15.yaml": [
+              {
+                "newText": "metadata:\n  tags:\n    - \"electronics\"\n    - \"sale\"\n    - \"featured\"\n    - \"new\"\n    - \"popular\"productId: \"PROD-123\"",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-15.yaml": [
+              {
+                "newText": "metadata:\n  tags:\n    - \"electronics\"\n    - \"sale\"\n    - \"featured\"\n    - \"new\"\n    - \"popular\"productId: \"PROD-123\"",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

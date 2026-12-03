@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/jfrog-pipelines/incorrect_step_promoteBuild.yml": [
+              {
+                "newText": "configuration:\n          integrations:\n            - name: artifactory_integration\n        name: to_promote_build\n        type: PromoteBuild",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/schemastore/src/negative_test/jfrog-pipelines/incorrect_step_promoteBuild.yml": [
+              {
+                "newText": "configuration:\n          integrations:\n            - name: artifactory_integration\n        name: to_promote_build\n        type: PromoteBuild",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

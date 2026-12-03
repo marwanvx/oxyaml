@@ -1,0 +1,334 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "resume:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\nstart_watering:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\n  fields:\n    duration:\n      required: false\n      selector:\n        number:\n          min: 0\n          max: 1440\n          unit_of_measurement: min\n          mode: boxsuspend:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\n  fields:\n    until:\n      required: true\n      selector:\n        datetime:\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "fields:\n    duration:\n      required: false\n      selector:\n        number:\n          min: 0\n          max: 1440\n          unit_of_measurement: min\n          mode: box\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "device_class: running\n      domain: binary_sensor\n      integration: hydrawise\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "max: 1440\n          min: 0\n          mode: box\n          unit_of_measurement: min\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "fields:\n    until:\n      required: true\n      selector:\n        datetime:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 25
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "device_class: running\n      domain: binary_sensor\n      integration: hydrawise\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "device_class: running\n      domain: binary_sensor\n      integration: hydrawise\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 29
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "resume:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\nstart_watering:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\n  fields:\n    duration:\n      required: false\n      selector:\n        number:\n          min: 0\n          max: 1440\n          unit_of_measurement: min\n          mode: boxsuspend:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\n  fields:\n    until:\n      required: true\n      selector:\n        datetime:\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "fields:\n    duration:\n      required: false\n      selector:\n        number:\n          min: 0\n          max: 1440\n          unit_of_measurement: min\n          mode: box\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "device_class: running\n      domain: binary_sensor\n      integration: hydrawise\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "max: 1440\n          min: 0\n          mode: box\n          unit_of_measurement: min\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "fields:\n    until:\n      required: true\n      selector:\n        datetime:\n  target:\n    entity:\n      integration: hydrawise\n      domain: binary_sensor\n      device_class: running",
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 25
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "device_class: running\n      domain: binary_sensor\n      integration: hydrawise\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/homeassistant/components/hydrawise/services.yaml": [
+              {
+                "newText": "device_class: running\n      domain: binary_sensor\n      integration: hydrawise\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 32
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 29
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

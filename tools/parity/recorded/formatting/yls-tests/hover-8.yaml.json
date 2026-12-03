@@ -1,0 +1,5 @@
+{
+  "custom": "ignition:\n    proxy:\n        no_proxy:\n            - 10.10.10.10\n            - service.local\nstorage:\n    raid:\n        - name: Raid\n          devices:\n              - /dev/disk/by-id/ata-WDC_WD|1|0SPZX-80Z10T2_WD-WX41A49H9FT4\n              - /dev/disk/by-id/ata-WDC_WD10SPZX-80Z10T2_WD-WXL1A49KPYFD\n",
+  "default": "ignition:\n  proxy:\n    no_proxy:\n      - 10.10.10.10\n      - service.local\nstorage:\n  raid:\n    - name: Raid\n      devices:\n        - /dev/disk/by-id/ata-WDC_WD|1|0SPZX-80Z10T2_WD-WX41A49H9FT4\n        - /dev/disk/by-id/ata-WDC_WD10SPZX-80Z10T2_WD-WXL1A49KPYFD\n",
+  "disabled": "no-edit"
+}

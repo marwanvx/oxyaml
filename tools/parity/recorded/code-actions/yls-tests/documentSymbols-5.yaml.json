@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-5.yaml": [
+              {
+                "newText": "authors:\n  - name: Josh\n  - email: jpscripts:\n  node1: test\n  node2: test",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-5.yaml": [
+              {
+                "newText": "authors:\n  - name: Josh\n  - email: jpscripts:\n  node1: test\n  node2: test",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

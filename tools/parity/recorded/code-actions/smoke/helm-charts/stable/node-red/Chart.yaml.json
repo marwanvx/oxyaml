@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/node-red/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 1.0.4\ndeprecated: true\ndescription: Node-RED is low-code programming for event-driven applications\nhome: https://github.com/node-red/node-red-docker\nicon: https://nodered.org/about/resources/media/node-red-icon-2.pngkeywords:\n  - nodered\n  - node-red\nname: node-red\nsources:\n  - https://github.com/node-red/node-red-docker\n  - https://github.com/kubernetes/charts/stable/node-red\nversion: 1.4.3\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/node-red/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 1.0.4\ndeprecated: true\ndescription: Node-RED is low-code programming for event-driven applications\nhome: https://github.com/node-red/node-red-docker\nicon: https://nodered.org/about/resources/media/node-red-icon-2.pngkeywords:\n  - nodered\n  - node-red\nname: node-red\nsources:\n  - https://github.com/node-red/node-red-docker\n  - https://github.com/kubernetes/charts/stable/node-red\nversion: 1.4.3\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

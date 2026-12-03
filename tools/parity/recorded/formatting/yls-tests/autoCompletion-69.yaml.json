@@ -1,0 +1,5 @@
+{
+  "custom": "foo-default-outside:\n    - ${1:foo-default-outside}\n",
+  "default": "foo-default-outside:\n  - ${1:foo-default-outside}\n",
+  "disabled": "no-edit"
+}

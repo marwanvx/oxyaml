@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Pod\nmetadata:\n    name: counter-err\nspec:\n    containers:\n        - name: count\n          image: busybox:1.28\n          args:\n              [\n                  /bin/sh,\n                  -c,\n                  'i=0; while true; do\n                  echo \"$i: $(date)\";\n                  echo \"$i: err\" >&2 ;\n                  i=$((i+1)); sleep 1;\n                  done'\n              ]\n",
+  "default": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: counter-err\nspec:\n  containers:\n    - name: count\n      image: busybox:1.28\n      args:\n        [\n          /bin/sh,\n          -c,\n          'i=0; while true; do echo \"$i: $(date)\"; echo \"$i: err\" >&2 ; i=$((i+1)); sleep 1; done',\n        ]\n",
+  "disabled": "no-edit"
+}

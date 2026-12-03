@@ -1,0 +1,288 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 68
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 68
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "image:\n  repository: axiom/docker-luigi\n  tag: 2.7.2-alpine\n  pullPolicy: IfNotPresent\ningressAPI:\n  enabled: false\n  path: /\n  # Used to create an Ingress record.\n  # hosts:\n  # - chart-example.local\n  # annotations:\n  #   kubernetes.io/ingress.class: nginx\n  #   kubernetes.io/tls-acme: \"true\"\n  # tls:\n  # Secrets must be manually created in the namespace.\n  # - secretName: chart-example-tls\n  #   hosts:\n  #     - chart-example.local\n\ningressUI:\n  enabled: false\n  path: /\n  # Used to create an Ingress record.\n  # hosts:\n  # - chart-example.local\n  # annotations:\n  #   kubernetes.io/ingress.class: nginx\n  #   kubernetes.io/tls-acme: \"true\"\n  # tls:\n  # Secrets must be manually created in the namespace.\n  # - secretName: chart-example-tls\n  #   hosts:\n  #     - chart-example.local\n\n\n# Ingress for api access viahttps and whatever authentication you use\n# creates a persistent volume claim for\n# luigi state pickel\nmysql:\n  mysqlDatabase: luigidb\n  mysqlAllowEmptyPassword: true\n  persistence:\n    enabled: false\n# Ingress for ui access for use with authentication like oauth-proxy\n# depending on the authentication you use. You may only need one ingress.\npersistence:\n  enabled: false\n  size: 1G\n  accessMode: ReadWriteOncereplicaCount: 1resources: {}\n  # We usually recommend not to specify default resources and to leave this as a conscious\n  # choice for the user. This also increases chances charts run on environments with little\n  # resources, such as Minikube. If you do want to specify resources, uncomment the following\n  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.\n  # limits:\n  #  cpu: 100m\n  #  memory: 128Mi\n  # requests:\n  #  cpu: 100m\n  #  memory: 128Mi\nservice:\n  name: luigi\n  type: LoadBalancer\n  externalPort: 80\n  # Luigi config: these values should mattch the luigi documentation\n  # https://luigi.readthedocs.io/en/stable/configuration.html\n  config: |\n    [core]\n    logging_conf_file=/etc/luigi/logging.cfg\n\n    [scheduler]\n    record_task_history=true\n    state-path=/luigi/state/luigi-state.pickle\n\n    [task_history]\n    db_connection=mysql://luigi-mysql/luigidb\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "pullPolicy: IfNotPresent\n  repository: axiom/docker-luigi\n  tag: 2.7.2-alpine\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "config: |\n    [core]\n    logging_conf_file=/etc/luigi/logging.cfg\n\n    [scheduler]\n    record_task_history=true\n    state-path=/luigi/state/luigi-state.pickle\n\n    [task_history]\n    db_connection=mysql://luigi-mysql/luigidb\n  externalPort: 80\n  name: luigi\n  # Luigi config: these values should mattch the luigi documentation\n  # https://luigi.readthedocs.io/en/stable/configuration.html\n  type: LoadBalancer\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "accessMode: ReadWriteOnce\n  enabled: false\n  size: 1G\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 33
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "mysqlAllowEmptyPassword: true\n  mysqlDatabase: luigidb\n  persistence:\n    enabled: false\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 81
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 68
+                  },
+                  "start": {
+                    "character": 11,
+                    "line": 68
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "image:\n  repository: axiom/docker-luigi\n  tag: 2.7.2-alpine\n  pullPolicy: IfNotPresent\ningressAPI:\n  enabled: false\n  path: /\n  # Used to create an Ingress record.\n  # hosts:\n  # - chart-example.local\n  # annotations:\n  #   kubernetes.io/ingress.class: nginx\n  #   kubernetes.io/tls-acme: \"true\"\n  # tls:\n  # Secrets must be manually created in the namespace.\n  # - secretName: chart-example-tls\n  #   hosts:\n  #     - chart-example.local\n\ningressUI:\n  enabled: false\n  path: /\n  # Used to create an Ingress record.\n  # hosts:\n  # - chart-example.local\n  # annotations:\n  #   kubernetes.io/ingress.class: nginx\n  #   kubernetes.io/tls-acme: \"true\"\n  # tls:\n  # Secrets must be manually created in the namespace.\n  # - secretName: chart-example-tls\n  #   hosts:\n  #     - chart-example.local\n\n\n# Ingress for api access viahttps and whatever authentication you use\n# creates a persistent volume claim for\n# luigi state pickel\nmysql:\n  mysqlDatabase: luigidb\n  mysqlAllowEmptyPassword: true\n  persistence:\n    enabled: false\n# Ingress for ui access for use with authentication like oauth-proxy\n# depending on the authentication you use. You may only need one ingress.\npersistence:\n  enabled: false\n  size: 1G\n  accessMode: ReadWriteOncereplicaCount: 1resources: {}\n  # We usually recommend not to specify default resources and to leave this as a conscious\n  # choice for the user. This also increases chances charts run on environments with little\n  # resources, such as Minikube. If you do want to specify resources, uncomment the following\n  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.\n  # limits:\n  #  cpu: 100m\n  #  memory: 128Mi\n  # requests:\n  #  cpu: 100m\n  #  memory: 128Mi\nservice:\n  name: luigi\n  type: LoadBalancer\n  externalPort: 80\n\n  # Luigi config: these values should mattch the luigi documentation\n  # https://luigi.readthedocs.io/en/stable/configuration.html\n  config: |\n    [core]\n    logging_conf_file=/etc/luigi/logging.cfg\n\n    [scheduler]\n    record_task_history=true\n    state-path=/luigi/state/luigi-state.pickle\n\n    [task_history]\n    db_connection=mysql://luigi-mysql/luigidb\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "pullPolicy: IfNotPresent\n  repository: axiom/docker-luigi\n  tag: 2.7.2-alpine\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "config: |\n    [core]\n    logging_conf_file=/etc/luigi/logging.cfg\n\n    [scheduler]\n    record_task_history=true\n    state-path=/luigi/state/luigi-state.pickle\n\n    [task_history]\n    db_connection=mysql://luigi-mysql/luigidb\n  externalPort: 80\n  name: luigi\n  # Luigi config: these values should mattch the luigi documentation\n  # https://luigi.readthedocs.io/en/stable/configuration.html\n  type: LoadBalancer\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "accessMode: ReadWriteOnce\n  enabled: false\n  size: 1G\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 33
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 30
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/luigi/values.yaml": [
+              {
+                "newText": "mysqlAllowEmptyPassword: true\n  mysqlDatabase: luigidb\n  persistence:\n    enabled: false\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 85
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 81
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

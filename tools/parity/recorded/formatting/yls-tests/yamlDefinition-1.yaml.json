@@ -1,0 +1,5 @@
+{
+  "custom": "foo: &bar some\naaa: *bar\n",
+  "default": "foo: &bar some\naaa: *bar\n",
+  "disabled": "no-edit"
+}

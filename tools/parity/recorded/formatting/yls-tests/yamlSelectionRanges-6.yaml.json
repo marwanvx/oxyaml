@@ -1,0 +1,5 @@
+{
+  "custom": "document1:\n    key: value\n---\ndocument2:\n    - 1\n    - null\n",
+  "default": "document1:\n  key: value\n---\ndocument2:\n  - 1\n  - null\n",
+  "disabled": "no-edit"
+}

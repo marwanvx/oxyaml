@@ -1,0 +1,44 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-51.yaml": [
+              {
+                "newText": "bro: \"bar\\nbar bar\"\nfoo: \"bar\\nbar bar\"\nnope: \"bar\\nbar bar\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": {
+      "error": {
+        "code": -32603,
+        "message": "Request textDocument/codeAction failed with message: Cannot read properties of undefined (reading 'length')"
+      }
+    }
+  }
+}

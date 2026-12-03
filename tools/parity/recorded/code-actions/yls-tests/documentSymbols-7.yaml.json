@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-7.yaml": [
+              {
+                "newText": "conditions:\n              ? *root\n              :\n                style:\n                  height: 41\n            structure:\n              ? &root root\n              :\n                element: div\n            version: 0.0.1",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-7.yaml": [
+              {
+                "newText": "conditions:\n              ? *root\n              :\n                style:\n                  height: 41\n            structure:\n              ? &root root\n              :\n                element: div\n            version: 0.0.1",
+                "range": {
+                  "end": {
+                    "character": 28,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

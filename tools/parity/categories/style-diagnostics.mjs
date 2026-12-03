@@ -4,6 +4,8 @@
 import { defaultSettings } from '../../lsp/client.mjs';
 import diagnostics from './diagnostics.mjs';
 
+export const styleYamlSettings = { style: { flowMapping: 'forbid', flowSequence: 'forbid' }, keyOrdering: true };
+
 const CODES = new Set(['flowMap', 'flowSeq', 'mapKeyOrder']);
 const seen = new Map(); // role -> count
 process.on('exit', () => {
@@ -15,7 +17,7 @@ export default {
   name: 'style-diagnostics',
   settings() {
     const s = defaultSettings();
-    Object.assign(s.yaml, { style: { flowMapping: 'forbid', flowSequence: 'forbid' }, keyOrdering: true });
+    Object.assign(s.yaml, styleYamlSettings);
     return s;
   },
   async run(ctx, input) {

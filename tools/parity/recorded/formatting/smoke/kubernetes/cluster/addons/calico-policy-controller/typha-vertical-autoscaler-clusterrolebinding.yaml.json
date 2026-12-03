@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRoleBinding\nmetadata:\n    name: typha-cpva\n    labels:\n        addonmanager.kubernetes.io/mode: Reconcile\nroleRef:\n    apiGroup: rbac.authorization.k8s.io\n    kind: ClusterRole\n    name: typha-cpva\nsubjects:\n    - kind: ServiceAccount\n      name: typha-cpva\n      namespace: kube-system\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

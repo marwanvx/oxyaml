@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-20.yaml": [
+              {
+                "newText": "bar:\n  baz: \n    foo: fail\nfoo: \"pass\"",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-20.yaml": [
+              {
+                "newText": "bar:\n  baz: \n    foo: fail\nfoo: \"pass\"",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

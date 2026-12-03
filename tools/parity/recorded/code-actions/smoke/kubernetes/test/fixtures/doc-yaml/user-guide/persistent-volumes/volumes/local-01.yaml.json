@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml": [
+              {
+                "newText": "apiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name: pv0001\n  labels:\n    type: local\nspec:\n  capacity:\n    storage: 10Gi\n  accessModes:\n    - ReadWriteOnce\n  hostPath:\n    path: \"/somepath/data01\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml": [
+              {
+                "newText": "labels:\n    type: local\n  name: pv0001\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml": [
+              {
+                "newText": "accessModes:\n    - ReadWriteOnce\n  capacity:\n    storage: 10Gi  hostPath:\n    path: \"/somepath/data01\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml": [
+              {
+                "newText": "apiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name: pv0001\n  labels:\n    type: local\nspec:\n  capacity:\n    storage: 10Gi\n  accessModes:\n    - ReadWriteOnce\n  hostPath:\n    path: \"/somepath/data01\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml": [
+              {
+                "newText": "labels:\n    type: local\n  name: pv0001\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/kubernetes/test/fixtures/doc-yaml/user-guide/persistent-volumes/volumes/local-01.yaml": [
+              {
+                "newText": "accessModes:\n    - ReadWriteOnce\n  capacity:\n    storage: 10Gi  hostPath:\n    path: \"/somepath/data01\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 13
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

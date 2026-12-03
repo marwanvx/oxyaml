@@ -1,0 +1,5 @@
+{
+  "custom": "version: 0.0.1\nstructure:\n    &root root:\n        element: div\nconditions:\n    *root :\n        style:\n            height: 41\n",
+  "default": "version: 0.0.1\nstructure:\n  &root root:\n    element: div\nconditions:\n  *root :\n    style:\n      height: 41\n",
+  "disabled": "no-edit"
+}

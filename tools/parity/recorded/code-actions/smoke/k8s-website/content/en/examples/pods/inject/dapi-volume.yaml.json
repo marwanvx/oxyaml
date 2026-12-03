@@ -1,0 +1,380 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "\nundefined- \"sh\"\nundefined- \"-c\"",
+                "range": {
+                  "end": {
+                    "character": 27,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 15,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "annotations:\n    build: two\n    builder: john-doe\n  labels:\n    zone: us-est-coast\n    cluster: test-cluster1\n    rack: rack-22\n  name: kubernetes-downwardapi-volume-example\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "cluster: test-cluster1\n    rack: rack-22\n    zone: us-est-coast\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "args:\n      - while true; do\n          if [[ -e /etc/podinfo/labels ]]; then\n            echo -en '\\n\\n'; cat /etc/podinfo/labels; fi;\n          if [[ -e /etc/podinfo/annotations ]]; then\n            echo -en '\\n\\n'; cat /etc/podinfo/annotations; fi;\n          sleep 5;\n        done;\n      command: [\"sh\", \"-c\"]\n      image: registry.k8s.io/busybox:1.27.2\n      name: client-container      volumeMounts:\n        - name: podinfo\n          mountPath: /etc/podinfo\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "mountPath: /etc/podinfo\n          name: podinfo\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "downwardAPI:\n        items:\n          - path: \"labels\"\n            fieldRef:\n              fieldPath: metadata.labels\n          - path: \"annotations\"\n            fieldRef:\n              fieldPath: metadata.annotations\n      name: podinfo",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 28
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "fieldRef:\n              fieldPath: metadata.labels\n            path: \"labels\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "fieldRef:\n              fieldPath: metadata.annotations\n            path: \"annotations\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 34
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "\nundefined- \"sh\"\nundefined- \"-c\"",
+                "range": {
+                  "end": {
+                    "character": 27,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 15,
+                    "line": 15
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "annotations:\n    build: two\n    builder: john-doe\n  labels:\n    zone: us-est-coast\n    cluster: test-cluster1\n    rack: rack-22\n  name: kubernetes-downwardapi-volume-example\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "cluster: test-cluster1\n    rack: rack-22\n    zone: us-est-coast\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "args:\n      - while true; do\n          if [[ -e /etc/podinfo/labels ]]; then\n            echo -en '\\n\\n'; cat /etc/podinfo/labels; fi;\n          if [[ -e /etc/podinfo/annotations ]]; then\n            echo -en '\\n\\n'; cat /etc/podinfo/annotations; fi;\n          sleep 5;\n        done;\n      command: [\"sh\", \"-c\"]\n      image: registry.k8s.io/busybox:1.27.2\n      name: client-container      volumeMounts:\n        - name: podinfo\n          mountPath: /etc/podinfo\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "mountPath: /etc/podinfo\n          name: podinfo\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 27
+                  },
+                  "start": {
+                    "character": 10,
+                    "line": 25
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "downwardAPI:\n        items:\n          - path: \"labels\"\n            fieldRef:\n              fieldPath: metadata.labels\n          - path: \"annotations\"\n            fieldRef:\n              fieldPath: metadata.annotations\n      name: podinfo",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 28
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "fieldRef:\n              fieldPath: metadata.labels\n            path: \"labels\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 34
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 31
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/k8s-website/content/en/examples/pods/inject/dapi-volume.yaml": [
+              {
+                "newText": "fieldRef:\n              fieldPath: metadata.annotations\n            path: \"annotations\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 37
+                  },
+                  "start": {
+                    "character": 12,
+                    "line": 34
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

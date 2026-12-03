@@ -1,0 +1,5 @@
+{
+  "custom": "services:\n    postgres:\n        container_name: postgres\n        image: postgres:alpine\n        environment:\n            - POSTGRES_USER=${POSTGRES_USER}\n            - POSTGRES_PASSWORD=${POSTGRES_PW}\n            - POSTGRES_DB=${POSTGRES_DB} #optional (specify default database instead of $POSTGRES_DB)\n        ports:\n            - '5432:5432'\n        restart: always\n\n    pgadmin:\n        container_name: pgadmin\n        image: dpage/pgadmin4:latest\n        environment:\n            - PGADMIN_DEFAULT_EMAIL=${PGADMIN_MAIL}\n            - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PW}\n        ports:\n            - '5050:80'\n        restart: always\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

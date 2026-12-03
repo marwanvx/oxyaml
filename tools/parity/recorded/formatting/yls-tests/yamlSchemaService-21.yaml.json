@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n    name: foo\nspec:\n    foo: bar\n    scaleTargetRef:\n        apiVersion: apps/v1\n        kind: Deployment\n        name: foo\n    minReplicas: 2\n    maxReplicas: 3\n    metrics:\n        - type: Resource\n          resource:\n              name: cpu\n              target:\n                  type: Utilization\n                  averageUtilization: 80\n",
+  "default": "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: foo\nspec:\n  foo: bar\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: foo\n  minReplicas: 2\n  maxReplicas: 3\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 80\n",
+  "disabled": "no-edit"
+}

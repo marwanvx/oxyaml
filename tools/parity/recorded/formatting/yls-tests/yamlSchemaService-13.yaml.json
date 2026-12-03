@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: route.openshift.io/v1\nkind: Route\nspec:\n    to:\n        kind: Service\n        name: MyFirstService\n        weight: 100\n",
+  "default": "apiVersion: route.openshift.io/v1\nkind: Route\nspec:\n  to:\n    kind: Service\n    name: MyFirstService\n    weight: 100\n",
+  "disabled": "no-edit"
+}

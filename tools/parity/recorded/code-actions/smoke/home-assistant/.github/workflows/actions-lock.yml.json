@@ -1,0 +1,334 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "concurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: true\n# yamllint disable-line rule:truthy\njobs:\n  verify:\n    name: Verify actions lockfile\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read # To check out the repository and resolve the locked actions\n    env:\n      GH_ACTIONS_LOCK_VERSION: v0.5.1\n    steps:\n      - name: Check out code from GitHub\n        uses: actions/checkout@v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Check that branch refs are pinned to a commit\n        run: |\n          if grep -rnE 'uses:\\s*[^ #]+@(main|master|dev)\\b' .github/workflows .github/actions; then\n            echo \"::error::Pin branch refs as @<sha> # <branch>, actions.lock would freeze them\"\n            exit 1\n          fi\n\n      - name: Install gh-actions-lock\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\"\n\n      - name: Verify lockfile\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh actions-lock --verify\nname: Verify actions lockfile\non:\n  push:\n    branches:\n      - dev\n      - rc\n      - master\n    paths:\n      - \".github/actions/**\"\n      - \".github/workflows/**\"\n  pull_request:\n    branches:\n      - dev\n      - rc\n      - master\npermissions: {}",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "pull_request:\n    branches:\n      - dev\n      - rc\n      - master\n  push:\n    branches:\n      - dev\n      - rc\n      - master\n    paths:\n      - \".github/actions/**\"\n      - \".github/workflows/**\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "env:\n      GH_ACTIONS_LOCK_VERSION: v0.5.1\n    name: Verify actions lockfile\n    permissions:\n      contents: read # To check out the repository and resolve the locked actions\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out code from GitHub\n        uses: actions/checkout@v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Check that branch refs are pinned to a commit\n        run: |\n          if grep -rnE 'uses:\\s*[^ #]+@(main|master|dev)\\b' .github/workflows .github/actions; then\n            echo \"::error::Pin branch refs as @<sha> # <branch>, actions.lock would freeze them\"\n            exit 1\n          fi\n\n      - name: Install gh-actions-lock\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\"\n\n      - name: Verify lockfile\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh actions-lock --verify\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 26
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ github.token }}\n        name: Install gh-actions-lock\n        run: gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 49
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ github.token }}\n        name: Verify lockfile\n        run: gh actions-lock --verify\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 50
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 15,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 13,
+                    "line": 18
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "concurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: true\n# yamllint disable-line rule:truthy\njobs:\n  verify:\n    name: Verify actions lockfile\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read # To check out the repository and resolve the locked actions\n    env:\n      GH_ACTIONS_LOCK_VERSION: v0.5.1\n    steps:\n      - name: Check out code from GitHub\n        uses: actions/checkout@v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Check that branch refs are pinned to a commit\n        run: |\n          if grep -rnE 'uses:\\s*[^ #]+@(main|master|dev)\\b' .github/workflows .github/actions; then\n            echo \"::error::Pin branch refs as @<sha> # <branch>, actions.lock would freeze them\"\n            exit 1\n          fi\n\n      - name: Install gh-actions-lock\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\"\n\n      - name: Verify lockfile\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh actions-lock --verify\nname: Verify actions lockfile\non:\n  push:\n    branches:\n      - dev\n      - rc\n      - master\n    paths:\n      - \".github/actions/**\"\n      - \".github/workflows/**\"\n  pull_request:\n    branches:\n      - dev\n      - rc\n      - master\npermissions: {}",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "pull_request:\n    branches:\n      - dev\n      - rc\n      - master\n  push:\n    branches:\n      - dev\n      - rc\n      - master\n    paths:\n      - \".github/actions/**\"\n      - \".github/workflows/**\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 17
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "cancel-in-progress: true\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 23
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 21
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "env:\n      GH_ACTIONS_LOCK_VERSION: v0.5.1\n    name: Verify actions lockfile\n    permissions:\n      contents: read # To check out the repository and resolve the locked actions\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out code from GitHub\n        uses: actions/checkout@v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Check that branch refs are pinned to a commit\n        run: |\n          if grep -rnE 'uses:\\s*[^ #]+@(main|master|dev)\\b' .github/workflows .github/actions; then\n            echo \"::error::Pin branch refs as @<sha> # <branch>, actions.lock would freeze them\"\n            exit 1\n          fi\n\n      - name: Install gh-actions-lock\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\"\n\n      - name: Verify lockfile\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: gh actions-lock --verify\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 26
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ github.token }}\n        name: Install gh-actions-lock\n        run: gh extension install github/gh-actions-lock --pin \"${GH_ACTIONS_LOCK_VERSION}\"\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 49
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/home-assistant/.github/workflows/actions-lock.yml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ github.token }}\n        name: Verify lockfile\n        run: gh actions-lock --verify\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 54
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 50
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

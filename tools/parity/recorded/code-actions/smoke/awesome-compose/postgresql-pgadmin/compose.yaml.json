@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml": [
+              {
+                "newText": "pgadmin:\n    container_name: pgadmin\n    image: dpage/pgadmin4:latest\n    environment:\n      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_MAIL}\n      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PW}\n    ports:\n      - \"5050:80\"\n    restart: always\n  postgres:\n    container_name: postgres\n    image: postgres:alpine\n    environment:\n      - POSTGRES_USER=${POSTGRES_USER}\n      - POSTGRES_PASSWORD=${POSTGRES_PW}\n      - POSTGRES_DB=${POSTGRES_DB} #optional (specify default database instead of $POSTGRES_DB)\n    ports:\n      - \"5432:5432\"\n    restart: always\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml": [
+              {
+                "newText": "container_name: postgres\n    environment:\n      - POSTGRES_USER=${POSTGRES_USER}\n      - POSTGRES_PASSWORD=${POSTGRES_PW}\n      - POSTGRES_DB=${POSTGRES_DB} #optional (specify default database instead of $POSTGRES_DB)\n    image: postgres:alpine    ports:\n      - \"5432:5432\"\n    restart: always\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml": [
+              {
+                "newText": "container_name: pgadmin\n    environment:\n      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_MAIL}\n      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PW}\n    image: dpage/pgadmin4:latest    ports:\n      - \"5050:80\"\n    restart: always\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml": [
+              {
+                "newText": "pgadmin:\n    container_name: pgadmin\n    image: dpage/pgadmin4:latest\n    environment:\n      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_MAIL}\n      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PW}\n    ports:\n      - \"5050:80\"\n    restart: always\n  postgres:\n    container_name: postgres\n    image: postgres:alpine\n    environment:\n      - POSTGRES_USER=${POSTGRES_USER}\n      - POSTGRES_PASSWORD=${POSTGRES_PW}\n      - POSTGRES_DB=${POSTGRES_DB} #optional (specify default database instead of $POSTGRES_DB)\n    ports:\n      - \"5432:5432\"\n    restart: always\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml": [
+              {
+                "newText": "container_name: postgres\n    environment:\n      - POSTGRES_USER=${POSTGRES_USER}\n      - POSTGRES_PASSWORD=${POSTGRES_PW}\n      - POSTGRES_DB=${POSTGRES_DB} #optional (specify default database instead of $POSTGRES_DB)\n    image: postgres:alpine    ports:\n      - \"5432:5432\"\n    restart: always\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 11
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/postgresql-pgadmin/compose.yaml": [
+              {
+                "newText": "container_name: pgadmin\n    environment:\n      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_MAIL}\n      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PW}\n    image: dpage/pgadmin4:latest    ports:\n      - \"5050:80\"\n    restart: always\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 21
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-27.yaml": [
+              {
+                "newText": "ports:\n  - port: 80\n    targetPort: 80\n    nodePort: 30080\n  selector:\n    app: longhorn-ui  type: NodePort",
+                "range": {
+                  "end": {
+                    "character": 20,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-27.yaml": [
+              {
+                "newText": "nodePort: 30080\n    port: 80\n    targetPort: 80",
+                "range": {
+                  "end": {
+                    "character": 19,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-27.yaml": [
+              {
+                "newText": "ports:\n  - port: 80\n    targetPort: 80\n    nodePort: 30080\n  selector:\n    app: longhorn-ui  type: NodePort",
+                "range": {
+                  "end": {
+                    "character": 20,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-27.yaml": [
+              {
+                "newText": "nodePort: 30080\n    port: 80\n    targetPort: 80",
+                "range": {
+                  "end": {
+                    "character": 19,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

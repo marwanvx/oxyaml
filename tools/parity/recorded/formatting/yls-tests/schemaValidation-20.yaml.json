@@ -1,0 +1,5 @@
+{
+  "custom": "default: &DEFAULT\n    name: Anchor\ncustomname: &CUSTOMNAME\n    custom_name: Anchor\nanchor_test:\n    <<: *DEFAULT\n    <<: *CUSTOMNAME\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

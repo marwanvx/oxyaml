@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/09-crlf-line-endings.yaml": [
+              {
+                "newText": "block: |\r\n  line a\r\n  line b 😀\r\nitems:\r\n  - 日本語\r\n  - 🚀\r\nlast: done\r\nname: crlf-file\r\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/unicode/09-crlf-line-endings.yaml": [
+              {
+                "newText": "block: |\r\n  line a\r\n  line b 😀\r\nitems:\r\n  - 日本語\r\n  - 🚀\r\nlast: done\r\nname: crlf-file\r\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 8
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

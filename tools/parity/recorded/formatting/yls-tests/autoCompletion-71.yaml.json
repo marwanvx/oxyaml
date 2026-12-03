@@ -1,0 +1,5 @@
+{
+  "custom": "foo-default-in-items:\n    - ${1:foo-default-in-items}\n",
+  "default": "foo-default-in-items:\n  - ${1:foo-default-in-items}\n",
+  "disabled": "no-edit"
+}

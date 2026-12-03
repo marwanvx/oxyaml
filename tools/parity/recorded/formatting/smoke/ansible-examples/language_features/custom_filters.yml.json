@@ -1,0 +1,5 @@
+{
+  "custom": "---\n- name:\n      Demonstrate custom jinja2 filters\n  hosts: all\n  tasks:\n      - template:\n            src=templates/custom-filters.j2\n            dest=/tmp/custom-filters.txt\n",
+  "default": "---\n- name: Demonstrate custom jinja2 filters\n  hosts: all\n  tasks:\n    - template: src=templates/custom-filters.j2 dest=/tmp/custom-filters.txt\n",
+  "disabled": "no-edit"
+}

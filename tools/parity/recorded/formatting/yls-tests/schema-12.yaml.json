@@ -1,0 +1,5 @@
+{
+  "custom": "someOtherVal: test\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n    name: my-app\n",
+  "default": "someOtherVal: test\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: my-app\n",
+  "disabled": "no-edit"
+}

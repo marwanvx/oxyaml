@@ -1,0 +1,5 @@
+{
+  "custom": "src: &src\n    outer:\n        akey: avalue\n\ndest:\n    <<: *src\n",
+  "default": "src: &src\n  outer:\n    akey: avalue\n\ndest:\n  <<: *src\n",
+  "disabled": "no-edit"
+}

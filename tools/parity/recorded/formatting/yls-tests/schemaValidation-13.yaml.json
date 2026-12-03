@@ -1,0 +1,5 @@
+{
+  "custom": "analytics: true\ncwd: this\nscripts:\n    preinstall: test1\n    postinstall: test2\n",
+  "default": "analytics: true\ncwd: this\nscripts:\n  preinstall: test1\n  postinstall: test2\n",
+  "disabled": "no-edit"
+}

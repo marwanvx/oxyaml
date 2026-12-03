@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+              {
+                "newText": "\nundefined- *DEFAULT\nundefined- *CUSTOMNAME",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+              {
+                "newText": "anchor_test:\n  <<: [*DEFAULT, *CUSTOMNAME]\ncustomname: &CUSTOMNAME\n  custom_name: Anchor\ndefault: &DEFAULT\n  name: Anchor",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+              {
+                "newText": "\nundefined- *DEFAULT\nundefined- *CUSTOMNAME",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+              {
+                "newText": "anchor_test:\n  <<: [*DEFAULT, *CUSTOMNAME]\ncustomname: &CUSTOMNAME\n  custom_name: Anchor\ndefault: &DEFAULT\n  name: Anchor",
+                "range": {
+                  "end": {
+                    "character": 29,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

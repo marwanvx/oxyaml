@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/formatter-18.yaml": [
+              {
+                "newText": "destination_addresses:\n    - 4.5.6.7/32\n  destination_ports:\n    - \"443\"\n  name: 0002-https-from-avdpool-to-server  protocols:\n    - TCP\n  source_addresses:\n    - 1.2.3.4/32\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/formatter-18.yaml": [
+              {
+                "newText": "destination_addresses:\n    - 4.5.6.7/32\n  destination_ports:\n    - \"443\"\n  name: 0002-https-from-avdpool-to-server  protocols:\n    - TCP\n  source_addresses:\n    - 1.2.3.4/32\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 10
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

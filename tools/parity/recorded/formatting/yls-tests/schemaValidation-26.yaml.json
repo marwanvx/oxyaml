@@ -1,0 +1,5 @@
+{
+  "custom": "test: &test\n    prop1: hello\nsample:\n    <<: *test\n    prop2: another_test\n",
+  "default": "test: &test\n  prop1: hello\nsample:\n  <<: *test\n  prop2: another_test\n",
+  "disabled": "no-edit"
+}

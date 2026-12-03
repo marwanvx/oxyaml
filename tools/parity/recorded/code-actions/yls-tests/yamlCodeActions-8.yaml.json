@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-8.yaml": [
+              {
+                "newText": "key 1: val\n  key 2: v\n  key 3: ff\n  key 5: valu",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlCodeActions-8.yaml": [
+              {
+                "newText": "key 1: val\n  key 2: v\n  key 3: ff\n  key 5: valu",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/autoCompletion-110.yaml": [
+              {
+                "newText": "```typeObj2\n  options:\n    description: \n",
+                "range": {
+                  "end": {
+                    "character": 3,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/autoCompletion-110.yaml": [
+              {
+                "newText": "```typeObj2\n  options:\n    description: \n",
+                "range": {
+                  "end": {
+                    "character": 3,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

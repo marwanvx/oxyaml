@@ -1,0 +1,5 @@
+{
+  "custom": "{\n    'schemas':\n        [\n            {\n                'name': '.adonisrc.json',\n                'description':\n                    'AdonisJS\n                    configuration file',\n                'fileMatch':\n                    ['.adonisrc.yaml'],\n                'url': 'https://raw.githubusercontent.com/adonisjs/application/master/adonisrc.schema.json'\n            }\n        ]\n}\n",
+  "default": "{\n  \"schemas\":\n    [\n      {\n        \"name\": \".adonisrc.json\",\n        \"description\": \"AdonisJS configuration file\",\n        \"fileMatch\": [\".adonisrc.yaml\"],\n        \"url\": \"https://raw.githubusercontent.com/adonisjs/application/master/adonisrc.schema.json\",\n      },\n    ],\n}\n",
+  "disabled": "no-edit"
+}

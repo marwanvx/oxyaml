@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml": [
+              {
+                "newText": "\nundefined- push\nundefined- pull_request",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml": [
+              {
+                "newText": "jobs:\n  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    # Important: This sets up your GITHUB_WORKSPACE environment variable\n    - uses: actions/checkout@v2\n\n    - name: Lint Ansible Playbook\n      # replace \"master\" with any valid ref\n      uses: ansible/ansible-lint-action@master\n      with:\n        # [required]\n        # Paths to ansible files (i.e., playbooks, tasks, handlers etc..)\n        # or valid Ansible directories according to the Ansible role\n        # directory structure.\n        # If you want to lint multiple ansible files, use the following syntax\n        # targets: |\n        #   playbook_1.yml\n        #   playbook_2.yml\n        targets: wordpress-nginx/site.yml\nname: Ansible Lint\non: [push, pull_request]",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml": [
+              {
+                "newText": "\nundefined- push\nundefined- pull_request",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/.github/workflows/main.yml": [
+              {
+                "newText": "jobs:\n  build:\n\n    runs-on: ubuntu-latest\n\n    steps:\n    # Important: This sets up your GITHUB_WORKSPACE environment variable\n    - uses: actions/checkout@v2\n\n    - name: Lint Ansible Playbook\n      # replace \"master\" with any valid ref\n      uses: ansible/ansible-lint-action@master\n      with:\n        # [required]\n        # Paths to ansible files (i.e., playbooks, tasks, handlers etc..)\n        # or valid Ansible directories according to the Ansible role\n        # directory structure.\n        # If you want to lint multiple ansible files, use the following syntax\n        # targets: |\n        #   playbook_1.yml\n        #   playbook_2.yml\n        targets: wordpress-nginx/site.yml\nname: Ansible Lint\non: [push, pull_request]",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 26
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

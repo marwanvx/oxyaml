@@ -1,0 +1,5 @@
+{
+  "custom": "services:\n    backend:\n        build: backend\n        ports:\n            - 8080:8080\n        environment:\n            - POSTGRES_DB=example\n        networks:\n            - spring-postgres\n    db:\n        image: postgres:alpine\n        restart: always\n        secrets:\n            - db-password\n        volumes:\n            - db-data:/var/lib/postgresql\n        networks:\n            - spring-postgres\n        environment:\n            - POSTGRES_DB=example\n            - POSTGRES_PASSWORD_FILE=/run/secrets/db-password\n        expose:\n            - 5432\nvolumes:\n    db-data:\nsecrets:\n    db-password:\n        file: db/password.txt\nnetworks:\n    spring-postgres:\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

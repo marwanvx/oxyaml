@@ -1,0 +1,5 @@
+{
+  "custom": "thing1:\n    array2:\n        - type: $1\n          thing2:\n              item1: $2\n              item2: $3\n",
+  "default": "thing1:\n  array2:\n    - type: $1\n      thing2:\n        item1: $2\n        item2: $3\n",
+  "disabled": "no-edit"
+}

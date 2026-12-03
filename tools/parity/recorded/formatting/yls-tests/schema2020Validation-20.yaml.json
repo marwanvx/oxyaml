@@ -1,0 +1,5 @@
+{
+  "custom": "foo: 'pass'\nbar:\n    baz:\n        foo: fail\n",
+  "default": "foo: \"pass\"\nbar:\n  baz:\n    foo: fail\n",
+  "disabled": "no-edit"
+}

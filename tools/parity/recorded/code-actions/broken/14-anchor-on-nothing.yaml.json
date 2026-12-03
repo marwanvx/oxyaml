@@ -1,0 +1,236 @@
+{
+  "default": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&anchor\"",
+            "range": {
+              "end": {
+                "character": 14,
+                "line": 0
+              },
+              "start": {
+                "character": 6,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/14-anchor-on-nothing.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &anchor"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&anchor\"",
+            "range": {
+              "end": {
+                "character": 14,
+                "line": 0
+              },
+              "start": {
+                "character": 6,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/14-anchor-on-nothing.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &anchor"
+      }
+    ]
+  },
+  "style": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&anchor\"",
+            "range": {
+              "end": {
+                "character": 14,
+                "line": 0
+              },
+              "start": {
+                "character": 6,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/14-anchor-on-nothing.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &anchor"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/14-anchor-on-nothing.yaml": [
+              {
+                "newText": "base: &anchor\nlist:\n  - &a1\n  - *a1 extra\nother: &\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&anchor\"",
+            "range": {
+              "end": {
+                "character": 14,
+                "line": 0
+              },
+              "start": {
+                "character": 6,
+                "line": 0
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/14-anchor-on-nothing.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 14,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &anchor"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/14-anchor-on-nothing.yaml": [
+              {
+                "newText": "base: &anchor\nlist:\n  - &a1\n  - *a1 extra\nother: &\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 5
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

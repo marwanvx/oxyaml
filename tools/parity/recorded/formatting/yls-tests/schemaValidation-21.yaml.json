@@ -1,0 +1,5 @@
+{
+  "custom": "l1: &l1\n    akey: avalue\n\nl2: &l2\n    <<: *l1\n\nl3: &l3\n    <<: *l2\n\nl4:\n    <<: *l3\n",
+  "default": "l1: &l1\n  akey: avalue\n\nl2: &l2\n  <<: *l1\n\nl3: &l3\n  <<: *l2\n\nl4:\n  <<: *l3\n",
+  "disabled": "no-edit"
+}

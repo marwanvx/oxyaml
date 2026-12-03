@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n    name: guestbook-ui\n    labels:\n        test: 'true'\nspec:\n    replicas: 0\n    revisionHistoryLimit: 3\n    selector:\n        matchLabels:\n            app: guestbook-ui\n    template:\n        metadata:\n            labels:\n                app: guestbook-ui\n        spec:\n            containers:\n                - image: quay.io/argoprojlabs/argocd-e2e-container:0.2\n                  imagePullPolicy: IfNotPresent\n                  name: guestbook-ui\n                  ports:\n                      - containerPort: 80\n",
+  "default": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: guestbook-ui\n  labels:\n    test: \"true\"\nspec:\n  replicas: 0\n  revisionHistoryLimit: 3\n  selector:\n    matchLabels:\n      app: guestbook-ui\n  template:\n    metadata:\n      labels:\n        app: guestbook-ui\n    spec:\n      containers:\n        - image: quay.io/argoprojlabs/argocd-e2e-container:0.2\n          imagePullPolicy: IfNotPresent\n          name: guestbook-ui\n          ports:\n            - containerPort: 80\n",
+  "disabled": "no-edit"
+}

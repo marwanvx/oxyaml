@@ -1,0 +1,5 @@
+{
+  "custom": "0002-https-from-avdpool-to-server: # Allow HTTPS access from AVD Pool 2 to Qlik server\n    name: 0002-https-from-avdpool-to-server\n    source_addresses:\n        - 1.2.3.4/32\n    protocols:\n        - TCP\n    destination_ports:\n        - '443'\n    destination_addresses:\n        - 4.5.6.7/32\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

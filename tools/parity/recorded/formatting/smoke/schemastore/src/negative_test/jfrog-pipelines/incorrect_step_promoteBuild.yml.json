@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/jfrog-pipelines.json\npipelines:\n    - name: test_pipeline_1\n      steps:\n          - name: to_promote_build\n            type: PromoteBuild\n            configuration:\n                integrations:\n                    - name: artifactory_integration\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-8.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 10,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-8.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-8.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 10,
+                    "line": 0
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/yamlValidation-8.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

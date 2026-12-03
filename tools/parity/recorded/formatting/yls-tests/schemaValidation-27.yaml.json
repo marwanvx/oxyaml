@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Service\nmetadata:\n    name: longhorn-ui-nodeport\n    namespace: longhorn-system\nspec:\n    type: NodePort\n    ports:\n        - port: 80\n          targetPort: 80\n          nodePort: 30080\n    selector:\n        app: longhorn-ui\n",
+  "default": "apiVersion: v1\nkind: Service\nmetadata:\n  name: longhorn-ui-nodeport\n  namespace: longhorn-system\nspec:\n  type: NodePort\n  ports:\n    - port: 80\n      targetPort: 80\n      nodePort: 30080\n  selector:\n    app: longhorn-ui\n",
+  "disabled": "no-edit"
+}

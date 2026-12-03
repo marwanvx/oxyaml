@@ -1,0 +1,5 @@
+{
+  "custom": "definitions:\n    link:\n        type: string\ntype: object\nproperties:\n    uri:\n        $ref: '#/definitions/link'\n",
+  "default": "definitions:\n  link:\n    type: string\ntype: object\nproperties:\n  uri:\n    $ref: \"#/definitions/link\"\n",
+  "disabled": "no-edit"
+}

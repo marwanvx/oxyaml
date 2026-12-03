@@ -1,0 +1,5 @@
+{
+  "custom": "- kind: ok\n  id: 1\n- kind: ok\n  id: '2'\n- kind: nope\n  id: 3\n",
+  "default": "- kind: ok\n  id: 1\n- kind: ok\n  id: \"2\"\n- kind: nope\n  id: 3\n",
+  "disabled": "no-edit"
+}

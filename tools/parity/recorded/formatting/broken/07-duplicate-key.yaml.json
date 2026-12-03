@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Service\nmetadata:\n    name: web\nspec:\n    ports:\n        - port: 80\n    selector:\n        app: web\n    ports:\n        - port: 443\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

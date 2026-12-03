@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/flask-redis/compose.yaml": [
+              {
+                "newText": "build:\n      context: .\n      target: builder\n    # flask requires SIGINT to stop gracefully\n    # (default stop signal from Compose is SIGTERM)\n    depends_on:\n      - redis\n    ports:\n      - '8000:8000'\n    stop_signal: SIGINT    volumes:\n      - .:/code\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/awesome-compose/flask-redis/compose.yaml": [
+              {
+                "newText": "build:\n      context: .\n      target: builder\n    # flask requires SIGINT to stop gracefully\n    # (default stop signal from Compose is SIGTERM)\n    depends_on:\n      - redis\n    ports:\n      - '8000:8000'\n    stop_signal: SIGINT    volumes:\n      - .:/code\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\ndescription:\n    jaeger-operator Helm chart for\n    Kubernetes\nname: jaeger-operator\nversion: 2.12.2\nappVersion: 1.15.1\ndeprecated: true\nhome: https://www.jaegertracing.io/\nicon: https://www.jaegertracing.io/img/jaeger-icon-reverse-color.svg\nsource: https://github.com/jaegertracing/jaeger-operator\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

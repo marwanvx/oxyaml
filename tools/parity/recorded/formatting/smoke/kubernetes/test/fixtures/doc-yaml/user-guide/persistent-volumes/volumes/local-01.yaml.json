@@ -1,0 +1,5 @@
+{
+  "custom": "kind: PersistentVolume\napiVersion: v1\nmetadata:\n    name: pv0001\n    labels:\n        type: local\nspec:\n    capacity:\n        storage: 10Gi\n    accessModes:\n        - ReadWriteOnce\n    hostPath:\n        path: '/somepath/data01'\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

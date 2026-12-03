@@ -1,0 +1,5 @@
+{
+  "custom": "{\n    'definitions':\n        {\n            'schemaArray':\n                {\n                    'type': 'array',\n                    'minItems': 1,\n                    'items':\n                        {'$ref': '#'}\n                },\n            'bar': {'type': 'string'}\n        },\n    'properties':\n        {'foo': {'type': 'boolean'}},\n    'required': ['foo']\n}\n",
+  "default": "{\n  \"definitions\":\n    {\n      \"schemaArray\":\n        { \"type\": \"array\", \"minItems\": 1, \"items\": { \"$ref\": \"#\" } },\n      \"bar\": { \"type\": \"string\" },\n    },\n  \"properties\": { \"foo\": { \"type\": \"boolean\" } },\n  \"required\": [\"foo\"],\n}\n",
+  "disabled": "no-edit"
+}

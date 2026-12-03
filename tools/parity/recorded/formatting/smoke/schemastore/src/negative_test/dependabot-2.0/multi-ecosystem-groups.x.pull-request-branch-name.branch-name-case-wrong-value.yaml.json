@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/dependabot-2.0.json\nversion: 2\nmulti-ecosystem-groups:\n    dependencies:\n        schedule:\n            interval: daily\n        pull-request-branch-name:\n            branch-name-case: titlecase\nupdates:\n    - package-ecosystem: npm\n      directory: /\n      multi-ecosystem-group: dependencies\n      patterns:\n          - '*'\n",
+  "default": "# yaml-language-server: $schema=../../schemas/json/dependabot-2.0.json\nversion: 2\nmulti-ecosystem-groups:\n  dependencies:\n    schedule:\n      interval: daily\n    pull-request-branch-name:\n      branch-name-case: titlecase\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    multi-ecosystem-group: dependencies\n    patterns:\n      - \"*\"\n",
+  "disabled": "no-edit"
+}

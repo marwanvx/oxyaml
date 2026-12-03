@@ -1,0 +1,288 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=nginx.repo dest=/etc/yum.repos.d/\n  name: Copy the NGINX repository definition\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=epel.repo dest=/etc/yum.repos.d/\n  name: Copy the EPEL repository definition\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=remi.repo dest=/etc/yum.repos.d/\n  name: Copy the REMI repository definition\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=RPM-GPG-KEY-NGINX dest=/etc/pki/rpm-gpg\n  name: Create the GPG key for NGINX\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=RPM-GPG-KEY-EPEL-7 dest=/etc/pki/rpm-gpg\n  name: Create the GPG key for EPEL\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=RPM-GPG-KEY-remi dest=/etc/pki/rpm-gpg\n  name: Create the GPG key for REMI\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=nginx.repo dest=/etc/yum.repos.d/\n  name: Copy the NGINX repository definition\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=epel.repo dest=/etc/yum.repos.d/\n  name: Copy the EPEL repository definition\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=remi.repo dest=/etc/yum.repos.d/\n  name: Copy the REMI repository definition\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 9
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 7
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=RPM-GPG-KEY-NGINX dest=/etc/pki/rpm-gpg\n  name: Create the GPG key for NGINX\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=RPM-GPG-KEY-EPEL-7 dest=/etc/pki/rpm-gpg\n  name: Create the GPG key for EPEL\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 15
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/ansible-examples/wordpress-nginx_rhel7/roles/common/tasks/main.yml": [
+              {
+                "newText": "copy: src=RPM-GPG-KEY-remi dest=/etc/pki/rpm-gpg\n  name: Create the GPG key for REMI\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 16
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

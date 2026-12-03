@@ -1,0 +1,5 @@
+{
+  "custom": "play_media:\n    target:\n        entity:\n            domain: media_player\n    fields:\n        media_content_id:\n            required: true\n            example: 'https://soundcloud.com/bruttoband/brutto-11'\n            selector:\n                text:\n        media_content_type:\n            required: true\n            selector:\n                select:\n                    options:\n                        - 'CHANNEL'\n                        - 'EPISODE'\n                        - 'PLAYLIST\n                          MUSIC'\n                        - 'MUSIC'\n                        - 'TVSHOW'\n                        - 'VIDEO'\nextract_media_url:\n    fields:\n        url:\n            required: true\n            example: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'\n            selector:\n                text:\n        format_query:\n            example: 'best'\n            selector:\n                text:\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

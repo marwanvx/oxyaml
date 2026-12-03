@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: LimitRange\nmetadata:\n    name: cpu-min-max-demo-lr\nspec:\n    limits:\n        - max:\n              cpu: '800m'\n          min:\n              cpu: '200m'\n          type: Container\n",
+  "default": "apiVersion: v1\nkind: LimitRange\nmetadata:\n  name: cpu-min-max-demo-lr\nspec:\n  limits:\n    - max:\n        cpu: \"800m\"\n      min:\n        cpu: \"200m\"\n      type: Container\n",
+  "disabled": "no-edit"
+}

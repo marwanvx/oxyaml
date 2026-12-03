@@ -1,0 +1,282 @@
+{
+  "default": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&default_place\"",
+            "range": {
+              "end": {
+                "character": 24,
+                "line": 2
+              },
+              "start": {
+                "character": 9,
+                "line": 2
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &default_place"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&default_place\"",
+            "range": {
+              "end": {
+                "character": 24,
+                "line": 2
+              },
+              "start": {
+                "character": 9,
+                "line": 2
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &default_place"
+      }
+    ]
+  },
+  "style": {
+    "firstLine": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&default_place\"",
+            "range": {
+              "end": {
+                "character": 24,
+                "line": 2
+              },
+              "start": {
+                "character": 9,
+                "line": 2
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &default_place"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "refs:\n  place: &default_place NYC\ntitle: meetup\nusers:\n  - name: foo\n    place: SFC\n  - name: bar\n    |p|lace: *default_place",
+                "range": {
+                  "end": {
+                    "character": 4,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "    |p|lace: *default_placename: bar",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "diagnostics": [
+          {
+            "code": 0,
+            "message": "Unused anchor \"&default_place\"",
+            "range": {
+              "end": {
+                "character": 24,
+                "line": 2
+              },
+              "start": {
+                "character": 9,
+                "line": 2
+              }
+            },
+            "severity": 3,
+            "source": "YAML",
+            "tags": [
+              1
+            ]
+          }
+        ],
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "",
+                "range": {
+                  "end": {
+                    "character": 24,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 9,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Delete unused anchor: &default_place"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "refs:\n  place: &default_place NYC\ntitle: meetup\nusers:\n  - name: foo\n    place: SFC\n  - name: bar\n    |p|lace: *default_place",
+                "range": {
+                  "end": {
+                    "character": 4,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/hover-9.yaml": [
+              {
+                "newText": "    |p|lace: *default_placename: bar",
+                "range": {
+                  "end": {
+                    "character": 13,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 6
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

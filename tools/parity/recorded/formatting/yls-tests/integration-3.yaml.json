@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nkind: Pod\nmetadata:\n    resourceVersion: test\n",
+  "default": "apiVersion: v1\nkind: Pod\nmetadata:\n  resourceVersion: test\n",
+  "disabled": "no-edit"
+}

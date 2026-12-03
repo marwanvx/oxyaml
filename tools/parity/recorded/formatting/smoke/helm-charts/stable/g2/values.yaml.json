@@ -1,0 +1,5 @@
+{
+  "custom": "replicaCount: 1\ng2:\n    image: appscode/gearmand\n    pullPolicy: IfNotPresent\n    tag: 0.5.0\n    serviceType: ClusterIP\nrbac:\n    install: false\n    apiVersion: v1beta1\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

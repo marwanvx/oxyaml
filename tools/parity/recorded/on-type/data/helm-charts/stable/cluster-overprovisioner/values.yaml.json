@@ -1,0 +1,64 @@
+{
+  "positions": [
+    {
+      "character": 0,
+      "line": 4
+    },
+    {
+      "character": 0,
+      "line": 8
+    },
+    {
+      "character": 0,
+      "line": 13
+    },
+    {
+      "character": 0,
+      "line": 22
+    },
+    {
+      "character": 0,
+      "line": 23
+    },
+    {
+      "character": 0,
+      "line": 30
+    }
+  ],
+  "results": [
+    null,
+    null,
+    null,
+    null,
+    [
+      {
+        "newText": "- ",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 23
+          },
+          "start": {
+            "character": 0,
+            "line": 23
+          }
+        }
+      }
+    ],
+    [
+      {
+        "newText": "  ",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 30
+          },
+          "start": {
+            "character": 0,
+            "line": 30
+          }
+        }
+      }
+    ]
+  ]
+}

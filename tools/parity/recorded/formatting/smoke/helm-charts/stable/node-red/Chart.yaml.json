@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v1\nappVersion: 1.0.4\ndescription:\n    Node-RED is low-code programming for\n    event-driven applications\nname: node-red\nversion: 1.4.3\nkeywords:\n    - nodered\n    - node-red\nhome: https://github.com/node-red/node-red-docker\nicon: https://nodered.org/about/resources/media/node-red-icon-2.png\nsources:\n    - https://github.com/node-red/node-red-docker\n    - https://github.com/kubernetes/charts/stable/node-red\ndeprecated: true\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

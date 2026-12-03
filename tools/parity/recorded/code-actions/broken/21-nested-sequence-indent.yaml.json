@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/21-nested-sequence-indent.yaml": [
+              {
+                "newText": "include:\n    - os: linux\n      versions:\n        - 1\n       - 2\n   - os: mac\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/21-nested-sequence-indent.yaml": [
+              {
+                "newText": "os: linux\n      versions:\n        - 1\n       - 2\n   ",
+                "range": {
+                  "end": {
+                    "character": 3,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/21-nested-sequence-indent.yaml": [
+              {
+                "newText": "include:\n    - os: linux\n      versions:\n        - 1\n       - 2\n   - os: mac\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 7
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/21-nested-sequence-indent.yaml": [
+              {
+                "newText": "os: linux\n      versions:\n        - 1\n       - 2\n   ",
+                "range": {
+                  "end": {
+                    "character": 3,
+                    "line": 6
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

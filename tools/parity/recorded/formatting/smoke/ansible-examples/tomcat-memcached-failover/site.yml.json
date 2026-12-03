@@ -1,0 +1,5 @@
+{
+  "custom": "---\n- hosts: all\n  remote_user: root\n  roles:\n      - common\n\n- hosts: lb_servers\n  remote_user: root\n  roles:\n      - lb-nginx\n\n- hosts: backend_servers\n  remote_user: root\n  roles:\n      - tomcat\n\n- hosts: memcached_servers\n  remote_user: root\n  roles:\n      - memcached\n",
+  "default": "---\n- hosts: all\n  remote_user: root\n  roles:\n    - common\n\n- hosts: lb_servers\n  remote_user: root\n  roles:\n    - lb-nginx\n\n- hosts: backend_servers\n  remote_user: root\n  roles:\n    - tomcat\n\n- hosts: memcached_servers\n  remote_user: root\n  roles:\n    - memcached\n",
+  "disabled": "no-edit"
+}

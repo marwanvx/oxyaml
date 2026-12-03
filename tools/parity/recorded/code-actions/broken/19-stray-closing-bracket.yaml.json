@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/19-stray-closing-bracket.yaml": [
+              {
+                "newText": "\nundefined- 80\nundefined- 443",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/broken/19-stray-closing-bracket.yaml": [
+              {
+                "newText": "\nundefined- 80\nundefined- 443",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

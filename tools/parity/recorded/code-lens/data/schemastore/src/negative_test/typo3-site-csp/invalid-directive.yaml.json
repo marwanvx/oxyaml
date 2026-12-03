@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/typo3-site-csp.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "TYPO3 site Content-Security-Policy - Content-Security-Policy of a site in config/sites/<identifier>/csp.yaml. (typo3-site-csp.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

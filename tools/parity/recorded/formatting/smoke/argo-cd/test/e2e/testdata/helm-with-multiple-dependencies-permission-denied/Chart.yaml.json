@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: v2\nname: helm-with-multiple-dependencies-permission-denied\nversion: v1.0.0\ndependencies:\n    - name: helm\n      repository: 'https://localhost:9443/argo-e2e/testdata.git/helm-repo/local'\n      version: v1.0.0\n    - name: helm\n      repository: 'https://localhost:9443/argo-e2e/testdata.git/helm-repo/local2'\n      version: v1.0.0\n      alias: helm2\n",
+  "default": "apiVersion: v2\nname: helm-with-multiple-dependencies-permission-denied\nversion: v1.0.0\ndependencies:\n  - name: helm\n    repository: \"https://localhost:9443/argo-e2e/testdata.git/helm-repo/local\"\n    version: v1.0.0\n  - name: helm\n    repository: \"https://localhost:9443/argo-e2e/testdata.git/helm-repo/local2\"\n    version: v1.0.0\n    alias: helm2\n",
+  "disabled": "no-edit"
+}

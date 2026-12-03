@@ -1,0 +1,104 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-1.yaml": [
+              {
+                "newText": "\nundefined- 1\nundefined- 2\nundefined- 3",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-1.yaml": [
+              {
+                "newText": "\nundefined- 4\nundefined- 5\nundefined- 6",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-1.yaml": [
+              {
+                "newText": "\nundefined- 1\nundefined- 2\nundefined- 3",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/documentSymbols-1.yaml": [
+              {
+                "newText": "\nundefined- 4\nundefined- 5\nundefined- 6",
+                "range": {
+                  "end": {
+                    "character": 16,
+                    "line": 2
+                  },
+                  "start": {
+                    "character": 7,
+                    "line": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

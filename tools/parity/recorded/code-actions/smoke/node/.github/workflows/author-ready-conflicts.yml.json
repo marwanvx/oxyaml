@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/author-ready-conflicts.yml": [
+              {
+                "newText": "jobs:\n  remove-label:\n    name: Remove author ready\n    if: github.repository == 'nodejs/node'\n    runs-on: ubuntu-slim\n    permissions:\n      pull-requests: write\n    steps:\n      - name: Remove the label and comment\n        env:\n          GH_TOKEN: ${{ github.token }}\n          MESSAGE: >-\n            This pull request has conflicts with its base branch, removing the\n            `author ready` label.\n\n            Please\n            [rebase](https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#step-5-rebase)\n            your branch onto the latest base branch, resolve the conflicts\n            locally, and force-push.\n\n            Afterwards the pull request needs a fresh collaborator approval,\n            and a collaborator will add the label back once it is\n            [author ready](https://github.com/nodejs/node/blob/HEAD/doc/contributing/collaborator-guide.md#author-ready-pull-requests)\n            again.\n        run: |\n          # Requesting the mergeable field makes GitHub compute the merge state,\n          # pull requests still reported as UNKNOWN are picked up by a later run.\n          gh pr list \\\n            --repo \"$GITHUB_REPOSITORY\" \\\n            --label 'author ready' \\\n            --state open \\\n            --limit 100 \\\n            --json number,mergeable \\\n            --jq '.[] | select(.mergeable == \"CONFLICTING\") | .number' |\n            while read -r number; do\n              gh pr edit \"$number\" --repo \"$GITHUB_REPOSITORY\" --remove-label 'author ready'\n              printf '%s\\n' \"$MESSAGE\" |\n                gh pr comment \"$number\" --repo \"$GITHUB_REPOSITORY\" --body-file -\n            done\nname: Unlabel not-ready pull requestson:\n  schedule:\n    - cron: 15 3 * * *\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/author-ready-conflicts.yml": [
+              {
+                "newText": "if: github.repository == 'nodejs/node'\n    name: Remove author ready\n    permissions:\n      pull-requests: write\n    runs-on: ubuntu-slim\n    steps:\n      - name: Remove the label and comment\n        env:\n          GH_TOKEN: ${{ github.token }}\n          MESSAGE: >-\n            This pull request has conflicts with its base branch, removing the\n            `author ready` label.\n\n            Please\n            [rebase](https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#step-5-rebase)\n            your branch onto the latest base branch, resolve the conflicts\n            locally, and force-push.\n\n            Afterwards the pull request needs a fresh collaborator approval,\n            and a collaborator will add the label back once it is\n            [author ready](https://github.com/nodejs/node/blob/HEAD/doc/contributing/collaborator-guide.md#author-ready-pull-requests)\n            again.\n        run: |\n          # Requesting the mergeable field makes GitHub compute the merge state,\n          # pull requests still reported as UNKNOWN are picked up by a later run.\n          gh pr list \\\n            --repo \"$GITHUB_REPOSITORY\" \\\n            --label 'author ready' \\\n            --state open \\\n            --limit 100 \\\n            --json number,mergeable \\\n            --jq '.[] | select(.mergeable == \"CONFLICTING\") | .number' |\n            while read -r number; do\n              gh pr edit \"$number\" --repo \"$GITHUB_REPOSITORY\" --remove-label 'author ready'\n              printf '%s\\n' \"$MESSAGE\" |\n                gh pr comment \"$number\" --repo \"$GITHUB_REPOSITORY\" --body-file -\n            done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/author-ready-conflicts.yml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ github.token }}\n          MESSAGE: >-\n            This pull request has conflicts with its base branch, removing the\n            `author ready` label.\n\n            Please\n            [rebase](https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#step-5-rebase)\n            your branch onto the latest base branch, resolve the conflicts\n            locally, and force-push.\n\n            Afterwards the pull request needs a fresh collaborator approval,\n            and a collaborator will add the label back once it is\n            [author ready](https://github.com/nodejs/node/blob/HEAD/doc/contributing/collaborator-guide.md#author-ready-pull-requests)\n            again.\n        name: Remove the label and comment\n        run: |\n          # Requesting the mergeable field makes GitHub compute the merge state,\n          # pull requests still reported as UNKNOWN are picked up by a later run.\n          gh pr list \\\n            --repo \"$GITHUB_REPOSITORY\" \\\n            --label 'author ready' \\\n            --state open \\\n            --limit 100 \\\n            --json number,mergeable \\\n            --jq '.[] | select(.mergeable == \"CONFLICTING\") | .number' |\n            while read -r number; do\n              gh pr edit \"$number\" --repo \"$GITHUB_REPOSITORY\" --remove-label 'author ready'\n              printf '%s\\n' \"$MESSAGE\" |\n                gh pr comment \"$number\" --repo \"$GITHUB_REPOSITORY\" --body-file -\n            done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/author-ready-conflicts.yml": [
+              {
+                "newText": "jobs:\n  remove-label:\n    name: Remove author ready\n    if: github.repository == 'nodejs/node'\n    runs-on: ubuntu-slim\n    permissions:\n      pull-requests: write\n    steps:\n      - name: Remove the label and comment\n        env:\n          GH_TOKEN: ${{ github.token }}\n          MESSAGE: >-\n            This pull request has conflicts with its base branch, removing the\n            `author ready` label.\n\n            Please\n            [rebase](https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#step-5-rebase)\n            your branch onto the latest base branch, resolve the conflicts\n            locally, and force-push.\n\n            Afterwards the pull request needs a fresh collaborator approval,\n            and a collaborator will add the label back once it is\n            [author ready](https://github.com/nodejs/node/blob/HEAD/doc/contributing/collaborator-guide.md#author-ready-pull-requests)\n            again.\n        run: |\n          # Requesting the mergeable field makes GitHub compute the merge state,\n          # pull requests still reported as UNKNOWN are picked up by a later run.\n          gh pr list \\\n            --repo \"$GITHUB_REPOSITORY\" \\\n            --label 'author ready' \\\n            --state open \\\n            --limit 100 \\\n            --json number,mergeable \\\n            --jq '.[] | select(.mergeable == \"CONFLICTING\") | .number' |\n            while read -r number; do\n              gh pr edit \"$number\" --repo \"$GITHUB_REPOSITORY\" --remove-label 'author ready'\n              printf '%s\\n' \"$MESSAGE\" |\n                gh pr comment \"$number\" --repo \"$GITHUB_REPOSITORY\" --body-file -\n            done\nname: Unlabel not-ready pull requestson:\n  schedule:\n    - cron: 15 3 * * *\npermissions:\n  contents: read",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/author-ready-conflicts.yml": [
+              {
+                "newText": "if: github.repository == 'nodejs/node'\n    name: Remove author ready\n    permissions:\n      pull-requests: write\n    runs-on: ubuntu-slim\n    steps:\n      - name: Remove the label and comment\n        env:\n          GH_TOKEN: ${{ github.token }}\n          MESSAGE: >-\n            This pull request has conflicts with its base branch, removing the\n            `author ready` label.\n\n            Please\n            [rebase](https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#step-5-rebase)\n            your branch onto the latest base branch, resolve the conflicts\n            locally, and force-push.\n\n            Afterwards the pull request needs a fresh collaborator approval,\n            and a collaborator will add the label back once it is\n            [author ready](https://github.com/nodejs/node/blob/HEAD/doc/contributing/collaborator-guide.md#author-ready-pull-requests)\n            again.\n        run: |\n          # Requesting the mergeable field makes GitHub compute the merge state,\n          # pull requests still reported as UNKNOWN are picked up by a later run.\n          gh pr list \\\n            --repo \"$GITHUB_REPOSITORY\" \\\n            --label 'author ready' \\\n            --state open \\\n            --limit 100 \\\n            --json number,mergeable \\\n            --jq '.[] | select(.mergeable == \"CONFLICTING\") | .number' |\n            while read -r number; do\n              gh pr edit \"$number\" --repo \"$GITHUB_REPOSITORY\" --remove-label 'author ready'\n              printf '%s\\n' \"$MESSAGE\" |\n                gh pr comment \"$number\" --repo \"$GITHUB_REPOSITORY\" --body-file -\n            done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 11
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/node/.github/workflows/author-ready-conflicts.yml": [
+              {
+                "newText": "env:\n          GH_TOKEN: ${{ github.token }}\n          MESSAGE: >-\n            This pull request has conflicts with its base branch, removing the\n            `author ready` label.\n\n            Please\n            [rebase](https://github.com/nodejs/node/blob/HEAD/doc/contributing/pull-requests.md#step-5-rebase)\n            your branch onto the latest base branch, resolve the conflicts\n            locally, and force-push.\n\n            Afterwards the pull request needs a fresh collaborator approval,\n            and a collaborator will add the label back once it is\n            [author ready](https://github.com/nodejs/node/blob/HEAD/doc/contributing/collaborator-guide.md#author-ready-pull-requests)\n            again.\n        name: Remove the label and comment\n        run: |\n          # Requesting the mergeable field makes GitHub compute the merge state,\n          # pull requests still reported as UNKNOWN are picked up by a later run.\n          gh pr list \\\n            --repo \"$GITHUB_REPOSITORY\" \\\n            --label 'author ready' \\\n            --state open \\\n            --limit 100 \\\n            --json number,mergeable \\\n            --jq '.[] | select(.mergeable == \"CONFLICTING\") | .number' |\n            while read -r number; do\n              gh pr edit \"$number\" --repo \"$GITHUB_REPOSITORY\" --remove-label 'author ready'\n              printf '%s\\n' \"$MESSAGE\" |\n                gh pr comment \"$number\" --repo \"$GITHUB_REPOSITORY\" --body-file -\n            done\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 48
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "custom": "name: Check configuration schema changes\n\non:\n    workflow_dispatch:\n        inputs:\n            sdaf:\n\njobs:\n    foo:\n        uses: repo/test.yml@main\n",
+  "default": "name: Check configuration schema changes\n\non:\n  workflow_dispatch:\n    inputs:\n      sdaf:\n\njobs:\n  foo:\n    uses: repo/test.yml@main\n",
+  "disabled": "no-edit"
+}

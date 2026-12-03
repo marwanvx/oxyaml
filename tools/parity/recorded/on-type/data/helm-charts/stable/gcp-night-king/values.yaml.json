@@ -1,0 +1,40 @@
+{
+  "positions": [
+    {
+      "character": 0,
+      "line": 5
+    },
+    {
+      "character": 0,
+      "line": 18
+    },
+    {
+      "character": 0,
+      "line": 21
+    },
+    {
+      "character": 0,
+      "line": 25
+    }
+  ],
+  "results": [
+    null,
+    null,
+    null,
+    [
+      {
+        "newText": "- ",
+        "range": {
+          "end": {
+            "character": 0,
+            "line": 25
+          },
+          "start": {
+            "character": 0,
+            "line": 25
+          }
+        }
+      }
+    ]
+  ]
+}

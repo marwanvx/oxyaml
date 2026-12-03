@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/dep-sync.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "dep_sync workspace manifest - Configures repository discovery, cloning, optional Pub workspace generation, and package exclusions. Save as .dep-sync/manifest.yaml at the shared workspace root. (dep-sync.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

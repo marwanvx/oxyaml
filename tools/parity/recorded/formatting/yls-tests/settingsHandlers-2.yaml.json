@@ -1,0 +1,5 @@
+{
+  "custom": "{\n    'schemas':\n        [\n            {\n                'name':\n                    'clang-format\n                    (.clang-format)',\n                'description':\n                    'yaml clang-format\n                    config',\n                'fileMatch':\n                    ['.clang-format'],\n                'url': 'https://www.schemastore.org/clang-format-21.x.json'\n            }\n        ]\n}\n",
+  "default": "{\n  \"schemas\":\n    [\n      {\n        \"name\": \"clang-format (.clang-format)\",\n        \"description\": \"yaml clang-format config\",\n        \"fileMatch\": [\".clang-format\"],\n        \"url\": \"https://www.schemastore.org/clang-format-21.x.json\",\n      },\n    ],\n}\n",
+  "disabled": "no-edit"
+}

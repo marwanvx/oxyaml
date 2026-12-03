@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-23.yaml": [
+              {
+                "newText": "\nundefined- 1.1",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schema2020Validation-23.yaml": [
+              {
+                "newText": "\nundefined- 1.1",
+                "range": {
+                  "end": {
+                    "character": 11,
+                    "line": 1
+                  },
+                  "start": {
+                    "character": 6,
+                    "line": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Convert to block style sequence"
+      }
+    ]
+  }
+}

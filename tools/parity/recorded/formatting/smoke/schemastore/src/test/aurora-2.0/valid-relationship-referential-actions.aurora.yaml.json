@@ -1,0 +1,5 @@
+{
+  "custom": "# yaml-language-server: $schema=../../schemas/json/aurora-2.0.json\nversion: 0.0.1\nboundedContextName: library\nmoduleName: book\nmoduleNames: books\naggregateName: LibraryBook\nhasOAuth: true\nhasTenant: false\nhasAuditing: false\naggregateProperties:\n    - name: id\n      type: id\n      primaryKey: true\n      nullable: false\n    - name: rowId\n      type: bigint\n      index: unique\n      autoIncrement: true\n      nullable: false\n    - name: name\n      type: varchar\n      maxLength: 255\n      nullable: false\n    - name: authorId\n      type: id\n      nullable: false\n      relationship:\n          type: many-to-one\n          aggregateName: LibraryAuthor\n          modulePath: library/author\n          key: id\n          field: author\n          avoidConstraint: false\n          onDelete: cascade\n          onUpdate: set-null\n    - name: createdAt\n      type: timestamp\n      nullable: true\n    - name: updatedAt\n      type: timestamp\n      nullable: true\n    - name: deletedAt\n      type: timestamp\n      nullable: true\n",
+  "default": "no-edit",
+  "disabled": "no-edit"
+}

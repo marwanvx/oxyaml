@@ -1,0 +1,5 @@
+{
+  "custom": "apiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\n",
+  "default": "apiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\n",
+  "disabled": "no-edit"
+}

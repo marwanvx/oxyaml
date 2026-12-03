@@ -1,0 +1,150 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-28.yaml": [
+              {
+                "newText": "foo: bar\n  maxReplicas: 3\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 80  minReplicas: 2\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: foo",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-28.yaml": [
+              {
+                "newText": "resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 80\n    type: Resource",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-28.yaml": [
+              {
+                "newText": "averageUtilization: 80\n        type: Utilization",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-28.yaml": [
+              {
+                "newText": "foo: bar\n  maxReplicas: 3\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 80  minReplicas: 2\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: foo",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 2,
+                    "line": 5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-28.yaml": [
+              {
+                "newText": "resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 80\n    type: Resource",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 4,
+                    "line": 13
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      },
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/yls-tests/schemaValidation-28.yaml": [
+              {
+                "newText": "averageUtilization: 80\n        type: Utilization",
+                "range": {
+                  "end": {
+                    "character": 30,
+                    "line": 18
+                  },
+                  "start": {
+                    "character": 8,
+                    "line": 17
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

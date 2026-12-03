@@ -1,0 +1,58 @@
+{
+  "default": {
+    "firstLine": [],
+    "wholeFile": []
+  },
+  "style": {
+    "firstLine": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 0.0.6\ndeprecated: true\ndescription: DEPRECATED A benchmark tool for cloud object storage services\nengine: gotpl\nhome: https://github.com/intel-cloud/cosbench\nkubeVersion: \"^1.8.0-0\"\nname: cosbenchsources:\n- https://github.com/intel-cloud/cosbench\n- https://github.com/scality/zenko-cosbench\nversion: 1.0.3\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ],
+    "wholeFile": [
+      {
+        "edit": {
+          "changes": {
+            "file://<corpus>/smoke/helm-charts/stable/cosbench/Chart.yaml": [
+              {
+                "newText": "apiVersion: v1\nappVersion: 0.0.6\ndeprecated: true\ndescription: DEPRECATED A benchmark tool for cloud object storage services\nengine: gotpl\nhome: https://github.com/intel-cloud/cosbench\nkubeVersion: \"^1.8.0-0\"\nname: cosbenchsources:\n- https://github.com/intel-cloud/cosbench\n- https://github.com/scality/zenko-cosbench\nversion: 1.0.3\n",
+                "range": {
+                  "end": {
+                    "character": 0,
+                    "line": 12
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "kind": "quickfix",
+        "title": "Fix key order for this map"
+      }
+    ]
+  }
+}

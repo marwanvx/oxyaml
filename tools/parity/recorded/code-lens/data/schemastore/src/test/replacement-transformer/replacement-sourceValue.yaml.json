@@ -1,0 +1,21 @@
+[
+  {
+    "command": {
+      "arguments": [
+        "file://<corpus>/data/schemastore/src/schemas/json/replacement-transformer.json"
+      ],
+      "command": "jumpToSchema",
+      "title": "Kustomize ReplacementTransformer - Configuration file for the Kustomize replacement transformer. Referenced from the `transformers` field of a kustomization.yaml file. (replacement-transformer.json)"
+    },
+    "range": {
+      "end": {
+        "character": 0,
+        "line": 1
+      },
+      "start": {
+        "character": 0,
+        "line": 1
+      }
+    }
+  }
+]

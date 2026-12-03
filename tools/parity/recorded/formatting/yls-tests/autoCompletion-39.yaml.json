@@ -1,0 +1,5 @@
+{
+  "custom": "ownerReferences:\n    - apiVersion: $1\n      kind: $2\n      name: $3\n      uid: $4\n",
+  "default": "ownerReferences:\n  - apiVersion: $1\n    kind: $2\n    name: $3\n    uid: $4\n",
+  "disabled": "no-edit"
+}
