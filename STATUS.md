@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: M5 1.2/1.3 in flight; then 2.2 (bench-gate workflow) and 3.1
+Current milestone: **M5 `m5-release`**. Next action: 1.3 Fuzzing on Actions: manual `gh workflow run fuzz.yml` and PR fuzzing with ClusterFuzzLite; verify one run of each.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
