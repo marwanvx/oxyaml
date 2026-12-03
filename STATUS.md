@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: M5 1.2/1.3 in flight; then 2.2 (bench-gate workflow) and 3.1
+Current milestone: **M5 `m5-release`**. Next action: 1.3 Fuzzing on Actions: manual `gh workflow run fuzz.yml` and PR fuzzing with ClusterFuzzLite; verify one run of each.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -72,9 +72,48 @@ Done: branch protection on main (8 required checks, no force push), auto-merge a
 scanning + push protection, Dependabot alerts and security fixes, private vulnerability reporting, CodeQL default setup.
 Next, after CI is green again (fix/ci PR): (1) `cargo xtask done` pushes a branch and opens a PR with auto-merge, then
 enforce protection for admins too, so a red commit cannot reach main; (2) long jobs run on Actions instead of the owner's
-machine: manual fuzz runs (`gh workflow run fuzz.yml`), PR fuzzing with ClusterFuzzLite; (3) faster CI:
-mold linker and sccache in ci.yml; (4) ubuntu-24.04-arm in the test matrix (free, a release target). M5: release-plz + dist
+machine: manual fuzz runs (`gh workflow run fuzz.yml`), PR fuzzing with ClusterFuzzLite. M5: release-plz + dist
 with artifact attestations and immutable releases.
+
+### CI wall time
+
+Job times are in seconds from `started_at` to `completed_at`. Workflow elapsed time includes runner queues.
+The three latest successful `ci.yml` runs on main were [47156886466](https://github.com/marwanvx/oxyaml/actions/runs/47156886466),
+[47145699587](https://github.com/marwanvx/oxyaml/actions/runs/47145699587) and
+[47123953927](https://github.com/marwanvx/oxyaml/actions/runs/47123953927). CodeQL's Analyze jobs belong to a separate workflow.
+
+The [cold trial](https://github.com/marwanvx/oxyaml/actions/runs/47164577733) and
+[warm dispatch](https://github.com/marwanvx/oxyaml/actions/runs/47165426072) used the same commit. Paired cells give
+mold with Swatinem's Rust cache, then the same setup with sccache added (trial branch only). The cold trial started with empty Linux Cargo
+caches and an empty sccache namespace. In the warm dispatch, runner toolchain fingerprints and failed cache reservations
+from the cold trial caused some Cargo restores to miss. macOS and Windows kept their existing cache configuration.
+
+```sh
+gh run list --workflow ci.yml --branch main --status success --limit 3 --json databaseId,startedAt,updatedAt,url
+gh workflow run ci.yml --ref infra/ci-speed
+gh run view "$run_id" --json startedAt,updatedAt
+gh api "repos/{owner}/{repo}/actions/runs/$run_id/jobs?per_page=100" \
+  --jq '.jobs[] | [.name, .conclusion, ((.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601))] | @tsv'
+```
+
+Repeat the dispatch after the first run finishes. Pass each run ID above as `run_id` to collect timings.
+
+| Job | Main runs (newest first) | Main median | Cold trial | Warm dispatch |
+|---|---:|---:|---:|---:|
+| rust (ubuntu-latest) | 77 / 89 / 85 | 85 | 164 / 168 | 226 / 88 |
+| rust (ubuntu-24.04-arm) | — | — | 115 / 177 | 124 / 139 |
+| rust (macos-latest) | 199 / 208 / 204 | 204 | 162 | — |
+| rust (windows-latest) | 188 / 167 / 265 | 188 | 153 | 147 |
+| deny | 50 / 54 / 43 | 50 | 42 | 48 |
+| typos | 12 / 16 / 14 | 14 | 13 | 11 |
+| corpus | 35 / 37 / 30 | 35 | 39 / 44 | 31 / 34 |
+| parity | 124 / 123 / 123 | 123 | 203 / 223 | 200 / 173 |
+| bench | 83 / 87 / 71 | 83 | 121 / 145 | 109 / 224 |
+| Workflow elapsed | 204 / 216 / 527 | 216 | 228 | — |
+
+Decision: no job got faster. Changing `RUSTFLAGS` for mold invalidates Swatinem's cache key, sccache only helps on a
+Cargo cache miss (parity 200 → 173 s, still above the 123 s main median) and slowed bench and corpus. CI keeps Swatinem's
+cache alone; only the `ubuntu-24.04-arm` test job was added (a release target, 115–177 s, runs in parallel).
 
 ## Fuzzing
 Policy (2026-12-03): no 1 h gates. The scheduled CI job fuzzes; every hang or crash it finds is fixed at the root and its input kept in
