@@ -10,7 +10,7 @@
 - [ ] 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## 3. Schema and edit speed
-- [ ] 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagnostics small ≤ 15 ms and parity replay unchanged.
+- [x] 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagnostics small ≤ 15 ms and parity replay unchanged.
 - [x] 3.2 Per-document validation cache and single line-index rebuild per didChange; verify edit → diagnostics small ≤ 10 ms, big ≤ 60 ms (after group 4 for big) and parity replay unchanged.
 - [x] 3.3 Cold compile: callgrind profile of the Kubernetes and Kestra schemas, fix the top costs; verify cold open → diagnostics small in STATUS.md.
 - [x] 3.4 `oxyaml check` throughput (Decision 4); verify ≥ 50× the harness on the corpus with the STATUS.md commands.
