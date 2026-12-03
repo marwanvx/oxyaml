@@ -3,8 +3,13 @@ mod common;
 use std::fs;
 use std::path::PathBuf;
 use std::process::{Command, Output};
+use std::sync::OnceLock;
 
 use common::Client;
+use oxyaml_schema::{
+    LoadError, ResolvedSchema, SchemaId, SchemaLoader, ValidationOptions, Validator, resolve_schema,
+};
+use oxyaml_syntax::{ParseOptions, parse};
 use serde_json::{Value, json};
 use url::Url;
 
@@ -271,4 +276,225 @@ fn published_line(path: &str, diagnostic: &Value) -> String {
         start["character"].as_u64().unwrap() + 1,
         diagnostic["message"].as_str().unwrap(),
     )
+}
+
+struct SarifSchemaLoader;
+
+impl SchemaLoader for SarifSchemaLoader {
+    fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
+        if id.as_str() == "file:///sarif-2.1.0.json" {
+            return Ok(include_str!("fixtures/sarif-2.1.0.json").to_owned());
+        }
+        Err(LoadError::new(format!("unexpected schema URI {id}")))
+    }
+}
+
+fn sarif_schema() -> &'static ResolvedSchema {
+    static SCHEMA: OnceLock<ResolvedSchema> = OnceLock::new();
+    SCHEMA.get_or_init(|| {
+        resolve_schema(
+            &SarifSchemaLoader,
+            &SchemaId::new("file:///sarif-2.1.0.json"),
+        )
+        .expect("sarif-2.1.0.json resolves cleanly")
+    })
+}
+
+fn assert_valid_sarif(text: &str) {
+    let schema = sarif_schema();
+    assert!(
+        schema.errors.is_empty(),
+        "schema resolve errors: {:?}",
+        schema.errors
+    );
+    let parsed = parse(text, &ParseOptions::default());
+    assert_eq!(parsed.documents.len(), 1);
+    assert!(
+        parsed.documents[0].errors.is_empty(),
+        "SARIF parse errors: {:?}",
+        parsed.documents[0].errors
+    );
+    let mut validator = Validator::new(&schema.schema, ValidationOptions::default());
+    let problems = validator.validate(&parsed.documents[0].ast);
+    assert!(
+        !validator.limit_hit(),
+        "SARIF schema validation hit work limit"
+    );
+    assert!(
+        problems.is_empty(),
+        "SARIF schema validation failed: {problems:#?}"
+    );
+}
+
+fn normalize_file_uri(uri: &str) -> String {
+    if cfg!(windows) {
+        uri.to_ascii_lowercase()
+    } else {
+        uri.to_owned()
+    }
+}
+
+fn setup_machine_output_fixture(project: &Project) {
+    project.write(
+        "deployment.json",
+        r#"{
+  "title": "Deployment",
+  "properties": {
+    "spec": {"required": ["replicas"], "properties": {"replicas": {"type": "integer"}}}
+  }
+}"#,
+    );
+    project.write(
+        ".oxyaml.toml",
+        &format!(
+            "{OFFLINE}\nstyle.flowSequence = \"forbid\"\n[schemas]\n\"deployment.json\" = \"/deployment.yaml\"\n"
+        ),
+    );
+    project.write(
+        "deployment.yaml",
+        "anchor: &unused 1\nkind: Deployment\nspec:\n  replicas: \"two\"\n",
+    );
+    project.write("sub/valid.yaml", "good: true\n");
+    project.write("unicode.yaml", "note: \"😀\"\nitems: [1, 2]\n");
+    project.write("unicode_line.yaml", "\"key😀\": [1]\n");
+}
+
+#[test]
+fn json_output_snapshot_and_server_parity() {
+    let project = Project::new("json-snapshot");
+    setup_machine_output_fixture(&project);
+
+    let output = project.input(&["--format", "json", "."]);
+    let raw = stdout(&output, 1);
+    let mut report: Value = serde_json::from_str(raw).unwrap();
+
+    // Check exact diagnostic parity against `textDocument/publishDiagnostics`.
+    let mut client = Client::spawn(&["--stdio"]);
+    client.initialize_with(
+        &json!({
+            "rootUri": Url::from_file_path(&project.0).unwrap(),
+            "initializationOptions": {"yaml": {
+                "schemaStore": {"enable": false},
+                "kubernetesCRDStore": {"enable": false},
+                "schemas": {"deployment.json": "/deployment.yaml"},
+                "style": {"flowSequence": "forbid"},
+            }},
+        }),
+        &json!({"general": {"positionEncodings": ["utf-16"]}}),
+    );
+    client.notify("initialized", &json!({}));
+
+    let root_prefix = normalize_file_uri(Url::from_directory_path(&project.0).unwrap().as_str());
+    for file in report.as_array_mut().unwrap() {
+        let rel = file["path"].as_str().unwrap();
+        let disk_path = project.0.join(rel);
+        let source = fs::read_to_string(&disk_path).unwrap();
+        let uri = Url::from_file_path(&disk_path).unwrap();
+        client.notify(
+            "textDocument/didOpen",
+            &json!({"textDocument": {"uri": uri, "languageId": "yaml", "version": 1, "text": source}}),
+        );
+        let published = loop {
+            let message = client.recv();
+            if message["method"] == "textDocument/publishDiagnostics"
+                && message["params"]["uri"] == uri.as_str()
+            {
+                break message["params"]["diagnostics"].clone();
+            }
+        };
+        assert_eq!(file["diagnostics"], published, "{rel}");
+        for diagnostic in file["diagnostics"].as_array_mut().unwrap() {
+            if let Some(uris) = diagnostic
+                .get_mut("data")
+                .and_then(|data| data.get_mut("schemaUri"))
+                .and_then(Value::as_array_mut)
+            {
+                for schema_uri in uris {
+                    if let Some(s) = schema_uri.as_str()
+                        && let Some(rest) = normalize_file_uri(s).strip_prefix(&root_prefix)
+                    {
+                        *schema_uri = json!(format!("file://[ROOT]/{rest}"));
+                    }
+                }
+            }
+        }
+    }
+    client.shutdown();
+    client.exit();
+    assert_eq!(client.wait_exit().code, Some(0));
+
+    insta::assert_json_snapshot!(report);
+}
+
+#[test]
+fn sarif_output_validates_against_schema_and_matches_snapshot() {
+    let project = Project::new("sarif-snapshot");
+    setup_machine_output_fixture(&project);
+
+    let output = project.input(&["--format", "sarif", "."]);
+    let raw = stdout(&output, 1);
+    assert_valid_sarif(raw);
+
+    let mut sarif: Value = serde_json::from_str(raw).unwrap();
+    let expected_root = Url::from_directory_path(&project.0).unwrap();
+    assert_eq!(
+        normalize_file_uri(
+            sarif["runs"][0]["originalUriBaseIds"]["%SRCROOT%"]["uri"]
+                .as_str()
+                .unwrap()
+        ),
+        normalize_file_uri(expected_root.as_str())
+    );
+    sarif["runs"][0]["originalUriBaseIds"]["%SRCROOT%"]["uri"] = json!("[SRCROOT_URI]");
+    insta::assert_json_snapshot!(sarif);
+}
+
+#[test]
+fn sarif_output_is_valid_when_no_diagnostics_are_found() {
+    let project = Project::new("sarif-clean");
+    project.write(".oxyaml.toml", OFFLINE);
+    project.write("valid.yaml", "ok: true\n");
+
+    let output = project.input(&["--format", "sarif", "valid.yaml"]);
+    let raw = stdout(&output, 0);
+    assert_valid_sarif(raw);
+
+    let sarif: Value = serde_json::from_str(raw).unwrap();
+    assert_eq!(sarif["runs"][0]["results"], json!([]));
+}
+
+#[test]
+fn sarif_output_uses_absolute_uri_for_file_outside_root() {
+    let project = Project::new("sarif-outside-root");
+    project.write("rules/deployment.json", DEPLOYMENT_SCHEMA);
+    project.write(
+        "rules/ci.toml",
+        &format!(
+            "[yaml]\n{OFFLINE}\n[yaml.schemas]\n\"deployment.json\" = \"/deployment.input\"\n"
+        ),
+    );
+    project.write(
+        "deployment.input",
+        "kind: Deployment\nspec: {replicas: bad}\n",
+    );
+
+    let output = project.input(&[
+        "--format",
+        "sarif",
+        "--config",
+        "rules/ci.toml",
+        "deployment.input",
+    ]);
+    let raw = stdout(&output, 1);
+    assert_valid_sarif(raw);
+
+    let sarif: Value = serde_json::from_str(raw).unwrap();
+    let location =
+        &sarif["runs"][0]["results"][0]["locations"][0]["physicalLocation"]["artifactLocation"];
+    let expected_uri = Url::from_file_path(project.0.join("deployment.input")).unwrap();
+    assert_eq!(
+        normalize_file_uri(location["uri"].as_str().unwrap()),
+        normalize_file_uri(expected_uri.as_str())
+    );
+    assert!(location.get("uriBaseId").is_none());
 }

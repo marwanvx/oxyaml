@@ -8,9 +8,10 @@ use anyhow::{Context, Result, anyhow};
 use clap::{Parser, ValueEnum};
 use ignore::WalkBuilder;
 use oxyaml_ide::diagnostics::{Diagnostic, Severity};
-use oxyaml_server::{BatchDiagnostics, WORKER_STACK};
+use oxyaml_server::{BatchDiagnostics, WORKER_STACK, diagnostic_json};
 use oxyaml_settings::Settings;
 use rayon::prelude::*;
+use serde::Serialize;
 use url::Url;
 
 const CONFIG_NAME: &str = ".oxyaml.toml";
@@ -35,11 +36,13 @@ struct Args {
 #[derive(Clone, ValueEnum)]
 enum OutputFormat {
     Text,
+    Json,
+    Sarif,
 }
 
-struct FileDiagnostics {
-    path: PathBuf,
-    diagnostics: Vec<Diagnostic>,
+pub(crate) struct FileDiagnostics {
+    pub(crate) path: PathBuf,
+    pub(crate) diagnostics: Vec<Diagnostic>,
 }
 
 pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
@@ -80,6 +83,8 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
         .count();
     match args.format {
         OutputFormat::Text => write_text(io::stdout().lock(), &cwd, &files, errors)?,
+        OutputFormat::Json => write_json(io::stdout().lock(), &cwd, &files)?,
+        OutputFormat::Sarif => crate::sarif::write_sarif(io::stdout().lock(), &root, &files)?,
     }
     for error in &failures {
         eprintln!("oxyaml: {error:#}");
@@ -159,14 +164,60 @@ fn walk_directory(path: &Path, files: &mut Vec<PathBuf>, failures: &mut Vec<anyh
     }
 }
 
-fn file_uri(path: &Path) -> Result<Url> {
+pub(crate) fn file_uri(path: &Path) -> Result<Url> {
     Url::from_file_path(path).map_err(|()| anyhow!("cannot make a file URI for {}", path.display()))
+}
+
+pub(crate) fn directory_uri(path: &Path) -> Result<Url> {
+    Url::from_directory_path(path)
+        .map_err(|()| anyhow!("cannot make a directory URI for {}", path.display()))
 }
 
 fn check_file(path: PathBuf, validator: &BatchDiagnostics) -> Result<FileDiagnostics> {
     let text = fs::read_to_string(&path).with_context(|| format!("read {}", path.display()))?;
     let diagnostics = validator.check(&file_uri(&path)?, text);
     Ok(FileDiagnostics { path, diagnostics })
+}
+
+#[derive(Serialize)]
+struct JsonFile {
+    path: String,
+    diagnostics: Vec<serde_json::Value>,
+}
+
+fn write_json(output: impl Write, cwd: &Path, files: &[FileDiagnostics]) -> Result<()> {
+    let report: Vec<JsonFile> = files
+        .iter()
+        .map(|file| JsonFile {
+            path: display_path(cwd, &file.path),
+            diagnostics: file.diagnostics.iter().map(diagnostic_json).collect(),
+        })
+        .collect();
+    write_pretty_json(output, &report)
+}
+
+pub(crate) fn write_pretty_json(output: impl Write, value: &impl Serialize) -> Result<()> {
+    let mut writer = io::BufWriter::new(output);
+    serde_json::to_writer_pretty(&mut writer, value)?;
+    writer.write_all(b"\n")?;
+    writer.flush()?;
+    Ok(())
+}
+
+fn display_path(cwd: &Path, path: &Path) -> String {
+    if let Ok(rel) = path.strip_prefix(cwd) {
+        let mut out = String::new();
+        for component in rel.components() {
+            if !out.is_empty() {
+                out.push('/');
+            }
+            out.push_str(&component.as_os_str().to_string_lossy());
+        }
+        if !out.is_empty() {
+            return out;
+        }
+    }
+    path.to_string_lossy().into_owned()
 }
 
 fn write_text(

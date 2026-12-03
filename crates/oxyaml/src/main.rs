@@ -3,6 +3,7 @@
 
 mod check;
 mod cli;
+mod sarif;
 
 use std::process::ExitCode;
 
