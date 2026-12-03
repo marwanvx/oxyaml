@@ -1,0 +1,10 @@
+[package]
+name = "oxyaml-format-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+pretty_yaml = "=0.6.0"
+
+[workspace]
