@@ -2,35 +2,14 @@
 //! information hints.
 //!
 //! yls reads the anchor's own token from the CST (`srcToken`) of the node's parent, and that has quirks which are
-//! reproduced here from the composed tree: see [`anchor_token`].
+//! reproduced here from the composed tree via [`crate::anchors`].
 
-use std::collections::HashMap;
-
-use oxyaml_syntax::{Anchor, Node, NodeKind, Pair, YamlDocument};
+use oxyaml_syntax::{NodeKind, YamlDocument};
 
 use super::positions::Positions;
 use super::{Diagnostic, DiagnosticCode, Range, SOURCE, Severity, Tag, Thrown};
+use crate::anchors::{AnchorEntry, AnchorIndex};
 use crate::messages;
-
-/// What `path[path.length - 1]` of yaml's `visit` is for a node.
-#[derive(Clone, Copy)]
-enum Parent<'a> {
-    /// The document itself (no `srcToken`).
-    Document,
-    /// A pair; its `srcToken` is the CST collection item.
-    Pair(&'a Pair),
-    /// A block sequence; its `srcToken` is the block-seq token with its items.
-    BlockSeq(&'a [Node]),
-    /// A flow sequence; its `srcToken` is the flow-collection token.
-    FlowSeq,
-    /// A pair of a `!!pairs` or `!!omap` (rebuilt without a `srcToken` upstream).
-    Other,
-}
-
-enum Entry<'a> {
-    Anchored { node: &'a Node, parent: Parent<'a> },
-    Alias { node: &'a Node, source: &'a str },
-}
 
 /// `UnusedAnchorsValidator.validate(document, yamlDoc)`.
 pub(super) fn validate(
@@ -38,34 +17,25 @@ pub(super) fn validate(
     text: &str,
     positions: &Positions<'_>,
 ) -> Result<Vec<Diagnostic>, Thrown> {
-    let entries = visit(document);
-    // `Alias.resolve`: the last anchored node before the alias in visit order with the alias's name.
-    let mut latest: HashMap<&str, usize> = HashMap::new();
+    let index = AnchorIndex::build(document);
+    let entries = index.entries();
     let mut used = vec![false; entries.len()];
     let mut unresolved = Vec::new();
-    for (index, entry) in entries.iter().enumerate() {
-        match entry {
-            Entry::Anchored { node, .. } => {
-                if let Some(anchor) = &node.anchor {
-                    latest.insert(&anchor.name, index);
-                }
-            }
-            Entry::Alias { node, source } => match latest.get(source) {
-                Some(&found) => used[found] = true,
+    for entry in entries {
+        if let AnchorEntry::Alias { node, resolved, .. } = entry {
+            match resolved {
+                Some(found) => used[*found] = true,
                 None => unresolved.push(*node),
-            },
+            }
         }
     }
 
     let mut result = Vec::new();
-    for (index, entry) in entries.iter().enumerate() {
-        let Entry::Anchored { node, parent } = entry else {
-            continue;
-        };
-        if used[index] {
+    for (entry_idx, entry) in entries.iter().enumerate() {
+        if !matches!(entry, AnchorEntry::Anchored { .. }) || used[entry_idx] {
             continue;
         }
-        if let Some(token) = anchor_token(*parent, node)? {
+        if let Some(token) = index.anchor_token(entry_idx, false).map_err(|_| Thrown)? {
             let range = token.first_range;
             let source = text
                 .get(range.start().into()..range.end().into())
@@ -105,93 +75,6 @@ fn hint(positions: &Positions<'_>, start: usize, end: usize, message: String) ->
         tags: vec![Tag::Unnecessary],
         related: None,
         data: None,
-    }
-}
-
-/// An empty node the composer made up (`composeEmptyNode`): it has no `srcToken`.
-fn is_empty_node(node: &Node) -> bool {
-    node.as_scalar().is_some() && node.range.start == node.range.value_end
-}
-
-/// `getAnchorNode(parent, node)`: the anchor token yls reports for an unused anchor of `node`.
-///
-/// * A pair: the first anchor of the collection item, which is the key's before the value's, so an anchored value
-///   whose key is anchored too is reported at the key's anchor.
-/// * A block sequence: the item whose value is the node. A node without a `srcToken` (an empty item) compares equal
-///   to the first item without a value, so the first empty item that has an anchor is reported.
-/// * A flow sequence: yls iterates the flow-collection token's `start`, which is one token, not an array: it throws.
-/// * The document, and pairs of `!!pairs`: no `srcToken`, nothing is reported.
-fn anchor_token<'a>(parent: Parent<'a>, node: &'a Node) -> Result<Option<&'a Anchor>, Thrown> {
-    match parent {
-        Parent::Document | Parent::Other => Ok(None),
-        Parent::Pair(pair) => Ok(pair
-            .key
-            .anchor
-            .as_ref()
-            .or_else(|| pair.value.as_ref().and_then(|value| value.anchor.as_ref()))),
-        Parent::BlockSeq(items) => {
-            if is_empty_node(node) {
-                Ok(items
-                    .iter()
-                    .find(|item| is_empty_node(item) && item.anchor.is_some())
-                    .and_then(|item| item.anchor.as_ref()))
-            } else {
-                Ok(node.anchor.as_ref())
-            }
-        }
-        Parent::FlowSeq => Err(Thrown),
-    }
-}
-
-/// yaml's `visit` over the document: nodes (not pairs) in pre-order, a pair's key before its value. Keeps what the
-/// validator looks at: nodes with an anchor, and aliases.
-fn visit(document: &YamlDocument) -> Vec<Entry<'_>> {
-    let mut entries = Vec::new();
-    let mut work: Vec<(&Node, Parent<'_>)> = Vec::new();
-    if let Some(root) = &document.contents {
-        work.push((root, Parent::Document));
-    }
-    while let Some((node, parent)) = work.pop() {
-        match &node.kind {
-            NodeKind::Alias(alias) => entries.push(Entry::Alias {
-                node,
-                source: &alias.source,
-            }),
-            kind => {
-                if node.anchor.as_ref().is_some_and(|a| !a.name.is_empty()) {
-                    entries.push(Entry::Anchored { node, parent });
-                }
-                match kind {
-                    NodeKind::Map(map) => push_pairs(&mut work, &map.items, false),
-                    NodeKind::PairSeq(seq) => push_pairs(&mut work, &seq.items, true),
-                    NodeKind::Seq(seq) => {
-                        let child_parent = if seq.flow {
-                            Parent::FlowSeq
-                        } else {
-                            Parent::BlockSeq(&seq.items)
-                        };
-                        work.extend(seq.items.iter().rev().map(|item| (item, child_parent)));
-                    }
-                    NodeKind::Scalar(_) | NodeKind::Alias(_) => {}
-                }
-            }
-        }
-    }
-    entries
-}
-
-/// Pushes the key and value of every pair so that they pop in order (the first pair's key first).
-fn push_pairs<'a>(work: &mut Vec<(&'a Node, Parent<'a>)>, pairs: &'a [Pair], in_pairs_seq: bool) {
-    for pair in pairs.iter().rev() {
-        let parent = if in_pairs_seq {
-            Parent::Other
-        } else {
-            Parent::Pair(pair)
-        };
-        if let Some(value) = &pair.value {
-            work.push((value, parent));
-        }
-        work.push((&pair.key, parent));
     }
 }
 

@@ -5,7 +5,12 @@ expression: result
 {
   "capabilities": {
     "textDocumentSync": 2,
+    "definitionProvider": true,
     "documentSymbolProvider": true,
+    "documentLinkProvider": {},
+    "renameProvider": {
+      "prepareProvider": true
+    },
     "foldingRangeProvider": true,
     "selectionRangeProvider": true,
     "workspace": {

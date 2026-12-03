@@ -28,14 +28,14 @@ const NOT_OPEN: Value = Value::Null;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct Identifier {
-    uri: Uri,
+pub(crate) struct Identifier {
+    pub(crate) uri: Uri,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct DocumentParams {
-    text_document: Identifier,
+pub(crate) struct DocumentParams {
+    pub(crate) text_document: Identifier,
 }
 
 #[derive(Deserialize)]
@@ -46,18 +46,18 @@ struct SelectionParams {
 }
 
 #[derive(Deserialize)]
-struct Position {
-    line: u32,
-    character: u32,
+pub(crate) struct Position {
+    pub(crate) line: u32,
+    pub(crate) character: u32,
 }
 
-fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
+pub(crate) fn invalid(cause: &serde_json::Error) -> lsp_server::ResponseError {
     error(ErrorCode::InvalidParams, &cause.to_string())
 }
 
 /// The tree yls's `yamlDocumentsCache.getYamlDocument(document)` hands to these features: parsed with the options of the
 /// last validation unless it used custom tags, which this call's default options replace.
-fn parsed(snapshot: &Snapshot, document: &Document) -> Arc<ParsedFile> {
+pub(crate) fn parsed(snapshot: &Snapshot, document: &Document) -> Arc<ParsedFile> {
     let settings = &snapshot.settings;
     let options = if settings.custom_tags.is_empty() {
         ParseOptions::from_settings::<String>(version(settings.yaml_version), &[])
