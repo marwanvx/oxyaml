@@ -7,7 +7,7 @@
 
 ## 2. Performance gate
 - [x] 2.1 `drive.mjs` warm-open measurement and `--runs N` medians, plus `tools/bench/gate.mjs` comparing against docs/PLAN.md budgets (Decision 1); verify it fails naming the metric when a budget is artificially lowered.
-- [ ] 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
+- [x] 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## 3. Schema and edit speed
 - [x] 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagnostics small ≤ 15 ms and parity replay unchanged.

@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
+Current milestone: **M5 `m5-release`**. Next action: 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagn
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -49,6 +49,29 @@ About 16× less wall time per file than yls (budget: 50×, a gate at M5). Wall t
 takes 4.4 s of the 5 s, of which the CircleCI tests (modeline schema on raw.githubusercontent.com, fetched again every
 run) take 1.6–1.8 s and five Kestra schemas take about 1.1 s CPU each to compile (in parallel: 1.5 s wall). See M5 work
 below.
+
+### Bench gate (GitHub ubuntu-latest)
+
+The verification run failed four budget checks and uploaded `gate.json` and `gate.md`. [Run 47181545914](https://github.com/marwanvx/oxyaml/actions/runs/47181545914)
+
+```sh
+cargo build --release --bin oxyaml
+node tools/bench/gen.mjs
+node tools/bench/gate.mjs --json tools/bench/results/gate.json -- target/release/oxyaml --stdio
+```
+
+Each value is the median of five sessions. Bold values exceed the [performance budgets](docs/PLAN.md#performance-budgets).
+
+| Metric | Small median / budget | Big median / budget |
+|---|---:|---:|
+| Startup (ms) | 3.2 / 10 | 3.5 / 10 |
+| Warm open → diagnostics (ms) | 3.8 / 15 | **373.6** / 250 |
+| Edit → diagnostics (ms) | 3.1 / 10 | **320.2** / 60 |
+| Completion (ms) | 0.8 / 5 | 1.5 / 30 |
+| Hover (ms) | 0.4 / 5 | 0.4 / 30 |
+| Peak RSS (MB) | **21.7** / 20 | **526.6** / 150 |
+
+Cold open → diagnostics took 203.2 ms on small and 623.3 ms on big.
 
 ### M5 `oxyaml check` throughput (3.4, 2026-12-03)
 

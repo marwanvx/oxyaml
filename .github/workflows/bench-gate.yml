@@ -1,0 +1,42 @@
+name: bench-gate
+on:
+  workflow_dispatch:
+    inputs:
+      allow_failure:
+        description: Allow the benchmark gate to fail while collecting measurements
+        type: boolean
+        default: false
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  bench-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: cargo build --release --bin oxyaml
+      - run: node tools/bench/gen.mjs
+      - name: Check performance budgets
+        id: gate
+        continue-on-error: ${{ inputs.allow_failure == true }}
+        shell: bash
+        run: |
+          node tools/bench/gate.mjs --json tools/bench/results/gate.json -- target/release/oxyaml --stdio \
+            | tee tools/bench/results/gate.md
+      - name: Upload benchmark report
+        if: ${{ !cancelled() && (steps.gate.outcome == 'success' || steps.gate.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-gate
+          path: |
+            tools/bench/results/gate.json
+            tools/bench/results/gate.md
+          if-no-files-found: error
