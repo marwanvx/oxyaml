@@ -48,6 +48,12 @@ impl CrdCatalog {
         if matches!(group, "core" | "apiextensions.k8s.io") {
             return None;
         }
+        if [group, &kind]
+            .iter()
+            .any(|part| part.contains("..") || part.contains(['?', '#']))
+        {
+            return None;
+        }
         let (group, version, kind) = (
             group.to_lowercase(),
             version.to_lowercase(),

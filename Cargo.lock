@@ -879,6 +879,7 @@ version = "0.0.0"
 dependencies = [
  "etcetera",
  "fancy-regex",
+ "libc",
  "oxyaml_schema",
  "oxyaml_settings",
  "oxyaml_syntax",

@@ -3,7 +3,8 @@
 use std::sync::Arc;
 
 use oxyaml_resolver::{
-    Associations, Loader, ResolveAttempt, SchemaId, SchemaService, Source, Waiter, Workspace,
+    Associations, CrdCatalog, Loader, ResolveAttempt, SchemaId, SchemaService, Source, Waiter,
+    Workspace,
 };
 use oxyaml_settings::{SchemaAssociation, Settings};
 
@@ -19,6 +20,99 @@ fn schema_file(dir: &std::path::Path, name: &str, body: &str) -> String {
             format!("file:///{}{}", rest[..1].to_ascii_lowercase(), &rest[1..])
         }
         _ => uri,
+    }
+}
+
+#[test]
+fn oversized_file_schema_is_unloadable() {
+    let dir = std::env::temp_dir().join(format!("oxyaml-file-limit-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let uri = schema_file(&dir, "large.json", "{}");
+    std::fs::OpenOptions::new()
+        .write(true)
+        .open(dir.join("large.json"))
+        .unwrap()
+        .set_len(64 * 1024 * 1024 + 1)
+        .unwrap();
+    let loaded =
+        oxyaml_schema::SchemaLoader::load(&Loader::default(), &SchemaId::new(uri.as_str()));
+    std::fs::remove_dir_all(dir).unwrap();
+    assert!(
+        loaded.is_ok_and(|content| content.is_empty()),
+        "oversized schema was loaded"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn fifo_schema_is_unloadable_without_waiting_for_a_writer() {
+    let dir = std::env::temp_dir().join(format!("oxyaml-fifo-schema-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("schema.json");
+    assert!(
+        std::process::Command::new("mkfifo")
+            .arg(&path)
+            .status()
+            .unwrap()
+            .success()
+    );
+    let uri = url::Url::from_file_path(path).unwrap();
+    let (send, receive) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let id = SchemaId::new(uri.as_str());
+        let _ = send.send(oxyaml_schema::SchemaLoader::load(&Loader::default(), &id));
+    });
+    let result = receive.recv_timeout(std::time::Duration::from_secs(2));
+    std::fs::remove_dir_all(dir).unwrap();
+    assert_eq!(
+        result
+            .expect("FIFO opened and waited for a writer")
+            .unwrap(),
+        ""
+    );
+}
+
+#[test]
+fn kubernetes_fields_cannot_change_the_crd_url_structure() {
+    struct KubernetesLoader;
+    impl oxyaml_schema::SchemaLoader for KubernetesLoader {
+        fn load(&self, _: &SchemaId) -> Result<String, oxyaml_schema::LoadError> {
+            Ok("{}".to_owned())
+        }
+    }
+
+    let settings = Settings {
+        schemas: vec![SchemaAssociation {
+            uri: "kubernetes".into(),
+            file_match: vec!["*.yaml".into()],
+        }],
+        ..Settings::default()
+    };
+    let associations = Associations::from_settings(&settings, &Workspace::default());
+    let service = SchemaService::new(KubernetesLoader);
+    let catalog = CrdCatalog::new("https://example.test/crds".into());
+    let resource = "file:///test.yaml";
+    let kubernetes = associations.for_resource(resource).unwrap().schemas;
+    for (api_version, kind) in [
+        ("example.test/v1", "Invalid?Kind"),
+        ("example.test/v1", "Invalid#Kind"),
+        ("example..test/v1", "Kind"),
+        ("example.test/v1", "Invalid/../Kind"),
+        ("example.test/v1", r"Invalid\..\Kind"),
+    ] {
+        let parsed = oxyaml_syntax::parse(
+            &format!("apiVersion: '{api_version}'\nkind: '{kind}'\n"),
+            &oxyaml_syntax::ParseOptions::default(),
+        );
+        let association = service
+            .associate(
+                &associations,
+                resource,
+                &parsed.documents[0],
+                Some(&catalog),
+            )
+            .unwrap();
+        assert_eq!(association.schemas, kubernetes, "{api_version} {kind}");
     }
 }
 

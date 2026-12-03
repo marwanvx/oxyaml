@@ -1,6 +1,7 @@
 use std::ffi::OsString;
 use std::fs;
 use std::io::{self, Write};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -22,8 +23,8 @@ const CONFIG_NAME: &str = ".oxyaml.toml";
     about = "Validate YAML files against their schemas"
 )]
 struct Args {
-    /// Files or directories to check.
-    #[arg(value_name = "PATH", default_value = ".")]
+    /// Files or directories to check (defaults to the current directory).
+    #[arg(value_name = "PATH")]
     paths: Vec<PathBuf>,
     /// Use this settings file in place of .oxyaml.toml.
     #[arg(long, value_name = "FILE")]
@@ -57,20 +58,27 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
         .and_then(|path| resolve_directory(&path))
         .context("find the current directory")?;
     let (settings, root) = load_settings(&cwd, args.config.as_deref())?;
-    let (paths, mut failures) = discover_files(&cwd, args.paths);
+    let explicit = !args.paths.is_empty();
+    let (paths, mut failures) = discover_files(
+        &cwd,
+        if explicit {
+            args.paths
+        } else {
+            vec![cwd.clone()]
+        },
+    );
     let mut files = Vec::new();
-    if !paths.is_empty() {
+    if paths.is_empty() {
+        if explicit && failures.is_empty() {
+            failures.push(anyhow!("no YAML files found in the specified paths"));
+        }
+    } else {
         let validator = BatchDiagnostics::new(settings, &file_uri(&root)?);
         let pool = rayon::ThreadPoolBuilder::new()
             .stack_size(WORKER_STACK)
             .build()
             .context("start check workers")?;
-        let results: Vec<_> = pool.install(|| {
-            paths
-                .into_par_iter()
-                .map(|path| check_file(path, &validator))
-                .collect()
-        });
+        let results = pool.install(|| check_paths(paths, |path| check_file(path, &validator)));
         for result in results {
             match result {
                 Ok(file) => files.push(file),
@@ -164,6 +172,8 @@ fn resolve_input(path: &Path) -> Result<(PathBuf, bool)> {
 fn walk_directory(path: &Path, files: &mut Vec<PathBuf>, failures: &mut Vec<anyhow::Error>) {
     for entry in WalkBuilder::new(path)
         .hidden(false)
+        .ignore(false)
+        .git_global(false)
         .require_git(false)
         .filter_entry(|entry| entry.file_name() != ".git")
         .build()
@@ -200,6 +210,19 @@ fn check_file(path: PathBuf, validator: &BatchDiagnostics) -> Result<FileDiagnos
     let text = fs::read_to_string(&path).with_context(|| format!("read {}", path.display()))?;
     let diagnostics = validator.check(&file_uri(&path)?, text);
     Ok(FileDiagnostics { path, diagnostics })
+}
+
+fn check_paths(
+    paths: Vec<PathBuf>,
+    check: impl Fn(PathBuf) -> Result<FileDiagnostics> + Sync,
+) -> Vec<Result<FileDiagnostics>> {
+    paths
+        .into_par_iter()
+        .map(|path| {
+            let result = catch_unwind(AssertUnwindSafe(|| check(path.clone())));
+            result.unwrap_or_else(|_| Err(anyhow!("check {}: validation panicked", path.display())))
+        })
+        .collect()
 }
 
 #[derive(Serialize)]
@@ -272,4 +295,27 @@ fn write_text(
     let file = if count == 1 { "file" } else { "files" };
     let error = if errors == 1 { "error" } else { "errors" };
     writeln!(output, "Checked {count} {file}, {errors} {error}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_panicking_file_does_not_abort_the_batch() {
+        let broken = PathBuf::from("panics.yaml");
+        let valid = PathBuf::from("valid.yaml");
+        let results = check_paths(vec![broken.clone(), valid.clone()], |path| {
+            assert_ne!(path, broken, "simulated validation panic");
+            Ok(FileDiagnostics {
+                path,
+                diagnostics: Vec::new(),
+            })
+        });
+        let Err(error) = &results[0] else {
+            panic!("expected a file failure");
+        };
+        assert!(error.to_string().contains("panics.yaml"), "{error}");
+        assert_eq!(results[1].as_ref().unwrap().path, valid);
+    }
 }

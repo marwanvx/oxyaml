@@ -153,6 +153,30 @@ fn embedded_ids_anchors_and_external_documents() {
 }
 
 #[test]
+fn external_schema_loads_stop_at_the_limit() {
+    let mut schemas = serde_json::Map::new();
+    let mut loader = MemLoader::default();
+    for i in 0..65 {
+        let name = format!("{i}.json");
+        schemas.insert(i.to_string(), serde_json::json!({"$ref": name}));
+        loader = loader.with(
+            &format!("https://example.com/{name}"),
+            r#"{"type":"string"}"#,
+        );
+    }
+    let root = serde_json::json!({"properties": schemas}).to_string();
+    let result = resolve_schema(&loader.with(ROOT, &root), &SchemaId::new(ROOT)).unwrap();
+    assert_eq!(result.dependencies.len(), 64);
+    assert_eq!(result.errors.len(), 1);
+    assert!(
+        result.errors[0]
+            .message
+            .starts_with("Problems loading reference '")
+    );
+    assert!(result.errors[0].message.contains("external load limit"));
+}
+
+#[test]
 fn transitive_dependencies_are_collected() {
     let r = resolve(
         r#"{"properties":{"a":{"$ref":"https://example.com/mid.json"}}}"#,

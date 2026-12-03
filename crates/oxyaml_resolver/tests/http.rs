@@ -4,10 +4,13 @@
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, channel};
 use std::thread;
+use std::time::{Duration, Instant};
 
-use oxyaml_resolver::Http;
+use oxyaml_resolver::{Http, Loader, SchemaId};
+use oxyaml_schema::SchemaLoader;
 use oxyaml_settings::HttpSettings;
 
 /// Answers each connection with the next canned response; sends every request head to the channel.
@@ -146,6 +149,67 @@ fn offline_uses_the_cached_copy_and_a_fresh_fetch_replaces_it() {
     // another URL has no cached copy and keeps the error
     assert!(http.fetch(&format!("http://{address}/other")).is_err());
     let _ = std::fs::remove_dir_all(cache);
+}
+
+#[test]
+fn offline_does_not_use_a_cache_entry_for_a_different_url() {
+    let cache = cache_dir("url");
+    let (address, requests) = serve(vec![ok("original")]);
+    let url = format!("http://{address}/s.json");
+    let http = client(Some(cache.clone()));
+    assert_eq!(http.fetch(&url).unwrap(), "original");
+    assert!(requests.recv().is_ok());
+    let entry = std::fs::read_dir(&cache).unwrap().next().unwrap().unwrap();
+    let legacy = entry.path().with_extension("");
+    if legacy != entry.path() {
+        std::fs::copy(entry.path(), legacy).unwrap();
+    }
+    std::fs::write(entry.path(), format!("http://{address}/other\nother body")).unwrap();
+    assert!(http.fetch(&url).is_err());
+    std::fs::remove_dir_all(cache).unwrap();
+}
+
+#[test]
+fn cache_refresh_does_not_modify_an_open_copy() {
+    let cache = cache_dir("replace");
+    let (address, _requests) = serve(vec![ok("first body"), ok("second body")]);
+    let url = format!("http://{address}/s.json");
+    let http = client(Some(cache.clone()));
+    assert_eq!(http.fetch(&url).unwrap(), "first body");
+    let entry = std::fs::read_dir(&cache).unwrap().next().unwrap().unwrap();
+    let mut previous = std::fs::File::open(entry.path()).unwrap();
+
+    assert_eq!(http.fetch(&url).unwrap(), "second body");
+    let mut contents = String::new();
+    previous.read_to_string(&mut contents).unwrap();
+    assert!(contents.ends_with("first body"), "{contents}");
+    drop(previous);
+    assert_eq!(http.fetch(&url).unwrap(), "second body");
+    assert_eq!(std::fs::read_dir(&cache).unwrap().count(), 1);
+    std::fs::remove_dir_all(cache).unwrap();
+}
+
+#[test]
+fn http_schema_load_stops_at_the_resolution_deadline() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let id = SchemaId::new(&format!("http://{}/s.json", listener.local_addr().unwrap()));
+    thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        read_head(&mut stream);
+        stream
+            .set_read_timeout(Some(Duration::from_secs(1)))
+            .unwrap();
+        let _ = stream.read(&mut [0]);
+        let _ = stream.write_all(ok("{}").as_bytes());
+    });
+
+    let loader = Loader::new(None, Arc::new(client(None)));
+    let deadline = Instant::now() + Duration::from_millis(100);
+    let result = loader.load_with_deadline(&id, deadline);
+    assert!(
+        result.is_err(),
+        "response arrived after the deadline: {result:?}"
+    );
 }
 
 #[test]

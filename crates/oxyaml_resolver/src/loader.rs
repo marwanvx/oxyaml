@@ -1,14 +1,18 @@
 //! `schemaRequestHandler` (`services/schemaRequestHandler.js`): the content of a schema URL.
 
 use std::collections::HashMap;
+use std::fs::{File, Metadata};
+use std::io::Read;
+use std::path::Path;
 use std::sync::{Arc, PoisonError, RwLock};
+use std::time::Instant;
 
 use oxyaml_schema::{LoadError, SchemaId, SchemaLoader};
 use oxyaml_settings::HttpSettings;
 use serde_json::{Map, Value};
 use url::Url;
 
-use crate::http::Http;
+use crate::http::{Http, MAX_BODY};
 use crate::paths::{EMPTY_SCHEMA_URL, SchemaUri};
 use crate::sources::{CatalogEntry, ClientAssociation};
 
@@ -162,23 +166,25 @@ impl SchemaLoader for Loader {
     }
 
     fn load(&self, id: &SchemaId) -> Result<String, LoadError> {
-        if let Some(content) = self.load_override(id) {
-            return content;
-        }
-        if let Some(content) = self.cached_content(id) {
-            return Ok(content);
-        }
-        let content = self.load_source(id)?;
-        self.content_cache
-            .write()
-            .unwrap_or_else(PoisonError::into_inner)
-            .insert(id.clone(), content.clone());
-        Ok(content)
+        self.load_cached(id, None)
+    }
+
+    fn load_with_deadline(&self, id: &SchemaId, deadline: Instant) -> Result<String, LoadError> {
+        self.load_cached(id, Some(deadline))
     }
 
     fn load_uncached(&self, id: &SchemaId) -> Result<String, LoadError> {
         self.load_override(id)
-            .unwrap_or_else(|| self.load_source(id))
+            .unwrap_or_else(|| self.load_source(id, None))
+    }
+
+    fn load_uncached_with_deadline(
+        &self,
+        id: &SchemaId,
+        deadline: Instant,
+    ) -> Result<String, LoadError> {
+        self.load_override(id)
+            .unwrap_or_else(|| self.load_source(id, Some(deadline)))
     }
 
     fn invalidate(&self, id: &SchemaId) -> bool {
@@ -191,6 +197,21 @@ impl SchemaLoader for Loader {
 }
 
 impl Loader {
+    fn load_cached(&self, id: &SchemaId, deadline: Option<Instant>) -> Result<String, LoadError> {
+        if let Some(content) = self.load_override(id) {
+            return content;
+        }
+        if let Some(content) = self.cached_content(id) {
+            return Ok(content);
+        }
+        let content = self.load_source(id, deadline)?;
+        self.content_cache
+            .write()
+            .unwrap_or_else(PoisonError::into_inner)
+            .insert(id.clone(), content.clone());
+        Ok(content)
+    }
+
     fn cached_content(&self, id: &SchemaId) -> Option<String> {
         self.content_cache
             .read()
@@ -208,7 +229,8 @@ impl Loader {
         Some(serde_json::to_string(value).map_err(|error| LoadError::new(error.to_string())))
     }
 
-    fn load_source(&self, id: &SchemaId) -> Result<String, LoadError> {
+    /// `schemaRequestHandler` (`schemaRequestHandler.js`).
+    fn load_source(&self, id: &SchemaId, deadline: Option<Instant>) -> Result<String, LoadError> {
         let uri = id.as_str();
         let scheme = uri
             .split_once(':')
@@ -219,14 +241,12 @@ impl Loader {
             "file" => Ok(Url::parse(uri)
                 .ok()
                 .and_then(|url| url.to_file_path().ok())
-                .and_then(|path| std::fs::read(path).ok())
-                .map_or_else(String::new, |bytes| {
-                    String::from_utf8_lossy(&bytes).into_owned()
-                })),
+                .and_then(|path| read_schema_file(&path))
+                .unwrap_or_default()),
             "vscode" if uri == EMPTY_SCHEMA_URL => Ok("true".to_owned()),
             "http" | "https" => match &self.client {
                 Some(client) if client.registered() => client.content(uri).map_err(LoadError::new),
-                _ => self.http.fetch(uri).map_err(LoadError::new),
+                _ => self.http.fetch_until(uri, deadline).map_err(LoadError::new),
             },
             _ => self
                 .client
@@ -236,4 +256,29 @@ impl Loader {
                 .map_err(LoadError::new),
         }
     }
+}
+
+fn read_schema_file(path: &Path) -> Option<String> {
+    let supported = |m: Metadata| m.is_file() && m.len() <= MAX_BODY;
+    if !supported(path.metadata().ok()?) {
+        return None;
+    }
+    let mut options = File::options();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        // A path can become a FIFO between metadata and open.
+        options.custom_flags(libc::O_NONBLOCK);
+    }
+    let file = options.open(path).ok()?;
+    if !supported(file.metadata().ok()?) {
+        return None;
+    }
+    let mut bytes = Vec::new();
+    (&file).take(MAX_BODY).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 == MAX_BODY && file.metadata().ok()?.len() > MAX_BODY {
+        return None;
+    }
+    Some(String::from_utf8_lossy(&bytes).into_owned())
 }
