@@ -6,7 +6,7 @@
 - [ ] 1.3 Fuzzing on Actions: manual `gh workflow run fuzz.yml` and PR fuzzing with ClusterFuzzLite; verify one run of each.
 
 ## 2. Performance gate
-- [ ] 2.1 `drive.mjs` warm-open measurement and `--runs N` medians, plus `tools/bench/gate.mjs` comparing against docs/PLAN.md budgets (Decision 1); verify it fails naming the metric when a budget is artificially lowered.
+- [x] 2.1 `drive.mjs` warm-open measurement and `--runs N` medians, plus `tools/bench/gate.mjs` comparing against docs/PLAN.md budgets (Decision 1); verify it fails naming the metric when a budget is artificially lowered.
 - [ ] 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## 3. Schema and edit speed

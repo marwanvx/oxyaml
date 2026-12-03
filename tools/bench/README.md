@@ -1,21 +1,46 @@
 # Benchmarks
 
-`drive.mjs` is a minimal LSP client. It starts a server, opens one file, waits for diagnostics,
-makes 10 incremental edits (alternating a valid value and a schema error on `replicas`), waits for the diagnostics of each version, then times one
-completion and one hover. It prints JSON: initMs, openToDiagMs, diagCount, sample messages,
-badEdit (the schema error the server reported), editToDiagAvgMs, completionMs, hoverMs, peakRssMB (Linux only).
+`drive.mjs` is a minimal LSP client. It times process launch to the initialize response (`initMs`)
+and the first open to diagnostics (`openToDiagMs`). It closes the document, waits for the server to
+clear diagnostics, then times the reopen (`warmOpenToDiagMs`). The reopen uses the same server
+process so it can reuse the compiled schema from the first open.
+
+The client makes 10 incremental edits (alternating a valid value and a schema error on `replicas`),
+waits for the diagnostics of each version, then times one completion and one hover. The JSON also
+includes `diagCount`, `sample` diagnostic messages, `badEdit`, `editToDiagAvgMs`, `completionMs`,
+`completionItems`, `hoverMs`, and `peakRssMB` (Linux only).
 
 ```sh
 node tools/bench/gen.mjs                    # writes tools/bench/results/{small,big}.yaml + deployment.json
 node tools/bench/drive.mjs tools/bench/results/small.yaml tools/bench/results/deployment.json -- node tools/oracle/node_modules/yaml-language-server/bin/yaml-language-server --stdio
-node tools/bench/drive.mjs tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
+node tools/bench/drive.mjs --runs 5 tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
 node tools/bench/drive.mjs --init-only tools/bench/results/big.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
 ```
-`--init-only` stops after `initialize` and prints only initMs and peakRssMB (for a server that has no
-diagnostics, completion or hover yet).
+`--runs N` starts N fresh server processes in sequence. The top-level numeric fields hold medians
+(the middle two values are averaged for even N), and `stats` gives `median`, `min`, and `max` for
+each. `sample` and `badEdit` come from the first session. `--init-only` measures only `initMs` and
+`peakRssMB` for servers that lack diagnostics, completion, or hover.
 
 Baseline numbers and the machine they came from are in ../../STATUS.md. Every number there names
 the command that produced it.
+
+## Release budget gate
+
+On Linux x86-64, build the release binary and generate the inputs before running the gate.
+
+```sh
+cargo build --release
+node tools/bench/gen.mjs
+node tools/bench/gate.mjs -- target/release/oxyaml --stdio
+node tools/bench/gate.mjs --self-test
+```
+
+`gate.mjs` runs `drive.mjs --runs 5` on each generated file. It prints the median and its
+[PLAN.md budget](../../docs/PLAN.md#performance-budgets) for startup, warm open, edit, completion,
+hover, and peak RSS. It exits 1 and names every file and metric that misses its budget.
+Parse-only and `oxyaml check` use separate benchmarks and appear as “not gated here”. Pass
+`--plan path/to/PLAN.md` before `--` to test different budgets. `--self-test` checks the table
+parser without starting a server.
 
 ## Instruction-count benchmarks (gungraun)
 `cargo bench -p oxyaml_benchmark` counts instructions (Ir) of `oxyaml_syntax::parse` on small
