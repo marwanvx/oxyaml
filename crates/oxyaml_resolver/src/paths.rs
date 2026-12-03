@@ -2,7 +2,9 @@
 
 use std::borrow::{Borrow, Cow};
 use std::fmt::Write as _;
+use std::fs::{File, Metadata};
 use std::hash::{Hash, Hasher};
+use std::path::Path;
 use std::sync::LazyLock;
 
 use fancy_regex::Regex;
@@ -12,6 +14,24 @@ use url::Url;
 use crate::association::Source;
 
 pub(crate) const EMPTY_SCHEMA_URL: &str = "vscode://schemas/empty";
+
+pub(crate) fn open_regular_file(path: &Path, max_len: u64) -> Option<(File, Metadata)> {
+    let supported = |m: &Metadata| m.is_file() && m.len() <= max_len;
+    if !supported(&path.metadata().ok()?) {
+        return None;
+    }
+    let mut options = File::options();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        // A path can become a FIFO between metadata and open.
+        options.custom_flags(libc::O_NONBLOCK);
+    }
+    let file = options.open(path).ok()?;
+    let metadata = file.metadata().ok()?;
+    supported(&metadata).then_some((file, metadata))
+}
 
 /// yls uses the original URI spelling for some diagnostics, metadata lookups and protocol results.
 #[derive(Clone, PartialEq, Eq, Debug)]
