@@ -31,6 +31,8 @@ mod structure;
 mod test_requests;
 
 pub use capabilities::{PositionEncoding, initialize_result};
+pub use diagnostics::BatchDiagnostics;
 pub use error::ServerError;
 pub use lifecycle::{ExitStatus, serve, serve_stdio};
 pub use logging::ClientLog;
+pub use scheduler::WORKER_STACK;

@@ -2,7 +2,7 @@
 //!
 //! [`Settings`] is the effective state; [`Settings::apply`] folds the four configuration
 //! [`Sections`] a client sends into it exactly the way yaml-language-server's `setConfiguration`
-//! does (its quirks are listed on `apply`). `.oxyaml.toml` arrives with the CLI in a later milestone.
+//! does (its quirks are listed on `apply`). [`Settings::from_toml`] applies the same rules to CLI configuration.
 
 mod js;
 mod settings;

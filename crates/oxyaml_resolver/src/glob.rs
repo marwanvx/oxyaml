@@ -11,6 +11,8 @@ const PREFIX: &str = r"(?:^|/|(?:(?:(?!(?:^|/)\.).)*?)/)";
 const GLOBSTAR_MIDDLE: &str = r"(?:/(?!\.)(?:(?:(?!(?:^|/)\.).)*?)/|/)";
 /// `**` as the last segment.
 const GLOBSTAR_LAST: &str = r"(?:/(?!\.)(?:(?:(?!(?:^|/)\.).)*?)|$)";
+// Every brace alternative introduces a regex group. Bound translation before fancy-regex's own 64-group limit.
+const MAX_BRACE_DEPTH: usize = 64;
 
 /// The globs of one `yaml.schemas` entry.
 #[derive(Debug)]
@@ -104,18 +106,23 @@ fn translate(glob: &str) -> Option<Regex> {
         if !slash_written {
             out.push('/');
         }
-        segment_regex(segment, &mut out);
+        segment_regex(segment, &mut out)?;
         slash_written = false;
     }
     Regex::new(&format!("^(?:{out})$")).ok()
 }
 
 /// One path segment: `*` and `?` never match a leading dot.
-fn segment_regex(segment: &str, out: &mut String) {
-    fragment(&segment.chars().collect::<Vec<_>>(), true, out);
+fn segment_regex(segment: &str, out: &mut String) -> Option<()> {
+    fragment(
+        &segment.chars().collect::<Vec<_>>(),
+        true,
+        MAX_BRACE_DEPTH,
+        out,
+    )
 }
 
-fn fragment(chars: &[char], mut at_start: bool, out: &mut String) {
+fn fragment(chars: &[char], mut at_start: bool, depth_left: usize, out: &mut String) -> Option<()> {
     let mut i = 0;
     while i < chars.len() {
         match chars[i] {
@@ -142,12 +149,13 @@ fn fragment(chars: &[char], mut at_start: bool, out: &mut String) {
             },
             '{' => match alternatives(&chars[i..]) {
                 Some((parts, used)) => {
+                    let depth_left = depth_left.checked_sub(1)?;
                     out.push_str("(?:");
                     for (n, part) in parts.iter().enumerate() {
                         if n > 0 {
                             out.push('|');
                         }
-                        fragment(part, at_start, out);
+                        fragment(part, at_start, depth_left, out)?;
                     }
                     out.push(')');
                     i += used;
@@ -163,6 +171,7 @@ fn fragment(chars: &[char], mut at_start: bool, out: &mut String) {
         at_start = false;
         i += 1;
     }
+    Some(())
 }
 
 fn escape_class(body: &str) -> String {
@@ -238,5 +247,12 @@ mod tests {
         assert!(g.matches("file:///r/b/y.yaml"));
         assert!(!g.matches("file:///r/c/x.yaml"));
         assert!(!g.matches("file:///r/a/z.yaml"));
+    }
+
+    #[test]
+    fn brace_depth_is_bounded_before_regex_compilation() {
+        let depth = MAX_BRACE_DEPTH + 1;
+        let pattern = format!("{}a{}", "{".repeat(depth), ",b}".repeat(depth));
+        assert!(segment_regex(&pattern, &mut String::new()).is_none());
     }
 }

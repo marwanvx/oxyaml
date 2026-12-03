@@ -18,20 +18,24 @@ repository = "https://github.com/marwanvx/oxyaml"
 [workspace.dependencies]
 bumpalo = { version = "3.20", features = ["collections"] }
 anyhow = "1"
+clap = { version = "4", default-features = false, features = ["derive", "error-context", "help", "std", "suggestions", "usage"] }
 crossbeam-channel = "0.5"
 gen-lsp-types = { version = "0.11", features = ["url"] }
 etcetera = "0.11"
 fancy-regex = "0.20"
 gungraun = "0.20"
 icu_collator = "2"
+ignore = "0.4"
 indexmap = "2"
 insta = { version = "1.49", features = ["json"] }
 lsp-server = "0.10"
+rayon = "1"
 serde = { version = "1", features = ["derive"] }
 # preserve_order: object keys keep the client's order, which `yaml.schemas` priority depends on.
 serde_json = { version = "1", features = ["preserve_order"] }
 text-size = "1.1"
 thiserror = "2"
+toml = { version = "1.2", default-features = false, features = ["parse", "preserve_order", "serde", "std"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 ureq = { version = "3", features = ["platform-verifier"] }

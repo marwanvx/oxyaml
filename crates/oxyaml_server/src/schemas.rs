@@ -6,9 +6,8 @@ use std::sync::{Arc, PoisonError, RwLock};
 use gen_lsp_types::{DidChangeWatchedFilesParams, LspNotificationMethod, Uri};
 use oxyaml_resolver::{
     AssociateAttempt, Associations, CatalogEntry, ClientAssociation, ContentClient, CrdCatalog,
-    CustomSchemaProvider, FetchTask, Http, Loader, Registration, ResolveAttempt, Resolved,
-    SchemaDescription, SchemaId, SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes,
-    schema_from_modeline,
+    FetchTask, Http, Loader, Registration, ResolveAttempt, Resolved, SchemaDescription, SchemaId,
+    SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes, schema_from_modeline,
 };
 use oxyaml_settings::Settings;
 use oxyaml_syntax::ParsedFile;
@@ -55,7 +54,7 @@ impl SchemaConfiguration {
     fn new(
         settings: &Settings,
         workspace: &Workspace,
-        content: &Arc<ClientContent>,
+        content: Option<&Arc<ClientContent>>,
         client_associations: &Value,
         http: Arc<Http>,
         catalog: Arc<[CatalogEntry]>,
@@ -63,16 +62,21 @@ impl SchemaConfiguration {
     ) -> Arc<Self> {
         let client = ClientAssociation::registrations(client_associations, settings, workspace);
         let associations = Associations::from_configuration(settings, workspace, &client, &catalog);
-        let content_client: Arc<dyn ContentClient> = content.clone();
-        let custom_provider: Arc<dyn CustomSchemaProvider> = content.clone();
-        let loader = Loader::new(Some(content_client), http).with_registrations(
+        let content_client: Option<Arc<dyn ContentClient>> =
+            content.cloned().map(|client| client as _);
+        let loader = Loader::new(content_client, http).with_registrations(
             client,
             &catalog,
             previous.map(|previous| previous.service.loader()),
         );
+        let service = SchemaService::new(loader);
+        let service = match content {
+            Some(client) => service.with_custom_schema_provider(client.clone()),
+            None => service,
+        };
         Arc::new(Self {
             associations,
-            service: SchemaService::new(loader).with_custom_schema_provider(custom_provider),
+            service,
             catalog,
         })
     }
@@ -105,12 +109,27 @@ impl SchemaState {
             SchemaConfiguration::new(
                 settings,
                 workspace,
-                content,
+                Some(content),
                 &Value::Null,
                 http(settings),
                 Arc::default(),
                 None,
             ),
+        )
+    }
+
+    pub(crate) fn for_batch(settings: &Settings, workspace: &Workspace) -> Self {
+        let http = http(settings);
+        let catalog = if settings.validation_enabled() && settings.schema_store.enable {
+            CatalogEntry::fetch(&http, &settings.schema_store.url)
+                .unwrap_or_default()
+                .into()
+        } else {
+            Arc::default()
+        };
+        Self::with_configuration(
+            settings,
+            SchemaConfiguration::new(settings, workspace, None, &Value::Null, http, catalog, None),
         )
     }
 
@@ -508,7 +527,7 @@ impl Session {
             SchemaConfiguration::new(
                 &settings,
                 &self.workspace,
-                content,
+                Some(content),
                 &self.client_associations,
                 Arc::clone(&http),
                 Arc::clone(&catalog),
@@ -539,7 +558,7 @@ impl Session {
                 let configuration = SchemaConfiguration::new(
                     &settings,
                     &workspace,
-                    &content,
+                    Some(&content),
                     &client_associations,
                     http,
                     catalog,

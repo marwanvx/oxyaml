@@ -25,7 +25,33 @@ use crate::routes::HandlerResult;
 use crate::scheduler::error;
 use crate::schemas::{FileResolution, ResolutionAttempt, SchemaConfiguration, SchemaState};
 use crate::session::{InternalEvent, Session, Snapshot};
-use oxyaml_resolver::FetchTask;
+use oxyaml_resolver::{FetchTask, Workspace};
+
+/// Validates files without an LSP client, sharing the server's schema configuration and cache.
+pub struct BatchDiagnostics {
+    settings: Settings,
+    schemas: SchemaState,
+}
+
+impl BatchDiagnostics {
+    /// Loads the schema catalog for this settings set before checking files.
+    pub fn new(settings: Settings, root: &Uri) -> Self {
+        let workspace = Workspace::new(Some(root.as_str()), Vec::new());
+        let schemas = SchemaState::for_batch(&settings, &workspace);
+        Self { settings, schemas }
+    }
+
+    /// Returns the same diagnostics as the server with zero-based UTF-16 positions.
+    pub fn check(&self, uri: &Uri, text: String) -> Vec<Diagnostic> {
+        compute(
+            &Document::new(text, 0),
+            uri,
+            &self.settings,
+            &self.schemas,
+            ColumnUnit::Utf16,
+        )
+    }
+}
 
 /// How long diagnostics wait for an unanswered settings pull; a client that never answers gets them on the next change.
 const SETTINGS_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
@@ -147,7 +173,7 @@ pub(crate) fn revalidate_all(session: &mut Session) {
 pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> HandlerResult {
     let uri = Uri::deserialize(&params["textDocument"]["uri"])
         .map_err(|cause| error(ErrorCode::InvalidParams, &cause.to_string()))?;
-    let items = match snapshot.documents.get(&uri) {
+    let diagnostics = match snapshot.documents.get(&uri) {
         Some(document) if !token.is_cancelled() => compute(
             document,
             &uri,
@@ -157,11 +183,12 @@ pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> H
         ),
         _ => Vec::new(),
     };
+    let items: Vec<_> = diagnostics.iter().map(to_json).collect();
     Ok(json!({"kind": "full", "items": items}))
 }
 
 enum ComputeOutcome {
-    Ready(Vec<Value>),
+    Ready(Vec<Diagnostic>),
     Pending {
         configuration: Arc<SchemaConfiguration>,
         tasks: Vec<FetchTask>,
@@ -218,7 +245,7 @@ fn compute(
     settings: &Settings,
     schemas: &SchemaState,
     unit: ColumnUnit,
-) -> Vec<Value> {
+) -> Vec<Diagnostic> {
     let Some((options, file)) = parse_for_diagnostics(document, settings) else {
         return Vec::new();
     };
@@ -234,7 +261,7 @@ fn assemble(
     options: &ParseOptions,
     file: &oxyaml_syntax::ParsedFile,
     resolution: &FileResolution,
-) -> Vec<Value> {
+) -> Vec<Diagnostic> {
     let inputs = FileSchemas {
         documents: resolution
             .documents
@@ -252,14 +279,13 @@ fn assemble(
             .collect(),
         kubernetes: resolution.kubernetes,
     };
-    let diagnostics = diagnostics::diagnostics(
+    diagnostics::diagnostics(
         ide_document(document, unit),
         options,
         file,
         &inputs,
         StyleOptions::from_settings(settings),
-    );
-    diagnostics.iter().map(to_json).collect()
+    )
 }
 
 fn to_json(diagnostic: &Diagnostic) -> Value {
@@ -291,7 +317,8 @@ fn to_json(diagnostic: &Diagnostic) -> Value {
 }
 
 /// `connection.sendDiagnostics({ uri, diagnostics })`: no `version`, as yls.
-fn publish(sender: &Sender<Message>, uri: &Uri, diagnostics: &[Value]) {
+fn publish(sender: &Sender<Message>, uri: &Uri, diagnostics: &[Diagnostic]) {
+    let diagnostics: Vec<_> = diagnostics.iter().map(to_json).collect();
     // A closed channel means the client is gone; the main loop notices on its next read.
     notify(
         sender,
