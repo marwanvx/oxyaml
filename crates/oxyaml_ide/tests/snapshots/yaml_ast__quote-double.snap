@@ -10,9 +10,9 @@ expression: output
         quoteDouble 1:4@3..1:10@9 value="123 "
 " !!str # comment 1 \n &anchor # comment 2 \n  \"123\"   "
   root 1:1@0..3:11@52
-    document 3:3@44..3:11@52 directivesEndMarker=false documentEndMarker=false
-      documentHead 3:3@44..3:3@44
-      documentBody 3:3@44..3:11@52
+    document 1:2@1..3:11@52 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:2@1..1:2@1
+      documentBody 1:2@1..3:11@52
         quoteDouble 3:3@44..3:8@49 value="123"
           anchor anchor 2:2@21..2:9@28 value="anchor"
           tag tag 1:2@1..1:7@6 value="tag:yaml.org,2002:str"

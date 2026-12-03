@@ -123,14 +123,15 @@ expression: output
       documentHead 1:3@2..1:3@2
       documentBody 1:3@2..2:5@18
         flowSequence 1:3@2..2:3@16
-          flowSequenceItem 1:5@4..1:8@7
+          flowSequenceItem 1:5@4..1:14@13
             plain 1:5@4..1:8@7 value="123"
+              trailing comment 1:10@9..1:14@13 value="123"
     extracted comment 1:10@9..1:14@13 value="123"
 "  !!seq\n #123 \n&anchor # 456 \n []  "
   root 1:1@0..4:6@35
-    document 4:2@31..4:6@35 directivesEndMarker=false documentEndMarker=false
-      documentHead 4:2@31..4:2@31
-      documentBody 4:2@31..4:6@35
+    document 1:3@2..4:6@35 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:3@2..1:3@2
+      documentBody 1:3@2..4:6@35
         flowSequence 4:2@31..4:4@33
           anchor anchor 3:1@15..3:8@22 value="anchor"
           tag tag 1:3@2..1:8@7 value="tag:yaml.org,2002:seq"
@@ -144,6 +145,6 @@ expression: output
       documentHead 1:1@0..1:1@0
       documentBody 1:1@0..1:12@11
         flowSequence 1:1@0..1:12@11
-          flowSequenceItem 1:8@7..1:11@10
+          flowSequenceItem 1:2@1..1:11@10
             plain 1:8@7..1:11@10 value="123"
               tag tag 1:2@1..1:7@6 value="tag:yaml.org,2002:str"
