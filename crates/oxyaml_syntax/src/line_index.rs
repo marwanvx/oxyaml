@@ -63,6 +63,25 @@ impl LineIndex {
         Self { line_starts }
     }
 
+    pub(crate) fn from_parser_starts(starts: &[usize]) -> Self {
+        Self {
+            line_starts: starts.iter().copied().map(offset).collect(),
+        }
+    }
+
+    /// The raw line containing a byte offset and its starting byte, without LSP end-of-line clamping.
+    #[must_use]
+    pub fn raw_line_start(&self, at: usize) -> (usize, usize) {
+        let line = self
+            .line_starts
+            .partition_point(|&start| usize::from(start) <= at);
+        (
+            line.saturating_sub(1),
+            line.checked_sub(1)
+                .map_or(0, |i| usize::from(self.line_starts[i])),
+        )
+    }
+
     /// The number of lines; an empty text and a text ending in a line break each have a last,
     /// empty line.
     #[must_use]

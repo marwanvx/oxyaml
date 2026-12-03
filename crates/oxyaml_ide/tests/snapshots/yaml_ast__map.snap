@@ -1,0 +1,261 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: test_cases(fixtures.as_array().unwrap())
+---
+"asd: 123\nqwe\n"
+  Implicit map keys need to be followed by map values 2:1..2:4
+":   "
+  root 1:1@0..1:5@4
+    document 1:1@0..1:5@4 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:5@4
+        mapping 1:1@0..1:2@1
+          mappingItem 1:1@0..1:2@1
+            mappingKey 1:1@0..1:1@0
+            mappingValue 1:1@0..1:2@1
+": 123  "
+  root 1:1@0..1:8@7
+    document 1:1@0..1:8@7 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:8@7
+        mapping 1:1@0..1:6@5
+          mappingItem 1:1@0..1:6@5
+            mappingKey 1:1@0..1:1@0
+            mappingValue 1:1@0..1:6@5
+              plain 1:3@2..1:6@5 value="123"
+"a:   "
+  root 1:1@0..1:6@5
+    document 1:1@0..1:6@5 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:6@5
+        mapping 1:1@0..1:3@2
+          mappingItem 1:1@0..1:3@2
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="a"
+            mappingValue 1:2@1..1:3@2
+"a: 123  "
+  root 1:1@0..1:9@8
+    document 1:1@0..1:9@8 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:9@8
+        mapping 1:1@0..1:7@6
+          mappingItem 1:1@0..1:7@6
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="a"
+            mappingValue 1:2@1..1:7@6
+              plain 1:4@3..1:7@6 value="123"
+"a: 123  \nb: 456  "
+  root 1:1@0..2:9@17
+    document 1:1@0..2:9@17 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:9@17
+        mapping 1:1@0..2:7@15
+          mappingItem 1:1@0..1:7@6
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="a"
+            mappingValue 1:2@1..1:7@6
+              plain 1:4@3..1:7@6 value="123"
+          mappingItem 2:1@9..2:7@15
+            mappingKey 2:1@9..2:2@10
+              plain 2:1@9..2:2@10 value="b"
+            mappingValue 2:2@10..2:7@15
+              plain 2:4@12..2:7@15 value="456"
+"? a  \n: 123  \n? b  \n: 456  "
+  root 1:1@0..4:8@27
+    document 1:1@0..4:8@27 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..4:8@27
+        mapping 1:1@0..4:6@25
+          mappingItem 1:1@0..2:6@11
+            mappingKey 1:1@0..1:4@3
+              plain 1:3@2..1:4@3 value="a"
+            mappingValue 2:1@6..2:6@11
+              plain 2:3@8..2:6@11 value="123"
+          mappingItem 3:1@14..4:6@25
+            mappingKey 3:1@14..3:4@17
+              plain 3:3@16..3:4@17 value="b"
+            mappingValue 4:1@20..4:6@25
+              plain 4:3@22..4:6@25 value="456"
+"? abc\n? def"
+  root 1:1@0..2:6@11
+    document 1:1@0..2:6@11 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:6@11
+        mapping 1:1@0..2:6@11
+          mappingItem 1:1@0..1:6@5
+            mappingKey 1:1@0..1:6@5
+              plain 1:3@2..1:6@5 value="abc"
+            mappingValue 1:6@5..1:6@5
+          mappingItem 2:1@6..2:6@11
+            mappingKey 2:1@6..2:6@11
+              plain 2:3@8..2:6@11 value="def"
+            mappingValue 2:6@11..2:6@11
+"? 123"
+  root 1:1@0..1:6@5
+    document 1:1@0..1:6@5 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:6@5
+        mapping 1:1@0..1:6@5
+          mappingItem 1:1@0..1:6@5
+            mappingKey 1:1@0..1:6@5
+              plain 1:3@2..1:6@5 value="123"
+            mappingValue 1:6@5..1:6@5
+"def:     456 # hello"
+  root 1:1@0..1:21@20
+    document 1:1@0..1:21@20 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:21@20
+        mapping 1:1@0..1:13@12
+          mappingItem 1:1@0..1:13@12
+            mappingKey 1:1@0..1:4@3
+              plain 1:1@0..1:4@3 value="def"
+            mappingValue 1:4@3..1:13@12
+              plain 1:10@9..1:13@12 value="456"
+    extracted comment 1:14@13..1:21@20 value=" hello"
+"!!map\n #123 \n&anchor # 456\na: 123"
+  root 1:1@0..4:7@33
+    document 4:1@27..4:7@33 directivesEndMarker=false documentEndMarker=false
+      documentHead 4:1@27..4:1@27
+      documentBody 4:1@27..4:7@33
+        mapping 4:1@27..4:7@33
+          anchor anchor 3:1@13..3:8@20 value="anchor"
+          tag tag 1:1@0..1:6@5 value="tag:yaml.org,2002:map"
+          middle comment 2:2@7..2:7@12 value="123 "
+          middle comment 3:9@21..3:14@26 value=" 456"
+          mappingItem 4:1@27..4:7@33
+            mappingKey 4:1@27..4:2@28
+              plain 4:1@27..4:2@28 value="a"
+            mappingValue 4:2@28..4:7@33
+              plain 4:4@30..4:7@33 value="123"
+    extracted comment 2:2@7..2:7@12 value="123 "
+    extracted comment 3:9@21..3:14@26 value=" 456"
+"x:\n  - &a\n    key1: value1\n  - &b\n    key2: value2\nfoo:\n  bar: baz\n  <<: *a\n  <<: *b"
+  root 1:1@0..9:9@84
+    document 1:1@0..9:9@84 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..9:9@84
+        mapping 1:1@0..9:9@84
+          mappingItem 1:1@0..5:17@50
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="x"
+            mappingValue 1:2@1..5:17@50
+              sequence 2:3@5..5:17@50
+                sequenceItem 2:3@5..3:17@26
+                  mapping 3:5@14..3:17@26
+                    anchor anchor 2:5@7..2:7@9 value="a"
+                    mappingItem 3:5@14..3:17@26
+                      mappingKey 3:5@14..3:9@18
+                        plain 3:5@14..3:9@18 value="key1"
+                      mappingValue 3:9@18..3:17@26
+                        plain 3:11@20..3:17@26 value="value1"
+                sequenceItem 4:3@29..5:17@50
+                  mapping 5:5@38..5:17@50
+                    anchor anchor 4:5@31..4:7@33 value="b"
+                    mappingItem 5:5@38..5:17@50
+                      mappingKey 5:5@38..5:9@42
+                        plain 5:5@38..5:9@42 value="key2"
+                      mappingValue 5:9@42..5:17@50
+                        plain 5:11@44..5:17@50 value="value2"
+          mappingItem 6:1@51..9:9@84
+            mappingKey 6:1@51..6:4@54
+              plain 6:1@51..6:4@54 value="foo"
+            mappingValue 6:4@54..9:9@84
+              mapping 7:3@58..9:9@84
+                mappingItem 7:3@58..7:11@66
+                  mappingKey 7:3@58..7:6@61
+                    plain 7:3@58..7:6@61 value="bar"
+                  mappingValue 7:6@61..7:11@66
+                    plain 7:8@63..7:11@66 value="baz"
+                mappingItem 8:3@69..8:9@75
+                  mappingKey 8:3@69..8:5@71
+                    plain 8:3@69..8:5@71 value="<<"
+                  mappingValue 8:5@71..8:9@75
+                    alias 8:7@73..8:9@75 value="a"
+                mappingItem 9:3@78..9:9@84
+                  mappingKey 9:3@78..9:5@80
+                    plain 9:3@78..9:5@80 value="<<"
+                  mappingValue 9:5@80..9:9@84
+                    alias 9:7@82..9:9@84 value="b"
+"merge:\n- &A { a: 1 }\n- &B { b: 2 }\n- <<: [ *A, *B ]"
+  root 1:1@0..4:17@51
+    document 1:1@0..4:17@51 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..4:17@51
+        mapping 1:1@0..4:17@51
+          mappingItem 1:1@0..4:17@51
+            mappingKey 1:1@0..1:6@5
+              plain 1:1@0..1:6@5 value="merge"
+            mappingValue 1:6@5..4:17@51
+              sequence 2:1@7..4:17@51
+                sequenceItem 2:1@7..2:14@20
+                  flowMapping 2:6@12..2:14@20
+                    anchor anchor 2:3@9..2:5@11 value="A"
+                    flowMappingItem 2:8@14..2:12@18
+                      mappingKey 2:8@14..2:9@15
+                        plain 2:8@14..2:9@15 value="a"
+                      mappingValue 2:9@15..2:12@18
+                        plain 2:11@17..2:12@18 value="1"
+                sequenceItem 3:1@21..3:14@34
+                  flowMapping 3:6@26..3:14@34
+                    anchor anchor 3:3@23..3:5@25 value="B"
+                    flowMappingItem 3:8@28..3:12@32
+                      mappingKey 3:8@28..3:9@29
+                        plain 3:8@28..3:9@29 value="b"
+                      mappingValue 3:9@29..3:12@32
+                        plain 3:11@31..3:12@32 value="2"
+                sequenceItem 4:1@35..4:17@51
+                  mapping 4:3@37..4:17@51
+                    mappingItem 4:3@37..4:17@51
+                      mappingKey 4:3@37..4:5@39
+                        plain 4:3@37..4:5@39 value="<<"
+                      mappingValue 4:5@39..4:17@51
+                        flowSequence 4:7@41..4:17@51
+                          flowSequenceItem 4:9@43..4:11@45
+                            alias 4:9@43..4:11@45 value="A"
+                          flowSequenceItem 4:13@47..4:15@49
+                            alias 4:13@47..4:15@49 value="B"
+"a:\n  b:\n   #b\n #a\n"
+  root 1:1@0..5:1@18
+    document 1:1@0..5:1@18 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..5:1@18
+        mapping 1:1@0..2:5@7
+          mappingItem 1:1@0..2:5@7
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="a"
+            mappingValue 1:2@1..2:5@7
+              mapping 2:3@5..2:5@7
+                mappingItem 2:3@5..2:5@7
+                  mappingKey 2:3@5..2:4@6
+                    plain 2:3@5..2:4@6 value="b"
+                  mappingValue 2:4@6..2:5@7
+    extracted comment 3:4@11..3:6@13 value="b"
+    extracted comment 4:2@15..4:4@17 value="a"
+"a: !!str"
+  root 1:1@0..1:9@8
+    document 1:1@0..1:9@8 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:9@8
+        mapping 1:1@0..1:9@8
+          mappingItem 1:1@0..1:9@8
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="a"
+            mappingValue 1:2@1..1:9@8
+              plain 1:9@8..1:9@8 value=""
+                tag tag 1:4@3..1:9@8 value="tag:yaml.org,2002:str"
+"<<:\n  a: b"
+  root 1:1@0..2:7@10
+    document 1:1@0..2:7@10 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:7@10
+        mapping 1:1@0..2:7@10
+          mappingItem 1:1@0..2:7@10
+            mappingKey 1:1@0..1:3@2
+              plain 1:1@0..1:3@2 value="<<"
+            mappingValue 1:3@2..2:7@10
+              mapping 2:3@6..2:7@10
+                mappingItem 2:3@6..2:7@10
+                  mappingKey 2:3@6..2:4@7
+                    plain 2:3@6..2:4@7 value="a"
+                  mappingValue 2:4@7..2:7@10
+                    plain 2:6@9..2:7@10 value="b"

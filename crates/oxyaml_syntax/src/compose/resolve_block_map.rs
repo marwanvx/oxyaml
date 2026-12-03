@@ -98,7 +98,7 @@ pub(crate) fn resolve_block_map(
             flow_indent_check(bm.indent, key, sink)?;
         }
         ctx.at_key = false;
-        if map_includes(&items, &key_node_c) {
+        if map_includes(ctx, &items, &key_node_c) {
             sink.error(
                 Pos::At(key_start),
                 ErrorCode::DuplicateKey,
@@ -128,7 +128,7 @@ pub(crate) fn resolve_block_map(
                         errors::NESTED_COMPACT_MAP,
                     );
                 }
-                if ctx.strict && key_props.start + 1024 < found.offset {
+                if ctx.options.strict && sink.exceeds_key_length(key_props.start, found.offset) {
                     sink.error(
                         Pos::Span(
                             key_node_c.range.start_usize(),

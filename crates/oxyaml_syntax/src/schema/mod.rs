@@ -442,6 +442,16 @@ impl Schema {
     /// `customTags` array: the schema's tags, then `custom`, then yls's `!include` (`getCustomTags`).
     #[must_use]
     pub fn new(version: Version, custom: &[CustomTag]) -> Self {
+        Self::with_options(version, custom, true, None)
+    }
+
+    /// `schema/tags.js` adds or removes the merge tag according to the document options.
+    pub(crate) fn with_options(
+        version: Version,
+        custom: &[CustomTag],
+        yls_include: bool,
+        merge: Option<bool>,
+    ) -> Self {
         let mut tags = if version == Version::V1_1 {
             yaml11_tags()
         } else {
@@ -461,13 +471,23 @@ impl Schema {
                 resolver,
             });
         }
-        tags.push(Tag {
-            return_type: None,
-            tag: Cow::Borrowed("!include"),
-            collection: None,
-            default: TagDefault::No,
-            resolver: Resolver::Include,
-        });
+        if yls_include {
+            tags.push(Tag {
+                return_type: None,
+                tag: Cow::Borrowed("!include"),
+                collection: None,
+                default: TagDefault::No,
+                resolver: Resolver::Include,
+            });
+        }
+        match (merge, version) {
+            (Some(false), Version::V1_1) => tags.retain(|tag| tag.resolver != Resolver::Merge),
+            (Some(true), Version::V1_2) => tags.push(Tag {
+                default: TagDefault::Key,
+                ..Tag::core("tag:yaml.org,2002:merge", None, Resolver::Merge)
+            }),
+            _ => {}
+        }
         // resolveKnownTags: true for YAML 1.2 (coreKnownTags), false for 1.1 (whose own list has them)
         let known_tags = if version == Version::V1_2 {
             let known = |tag: &'static str, collection, default, resolver| Tag {

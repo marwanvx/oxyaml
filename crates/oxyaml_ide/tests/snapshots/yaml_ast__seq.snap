@@ -1,0 +1,45 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: output
+---
+"-   "
+  root 1:1@0..1:5@4
+    document 1:1@0..1:5@4 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:5@4
+        sequence 1:1@0..1:2@1
+          sequenceItem 1:1@0..1:2@1
+"- 123  "
+  root 1:1@0..1:8@7
+    document 1:1@0..1:8@7 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:8@7
+        sequence 1:1@0..1:6@5
+          sequenceItem 1:1@0..1:6@5
+            plain 1:3@2..1:6@5 value="123"
+"- 123  \n- 456  "
+  root 1:1@0..2:8@15
+    document 1:1@0..2:8@15 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:8@15
+        sequence 1:1@0..2:6@13
+          sequenceItem 1:1@0..1:6@5
+            plain 1:3@2..1:6@5 value="123"
+          sequenceItem 2:1@8..2:6@13
+            plain 2:3@10..2:6@13 value="456"
+"  !!set #comment1\n\n&anchor    #comment2   \n- 123  \n- 456  "
+  root 1:1@0..5:8@58
+    document 4:1@43..5:8@58 directivesEndMarker=false documentEndMarker=false
+      documentHead 4:1@43..4:1@43
+      documentBody 4:1@43..5:8@58
+        sequence 4:1@43..5:6@56
+          anchor anchor 3:1@19..3:8@26 value="anchor"
+          tag tag 1:3@2..1:8@7 value="tag:yaml.org,2002:set"
+          middle comment 1:9@8..1:18@17 value="comment1"
+          middle comment 3:12@30..3:24@42 value="comment2   "
+          sequenceItem 4:1@43..4:6@48
+            plain 4:3@45..4:6@48 value="123"
+          sequenceItem 5:1@51..5:6@56
+            plain 5:3@53..5:6@56 value="456"
+    extracted comment 1:9@8..1:18@17 value="comment1"
+    extracted comment 3:12@30..3:24@42 value="comment2   "

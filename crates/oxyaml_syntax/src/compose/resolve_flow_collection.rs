@@ -96,7 +96,7 @@ pub(crate) fn resolve_flow_collection(
                 offset = props.end;
                 continue;
             }
-            if !is_map && ctx.strict && contains_newline(key) {
+            if !is_map && ctx.options.strict && contains_newline(key) {
                 if let Some(k) = key {
                     sink.error(
                         Pos::node(k),
@@ -208,7 +208,7 @@ pub(crate) fn resolve_flow_collection(
                 sink,
             );
             if let Some(found) = value_props.found {
-                if !is_map && props.found.is_none() && ctx.strict {
+                if !is_map && props.found.is_none() && ctx.options.strict {
                     if let Some(sep) = sep {
                         for st in sep {
                             if st.offset == found.offset {
@@ -224,7 +224,7 @@ pub(crate) fn resolve_flow_collection(
                             }
                         }
                     }
-                    if props.start + 1024 < found.offset {
+                    if sink.exceeds_key_length(props.start, found.offset) {
                         sink.error(
                             Pos::tok(&found),
                             ErrorCode::Key1024Chars,
@@ -283,7 +283,7 @@ pub(crate) fn resolve_flow_collection(
             }
             if is_map {
                 if let Items::Map(pairs) = &items {
-                    if map_includes(pairs, &key_node_c) {
+                    if map_includes(ctx, pairs, &key_node_c) {
                         sink.error(
                             Pos::At(key_start),
                             ErrorCode::DuplicateKey,
@@ -349,7 +349,7 @@ pub(crate) fn resolve_flow_collection(
     let range = if ee.is_empty() {
         NodeRange::new(fc.offset, ce_pos, ce_pos)
     } else {
-        let (comment, end) = resolve_end(Some(&ee), ce_pos, ctx.strict, sink);
+        let (comment, end) = resolve_end(Some(&ee), ce_pos, ctx.options.strict, sink);
         if !comment.is_empty() {
             append(&mut coll_comment, &comment);
         }

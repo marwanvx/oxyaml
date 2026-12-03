@@ -178,7 +178,7 @@ fn compose_alias(ctx: &Ctx, token: &cst::Scalar<'_>, sink: &mut Sink<'_>) -> Nod
         );
     }
     let value_end = offset + source.len();
-    let (comment, end) = resolve_end(token.end.as_deref(), value_end, ctx.strict, sink);
+    let (comment, end) = resolve_end(token.end.as_deref(), value_end, ctx.options.strict, sink);
     let mut alias = Node::new(
         NodeRange::new(offset, value_end, end),
         NodeKind::Alias(Alias {

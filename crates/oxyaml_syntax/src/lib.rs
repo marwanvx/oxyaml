@@ -15,7 +15,7 @@ pub mod nodes;
 pub mod schema;
 
 pub use ast::{Ast, AstId, AstKind, AstNode, KeyPath, PathSegment, Source, SourceId};
-pub use compose::MAX_DEPTH;
+pub use compose::{MAX_DEPTH, with_composed_cst};
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
 pub use js::{
@@ -55,6 +55,25 @@ impl Default for ParseOptions {
         ParseOptions {
             version: Version::V1_2,
             custom_tags: Vec::new(),
+        }
+    }
+}
+
+/// eemeli/yaml composer options for consumers of the source-token tree.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ComposerOptions {
+    pub strict: bool,
+    pub unique_keys: bool,
+    /// `None` follows the document version (enabled in YAML 1.1).
+    pub merge: Option<bool>,
+}
+
+impl Default for ComposerOptions {
+    fn default() -> Self {
+        Self {
+            strict: true,
+            unique_keys: true,
+            merge: None,
         }
     }
 }

@@ -21,7 +21,7 @@ pub(crate) fn resolve_block_scalar(
     sink: &mut Sink<'_>,
 ) -> Res<Resolved> {
     let start = scalar.offset;
-    let Some(header) = parse_block_scalar_header(scalar, ctx.strict, sink)? else {
+    let Some(header) = parse_block_scalar_header(scalar, ctx.options.strict, sink)? else {
         return Ok(Resolved {
             value: JsString::Valid(String::new()),
             style: None,

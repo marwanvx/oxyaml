@@ -137,6 +137,16 @@ pub struct ParseResult<'a> {
     pub line_starts: Option<Vec<usize>>,
 }
 
+impl ParseResult<'_> {
+    /// A line index built from the parser's `LineCounter` callbacks, when enabled.
+    #[must_use]
+    pub fn line_index(&self) -> Option<crate::LineIndex> {
+        self.line_starts
+            .as_deref()
+            .map(crate::LineIndex::from_parser_starts)
+    }
+}
+
 /// Parse a whole YAML stream (the equivalent of `[...new Parser(lc.addNewLine).parse(src)]`).
 pub fn parse<'a>(src: &'a str, count_lines: bool, bump: &'a Bump) -> ParseResult<'a> {
     let mut p = Parser {

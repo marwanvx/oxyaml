@@ -7,7 +7,7 @@ use crate::cst::{self, Tok, Ty};
 use crate::errors::{self, ErrorCode};
 use crate::js::JsString;
 use crate::nodes::{Node, NodeKind, NodeRange, Scalar, ScalarSrcKind, ScalarValue, text_size};
-use crate::schema::{Schema, Tag, TagDefault};
+use crate::schema::{Resolver, Schema, Tag, TagDefault, yaml11};
 
 /// The scalar CST tokens `composeScalar` accepts.
 pub(crate) enum ScalarTok<'a, 'b> {
@@ -33,7 +33,7 @@ pub(crate) fn compose_scalar(
             )
         }
         ScalarTok::Flow(s) => (
-            resolve_flow_scalar(s, ctx.strict, sink)?,
+            resolve_flow_scalar(s, ctx.options.strict, sink)?,
             Pos::Span(s.offset, s.offset + s.source.len()),
             s.ty == Ty::Scalar,
             ScalarSrcKind::Flow,
@@ -56,9 +56,16 @@ pub(crate) fn compose_scalar(
     };
     let err_pos = tag_token.map_or(token_pos, Pos::tok);
     // try { tag.resolve(...) } catch (error) { onError(...); scalar = new Scalar(value) }
-    let value = match tag.resolve_scalar(&resolved.value, &mut |msg| {
-        sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
-    }) {
+    let resolved_tag = if ctx.keep_scalar_source && tag.resolver == Resolver::Binary {
+        yaml11::browser_binary(&resolved.value)
+            .map(ScalarValue::Binary)
+            .map_err(str::to_owned)
+    } else {
+        tag.resolve_scalar(&resolved.value, &mut |msg| {
+            sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
+        })
+    };
+    let value = match resolved_tag {
         Ok(v) => v,
         Err(msg) => {
             sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
@@ -66,6 +73,7 @@ pub(crate) fn compose_scalar(
         }
     };
     let source = match value {
+        _ if ctx.keep_scalar_source => Some(resolved.value),
         ScalarValue::Bool(_)
         | ScalarValue::Undefined
         | ScalarValue::Binary(_)

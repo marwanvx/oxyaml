@@ -9,6 +9,7 @@ pub mod definition;
 pub mod diagnostics;
 pub mod doc_text;
 pub mod folding;
+pub mod formatting;
 pub mod hover;
 pub mod links;
 pub mod messages;

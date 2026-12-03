@@ -44,6 +44,7 @@ use crate::errors::{ErrorCode, YamlError};
 use crate::js::char_len_at;
 use crate::nodes::text_size;
 use crate::schema::Schema;
+use crate::{ComposerOptions, ParseOptions};
 use text_size::TextRange;
 
 /// Nesting depth of collections beyond which a document gets a `RESOURCE_EXHAUSTION` error instead of recursing.
@@ -56,6 +57,64 @@ pub const MAX_DEPTH: usize = 500;
 const INLINE_DEPTH: usize = 48;
 const DEEP_STACK: usize = 96 << 20;
 
+/// The composer settings for the LSP and source-token consumers.
+#[derive(Clone, Copy)]
+pub(crate) struct Profile<'a> {
+    settings: &'a ParseOptions,
+    options: ComposerOptions,
+    yls: bool,
+}
+
+/// Compose the CST with eemeli/yaml's schema and pass both trees to a source-token consumer.
+///
+/// The CST borrows an arena scoped to the callback. Deep inputs are parsed, composed and consumed
+/// on a larger stack, with the same nesting limit as the language-server parse.
+///
+/// # Errors
+/// Returns an error if the worker needed for a deep document cannot be started.
+pub fn with_composed_cst<R: Send>(
+    text: &str,
+    options: ComposerOptions,
+    consume: impl FnOnce(cst::ParseResult<'_>, Vec<YamlDocument>) -> R + Send,
+) -> std::io::Result<R> {
+    let settings = ParseOptions::default();
+    let profile = Profile {
+        settings: &settings,
+        options,
+        yls: false,
+    };
+    let bump = bumpalo::Bump::new();
+    let parsed = cst::parse(text, true, &bump);
+    if cst_depth(&parsed.tokens) <= INLINE_DEPTH {
+        return Ok(consume_composed_cst(text, parsed, profile, consume));
+    }
+    drop(parsed);
+    drop(bump);
+    std::thread::scope(|scope| {
+        let worker = std::thread::Builder::new()
+            .name("oxyaml-compose-cst".to_owned())
+            .stack_size(DEEP_STACK)
+            .spawn_scoped(scope, move || {
+                let bump = bumpalo::Bump::new();
+                consume_composed_cst(text, cst::parse(text, true, &bump), profile, consume)
+            })?;
+        match worker.join() {
+            Ok(result) => Ok(result),
+            Err(panic) => std::panic::resume_unwind(panic),
+        }
+    })
+}
+
+fn consume_composed_cst<'t, R>(
+    text: &'t str,
+    parsed: cst::ParseResult<'t>,
+    profile: Profile<'_>,
+    consume: impl FnOnce(cst::ParseResult<'_>, Vec<YamlDocument>) -> R,
+) -> R {
+    let documents = composer::compose(text, &parsed.tokens, true, text.len(), profile, MAX_DEPTH);
+    consume(parsed, documents)
+}
+
 /// `new Composer(options).compose(tokens, forceDoc, endOffset)` with the nesting limit.
 ///
 /// The CST lives in a single-threaded arena and cannot cross threads, so a deeply nested document is parsed
@@ -66,8 +125,16 @@ pub(crate) fn compose<'t>(
     tokens: &[cst::Node<'t>],
     force_doc: bool,
     end_offset: usize,
-    options: &crate::ParseOptions,
+    settings: &ParseOptions,
 ) -> Vec<YamlDocument> {
+    let options = Profile {
+        settings,
+        options: ComposerOptions {
+            strict: false,
+            ..ComposerOptions::default()
+        },
+        yls: true,
+    };
     if cst_depth(tokens) <= INLINE_DEPTH {
         return composer::compose(text, tokens, force_doc, end_offset, options, MAX_DEPTH);
     }
@@ -252,6 +319,15 @@ impl<'t> Sink<'t> {
         }
     }
 
+    /// The implicit-key limit is measured in JavaScript string units.
+    pub(crate) fn exceeds_key_length(&self, start: usize, end: usize) -> bool {
+        end.saturating_sub(start) > 1024
+            && self
+                .text
+                .get(start..end)
+                .is_some_and(|key| key.encode_utf16().count() > 1024)
+    }
+
     /// `onError(source, code, message, warning)`.
     pub(crate) fn report(
         &mut self,
@@ -279,8 +355,8 @@ pub(crate) struct Ctx {
     pub at_root: bool,
     pub directives: Directives,
     pub schema: Schema,
-    /// `options.strict`: always false for yls; kept so the branches stay as upstream.
-    pub strict: bool,
+    pub options: ComposerOptions,
+    pub keep_scalar_source: bool,
     /// Collections being composed, and the most the stack allows (see [`MAX_DEPTH`]).
     pub depth: usize,
     pub max_depth: usize,

@@ -49,6 +49,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | workspace paths for resolving schema URIs | `Workspace`, `Folder` | oxyaml_resolver::paths |
 | one YAML document in a file | `YamlDocument` | oxyaml_syntax |
 | tree node | `Node` = Mapping / Sequence / Scalar / Alias, with range, tag, anchor | oxyaml_syntax |
+| formatter AST and positions | `formatting::ast::Ast`, `NodeKind`, `Point` (yaml-unist-parser 3.2.1, with UTF-16 and byte offsets) | oxyaml_ide |
 | document as the features read it (text, `LineIndex`, `ColumnUnit`) | `Document` | oxyaml_ide::doc_text |
 | span of a document in the negotiated encoding | `Range` (`LineCol` start/end) | oxyaml_ide::doc_text |
 | cursor schema context (options, document schema, matches) | `CursorOptions`, `DocumentSchema`, `SchemaMatches` | oxyaml_ide::cursor |
