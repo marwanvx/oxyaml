@@ -16,7 +16,7 @@
 - [ ] 3.4 `oxyaml check` throughput (Decision 4); verify ≥ 50× the harness on the corpus with the STATUS.md commands.
 
 ## 4. Parse speed
-- [ ] 4.1 Callgrind profile of `parse` on big, read `wip/m1-1.7-parse-perf`; checkpoint per Decision 5; verify the plan and numbers in docs/notes/m5-parse.md.
+- [x] 4.1 Callgrind profile of `parse` on big, read `wip/m1-1.7-parse-perf`; checkpoint per Decision 5; verify the plan and numbers in docs/notes/m5-parse.md.
 - [ ] 4.2 Implement the plan; verify `cargo bench -p oxyaml_benchmark` and parse ≤ 20 ms on big, syntax parity unchanged.
 
 ## 5. Memory
