@@ -352,16 +352,20 @@ impl Settings {
     }
 
     fn apply_indentation(&mut self, yaml_editor: &Value, editor: &Value) {
-        let tab_size = yaml_editor.get("editor.tabSize").unwrap_or(&Value::Null);
-        if !js::truthy(tab_size) {
-            return;
-        }
-        let uses_tab_size = js::truthy(editor)
-            && !js::truthy(editor.get("detectIndentation").unwrap_or(&Value::Null));
-        let width = if uses_tab_size {
-            js::number(tab_size)
+        let scoped_tab_size = yaml_editor.get("editor.tabSize").filter(|v| js::truthy(v));
+        let global_tab_size = editor.get("tabSize").filter(|v| js::truthy(v));
+        let width = if let Some(size) = scoped_tab_size {
+            let uses_tab_size = js::truthy(editor)
+                && !js::truthy(editor.get("detectIndentation").unwrap_or(&Value::Null));
+            if uses_tab_size {
+                js::number(size)
+            } else {
+                DEFAULT_INDENT
+            }
+        } else if let Some(size) = global_tab_size {
+            js::number(size)
         } else {
-            DEFAULT_INDENT
+            return;
         };
         // NaN counts as 0 like `' '.repeat(NaN)`; yls throws on a negative count and keeps the old value.
         if width >= 0.0 || width.is_nan() {
@@ -662,6 +666,14 @@ mod tests {
         assert_eq!(
             indentation(json!({}), json!({"detectIndentation": false})),
             None
+        );
+    }
+
+    #[test]
+    fn indentation_falls_back_to_general_editor_tab_size() {
+        assert_eq!(
+            indentation(json!({}), json!({"tabSize": 4})).as_deref(),
+            Some("    ")
         );
     }
 }

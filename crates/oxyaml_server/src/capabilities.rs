@@ -1,8 +1,8 @@
 //! Capability negotiation: the one place that decides what the server advertises.
 
 use gen_lsp_types::{
-    ClientCapabilities, DocumentLinkOptions, InitializeResult, PositionEncodingKind, RenameOptions,
-    ServerCapabilities, ServerInfo, TextDocumentSyncKind,
+    ClientCapabilities, CompletionOptions, DocumentLinkOptions, InitializeResult,
+    PositionEncodingKind, RenameOptions, ServerCapabilities, ServerInfo, TextDocumentSyncKind,
 };
 use oxyaml_syntax::ColumnUnit;
 
@@ -66,6 +66,10 @@ fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> Se
             })
             .flatten(),
         text_document_sync: Some(TextDocumentSyncKind::Incremental.into()),
+        completion_provider: Some(CompletionOptions {
+            resolve_provider: Some(false),
+            ..CompletionOptions::default()
+        }),
         // yls always advertises folder support, whatever the client sent
         workspace: serde_json::from_value(serde_json::json!({
             "workspaceFolders": {"changeNotifications": true, "supported": true}

@@ -152,6 +152,12 @@ impl SchemaState {
         Some(configuration.service.resolve(&association, resource))
     }
 
+    pub(crate) fn is_kubernetes_document(&self, resource: &str) -> bool {
+        self.configuration()
+            .associations
+            .is_kubernetes_document(resource)
+    }
+
     /// Blocking schema resolution for pull diagnostics (`textDocument/diagnostic`).
     pub(crate) fn resolve(&self, uri: &Uri, file: &ParsedFile) -> FileResolution {
         let configuration = self.configuration();

@@ -4,6 +4,7 @@ use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
+use crate::completion;
 use crate::diagnostics;
 use crate::document_sync;
 use crate::hover;
@@ -51,6 +52,9 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentHover {
         return Some(RequestRoute::Background(hover::hover));
+    }
+    if method == LspRequestMethod::TextDocumentCompletion {
+        return Some(RequestRoute::Background(completion::complete));
     }
     if method == LspRequestMethod::TextDocumentDefinition {
         return Some(RequestRoute::Background(navigation::definition));
