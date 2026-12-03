@@ -84,8 +84,9 @@ The single home of external dependency choices. Add a row before adding a depend
 |---|---|---|---|
 | `lsp-server` | 0.10 | sync LSP transport used by rust-analyzer and ruff | `tower-lsp-server` (async, less control over ordering), `async-lsp` |
 | `gen-lsp-types` | 0.11 | types generated from the official LSP 3.18 metamodel, used by ruff | `lsp-types` (no release since 2024-06) |
-| `serde` | 1, feature `derive` | `Serialize` for `Settings` (snapshots, test requests) and later `Deserialize` for `.oxyaml.toml` | hand-written impls |
+| `serde` | 1, feature `derive` | `Serialize` for `Settings` (snapshots, test requests) and `Deserialize` for protocol and configuration input | hand-written impls |
 | `serde_json` | 1, feature `preserve_order` | JSON values for LSP messages, settings sections and the test client; `lsp-server` and `gen-lsp-types` use it. `preserve_order` keeps the key order of `yaml.schemas`, which decides schema priority as in yls | none (already required by `lsp-server`) |
+| `toml` | 1.2, feature `preserve_order` | reads `.oxyaml.toml` and retains `yaml.schemas` registration order | `toml_edit` (CLI only reads configuration) |
 | `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |

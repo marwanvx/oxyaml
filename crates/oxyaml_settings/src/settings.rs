@@ -242,6 +242,29 @@ impl Sections {
 }
 
 impl Settings {
+    /// Reads CLI settings with `yaml.*` keys at the top level or in a `[yaml]` table.
+    /// When both forms supply a key, the value in `[yaml]` takes precedence.
+    ///
+    /// # Errors
+    /// Returns the TOML parse error if the configuration is invalid.
+    pub fn from_toml(source: &str) -> Result<Self, toml::de::Error> {
+        let mut yaml: Map<String, Value> = toml::from_str(source)?;
+        let http = yaml.shift_remove("http").unwrap_or_default();
+        let yaml_editor = yaml.shift_remove("[yaml]").unwrap_or_default();
+        let editor = yaml.shift_remove("editor").unwrap_or_default();
+        if let Some(Value::Object(section)) = yaml.shift_remove("yaml") {
+            yaml.extend(section);
+        }
+        let mut settings = Self::default();
+        settings.apply(&Sections {
+            yaml: Value::Object(yaml),
+            http,
+            yaml_editor,
+            editor,
+        });
+        Ok(settings)
+    }
+
     /// Folds a client's sections into the settings, as yls's `setConfiguration` does.
     ///
     /// Rules that are easy to get wrong (all taken from yls):
@@ -613,6 +636,25 @@ mod tests {
         let settings = applied(json!({"schemas": {"z": "1", "a": ["2"], "m": "3"}}));
         let uris: Vec<&str> = settings.schemas.iter().map(|s| s.uri.as_str()).collect();
         assert_eq!(uris, ["z", "a", "m"]);
+    }
+
+    #[test]
+    fn toml_keeps_schema_registration_order() {
+        let settings = Settings::from_toml(
+            r#"
+            [yaml.schemas]
+            "z.json" = "*.yml"
+            "a.json" = ["*.yaml"]
+            "m.json" = "deployment.yaml"
+            "#,
+        )
+        .unwrap();
+        let uris: Vec<_> = settings
+            .schemas
+            .iter()
+            .map(|schema| schema.uri.as_str())
+            .collect();
+        assert_eq!(uris, ["z.json", "a.json", "m.json"]);
     }
 
     #[test]

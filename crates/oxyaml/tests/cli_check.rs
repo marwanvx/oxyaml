@@ -1,0 +1,274 @@
+mod common;
+
+use std::fs;
+use std::path::PathBuf;
+use std::process::{Command, Output};
+
+use common::Client;
+use serde_json::{Value, json};
+use url::Url;
+
+const OFFLINE: &str = "schemaStore.enable = false\nkubernetesCRDStore.enable = false\n";
+const DEPLOYMENT_SCHEMA: &str = r#"{
+  "properties": {
+    "spec": {"required": ["replicas"], "properties": {"replicas": {"type": "integer"}}}
+  }
+}"#;
+
+struct Project(PathBuf);
+
+impl Project {
+    fn new(name: &str) -> Self {
+        let path = std::env::temp_dir().join(format!("oxyaml-check-{name}-{}", std::process::id()));
+        fs::create_dir(&path).unwrap();
+        Self(path)
+    }
+
+    fn write(&self, path: &str, contents: &str) {
+        let file = self.0.join(path);
+        fs::create_dir_all(file.parent().unwrap()).unwrap();
+        fs::write(file, contents).unwrap();
+    }
+
+    fn input(&self, args: &[&str]) -> Output {
+        self.input_from("", args)
+    }
+
+    fn input_from(&self, cwd: &str, args: &[&str]) -> Output {
+        Command::new(env!("CARGO_BIN_EXE_oxyaml"))
+            .current_dir(self.0.join(cwd))
+            .arg("check")
+            .args(args)
+            .output()
+            .unwrap()
+    }
+
+    fn deployment_schema(&self, pattern: &str) {
+        self.write("deployment.json", DEPLOYMENT_SCHEMA);
+        self.write(
+            ".oxyaml.toml",
+            &format!("{OFFLINE}\n[schemas]\n\"deployment.json\" = \"{pattern}\"\n"),
+        );
+    }
+}
+
+impl Drop for Project {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+fn stdout(output: &Output, code: i32) -> &str {
+    assert_eq!(
+        output.status.code(),
+        Some(code),
+        "stdout: {}\nstderr: {}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
+    );
+    std::str::from_utf8(&output.stdout).unwrap()
+}
+
+#[test]
+fn invalid_deployment_reports_its_location_and_exits_one() {
+    let project = Project::new("invalid-deployment");
+    project.deployment_schema("/deployment.yaml");
+    project.write(
+        "deployment.yaml",
+        "kind: Deployment\nspec:\n  replicas: \"two\"",
+    );
+
+    let output = project.input(&["."]);
+    let text = stdout(&output, 1);
+    assert!(text.contains("deployment.yaml:3:13: error: "), "{text}");
+    assert!(text.contains("Expected \"integer\"."), "{text}");
+}
+
+#[test]
+fn valid_files_report_a_summary_and_exit_zero() {
+    let project = Project::new("valid");
+    project.deployment_schema("/deployment.yaml");
+    project.write(
+        "deployment.yaml",
+        "kind: Deployment\nspec:\n  replicas: 2\n",
+    );
+
+    let output = project.input(&["--format", "text", "deployment.yaml"]);
+    assert!(stdout(&output, 0).contains("Checked 1 file, 0 errors"));
+}
+
+#[test]
+fn directory_walk_respects_gitignore_and_checks_hidden_yaml() {
+    let project = Project::new("walk");
+    project.write(".oxyaml.toml", OFFLINE);
+    project.write(".gitignore", "ignored/\n*.skip.yaml\n");
+    project.write("ignored/bad.yaml", "bad: [");
+    project.write("bad.skip.yaml", "bad: [");
+    project.write(".git/bad.yaml", "bad: [");
+    project.write("bad.txt", "bad: [");
+    project.write(".github/workflows/build.yml", "jobs: [");
+    project.write("values.YAML", "good: true\n");
+
+    let output = project.input(&[]);
+    let text = stdout(&output, 1);
+    let workflow: PathBuf = [".github", "workflows", "build.yml"].iter().collect();
+    assert!(text.contains(&workflow.display().to_string()), "{text}");
+    assert!(text.contains("Checked 2 files,"), "{text}");
+}
+
+#[test]
+fn explicit_config_overrides_project_config_and_anchors_relative_schemas() {
+    let project = Project::new("explicit-config");
+    project.write(".oxyaml.toml", &format!("validate = false\n{OFFLINE}"));
+    project.write("rules/deployment.json", DEPLOYMENT_SCHEMA);
+    project.write(
+        "rules/ci.toml",
+        &format!(
+            "[yaml]\n{OFFLINE}\n[yaml.schemas]\n\"deployment.json\" = \"/deployment.input\"\n"
+        ),
+    );
+    project.write(
+        "deployment.input",
+        "kind: Deployment\nspec: {replicas: bad}",
+    );
+
+    let output = project.input(&["deployment.input"]);
+    assert!(stdout(&output, 0).contains("Checked 1 file, 0 errors"));
+    let output = project.input(&["--config", "rules/ci.toml", "deployment.input"]);
+    assert!(stdout(&output, 1).contains("Expected \"integer\"."));
+}
+
+#[test]
+fn default_config_is_found_from_a_subdirectory() {
+    let project = Project::new("ancestor-config");
+    project.deployment_schema("/deployment.yaml");
+    project.write(
+        "manifests/deployment.yaml",
+        "kind: Deployment\nspec: {replicas: bad}",
+    );
+
+    let output = project.input_from("manifests", &[]);
+    assert!(stdout(&output, 1).contains("Expected \"integer\"."));
+}
+
+#[test]
+fn missing_explicit_path_fails_visibly() {
+    let project = Project::new("missing");
+    project.write(".oxyaml.toml", OFFLINE);
+    let output = project.input(&["missing.yaml"]);
+    stdout(&output, 1);
+    assert!(String::from_utf8_lossy(&output.stderr).contains("missing.yaml"));
+}
+
+#[test]
+fn large_local_schema_batch_checks_every_file_and_reports_in_path_order() {
+    let project = Project::new("batch");
+    project.deployment_schema("*.yaml");
+    for i in 0..10_000 {
+        let replicas = if i % 9_999 == 0 { "bad" } else { "3" };
+        project.write(
+            &format!("deployment-{i:04}.yaml"),
+            &format!("kind: Deployment\nspec: {{replicas: {replicas}}}\n"),
+        );
+    }
+
+    let output = project.input(&["deployment-9999.yaml", ".", "deployment-0000.yaml"]);
+    let text = stdout(&output, 1);
+    let mut lines = text.lines();
+    assert!(lines.next().unwrap().starts_with("deployment-0000.yaml:"));
+    assert!(lines.next().unwrap().starts_with("deployment-9999.yaml:"));
+    assert_eq!(lines.next(), Some("Checked 10000 files, 2 errors"));
+    assert_eq!(lines.next(), None);
+}
+
+#[test]
+fn corpus_diagnostics_match_server_publications_with_the_same_settings() {
+    let project = Project::new("parity");
+    let fixtures = [
+        (
+            "broken-duplicate.yaml",
+            include_str!("../../../tools/corpus/broken/07-duplicate-key.yaml"),
+        ),
+        (
+            "broken-multidoc.yaml",
+            include_str!("../../../tools/corpus/broken/26-error-in-second-document.yaml"),
+        ),
+        (
+            "unicode.yaml",
+            include_str!("../../../tools/corpus/unicode/08-flow-multibyte-keys.yaml"),
+        ),
+        (
+            "deployment.yaml",
+            include_str!(
+                "../../../tools/corpus/smoke/k8s-website/content/en/examples/application/ssa/nginx-deployment-no-replicas.yaml"
+            ),
+        ),
+    ];
+    project.write("deployment.json", DEPLOYMENT_SCHEMA);
+    project.write(
+        ".oxyaml.toml",
+        &format!("{OFFLINE}\nstyle.flowSequence = \"forbid\"\n[schemas]\n\"deployment.json\" = \"/deployment.yaml\"\n"),
+    );
+    let mut client = Client::spawn(&["--stdio"]);
+    client.initialize_with(
+        &json!({
+            "rootUri": Url::from_file_path(&project.0).unwrap(),
+            "initializationOptions": {"yaml": {
+                "schemaStore": {"enable": false},
+                "kubernetesCRDStore": {"enable": false},
+                "schemas": {"deployment.json": "/deployment.yaml"},
+                "style": {"flowSequence": "forbid"},
+            }},
+        }),
+        &json!({"general": {"positionEncodings": ["utf-16"]}}),
+    );
+    client.notify("initialized", &json!({}));
+
+    for (name, source) in fixtures {
+        project.write(name, source);
+        let uri = Url::from_file_path(project.0.join(name)).unwrap();
+        client.notify(
+            "textDocument/didOpen",
+            &json!({"textDocument": {"uri": uri, "languageId": "yaml", "version": 1, "text": source}}),
+        );
+        let diagnostics = loop {
+            let message = client.recv();
+            if message["method"] == "textDocument/publishDiagnostics"
+                && message["params"]["uri"] == uri.as_str()
+            {
+                break message["params"]["diagnostics"].as_array().unwrap().clone();
+            }
+        };
+        let output = project.input(&[name]);
+        let has_errors = diagnostics
+            .iter()
+            .any(|diagnostic| diagnostic["severity"] == 1);
+        let text = stdout(&output, i32::from(has_errors));
+        let (actual, _summary) = text.trim_end().rsplit_once('\n').unwrap_or(("", text));
+        let expected: String = diagnostics
+            .iter()
+            .map(|diagnostic| published_line(name, diagnostic))
+            .collect();
+        assert_eq!(actual, expected.trim_end_matches('\n'), "{name}");
+    }
+    client.shutdown();
+    client.exit();
+    assert_eq!(client.wait_exit().code, Some(0));
+}
+
+fn published_line(path: &str, diagnostic: &Value) -> String {
+    let start = &diagnostic["range"]["start"];
+    let severity = match diagnostic["severity"].as_u64().unwrap() {
+        1 => "error",
+        2 => "warning",
+        3 => "information",
+        4 => "hint",
+        other => panic!("unexpected severity {other}"),
+    };
+    format!(
+        "{path}:{}:{}: {severity}: {}\n",
+        start["line"].as_u64().unwrap() + 1,
+        start["character"].as_u64().unwrap() + 1,
+        diagnostic["message"].as_str().unwrap(),
+    )
+}
