@@ -1,0 +1,862 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: output
+---
+case 1
+comment (3:1 ~ 3:81)
+mapping (8:1 ~ 206:14)
+<mapping>
+  <leadingComment value=" Collection Types #############################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" http://yaml.org/type/map.html -----------------------------------------------#">
+</mapping>
+comment (4:1 ~ 4:81)
+mapping (8:1 ~ 206:14)
+<mapping>
+  <leadingComment value=" Collection Types #############################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" http://yaml.org/type/map.html -----------------------------------------------#">
+</mapping>
+comment (6:1 ~ 6:81)
+mapping (8:1 ~ 206:14)
+<mapping>
+  <leadingComment value=" Collection Types #############################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" http://yaml.org/type/map.html -----------------------------------------------#">
+</mapping>
+comment (9:3 ~ 9:39)
+mapping (10:3 ~ 14:68)
+<mapping>
+  <leadingComment value=" Unordered set of key: value pairs.">
+</mapping>
+comment (16:1 ~ 16:81)
+mappingItem (18:1 ~ 26:48)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/omap.html ----------------------------------------------#">
+</mappingItem>
+comment (19:3 ~ 19:47)
+mapping (20:3 ~ 26:48)
+<mapping>
+  <leadingComment value=" Explicitly typed ordered map (dictionary).">
+</mapping>
+comment (24:5 ~ 24:11)
+mappingValue (20:11 ~ 24:11)
+<mappingValue>
+  <endComment value=" Etc.">
+</mappingValue>
+comment (25:3 ~ 25:15)
+mappingItem (26:3 ~ 26:48)
+<mappingItem>
+  <leadingComment value=" Flow style">
+</mappingItem>
+comment (28:1 ~ 28:81)
+mappingItem (30:1 ~ 37:65)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/pairs.html ---------------------------------------------#">
+</mappingItem>
+comment (31:3 ~ 31:28)
+mapping (32:3 ~ 37:65)
+<mapping>
+  <leadingComment value=" Explicitly typed pairs.">
+</mapping>
+comment (39:1 ~ 39:81)
+mappingItem (41:1 ~ 48:77)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/set.html -----------------------------------------------#">
+</mappingItem>
+comment (42:3 ~ 42:26)
+mapping (43:3 ~ 48:77)
+<mapping>
+  <leadingComment value=" Explicitly typed set.">
+</mapping>
+comment (47:3 ~ 47:15)
+mappingItem (48:3 ~ 48:77)
+<mappingItem>
+  <leadingComment value=" Flow style">
+</mappingItem>
+comment (50:1 ~ 50:81)
+mappingItem (52:1 ~ 66:68)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/seq.html -----------------------------------------------#">
+</mappingItem>
+comment (53:3 ~ 53:30)
+mapping (54:3 ~ 66:68)
+<mapping>
+  <leadingComment value=" Ordered sequence of nodes">
+</mapping>
+comment (55:15 ~ 55:47)
+plain (55:5 ~ 55:12)
+<plain value="Mercury">
+  <trailingComment value=" Rotates - no light/dark sides.">
+</plain>
+comment (56:15 ~ 56:40)
+plain (56:5 ~ 56:10)
+<plain value="Venus">
+  <trailingComment value=" Deadliest. Aptly named.">
+</plain>
+comment (57:15 ~ 57:29)
+plain (57:5 ~ 57:10)
+<plain value="Earth">
+  <trailingComment value=" Mostly dirt.">
+</plain>
+comment (58:15 ~ 58:29)
+plain (58:5 ~ 58:9)
+<plain value="Mars">
+  <trailingComment value=" Seems empty.">
+</plain>
+comment (59:15 ~ 59:26)
+plain (59:5 ~ 59:12)
+<plain value="Jupiter">
+  <trailingComment value=" The king.">
+</plain>
+comment (60:15 ~ 60:24)
+plain (60:5 ~ 60:11)
+<plain value="Saturn">
+  <trailingComment value=" Pretty.">
+</plain>
+comment (61:15 ~ 61:45)
+plain (61:5 ~ 61:11)
+<plain value="Uranus">
+  <trailingComment value=" Where the sun hardly shines.">
+</plain>
+comment (62:15 ~ 62:34)
+plain (62:5 ~ 62:12)
+<plain value="Neptune">
+  <trailingComment value=" Boring. No rings.">
+</plain>
+comment (63:15 ~ 63:40)
+plain (63:5 ~ 63:10)
+<plain value="Pluto">
+  <trailingComment value=" You call this a planet?">
+</plain>
+comment (64:57 ~ 64:64)
+plain (64:46 ~ 64:50)
+<plain value="Mars">
+  <trailingComment value=" Rocks">
+</plain>
+comment (65:57 ~ 65:62)
+plain (65:48 ~ 65:55)
+<plain value="Neptune">
+  <trailingComment value=" Gas">
+</plain>
+comment (66:57 ~ 66:68)
+flowSequence (64:21 ~ 66:30)
+<flowSequence>
+  <tag value="tag:yaml.org,2002:seq" />
+  <trailingComment value=" Overrated">
+</flowSequence>
+comment (69:1 ~ 69:81)
+mappingItem (74:1 ~ 80:10)
+<mappingItem>
+  <leadingComment value=" Scalar Types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" http://yaml.org/type/bool.html ----------------------------------------------#">
+</mappingItem>
+comment (70:1 ~ 70:81)
+mappingItem (74:1 ~ 80:10)
+<mappingItem>
+  <leadingComment value=" Scalar Types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" http://yaml.org/type/bool.html ----------------------------------------------#">
+</mappingItem>
+comment (72:1 ~ 72:81)
+mappingItem (74:1 ~ 80:10)
+<mappingItem>
+  <leadingComment value=" Scalar Types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" http://yaml.org/type/bool.html ----------------------------------------------#">
+</mappingItem>
+comment (82:1 ~ 82:81)
+mappingItem (84:1 ~ 90:21)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/float.html ---------------------------------------------#">
+</mappingItem>
+comment (92:1 ~ 92:81)
+mappingItem (94:1 ~ 100:25)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/int.html -----------------------------------------------#">
+</mappingItem>
+comment (102:1 ~ 102:81)
+mappingItem (104:1 ~ 130:26)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/merge.html ---------------------------------------------#">
+</mappingItem>
+comment (110:3 ~ 110:38)
+sequenceItem (112:3 ~ 116:19)
+<sequenceItem>
+  <leadingComment value=" All the following maps are equal:">
+</sequenceItem>
+comment (112:5 ~ 112:20)
+mapping (113:5 ~ 116:19)
+<mapping>
+  <leadingComment value=" Explicit keys">
+</mapping>
+comment (118:5 ~ 118:20)
+mapping (119:5 ~ 121:18)
+<mapping>
+  <leadingComment value=" Merge one map">
+</mapping>
+comment (123:5 ~ 123:26)
+mapping (124:5 ~ 125:22)
+<mapping>
+  <leadingComment value=" Merge multiple maps">
+</mapping>
+comment (127:5 ~ 127:15)
+mapping (128:5 ~ 130:26)
+<mapping>
+  <leadingComment value=" Override">
+</mapping>
+comment (132:1 ~ 132:81)
+mappingItem (134:1 ~ 148:11)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/null.html ----------------------------------------------#">
+</mappingItem>
+comment (135:3 ~ 135:32)
+mapping (137:3 ~ 148:11)
+<mapping>
+  <leadingComment value=" This mapping has four keys,">
+  <leadingComment value=" one has a value.">
+</mapping>
+comment (136:3 ~ 136:21)
+mapping (137:3 ~ 148:11)
+<mapping>
+  <leadingComment value=" This mapping has four keys,">
+  <leadingComment value=" one has a value.">
+</mapping>
+comment (141:3 ~ 141:27)
+mappingItem (143:3 ~ 148:11)
+<mappingItem>
+  <leadingComment value=" This sequence has five">
+  <leadingComment value=" entries, two have values.">
+</mappingItem>
+comment (142:3 ~ 142:30)
+mappingItem (143:3 ~ 148:11)
+<mappingItem>
+  <leadingComment value=" This sequence has five">
+  <leadingComment value=" entries, two have values.">
+</mappingItem>
+comment (150:1 ~ 150:81)
+mappingItem (152:1 ~ 152:13)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/str.html -----------------------------------------------#">
+</mappingItem>
+comment (154:1 ~ 154:81)
+mappingItem (156:1 ~ 161:31)
+<mappingItem>
+  <leadingComment value=" http://yaml.org/type/timestamp.html -----------------------------------------#">
+</mappingItem>
+comment (164:1 ~ 164:81)
+mappingItem (169:1 ~ 171:38)
+<mappingItem>
+  <leadingComment value=" JavaScript Specific Types ####################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/RegExp">
+</mappingItem>
+comment (165:1 ~ 165:81)
+mappingItem (169:1 ~ 171:38)
+<mappingItem>
+  <leadingComment value=" JavaScript Specific Types ####################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/RegExp">
+</mappingItem>
+comment (167:1 ~ 167:78)
+mappingItem (169:1 ~ 171:38)
+<mappingItem>
+  <leadingComment value=" JavaScript Specific Types ####################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/RegExp">
+</mappingItem>
+comment (173:1 ~ 173:81)
+mappingItem (175:1 ~ 175:28)
+<mappingItem>
+  <leadingComment value=" https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/undefined">
+</mappingItem>
+comment (177:1 ~ 177:80)
+mappingItem (179:1 ~ 183:1)
+<mappingItem>
+  <leadingComment value=" https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/Function">
+</mappingItem>
+comment (185:1 ~ 185:81)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (186:1 ~ 186:81)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (189:1 ~ 189:73)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (190:1 ~ 190:77)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (191:1 ~ 191:23)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (192:1 ~ 192:2)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (193:1 ~ 193:48)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (194:1 ~ 194:22)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (195:1 ~ 195:33)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (196:1 ~ 196:71)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (197:1 ~ 197:6)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (198:1 ~ 198:6)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (199:1 ~ 199:2)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (200:1 ~ 200:60)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (201:1 ~ 201:2)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+comment (202:1 ~ 202:59)
+mappingItem (204:1 ~ 206:14)
+<mappingItem>
+  <leadingComment value=" Custom types #################################################################">
+  <leadingComment value="###############################################################################">
+  <leadingComment value=" JS-YAML allows you to specify a custom YAML types for your structures.">
+  <leadingComment value=" This is a simple example of custom constructor defined in 'js/demo.js' for">
+  <leadingComment value=" custom '!sexy' type:">
+  <leadingComment value="">
+  <leadingComment value=" let SexyYamlType = new jsyaml.Type('!sexy', {">
+  <leadingComment value="   kind: 'sequence',">
+  <leadingComment value="   construct: function (data) {">
+  <leadingComment value="     return data.map(function (string) { return 'sexy ' + string; });">
+  <leadingComment value="   }">
+  <leadingComment value=" });">
+  <leadingComment value="">
+  <leadingComment value=" let SEXY_SCHEMA = jsyaml.Schema.create([ SexyYamlType ]);">
+  <leadingComment value="">
+  <leadingComment value=" result = jsyaml.load(yourData, { schema: SEXY_SCHEMA });">
+</mappingItem>
+
+case 2
+comment (4:3 ~ 4:8)
+sequenceItem (3:1 ~ 4:8)
+<sequenceItem>
+  <endComment value=" 789">
+</sequenceItem>
+
+case 3
+comment (3:1 ~ 3:6)
+documentBody (2:1 ~ 4:1)
+<documentBody>
+  <endComment value=" 123">
+</documentBody>
+comment (5:1 ~ 5:6)
+plain (6:1 ~ 6:4)
+<plain value="bbb">
+  <leadingComment value=" 789">
+</plain>
+
+case 4
+comment (2:1 ~ 2:6)
+directive (3:1 ~ 3:10)
+<directive name="YAML" parameters=["1.2"]>
+  <leadingComment value=" 123">
+</directive>
+comment (4:1 ~ 4:6)
+documentHead (2:1 ~ 6:4)
+<documentHead>
+  <endComment value=" 456">
+  <endComment value=" 789">
+</documentHead>
+comment (5:1 ~ 5:6)
+documentHead (2:1 ~ 6:4)
+<documentHead>
+  <endComment value=" 456">
+  <endComment value=" 789">
+</documentHead>
+
+case 5
+comment (1:3 ~ 1:8)
+mappingKey (1:1 ~ 1:2)
+<mappingKey>
+  <trailingComment value=" 123">
+</mappingKey>
+comment (2:3 ~ 2:8)
+mappingValue (2:1 ~ 2:2)
+<mappingValue>
+  <trailingComment value=" 456">
+</mappingValue>
+
+case 6
+comment (3:3 ~ 3:24)
+mappingValue (1:2 ~ 3:24)
+<mappingValue>
+  <endComment value=" impicitMappginValue">
+</mappingValue>
+
+case 7
+comment (3:3 ~ 3:23)
+mappingKey (2:1 ~ 3:23)
+<mappingKey>
+  <endComment value=" explicitMappingKey">
+</mappingKey>
+comment (5:3 ~ 5:25)
+mappingValue (4:1 ~ 5:25)
+<mappingValue>
+  <endComment value=" explicitMappingValue">
+</mappingValue>
+
+case 8
+comment (4:3 ~ 4:13)
+mappingValue (2:2 ~ 4:13)
+<mappingValue>
+  <endComment value=" sequence">
+</mappingValue>
+
+case 9
+comment (4:5 ~ 4:19)
+sequenceItem (3:3 ~ 4:19)
+<sequenceItem>
+  <endComment value=" sequenceItem">
+</sequenceItem>
+
+case 10
+comment (4:3 ~ 4:6)
+sequenceItem (5:3 ~ 6:8)
+<sequenceItem>
+  <leadingComment value=" 1">
+  <endComment value=" 2">
+</sequenceItem>
+comment (6:5 ~ 6:8)
+sequenceItem (5:3 ~ 6:8)
+<sequenceItem>
+  <leadingComment value=" 1">
+  <endComment value=" 2">
+</sequenceItem>
+comment (8:5 ~ 8:8)
+sequenceItem (7:3 ~ 8:8)
+<sequenceItem>
+  <endComment value=" 3">
+</sequenceItem>
+comment (9:3 ~ 9:6)
+mappingValue (2:2 ~ 9:6)
+<mappingValue>
+  <endComment value=" 4">
+</mappingValue>
+comment (10:1 ~ 10:4)
+documentBody (2:1 ~ 11:1)
+<documentBody>
+  <endComment value=" 5">
+</documentBody>
+
+case 11
+comment (4:3 ~ 4:11)
+mappingValue (2:7 ~ 4:11)
+<mappingValue>
+  <endComment value=" two: 2">
+</mappingValue>
+
+case 12
+comment (4:4 ~ 4:6)
+mappingValue (3:4 ~ 4:6)
+<mappingValue>
+  <endComment value="b">
+</mappingValue>
+comment (5:2 ~ 5:4)
+mappingValue (2:2 ~ 5:4)
+<mappingValue>
+  <endComment value="a">
+</mappingValue>
+comment (9:2 ~ 9:4)
+mappingValue (7:2 ~ 10:6)
+<mappingValue>
+  <endComment value="A">
+  <endComment value="A">
+</mappingValue>
+comment (10:4 ~ 10:6)
+mappingValue (7:2 ~ 10:6)
+<mappingValue>
+  <endComment value="A">
+  <endComment value="A">
+</mappingValue>
+
+case 13
+comment (7:1 ~ 7:15)
+documentBody (3:1 ~ 8:1)
+<documentBody>
+  <endComment value=" Team ranking">
+</documentBody>
+
+case 14
+comment (7:1 ~ 7:15)
+documentBody (3:1 ~ 7:15)
+<documentBody>
+  <endComment value=" Team ranking">
+</documentBody>
+
+case 15
+comment (4:5 ~ 4:18)
+flowSequence (2:3 ~ 5:4)
+<flowSequence>
+  <endComment value=" end comment">
+</flowSequence>
+
+case 16
+comment (3:5 ~ 3:22)
+flowMappingItem (4:5 ~ 4:8)
+<flowMappingItem>
+  <leadingComment value=" leading comment">
+</flowMappingItem>
+
+case 17
+comment (3:5 ~ 3:18)
+flowMapping (2:3 ~ 4:4)
+<flowMapping>
+  <endComment value=" end comment">
+</flowMapping>
+
+case 18
+comment (1:1 ~ 1:5)
+documentBody (1:1 ~ 1:5)
+<documentBody>
+  <endComment value=" --">
+</documentBody>
+
+case 19
+comment (1:1 ~ 1:6)
+documentBody (1:1 ~ 1:6)
+<documentBody>
+  <endComment value=" ---">
+</documentBody>
+
+case 20
+comment (2:3 ~ 2:14)
+sequenceItem (1:1 ~ 2:14)
+<sequenceItem>
+  <endComment value=" comment 1">
+</sequenceItem>
+comment (4:3 ~ 4:14)
+sequenceItem (3:1 ~ 4:14)
+<sequenceItem>
+  <endComment value=" comment 2">
+</sequenceItem>
+
+case 21
+comment (2:3 ~ 2:14)
+sequenceItem (1:1 ~ 2:14)
+<sequenceItem>
+  <endComment value=" comment 1">
+</sequenceItem>
+comment (4:3 ~ 4:14)
+sequenceItem (3:1 ~ 4:14)
+<sequenceItem>
+  <endComment value=" comment 2">
+</sequenceItem>
+
+case 22
+comment (2:3 ~ 2:14)
+mappingValue (1:2 ~ 2:14)
+<mappingValue>
+  <endComment value=" comment 1">
+</mappingValue>
+comment (4:3 ~ 4:14)
+mappingValue (3:2 ~ 4:14)
+<mappingValue>
+  <endComment value=" comment 2">
+</mappingValue>
+
+case 23
+comment (2:3 ~ 2:14)
+mappingValue (1:2 ~ 2:14)
+<mappingValue>
+  <endComment value=" comment 1">
+</mappingValue>
+comment (4:3 ~ 4:14)
+mappingValue (3:3 ~ 4:14)
+<mappingValue>
+  <endComment value=" comment 2">
+</mappingValue>
+
+case 24
+comment (2:3 ~ 2:14)
+mappingKey (1:1 ~ 2:14)
+<mappingKey>
+  <endComment value=" comment 1">
+</mappingKey>
+comment (4:3 ~ 4:14)
+mappingValue (3:2 ~ 4:14)
+<mappingValue>
+  <endComment value=" comment 2">
+</mappingValue>
+
+case 25
+comment (2:3 ~ 2:14)
+mappingKey (1:1 ~ 2:14)
+<mappingKey>
+  <endComment value=" comment 1">
+</mappingKey>
+comment (4:3 ~ 4:14)
+mappingValue (3:3 ~ 4:14)
+<mappingValue>
+  <endComment value=" comment 2">
+</mappingValue>

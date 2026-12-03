@@ -1,6 +1,6 @@
 ---
 source: crates/oxyaml_ide/tests/yaml_ast.rs
-expression: test_cases(fixtures.as_array().unwrap())
+expression: output
 ---
 "asd: 123\nqwe\n"
   Implicit map keys need to be followed by map values 2:1..2:4
@@ -105,18 +105,19 @@ expression: test_cases(fixtures.as_array().unwrap())
     document 1:1@0..1:21@20 directivesEndMarker=false documentEndMarker=false
       documentHead 1:1@0..1:1@0
       documentBody 1:1@0..1:21@20
-        mapping 1:1@0..1:13@12
-          mappingItem 1:1@0..1:13@12
+        mapping 1:1@0..1:21@20
+          mappingItem 1:1@0..1:21@20
             mappingKey 1:1@0..1:4@3
               plain 1:1@0..1:4@3 value="def"
-            mappingValue 1:4@3..1:13@12
+            mappingValue 1:4@3..1:21@20
               plain 1:10@9..1:13@12 value="456"
+                trailing comment 1:14@13..1:21@20 value=" hello"
     extracted comment 1:14@13..1:21@20 value=" hello"
 "!!map\n #123 \n&anchor # 456\na: 123"
   root 1:1@0..4:7@33
-    document 4:1@27..4:7@33 directivesEndMarker=false documentEndMarker=false
-      documentHead 4:1@27..4:1@27
-      documentBody 4:1@27..4:7@33
+    document 1:1@0..4:7@33 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..4:7@33
         mapping 4:1@27..4:7@33
           anchor anchor 3:1@13..3:8@20 value="anchor"
           tag tag 1:1@0..1:6@5 value="tag:yaml.org,2002:map"
@@ -219,16 +220,18 @@ expression: test_cases(fixtures.as_array().unwrap())
     document 1:1@0..5:1@18 directivesEndMarker=false documentEndMarker=false
       documentHead 1:1@0..1:1@0
       documentBody 1:1@0..5:1@18
-        mapping 1:1@0..2:5@7
-          mappingItem 1:1@0..2:5@7
+        mapping 1:1@0..4:4@17
+          mappingItem 1:1@0..4:4@17
             mappingKey 1:1@0..1:2@1
               plain 1:1@0..1:2@1 value="a"
-            mappingValue 1:2@1..2:5@7
-              mapping 2:3@5..2:5@7
-                mappingItem 2:3@5..2:5@7
+            mappingValue 1:2@1..4:4@17
+              end comment 4:2@15..4:4@17 value="a"
+              mapping 2:3@5..3:6@13
+                mappingItem 2:3@5..3:6@13
                   mappingKey 2:3@5..2:4@6
                     plain 2:3@5..2:4@6 value="b"
-                  mappingValue 2:4@6..2:5@7
+                  mappingValue 2:4@6..3:6@13
+                    end comment 3:4@11..3:6@13 value="b"
     extracted comment 3:4@11..3:6@13 value="b"
     extracted comment 4:2@15..4:4@17 value="a"
 "a: !!str"
