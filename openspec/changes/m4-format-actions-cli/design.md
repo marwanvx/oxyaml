@@ -19,6 +19,13 @@ See proposal.md. yls 2.0.0 (oracle, source in `tools/oracle/node_modules/yaml-la
    `prettier.format` on the corpus (script in `tools/parity`, oracle's Prettier from `tools/oracle/node_modules`); adopt it if its
    mismatch classes are patchable up to the gate, otherwise write a printer over our CST. Decide from the measured classes, not by guess.
    Alternative: Biome's YAML formatter (unstable crates).
+
+   **Measured.** Build with `cargo build --release --locked --manifest-path tools/format-probe/Cargo.toml --target-dir target/format-probe`
+   and run `node tools/parity/format-probe.mjs target/format-probe/release/oxyaml-format-probe`. Three tuning passes took
+   default oracle-guarded byte matches from 4,125/4,746 to 4,477/4,746 (94.33%). The other six variants reached
+   90.90–94.33%, below the 97% probe target. The actual oxyaml parse-error guard reached 4,470/4,746 for default.
+   The remaining comment attachment, value fitting and block-scalar differences favor a printer over oxyaml's CST.
+   The [probe notes](../../../docs/notes/m4-format-probe.md) have the per-variant counts and the 13 rejection disagreements.
 2. **On-type, code actions, lens:** direct ports of the four files above; code actions take the diagnostics the client sends (as yls),
    edits built by one shared helper (`createWorkspaceEdit` equivalent). Rewriters (`flow-style-rewriter`, `block-string-rewriter`) are
    ported with their tests. Commands (`JumpToSchema` etc.) go through `workspace/executeCommand`: check capabilities in `yamlServerInit.js`.
