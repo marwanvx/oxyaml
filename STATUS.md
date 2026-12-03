@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: re-plan M5 (design.md/tasks.md Draft check against openspec/specs/), then its first task group
+Current milestone: **M5 `m5-release`**. Next action: M5 group 1 (infra: 1.1 `cargo xtask done` via PR with auto-merge), then group 2 (performance gate)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
