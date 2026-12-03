@@ -1,0 +1,40 @@
+{
+  "positions": [
+    {
+      "character": 6,
+      "line": 0
+    },
+    {
+      "character": 6,
+      "line": 1
+    }
+  ],
+  "results": [
+    null,
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 0,
+            "line": 1
+          },
+          "start": {
+            "character": 10,
+            "line": 0
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 15,
+            "line": 0
+          },
+          "start": {
+            "character": 10,
+            "line": 0
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/yamlRename-10.yaml"
+      }
+    ]
+  ]
+}

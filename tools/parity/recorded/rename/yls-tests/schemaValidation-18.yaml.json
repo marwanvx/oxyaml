@@ -1,0 +1,210 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 10,
+      "line": 0
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 10,
+      "line": 0
+    },
+    {
+      "character": 13,
+      "line": 2
+    },
+    {
+      "character": 8,
+      "line": 5
+    },
+    {
+      "character": 18,
+      "line": 5
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 0
+        },
+        "start": {
+          "character": 10,
+          "line": 0
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 0
+                },
+                "start": {
+                  "character": 10,
+                  "line": 0
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 5
+                },
+                "start": {
+                  "character": 8,
+                  "line": 5
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 23,
+          "line": 2
+        },
+        "start": {
+          "character": 13,
+          "line": 2
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 2
+                },
+                "start": {
+                  "character": 13,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 28,
+                  "line": 5
+                },
+                "start": {
+                  "character": 18,
+                  "line": 5
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 15,
+          "line": 5
+        },
+        "start": {
+          "character": 8,
+          "line": 5
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 0
+                },
+                "start": {
+                  "character": 10,
+                  "line": 0
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 15,
+                  "line": 5
+                },
+                "start": {
+                  "character": 8,
+                  "line": 5
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 28,
+          "line": 5
+        },
+        "start": {
+          "character": 18,
+          "line": 5
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/schemaValidation-18.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 2
+                },
+                "start": {
+                  "character": 13,
+                  "line": 2
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 28,
+                  "line": 5
+                },
+                "start": {
+                  "character": 18,
+                  "line": 5
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

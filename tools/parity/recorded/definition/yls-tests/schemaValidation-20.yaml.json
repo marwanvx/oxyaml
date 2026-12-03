@@ -1,0 +1,74 @@
+{
+  "positions": [
+    {
+      "character": 10,
+      "line": 0
+    },
+    {
+      "character": 13,
+      "line": 2
+    },
+    {
+      "character": 7,
+      "line": 5
+    },
+    {
+      "character": 7,
+      "line": 6
+    }
+  ],
+  "results": [
+    null,
+    null,
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 0,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 0,
+            "line": 2
+          },
+          "start": {
+            "character": 2,
+            "line": 1
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/schemaValidation-20.yaml"
+      }
+    ],
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 0,
+            "line": 4
+          },
+          "start": {
+            "character": 2,
+            "line": 3
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/schemaValidation-20.yaml"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 4,
+      "line": 1
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 4,
+      "line": 1
+    },
+    {
+      "character": 7,
+      "line": 1
+    },
+    {
+      "character": 10,
+      "line": 2
+    },
+    {
+      "character": 14,
+      "line": 2
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 5,
+          "line": 1
+        },
+        "start": {
+          "character": 4,
+          "line": 1
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/broken/28-multiple-tags-and-anchors.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 1
+                },
+                "start": {
+                  "character": 4,
+                  "line": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": null,
+      "rename": null
+    },
+    {
+      "prepare": null,
+      "rename": null
+    },
+    {
+      "prepare": null,
+      "rename": null
+    }
+  ]
+}

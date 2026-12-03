@@ -1,0 +1,40 @@
+{
+  "positions": [
+    {
+      "character": 1,
+      "line": 0
+    },
+    {
+      "character": 9,
+      "line": 0
+    }
+  ],
+  "results": [
+    null,
+    [
+      {
+        "targetRange": {
+          "end": {
+            "character": 0,
+            "line": 1
+          },
+          "start": {
+            "character": 3,
+            "line": 0
+          }
+        },
+        "targetSelectionRange": {
+          "end": {
+            "character": 12,
+            "line": 0
+          },
+          "start": {
+            "character": 3,
+            "line": 0
+          }
+        },
+        "targetUri": "file://<corpus>/yls-tests/yamlParser-19.yaml"
+      }
+    ]
+  ]
+}

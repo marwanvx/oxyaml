@@ -1,0 +1,786 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 9,
+      "line": 65
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 9,
+      "line": 65
+    },
+    {
+      "character": 9,
+      "line": 88
+    },
+    {
+      "character": 9,
+      "line": 107
+    },
+    {
+      "character": 9,
+      "line": 117
+    },
+    {
+      "character": 9,
+      "line": 121
+    },
+    {
+      "character": 9,
+      "line": 174
+    },
+    {
+      "character": 9,
+      "line": 178
+    },
+    {
+      "character": 9,
+      "line": 189
+    },
+    {
+      "character": 9,
+      "line": 326
+    },
+    {
+      "character": 9,
+      "line": 327
+    },
+    {
+      "character": 9,
+      "line": 345
+    },
+    {
+      "character": 9,
+      "line": 346
+    },
+    {
+      "character": 9,
+      "line": 347
+    },
+    {
+      "character": 9,
+      "line": 380
+    },
+    {
+      "character": 9,
+      "line": 382
+    },
+    {
+      "character": 9,
+      "line": 391
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 25,
+          "line": 65
+        },
+        "start": {
+          "character": 9,
+          "line": 65
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 65
+                },
+                "start": {
+                  "character": 9,
+                  "line": 65
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 326
+                },
+                "start": {
+                  "character": 9,
+                  "line": 326
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 19,
+          "line": 88
+        },
+        "start": {
+          "character": 9,
+          "line": 88
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 88
+                },
+                "start": {
+                  "character": 9,
+                  "line": 88
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 327
+                },
+                "start": {
+                  "character": 9,
+                  "line": 327
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 107
+        },
+        "start": {
+          "character": 9,
+          "line": 107
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 107
+                },
+                "start": {
+                  "character": 9,
+                  "line": 107
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 345
+                },
+                "start": {
+                  "character": 9,
+                  "line": 345
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 19,
+          "line": 117
+        },
+        "start": {
+          "character": 9,
+          "line": 117
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 117
+                },
+                "start": {
+                  "character": 9,
+                  "line": 117
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 346
+                },
+                "start": {
+                  "character": 9,
+                  "line": 346
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 21,
+          "line": 121
+        },
+        "start": {
+          "character": 9,
+          "line": 121
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 121
+                },
+                "start": {
+                  "character": 9,
+                  "line": 121
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 347
+                },
+                "start": {
+                  "character": 9,
+                  "line": 347
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 35,
+          "line": 174
+        },
+        "start": {
+          "character": 9,
+          "line": 174
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 35,
+                  "line": 174
+                },
+                "start": {
+                  "character": 9,
+                  "line": 174
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 35,
+                  "line": 380
+                },
+                "start": {
+                  "character": 9,
+                  "line": 380
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 23,
+          "line": 178
+        },
+        "start": {
+          "character": 9,
+          "line": 178
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 178
+                },
+                "start": {
+                  "character": 9,
+                  "line": 178
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 382
+                },
+                "start": {
+                  "character": 9,
+                  "line": 382
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 13,
+          "line": 189
+        },
+        "start": {
+          "character": 9,
+          "line": 189
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 189
+                },
+                "start": {
+                  "character": 9,
+                  "line": 189
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 391
+                },
+                "start": {
+                  "character": 9,
+                  "line": 391
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 25,
+          "line": 326
+        },
+        "start": {
+          "character": 9,
+          "line": 326
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 65
+                },
+                "start": {
+                  "character": 9,
+                  "line": 65
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 25,
+                  "line": 326
+                },
+                "start": {
+                  "character": 9,
+                  "line": 326
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 19,
+          "line": 327
+        },
+        "start": {
+          "character": 9,
+          "line": 327
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 88
+                },
+                "start": {
+                  "character": 9,
+                  "line": 88
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 327
+                },
+                "start": {
+                  "character": 9,
+                  "line": 327
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 17,
+          "line": 345
+        },
+        "start": {
+          "character": 9,
+          "line": 345
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 107
+                },
+                "start": {
+                  "character": 9,
+                  "line": 107
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 17,
+                  "line": 345
+                },
+                "start": {
+                  "character": 9,
+                  "line": 345
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 19,
+          "line": 346
+        },
+        "start": {
+          "character": 9,
+          "line": 346
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 117
+                },
+                "start": {
+                  "character": 9,
+                  "line": 117
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 19,
+                  "line": 346
+                },
+                "start": {
+                  "character": 9,
+                  "line": 346
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 21,
+          "line": 347
+        },
+        "start": {
+          "character": 9,
+          "line": 347
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 121
+                },
+                "start": {
+                  "character": 9,
+                  "line": 121
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 347
+                },
+                "start": {
+                  "character": 9,
+                  "line": 347
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 35,
+          "line": 380
+        },
+        "start": {
+          "character": 9,
+          "line": 380
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 35,
+                  "line": 174
+                },
+                "start": {
+                  "character": 9,
+                  "line": 174
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 35,
+                  "line": 380
+                },
+                "start": {
+                  "character": 9,
+                  "line": 380
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 23,
+          "line": 382
+        },
+        "start": {
+          "character": 9,
+          "line": 382
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 178
+                },
+                "start": {
+                  "character": 9,
+                  "line": 178
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 23,
+                  "line": 382
+                },
+                "start": {
+                  "character": 9,
+                  "line": 382
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 13,
+          "line": 391
+        },
+        "start": {
+          "character": 9,
+          "line": 391
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/smoke/vscode/.github/workflows/pr-workspace-images.yml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 189
+                },
+                "start": {
+                  "character": 9,
+                  "line": 189
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 13,
+                  "line": 391
+                },
+                "start": {
+                  "character": 9,
+                  "line": 391
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -11,18 +11,19 @@ export const LIMIT_WAIT_MS = 10000; // yls sends yaml/resultLimitReached 2000 ms
  * A second, initialized server for a variant of the client (capabilities and/or settings). Cached in ctx.state by key;
  * the runner kills it at the end (ctx.extraClients). Variants exist because yls reads these once, not per request.
  */
-export function variantClient(ctx, key, { caps = (c) => c, yaml = {} } = {}) {
+export function variantClient(ctx, key, { caps = (c) => c, yaml = {}, requestHandlers, setup } = {}) {
   const st = (ctx.state ??= {});
   st.clients ??= new Map();
   if (!st.clients.has(key)) {
     st.clients.set(key, (async () => {
-      const base = defaultSettings();
+      const base = ctx.settings ?? defaultSettings();
       const settings = { ...base, yaml: { ...base.yaml, ...yaml } };
-      const client = ctx.spawn(settings);
+      const client = ctx.spawn(settings, requestHandlers);
       ctx.extraClients.push(client);
       await client.request('initialize', { processId: process.pid, rootUri: null, capabilities: caps(vscodeCapabilities()), initializationOptions: ctx.initializationOptions });
       client.notify('initialized', {});
       client.notify('workspace/didChangeConfiguration', { settings });
+      await setup?.(client);
       return client;
     })());
   }

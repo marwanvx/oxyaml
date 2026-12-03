@@ -1,0 +1,65 @@
+{
+  "core": [
+    {
+      "items": [
+        {
+          "insertText": "# yaml-language-server: $schema=",
+          "kind": 1,
+          "label": "Inline schema"
+        }
+      ]
+    },
+    {
+      "items": []
+    },
+    {
+      "items": []
+    },
+    {
+      "items": []
+    }
+  ],
+  "positions": [
+    {
+      "character": 0,
+      "line": 0
+    },
+    {
+      "character": 4,
+      "line": 1
+    },
+    {
+      "character": 12,
+      "line": 1
+    },
+    {
+      "character": 13,
+      "line": 2
+    }
+  ],
+  "results": [
+    {
+      "isIncomplete": false,
+      "items": [
+        {
+          "insertText": "# yaml-language-server: $schema=",
+          "insertTextFormat": 1,
+          "kind": 1,
+          "label": "Inline schema"
+        }
+      ]
+    },
+    {
+      "isIncomplete": false,
+      "items": []
+    },
+    {
+      "isIncomplete": false,
+      "items": []
+    },
+    {
+      "isIncomplete": false,
+      "items": []
+    }
+  ]
+}

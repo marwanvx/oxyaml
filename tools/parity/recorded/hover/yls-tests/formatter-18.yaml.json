@@ -1,0 +1,95 @@
+{
+  "default": [
+    null,
+    {
+      "contents": {
+        "kind": "markdown",
+        "value": "```yaml\nname: 0002-https-from-avdpool-to-server\nsource_addresses:\n  - 1.2.3.4/32\nprotocols:\n  - TCP\ndestination_ports:\n  - \"443\"\ndestination_addresses:\n  - 4.5.6.7/32\n\n```"
+      },
+      "range": {
+        "end": {
+          "character": 0,
+          "line": 10
+        },
+        "start": {
+          "character": 0,
+          "line": 0
+        }
+      }
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "noSourceNoAnchor": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "positions": [
+    {
+      "character": 0,
+      "line": 0
+    },
+    {
+      "character": 35,
+      "line": 0
+    },
+    {
+      "character": 2,
+      "line": 1
+    },
+    {
+      "character": 8,
+      "line": 1
+    },
+    {
+      "character": 2,
+      "line": 2
+    },
+    {
+      "character": 6,
+      "line": 3
+    },
+    {
+      "character": 2,
+      "line": 4
+    },
+    {
+      "character": 6,
+      "line": 5
+    },
+    {
+      "character": 2,
+      "line": 6
+    },
+    {
+      "character": 6,
+      "line": 7
+    },
+    {
+      "character": 2,
+      "line": 8
+    },
+    {
+      "character": 6,
+      "line": 9
+    }
+  ]
+}

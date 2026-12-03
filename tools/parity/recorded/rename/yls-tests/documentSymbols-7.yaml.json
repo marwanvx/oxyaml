@@ -1,0 +1,114 @@
+{
+  "invalidRename": {
+    "position": {
+      "character": 17,
+      "line": 3
+    },
+    "result": {
+      "error": {
+        "code": -32602,
+        "message": "Anchor name cannot contain 'space'"
+      }
+    }
+  },
+  "positions": [
+    {
+      "character": 17,
+      "line": 3
+    },
+    {
+      "character": 17,
+      "line": 7
+    }
+  ],
+  "results": [
+    {
+      "prepare": {
+        "end": {
+          "character": 21,
+          "line": 3
+        },
+        "start": {
+          "character": 17,
+          "line": 3
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/documentSymbols-7.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 3
+                },
+                "start": {
+                  "character": 17,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 7
+                },
+                "start": {
+                  "character": 17,
+                  "line": 7
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prepare": {
+        "end": {
+          "character": 21,
+          "line": 7
+        },
+        "start": {
+          "character": 17,
+          "line": 7
+        }
+      },
+      "rename": {
+        "changes": {
+          "file://<corpus>/yls-tests/documentSymbols-7.yaml": [
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 3
+                },
+                "start": {
+                  "character": 17,
+                  "line": 3
+                }
+              }
+            },
+            {
+              "newText": "renamed",
+              "range": {
+                "end": {
+                  "character": 21,
+                  "line": 7
+                },
+                "start": {
+                  "character": 17,
+                  "line": 7
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
