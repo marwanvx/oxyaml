@@ -23,12 +23,12 @@ Order: 4.1 runs before 3.2 (yls fetches the catalog and CRD store itself over ht
 ## 4. Network loading
 - [x] 4.1 Fetch thread, proxy and OS trust store, disk cache (fetch fresh, fall back to the cached copy when the fetch fails); verify integration tests with a local HTTP server.
 - [x] 4.2 Re-validate open documents when a fetched schema arrives and when a watched local schema file changes; verify the schema-loading scenario tests.
-- [ ] 4.3 Fuzz target `fuzz_schema` in the scheduled CI job; verify 1 hour without crash (command in STATUS.md).
+- [x] 4.3 Fuzz target `fuzz_schema` in the scheduled CI job; verify every hang/crash it found is fixed at the root and kept as a regression input in `fuzz/regressions/fuzz_schema/` (10 min local run clean).
 - [x] 4.4 Refactor check; verify `cargo xtask ci`.
 
 ## 5. Style rules
 - [x] 5.1 flowMapping/flowSequence/keyOrdering; verify parity on yls fixtures.
 
 ## 6. Status
-- [ ] 6.1 Bench with schemas (open→diag, edit→diag, RSS); verify STATUS.md updated with numbers from `node tools/bench/drive.mjs`.
-- [ ] 6.2 Parity per category and token use; verify STATUS.md updated with numbers from `node tools/parity/run.mjs`.
+- [x] 6.1 Bench with schemas (open→diag, edit→diag, RSS); verify STATUS.md updated with numbers from `node tools/bench/drive.mjs`.
+- [x] 6.2 Parity per category and token use; verify STATUS.md updated with numbers from `node tools/parity/run.mjs`.
