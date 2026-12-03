@@ -24,7 +24,7 @@ pub(crate) fn apply_initialization_options(settings: &mut Settings, options: &Va
 
 /// `initialized`: follow yls and register for configuration changes, then pull the settings.
 pub(crate) fn initialized(session: &mut Session, _params: &Value) {
-    if session.client.registers_config_changes {
+    if session.client.configuration && session.client.formatting_registers {
         let registration = Registration {
             id: "oxyaml-didChangeConfiguration".to_owned(),
             method: LspNotificationMethod::WorkspaceDidChangeConfiguration
@@ -107,7 +107,12 @@ pub(crate) fn response(session: &mut Session, response: Response) {
             // the documents that waited for the settings are validated with the ones in force
             crate::diagnostics::revalidate_all(session);
         }
-        (Purpose::Register, Err(error)) => {
+        (Purpose::RegisterFormatting(id), Ok(_)) => {
+            session
+                .formatter_registration
+                .registered(&mut session.outgoing, id);
+        }
+        (Purpose::Register | Purpose::RegisterFormatting(_), Err(error)) => {
             tracing::error!(error = %error.message, "registration failed");
         }
         (Purpose::Refresh, Err(error)) => {
@@ -147,4 +152,9 @@ fn apply(session: &mut Session, sections: &Sections) {
     // yls revalidates every open document whenever the settings change.
     crate::diagnostics::revalidate_all(session);
     crate::schema_protocol::settings_applied(session);
+    if session.client.formatting_registers {
+        session
+            .formatter_registration
+            .update(&mut session.outgoing, &sections.yaml);
+    }
 }

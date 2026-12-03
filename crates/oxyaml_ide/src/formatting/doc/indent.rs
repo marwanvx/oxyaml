@@ -1,8 +1,8 @@
 use std::rc::Rc;
 
-use super::PrintError;
 use super::builders::Align;
 use super::printer::PrintOptions;
+use super::{MAX_STRING_LENGTH, PrintError};
 
 #[derive(Clone, Copy)]
 enum IndentCommand<'a> {
@@ -34,6 +34,9 @@ fn add_repeated(value: &mut String, character: char, count: f64) -> Result<(), P
         return Err(PrintError::OutputTooLarge);
     }
     let count = count as usize;
+    if count > MAX_STRING_LENGTH {
+        return Err(PrintError::OutputTooLarge);
+    }
     value
         .try_reserve(count)
         .map_err(|_| PrintError::OutputTooLarge)?;

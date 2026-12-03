@@ -44,7 +44,7 @@ impl BatchDiagnostics {
     /// Returns the same diagnostics as the server with zero-based UTF-16 positions.
     pub fn check(&self, uri: &Uri, text: String) -> Vec<Diagnostic> {
         compute(
-            &Document::new(text, 0),
+            &Document::new(text, 0, String::new()),
             uri,
             &self.settings,
             &self.schemas,

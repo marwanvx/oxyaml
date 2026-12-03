@@ -24,7 +24,7 @@ pub(crate) fn did_open(session: &mut Session, params: &Value) {
         return;
     };
     let item = params.text_document;
-    let document = Document::new(item.text, item.version);
+    let document = Document::new(item.text, item.version, item.language_id.into());
     if let Some(previous) = session.documents.get(&item.uri) {
         // Work for the replaced text is stale.
         previous.generation_advance();

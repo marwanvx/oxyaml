@@ -27,6 +27,8 @@ pub(crate) enum Purpose {
     PullSettings,
     /// `client/registerCapability`: only a failure is worth a log line.
     Register,
+    /// `client/registerCapability` for the formatter; dispose if it was disabled while pending.
+    RegisterFormatting(u64),
     /// `workspace/diagnostic/refresh`: only a failure is worth a log line.
     Refresh,
     /// `workspace/codeLens/refresh`: only a failure is worth a log line.

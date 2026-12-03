@@ -1,5 +1,5 @@
 use super::super::ast::{Node, NodeKind};
-use super::super::doc::{Align, Doc, PrintError, SOFTLINE, align};
+use super::super::doc::{Align, Doc, MAX_STRING_LENGTH, PrintError, SOFTLINE, align};
 use super::super::path::AstPath;
 use super::super::printer::PrintContext;
 use super::super::utilities::{has_end_comments, is_next_line_empty};
@@ -47,6 +47,9 @@ pub(in super::super) fn should_print_end_comments(node: &Node) -> bool {
 
 /// `alignWithSpaces` from Prettier's `language-yaml/print/misc.js`.
 pub(in super::super) fn align_with_spaces(width: usize, doc: Doc) -> Result<Doc, PrintError> {
+    if width > MAX_STRING_LENGTH {
+        return Err(PrintError::OutputTooLarge);
+    }
     let mut spaces = String::new();
     spaces
         .try_reserve(width)

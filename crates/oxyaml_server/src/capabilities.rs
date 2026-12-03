@@ -53,7 +53,11 @@ impl PositionEncoding {
 ///
 /// M0 advertises text synchronisation only. yls sends the bare kind `2` (incremental), so we do
 /// too. Not yet advertised although yls does: every feature provider (M1 onwards).
-fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> ServerCapabilities {
+fn server_capabilities(
+    encoding: PositionEncoding,
+    pull_diagnostics: bool,
+    formatting_registers: bool,
+) -> ServerCapabilities {
     ServerCapabilities {
         position_encoding: encoding.advertised(),
         // Pull model only for a client that supports it (docs/DIFFERENCES.md entry 2); yls has none.
@@ -87,6 +91,7 @@ fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> Se
             .into(),
         ),
         document_link_provider: Some(DocumentLinkOptions::default()),
+        document_formatting_provider: Some((!formatting_registers).into()),
         document_on_type_formatting_provider: Some(DocumentOnTypeFormattingOptions::new(
             "\n".to_owned(),
             None,
@@ -120,6 +125,7 @@ pub fn initialize_result(client: &ClientCapabilities) -> (InitializeResult, Posi
                 .text_document
                 .as_ref()
                 .is_some_and(|text_document| text_document.diagnostic.is_some()),
+            formatting_registers(client),
         ),
         server_info: Some(ServerInfo {
             name: "oxyaml".to_owned(),
@@ -127,6 +133,16 @@ pub fn initialize_result(client: &ClientCapabilities) -> (InitializeResult, Posi
         }),
     };
     (result, encoding)
+}
+
+/// `clientDynamicRegisterSupport` from yls's `yamlServerInit.ts`.
+pub(crate) fn formatting_registers(client: &ClientCapabilities) -> bool {
+    client
+        .text_document
+        .as_ref()
+        .and_then(|document| document.formatting.as_ref())
+        .and_then(|formatting| formatting.dynamic_registration)
+        .unwrap_or(false)
 }
 
 #[cfg(test)]
