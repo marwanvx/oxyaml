@@ -14,9 +14,9 @@
 - [x] 1.2 On-type formatting; verify on-type parity on yls fixtures.
 
 ## 2. Code actions and lens
-- [ ] 2.1 Code actions; verify code-actions parity on yls fixtures and the corpus.
+- [x] 2.1 Code actions; verify code-actions parity on yls fixtures and the corpus.
 - [x] 2.2 Code lens; verify parity.
-- [ ] 2.3 Refactor check; verify `cargo xtask ci` and that actions and lens share one edit-building helper.
+- [x] 2.3 Refactor check; verify `cargo xtask ci` and that actions and lens share one edit-building helper.
 
 ## 3. CLI
 - [x] 3.1 `oxyaml check` with `.oxyaml.toml`/`--config`, gitignore walking, parallelism; verify the cli-check scenario tests.
