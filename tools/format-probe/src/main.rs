@@ -10,7 +10,7 @@ use std::time::Instant;
 
 use pretty_yaml::config::{DashSpacing, FormatOptions, ProseWrap, Quotes};
 use pretty_yaml::format_text;
-use yaml_parser::{SyntaxError, SyntaxKind};
+use yaml_parser::{SyntaxError, SyntaxKind, SyntaxToken};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let [corpus, output, indent_width, print_width, single_quote, bracket_spacing, prose_wrap, trailing_comma]: [String; 8] =
@@ -73,15 +73,26 @@ fn format(text: &str, options: &FormatOptions) -> Result<String, SyntaxError> {
     if text.trim_matches([' ', '\t', '\r', '\n']).is_empty() {
         return Ok(String::new());
     }
+    if text.contains("prettier-ignore") {
+        return format_text(text, options);
+    }
 
-    // Rewrite scalar tokens only. Comments, plain scalars and block scalar bodies can
-    // contain the same characters. Leave ignored input alone in this prepass.
+    let formatted = format_scalars(text, options)?;
+    Ok(indent_value_comments(
+        text,
+        formatted,
+        options.layout.indent_width,
+    ))
+}
+
+fn format_scalars(text: &str, options: &FormatOptions) -> Result<String, SyntaxError> {
+    // Rewrite scalar tokens only. Comments and other scalars can contain the same characters.
     let may_need_rewrite = text.contains(r#"\""#)
         || text
             .as_bytes()
             .windows(3)
             .any(|bytes| matches!(bytes, [b'|' | b'>', b'+' | b'-', b'1'..=b'9']));
-    if !may_need_rewrite || text.contains("prettier-ignore") {
+    if !may_need_rewrite {
         return format_text(text, options);
     }
     let syntax = yaml_parser::parse(text)?;
@@ -124,4 +135,101 @@ fn format(text: &str, options: &FormatOptions) -> Result<String, SyntaxError> {
         );
     }
     format_text(&text, options)
+}
+
+struct Comment<'a> {
+    text: &'a str,
+    start: usize,
+    column: usize,
+    value_column: Option<usize>,
+}
+
+fn indent_value_comments(source: &str, mut formatted: String, indent: usize) -> String {
+    if !source.contains('#') {
+        return formatted;
+    }
+    let Ok(before) = comments(source) else {
+        return formatted;
+    };
+    if !before
+        .iter()
+        .any(|comment| comment.value_column.is_some_and(|key| comment.column > key))
+    {
+        return formatted;
+    }
+    let Ok(after) = comments(&formatted) else {
+        return formatted;
+    };
+    if before.len() != after.len() || before.iter().zip(&after).any(|(a, b)| a.text != b.text) {
+        return formatted;
+    }
+    let edits: Vec<_> = before
+        .iter()
+        .zip(after)
+        .filter_map(|(before, after)| {
+            let source_key = before.value_column?;
+            let formatted_key = after.value_column?;
+            // Prettier treats these comments as part of the empty value.
+            if before.column <= source_key || after.column == formatted_key + indent {
+                return None;
+            }
+            Some((
+                after.start - after.column..after.start,
+                formatted_key + indent,
+            ))
+        })
+        .collect();
+    for (range, indent) in edits.into_iter().rev() {
+        formatted.replace_range(range, &" ".repeat(indent));
+    }
+    formatted
+}
+
+fn comments(text: &str) -> Result<Vec<Comment<'_>>, SyntaxError> {
+    use SyntaxKind::*;
+
+    let tree = yaml_parser::parse(text)?;
+    let line_prefix = |start: usize| text[..start].rsplit(['\r', '\n']).next().unwrap_or("");
+    let mut comments = Vec::new();
+    let mut previous: Option<SyntaxToken> = None;
+    let mut before_previous = None;
+    for token in tree
+        .descendants_with_tokens()
+        .filter_map(|element| element.into_token())
+    {
+        match token.kind() {
+            COMMENT => {
+                let start = usize::from(token.text_range().start());
+                let prefix = line_prefix(start);
+                let value_column = previous
+                    .as_ref()
+                    .filter(|_| prefix.trim_matches([' ', '\t']).is_empty())
+                    .and_then(|token| match (token.kind(), before_previous) {
+                        (COLON, _) => token.parent().filter(|node| node.kind() == BLOCK_MAP_ENTRY),
+                        (R_BRACE, Some(L_BRACE)) | (R_BRACKET, Some(L_BRACKET)) => {
+                            let value = token.parent()?.parent()?.parent()?;
+                            if value.kind() != BLOCK_MAP_VALUE {
+                                return None;
+                            }
+                            value.parent()
+                        }
+                        _ => None,
+                    })
+                    .map(|entry| line_prefix(usize::from(entry.text_range().start())).len());
+                let end = usize::from(token.text_range().end());
+                comments.push(Comment {
+                    text: text[start..end].trim_end(),
+                    start,
+                    column: prefix.len(),
+                    value_column,
+                });
+            }
+            WHITESPACE => {}
+            _ => {
+                before_previous = previous.as_ref().map(SyntaxToken::kind);
+                previous = Some(token);
+            }
+        }
+    }
+    Ok(comments)
 }
