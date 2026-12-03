@@ -132,9 +132,9 @@ pub struct Settings {
     pub key_ordering: bool,
     /// The indentation string derived from `[yaml] editor.tabSize`; `None` until one is set.
     pub indentation: Option<String>,
-    /// Completion's indentation: `[yaml] editor.tabSize`, else `editor.tabSize`; hover keeps `indentation` only.
+    /// A global `editor.tabSize` applies only to completion.
     #[serde(skip)]
-    pub completion_indentation: Option<String>,
+    pub global_completion_indentation: Option<String>,
     /// Completion detects document indentation unless an editor setting disables detection.
     #[serde(skip)]
     pub detect_completion_indentation: bool,
@@ -186,7 +186,7 @@ impl Default for Settings {
             },
             key_ordering: false,
             indentation: None,
-            completion_indentation: None,
+            global_completion_indentation: None,
             detect_completion_indentation: true,
             http: HttpSettings {
                 proxy: String::new(),
@@ -277,6 +277,13 @@ impl Settings {
         self.scoped_validate.unwrap_or(self.validate)
     }
 
+    #[must_use]
+    pub fn completion_indentation(&self) -> Option<&str> {
+        self.global_completion_indentation
+            .as_deref()
+            .or(self.indentation.as_deref())
+    }
+
     fn apply_yaml(&mut self, yaml: &Map<String, Value>) {
         if let Some(schemas) = yaml.get("schemas") {
             self.schemas = parse_schemas(schemas);
@@ -364,17 +371,16 @@ impl Settings {
         let global_tab_size = editor.get("tabSize").filter(|v| js::truthy(v));
         self.detect_completion_indentation = scoped_tab_size.is_none()
             && editor.get("detectIndentation").and_then(Value::as_bool) != Some(false);
-        let (width, scoped) = if let Some(size) = scoped_tab_size {
+        let width = if let Some(size) = scoped_tab_size {
             let uses_tab_size = js::truthy(editor)
                 && !js::truthy(editor.get("detectIndentation").unwrap_or(&Value::Null));
-            let width = if uses_tab_size {
+            if uses_tab_size {
                 js::number(size)
             } else {
                 DEFAULT_INDENT
-            };
-            (width, true)
+            }
         } else if let Some(size) = global_tab_size {
-            (js::number(size), false)
+            js::number(size)
         } else {
             return;
         };
@@ -386,11 +392,13 @@ impl Settings {
                 reason = "clamped to 0..=MAX_INDENT first"
             )]
             let count = width.clamp(0.0, MAX_INDENT) as usize;
-            let indent = " ".repeat(count);
-            if scoped {
-                self.indentation = Some(indent.clone());
+            let indentation = " ".repeat(count);
+            if scoped_tab_size.is_some() {
+                self.indentation = Some(indentation);
+                self.global_completion_indentation = None;
+            } else {
+                self.global_completion_indentation = Some(indentation);
             }
-            self.completion_indentation = Some(indent);
         }
     }
 }
@@ -663,7 +671,7 @@ mod tests {
             editor,
             ..Sections::default()
         });
-        settings.indentation
+        settings.completion_indentation().map(str::to_owned)
     }
 
     #[test]
@@ -685,16 +693,10 @@ mod tests {
     }
 
     #[test]
-    fn completion_indentation_falls_back_to_general_editor_tab_size() {
-        let mut settings = Settings::default();
-        settings.apply(&Sections {
-            editor: json!({"tabSize": 4}),
-            ..Sections::default()
-        });
-        assert_eq!(settings.completion_indentation.as_deref(), Some("    "));
+    fn indentation_falls_back_to_general_editor_tab_size() {
         assert_eq!(
-            settings.indentation, None,
-            "hover only escapes with a [yaml] tab size"
+            indentation(json!({}), json!({"tabSize": 4})).as_deref(),
+            Some("    ")
         );
     }
 }

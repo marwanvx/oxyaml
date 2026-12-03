@@ -1,5 +1,4 @@
-//! Key completion cases translated from `/home/marwan/yls-src/test/autoCompletion.test.ts` and
-//! `autoCompletionFix.test.ts`.
+//! Yls completion cases from autoCompletion.test.ts, autoCompletionFix.test.ts, and defaultSnippets.test.ts.
 
 mod common;
 
@@ -876,4 +875,500 @@ fn partial_pair_value_inside_root_sequence_keeps_the_original_schema_match() {
     assert_eq!(result["items"].as_array().unwrap().len(), 1);
     assert_eq!(result["items"][0]["label"], "other");
     assert_eq!(result["items"][0]["insertText"], "other: ");
+}
+
+#[test]
+fn value_completions_include_defaults_enums_and_builtin_types() {
+    let fixture = Fixture::new(&json!({
+        "properties": {
+            "flag": {"type": ["boolean", "null"], "default": false},
+            "choice": {
+                "type": "string",
+                "enum": ["@value", "name: value", "name:value", "42"],
+                "enumDescriptions": ["At sign", "Mapping", "Plain colon", "Numeric string"]
+            }
+        }
+    }));
+    let mut client = fixture.client("flag: \nchoice: ");
+    let result = completion(&mut client, &fixture.document_uri, 0, 6);
+    let items = result["items"].as_array().expect("completion items");
+    assert_eq!(
+        items
+            .iter()
+            .map(|item| item["label"].as_str())
+            .collect::<Vec<_>>(),
+        [Some("false"), Some("true"), Some("null")]
+    );
+    assert_eq!(items[0]["detail"], "Default value");
+
+    let result = completion(&mut client, &fixture.document_uri, 1, 8);
+    let items = result["items"].as_array().expect("completion items");
+    assert_eq!(
+        items
+            .iter()
+            .map(|item| item["insertText"].as_str())
+            .collect::<Vec<_>>(),
+        [
+            Some("\"@value\""),
+            Some("\"name: value\""),
+            Some("name:value"),
+            Some("\"42\"")
+        ]
+    );
+    assert_eq!(items[3]["documentation"], "Numeric string");
+}
+
+#[test]
+fn const_completion_replaces_partial_value_and_trailing_spaces() {
+    let fixture = Fixture::new(&json!({"properties": {"name": {"const": "my name"}}}));
+    let mut client = fixture.client("name: my    \n");
+    let result = completion(&mut client, &fixture.document_uri, 0, 8);
+    assert_eq!(
+        result["items"],
+        json!([{
+            "kind": 12,
+            "label": "my name",
+            "insertText": "my name",
+            "insertTextFormat": 2,
+            "textEdit": {
+                "newText": "my name",
+                "range": {
+                    "start": {"line": 0, "character": 6},
+                    "end": {"line": 0, "character": 13}
+                }
+            }
+        }])
+    );
+}
+
+#[test]
+fn schema_modeline_completion_can_use_registered_urls_without_a_resolved_schema() {
+    let fixture = Fixture::new(&json!({"type": "object"}));
+    let line = "# yaml-language-server: $schema=";
+    let mut client = fixture.client(line);
+    let result = completion(
+        &mut client,
+        &fixture.document_uri,
+        0,
+        u32::try_from(line.len()).unwrap(),
+    );
+    assert_eq!(
+        result["items"],
+        json!([{
+            "kind": 21,
+            "label": fixture.schema_uri,
+            "insertText": fixture.schema_uri,
+            "insertTextFormat": 1,
+            "insertTextMode": 1
+        }])
+    );
+}
+
+fn items_at(fixture: &Fixture, content: &str, line: u32, col: u32) -> Vec<Value> {
+    let mut capabilities = common::editor_capabilities();
+    capabilities["textDocument"]["completion"]["completionItem"]["documentationFormat"] =
+        json!(["markdown", "plaintext"]);
+    let mut client = fixture.client_with_settings(
+        content,
+        json!({}),
+        &Value::Null,
+        &Value::Null,
+        &capabilities,
+    );
+    completion(&mut client, &fixture.document_uri, line, col)["items"]
+        .as_array()
+        .expect("completion items")
+        .clone()
+}
+
+#[test]
+fn value_completions_offer_defaults_and_examples_in_order() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {"foodItems": {"type": "string", "examples": ["Apple", "Banana"], "default": "Carrot"}}
+    }));
+    let items = items_at(&fixture, "foodItems: ", 0, 11);
+    assert_eq!(
+        items
+            .iter()
+            .map(|item| item["insertText"].as_str())
+            .collect::<Vec<_>>(),
+        [Some("Carrot"), Some("Apple"), Some("Banana")]
+    );
+    assert_eq!(items[0]["detail"], "Default value");
+    assert!(items[1].get("detail").is_none());
+}
+
+#[test]
+fn array_enum_completion_replaces_the_item_and_preserves_dash_spacing() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {"references": {"type": "array", "items": {"enum": ["Test"]}}}
+    }));
+    for (yaml, cursor, start, text) in [
+        ("references:\n  -", 3, 3, " Test"),
+        ("references:\n  - ", 4, 4, "Test"),
+        ("references:\n  - T", 5, 4, "Test"),
+    ] {
+        let items = items_at(&fixture, yaml, 1, cursor);
+        assert_eq!(
+            items,
+            [json!({
+                "kind": 12, "label": "Test", "insertText": text, "insertTextFormat": 2,
+                "textEdit": {
+                    "newText": text,
+                    "range": {
+                        "start": {"line": 1, "character": start},
+                        "end": {"line": 1, "character": cursor}
+                    }
+                }
+            })],
+            "{yaml:?}"
+        );
+    }
+}
+
+#[test]
+fn array_value_completion_keeps_const_documentation_and_enum_type() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {
+            "test": {"type": "array", "items": {"anyOf": [
+                {"const": "value1", "description": "desc1"},
+                {"const": "value2", "description": "desc2"}
+            ]}},
+            "version": {"type": "array", "items": {
+                "enum": ["12.1", 13, "13.1", "14.0", "all", 14.4, false, null, ["test"]],
+                "type": ["string", "integer", "number", "boolean", "object", "array"]
+            }}
+        }
+    }));
+    let items = items_at(&fixture, "test:\n  - ", 1, 4);
+    assert_eq!(
+        items
+            .iter()
+            .map(|item| (&item["insertText"], &item["documentation"]))
+            .collect::<Vec<_>>(),
+        [
+            (&json!("value1"), &json!("desc1")),
+            (&json!("value2"), &json!("desc2"))
+        ]
+    );
+    let items = items_at(&fixture, "version:\n  - ", 1, 4);
+    assert_eq!(
+        items
+            .iter()
+            .map(|item| item["insertText"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        [
+            "\"12.1\"",
+            "13",
+            "\"13.1\"",
+            "\"14.0\"",
+            "all",
+            "14.4",
+            "false",
+            "null",
+            "\n  - ${1:test}\n"
+        ]
+    );
+}
+
+#[test]
+fn empty_array_property_suggests_an_object_item() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {
+            "authors": {"type": "array", "items": {"type": "object", "properties": {
+                "name": {"type": "string"},
+                "email": {"type": "string"}
+            }}}
+        }
+    }));
+    let items = items_at(&fixture, "authors:\n", 1, 0);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["label"], "- (array item) object");
+    assert_eq!(items[0]["kind"], 9);
+    assert_eq!(items[0]["insertText"], "- ");
+    assert_eq!(
+        items[0]["documentation"],
+        json!({"kind": "markdown", "value": "Create an item of an array type `object`\n ```\n- \n```"})
+    );
+}
+
+#[test]
+fn additional_properties_offer_const_and_snippet_values_from_subschemas() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "additionalProperties": {"anyOf": [
+            {"type": "string", "const": "test1"},
+            {"type": "string", "defaultSnippets": [{"label": "snippet", "body": "snippetBody"}]}
+        ]}
+    }));
+    let items = items_at(&fixture, "value: \n", 0, 7);
+    assert_eq!(items.len(), 2);
+    assert_eq!(items[0]["insertText"], "test1");
+    assert_eq!(items[1]["insertText"], "snippetBody");
+    assert_eq!(items[1]["sortText"], "snippet");
+}
+
+#[test]
+fn standalone_array_snippet_preserves_indent_and_excludes_existing_keys() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {
+            "array": {"type": "array", "defaultSnippets": [{
+                "label": "My array item", "body": {"item1": "$1", "item2": "$2"}
+            }], "items": {"item1": {"type": "string"}, "item2": {"type": "string"}}}
+        }
+    }));
+    for (yaml, line, col, expected) in [
+        ("array:\n  - ", 1, 4, "item1: $1\n  item2: $2"),
+        ("array:\n  ", 1, 2, "- item1: $1\n  item2: $2"),
+        ("array:  ", 0, 7, "\n  - item1: $1\n    item2: $2"),
+        (
+            "array:\n  - item1: asd\n    item2: asd\n  ",
+            3,
+            2,
+            "- item1: $1\n  item2: $2",
+        ),
+        ("array:\n  - item1: asd\n    ", 2, 4, "item2: $2"),
+    ] {
+        let items = items_at(&fixture, yaml, line, col);
+        assert_eq!(items.len(), 1, "{yaml:?}: {items:?}");
+        assert_eq!(items[0]["label"], "My array item", "{yaml:?}");
+        assert_eq!(items[0]["insertText"], expected, "{yaml:?}");
+    }
+    assert_eq!(
+        items_at(
+            &fixture,
+            "array:\n  - item1: asd\n    item2: asd\n    ",
+            3,
+            4
+        ),
+        Vec::<Value>::new()
+    );
+}
+
+#[test]
+fn snippet_quoting_and_metadata_match_the_value_position() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {
+            "string": {"type": "string", "defaultSnippets": [{
+                "label": "My string item", "bodyText": "test $1"
+            }]},
+            "boolean": {"type": "boolean", "defaultSnippets": [{
+                "label": "My boolean item", "bodyText": "false"
+            }]},
+            "snippet": {"type": "object", "defaultSnippets": [{
+                "label": "Object body", "body": {"string": "true", "raw": "^true", "boolean": false},
+                "suggestionKind": 15, "sortText": "custom", "markdownDescription": "**Example**"
+            }]}
+        }
+    }));
+    let items = items_at(&fixture, "string:  ", 0, 8);
+    assert_eq!(items[0]["insertText"], "test ");
+    assert_eq!(items[0]["filterText"], "test $1");
+    let items = items_at(&fixture, "boolean: tr\n", 0, 9);
+    assert_eq!(items[0]["insertText"], "false");
+    assert_eq!(items[0]["textEdit"]["range"]["start"]["character"], 9);
+    assert_eq!(items[0]["textEdit"]["range"]["end"]["character"], 11);
+    let items = items_at(&fixture, "snippet: ", 0, 9);
+    assert_eq!(
+        items[0]["insertText"],
+        "\n  string: \"true\"\n  raw: true\n  boolean: false"
+    );
+    assert_eq!(items[0]["kind"], 15);
+    assert_eq!(items[0]["sortText"], "custom");
+    assert_eq!(
+        items[0]["documentation"],
+        json!({"kind": "markdown", "value": "**Example**"})
+    );
+}
+
+#[test]
+fn nested_arrays_in_structured_snippets_keep_indentation() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {
+            "arrayArraySnippet": {
+                "type": "object",
+                "defaultSnippets": [{
+                    "label": "Array Array Snippet",
+                    "body": {"apple": [[{"name": "source", "resource": "$3"}]]}
+                }]
+            }
+        }
+    }));
+    let expected = "apple:\n    - - name: source\n        resource: $3";
+    let items = items_at(&fixture, "arrayArrayS  ", 0, 11);
+    assert_eq!(
+        items[0]["insertText"],
+        format!("arrayArraySnippet:\n  {expected}")
+    );
+    let items = items_at(&fixture, "arrayArraySnippet: ", 0, 19);
+    assert_eq!(items[0]["insertText"], format!("\n  {expected}"));
+    let items = items_at(&fixture, "arrayArraySnippet:\n  ", 1, 2);
+    assert_eq!(
+        items[0]["insertText"],
+        "apple:\n  - - name: source\n      resource: $3"
+    );
+}
+
+#[test]
+fn configured_custom_tags_are_available_alongside_value_items() {
+    let fixture = Fixture::new(&json!({"properties": {"key": {"const": "value"}}}));
+    let mut client = fixture.client_with_settings(
+        "key: ",
+        json!({"customTags": ["!Scalar", "!Sequence sequence", "!Invalid unknown"]}),
+        &Value::Null,
+        &Value::Null,
+        &common::editor_capabilities(),
+    );
+    let result = completion(&mut client, &fixture.document_uri, 0, 5);
+    assert_eq!(
+        result["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|item| item["insertText"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        ["!Scalar ", "!Sequence ", "value"]
+    );
+}
+
+#[test]
+fn regular_expression_completion_keeps_items_before_malformed_documentation() {
+    let fixture = Fixture::new(&json!({
+        "properties": {"render": {
+            "type": "string", "enum": ["Markdown", "Regular expression", "Text"],
+            "enumDescriptions": ["Markdown", "Pattern", "Plain text"]
+        }}
+    }));
+    let items = items_at(&fixture, "render: Markdown", 0, 14);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["label"], "Markdown");
+}
+
+#[test]
+fn regular_expression_completion_uses_the_pattern_from_markdown_documentation() {
+    let fixture = Fixture::new(&json!({
+        "properties": {"render": {
+            "type": "string", "enum": ["Regular expression"],
+            "markdownEnumDescriptions": ["Pattern: \"n\""]
+        }}
+    }));
+    let items = items_at(&fixture, "render: ", 0, 8);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["label"], "\"\\n\"");
+    assert_eq!(items[0]["insertText"], "\"\\n\"");
+    assert_eq!(items[0]["textEdit"]["newText"], "\"\\n\"");
+}
+
+#[test]
+fn tuple_values_in_flow_arrays_use_the_item_at_the_cursor() {
+    let fixture = Fixture::new(&json!({
+        "properties": {"tuple": {"type": "array", "items": [
+            {"const": "first"}, {"const": "second"}
+        ]}}
+    }));
+    let items = items_at(&fixture, "tuple: [first, false]", 0, 18);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["insertText"], "second");
+}
+
+#[test]
+fn item_defaults_and_examples_wrap_into_array_value_proposals() {
+    let fixture = Fixture::new(&json!({
+        "properties": {"array": {"type": "array", "items": {
+            "type": "array", "items": {"type": "string", "default": "test", "examples": ["example"]}
+        }}}
+    }));
+    let items = items_at(&fixture, "array: ", 0, 7);
+    assert_eq!(items.len(), 2);
+    assert_eq!(items[0]["label"], "Default value");
+    assert_eq!(items[0]["insertText"], "\n  - ${1:test}\n");
+    assert_eq!(items[1]["label"], "[[\"example\"]]");
+    assert_eq!(items[1]["insertText"], "\n  - ${1:example}\n");
+}
+
+#[test]
+fn null_string_and_null_enum_values_remain_distinct_at_a_false_value() {
+    let fixture = Fixture::new(&json!({
+        "properties": {"value": {"type": ["string", "null", "boolean"], "enum": ["null", null, false]}}
+    }));
+    let items = items_at(&fixture, "value: false", 0, 12);
+    assert_eq!(
+        items
+            .iter()
+            .map(|item| item["insertText"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        ["\"null\"", "null", "false"]
+    );
+}
+
+#[test]
+fn array_const_completion_preserves_block_scalar_and_blank_line_behavior() {
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {"test": {"type": "array", "items": {
+            "type": "object", "properties": {"constProp": {"type": "string", "const": "const1", "description": "test desc"}}
+        }}}
+    }));
+    for (yaml, col) in [
+        ("test:\n  - constProp:\n    ", 4),
+        ("test:\n  - constProp:\n  ", 2),
+    ] {
+        assert!(items_at(&fixture, yaml, 2, col).is_empty(), "{yaml:?}");
+    }
+    let items = items_at(&fixture, "test:\n  - constProp: |-\n      ", 2, 6);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["insertText"], "const1");
+    assert_eq!(items[0]["documentation"], "test desc");
+    let items = items_at(&fixture, "test:\n  - constProp: |-\n  ", 2, 2);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["label"], "- (array item) object");
+    assert_eq!(items[0]["insertText"], "- ");
+}
+
+#[test]
+fn registered_schema_urls_are_available_in_mid_file_modelines() {
+    let fixture = Fixture::new(&json!({"properties": {"foo": {"type": "string"}}}));
+    for marker in ["# yaml-language-server: $schema=", "# $schema: "] {
+        let mut client = fixture.client(&format!("foo:\n  bar\n{marker}"));
+        let result = completion(
+            &mut client,
+            &fixture.document_uri,
+            2,
+            u32::try_from(marker.len()).unwrap(),
+        );
+        assert_eq!(result["items"][0]["label"], fixture.schema_uri);
+        assert_eq!(result["items"][0]["kind"], 21);
+    }
+}
+
+#[test]
+fn root_const_is_available_when_the_cursor_cannot_select_a_yaml_node() {
+    let fixture = Fixture::new(&json!({"const": "root"}));
+    let items = items_at(&fixture, "# comment\nkey: value", 0, 3);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["label"], "root");
+    assert_eq!(items[0]["insertText"], "root");
+}
+
+#[test]
+fn invalid_nested_snippet_preserves_proposals_already_collected() {
+    let fixture = Fixture::new(&json!({
+        "properties": {"x": {
+            "const": "first",
+            "defaultSnippets": [
+                {"body": {"array": [null]}},
+                {"label": "later", "body": "later"}
+            ]
+        }}
+    }));
+    let items = items_at(&fixture, "x: ", 0, 3);
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["insertText"], "first");
 }

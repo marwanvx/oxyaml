@@ -322,6 +322,19 @@ impl<'a> CompletionContext<'a> {
             .unwrap_or(self.text.text())
     }
 
+    pub(super) fn has_empty_array_property(
+        &self,
+        object: &CompletionObject<'_>,
+        name: &str,
+    ) -> bool {
+        object.properties.iter().any(|pair| {
+            matches!(pair.key.as_scalar().map(|key| &key.value), Some(ScalarValue::String(key)) if key == name)
+                && pair.value.as_ref().and_then(Node::as_scalar).is_some_and(|value| !value.value.js_value().truthy())
+                && self.text.position_at(pair.key.range.end).line.checked_add(1)
+                    == Some(self.overwrite_range.end.line)
+        })
+    }
+
     /// Node selection and overwrite range from `YAMLCompletion.doComplete`.
     pub(super) fn detect(
         text: Text<'a>,
@@ -456,9 +469,22 @@ impl<'a> CompletionContext<'a> {
                 node = Some(Path::default());
             }
         }
-        let mut original = node?;
+        let Some(mut original) = node else {
+            return Some(PreparedDocument {
+                contents: contents?,
+                ast: &doc.ast,
+                target: None,
+                original: None,
+                original_is_empty: false,
+                ignore_scalars: false,
+                current_property: None,
+                detached: None,
+            });
+        };
         let root = contents.as_mut()?;
         let selected = original.node(root)?;
+        let original_ignores_scalars =
+            is_null(selected) || matches!(selected.kind, NodeKind::Seq(_));
         let original_is_empty = is_null(selected)
             || matches!(&selected.kind, NodeKind::Map(map) if map.items.is_empty());
         let mut target = original.clone();
@@ -477,11 +503,12 @@ impl<'a> CompletionContext<'a> {
                     Source::Pair(pair) => {
                         let map_path = parent.parent()?;
                         if original.0.last() == Some(&Step::Key) {
-                            if !truthy {
-                                return None;
+                            if truthy {
+                                target = map_path;
+                                current_property = Some(parent);
+                            } else if null {
+                                target = parent;
                             }
-                            target = map_path;
-                            current_property = Some(parent);
                         } else if (truthy && whitespace)
                             || (null
                                 && found_by_closest
@@ -567,16 +594,13 @@ impl<'a> CompletionContext<'a> {
                 _ => {}
             }
         }
-        let object = target.node(root)?;
-        if detached.is_none() && !matches!(object.kind, NodeKind::Map(_)) {
-            return None;
-        }
         Some(PreparedDocument {
             contents: contents?,
             ast: &doc.ast,
-            target,
+            target: Some(target),
             original: (!original_replaced).then_some(original),
             original_is_empty,
+            ignore_scalars: js_trim(self.overwrite_line()).is_empty() && original_ignores_scalars,
             current_property,
             detached,
         })
@@ -595,11 +619,18 @@ pub(super) fn same_source(left: Source<'_>, right: Source<'_>) -> bool {
 pub(super) struct PreparedDocument<'a> {
     contents: Cow<'a, Node>,
     ast: &'a Ast,
-    target: Path,
+    target: Option<Path>,
     original: Option<Path>,
     original_is_empty: bool,
+    pub(super) ignore_scalars: bool,
     current_property: Option<Path>,
     detached: Option<DetachedObject>,
+}
+
+pub(super) enum ValueTarget<'a> {
+    None,
+    Root,
+    Node { node: &'a Node, key: Option<String> },
 }
 
 enum DetachedObject {
@@ -619,9 +650,57 @@ impl PreparedDocument<'_> {
         self.contents.sources()
     }
 
+    pub(super) fn value_target(&self, cursor: usize) -> ValueTarget<'_> {
+        if self.detached.is_some() {
+            return ValueTarget::None;
+        }
+        let root = &self.contents;
+        let Some(mut path) = self.target.clone() else {
+            return ValueTarget::Root;
+        };
+        let Some(mut target) = path.get(root) else {
+            return ValueTarget::Root;
+        };
+        if matches!(target, Source::Node(node) if node.as_scalar().is_some()) {
+            let Some(parent) = path.parent() else {
+                return ValueTarget::Root;
+            };
+            path = parent;
+            let Some(parent) = path.get(root) else {
+                return ValueTarget::Root;
+            };
+            target = parent;
+        }
+        let mut key = None;
+        if let Source::Pair(pair) = target {
+            if let Some(value) = &pair.value
+                && cursor
+                    > usize::from(value.range.start).saturating_add(usize::from(value.range.end))
+            {
+                return ValueTarget::None;
+            }
+            key = pair
+                .key
+                .as_scalar()
+                .map(|key| key.value.js_value().to_js_string());
+            let Some(parent) = path.parent().and_then(|path| path.get(root)) else {
+                return ValueTarget::None;
+            };
+            target = parent;
+        }
+        if let Source::Node(node) = target
+            && (key.is_some() || matches!(node.kind, NodeKind::Seq(_)))
+        {
+            ValueTarget::Node { node, key }
+        } else {
+            ValueTarget::None
+        }
+    }
+
     pub(super) fn object(&self) -> Option<CompletionObject<'_>> {
         let root = &self.contents;
-        let target = self.target.node(root)?;
+        let target_path = self.target.as_ref()?;
+        let target = target_path.node(root)?;
         let node = match &self.detached {
             Some(DetachedObject::ArrayItems) => None,
             Some(DetachedObject::PartialKey(node)) => Some(node),
@@ -653,7 +732,7 @@ impl PreparedDocument<'_> {
         Some(CompletionObject {
             node,
             parent: if self.detached.is_none() {
-                self.target.parent().and_then(|path| path.get(root))
+                target_path.parent().and_then(|path| path.get(root))
             } else {
                 None
             },
