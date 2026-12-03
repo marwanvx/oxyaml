@@ -13,6 +13,7 @@ Session start: this file → [CONTRIBUTING.md](CONTRIBUTING.md) → `STATUS.md` 
 | Everything CI checks per task (lint, fmt, clippy `-D warnings`, tests) | `cargo xtask ci` |
 | Repo checks only (deps table, DIFFERENCES tests, LSP literals, stale paths, pinned actions) | `cargo xtask lint` |
 | Finish a task: ci + parity replay, tick, STATUS.md "Next action", commit, push | `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]` |
+| Prune stale workspace build and incremental units (> 30 min) across worktrees | `cargo xtask gc` |
 | Corpus-wide Rust tests (CI parity job) | `cargo test -p <crate> -- --ignored` |
 | Instruction-count benchmarks (valgrind; setup: tools/bench/README.md) | `cargo bench -p oxyaml_benchmark`; vs a commit: `tools/bench/compare.sh <base>` |
 | Oracle install / corpus fetch | `npm ci --prefix tools/oracle` / `cargo xtask corpus` |
@@ -62,7 +63,7 @@ In every other file, `openspec` means the OpenSpec command above.
 - Build hygiene: agents work in fixed slots `~/oxyaml-w1`…`w4`, reused per task (`git clean -fd && git switch -c <branch> origin/main`, then re-link `tools/corpus/data` and `tools/oracle/node_modules`), never fresh worktrees and never `git worktree move` (cargo keeps the old path baked into `env!("CARGO_MANIFEST_DIR")` of fresh-looking workspace crates; after a move, `cargo clean -p` every workspace member), so each slot's `target/` stays warm; sccache (`~/.cargo/config.toml`, `basedirs` in `~/.config/sccache/config`; server `SCCACHE_IDLE_TIMEOUT=0 sccache --start-server`) shares compiled crates across slots (measured 100% hits). Never one target dir for two worktrees (cargo hashes workspace members without their path: stale binaries, "never executed" tests); never a target dir or CARGO_HOME in /tmp (tmpfs = RAM); all builds and agents on 3 of the 4 cores (`taskset -c 0-2,4-6`, CPU 3/7 kept free so the owner's PC does not lag), no `nice`; keep incremental on.
 - The repo is public: Actions minutes are free, so long jobs (1 h fuzz, full parity, cross-OS checks) run on GitHub
   (`gh workflow run …`), not on the owner's machine; see STATUS.md "Open infra work".
-- Disk: target/ grows by one build unit per worktree and commit (483 stale `oxyaml` units = 17 GB on 2026-12-03); the cure is GC, not slower builds: delete workspace-crate dirs in `target/debug/build/<crate>/` not modified for 90 min, and `profile.dev` keeps debug info small. `ld … Bus error` = disk full.
+- Disk: target/ grows by one build unit per worktree and commit (483 stale `oxyaml` units = 17 GB on 2026-12-03); the cure is `cargo xtask gc` (deletes workspace-crate `build/` and `incremental/` entries older than 30 min across worktrees, also run by `cargo xtask done`), not slower builds, and `profile.dev` keeps debug info small. `ld … Bus error` = disk full.
 - Parity runs on `target/release/oxyaml`: the debug build needs over 10 s for some schemas and the replay timeout turns that into false misses (or set `PARITY_DIAGNOSTICS_TIMEOUT_MS=60000`).
 - Tests that expect a `file://` schema URI lowercase it on Windows (yls lowercases Windows paths); CI runs Windows, local runs don't catch it.
 - Codex worktrees need `/home/marwan/oxyaml/.git` in `writable_roots` to commit.
