@@ -93,7 +93,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `lsp-server` | 0.10 | sync LSP transport used by rust-analyzer and ruff | `tower-lsp-server` (async, less control over ordering), `async-lsp` |
 | `gen-lsp-types` | 0.11 | types generated from the official LSP 3.18 metamodel, used by ruff | `lsp-types` (no release since 2024-06) |
 | `serde` | 1, feature `derive` | `Serialize` for `Settings` (snapshots, test requests) and `Deserialize` for protocol and configuration input | hand-written impls |
-| `serde_json` | 1, feature `preserve_order` | JSON values for LSP messages, settings sections and the test client; `lsp-server` and `gen-lsp-types` use it. `preserve_order` keeps the key order of `yaml.schemas`, which decides schema priority as in yls | none (already required by `lsp-server`) |
+| `serde_json` | 1, feature `preserve_order` | JSON values for LSP messages, settings sections and the test client; `lsp-server`, `gen-lsp-types` and the standalone Zed extension use it. `preserve_order` keeps the key order of `yaml.schemas`, which decides schema priority as in yls | none (already required by `lsp-server`) |
 | `toml` | 1.2, feature `preserve_order` | reads `.oxyaml.toml` and retains `yaml.schemas` registration order | `toml_edit` (CLI only reads configuration) |
 | `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
 | `libc` | 0.2 | Unix `O_NONBLOCK` keeps a schema open from blocking if the file is replaced with a FIFO | a metadata check alone leaves a race before open |
@@ -118,6 +118,8 @@ The single home of external dependency choices. Add a row before adding a depend
 | `cargo-fuzz` | tool, nightly | fuzz targets in `fuzz/` | `afl.rs` |
 | `cargo-dist` | 0.34 | release binaries, installers, checksums | hand-written release workflow |
 | `maturin` | 1.16 | PyPI wheel with `bindings = "bin"` | none |
+| `zed_extension_api` | 0.7 | Zed's Rust API for language server discovery, downloads and settings, used only in `editors/zed` | none |
+| `lzma-rs`, `tar` | 0.3, 0.4 | Extract the binary from cargo-dist `.tar.xz` releases in the Zed extension's WASM sandbox | native `xz` subprocess (adds an executable dependency) |
 
 ## Repository tooling
 - Toolchain: pinned in `rust-toolchain.toml` (also `rust-version` in `Cargo.toml`); bumped by a deliberate PR.
