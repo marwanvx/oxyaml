@@ -120,7 +120,10 @@ fn strip_comments(s: &str) -> String {
 #[must_use]
 pub fn parse_schema_json(content: &str) -> Option<serde_json::Value> {
     let content = content.strip_prefix('\u{feff}').unwrap_or(content);
-    serde_json::from_str(&strip_comments(content)).ok()
+    match parse_json(content) {
+        Json::Ok(value) => Some(value),
+        Json::Err { .. } => None,
+    }
 }
 
 /// Parses a schema as JSONC or, for `.yaml` and `.yml` URLs, as one YAML document.
@@ -196,6 +199,9 @@ fn value_json(
 }
 
 fn parse_json(content: &str) -> Json {
+    if let Ok(value) = serde_json::from_str(content) {
+        return Json::Ok(value);
+    }
     let cleaned = strip_comments(content);
     match serde_json::from_str::<serde_json::Value>(&cleaned) {
         Ok(v) => Json::Ok(v),

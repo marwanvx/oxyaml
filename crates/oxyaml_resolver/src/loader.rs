@@ -1,7 +1,6 @@
 //! `schemaRequestHandler` (`services/schemaRequestHandler.js`): the content of a schema URL.
 
 use std::collections::HashMap;
-use std::fs::{File, Metadata};
 use std::io::Read;
 use std::path::Path;
 use std::sync::{Arc, PoisonError, RwLock};
@@ -13,7 +12,7 @@ use serde_json::{Map, Value};
 use url::Url;
 
 use crate::http::{Http, MAX_BODY};
-use crate::paths::{EMPTY_SCHEMA_URL, SchemaUri};
+use crate::paths::{EMPTY_SCHEMA_URL, SchemaUri, open_regular_file};
 use crate::sources::{CatalogEntry, ClientAssociation};
 
 /// The client's `custom/schema/request` callback, registered by `yaml/registerCustomSchemaRequest`.
@@ -259,22 +258,7 @@ impl Loader {
 }
 
 fn read_schema_file(path: &Path) -> Option<String> {
-    let supported = |m: Metadata| m.is_file() && m.len() <= MAX_BODY;
-    if !supported(path.metadata().ok()?) {
-        return None;
-    }
-    let mut options = File::options();
-    options.read(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        // A path can become a FIFO between metadata and open.
-        options.custom_flags(libc::O_NONBLOCK);
-    }
-    let file = options.open(path).ok()?;
-    if !supported(file.metadata().ok()?) {
-        return None;
-    }
+    let (file, _) = open_regular_file(path, MAX_BODY)?;
     let mut bytes = Vec::new();
     (&file).take(MAX_BODY).read_to_end(&mut bytes).ok()?;
     if bytes.len() as u64 == MAX_BODY && file.metadata().ok()?.len() > MAX_BODY {

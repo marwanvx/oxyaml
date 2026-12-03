@@ -1,7 +1,7 @@
 //! HTTP fetches use a disk cache to support offline validation.
 
 use std::fs::{self, File};
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread::sleep;
@@ -13,6 +13,8 @@ use ureq::tls::{RootCerts, TlsConfig};
 use ureq::{Agent, Proxy};
 use url::Url;
 
+use crate::paths::open_regular_file;
+
 // shortcut: 20 s total request timeout, make it configurable if legitimate downloads exhaust it.
 const TIMEOUT: Duration = Duration::from_secs(20);
 // shortcut: read at most 64 MiB per response, stream content if a supported catalog exceeds this cap.
@@ -23,6 +25,7 @@ const MAX_REDIRECTS: u32 = 5;
 const MAX_RETRIES: u32 = 2;
 const BASE_DELAY_MS: u64 = 200;
 const MAX_DELAY_MS: u64 = 1000;
+const BATCH_CACHE_TTL: Duration = Duration::from_hours(1);
 
 /// An HTTP client with its disk cache.
 pub struct Http {
@@ -31,6 +34,7 @@ pub struct Http {
     proxy_addr: Option<String>,
     // shortcut: cached bodies have no eviction, add a disk budget when cache growth is a problem.
     cache: Option<PathBuf>,
+    batch_cache: bool,
 }
 
 impl Http {
@@ -62,6 +66,16 @@ impl Http {
             agent,
             proxy_addr,
             cache,
+            batch_cache: false,
+        }
+    }
+
+    /// An HTTP client for `oxyaml check` that uses fresh disk entries before making requests.
+    #[must_use]
+    pub fn for_batch(config: &HttpSettings, cache: Option<PathBuf>) -> Self {
+        Self {
+            batch_cache: true,
+            ..Self::new(config, cache)
         }
     }
 
@@ -78,8 +92,8 @@ impl Http {
         )
     }
 
-    /// The body of `url` (the schema store catalog, a schema, a CRD): fresh when the network answers, else the
-    /// copy cached by an earlier fetch.
+    /// The body of `url` (the schema store catalog, a schema, a CRD). Batch checks use fresh cache
+    /// entries first. Both modes fall back to the cache when a request fails.
     ///
     /// # Errors
     /// The message yls shows for a failed `xhr` when nothing is cached.
@@ -93,6 +107,12 @@ impl Http {
         deadline: Option<Instant>,
     ) -> Result<String, String> {
         let path = self.cache_path(url);
+        if self.batch_cache
+            && let Some(path) = path.as_deref()
+            && let Some(body) = read_batch_cache(path, url, Some(BATCH_CACHE_TTL))
+        {
+            return Ok(body);
+        }
         match self.get(url, deadline) {
             Ok(body) => {
                 if let Some(path) = path {
@@ -102,13 +122,12 @@ impl Http {
                 Ok(body)
             }
             Err(message) => path
-                .and_then(|path| fs::read_to_string(path).ok())
-                .and_then(|mut text| {
-                    if text.split_once('\n')?.0 != url {
-                        return None;
+                .and_then(|path| {
+                    if self.batch_cache {
+                        read_batch_cache(&path, url, None)
+                    } else {
+                        cache_body(fs::read_to_string(path).ok()?, url)
                     }
-                    text.drain(..=url.len());
-                    Some(text)
                 })
                 .ok_or(message),
         }
@@ -211,6 +230,30 @@ impl Http {
             other => other.to_string(),
         }
     }
+}
+
+fn read_batch_cache(path: &Path, url: &str, max_age: Option<Duration>) -> Option<String> {
+    let max_len = MAX_BODY + url.len() as u64 + 1;
+    let (file, metadata) = open_regular_file(path, max_len)?;
+    if let Some(max_age) = max_age
+        && metadata.modified().ok()?.elapsed().ok()? >= max_age
+    {
+        return None;
+    }
+    let mut text = String::new();
+    file.take(max_len + 1).read_to_string(&mut text).ok()?;
+    if text.len() as u64 > max_len {
+        return None;
+    }
+    cache_body(text, url)
+}
+
+fn cache_body(mut text: String, url: &str) -> Option<String> {
+    if text.split_once('\n')?.0 != url {
+        return None;
+    }
+    text.drain(..=url.len());
+    Some(text)
 }
 
 fn write_cache(path: &Path, url: &str, body: &str) -> io::Result<()> {

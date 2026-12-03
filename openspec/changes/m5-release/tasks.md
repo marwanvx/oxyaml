@@ -10,10 +10,10 @@
 - [x] 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## 3. Schema and edit speed
-- [ ] 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagnostics small ≤ 15 ms and parity replay unchanged.
+- [x] 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagnostics small ≤ 15 ms and parity replay unchanged.
 - [x] 3.2 Per-document validation cache and single line-index rebuild per didChange; verify edit → diagnostics small ≤ 10 ms, big ≤ 60 ms (after group 4 for big) and parity replay unchanged.
-- [ ] 3.3 Cold compile: callgrind profile of the Kubernetes and Kestra schemas, fix the top costs; verify cold open → diagnostics small in STATUS.md.
-- [ ] 3.4 `oxyaml check` throughput (Decision 4); verify ≥ 50× the harness on the corpus with the STATUS.md commands.
+- [x] 3.3 Cold compile: callgrind profile of the Kubernetes and Kestra schemas, fix the top costs; verify cold open → diagnostics small in STATUS.md.
+- [x] 3.4 `oxyaml check` throughput (Decision 4); verify ≥ 50× the harness on the corpus with the STATUS.md commands.
 
 ## 4. Parse speed
 - [x] 4.1 Callgrind profile of `parse` on big, read `wip/m1-1.7-parse-perf`; checkpoint per Decision 5; verify the plan and numbers in docs/notes/m5-parse.md.
@@ -24,7 +24,7 @@
 - [ ] 5.2 Allocator choice (Decision 6); verify peak RSS small ≤ 20 MB, big ≤ 150 MB with `drive.mjs` and no latency budget lost.
 
 ## 6. Release pipeline
-- [ ] 6.1 `dist init` with the distribution-spec targets, installers (shell, powershell, npm, homebrew), sha256 checksums and GitHub artifact attestations; verify a dry-run release on a tag in a fork/branch.
+- [x] 6.1 `dist init` with the distribution-spec targets, installers (shell, powershell, npm, homebrew), sha256 checksums and GitHub artifact attestations; verify a dry-run release on a tag in a fork/branch.
 - [ ] 6.2 PyPI wheel via maturin `bindings = "bin"`; verify `uvx oxyaml --version`.
 - [ ] 6.3 winget manifest; verify `winget install` from the manifest on Windows CI.
 - [ ] 6.4 Install smoke tests on Linux/macOS/Windows in CI; verify each installer.

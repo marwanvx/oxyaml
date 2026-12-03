@@ -73,6 +73,77 @@ Each value is the median of five sessions. Bold values exceed the [performance b
 
 Cold open → diagnostics took 203.2 ms on small and 623.3 ms on big.
 
+### M5 `oxyaml check` throughput (3.4, 2026-12-03)
+
+Baseline `fac710e0`, Rust 1.100.1, owner's Linux x86-64 workstation on CPUs `0-2,4-6`. The 4,202-file
+corpus and settings are the same as in M4. The baseline took 2.40 s on the full JSON run with an empty
+HTTP cache and 5.84 s on the following text run. The old policy fetched from the network on both runs.
+
+| Baseline input | Wall time (s) |
+|---|---:|
+| schemastore | 20.54 (remote timeout) |
+| CircleCI positive and negative tests | 1.08 |
+| Five Kestra test directories | 0.83 |
+| argo-cd / openapi-directory | 0.38 / 0.18 |
+| home-assistant / helm-charts | 0.04 / 0.03 |
+| ansible-examples, k8s-website, kubernetes, vscode, yaml-test-suite | 0.01 each |
+| awesome-compose, node, yls-fixtures | < 0.01 each |
+
+`strace -f -tt -T -e trace=futex,connect,poll,ppoll` on the CircleCI input showed one network fetch and five
+workers waiting about 1.04 s on the same schema result. A full-corpus `openat`/`futex` trace with the HTTP
+cache seeded and `HTTPS_PROXY=http://127.0.0.1:1` showed one load of each of the 257 schema JSON files.
+One Rayon worker started all five Kestra compilations in sequence, with peers idle for up to 2.33 s under
+tracing. With one file per stealable job, three paired runs with an immediately refused proxy and the same
+seeded cache went from 1.77–2.44 s to 1.43–1.53 s.
+
+| Release run | Wall time (s) | Speedup vs recorded 82 s |
+|---|---:|---:|
+| Empty HTTP cache, 2 runs | 1.83, 19.27 | 44.8×, 4.3× |
+| Fresh HTTP cache, immediately after each cold run | 1.62, 1.72 | 50.6×, 47.7× |
+| Fresh HTTP cache, one repeat per cache | 1.52, 1.61 | 53.9×, 50.9× |
+
+Median warm wall time was 1.615 s (50.8×). One warm run missed the 1.64 s budget. Warm peak RSS was
+470–496 MiB. A separate warm `strace -f -qq -e trace=network` captured zero network syscalls. The
+full before/after JSON diff was empty (4,202 files, 958 diagnostics), with 858 errors in text output.
+
+```sh
+bench=target/m5-check-throughput
+mkdir -p "$bench"
+cat > "$bench/offline.toml" <<'EOF'
+[yaml.schemaStore]
+enable = false
+[yaml.kubernetesCRDStore]
+enable = false
+EOF
+taskset -c 0-2,4-6 cargo build --release --locked --bin oxyaml
+# Build fac710e0 first and save its binary as "$bench/before" for the comparison.
+export XDG_CACHE_HOME
+XDG_CACHE_HOME=$(mktemp -d "$PWD/$bench/before-cache.XXXXXX")
+taskset -c 0-2,4-6 "$bench/before" check --config "$bench/offline.toml" --format json tools/corpus/data \
+  > "$bench/before.json"
+for run in 1 2; do
+  XDG_CACHE_HOME=$(mktemp -d "$PWD/$bench/cache.XXXXXX")
+  printf '%s\n' "$XDG_CACHE_HOME" > "$bench/cache-$run.path"
+  for temperature in cold warm; do
+    /usr/bin/time -q -f '%e wall %U user %S sys %M KiB RSS' \
+      taskset -c 0-2,4-6 target/release/oxyaml check --config "$bench/offline.toml" tools/corpus/data \
+      > "$bench/$run-$temperature.txt"
+  done
+done
+for run in 1 2; do
+  XDG_CACHE_HOME=$(cat "$bench/cache-$run.path")
+  /usr/bin/time -q -f '%e wall %U user %S sys %M KiB RSS' \
+    taskset -c 0-2,4-6 target/release/oxyaml check --config "$bench/offline.toml" tools/corpus/data \
+    > "$bench/$run-warm-repeat.txt"
+done
+taskset -c 0-2,4-6 target/release/oxyaml check --config "$bench/offline.toml" --format json tools/corpus/data \
+  > "$bench/oxyaml.json"
+diff -u "$bench/before.json" "$bench/oxyaml.json"
+```
+
+A check exits 1 when it reports errors. For the per-directory sample, use the same timed command with the
+baseline binary and each `tools/corpus/data/*` directory in place of `tools/corpus/data`.
+
 ## Audit 2026-12-03 (after M4)
 Whole-repo audit; all 15 findings fixed and merged (`62f48f0f`), each with a regression test; full parity unchanged (100% every recorded category; a 7-file code-actions timeout burst under load re-ran clean). Measured (`oxyaml check`, release, schemas off): a 50k-key flat map 48.8 s → 0.14 s; a 540 KB one-line flow map 40 s → 0.21 s; cached-catalog startup 355 → 84 ms. New intentional differences: docs/DIFFERENCES.md rows 18–23. Remaining: a schema fetch already in flight holds one fetch worker until its 20 s timeout.
 
@@ -91,9 +162,11 @@ Paired runs of `taskset -c 0-2,4-6 node tools/bench/gate.mjs -- <release binary>
 The small edit budget passes. The big edit budget remains open for parse-speed work.
 
 ## Open performance work (M5)
-- **CLI throughput** (M4 numbers above): 16× vs the 50× budget. A fresh run refetches remote modeline schemas and recompiles every schema; use the disk cache when fresh and cache compiled schemas, then find the serial wait (wall 5 s vs 7.5 s CPU on 6 threads).
-- **Schema load** (M2 numbers above): open→diag on small is ~600 ms, almost all of it compiling the 665 KB Kubernetes schema on
-  first use; budget 15 ms assumes a cached schema, so cache the compiled schema (per URI + content hash).
+- **CLI throughput** ([M5 numbers above](#m5-oxyaml-check-throughput-34-2026-12-03)). Median fresh-cache speedup is
+  50.8× on the 4,202-file corpus. The slowest warm run was 47.7×. The 10,000-file budget input is still unmeasured.
+- **Schema load**. The cold-open breakdown below measures compilation and the remote meta-schema request. The 15 ms
+  open→diag budget assumes the running server has already compiled the schema. Big edit→diag at the M4 baseline is
+  465 ms vs 60 ms with full re-validation on every edit.
 - **Parse** (budget 20 ms on big): whole parse 144–150 ms, CST build + drop 57–62 ms, 653.4M Ir
   (`target/release/examples/dump run tools/bench/results/big.yaml` after `cargo build --release -p oxyaml_syntax --example dump`;
   Ir: `cargo bench -p oxyaml_benchmark`). The CST build is instruction-bound (~190 Ir/byte at ~1 IPC): fewer instructions in
@@ -103,12 +176,77 @@ The small edit budget passes. The big edit budget remains open for parse-speed w
   mimalloc default 142/179 ms, 263–279 MB (open→diag/edit→diag, RSS on big). None wins both, so first shrink the tree and AST
   (~100 bytes per input byte), then pick the allocator.
 
+### Cold schema compile (M5 3.3, 2026-12-03)
+
+Linux x86-64, Core i7-2600, Rust 1.100.1, affinity `0-2,4-6`. Baseline `10683962` with the same example added.
+The compile times are medians of five fresh release processes. The example includes local file reads and times through
+`resolve_schema` returning. Callgrind counts the whole profiling process, including schema drop, without remote I/O.
+
+| Schema | Compile before (ms) | Compile after (ms) |
+|---|---:|---:|
+| Kubernetes Deployment | 13.4 | 8.4 |
+| Kestra 0.18.0 | 620.4 | 265.3 |
+| Kestra 0.18.1 | 599.2 | 266.4 |
+| Kestra 0.18.2 | 613.1 | 266.8 |
+| Kestra 0.18.3 | 624.3 | 267.4 |
+| Kestra 0.19.0 | 660.4 | 282.0 |
+
+| Callgrind sample | Before (Ir) | After (Ir) |
+|---|---:|---:|
+| Kubernetes Deployment | 69,323,027 | 36,187,459 |
+| Kestra 0.19.0 | 3,483,903,028 | 1,615,481,507 |
+
+The baseline spent about 24% of instructions discovering child schemas in each sample. The resolver now scans schema
+keywords once per visit, traverses borrowed entries in JS order, and shares URI strings. JSONC preprocessing runs only
+when plain JSON parsing fails, and meta-schema validation uses one reusable diagnostic pointer buffer.
+
+```sh
+cargo build --release -p oxyaml -p oxyaml_schema --bin oxyaml --example compile_schema
+cargo build --profile profiling -p oxyaml_schema --example compile_schema
+node tools/bench/gen.mjs
+# Repeat five times for deployment.json and each tools/corpus/data/schemastore/src/schemas/json/kestra-*.json.
+target/release/examples/compile_schema "$schema"
+# Profile deployment.json and kestra-0.19.0.json.
+valgrind --tool=callgrind --callgrind-out-file=target/schema.callgrind target/profiling/examples/compile_schema "$schema"
+callgrind_annotate --inclusive=yes --tree=calling target/schema.callgrind
+```
+
+The Deployment schema declares `http://json-schema.org/schema#`. The resolver fetches that alias to infer its draft.
+The controlled run seeds the alias response in a worktree-local disk cache and uses an immediately refused proxy.
+The server still compiles the Deployment schema on the first open of each process.
+
+| Small file, median of five (ms) | Before | After |
+|---|---:|---:|
+| Cold open→diag, cached meta-schema | 23.9 (23.0–28.7) | 20.2 (19.4–25.9) |
+| Warm open→diag, cached meta-schema | 5.0 | 5.1 |
+| Cold open→diag, default HTTP settings | 2,882.8 (1,792.1–18,077.1) | 4,965.7 (2,099.7–20,521.3) |
+
+The default cold-open runs still spend most of their time on the remote draft lookup. Both runs diagnosed the invalid
+`replicas` edit and reported zero errors on the initial open.
+
+```sh
+node tools/bench/drive.mjs --runs 5 tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
+bench_cache="$PWD/target/schema-bench-cache"
+mkdir -p "$bench_cache/oxyaml/http"
+{ printf '%s\n' 'https://json-schema.org/schema'; curl -fsSL https://json-schema.org/schema; } \
+  > "$bench_cache/oxyaml/http/2aacd48a4cf8679e.cache"
+XDG_CACHE_HOME="$bench_cache" HTTPS_PROXY=http://127.0.0.1:1 \
+  node tools/bench/drive.mjs --runs 5 tools/bench/results/small.yaml tools/bench/results/deployment.json -- target/release/oxyaml --stdio
+```
+
 ## Open infra work (repo public since 2026-12-02: Actions minutes are free, runners 4 vCPU/16 GB)
 Done: branch protection on main (8 required checks, no force push), auto-merge allowed, branches deleted on merge, secret
 scanning + push protection, Dependabot alerts and security fixes, private vulnerability reporting, CodeQL default setup.
 Since then (M5 1.1–1.3): `cargo xtask done` merges through auto-merge PRs and protection binds admins; an arm64 Linux
-test job; fuzzing on Actions (manual and per PR with ClusterFuzzLite). Next: release-plz + dist
-with artifact attestations and immutable releases.
+test job; fuzzing on Actions (manual and per PR with ClusterFuzzLite).
+Since then (M5 6.1): `cargo-dist` 0.34.0 configured in `dist-workspace.toml` and `.github/workflows/release.yml`
+(`allow-dirty = ["ci"]`, SHA-pinned actions with version comments, `workflow_dispatch` restricted to plan-only mode)
+for all 8 targets (`linux-{gnu,musl}`, `darwin`, `windows-msvc` on x86-64/aarch64), `shell`/`powershell`/`npm`/`homebrew`
+(`marwanvx/homebrew-tap`, formula `oxyaml`) installers, `sha256` checksums, and GitHub artifact attestations.
+Local verify (`taskset -c 0-2,4-6`): `dist plan`, `dist build --target=x86_64-unknown-linux-gnu --artifacts=local`
+(3m 41s, `oxyaml-x86_64-unknown-linux-gnu.tar.xz` 3.2 MB + `.sha256`), and `dist build --artifacts=global` (`oxyaml-installer.sh`,
+`oxyaml-installer.ps1`, `oxyaml.rb`, `oxyaml-npm-package.tar.gz`, `sha256.sum`).
+Next: release-plz + publish jobs (PyPI/winget/npm/tap) and immutable releases.
 
 ### CI wall time
 

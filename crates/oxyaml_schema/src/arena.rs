@@ -142,32 +142,38 @@ impl Arena {
     #[must_use]
     pub fn js_keys(&self, r: SchemaRef) -> Vec<Arc<str>> {
         let map = self.obj(r);
-        let mut indexed: Vec<(u32, Arc<str>)> = Vec::new();
-        let mut rest: Vec<Arc<str>> = Vec::with_capacity(map.len());
-        for k in map.keys() {
-            match array_index(k) {
-                Some(i) => indexed.push((i, k.clone())),
-                None => rest.push(k.clone()),
-            }
-        }
-        if indexed.is_empty() {
-            return rest;
-        }
-        indexed.sort_by_key(|(i, _)| *i);
-        indexed.into_iter().map(|(_, k)| k).chain(rest).collect()
+        let mut keys = Vec::with_capacity(map.len());
+        keys.extend(js_entries(map).map(|(key, _)| key.clone()));
+        keys
     }
 
-    /// `Object.values(val)` for an object or array; `None` for anything else.
-    pub(crate) fn values_of(&self, v: &Val) -> Option<Vec<Val>> {
-        match v {
-            Val::Obj(o) => Some(
-                self.js_keys(*o)
-                    .iter()
-                    .filter_map(|k| self.get(*o, k).cloned())
-                    .collect(),
-            ),
-            Val::Arr(a) => Some(self.arr(*a).to_vec()),
-            _ => None,
+    /// `schemaMapValues`: `Object.values` for an object or array.
+    pub(crate) fn values_of(&self, v: &Val) -> impl Iterator<Item = &Val> {
+        let (object, items) = match v {
+            Val::Obj(o) => (Some(self.obj(*o)), &[][..]),
+            Val::Arr(a) => (None, self.arr(*a)),
+            _ => (None, &[][..]),
+        };
+        object
+            .into_iter()
+            .flat_map(js_entries)
+            .map(|(_, value)| value)
+            .chain(items)
+    }
+
+    /// Copies own properties absent from the target, in JS enumeration order.
+    pub(crate) fn copy_missing(
+        &mut self,
+        target: SchemaRef,
+        source: SchemaRef,
+        skip: Option<&str>,
+    ) {
+        if let Ok([target, source]) = self.objs.get_disjoint_mut([target.index(), source.index()]) {
+            for (key, value) in js_entries(source) {
+                if skip != Some(key.as_ref()) {
+                    target.entry(key.clone()).or_insert_with(|| value.clone());
+                }
+            }
         }
     }
 
@@ -283,6 +289,20 @@ impl Arena {
                 .join(","),
         }
     }
+}
+
+/// Borrowed entries in JS own-property order.
+pub(crate) fn js_entries(map: &Map) -> impl Iterator<Item = (&Arc<str>, &Val)> {
+    let mut indexed: Vec<_> = map
+        .iter()
+        .filter_map(|(key, value)| array_index(key).map(|index| (index, (key, value))))
+        .collect();
+    indexed.sort_unstable_by_key(|(index, _)| *index);
+    let has_indices = !indexed.is_empty();
+    indexed.into_iter().map(|(_, entry)| entry).chain(
+        map.iter()
+            .filter(move |(key, _)| !has_indices || array_index(key).is_none()),
+    )
 }
 
 /// A canonical array index key (`"0"`, `"17"`; not `"01"` or `"-1"`), which JS orders before other keys.

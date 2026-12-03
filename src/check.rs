@@ -218,6 +218,9 @@ fn check_paths(
 ) -> Vec<Result<FileDiagnostics>> {
     paths
         .into_par_iter()
+        // Adjacent files can trigger separate, expensive schema compilations. Keep each file
+        // stealable so a worker does not have to finish a whole chunk after its peers go idle.
+        .with_max_len(1)
         .map(|path| {
             let result = catch_unwind(AssertUnwindSafe(|| check(path.clone())));
             result.unwrap_or_else(|_| Err(anyhow!("check {}: validation panicked", path.display())))
