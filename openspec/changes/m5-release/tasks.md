@@ -1,7 +1,7 @@
 # Tasks
 
 ## 1. Infra
-- [ ] 1.1 `cargo xtask done` pushes the task branch and opens a PR with auto-merge instead of pushing main; then enforce branch protection for admins; verify a task merges through its PR with all 8 checks.
+- [x] 1.1 `cargo xtask done` pushes the task branch and opens a PR with auto-merge instead of pushing main; then enforce branch protection for admins; verify a task merges through its PR with all 8 checks.
 - [ ] 1.2 CI speed: mold linker and sccache in ci.yml, `ubuntu-24.04-arm` in the test matrix; verify CI wall time before/after in STATUS.md.
 - [ ] 1.3 Fuzzing on Actions: manual `gh workflow run fuzz.yml` and PR fuzzing with ClusterFuzzLite; verify one run of each.
 
