@@ -35,8 +35,9 @@ In every other file, `openspec` means the OpenSpec command above.
 
 ## Agents and cost
 - The orchestrator (Opus) leads: plans, briefs, checks, merges; it works hands-on only when no agent can. Fully specified
-  tasks go to one fresh agent each, never one resumed across tasks, in this order: Codex `gpt-6.2-sol` at xhigh; agy when
-  Sol is at its usage limit; a Sonnet subagent only when both are. Brief: task id and text, spec section, the exact
+  tasks go to one fresh agent each, never one resumed across tasks, routed by strength: Codex `gpt-6.2-sol` xhigh for ports,
+  parity fixes and build/test loops; agy (Gemini 4 Hydrogen) for refactors, test-suite ports, mismatch triage, tasks Sol
+  failed, and whenever Sol is at its usage limit; a Sonnet subagent only when both are at their limits. Brief: task id and text, spec section, the exact
   files to read and the yls source to translate, done-criteria, verification command, a cap ("at most ~60 tool calls,
   batch commands"). Report: at most 15 lines, plus every deviation, surprising oracle behaviour and open risk in full.
 - Check depth follows what automatic checks cannot see. Code equal to the oracle on a corpus gets its diff stat, API and
@@ -58,7 +59,7 @@ In every other file, `openspec` means the OpenSpec command above.
 - Untrusted input (YAML aliases, schema `$ref`s): no recursion without a visited set or a limit; test harness limits
   (stack, timeouts) on CI, not only locally.
 - Subagents ignore tool-call caps (276, 326, then 277 against a stated hard cap of 150): split work by size (one feature, < ~1 k JS lines per agent) instead of trusting a cap.
-- Build hygiene: each git worktree builds into its own `target/` (cargo hashes workspace members without their path, so worktrees sharing one target dir overwrite each other's artifacts: stale binaries, "never executed" tests); never a target dir or CARGO_HOME in /tmp (tmpfs = RAM); agents and long builds under `nice -n 10`; keep incremental on; delete a worktree (and its target) once merged.
+- Build hygiene: each git worktree builds into its own `target/` (cargo hashes workspace members without their path, so worktrees sharing one target dir overwrite each other's artifacts: stale binaries, "never executed" tests); never a target dir or CARGO_HOME in /tmp (tmpfs = RAM); agents run without `nice` (owner wants them fast); keep incremental on; delete a worktree (and its target) once merged.
 - The repo is public: Actions minutes are free, so long jobs (1 h fuzz, full parity, cross-OS checks) run on GitHub
   (`gh workflow run …`), not on the owner's machine; see STATUS.md "Open infra work".
 - Disk: target/ grows by one build unit per worktree and commit (483 stale `oxyaml` units = 17 GB on 2026-12-03); the cure is GC, not slower builds: delete workspace-crate dirs in `target/debug/build/<crate>/` not modified for 90 min, and `profile.dev` keeps debug info small. `ld … Bus error` = disk full.
