@@ -8,6 +8,7 @@ use crate::code_lens;
 use crate::completion;
 use crate::diagnostics;
 use crate::document_sync;
+use crate::formatting;
 use crate::hover;
 use crate::navigation;
 use crate::on_type;
@@ -69,6 +70,9 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentDocumentLink {
         return Some(RequestRoute::Background(navigation::document_link));
+    }
+    if method == LspRequestMethod::TextDocumentFormatting {
+        return Some(RequestRoute::Background(formatting::formatter_handler));
     }
     if method == LspRequestMethod::TextDocumentOnTypeFormatting {
         return Some(RequestRoute::Background(on_type::format_on_type));

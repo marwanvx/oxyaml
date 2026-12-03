@@ -10,8 +10,9 @@ use oxyaml_settings::Settings;
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
-use crate::capabilities::PositionEncoding;
+use crate::capabilities::{PositionEncoding, formatting_registers};
 use crate::documents::Documents;
+use crate::formatting::FormatterRegistration;
 use crate::limit_warnings::LimitWarnings;
 use crate::outgoing::{ClientContent, Outgoing, Purpose};
 use crate::routes::BackgroundRequest;
@@ -41,10 +42,9 @@ pub(crate) enum InternalEvent {
 pub(crate) struct ClientSupport {
     /// `workspace.configuration`: the server may pull settings with `workspace/configuration`.
     pub(crate) configuration: bool,
-    /// yls registers for `didChangeConfiguration` only when this is set, and keys it on
-    /// `textDocument.formatting.dynamicRegistration` (not on the capability of the registered
-    /// method). Mirrored because a client can observe it.
-    pub(crate) registers_config_changes: bool,
+    /// `textDocument.formatting.dynamicRegistration`: yls uses this for formatting and
+    /// `didChangeConfiguration` registrations.
+    pub(crate) formatting_registers: bool,
     /// `workspace.didChangeWatchedFiles.dynamicRegistration`: yls follows `workspace/didChangeWorkspaceFolders` only
     /// when this is set (`yamlServerInit.js` keys it on that capability).
     pub(crate) workspace_folder_changes: bool,
@@ -70,12 +70,6 @@ impl ClientSupport {
             .as_ref()
             .and_then(|workspace| workspace.configuration)
             .unwrap_or(false);
-        let formatting_registers = capabilities
-            .text_document
-            .as_ref()
-            .and_then(|text_document| text_document.formatting.as_ref())
-            .and_then(|formatting| formatting.dynamic_registration)
-            .unwrap_or(false);
         Self {
             configuration,
             workspace_folder_changes: capabilities
@@ -84,7 +78,7 @@ impl ClientSupport {
                 .and_then(|workspace| workspace.did_change_watched_files.as_ref())
                 .and_then(|watched| watched.dynamic_registration)
                 .unwrap_or(false),
-            registers_config_changes: configuration && formatting_registers,
+            formatting_registers: formatting_registers(capabilities),
             pull_diagnostics: capabilities
                 .text_document
                 .as_ref()
@@ -134,6 +128,7 @@ pub(crate) struct Session {
     pub(crate) settings: Arc<Settings>,
     /// Requests the server sent to the client and has not seen answered.
     pub(crate) outgoing: Outgoing,
+    pub(crate) formatter_registration: FormatterRegistration,
     /// The open documents.
     pub(crate) documents: Documents,
     /// The pending `yaml/resultLimitReached` notifications.
@@ -205,6 +200,7 @@ impl Session {
             schema_selection_supported: false,
             limit_warnings: LimitWarnings::new(sender),
             outgoing,
+            formatter_registration: FormatterRegistration::default(),
             documents: Documents::default(),
             jobs: Jobs::default(),
             fetch_tx: None,
@@ -302,6 +298,7 @@ impl Session {
             settings: Arc::clone(&self.settings),
             schemas: Arc::clone(&self.schemas),
             client: Arc::clone(self.outgoing.content()),
+            configuration: self.client.configuration,
             documents: self.documents.clone(),
             hierarchical_document_symbols: self.client.hierarchical_document_symbols,
             completion_snippet_support: self.client.completion_snippet_support,
@@ -313,11 +310,16 @@ impl Session {
 
 /// The part of the session a background task may read.
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "one flag per client capability that background handlers read"
+)]
 pub(crate) struct Snapshot {
     pub(crate) position_encoding: PositionEncoding,
     pub(crate) settings: Arc<Settings>,
     pub(crate) schemas: Arc<SchemaState>,
     pub(crate) client: Arc<ClientContent>,
+    pub(crate) configuration: bool,
     pub(crate) documents: Documents,
     pub(crate) hierarchical_document_symbols: bool,
     pub(crate) completion_snippet_support: bool,

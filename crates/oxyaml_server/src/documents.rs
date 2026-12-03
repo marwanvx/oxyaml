@@ -22,6 +22,7 @@ pub(crate) struct Document {
     id: u64,
     text: String,
     version: i32,
+    language_id: String,
     line_index: LineIndex,
     /// Advanced by every edit, so work started for an older version sees its token cancelled.
     generation: Generation,
@@ -34,12 +35,13 @@ pub(crate) struct Document {
 }
 
 impl Document {
-    pub(crate) fn new(text: String, version: i32) -> Self {
+    pub(crate) fn new(text: String, version: i32, language_id: String) -> Self {
         let line_index = LineIndex::new(&text);
         Self {
             id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
             text,
             version,
+            language_id,
             line_index,
             generation: Generation::default(),
             parses: Mutex::default(),
@@ -95,6 +97,10 @@ impl Document {
         self.version
     }
 
+    pub(crate) fn language_id(&self) -> &str {
+        &self.language_id
+    }
+
     pub(crate) const fn line_index(&self) -> &LineIndex {
         &self.line_index
     }
@@ -145,6 +151,7 @@ impl Document {
             id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
             text,
             version,
+            language_id: self.language_id.clone(),
             line_index,
             generation: self.generation.clone(),
             parses: Mutex::default(),
@@ -160,7 +167,7 @@ mod tests {
 
     #[test]
     fn parse_is_shared_per_version_and_options() {
-        let doc = Document::new("a: 1\n".to_owned(), 1);
+        let doc = Document::new("a: 1\n".to_owned(), 1, "yaml".to_owned());
         let options = ParseOptions::default();
         assert!(Arc::ptr_eq(&doc.parsed(&options), &doc.parsed(&options)));
         let edit = TextDocumentContentChangeEvent::TextDocumentContentChangeWholeDocument(
@@ -174,7 +181,7 @@ mod tests {
 
     #[test]
     fn concurrent_callers_share_one_parse() {
-        let doc = Document::new("a: 1\n".repeat(20_000), 1);
+        let doc = Document::new("a: 1\n".repeat(20_000), 1, "yaml".to_owned());
         let options = ParseOptions::default();
         let (a, b) = std::thread::scope(|s| {
             let a = s.spawn(|| doc.parsed(&options));
@@ -186,7 +193,7 @@ mod tests {
 
     #[test]
     fn a_new_diagnostics_run_cancels_the_previous_one() {
-        let doc = Document::new("a: 1\n".to_owned(), 1);
+        let doc = Document::new("a: 1\n".to_owned(), 1, "yaml".to_owned());
         let first = doc.diagnostics_token();
         let second = doc.diagnostics_token();
         assert!(first.is_cancelled());

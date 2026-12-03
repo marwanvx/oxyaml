@@ -12,6 +12,7 @@ mod diagnostics;
 mod document_sync;
 mod documents;
 mod error;
+mod formatting;
 mod hover;
 mod ide_bridge;
 mod lifecycle;
