@@ -169,15 +169,10 @@ impl YamlCodeActions<'_> {
             if !processed.insert(range.start.line) {
                 continue;
             }
-            let line = self
-                .text
-                .line_with_break(range.start.line as usize)
-                .unwrap_or(self.text.text());
-            let start =
-                column_to_byte(line, range.start.col, self.text.unit()).unwrap_or(line.len());
+            let start = self.text.offset_at(range.start);
             let width = range.end.col.saturating_sub(range.start.col);
             let replaced = if range.start.col <= range.end.col {
-                line[start..]
+                self.text.text()[start..]
                     .bytes()
                     .take(width as usize + 1)
                     .take_while(|b| *b == b'\t')
@@ -254,15 +249,7 @@ impl YamlCodeActions<'_> {
                 self.text.offset_at(range.start),
                 self.text.offset_at(range.end),
             );
-            let line = self
-                .text
-                .line_with_break(range.end.line as usize)
-                .unwrap_or(self.text.text());
-            range.end.col = get_first_non_whitespace_character_after_offset(
-                line,
-                range.end.col,
-                self.text.unit(),
-            );
+            range.end.col = get_first_non_whitespace_character_after_offset(&self.text, range.end);
             let mut action = self.quick_fix(
                 &format!("Delete unused anchor: {actual}"),
                 range,
@@ -618,30 +605,12 @@ fn indent_edit(line: u32, start: usize, end: usize, new_text: String) -> TextEdi
     }
 }
 
-fn column_to_byte(line: &str, col: u32, unit: oxyaml_syntax::ColumnUnit) -> Option<usize> {
-    if unit == oxyaml_syntax::ColumnUnit::Utf8 {
-        return Some(col as usize).filter(|offset| line.is_char_boundary(*offset));
-    }
-    let mut units = 0;
-    line.char_indices().find_map(|(offset, ch)| {
-        let at = units;
-        units += ch.len_utf16();
-        (at == col as usize).then_some(offset)
-    })
-}
-
 /// `getFirstNonWhitespaceCharacterAfterOffset` in yls `utils/strings.ts`.
-fn get_first_non_whitespace_character_after_offset(
-    line: &str,
-    col: u32,
-    unit: oxyaml_syntax::ColumnUnit,
-) -> u32 {
-    let col = col.saturating_add(1);
-    let Some(start) = column_to_byte(line, col, unit) else {
-        return col;
-    };
+fn get_first_non_whitespace_character_after_offset(text: &Text<'_>, at: LineCol) -> u32 {
+    let col = at.col.saturating_add(1);
+    let start = text.offset_at(LineCol { line: at.line, col });
     col.saturating_add(as_column(
-        line[start..]
+        text.text()[start..]
             .bytes()
             .take_while(|b| matches!(b, b' ' | b'\t'))
             .count(),

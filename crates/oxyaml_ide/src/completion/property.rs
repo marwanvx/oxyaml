@@ -16,6 +16,7 @@ use super::insert_text::{
     reindex_snippets,
 };
 use crate::cursor::{SchemaMatches, completion_documentation, non_empty_description, string_array};
+use crate::edits::range_json;
 
 use super::value::{ValueTypes, is_composite};
 
@@ -768,10 +769,7 @@ fn set_text_edit(item: &mut Value, text: &str, context: &CompletionContext<'_>, 
     if force || context.overwrite_range.start.line == context.overwrite_range.end.line {
         item["textEdit"] = json!({
             "newText": text,
-            "range": {
-                "start": {"line": context.overwrite_range.start.line, "character": context.overwrite_range.start.col},
-                "end": {"line": context.overwrite_range.end.line, "character": context.overwrite_range.end.col}
-            }
+            "range": range_json(context.overwrite_range)
         });
     }
 }

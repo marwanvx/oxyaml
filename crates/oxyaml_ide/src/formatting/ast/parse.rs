@@ -61,7 +61,7 @@ pub fn parse_with(text: &str, options: ParseOptions) -> Result<Ast, YamlSyntaxEr
     };
     with_composed_cst(text, options, |parsed, documents| {
         let lines = parsed
-            .line_index()
+            .line_index(text)
             .unwrap_or_else(|| oxyaml_syntax::LineIndex::new(text));
         let mut context = Context::new(text, lines);
         for document in &documents {

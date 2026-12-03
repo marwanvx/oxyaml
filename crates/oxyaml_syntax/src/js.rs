@@ -158,6 +158,63 @@ pub fn decode_uri_component(input: &str) -> Result<String, ()> {
     Ok(out)
 }
 
+/// `percentDecode` in `vscode-uri` `src/uri.ts`.
+#[must_use]
+pub fn percent_decode(input: &str) -> String {
+    if !input.contains('%') {
+        return input.to_owned();
+    }
+    let bytes = input.as_bytes();
+    let mut out = String::with_capacity(input.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%'
+            && i + 2 < bytes.len()
+            && bytes[i + 1].is_ascii_alphanumeric()
+            && bytes[i + 2].is_ascii_alphanumeric()
+        {
+            let start = i;
+            while i + 2 < bytes.len()
+                && bytes[i] == b'%'
+                && bytes[i + 1].is_ascii_alphanumeric()
+                && bytes[i + 2].is_ascii_alphanumeric()
+            {
+                i += 3;
+            }
+            decode_uri_component_graceful(&input[start..i], &mut out);
+        } else {
+            let ch = input[i..].chars().next().unwrap_or_default();
+            out.push(ch);
+            i += ch.len_utf8();
+        }
+    }
+    out
+}
+
+/// `decodeURIComponentGraceful` in `vscode-uri` `src/uri.ts` leaves triplets up through the last
+/// decoding error literal. Finding the valid suffix avoids recursive retries on untrusted input.
+fn decode_uri_component_graceful(hex_run: &str, out: &mut String) {
+    let bytes: Vec<_> = hex_run
+        .as_bytes()
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .map(|triplet| {
+            std::str::from_utf8(&triplet[1..])
+                .ok()
+                .and_then(|hex| u8::from_str_radix(hex, 16).ok())
+                .unwrap_or(0xff)
+        })
+        .collect();
+    let suffix = bytes
+        .utf8_chunks()
+        .last()
+        .filter(|chunk| chunk.invalid().is_empty())
+        .map_or("", |chunk| chunk.valid());
+    out.push_str(&hex_run[..hex_run.len() - suffix.len() * 3]);
+    out.push_str(suffix);
+}
+
 /// The byte offset reached by moving `units` UTF-16 code units forward from byte offset `at` of `text` (upstream's
 /// `offset += source.length` when `source` is not where the text continues). Past the end each unit counts one byte;
 /// an index inside a surrogate pair is the end of the pair.
@@ -391,6 +448,11 @@ mod tests {
         assert!(decode_uri_component("%C3").is_err());
         assert!(decode_uri_component("%C0%80").is_err());
         assert!(decode_uri_component("%ED%A0%80").is_err());
+        assert_eq!(percent_decode("a%20b%C3%A9"), "a b\u{e9}");
+        assert_eq!(percent_decode("%C3%ZZ%C3%A9"), "%C3%ZZ\u{e9}");
+        assert_eq!(percent_decode("%F0%9F%98%80"), "😀");
+        assert_eq!(percent_decode("%C3%20%C3%A9"), "%C3 \u{e9}");
+        assert_eq!(percent_decode("%"), "%");
     }
 
     #[test]

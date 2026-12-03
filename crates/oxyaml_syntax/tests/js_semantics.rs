@@ -1,5 +1,8 @@
 //! Cases where eemeli/yaml's behaviour comes from JavaScript itself (verified against the oracle with node).
 
+use std::fmt::Write as _;
+use std::time::{Duration, Instant};
+
 use oxyaml_syntax::{ErrorCode, Node, NodeKind, ParseOptions, ScalarValue, YamlDocument, parse};
 
 fn doc(text: &str) -> YamlDocument {
@@ -96,4 +99,52 @@ fn deep_nesting_is_cut_off_instead_of_overflowing_the_stack() {
                 .any(|e| e.code == ErrorCode::ResourceExhaustion)
         );
     }
+}
+
+#[test]
+fn fifty_thousand_flat_keys_parse_linearly() {
+    let mut input = String::with_capacity(50_000 * 14);
+    for i in 0..50_000 {
+        let _ = writeln!(input, "k{i}: {i}");
+    }
+    let start = Instant::now();
+    let d = doc(&input);
+    let elapsed = start.elapsed();
+    let budget = if cfg!(debug_assertions) {
+        Duration::from_secs(3)
+    } else {
+        Duration::from_secs(1)
+    };
+    assert!(elapsed < budget, "50k keys took {elapsed:?}");
+    assert!(d.errors.is_empty(), "{:?}", d.errors);
+    let NodeKind::Map(map) = &d.contents.as_ref().unwrap().kind else {
+        panic!("expected map");
+    };
+    assert_eq!(map.items.len(), 50_000);
+}
+
+#[test]
+fn large_mapping_duplicate_keys_preserve_js_strict_eq_across_hash_threshold() {
+    let mut block = String::new();
+    for i in 0..20 {
+        let _ = writeln!(block, "u{i}: {i}");
+    }
+    block.push_str(
+        "1: a\n0x1: b\n1.0: c\n\"1\": d\n.nan: e\n.nan: f\n0: g\n-0: h\n~: i\nnull: j\n\
+         !!binary R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7: k\n\
+         !!binary R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7: l\n\
+         !!timestamp 2020-01-01: m\n!!timestamp 2020-01-01: n\n!!merge <<: o\n!!merge <<: p\n",
+    );
+    // 1==0x1==1.0 (2), 0==-0 (1), ~==null (1) => 4 duplicates; binary/timestamp/merge/nan never collide
+    assert_eq!(duplicate_errors(&block), 4);
+
+    let mut flow = String::from("{");
+    for i in 0..25 {
+        if i > 0 {
+            flow.push_str(", ");
+        }
+        let _ = write!(flow, "k{i}: {i}");
+    }
+    flow.push_str(", k7: 99, .nan: 1, .nan: 2, 0: a, -0: b}");
+    assert_eq!(duplicate_errors(&flow), 2);
 }

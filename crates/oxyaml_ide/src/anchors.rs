@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use oxyaml_syntax::{Anchor, ColumnUnit, Node, NodeKind, Pair, ScalarValue, YamlDocument, js_trim};
+use oxyaml_syntax::{Anchor, Node, NodeKind, Pair, ScalarValue, YamlDocument, js_trim};
 
 use crate::doc_text::{Text, to_size};
 
@@ -307,17 +307,13 @@ fn find_closest_node<'a>(
     let line_start = text.line_start(position.line as usize);
     let char_byte = text.offset_at(position);
     let prefix = text.text().get(line_start..char_byte).unwrap_or("");
-    let mut indentation = 0_u32;
-    for ch in prefix.chars() {
-        if ch != ' ' && ch != '\t' {
-            break;
-        }
-        let width = match text.unit() {
-            ColumnUnit::Utf8 => ch.len_utf8(),
-            ColumnUnit::Utf16 => ch.len_utf16(),
-        };
-        indentation += u32::try_from(width).unwrap_or(1);
-    }
+    let indentation = u32::try_from(
+        prefix
+            .bytes()
+            .take_while(|b| matches!(b, b' ' | b'\t'))
+            .count(),
+    )
+    .unwrap_or(u32::MAX);
 
     if indentation == position.col {
         return match proper_parent_by_indentation(

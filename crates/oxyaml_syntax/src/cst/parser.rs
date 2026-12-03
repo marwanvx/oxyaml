@@ -140,10 +140,10 @@ pub struct ParseResult<'a> {
 impl ParseResult<'_> {
     /// A line index built from the parser's `LineCounter` callbacks, when enabled.
     #[must_use]
-    pub fn line_index(&self) -> Option<crate::LineIndex> {
+    pub fn line_index(&self, text: &str) -> Option<crate::LineIndex> {
         self.line_starts
             .as_deref()
-            .map(crate::LineIndex::from_parser_starts)
+            .map(|starts| crate::LineIndex::from_parser_starts(text, starts))
     }
 }
 

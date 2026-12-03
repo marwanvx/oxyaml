@@ -20,15 +20,6 @@ pub enum ColumnUnit {
     Utf16,
 }
 
-impl ColumnUnit {
-    fn width(self, ch: char) -> usize {
-        match self {
-            Self::Utf8 => ch.len_utf8(),
-            Self::Utf16 => ch.len_utf16(),
-        }
-    }
-}
-
 /// A zero-based line and a column in a [`ColumnUnit`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LineCol {
@@ -36,11 +27,14 @@ pub struct LineCol {
     pub col: u32,
 }
 
-/// The start offset of every line of one text. Rebuild it when the text changes; every conversion
-/// takes the text it was built from.
+/// The start offset of every line of one text, plus cumulative non-ASCII widths for O(log W)
+/// UTF-16 conversions (O(1) on pure-ASCII texts). Rebuild it when the text changes; every
+/// conversion takes the text it was built from.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LineIndex {
     line_starts: Vec<TextSize>,
+    /// Cumulative `(byte_end, excess)` for non-ASCII chars, where `excess = utf8_bytes - utf16_units`.
+    wide: Vec<(TextSize, TextSize)>,
 }
 
 impl LineIndex {
@@ -60,13 +54,51 @@ impl LineIndex {
             }
             index += 1;
         }
-        Self { line_starts }
+        Self {
+            line_starts,
+            wide: compute_wide(text),
+        }
     }
 
-    pub(crate) fn from_parser_starts(starts: &[usize]) -> Self {
+    pub(crate) fn from_parser_starts(text: &str, starts: &[usize]) -> Self {
         Self {
             line_starts: starts.iter().copied().map(offset).collect(),
+            wide: compute_wide(text),
         }
+    }
+
+    /// Cumulative UTF-16 code units before `byte` (assuming `byte` is on a UTF-8 char boundary).
+    #[must_use]
+    pub fn utf16_offset(&self, byte: usize) -> usize {
+        if self.wide.is_empty() {
+            return byte;
+        }
+        let past = self
+            .wide
+            .partition_point(|&(end, _)| usize::from(end) <= byte);
+        byte - past
+            .checked_sub(1)
+            .map_or(0, |i| usize::from(self.wide[i].1))
+    }
+
+    /// Byte offset of global UTF-16 code unit offset `utf16_offset`, clamped to `text.len()` and
+    /// snapped to the start of the enclosing character when landing inside a surrogate pair.
+    #[must_use]
+    pub fn byte_at_utf16(&self, text: &str, utf16_offset: usize) -> usize {
+        if self.wide.is_empty() {
+            return utf16_offset.min(text.len());
+        }
+        let past = self.wide.partition_point(|&(end, excess)| {
+            usize::from(end) - usize::from(excess) <= utf16_offset
+        });
+        let excess_before = past
+            .checked_sub(1)
+            .map_or(0, |i| usize::from(self.wide[i].1));
+        let mut byte = utf16_offset.saturating_add(excess_before).min(text.len());
+        while !text.is_char_boundary(byte) {
+            byte -= 1;
+        }
+        byte
     }
 
     /// The raw line containing a byte offset and its starting byte, without LSP end-of-line clamping.
@@ -101,16 +133,25 @@ impl LineIndex {
             .get(at.line as usize + 1)
             .map_or(text.len(), |&start| usize::from(start));
         let start = usize::from(line_start);
-        let mut end = start;
-        let mut columns = 0_usize;
-        for ch in text[start..next_line].chars() {
-            let width = unit.width(ch);
-            if columns + width > at.col as usize {
-                break;
+        let end = match unit {
+            ColumnUnit::Utf8 => {
+                let mut end = start.saturating_add(at.col as usize).min(next_line);
+                while !text.is_char_boundary(end) {
+                    end -= 1;
+                }
+                end
             }
-            columns += width;
-            end += ch.len_utf8();
-        }
+            ColumnUnit::Utf16 => {
+                if self.wide.is_empty() {
+                    start.saturating_add(at.col as usize).min(next_line)
+                } else {
+                    let start_u16 = self.utf16_offset(start);
+                    let next_u16 = self.utf16_offset(next_line);
+                    let target_u16 = start_u16.saturating_add(at.col as usize).min(next_u16);
+                    self.byte_at_utf16(text, target_u16)
+                }
+            }
+        };
         offset(before_line_break(text, end, start))
     }
 
@@ -128,7 +169,10 @@ impl LineIndex {
             - 1;
         let start = usize::from(self.line_starts[line]);
         let at = before_line_break(text, at, start);
-        let col: usize = text[start..at].chars().map(|ch| unit.width(ch)).sum();
+        let col = match unit {
+            ColumnUnit::Utf8 => at - start,
+            ColumnUnit::Utf16 => self.utf16_offset(at) - self.utf16_offset(start),
+        };
         LineCol {
             line: u32::try_from(line).unwrap_or(u32::MAX),
             col: u32::try_from(col).unwrap_or(u32::MAX),
@@ -164,6 +208,20 @@ fn before_line_break(text: &str, mut at: usize, line_start: usize) -> usize {
         at -= 1;
     }
     at
+}
+
+fn compute_wide(text: &str) -> Vec<(TextSize, TextSize)> {
+    if text.is_ascii() {
+        return Vec::new();
+    }
+    let mut excess = 0usize;
+    text.char_indices()
+        .filter(|(_, c)| !c.is_ascii())
+        .map(|(byte, c)| {
+            excess += c.len_utf8() - c.len_utf16();
+            (offset(byte + c.len_utf8()), offset(excess))
+        })
+        .collect()
 }
 
 fn offset(value: usize) -> TextSize {
@@ -248,5 +306,56 @@ mod tests {
                 assert_eq!(index.snap(text, at), round_trip, "{text:?} at {at:?}");
             }
         }
+    }
+
+    #[test]
+    fn utf16_offset_and_byte_at_utf16_handle_surrogate_pairs() {
+        let text = "a😀é\r\nb";
+        let index = LineIndex::new(text);
+        assert_eq!(index.utf16_offset(0), 0);
+        assert_eq!(index.utf16_offset(1), 1);
+        assert_eq!(index.utf16_offset(5), 3);
+        assert_eq!(index.utf16_offset(7), 4);
+        assert_eq!(index.utf16_offset(10), 7);
+        assert_eq!(index.byte_at_utf16(text, 0), 0);
+        assert_eq!(index.byte_at_utf16(text, 1), 1);
+        assert_eq!(index.byte_at_utf16(text, 2), 1); // snaps inside surrogate pair
+        assert_eq!(index.byte_at_utf16(text, 3), 5);
+        assert_eq!(index.byte_at_utf16(text, 4), 7);
+        assert_eq!(index.byte_at_utf16(text, 99), text.len());
+    }
+
+    #[test]
+    fn long_single_line_conversions_are_sublinear() {
+        use std::fmt::Write as _;
+        use std::time::{Duration, Instant};
+
+        let mut ascii = String::from("{");
+        for i in 0..45_000 {
+            if i > 0 {
+                ascii.push_str(", ");
+            }
+            let _ = write!(ascii, "k{i}: {i}");
+        }
+        ascii.push('}');
+        assert!(ascii.len() > 500_000);
+
+        let unicode = "😀é".repeat(50_000);
+
+        let start = Instant::now();
+        for text in [&ascii, &unicode] {
+            let index = LineIndex::new(text);
+            let step = (text.len() / 20_000).max(1);
+            for offset in (0..text.len()).step_by(step) {
+                for unit in [U8, U16] {
+                    let pos =
+                        index.line_col(text, TextSize::new(u32::try_from(offset).unwrap()), unit);
+                    let back = usize::from(index.offset(text, pos, unit));
+                    assert!(back <= offset);
+                }
+            }
+        }
+        let elapsed = start.elapsed();
+        assert!(elapsed < Duration::from_secs(1), "took {elapsed:?}");
     }
 }
