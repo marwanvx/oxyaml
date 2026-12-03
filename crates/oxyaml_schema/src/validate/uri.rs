@@ -1,7 +1,7 @@
 //! The parts of `vscode-uri` the validator uses: `URI.parse(value)` (non-strict) for `format: uri`, and
 //! `URI.parse(url).toString()` for the label of a problem's source.
 
-use oxyaml_syntax::decode_uri_component;
+use oxyaml_syntax::percent_decode;
 
 struct Uri {
     scheme: String,
@@ -34,46 +34,6 @@ fn split(value: &str) -> [&str; 5] {
         None => ("", rest.strip_prefix('#').unwrap_or("")),
     };
     [scheme, authority, path, query, fragment]
-}
-
-/// `percentDecode`: runs of `%XX` decode as UTF-8, a malformed run keeps its first three characters and retries.
-fn percent_decode(s: &str) -> String {
-    if !s.contains('%') {
-        return s.to_owned();
-    }
-    let mut out = String::new();
-    let mut rest = s;
-    while let Some(at) = rest.find('%') {
-        out.push_str(&rest[..at]);
-        let run = &rest[at..];
-        let mut end = 0;
-        while run[end..].starts_with('%')
-            && run.len() >= end + 3
-            && run.is_char_boundary(end + 3)
-            && run[end + 1..end + 3]
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric())
-        {
-            end += 3;
-        }
-        if end == 0 {
-            out.push('%');
-            rest = &run[1..];
-            continue;
-        }
-        out.push_str(&decode_graceful(&run[..end]));
-        rest = &run[end..];
-    }
-    out.push_str(rest);
-    out
-}
-
-fn decode_graceful(s: &str) -> String {
-    match decode_uri_component(s) {
-        Ok(d) => d,
-        Err(()) if s.len() > 3 => format!("{}{}", &s[..3], decode_graceful(&s[3..])),
-        Err(()) => s.to_owned(),
-    }
 }
 
 fn parse(value: &str) -> Uri {
@@ -207,5 +167,13 @@ mod tests {
         assert!(parse_error("my app:x").is_some());
         assert!(parse_error("a/b:c").is_none());
         assert!(parse_error("https://x").is_none());
+    }
+
+    #[test]
+    fn long_malformed_percent_run_does_not_overflow_stack() {
+        let bad = "%C3".repeat(50_000);
+        let uri = format!("https://example.com/{bad}");
+        let expected = format!("https://example.com/{}", "%25C3".repeat(50_000));
+        assert_eq!(normalize(&uri), expected);
     }
 }

@@ -4,7 +4,7 @@ use super::compose_node::{compose_empty_node, compose_node};
 use super::resolve_props::{Next, PropsOpts, resolve_props};
 use super::util_contains_newline::contains_newline;
 use super::util_flow_indent_check::flow_indent_check;
-use super::util_map_includes::map_includes;
+use super::util_map_includes::MapKeySet;
 use super::{Ctx, Pos, Res, Sink, key_node};
 use crate::cst::{self, Ty};
 use crate::errors::{self, ErrorCode};
@@ -28,6 +28,7 @@ pub(crate) fn resolve_block_map(
         }),
     );
     let mut items: Vec<Pair> = Vec::new();
+    let mut key_set = MapKeySet::default();
     if ctx.at_root {
         ctx.at_root = false;
     }
@@ -98,7 +99,7 @@ pub(crate) fn resolve_block_map(
             flow_indent_check(bm.indent, key, sink)?;
         }
         ctx.at_key = false;
-        if map_includes(ctx, &items, &key_node_c) {
+        if key_set.check_and_insert(ctx, &items, &key_node_c) {
             sink.error(
                 Pos::At(key_start),
                 ErrorCode::DuplicateKey,

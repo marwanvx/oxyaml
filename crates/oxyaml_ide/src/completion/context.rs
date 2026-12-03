@@ -49,17 +49,22 @@ impl CompletionObject<'_> {
                 .saturating_sub(context.overwrite_range.start.col)
                 as usize;
             let end = usize::from(node.range.value_end);
-            let mut end = text.text()[..end].chars().rev();
-            let mut bytes = usize::from(node.range.value_end);
-            let mut units = 0;
-            while units < overwritten {
-                let Some(ch) = end.next() else { break };
-                bytes -= ch.len_utf8();
-                units += match text.unit() {
-                    oxyaml_syntax::ColumnUnit::Utf16 => ch.len_utf16(),
-                    oxyaml_syntax::ColumnUnit::Utf8 => ch.len_utf8(),
-                };
-            }
+            let bytes = match text.unit() {
+                oxyaml_syntax::ColumnUnit::Utf8 => {
+                    let mut b = end.saturating_sub(overwritten);
+                    while !text.text().is_char_boundary(b) {
+                        b -= 1;
+                    }
+                    b
+                }
+                oxyaml_syntax::ColumnUnit::Utf16 => {
+                    let target = text
+                        .line_index()
+                        .utf16_offset(end)
+                        .saturating_sub(overwritten);
+                    text.line_index().byte_at_utf16(text.text(), target)
+                }
+            };
             compensation.push_str(text.text().get(dash + 1..bytes).unwrap_or_default());
         }
         compensation.push_str(context.array_prefix_indentation);

@@ -5,6 +5,7 @@
 
 use std::fmt::Write as _;
 
+use oxyaml_syntax::percent_decode;
 use serde_json::{Value, json};
 
 /// `YamlCommands.JUMP_TO_SCHEMA` (`commands.ts`).
@@ -328,62 +329,6 @@ fn reference_resolution(scheme: &str, mut path: String) -> String {
         }
     }
     path
-}
-
-/// `percentDecode` in vscode-uri `src/uri.ts`.
-fn percent_decode(input: &str) -> String {
-    if !input.contains('%') {
-        return input.to_owned();
-    }
-    let bytes = input.as_bytes();
-    let mut out = String::with_capacity(input.len());
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%'
-            && i + 2 < bytes.len()
-            && bytes[i + 1].is_ascii_alphanumeric()
-            && bytes[i + 2].is_ascii_alphanumeric()
-        {
-            let start = i;
-            while i + 2 < bytes.len()
-                && bytes[i] == b'%'
-                && bytes[i + 1].is_ascii_alphanumeric()
-                && bytes[i + 2].is_ascii_alphanumeric()
-            {
-                i += 3;
-            }
-            decode_uri_component_graceful(&input[start..i], &mut out);
-        } else {
-            let ch = input[i..].chars().next().unwrap_or_default();
-            out.push(ch);
-            i += ch.len_utf8();
-        }
-    }
-    out
-}
-
-/// `decodeURIComponentGraceful` in vscode-uri `src/uri.ts` leaves triplets up through the last
-/// decoding error literal. Finding the valid suffix avoids recursive retries on untrusted input.
-fn decode_uri_component_graceful(hex_run: &str, out: &mut String) {
-    let bytes: Vec<_> = hex_run
-        .as_bytes()
-        .as_chunks::<3>()
-        .0
-        .iter()
-        .map(|triplet| {
-            std::str::from_utf8(&triplet[1..])
-                .ok()
-                .and_then(|hex| u8::from_str_radix(hex, 16).ok())
-                .unwrap_or(0xff)
-        })
-        .collect();
-    let suffix = bytes
-        .utf8_chunks()
-        .last()
-        .filter(|chunk| chunk.invalid().is_empty())
-        .map_or("", |chunk| chunk.valid());
-    out.push_str(&hex_run[..hex_run.len() - suffix.len() * 3]);
-    out.push_str(suffix);
 }
 
 fn encode_component(input: &str, is_path: bool, is_authority: bool) -> String {

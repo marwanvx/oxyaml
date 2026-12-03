@@ -4,7 +4,7 @@ use super::compose_node::{compose_empty_node, compose_node};
 use super::resolve_end::resolve_end;
 use super::resolve_props::{Next, Props, PropsOpts, resolve_props};
 use super::util_contains_newline::contains_newline;
-use super::util_map_includes::map_includes;
+use super::util_map_includes::MapKeySet;
 use super::{Ctx, Pos, Res, Sink, Thrown, key_node};
 use crate::cst::{self, Ty};
 use crate::errors::{self, ErrorCode};
@@ -53,6 +53,7 @@ pub(crate) fn resolve_flow_collection(
         ctx.at_key = false;
     }
     let mut offset = fc.offset + fc.start.source.len();
+    let mut key_set = MapKeySet::default();
     let n_items = fc.items.len();
     for (i, coll_item) in fc.items.iter().enumerate() {
         let start = coll_item.start.as_slice();
@@ -281,16 +282,15 @@ pub(crate) fn resolve_flow_collection(
             } else if !value_props.comment.is_empty() {
                 key_node_c.append_comment(&value_props.comment);
             }
-            if is_map {
-                if let Items::Map(pairs) = &items {
-                    if map_includes(ctx, pairs, &key_node_c) {
-                        sink.error(
-                            Pos::At(key_start),
-                            ErrorCode::DuplicateKey,
-                            errors::DUPLICATE_KEY,
-                        );
-                    }
-                }
+            if is_map
+                && let Items::Map(pairs) = &items
+                && key_set.check_and_insert(ctx, pairs, &key_node_c)
+            {
+                sink.error(
+                    Pos::At(key_start),
+                    ErrorCode::DuplicateKey,
+                    errors::DUPLICATE_KEY,
+                );
             }
             let next_offset = value_node
                 .as_ref()

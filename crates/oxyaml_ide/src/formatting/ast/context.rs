@@ -10,40 +10,24 @@ pub(super) struct Context<'a> {
     pub comments: Vec<NodeId>,
     pub nodes: Vec<Node>,
     lines: LineIndex,
-    wide: Vec<(usize, usize)>,
 }
 
 impl<'a> Context<'a> {
     pub fn new(text: &'a str, lines: LineIndex) -> Self {
-        let mut excess = 0;
-        let wide = text
-            .char_indices()
-            .filter(|(_, c)| !c.is_ascii())
-            .map(|(byte, c)| {
-                excess += c.len_utf8() - c.len_utf16();
-                (byte + c.len_utf8(), excess)
-            })
-            .collect();
         Self {
             text,
             comments: Vec::new(),
             nodes: Vec::new(),
             lines,
-            wide,
         }
-    }
-
-    pub fn utf16_offset(&self, byte: usize) -> usize {
-        let past = self.wide.partition_point(|&(end, _)| end <= byte);
-        byte - past.checked_sub(1).map_or(0, |i| self.wide[i].1)
     }
 
     pub fn transform_offset(&self, byte: usize) -> Point {
         let (line, start) = self.lines.raw_line_start(byte);
-        let offset = self.utf16_offset(byte);
+        let offset = self.lines.utf16_offset(byte);
         Point {
             line: line + 1,
-            column: offset - self.utf16_offset(start) + 1,
+            column: offset - self.lines.utf16_offset(start) + 1,
             offset,
             byte,
         }
