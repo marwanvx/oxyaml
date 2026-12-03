@@ -507,6 +507,14 @@ impl SchemaLoader for Inline<'_> {
         }
     }
 
+    fn load_with_deadline(&self, id: &SchemaId, deadline: Instant) -> Result<String, LoadError> {
+        if id == self.id {
+            Ok(self.text.to_owned())
+        } else {
+            self.base.load_with_deadline(id, deadline)
+        }
+    }
+
     fn load_uncached(&self, id: &SchemaId) -> Result<String, LoadError> {
         if id == self.id {
             Ok(self.text.to_owned())
@@ -536,5 +544,12 @@ impl SchemaLoader for Uncached<'_> {
             .get(id)
             .cloned()
             .unwrap_or_else(|| self.base.load_uncached(id))
+    }
+
+    fn load_with_deadline(&self, id: &SchemaId, deadline: Instant) -> Result<String, LoadError> {
+        self.prefetched
+            .get(id)
+            .cloned()
+            .unwrap_or_else(|| self.base.load_uncached_with_deadline(id, deadline))
     }
 }

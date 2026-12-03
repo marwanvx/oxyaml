@@ -122,6 +122,47 @@ fn directory_walk_respects_gitignore_and_checks_hidden_yaml() {
 }
 
 #[test]
+fn directory_walk_does_not_use_dot_ignore() {
+    let project = Project::new("dot-ignore");
+    project.write(".oxyaml.toml", OFFLINE);
+    project.write(".ignore", "*.yaml\n");
+    project.write("bad.yaml", "bad: [");
+
+    let output = project.input(&["."]);
+    assert!(stdout(&output, 1).contains("bad.yaml:"));
+}
+
+#[test]
+fn directory_walk_does_not_use_global_gitignore() {
+    let project = Project::new("global-ignore");
+    project.write(".oxyaml.toml", OFFLINE);
+    project.write("global-ignore", "*.yaml\n");
+    project.write("gitconfig", "[core]\nexcludesFile = global-ignore\n");
+    project.write("bad.yaml", "bad: [");
+
+    let output = Command::new(env!("CARGO_BIN_EXE_oxyaml"))
+        .env("GIT_CONFIG_GLOBAL", project.0.join("gitconfig"))
+        .current_dir(&project.0)
+        .args(["check", "."])
+        .output()
+        .unwrap();
+    assert!(stdout(&output, 1).contains("bad.yaml:"));
+}
+
+#[test]
+fn explicit_paths_with_no_yaml_fail_visibly() {
+    let project = Project::new("empty-walk");
+    project.write(".oxyaml.toml", OFFLINE);
+    project.write(".gitignore", "*.yaml\n");
+    project.write("ignored.yaml", "ok: true\n");
+
+    let output = project.input(&["."]);
+    stdout(&output, 1);
+    assert!(String::from_utf8_lossy(&output.stderr).contains("no YAML files found"));
+    stdout(&project.input(&[]), 0);
+}
+
+#[test]
 fn explicit_config_overrides_project_config_and_anchors_relative_schemas() {
     let project = Project::new("explicit-config");
     project.write(".oxyaml.toml", &format!("validate = false\n{OFFLINE}"));

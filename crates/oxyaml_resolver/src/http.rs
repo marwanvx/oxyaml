@@ -1,8 +1,11 @@
 //! HTTP fetches use a disk cache to support offline validation.
 
-use std::path::PathBuf;
+use std::fs::{self, File};
+use std::io::{self, Write};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread::sleep;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use oxyaml_settings::HttpSettings;
 use ureq::config::Config;
@@ -13,7 +16,7 @@ use url::Url;
 // shortcut: 20 s total request timeout, make it configurable if legitimate downloads exhaust it.
 const TIMEOUT: Duration = Duration::from_secs(20);
 // shortcut: read at most 64 MiB per response, stream content if a supported catalog exceeds this cap.
-const MAX_BODY: u64 = 64 * 1024 * 1024;
+pub(crate) const MAX_BODY: u64 = 64 * 1024 * 1024;
 // shortcut: at most five redirects, revisit if a supported host needs a longer chain.
 const MAX_REDIRECTS: u32 = 5;
 /// `MAX_RETRIES`, `BASE_RETRY_DELAY_MS`, `MAX_RETRY_DELAY_MS` of `schemaRequestHandler.js`.
@@ -81,18 +84,32 @@ impl Http {
     /// # Errors
     /// The message yls shows for a failed `xhr` when nothing is cached.
     pub fn fetch(&self, url: &str) -> Result<String, String> {
+        self.fetch_until(url, None)
+    }
+
+    pub(crate) fn fetch_until(
+        &self,
+        url: &str,
+        deadline: Option<Instant>,
+    ) -> Result<String, String> {
         let path = self.cache_path(url);
-        match self.get(url) {
+        match self.get(url, deadline) {
             Ok(body) => {
                 if let Some(path) = path {
                     // a cache that cannot be written only costs offline use
-                    let _ = path.parent().map(std::fs::create_dir_all);
-                    let _ = std::fs::write(path, &body);
+                    let _ = write_cache(&path, url, &body);
                 }
                 Ok(body)
             }
             Err(message) => path
-                .and_then(|path| std::fs::read_to_string(path).ok())
+                .and_then(|path| fs::read_to_string(path).ok())
+                .and_then(|mut text| {
+                    if text.split_once('\n')?.0 != url {
+                        return None;
+                    }
+                    text.drain(..=url.len());
+                    Some(text)
+                })
                 .ok_or(message),
         }
     }
@@ -102,22 +119,35 @@ impl Http {
         let hash = url.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
             (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
         });
-        Some(self.cache.as_ref()?.join(format!("{hash:016x}")))
+        // Keep URL-tagged entries separate from the old URL-less files.
+        Some(self.cache.as_ref()?.join(format!("{hash:016x}.cache")))
     }
 
     /// `requestSchemaWithRetry` (`schemaRequestHandler.js`).
-    fn get(&self, url: &str) -> Result<String, String> {
+    fn get(&self, url: &str, deadline: Option<Instant>) -> Result<String, String> {
         let mut attempt = 0;
         loop {
-            let (status, retry_after, text) = self.once(url)?;
+            let timeout = deadline.map_or(TIMEOUT, |at| {
+                TIMEOUT.min(at.saturating_duration_since(Instant::now()))
+            });
+            if timeout.is_zero() {
+                return Err("schema resolution deadline exceeded".into());
+            }
+            let (status, retry_after, text) = self.once(url, timeout)?;
             if (200..300).contains(&status) {
                 return Ok(text);
             }
             if attempt < MAX_RETRIES && matches!(status, 429 | 502..=504) {
-                let delay = retry_after
-                    .unwrap_or_else(|| backoff(attempt))
-                    .min(MAX_DELAY_MS);
-                sleep(Duration::from_millis(delay));
+                let delay = Duration::from_millis(
+                    retry_after
+                        .unwrap_or_else(|| backoff(attempt))
+                        .min(MAX_DELAY_MS),
+                );
+                if deadline.is_some_and(|at| delay >= at.saturating_duration_since(Instant::now()))
+                {
+                    return Err("schema resolution deadline exceeded".into());
+                }
+                sleep(delay);
                 attempt += 1;
                 continue;
             }
@@ -131,11 +161,14 @@ impl Http {
     }
 
     /// `xhr` (`request-light`).
-    fn once(&self, url: &str) -> Result<(u16, Option<u64>, String), String> {
+    fn once(&self, url: &str, timeout: Duration) -> Result<(u16, Option<u64>, String), String> {
         // yls reports the underlying Node error's message when a connection fails.
         let mut response = self
             .agent
             .get(url)
+            .config()
+            .timeout_global(Some(timeout))
+            .build()
             .call()
             .map_err(|e| self.node_message(&e, url))?;
         let status = response.status().as_u16();
@@ -178,6 +211,26 @@ impl Http {
             other => other.to_string(),
         }
     }
+}
+
+fn write_cache(path: &Path, url: &str, body: &str) -> io::Result<()> {
+    static NEXT_TEMP: AtomicU64 = AtomicU64::new(0);
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let temp = path.with_extension(format!(
+        "{}-{}.tmp",
+        std::process::id(),
+        NEXT_TEMP.fetch_add(1, Ordering::Relaxed)
+    ));
+    let mut file = File::create_new(&temp)?;
+    let written = writeln!(file, "{url}").and_then(|()| file.write_all(body.as_bytes()));
+    drop(file);
+    let result = written.and_then(|()| fs::rename(&temp, path));
+    if result.is_err() {
+        let _ = fs::remove_file(temp);
+    }
+    result
 }
 
 fn host_and_port(url: &Url) -> Option<String> {

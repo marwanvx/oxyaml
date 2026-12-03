@@ -61,6 +61,7 @@ icu_collator = "2"
 ignore = "0.4"
 indexmap = "2"
 insta = { version = "1.49", features = ["json"] }
+libc = "0.2"
 lsp-server = "0.10"
 rayon = "1"
 serde = { version = "1", features = ["derive"] }

@@ -23,6 +23,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use indexmap::IndexMap;
 use url::Url;
@@ -35,6 +36,8 @@ use crate::{ResolveDiagnostic, ResolvedSchema, SCHEMA_RESOLVE_ERROR, SchemaLoade
 
 /// External documents nested deeper than this (A refs B refs C ...) are not followed.
 pub const MAX_EXTERNAL_DEPTH: usize = 64;
+const MAX_EXTERNAL_LOADS: usize = 64;
+const RESOLUTION_TIMEOUT: Duration = Duration::from_secs(30);
 /// Upper bound on walk steps and cloned nodes for one resolution (yls has none; a hostile schema graph must not spin forever).
 const WORK_LIMIT: u64 = 2_000_000;
 
@@ -185,6 +188,8 @@ struct Resolver<'l> {
     root_url: String,
     work: u64,
     depth: usize,
+    deadline: Instant,
+    external_loads: usize,
 }
 
 /// What `resolveRefs` was called for: the node's document.
@@ -218,7 +223,7 @@ pub fn resolve_schema(
 ) -> Result<ResolvedSchema, ResolveError> {
     let mut r = Resolver::new(loader);
     let url = id.as_str().to_owned();
-    let un = load_schema(&mut r.a, loader, &url);
+    let un = load_schema(&mut r.a, loader, &url, r.deadline);
     r.resolve_content(un, &url)
 }
 
@@ -238,6 +243,8 @@ impl<'l> Resolver<'l> {
             root_url: String::new(),
             work: 0,
             depth: 0,
+            deadline: Instant::now() + RESOLUTION_TIMEOUT,
+            external_loads: 0,
         }
     }
 
@@ -255,6 +262,37 @@ impl<'l> Resolver<'l> {
             code,
             related_uri: Some(related.to_owned()),
         });
+    }
+
+    fn reference_load_error(&mut self, target: &str, link_path: &str, reason: &str, code: u32) {
+        let loc = if link_path.is_empty() {
+            target.to_owned()
+        } else {
+            format!("{target}#{link_path}")
+        };
+        self.diag(
+            format!("Problems loading reference '{loc}': {reason}"),
+            code,
+            target,
+        );
+    }
+
+    fn load_external(&mut self, target: &str, link_path: &str) -> R<Option<Unresolved>> {
+        self.tick()?;
+        let reason = if Instant::now() >= self.deadline {
+            "Schema resolution deadline exceeded."
+        } else if self.external_loads >= MAX_EXTERNAL_LOADS {
+            "Schema resolution external load limit exceeded."
+        } else {
+            self.external_loads += 1;
+            let un = load_schema(&mut self.a, self.loader, target, self.deadline);
+            if Instant::now() < self.deadline {
+                return Ok(Some(un));
+            }
+            "Schema resolution deadline exceeded."
+        };
+        self.reference_load_error(target, link_path, reason, SCHEMA_RESOLVE_ERROR);
+        Ok(None)
     }
 
     // ---- resolveSchemaContent ------------------------------------------------------------------------------------
@@ -425,8 +463,10 @@ impl<'l> Resolver<'l> {
 
     // ---- draft detection (pickSchemaDraft) -----------------------------------------------------------------------
 
-    fn pick_schema_draft(&mut self, v: Option<&Val>) -> Option<u8> {
-        let v = v.filter(|v| v.truthy())?;
+    fn pick_schema_draft(&mut self, v: Option<&Val>) -> R<Option<u8>> {
+        let Some(v) = v.filter(|v| v.truthy()) else {
+            return Ok(None);
+        };
         let raw = match v {
             Val::Str(s) => s.to_string(),
             Val::Obj(o) => self
@@ -439,23 +479,21 @@ impl<'l> Resolver<'l> {
         };
         let s = normalize_schema_draft_uri(&raw);
         if let Some(d) = known_draft(&s) {
-            return Some(d);
+            return Ok(Some(d));
         }
         if let Some(c) = self.draft_cache.get(&s) {
-            return *c;
+            return Ok(*c);
         }
         // a custom dialect: load its meta-schema and infer the base dialect from its own $schema
-        let meta = load_schema(&mut self.a, self.loader, &s);
-        let result = if meta.errors.is_empty() {
-            match meta.schema {
-                Val::Obj(o) => self.a.get_str(o, "$schema").and_then(|d| known_draft(&d)),
-                _ => None,
-            }
-        } else {
-            None
+        let result = match self.load_external(&s, "")? {
+            Some(Unresolved {
+                schema: Val::Obj(o),
+                errors,
+            }) if errors.is_empty() => self.a.get_str(o, "$schema").and_then(|d| known_draft(&d)),
+            _ => None,
         };
         self.draft_cache.insert(s, result);
-        result
+        Ok(result)
     }
 
     // ---- _indexSchemaResources -----------------------------------------------------------------------------------
@@ -531,7 +569,7 @@ impl<'l> Resolver<'l> {
         for node in order.into_iter().rev() {
             if node == root_id || self.a.get_truthy(node, "$schema").is_some() {
                 let dollar = self.a.get(node, "$schema").cloned();
-                if let Some(d) = self.pick_schema_draft(dollar.as_ref()) {
+                if let Some(d) = self.pick_schema_draft(dollar.as_ref())? {
                     self.a.set(node, "_schemaDraft", Val::Num(d.into()));
                     let lines = crate::meta::errors(&self.a, node, d);
                     if !lines.is_empty() {
@@ -740,7 +778,9 @@ impl<'l> Resolver<'l> {
                     .get(&target)
                     .is_none_or(|h| h.unresolved.is_none())
                 {
-                    let un = load_schema(&mut self.a, self.loader, &target);
+                    let Some(un) = self.load_external(&target, &p.link_path)? else {
+                        break;
+                    };
                     self.handles.entry(target.clone()).or_default().unresolved = Some(un);
                 }
                 let un = self.handles[&target]
@@ -760,13 +800,7 @@ impl<'l> Resolver<'l> {
                     continue;
                 }
                 if let Some(first) = un.errors.first() {
-                    let loc = if p.link_path.is_empty() {
-                        target.clone()
-                    } else {
-                        format!("{target}#{}", p.link_path)
-                    };
-                    let msg = format!("Problems loading reference '{loc}': {}", first.message);
-                    self.diag(msg, first.code, &target);
+                    self.reference_load_error(&target, &p.link_path, &first.message, first.code);
                 }
                 self.index_schema_resources(&un.schema, &target)?;
                 let handle_deps = DepsKey::Handle(target.clone());

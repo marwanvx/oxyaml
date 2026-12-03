@@ -377,7 +377,12 @@ fn load_yaml(a: &mut Arena, url: &str, content: &str) -> Unresolved {
 }
 
 /// yls `loadSchema(schemaUri)`.
-pub(crate) fn load_schema(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str) -> Unresolved {
+pub(crate) fn load_schema(
+    a: &mut Arena,
+    loader: &dyn SchemaLoader,
+    uri: &str,
+    deadline: std::time::Instant,
+) -> Unresolved {
     let id = SchemaId::new(uri);
     if let Some(schema) = loader.registered_schema(&id) {
         return Unresolved {
@@ -385,7 +390,7 @@ pub(crate) fn load_schema(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str) -
             errors: Vec::new(),
         };
     }
-    let unresolved = load_text(a, loader, uri, &id);
+    let unresolved = load_text(a, loader, uri, loader.load_with_deadline(&id, deadline));
     if let Some(metadata) = loader.metadata(uri)
         && let Val::Obj(root) = unresolved.schema
     {
@@ -397,8 +402,13 @@ pub(crate) fn load_schema(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str) -
     unresolved
 }
 
-fn load_text(a: &mut Arena, loader: &dyn SchemaLoader, uri: &str, id: &SchemaId) -> Unresolved {
-    let content = match loader.load(id) {
+fn load_text(
+    a: &mut Arena,
+    loader: &dyn SchemaLoader,
+    uri: &str,
+    content: Result<String, LoadError>,
+) -> Unresolved {
+    let content = match content {
         Err(LoadError { message, code }) => {
             let reason = load_error_reason(&message);
             let loc = display_string(uri);

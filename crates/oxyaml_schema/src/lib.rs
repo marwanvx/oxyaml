@@ -17,6 +17,7 @@ mod text;
 mod validate;
 
 use std::sync::Arc;
+use std::time::Instant;
 
 pub use arena::{Arena, ArrRef, Map, SchemaRef, Val};
 pub use fingerprint::{Fingerprint, fingerprint};
@@ -59,6 +60,14 @@ pub trait SchemaLoader {
     /// The schema cannot be read; yls shows the message as the reason.
     fn load(&self, id: &SchemaId) -> Result<String, LoadError>;
 
+    /// Loads a schema with the resolution's I/O deadline when the source supports one.
+    ///
+    /// # Errors
+    /// The schema cannot be read, as with [`Self::load`].
+    fn load_with_deadline(&self, id: &SchemaId, _deadline: Instant) -> Result<String, LoadError> {
+        self.load(id)
+    }
+
     /// `loadSchema` calls that bypass a cached `SchemaHandle`; loaders without their own cache can use `load`.
     ///
     /// # Errors
@@ -66,6 +75,18 @@ pub trait SchemaLoader {
     /// The schema cannot be read, as with [`Self::load`].
     fn load_uncached(&self, id: &SchemaId) -> Result<String, LoadError> {
         self.load(id)
+    }
+
+    /// Like [`Self::load_uncached`] with the resolution's I/O deadline.
+    ///
+    /// # Errors
+    /// The schema cannot be read, as with [`Self::load`].
+    fn load_uncached_with_deadline(
+        &self,
+        id: &SchemaId,
+        _deadline: Instant,
+    ) -> Result<String, LoadError> {
+        self.load_uncached(id)
     }
 
     /// Schema content registered in memory by the client.

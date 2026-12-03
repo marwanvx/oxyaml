@@ -3,6 +3,8 @@
 //!
 //! shortcut: no extglobs, brace ranges or optional trailing slash after `*`, add them when a corpus pattern needs one.
 
+use std::sync::OnceLock;
+
 use fancy_regex::Regex;
 
 /// `**/` at the start: any prefix ending in a slash whose segments do not start with a dot.
@@ -17,16 +19,26 @@ const MAX_BRACE_DEPTH: usize = 64;
 /// The globs of one `yaml.schemas` entry.
 #[derive(Debug)]
 pub struct FilePatternAssociation {
+    patterns: Box<[String]>,
     /// `None`: a pattern did not translate, so nothing matches (yls: the `catch` of the constructor).
-    patterns: Option<(Vec<Regex>, Vec<Regex>)>,
+    compiled: OnceLock<Option<CompiledPatterns>>,
 }
 
+type CompiledPatterns = (Vec<Regex>, Vec<Regex>);
+
 impl FilePatternAssociation {
-    /// `new FilePatternAssociation(pattern, undefined, uris)`: `!` starts a negation, a leading `/` is dropped.
+    /// `new FilePatternAssociation(pattern, undefined, uris)` (`yamlSchemaService.js`).
     #[must_use]
     pub fn new(patterns: &[String]) -> Self {
+        Self {
+            patterns: patterns.into(),
+            compiled: OnceLock::new(),
+        }
+    }
+
+    fn compile(&self) -> Option<CompiledPatterns> {
         let (mut positive, mut negative) = (Vec::new(), Vec::new());
-        for pattern in patterns {
+        for pattern in &self.patterns {
             let (negated, rest) = match pattern.strip_prefix('!') {
                 Some(rest) => (true, rest),
                 None => (false, pattern.as_str()),
@@ -35,9 +47,7 @@ impl FilePatternAssociation {
             if rest.is_empty() {
                 continue;
             }
-            let Some(regex) = translate(&format!("**/{rest}")) else {
-                return Self { patterns: None };
-            };
+            let regex = translate(&format!("**/{rest}"))?;
             if negated {
                 &mut negative
             } else {
@@ -45,15 +55,27 @@ impl FilePatternAssociation {
             }
             .push(regex);
         }
-        Self {
-            patterns: Some((positive, negative)),
-        }
+        Some((positive, negative))
     }
 
     /// `matchesPattern(fileName)`: some positive glob matches and no negative one does.
     #[must_use]
     pub fn matches(&self, file_name: &str) -> bool {
-        let Some((positive, negative)) = &self.patterns else {
+        let compiled = self.compiled.get().or_else(|| {
+            // Compile the whole association once a positive could match, since any invalid glob disables it.
+            self.patterns
+                .iter()
+                .filter(|pattern| !pattern.starts_with('!'))
+                .any(|pattern| {
+                    let suffix = pattern
+                        .rsplit(['/', '*', '?', '[', ']', '{', '}', '\\'])
+                        .next()
+                        .unwrap_or_default();
+                    file_name.ends_with(suffix)
+                })
+                .then(|| self.compiled.get_or_init(|| self.compile()))
+        });
+        let Some(Some((positive, negative))) = compiled else {
             return false;
         };
         any_match(positive, file_name) && !any_match(negative, file_name)
@@ -211,6 +233,15 @@ mod tests {
 
     fn globs(patterns: &[&str]) -> FilePatternAssociation {
         FilePatternAssociation::new(&patterns.iter().map(|p| (*p).to_owned()).collect::<Vec<_>>())
+    }
+
+    #[test]
+    fn unrelated_suffix_does_not_compile_globs() {
+        let g = globs(&["*.special.yaml", "!secret.special.yaml"]);
+        assert!(!g.matches("file:///work/default.yaml"));
+        assert!(g.compiled.get().is_none());
+        assert!(g.matches("file:///work/values.special.yaml"));
+        assert!(!g.matches("file:///work/secret.special.yaml"));
     }
 
     #[test]
