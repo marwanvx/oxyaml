@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: 3.1 Compiled-schema cache per `SchemaId` + content hash across documents and settings rebuilds; verify warm open → diagn
+Current milestone: **M5 `m5-release`**. Next action: 4.2 Implement the plan; verify `cargo bench -p oxyaml_benchmark` and parse ≤ 20 ms on big, syntax parity unchanged.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
