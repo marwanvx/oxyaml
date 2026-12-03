@@ -150,3 +150,26 @@ Adds `oxyaml` (`oxyaml --stdio`) as a `[language-server]` entry in `languages.to
 +oxyaml = { command = "oxyaml", args = ["--stdio"] }
  openscad-lsp = { command = "openscad-lsp", args = ["--stdio"] }
 ```
+
+---
+
+## 4. `zed-industries/extensions`
+
+Before submission, publish a stable oxyaml release and verify both the PATH and download paths in Zed using the [dev extension smoke test](../../editors/zed/README.md#local-development). Review the [publishing guide](https://zed.dev/docs/extensions/publishing/publishing-guide) and write the submitted description in your own words under the [upstream contribution policy](https://github.com/zed-industries/extensions/blob/main/AI_POLICY.md).
+
+**Proposed title** `Add oxyaml extension`
+
+**Draft description**
+
+Adds oxyaml, a Rust language server that provides YAML diagnostics, schema-aware completions, and formatting. The extension starts `oxyaml --stdio` from the worktree's `PATH` or downloads the matching release binary. Existing YAML server settings can be moved to `lsp.oxyaml.settings`.
+
+**Registry entry in `extensions.toml`**
+
+```toml
+[oxyaml]
+submodule = "extensions/oxyaml"
+path = "editors/zed"
+version = "0.1.0"
+```
+
+Add the submodule with `git submodule add https://github.com/marwanvx/oxyaml.git extensions/oxyaml`, stage a commit containing the extension, and run `pnpm sort-extensions`.

@@ -34,7 +34,7 @@ insta.workspace = true
 resolver = "3"
 members = ["crates/*", "xtask"]
 default-members = [".", "crates/*", "xtask"]
-exclude = ["fuzz"]
+exclude = ["fuzz", "editors/zed"]
 
 [workspace.package]
 version = "0.0.0"

@@ -1,0 +1,21 @@
+[package]
+name = "zed_oxyaml"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/marwanvx/oxyaml"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+lzma-rs = "0.3"
+serde_json = { version = "1", features = ["preserve_order"] }
+tar = { version = "0.4", default-features = false }
+zed_extension_api = "0.7.0"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
