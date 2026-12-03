@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas` done 2026-12-03** (archived; M1 archived 2026-12-01). Next action: 5.1 STATUS numbers (Sol)
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: start M4
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -8,15 +8,31 @@ Inputs: `node tools/bench/gen.mjs` (writes `tools/bench/results/`). Per row: `no
 server = `node tools/oracle/node_modules/yaml-language-server/bin/yaml-language-server --stdio` or `target/release/oxyaml --stdio` (after `cargo build --release`).
 Peak RSS = kernel high-water mark (`VmHWM`).
 
-| Server | File | init | open→diag | edit→diag (avg of 10) | completion | peak RSS | caught `replicas: "bad"` |
+| Server | File | init | open→diag | edit→diag (avg of 10) | completion (single request) | peak RSS | caught `replicas: "bad"` |
 |---|---|---|---|---|---|---|---|
 | yls 2.0.0 | small (500 lines) | 443 ms | 1,376 ms | 264 ms | 22 ms | 124 MB | yes |
 | yls 2.0.0 | big (50k lines) | 460 ms | 3,608 ms | 2,394 ms | 135 ms | 1,288 MB | yes |
 | rlsp-yaml 0.14.0 | small | 2 ms | 4 ms | 3.5 ms | 0.7 ms | 8 MB | **no** (+180 false style warnings) |
-| oxyaml (M1, syntax only, 3 runs) | small | 3.2 ms | 3.0–3.3 ms | 2.5–2.8 ms | — (M3) | 14.1 MB | no (M2) |
-| oxyaml (M1, syntax only, 3 runs) | big | 2.6 ms | 255–268 ms | 267–280 ms | — (M3) | 903 MB | no (M2) |
-| oxyaml (M2, schemas, 3 runs, 2026-12-03) | small | 3.1–3.4 ms | 591–646 ms | 10.2–10.3 ms | — (M3) | 24.6 MB | yes |
-| oxyaml (M2, schemas, 3 runs, 2026-12-03) | big | 2.4–2.6 ms | 1,135–1,159 ms | 462–468 ms | — (M3) | 867–913 MB | yes |
+| oxyaml (M1, syntax only, 3 runs) | small | 3.2 ms | 3.0–3.3 ms | 2.5–2.8 ms | — | 14.1 MB | no (M2) |
+| oxyaml (M1, syntax only, 3 runs) | big | 2.6 ms | 255–268 ms | 267–280 ms | — | 903 MB | no (M2) |
+| oxyaml (M2, schemas, 3 runs, 2026-12-03) | small | 3.1–3.4 ms | 591–646 ms | 10.2–10.3 ms | — | 24.6 MB | yes |
+| oxyaml (M2, schemas, 3 runs, 2026-12-03) | big | 2.4–2.6 ms | 1,135–1,159 ms | 462–468 ms | — | 867–913 MB | yes |
+
+### M3 request latency (2026-12-03)
+
+Owner's Linux x86-64 workstation (Intel Core i7-2600), with the oracle and Node versions above.
+Using the benchmark commands above, run 10 serial sessions per server and file with the same generated input
+and schema. For yls, the server command on this worktree was
+`node /home/marwan/oxyaml/tools/oracle/node_modules/yaml-language-server/bin/yaml-language-server --stdio`.
+Each session gives one completion and one hover round trip after open and 10 incremental edits. p50 is the
+median and p95 is nearest rank (the slowest of 10).
+
+| File | Request | oxyaml p50/p95 (ms) | yls p50/p95 (ms) | oxyaml vs [budget](docs/PLAN.md#performance-budgets) |
+|---|---|---:|---:|---|
+| small | completion | 2.1 / 2.9 | 28.3 / 29.8 | both within |
+| small | hover | 1.2 / 1.4 | 3.3 / 4.4 | both within |
+| big | completion | 2.7 / 3.5 | 122.8 / 135.3 | both within |
+| big | hover | 0.9 / 1.5 | 3.6 / 4.0 | both within |
 
 ## Open performance work (M5)
 - **Schema load** (M2 numbers above): open→diag on small is ~600 ms, almost all of it compiling the 665 KB Kubernetes schema on
@@ -47,18 +63,39 @@ Policy (2026-12-03): no 1 h gates. The scheduled CI job fuzzes; every hang or cr
 (2026-12-01): 1 h, 266,579 execs, 0 crashes. Open: alias-heavy inputs take 4–6 ms for < 1 KB. The scheduled CI fuzz job has not run yet.
 
 ## Parity
-`cargo build && node tools/parity/run.mjs --set <all|full> --replay [--category <c>] -- target/debug/oxyaml --stdio` (2026-12-02):
-syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 793/793 = 100% (all);
-schema-diagnostics 1,093/1,093 = 100% (full, `target/release/oxyaml`: the debug build hits the replay timeout).
-schema-protocol 4/4 (all, full); style-diagnostics 793/793 (all, 2026-12-03 after 4.2 re-validation: all categories 100%) (all; style rules and keyOrdering on, 803 style diagnostics each side); hover 793/793 (all) and 3,953/3,953 (full; release replay, 2026-12-03); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
 
-For M3 task 3.1, completion and completion-core both reached 793/793 (100%) on all and 3,088/3,953 (78.1%) on full.
-Measured with `cargo build --release` and
-`node tools/parity/run.mjs --set <all|full> --replay --category completion -- target/release/oxyaml --stdio`.
+M3 release parity (2026-12-03). The `all` column is from this worktree. The `full` column uses the supplied
+results from `main`. Every entry is 100%. Build with `cargo build --release` before replaying either set.
 
-## Token use per milestone (from `/cost`)
-| Milestone | Opus | Sonnet |
-|---|---|---|
-| M0 | $6.59 | $7.81 (largest: one agent resumed across 5 tasks) |
-| M1 | not recorded | not recorded |
-| M2 | owner to fill from `/cost` | | (from 3.2 on, implementation runs on Codex gpt-6-luna max; Claude only orchestrates)
+```sh
+node tools/parity/run.mjs --set all --replay -- target/release/oxyaml --stdio
+node tools/parity/run.mjs --set full --replay --category completion --category hover \
+  --category definition --category rename --category links -- target/release/oxyaml --stdio
+```
+
+| Category | all | full |
+|---|---:|---:|
+| completion | 793/793 | 3,953/3,953 |
+| completion-core | 793/793 | 3,953/3,953 |
+| hover | 793/793 | 3,953/3,953 |
+| definition | 793/793 | 3,953/3,953 |
+| rename | 793/793 | 3,953/3,953 |
+| links | 793/793 | 3,953/3,953 |
+
+The same `all` replay passed diagnostics, folding, selection, style-diagnostics and symbols at 793/793 each,
+syntax-diagnostics at 754/754, schema-protocol at 4/4 and lifecycle at 3/3. Oxyaml emitted 803 style diagnostics.
+
+Earlier `full` replays (2026-12-02) had 100% syntax-diagnostics, symbols, folding and selection, and 4/4
+schema-protocol (`cargo build && node tools/parity/run.mjs --set full --replay -- target/debug/oxyaml --stdio`).
+Schema-diagnostics reached 1,093/1,093 with
+`node tools/parity/run.mjs --set full --replay --category schema-diagnostics -- target/release/oxyaml --stdio`.
+All 710 harvested yls schema fixtures matched (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
+
+## Token use per milestone
+
+| Milestone | Opus | Sonnet | Codex |
+|---|---|---|---|
+| M0 | $6.59 | $7.81 (largest: one agent resumed across 5 tasks) | — |
+| M1 | not recorded | not recorded | — |
+| M2 | owner to fill from `/cost` | — | — |
+| M3 | see `/cost` (not available to agents) | — | 3.1 ~293k + 3.2 ~277k tokens (gpt-6.2-sol xhigh), 5.1 ~2.6M session tokens through CI (~86k excluding cached input) |
