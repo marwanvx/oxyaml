@@ -1,6 +1,16 @@
 {
   "sets": {
     "all": {
+      "code-actions": {
+        "passed": 793,
+        "total": 793,
+        "percent": 100
+      },
+      "code-lens": {
+        "passed": 793,
+        "total": 793,
+        "percent": 100
+      },
       "completion": {
         "passed": 793,
         "total": 793,
@@ -31,6 +41,11 @@
         "total": 793,
         "percent": 100
       },
+      "formatting": {
+        "passed": 793,
+        "total": 793,
+        "percent": 100
+      },
       "hover": {
         "passed": 793,
         "total": 793,
@@ -42,6 +57,11 @@
         "percent": 100
       },
       "links": {
+        "passed": 793,
+        "total": 793,
+        "percent": 100
+      },
+      "on-type": {
         "passed": 793,
         "total": 793,
         "percent": 100

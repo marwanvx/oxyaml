@@ -75,7 +75,7 @@ fn resolve_formatter_settings(
         section: Some(section),
     })
     .collect();
-    let result = snapshot.client.request_json(
+    let result = snapshot.client.request(
         LspRequestMethod::WorkspaceConfiguration.as_str(),
         json!(ConfigurationParams { items }),
     );
