@@ -62,6 +62,7 @@ In every other file, `openspec` means the OpenSpec command above.
   (`gh workflow run …`), not on the owner's machine; see STATUS.md "Open infra work".
 - Disk full shows as `ld terminated with signal 7 [Bus error]`: check `df -h /` and remove `target/debug/incremental` (regenerated).
 - Parity runs on `target/release/oxyaml`: the debug build needs over 10 s for some schemas and the replay timeout turns that into false misses (or set `PARITY_DIAGNOSTICS_TIMEOUT_MS=60000`).
+- Fuzzing: no long fuzz gates; fix each finding at the root and keep its input in `fuzz/regressions/`. Parity waits for timed notifications (2 s `yaml/resultLimitReached`) need ≥ 10 s on 4-vCPU CI runners.
 - Parity triage: classify mismatches (no oracle result, schema-only, other) before reading a percentage; re-run a lone
   `yaml/resultLimitReached` mismatch on an idle machine (2 s debounce); a lone debug-build miss under load (folding 792/793 once) is re-run before triage.
 - Performance: callgrind (perf is blocked here); Ir ÷ wall time near 1 IPC means work, not memory. Measure RSS once more
