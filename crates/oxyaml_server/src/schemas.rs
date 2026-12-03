@@ -119,7 +119,7 @@ impl SchemaState {
     }
 
     pub(crate) fn for_batch(settings: &Settings, workspace: &Workspace) -> Self {
-        let http = http(settings);
+        let http = Arc::new(Http::for_batch(&settings.http, Http::cache_dir()));
         let catalog = if settings.validation_enabled() && settings.schema_store.enable {
             CatalogEntry::fetch(&http, &settings.schema_store.url)
                 .unwrap_or_default()

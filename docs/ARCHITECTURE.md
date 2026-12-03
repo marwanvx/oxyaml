@@ -36,12 +36,16 @@ This graph is the target. A crate declares a dependency on another only once its
 - Logging: `tracing`, written to stderr and `window/logMessage`; level from the `OXYAML_LOG` env variable.
 
 ## Caching
-- Parsed tree per (document, version). Schema compiled once per `SchemaId` and shared as `Arc`.
+- Parsed tree per (document, version). Schema workers share one compiled `Arc` per `SchemaId` in the current
+  configuration. Cache keys also include generated content for combined schemas. `oxyaml check` shares one schema
+  service and its loaded source content across the batch. Failed outcomes are eligible for retry after five seconds.
 - Each open file keeps schema problems from its previous validation, indexed by YAML document text,
   resolved schema identity and validation context. Cached byte ranges are relative to the YAML document.
   Replay includes the shared validator's schema metadata and work budget.
-- Remote schemas and the catalog cached on disk in the OS cache dir: fetched fresh when online, the cached copy
-  used when a fetch fails (offline start).
+- The OS cache directory stores URL-tagged entries for remote schemas, their references and meta-schemas, and the
+  catalog. `oxyaml check` uses an entry if its modification time is less than one hour old. LSP fetches from the
+  network when loading a schema or catalog. Both use a matching cached entry if a fetch fails, and only a successful
+  fetch refreshes the entry's modification time.
 
 ## Domain concepts (one home each)
 | Concept | Type | Home |

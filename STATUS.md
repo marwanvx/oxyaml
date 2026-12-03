@@ -50,6 +50,77 @@ takes 4.4 s of the 5 s, of which the CircleCI tests (modeline schema on raw.gith
 run) take 1.6–1.8 s and five Kestra schemas take about 1.1 s CPU each to compile (in parallel: 1.5 s wall). See M5 work
 below.
 
+### M5 `oxyaml check` throughput (3.4, 2026-12-03)
+
+Baseline `fac710e0`, Rust 1.100.1, owner's Linux x86-64 workstation on CPUs `0-2,4-6`. The 4,202-file
+corpus and settings are the same as in M4. The baseline took 2.40 s on the full JSON run with an empty
+HTTP cache and 5.84 s on the following text run. The old policy fetched from the network on both runs.
+
+| Baseline input | Wall time (s) |
+|---|---:|
+| schemastore | 20.54 (remote timeout) |
+| CircleCI positive and negative tests | 1.08 |
+| Five Kestra test directories | 0.83 |
+| argo-cd / openapi-directory | 0.38 / 0.18 |
+| home-assistant / helm-charts | 0.04 / 0.03 |
+| ansible-examples, k8s-website, kubernetes, vscode, yaml-test-suite | 0.01 each |
+| awesome-compose, node, yls-fixtures | < 0.01 each |
+
+`strace -f -tt -T -e trace=futex,connect,poll,ppoll` on the CircleCI input showed one network fetch and five
+workers waiting about 1.04 s on the same schema result. A full-corpus `openat`/`futex` trace with the HTTP
+cache seeded and `HTTPS_PROXY=http://127.0.0.1:1` showed one load of each of the 257 schema JSON files.
+One Rayon worker started all five Kestra compilations in sequence, with peers idle for up to 2.33 s under
+tracing. With one file per stealable job, three paired runs with an immediately refused proxy and the same
+seeded cache went from 1.77–2.44 s to 1.43–1.53 s.
+
+| Release run | Wall time (s) | Speedup vs recorded 82 s |
+|---|---:|---:|
+| Empty HTTP cache, 2 runs | 1.83, 19.27 | 44.8×, 4.3× |
+| Fresh HTTP cache, immediately after each cold run | 1.62, 1.72 | 50.6×, 47.7× |
+| Fresh HTTP cache, one repeat per cache | 1.52, 1.61 | 53.9×, 50.9× |
+
+Median warm wall time was 1.615 s (50.8×). One warm run missed the 1.64 s budget. Warm peak RSS was
+470–496 MiB. A separate warm `strace -f -qq -e trace=network` captured zero network syscalls. The
+full before/after JSON diff was empty (4,202 files, 958 diagnostics), with 858 errors in text output.
+
+```sh
+bench=target/m5-check-throughput
+mkdir -p "$bench"
+cat > "$bench/offline.toml" <<'EOF'
+[yaml.schemaStore]
+enable = false
+[yaml.kubernetesCRDStore]
+enable = false
+EOF
+taskset -c 0-2,4-6 cargo build --release --locked --bin oxyaml
+# Build fac710e0 first and save its binary as "$bench/before" for the comparison.
+export XDG_CACHE_HOME
+XDG_CACHE_HOME=$(mktemp -d "$PWD/$bench/before-cache.XXXXXX")
+taskset -c 0-2,4-6 "$bench/before" check --config "$bench/offline.toml" --format json tools/corpus/data \
+  > "$bench/before.json"
+for run in 1 2; do
+  XDG_CACHE_HOME=$(mktemp -d "$PWD/$bench/cache.XXXXXX")
+  printf '%s\n' "$XDG_CACHE_HOME" > "$bench/cache-$run.path"
+  for temperature in cold warm; do
+    /usr/bin/time -q -f '%e wall %U user %S sys %M KiB RSS' \
+      taskset -c 0-2,4-6 target/release/oxyaml check --config "$bench/offline.toml" tools/corpus/data \
+      > "$bench/$run-$temperature.txt"
+  done
+done
+for run in 1 2; do
+  XDG_CACHE_HOME=$(cat "$bench/cache-$run.path")
+  /usr/bin/time -q -f '%e wall %U user %S sys %M KiB RSS' \
+    taskset -c 0-2,4-6 target/release/oxyaml check --config "$bench/offline.toml" tools/corpus/data \
+    > "$bench/$run-warm-repeat.txt"
+done
+taskset -c 0-2,4-6 target/release/oxyaml check --config "$bench/offline.toml" --format json tools/corpus/data \
+  > "$bench/oxyaml.json"
+diff -u "$bench/before.json" "$bench/oxyaml.json"
+```
+
+A check exits 1 when it reports errors. For the per-directory sample, use the same timed command with the
+baseline binary and each `tools/corpus/data/*` directory in place of `tools/corpus/data`.
+
 ## Audit 2026-12-03 (after M4)
 Whole-repo audit; all 15 findings fixed and merged (`62f48f0f`), each with a regression test; full parity unchanged (100% every recorded category; a 7-file code-actions timeout burst under load re-ran clean). Measured (`oxyaml check`, release, schemas off): a 50k-key flat map 48.8 s → 0.14 s; a 540 KB one-line flow map 40 s → 0.21 s; cached-catalog startup 355 → 84 ms. New intentional differences: docs/DIFFERENCES.md rows 18–23. Remaining: a schema fetch already in flight holds one fetch worker until its 20 s timeout.
 
@@ -68,7 +139,8 @@ Paired runs of `taskset -c 0-2,4-6 node tools/bench/gate.mjs -- <release binary>
 The small edit budget passes. The big edit budget remains open for parse-speed work.
 
 ## Open performance work (M5)
-- **CLI throughput** (M4 numbers above): 16× vs the 50× budget. A fresh run refetches remote modeline schemas and recompiles every schema; use the disk cache when fresh and cache compiled schemas, then find the serial wait (wall 5 s vs 7.5 s CPU on 6 threads).
+- **CLI throughput** ([M5 numbers above](#m5-oxyaml-check-throughput-34-2026-12-03)). Median fresh-cache speedup is
+  50.8× on the 4,202-file corpus. The slowest warm run was 47.7×. The 10,000-file budget input is still unmeasured.
 - **Schema load**. The cold-open breakdown below measures compilation and the remote meta-schema request. The 15 ms
   open→diag budget assumes the running server has already compiled the schema. Big edit→diag at the M4 baseline is
   465 ms vs 60 ms with full re-validation on every edit.

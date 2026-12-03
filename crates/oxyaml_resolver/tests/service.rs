@@ -204,6 +204,56 @@ fn files_resolve_once_and_several_matches_combine() {
 }
 
 #[test]
+fn parallel_workers_share_a_compiled_schema() {
+    use std::sync::Barrier;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    use oxyaml_resolver::{Association, SchemaUri};
+    use oxyaml_schema::{LoadError, SchemaLoader};
+
+    #[derive(Default)]
+    struct CountingLoader(AtomicUsize);
+
+    impl SchemaLoader for CountingLoader {
+        fn load(&self, _: &SchemaId) -> Result<String, LoadError> {
+            self.0.fetch_add(1, Ordering::Relaxed);
+            Ok(r#"{"type":"object"}"#.to_owned())
+        }
+    }
+
+    let service = SchemaService::new(CountingLoader::default());
+    let association = Association {
+        schemas: vec![SchemaUri::new("https://example.test/schema.json")],
+        source: Source::Settings,
+    };
+    let files = [
+        "file:///work/a.yaml",
+        "file:///work/b.yaml",
+        "file:///work/c.yaml",
+    ];
+    let start = Barrier::new(files.len());
+    std::thread::scope(|scope| {
+        let outcomes = files.map(|file| {
+            let (start, service, association) = (&start, &service, &association);
+            scope.spawn(move || {
+                start.wait();
+                service.resolve(association, file).outcome
+            })
+        });
+        let [first, second, third] = outcomes.map(|worker| worker.join().unwrap());
+        assert!(
+            first
+                .as_ref()
+                .as_ref()
+                .is_ok_and(|schema| schema.errors.is_empty())
+        );
+        assert!(Arc::ptr_eq(&first, &second));
+        assert!(Arc::ptr_eq(&first, &third));
+    });
+    assert_eq!(service.loader().0.load(Ordering::Relaxed), 1);
+}
+
+#[test]
 fn reset_schema_clears_transitive_dependents_and_content_cache() {
     let dir = std::env::temp_dir().join(format!("oxyaml-reset-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("temp dir");

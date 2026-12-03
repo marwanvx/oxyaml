@@ -3,14 +3,14 @@
 
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, channel};
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 use oxyaml_resolver::{Http, Loader, SchemaId};
-use oxyaml_schema::SchemaLoader;
+use oxyaml_schema::{SchemaLoader, Section, Val, resolve_schema};
 use oxyaml_settings::HttpSettings;
 
 /// Answers each connection with the next canned response; sends every request head to the channel.
@@ -55,14 +55,28 @@ fn cache_dir(name: &str) -> PathBuf {
     dir
 }
 
+fn cache_entry(dir: &Path) -> PathBuf {
+    std::fs::read_dir(dir)
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path()
+}
+
+fn test_settings() -> HttpSettings {
+    HttpSettings {
+        proxy: String::new(),
+        proxy_strict_ssl: true,
+    }
+}
+
 fn client(cache: Option<PathBuf>) -> Http {
-    Http::new(
-        &HttpSettings {
-            proxy: String::new(),
-            proxy_strict_ssl: true,
-        },
-        cache,
-    )
+    Http::new(&test_settings(), cache)
+}
+
+fn batch_client(cache: PathBuf) -> Http {
+    Http::for_batch(&test_settings(), Some(cache))
 }
 
 #[test]
@@ -152,6 +166,111 @@ fn offline_uses_the_cached_copy_and_a_fresh_fetch_replaces_it() {
 }
 
 #[test]
+fn batch_uses_a_fresh_custom_meta_schema_without_a_request() {
+    let cache = cache_dir("batch-fresh-meta-schema");
+    let (address, requests) = serve(vec![
+        ok(r#"{"$schema":"https://json-schema.org/draft-07/schema"}"#),
+        ok(r#"{"$schema":"https://json-schema.org/draft/2020-12/schema"}"#),
+    ]);
+    let url = format!("http://{address}/meta.json");
+    client(Some(cache.clone())).fetch(&url).unwrap();
+    assert!(requests.recv().is_ok());
+
+    let path = cache.join("schema.json");
+    std::fs::write(&path, format!(r#"{{"$schema":"{url}","type":"object"}}"#)).unwrap();
+    let loader = Loader::new(None, Arc::new(batch_client(cache.clone())));
+    let id = SchemaId::new(url::Url::from_file_path(path).unwrap().as_str());
+    let resolved = resolve_schema(&loader, &id).unwrap();
+    assert!(
+        requests.try_recv().is_err(),
+        "fresh meta-schema made a request"
+    );
+    assert!(resolved.errors.is_empty(), "{:?}", resolved.errors);
+    let Some(Section::Schema(root)) = resolved.schema.root_section() else {
+        panic!("expected a schema object");
+    };
+    assert_eq!(
+        resolved.schema.node(root).get("_schemaDraft"),
+        Some(&Val::Num(7_u8.into()))
+    );
+    std::fs::remove_dir_all(cache).unwrap();
+}
+
+#[test]
+fn batch_refreshes_stale_entries_and_preserves_their_age_when_offline() {
+    let cache = cache_dir("batch-stale");
+    let (address, _requests) = serve(vec![ok("first"), ok("second")]);
+    let url = format!("http://{address}/s.json");
+    let http = batch_client(cache.clone());
+    assert_eq!(http.fetch(&url).unwrap(), "first");
+    let entry = cache_entry(&cache);
+    let age_entry = || {
+        let file = std::fs::File::options().write(true).open(&entry).unwrap();
+        file.set_modified(SystemTime::now() - Duration::from_hours(2))
+            .unwrap();
+        file.metadata().unwrap().modified().unwrap()
+    };
+
+    let stale = age_entry();
+    assert_eq!(http.fetch(&url).unwrap(), "second");
+    assert!(entry.metadata().unwrap().modified().unwrap() > stale);
+
+    let stale = age_entry();
+    assert_eq!(http.fetch(&url).unwrap(), "second");
+    assert_eq!(entry.metadata().unwrap().modified().unwrap(), stale);
+    std::fs::remove_dir_all(cache).unwrap();
+}
+
+#[test]
+fn batch_ignores_oversized_cache_entries() {
+    let cache = cache_dir("batch-oversized");
+    let (address, _requests) = serve(vec![ok("first"), ok("second")]);
+    let url = format!("http://{address}/s.json");
+    let http = batch_client(cache.clone());
+    assert_eq!(http.fetch(&url).unwrap(), "first");
+    std::fs::File::options()
+        .write(true)
+        .open(cache_entry(&cache))
+        .unwrap()
+        .set_len(64 * 1024 * 1024 + url.len() as u64 + 2)
+        .unwrap();
+
+    let result = http.fetch(&url).unwrap();
+    std::fs::remove_dir_all(cache).unwrap();
+    assert!(result == "second", "accepted an oversized cache entry");
+}
+
+#[cfg(unix)]
+#[test]
+fn batch_ignores_fifo_cache_entries() {
+    let cache = cache_dir("batch-fifo");
+    let (address, _requests) = serve(vec![ok("first"), ok("second")]);
+    let url = format!("http://{address}/s.json");
+    let http = batch_client(cache.clone());
+    assert_eq!(http.fetch(&url).unwrap(), "first");
+    let entry = cache_entry(&cache);
+    std::fs::remove_file(&entry).unwrap();
+    assert!(
+        std::process::Command::new("mkfifo")
+            .arg(entry)
+            .status()
+            .unwrap()
+            .success()
+    );
+
+    let (send, receive) = channel();
+    thread::spawn(move || {
+        let _ = send.send(http.fetch(&url));
+    });
+    let result = receive.recv_timeout(Duration::from_secs(2));
+    std::fs::remove_dir_all(cache).unwrap();
+    assert_eq!(
+        result.expect("cache FIFO blocked the request").unwrap(),
+        "second"
+    );
+}
+
+#[test]
 fn offline_does_not_use_a_cache_entry_for_a_different_url() {
     let cache = cache_dir("url");
     let (address, requests) = serve(vec![ok("original")]);
@@ -159,13 +278,14 @@ fn offline_does_not_use_a_cache_entry_for_a_different_url() {
     let http = client(Some(cache.clone()));
     assert_eq!(http.fetch(&url).unwrap(), "original");
     assert!(requests.recv().is_ok());
-    let entry = std::fs::read_dir(&cache).unwrap().next().unwrap().unwrap();
-    let legacy = entry.path().with_extension("");
-    if legacy != entry.path() {
-        std::fs::copy(entry.path(), legacy).unwrap();
+    let entry = cache_entry(&cache);
+    let legacy = entry.with_extension("");
+    if legacy != entry {
+        std::fs::copy(&entry, legacy).unwrap();
     }
-    std::fs::write(entry.path(), format!("http://{address}/other\nother body")).unwrap();
+    std::fs::write(entry, format!("http://{address}/other\nother body")).unwrap();
     assert!(http.fetch(&url).is_err());
+    assert!(batch_client(cache.clone()).fetch(&url).is_err());
     std::fs::remove_dir_all(cache).unwrap();
 }
 
@@ -176,8 +296,7 @@ fn cache_refresh_does_not_modify_an_open_copy() {
     let url = format!("http://{address}/s.json");
     let http = client(Some(cache.clone()));
     assert_eq!(http.fetch(&url).unwrap(), "first body");
-    let entry = std::fs::read_dir(&cache).unwrap().next().unwrap().unwrap();
-    let mut previous = std::fs::File::open(entry.path()).unwrap();
+    let mut previous = std::fs::File::open(cache_entry(&cache)).unwrap();
 
     assert_eq!(http.fetch(&url).unwrap(), "second body");
     let mut contents = String::new();
