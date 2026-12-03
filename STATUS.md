@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 3.3 (hooks) in progress; then 4.1 and the milestone close
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4: fix CI on macOS/Windows/typos/parity, then 4.1 and close the milestone
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).

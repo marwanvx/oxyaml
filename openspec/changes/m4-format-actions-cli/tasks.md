@@ -21,7 +21,7 @@
 ## 3. CLI
 - [x] 3.1 `oxyaml check` with `.oxyaml.toml`/`--config`, gitignore walking, parallelism; verify the cli-check scenario tests.
 - [x] 3.2 JSON and SARIF output; verify SARIF schema validation in tests.
-- [ ] 3.3 Pre-commit hook definition (`.pre-commit-hooks.yaml`) and a GitHub Action wrapper; verify in a sample repo.
+- [x] 3.3 Pre-commit hook definition (`.pre-commit-hooks.yaml`) and a GitHub Action wrapper; verify in a sample repo.
 - [x] 3.4 Throughput against the oracle via the parity harness on 10,000 corpus files; verify STATUS.md updated with numbers from `time oxyaml check tools/corpus/data` and `node tools/parity/run.mjs`.
 
 ## 4. Status
