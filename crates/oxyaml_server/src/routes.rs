@@ -4,7 +4,6 @@ use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
-use crate::completion;
 use crate::diagnostics;
 use crate::document_sync;
 use crate::hover;
@@ -14,6 +13,7 @@ use crate::schema_protocol;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
 use crate::structure;
+use crate::{code_actions, commands, completion};
 
 /// What a request handler returns: the result, or the error to answer with.
 pub(crate) type HandlerResult = Result<Value, lsp_server::ResponseError>;
@@ -28,10 +28,7 @@ pub(crate) type LocalNotification = fn(&mut Session, &Value);
 
 #[cfg_attr(
     not(feature = "test-requests"),
-    allow(
-        dead_code,
-        reason = "no local request handler yet; the test requests have one"
-    )
+    allow(dead_code, reason = "only test requests have a local handler")
 )]
 pub(crate) enum RequestRoute {
     Local(LocalRequest),
@@ -68,6 +65,12 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentDocumentLink {
         return Some(RequestRoute::Background(navigation::document_link));
+    }
+    if method == LspRequestMethod::TextDocumentCodeAction {
+        return Some(RequestRoute::Background(code_actions::code_action_handler));
+    }
+    if method == LspRequestMethod::WorkspaceExecuteCommand {
+        return Some(RequestRoute::Background(commands::execute_command));
     }
     if method == LspRequestMethod::TextDocumentOnTypeFormatting {
         return Some(RequestRoute::Background(on_type::format_on_type));

@@ -154,23 +154,32 @@ impl ContentClient for ClientContent {
     }
 
     fn content(&self, url: &str) -> Result<String, String> {
-        self.request("vscode/content", url).map(content_text)
+        self.request("vscode/content", json!([url]))
+            .map(content_text)
     }
 
     fn custom_content(&self, url: &str) -> Result<String, String> {
-        self.request("custom/schema/content", url).map(content_text)
+        self.request("custom/schema/content", json!([url]))
+            .map(content_text)
     }
 }
 
 impl ClientContent {
-    fn request(&self, method: &str, param: &str) -> Result<Value, String> {
+    pub(crate) fn send_request(&self, method: LspRequestMethod<'_>, params: Value) {
+        let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
+        let _ = self
+            .sender
+            .send(Request::new(id, method.as_str().to_owned(), params).into());
+    }
+
+    pub(crate) fn request(&self, method: &str, params: Value) -> Result<Value, String> {
         if self.closed.load(Ordering::Relaxed) {
             return Err("the server is stopping".to_owned());
         }
         let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
         let (answer, wait) = bounded(1);
         self.waiting().insert(id.clone(), answer);
-        let request = Request::new(id.clone(), method.to_owned(), json!([param]));
+        let request = Request::new(id.clone(), method.to_owned(), params);
         if self.sender.send(request.into()).is_err() {
             self.waiting().remove(&id);
             return Err("the client is gone".to_owned());
@@ -198,7 +207,7 @@ impl CustomSchemaProvider for ClientContent {
     }
 
     fn schemas(&self, resource: &str) -> Result<Vec<String>, String> {
-        self.request("custom/schema/request", resource)
+        self.request("custom/schema/request", json!([resource]))
             .map(|result| match result {
                 Value::String(uri) => vec![uri],
                 Value::Array(uris) => uris

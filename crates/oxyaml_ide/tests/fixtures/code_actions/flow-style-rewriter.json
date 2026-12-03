@@ -1,0 +1,10 @@
+[
+  {"name":"should return null if node is not flow style","input":"foo: bar","offset":1,"expected":null},
+  {"name":"should rewrite flow style map to block","input":"datacenter: { location: canada, cab: 15}","offset":13,"expected":"\n  location: canada\n  cab: 15"},
+  {"name":"should rewrite flow style map and preserve space","input":"datacenter: { location:  canada, cab:   15}","offset":13,"expected":"\n  location:  canada\n  cab:   15"},
+  {"name":"should rewrite flow style map with null","input":"datacenter: { \"explicit\": \"entry\",\n \"implicit\": \"entry\",\n null: null }","offset":13,"expected":"\n  \"explicit\": \"entry\"\n  \"implicit\": \"entry\"\n  null: null "},
+  {"name":"should rewrite flow style map with explicit entry","input":"datacenter: { \"foo bar\": \"baz\" }","offset":13,"expected":"\n  \"foo bar\": \"baz\" "},
+  {"name":"should rewrite flow style sequence","input":"animals: [dog , cat , mouse]  ","offset":9,"expected":"\n  - dog \n  - cat \n  - mouse"},
+  {"name":"should rewrite flow style for mixed sequence and map","input":"animals: [ { \"foo\": \"bar\" } ]","offset":9,"expected":"\n  - { \"foo\": \"bar\" } "},
+  {"name":"should rewrite flow style when parent is sequence","input":"items:\n  -  { location: some }","offset":13,"expected":"  location: some "}
+]

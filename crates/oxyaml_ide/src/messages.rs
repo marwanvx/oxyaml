@@ -2,10 +2,13 @@
 //! l10n bundle (`l10n/bundle.l10n.json`) and of its handlers; a client locale does not change them (yls loads a bundle
 //! only for a `l10nPath` it is given).
 
+/// Prefix used by yls `services/validation/unused-anchors.ts` and `services/yamlCodeActions.ts`.
+pub(crate) const UNUSED_ANCHOR: &str = "Unused anchor";
+
 /// `l10n.t('Unused anchor "{0}"', source)`
 #[must_use]
 pub fn unused_anchor(source: &str) -> String {
-    format!("Unused anchor \"{source}\"")
+    format!("{UNUSED_ANCHOR} \"{source}\"")
 }
 
 /// `l10n.t('Unresolved alias "{0}"', node.toString())`: `alias` is the alias name without its `*`.

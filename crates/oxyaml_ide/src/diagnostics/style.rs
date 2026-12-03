@@ -20,12 +20,12 @@ use super::{Diagnostic, DiagnosticCode, Range, SOURCE, Severity, Thrown};
 use crate::messages;
 
 /// Diagnostic codes from `yaml-style.js` and `map-key-order.js`.
-const CODE_FLOW_MAP: &str = "flowMap";
-const CODE_FLOW_SEQ: &str = "flowSeq";
-const CODE_MAP_KEY_ORDER: &str = "mapKeyOrder";
+pub(crate) const CODE_FLOW_MAP: &str = "flowMap";
+pub(crate) const CODE_FLOW_SEQ: &str = "flowSeq";
+pub(crate) const CODE_MAP_KEY_ORDER: &str = "mapKeyOrder";
 
 /// Root/English ICU collator (tertiary strength) matching Node's default `String.prototype.localeCompare`.
-static COLLATOR: LazyLock<CollatorBorrowed<'static>> = LazyLock::new(|| {
+pub(crate) static COLLATOR: LazyLock<CollatorBorrowed<'static>> = LazyLock::new(|| {
     Collator::try_new(CollatorPreferences::default(), CollatorOptions::default())
         .expect("compiled ICU root collation data")
 });

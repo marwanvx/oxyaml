@@ -23,6 +23,12 @@ pub use lexer::{BOM, DOCUMENT, FLOW_END, SCALAR};
 pub use parser::{ParseResult, line_pos, parse};
 pub use tokens::*;
 
+/// Borrows the temporary source tokens without composing a second document tree.
+pub fn with_tokens<R>(text: &str, consume: impl FnOnce(&[Node<'_>]) -> R) -> R {
+    let bump = bumpalo::Bump::new();
+    consume(&parse(text, false, &bump).tokens)
+}
+
 /// `isInComment` (yls utils/yamlAstUtils.js), used for completion on schema modelines.
 #[must_use]
 pub fn is_in_comment(text: &str, offset: usize) -> bool {

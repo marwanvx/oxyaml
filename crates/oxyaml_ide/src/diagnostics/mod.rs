@@ -10,7 +10,7 @@ mod filter;
 mod merge;
 mod positions;
 mod schema;
-mod style;
+pub(crate) mod style;
 
 use std::borrow::Cow;
 use std::collections::HashSet;
@@ -132,7 +132,12 @@ pub fn do_validation(
 ) -> Vec<Diagnostic> {
     // `yamlDocumentsCache.getYamlDocument(textDocument, options, true)`: text with only whitespace is wrapped in `{}`
     // "to force schema selection". Offsets then refer to the wrapped text, positions to the document (see `Positions`).
-    let parsed: Cow<'_, str> = if document.text.chars().all(is_js_space) {
+    let is_wrapped = document.text.chars().all(is_js_space)
+        && file
+            .documents
+            .first()
+            .is_some_and(|doc| doc.contents.is_some());
+    let parsed: Cow<'_, str> = if !is_wrapped && document.text.chars().all(is_js_space) {
         Cow::Owned(format!("{{{}}}", document.text))
     } else {
         Cow::Borrowed(document.text)

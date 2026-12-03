@@ -130,7 +130,8 @@ pub(crate) fn value_parsed_as_either(ts: &str, cs: &str) -> String {
 // ---- compose/resolve-props.js
 pub(crate) const PROPS_NEED_SPACE: &str =
     "Tags and anchors must be separated from the next token by white space";
-pub(crate) const TAB_AS_INDENT: &str = "Tabs are not allowed as indentation";
+/// eemeli/yaml `compose/resolve-props.ts`: tab in indentation.
+pub const TAB_AS_INDENT: &str = "Tabs are not allowed as indentation";
 pub(crate) const COMMENT_NEEDS_SPACE: &str =
     "Comments must be separated from other tokens by white space characters";
 pub(crate) const MULTIPLE_ANCHORS: &str = "A node can have at most one anchor";

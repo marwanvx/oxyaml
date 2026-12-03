@@ -12,7 +12,7 @@ use serde_json::Value;
 use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
 use crate::limit_warnings::LimitWarnings;
-use crate::outgoing::Outgoing;
+use crate::outgoing::{ClientContent, Outgoing};
 use crate::schemas::{SchemaConfiguration, SchemaState};
 
 /// Work a local handler hands to the scheduler's pool once it returns.
@@ -57,6 +57,7 @@ pub(crate) struct ClientSupport {
     pub(crate) completion_snippet_support: bool,
     /// Whether completion documentation may use Markdown.
     pub(crate) completion_markdown_support: bool,
+    pub(crate) show_document: bool,
 }
 
 impl ClientSupport {
@@ -74,6 +75,11 @@ impl ClientSupport {
             .unwrap_or(false);
         Self {
             configuration,
+            show_document: capabilities
+                .window
+                .as_ref()
+                .and_then(|window| window.show_document.as_ref())
+                .is_some_and(|show_document| show_document.support),
             workspace_folder_changes: capabilities
                 .workspace
                 .as_ref()
@@ -131,6 +137,7 @@ pub(crate) struct Session {
     /// `workspace/configuration` requests sent and not answered. Diagnostics wait for them: the settings decide the
     /// schemas, and yls's 200 ms debounce (DIFFERENCES entry 11) usually lets the first pull finish before it validates.
     pub(crate) pulls_in_flight: u32,
+    pub(crate) action_settings_configured: bool,
     /// When the oldest unanswered settings pull was sent.
     pub(crate) pull_started: Option<std::time::Instant>,
     /// `yaml/supportSchemaSelection` arrived, so settings application sends the store initialized notification.
@@ -176,6 +183,7 @@ impl Session {
             workspace,
             client_associations: Arc::new(Value::Null),
             pulls_in_flight: 0,
+            action_settings_configured: false,
             pull_started: None,
             schema_selection_supported: false,
             limit_warnings: LimitWarnings::new(sender),
@@ -228,6 +236,9 @@ impl Session {
     pub(crate) fn snapshot(&self) -> Snapshot {
         Snapshot {
             position_encoding: self.position_encoding,
+            action_settings_configured: self.action_settings_configured,
+            show_document: self.client.show_document,
+            client_requests: Arc::clone(self.outgoing.content()),
             settings: Arc::clone(&self.settings),
             schemas: Arc::clone(&self.schemas),
             documents: self.documents.clone(),
@@ -241,9 +252,16 @@ impl Session {
 
 /// The part of the session a background task may read.
 #[derive(Debug, Clone)]
+#[allow(
+    clippy::struct_excessive_bools,
+    reason = "snapshot of negotiated client and session flags"
+)]
 pub(crate) struct Snapshot {
     pub(crate) position_encoding: PositionEncoding,
     pub(crate) settings: Arc<Settings>,
+    pub(crate) action_settings_configured: bool,
+    pub(crate) show_document: bool,
+    pub(crate) client_requests: Arc<ClientContent>,
     pub(crate) schemas: Arc<SchemaState>,
     pub(crate) documents: Documents,
     pub(crate) hierarchical_document_symbols: bool,

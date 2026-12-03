@@ -11,6 +11,7 @@ expression: result
     "hoverProvider": true,
     "definitionProvider": true,
     "documentSymbolProvider": true,
+    "codeActionProvider": true,
     "documentLinkProvider": {},
     "documentOnTypeFormattingProvider": {
       "firstTriggerCharacter": "\n"
@@ -20,6 +21,11 @@ expression: result
     },
     "foldingRangeProvider": true,
     "selectionRangeProvider": true,
+    "executeCommandProvider": {
+      "commands": [
+        "jumpToSchema"
+      ]
+    },
     "workspace": {
       "workspaceFolders": {
         "supported": true,

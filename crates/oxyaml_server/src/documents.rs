@@ -7,6 +7,7 @@ use gen_lsp_types::{
     Position, Range, TextDocumentContentChangeEvent, TextDocumentContentChangePartial, Uri,
 };
 use indexmap::IndexMap;
+use oxyaml_ide::code_actions::CodeActionState;
 use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
 
 use crate::cancel::{CancelToken, Generation};
@@ -27,6 +28,9 @@ pub(crate) struct Document {
     generation: Generation,
     /// One parse per options (yls's `yamlDocumentsCache`); at most two: diagnostics and structure differ only with custom tags.
     parses: Mutex<Vec<(ParseOptions, ParseCell)>>,
+    /// The `{text}`-wrapped parse cached by validation for whitespace-only documents when `customTags` is empty.
+    validated_wrapped: OnceLock<Arc<ParsedFile>>,
+    pub(crate) code_actions: CodeActionState,
     /// Advanced by every diagnostics run, so a run superseded by a newer one for the same version is cancelled.
     diagnostics_run: Generation,
     /// Whether this document version has published diagnostics since the last open, edit, or revalidation.
@@ -43,6 +47,8 @@ impl Document {
             line_index,
             generation: Generation::default(),
             parses: Mutex::default(),
+            validated_wrapped: OnceLock::default(),
+            code_actions: CodeActionState::default(),
             diagnostics_run: Generation::default(),
             published: AtomicBool::new(false),
         }
@@ -62,6 +68,18 @@ impl Document {
             }
         };
         Arc::clone(cell.get_or_init(|| Arc::new(parse_with(&self.text, options, Some(&self.text)))))
+    }
+
+    /// Parses `{text}` for whitespace-only validation (`addRootObject = true`) and caches it for code actions.
+    pub(crate) fn parsed_wrapped(&self, options: &ParseOptions) -> Arc<ParsedFile> {
+        Arc::clone(self.validated_wrapped.get_or_init(|| {
+            let wrapped = format!("{{{}}}", self.text);
+            Arc::new(parse_with(&wrapped, options, Some(&self.text)))
+        }))
+    }
+
+    pub(crate) fn validated_wrapped(&self) -> Option<Arc<ParsedFile>> {
+        self.validated_wrapped.get().map(Arc::clone)
     }
 
     /// A token for a diagnostics run of this version, cancelled by the next run (a settings change revalidates the
@@ -148,6 +166,8 @@ impl Document {
             line_index,
             generation: self.generation.clone(),
             parses: Mutex::default(),
+            validated_wrapped: OnceLock::default(),
+            code_actions: CodeActionState::default(),
             diagnostics_run: Generation::default(),
             published: AtomicBool::new(false),
         }

@@ -13,7 +13,7 @@ use oxyaml_ide::diagnostics::{
     self, Diagnostic, DiagnosticCode, FileSchemas, SchemaInput, StyleOptions,
 };
 use oxyaml_settings::Settings;
-use oxyaml_syntax::{ColumnUnit, ParseOptions};
+use oxyaml_syntax::{ColumnUnit, ParseOptions, is_js_space};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -178,7 +178,11 @@ fn parse_for_diagnostics(
     }
     let options =
         ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
-    let file = document.parsed(&options);
+    let file = if settings.custom_tags.is_empty() && document.text().chars().all(is_js_space) {
+        document.parsed_wrapped(&options)
+    } else {
+        document.parsed(&options)
+    };
     Some((options, file))
 }
 

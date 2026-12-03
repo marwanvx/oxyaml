@@ -87,11 +87,13 @@ fn capabilities_per_milestone() {
             "hoverProvider",
             "definitionProvider",
             "documentSymbolProvider",
+            "codeActionProvider",
             "documentLinkProvider",
             "documentOnTypeFormattingProvider",
             "renameProvider",
             "foldingRangeProvider",
             "selectionRangeProvider",
+            "executeCommandProvider",
             "workspace"
         ]
     );

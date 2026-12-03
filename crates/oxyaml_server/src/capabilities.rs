@@ -2,8 +2,8 @@
 
 use gen_lsp_types::{
     ClientCapabilities, CompletionOptions, DocumentLinkOptions, DocumentOnTypeFormattingOptions,
-    InitializeResult, PositionEncodingKind, RenameOptions, ServerCapabilities, ServerInfo,
-    TextDocumentSyncKind,
+    ExecuteCommandOptions, InitializeResult, PositionEncodingKind, RenameOptions,
+    ServerCapabilities, ServerInfo, TextDocumentSyncKind,
 };
 use oxyaml_syntax::ColumnUnit;
 
@@ -93,6 +93,11 @@ fn server_capabilities(encoding: PositionEncoding, pull_diagnostics: bool) -> Se
         )),
         folding_range_provider: Some(true.into()),
         selection_range_provider: Some(true.into()),
+        code_action_provider: Some(true.into()),
+        execute_command_provider: Some(ExecuteCommandOptions {
+            commands: vec![oxyaml_ide::code_actions::JUMP_TO_SCHEMA.to_owned()],
+            ..ExecuteCommandOptions::default()
+        }),
         ..ServerCapabilities::default()
     }
 }

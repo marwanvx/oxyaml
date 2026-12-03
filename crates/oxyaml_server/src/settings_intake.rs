@@ -136,6 +136,7 @@ fn pull(session: &mut Session) {
 
 fn apply(session: &mut Session, sections: &Sections) {
     Arc::make_mut(&mut session.settings).apply(sections);
+    session.action_settings_configured = true;
     session.refresh_schemas(true);
     // yls revalidates every open document whenever the settings change.
     crate::diagnostics::revalidate_all(session);
