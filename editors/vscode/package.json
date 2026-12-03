@@ -1,0 +1,308 @@
+{
+  "name": "oxyaml",
+  "displayName": "oxyaml",
+  "description": "Fast YAML language support powered by oxyaml",
+  "version": "0.0.0",
+  "publisher": "oxyaml",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/marwanvx/oxyaml",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marwanvx/oxyaml.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marwanvx/oxyaml/issues"
+  },
+  "keywords": [
+    "yaml",
+    "kubernetes",
+    "json-schema",
+    "linting",
+    "formatting",
+    "oxyaml"
+  ],
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "restrictedConfigurations": [
+        "oxyaml.path"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Virtual Workspaces are not supported by the oxyaml extension."
+    }
+  },
+  "activationEvents": [
+    "onLanguage:yaml"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "package:ext": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "vscode:prepublish": "npm run package:ext",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "lint": "eslint src",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "pretest": "npm run bundle && npm run compile-tests",
+    "test": "node ./out/test/runTest.js",
+    "vsce:package": "node ./scripts/package.mjs"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "YAML",
+      "properties": {
+        "oxyaml.path": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Path to a custom `oxyaml` executable. When empty, the bundled `oxyaml` binary is used."
+        },
+        "oxyaml.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces the communication between VS Code and the oxyaml language server."
+        },
+        "yaml.yamlVersion": {
+          "type": "string",
+          "default": "1.2",
+          "enum": [
+            "1.1",
+            "1.2"
+          ],
+          "markdownDescription": "Default YAML spec version"
+        },
+        "yaml.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces the communication between VSCode and the YAML language service."
+        },
+        "yaml.schemas": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "markdownDescription": "- **Key**: The path or URL of the schema to use\n- **Value**: A glob pattern or list of glob patterns specifying which files the schema should be used on. Prefix a pattern with `!` to exclude matching files; at least one positive pattern is required."
+          },
+          "markdownDescription": "Associate schemas to YAML files in the current workspace. The expected value of this configuration option is a string to string map:\n- **Key**: The path or URL of the schema to use\n- **Value**: A glob pattern or list of glob patterns specifying which files the schema should be used on. Prefix a pattern with `!` to exclude matching files; at least one positive pattern is required."
+        },
+        "yaml.disableSchemaDetection": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "default": [],
+          "markdownDescription": "Disable schema detection for YAML files matching the configured glob pattern or list of glob patterns. Modelines still apply."
+        },
+        "yaml.kubernetesCRDStore.enable": {
+          "type": "boolean",
+          "description": "Enable/disable validation of Kubernetes custom resources using schemas from well-known Custom Resource Definitions (CRDs)",
+          "default": true
+        },
+        "yaml.kubernetesCRDStore.url": {
+          "type": "string",
+          "description": "The base URL for fetching well-known Custom Resource Definition (CRD) schemas",
+          "default": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main"
+        },
+        "yaml.kubernetesVersion": {
+          "type": "string",
+          "description": "Kubernetes version used to build the schema URL when yaml.schemas maps files to the Kubernetes keyword",
+          "pattern": "^v?\\d+\\.\\d+\\.\\d+$"
+        },
+        "yaml.format.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable default YAML formatter",
+          "scope": "language-overridable"
+        },
+        "yaml.format.singleQuote": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use single quotes instead of double quotes",
+          "scope": "resource"
+        },
+        "yaml.format.bracketSpacing": {
+          "type": "boolean",
+          "default": true,
+          "description": "Print spaces between brackets in objects",
+          "scope": "resource"
+        },
+        "yaml.format.proseWrap": {
+          "type": "string",
+          "default": "preserve",
+          "enum": [
+            "preserve",
+            "never",
+            "always"
+          ],
+          "description": "Always: wrap prose if it exceeds the print width, Never: never wrap the prose, Preserve: wrap prose as-is",
+          "scope": "resource"
+        },
+        "yaml.format.printWidth": {
+          "type": "integer",
+          "default": 80,
+          "description": "Specify the line length that the printer will wrap on",
+          "scope": "resource"
+        },
+        "yaml.format.trailingComma": {
+          "type": "boolean",
+          "default": true,
+          "description": "Specify if trailing commas should be used in JSON-like segments of the YAML",
+          "scope": "resource"
+        },
+        "yaml.validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable validation feature",
+          "scope": "language-overridable"
+        },
+        "yaml.hover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable hover feature"
+        },
+        "yaml.hoverAnchor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable hover feature for anchors"
+        },
+        "yaml.completion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable completion feature"
+        },
+        "yaml.customTags": {
+          "type": "array",
+          "default": [],
+          "description": "Custom tags for the parser to use. Supported formats are \"!Tag\" for a scalar tag, \"!Tag nodeType\" to specify the YAML node type, and \"!Tag nodeType:returnType\" to specify both the YAML node type and the schema type the tagged value evaluates to."
+        },
+        "yaml.schemaStore.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically pull available YAML schemas from JSON Schema Store"
+        },
+        "yaml.schemaStore.url": {
+          "type": "string",
+          "default": "https://www.schemastore.org/api/json/catalog.json",
+          "description": "URL of schema store catalog to use"
+        },
+        "yaml.disableAdditionalProperties": {
+          "type": "boolean",
+          "default": false,
+          "description": "Globally set additionalProperties to false for all objects. So if its true, no extra properties are allowed inside yaml."
+        },
+        "yaml.disableDefaultProperties": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disable adding not required properties with default values into completion text."
+        },
+        "yaml.maxItemsComputed": {
+          "type": "integer",
+          "default": 5000,
+          "description": "The maximum number of outline symbols and folding regions computed (limited for performance reasons)."
+        },
+        "yaml.suggest.parentSkeletonSelectedFirst": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, the user must select some parent skeleton first before autocompletion starts to suggest the rest of the properties. When yaml object is not empty, autocompletion ignores this setting and returns all properties and skeletons"
+        },
+        "yaml.style.flowMapping": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "forbid"
+          ],
+          "default": "allow",
+          "description": "Forbid flow style mappings"
+        },
+        "yaml.style.flowSequence": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "forbid"
+          ],
+          "default": "allow",
+          "description": "Forbid flow style sequences"
+        },
+        "yaml.keyOrdering": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enforces alphabetical ordering of keys in mappings when set to true"
+        },
+        "yaml.extension.recommendations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest additional extensions based on YAML usage."
+        },
+        "yaml.hoverSchemaSource": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable showing the schema source in hover tooltips"
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[yaml]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.quickSuggestions": {
+          "other": true,
+          "comments": false,
+          "strings": true
+        },
+        "editor.autoIndent": "keep"
+      }
+    }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^11.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.91.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.12.0",
+    "mocha": "^12.0.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.0"
+  }
+}
