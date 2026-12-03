@@ -45,9 +45,12 @@ impl BatchDiagnostics {
         compute(
             &Document::new(text, 0, String::new()),
             uri,
-            &self.settings,
             &self.schemas,
-            ColumnUnit::Utf16,
+            DiagnosticOptions {
+                settings: &self.settings,
+                unit: ColumnUnit::Utf16,
+                settings_generation: None,
+            },
         )
     }
 }
@@ -63,6 +66,7 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
     let settings = Arc::clone(&session.settings);
     let schemas = Arc::clone(&session.schemas);
     let unit = session.position_encoding.column_unit();
+    let settings_generation = session.settings_generation;
     let Some(internal) = session.internal_sender() else {
         return;
     };
@@ -74,10 +78,15 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
         if token.is_cancelled() || run.is_cancelled() {
             return;
         }
+        let options = DiagnosticOptions {
+            settings: &settings,
+            unit,
+            settings_generation: Some(settings_generation),
+        };
         let outcome = if blocking {
-            ComputeOutcome::Ready(compute(&document, &uri, &settings, &schemas, unit))
+            ComputeOutcome::Ready(compute(&document, &uri, &schemas, options))
         } else {
-            compute_nonblocking(&document, &uri, &settings, &schemas, unit)
+            compute_nonblocking(&document, &uri, &schemas, options)
         };
         let event = match outcome {
             ComputeOutcome::Ready(diagnostics) => DiagnosticEvent::Ready {
@@ -205,9 +214,12 @@ pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> H
         Some(document) if !token.is_cancelled() => compute(
             document,
             &uri,
-            &snapshot.settings,
             &snapshot.schemas,
-            snapshot.position_encoding.column_unit(),
+            DiagnosticOptions {
+                settings: &snapshot.settings,
+                unit: snapshot.position_encoding.column_unit(),
+                settings_generation: Some(snapshot.settings_generation),
+            },
         ),
         _ => Vec::new(),
     };
@@ -221,6 +233,13 @@ enum ComputeOutcome {
         configuration: Arc<SchemaConfiguration>,
         tasks: Vec<FetchTask>,
     },
+}
+
+#[derive(Clone, Copy)]
+struct DiagnosticOptions<'a> {
+    settings: &'a Settings,
+    unit: ColumnUnit,
+    settings_generation: Option<u64>,
 }
 
 fn parse_for_diagnostics(
@@ -244,20 +263,18 @@ fn parse_for_diagnostics(
 fn compute_nonblocking(
     document: &Document,
     uri: &Uri,
-    settings: &Settings,
     schemas: &SchemaState,
-    unit: ColumnUnit,
+    options: DiagnosticOptions<'_>,
 ) -> ComputeOutcome {
-    let Some((options, file)) = parse_for_diagnostics(document, settings) else {
+    let Some((parse_options, file)) = parse_for_diagnostics(document, options.settings) else {
         return ComputeOutcome::Ready(Vec::new());
     };
     match schemas.try_resolve(uri, &file, document.id()) {
         ResolutionAttempt::Ready(resolution) => ComputeOutcome::Ready(assemble(
             document,
             uri,
-            settings,
-            unit,
-            &options,
+            options,
+            &parse_options,
             &file,
             &resolution,
         )),
@@ -274,23 +291,21 @@ fn compute_nonblocking(
 fn compute(
     document: &Document,
     uri: &Uri,
-    settings: &Settings,
     schemas: &SchemaState,
-    unit: ColumnUnit,
+    options: DiagnosticOptions<'_>,
 ) -> Vec<Diagnostic> {
-    let Some((options, file)) = parse_for_diagnostics(document, settings) else {
+    let Some((parse_options, file)) = parse_for_diagnostics(document, options.settings) else {
         return Vec::new();
     };
     let resolution = schemas.resolve(uri, &file);
-    assemble(document, uri, settings, unit, &options, &file, &resolution)
+    assemble(document, uri, options, &parse_options, &file, &resolution)
 }
 
 fn assemble(
     document: &Document,
     uri: &Uri,
-    settings: &Settings,
-    unit: ColumnUnit,
-    options: &ParseOptions,
+    options: DiagnosticOptions<'_>,
+    parse_options: &ParseOptions,
     file: &oxyaml_syntax::ParsedFile,
     resolution: &FileResolution,
 ) -> Vec<Diagnostic> {
@@ -303,7 +318,7 @@ fn assemble(
                     resolved: (*resolved.outcome).as_ref(),
                     url: resolved.uri.as_str(),
                     uri: uri.as_str(),
-                    disable_additional_properties: settings.disable_additional_properties,
+                    disable_additional_properties: options.settings.disable_additional_properties,
                     is_kubernetes: *is_kubernetes,
                     include_errors_for_sequence: resolved.include_errors_for_sequence,
                 })
@@ -311,13 +326,23 @@ fn assemble(
             .collect(),
         kubernetes: resolution.kubernetes,
     };
-    diagnostics::diagnostics(
-        ide_document(document, unit),
-        options,
-        file,
-        &inputs,
-        StyleOptions::from_settings(settings),
-    )
+    let source = ide_document(document, options.unit);
+    let style = StyleOptions::from_settings(options.settings);
+    if let Some(generation) = options.settings_generation {
+        let previous = document.validation_cache(generation);
+        let (diagnostics, cache) = diagnostics::diagnostics_cached(
+            source,
+            parse_options,
+            file,
+            &inputs,
+            style,
+            previous.as_deref(),
+        );
+        document.save_validation(generation, cache);
+        diagnostics
+    } else {
+        diagnostics::diagnostics(source, parse_options, file, &inputs, style)
+    }
 }
 
 /// Serializes a diagnostic in the exact JSON shape published by `textDocument/publishDiagnostics`.
@@ -424,6 +449,94 @@ mod tests {
             LspNotificationMethod::TextDocumentPublishDiagnostics.as_str()
         );
         message.params["diagnostics"].clone()
+    }
+
+    #[test]
+    fn cached_diagnostics_match_a_fresh_file_after_edits_and_settings_changes() {
+        let (mut session, messages, _, events) = session();
+        let uri = URI.parse().unwrap();
+        session.client_associations = Arc::new(json!([[{
+            "uri": "https://example.test/deployment.json",
+            "fileMatch": ["*.yaml"],
+            "schema": {
+                "type": "object",
+                "properties": {"replicas": {"type": "integer"}}
+            }
+        }]]));
+        session.refresh_schemas(false);
+        let text = "replicas: 1\n---\nreplicas: bad\nextra: 😀";
+        open(&mut session, text);
+        // Populate the existing resolution cache before scheduling the push worker.
+        assert_eq!(
+            fresh_diagnostics(&session, &uri).as_array().unwrap().len(),
+            1
+        );
+        compute_diagnostics(&mut session, &events).apply(&session);
+        assert_eq!(published(&messages).as_array().unwrap().len(), 1);
+
+        let mut check_edit = |version, content_changes: Value| {
+            document_sync::did_change(
+                &mut session,
+                &json!({
+                    "textDocument": {"uri": URI, "version": version},
+                    "contentChanges": content_changes,
+                }),
+            );
+            compute_diagnostics(&mut session, &events).apply(&session);
+            assert_eq!(published(&messages), fresh_diagnostics(&session, &uri));
+        };
+        check_edit(
+            2,
+            json!([
+                {"range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 0}}, "text": "# 😀\r\n"},
+                {"range": {"start": {"line": 1, "character": 10}, "end": {"line": 1, "character": 11}}, "text": "bad"}
+            ]),
+        );
+        check_edit(
+            3,
+            json!([
+                {"range": {"start": {"line": 2, "character": 0}, "end": {"line": 2, "character": 0}}, "text": "---\nreplicas: 2\n"}
+            ]),
+        );
+
+        let previous_generation = session.settings_generation;
+        crate::settings_intake::did_change_configuration(
+            &mut session,
+            &json!({
+                "settings": {"yaml": {"schemaStore": {"enable": false}, "disableAdditionalProperties": true}}
+            }),
+        );
+        let document = session.documents.get(&uri).unwrap();
+        assert!(document.validation_cache(previous_generation).is_some());
+        assert!(
+            document
+                .validation_cache(session.settings_generation)
+                .is_none()
+        );
+        let fresh = fresh_diagnostics(&session, &uri);
+        assert_eq!(fresh.as_array().unwrap().len(), 3);
+        compute_diagnostics(&mut session, &events).apply(&session);
+        assert_eq!(published(&messages), fresh);
+    }
+
+    fn fresh_diagnostics(session: &Session, uri: &Uri) -> Value {
+        let current = session.documents.get(uri).unwrap();
+        let new = Document::new(current.text().to_owned(), current.version(), String::new());
+        json!(
+            compute(
+                &new,
+                uri,
+                &session.schemas,
+                DiagnosticOptions {
+                    settings: &session.settings,
+                    unit: ColumnUnit::Utf16,
+                    settings_generation: None,
+                }
+            )
+            .iter()
+            .map(diagnostic_json)
+            .collect::<Vec<_>>()
+        )
     }
 
     #[test]

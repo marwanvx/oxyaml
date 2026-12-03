@@ -6,6 +6,7 @@
 //! equal diagnostics.
 
 mod anchors;
+mod cache;
 mod filter;
 mod merge;
 mod positions;
@@ -21,6 +22,7 @@ use oxyaml_syntax::{
 };
 
 pub use crate::doc_text::{Document, Range};
+pub use cache::ValidationCache;
 pub use oxyaml_settings::FlowStyle;
 use positions::Positions;
 pub use schema::{FileSchemas, SchemaInput};
@@ -109,7 +111,25 @@ pub fn diagnostics(
     schemas: &FileSchemas<'_>,
     style: StyleOptions,
 ) -> Vec<Diagnostic> {
-    let mut diagnostics = do_validation(document, options, file, schemas, style);
+    finish(do_validation(document, options, file, schemas, style))
+}
+
+/// Publishes diagnostics while reusing schema problems from a prior version with the same settings.
+#[must_use]
+pub fn diagnostics_cached(
+    document: Document<'_>,
+    options: &ParseOptions,
+    file: &ParsedFile,
+    schemas: &FileSchemas<'_>,
+    style: StyleOptions,
+    previous: Option<&ValidationCache>,
+) -> (Vec<Diagnostic>, ValidationCache) {
+    let mut cache = cache::Revision::new(document, previous);
+    let diagnostics = collect(document, options, file, schemas, style, Some(&mut cache));
+    (finish(diagnostics), cache.next)
+}
+
+fn finish(mut diagnostics: Vec<Diagnostic>) -> Vec<Diagnostic> {
     // handler: "Convert all warnings to errors"
     for diagnostic in &mut diagnostics {
         if diagnostic.severity == Severity::Warning {
@@ -130,14 +150,29 @@ pub fn do_validation(
     schemas: &FileSchemas<'_>,
     style: StyleOptions,
 ) -> Vec<Diagnostic> {
+    collect(document, options, file, schemas, style, None)
+}
+
+fn collect(
+    document: Document<'_>,
+    options: &ParseOptions,
+    file: &ParsedFile,
+    schemas: &FileSchemas<'_>,
+    style: StyleOptions,
+    mut cache: Option<&mut cache::Revision<'_>>,
+) -> Vec<Diagnostic> {
     // `yamlDocumentsCache.getYamlDocument(textDocument, options, true)`: text with only whitespace is wrapped in `{}`
     // "to force schema selection". Offsets then refer to the wrapped text, positions to the document (see `Positions`).
-    let is_wrapped = document.text.chars().all(is_js_space)
+    let whitespace_only = document.text.chars().all(is_js_space);
+    let is_wrapped = whitespace_only
         && file
             .documents
             .first()
             .is_some_and(|doc| doc.contents.is_some());
-    let parsed: Cow<'_, str> = if !is_wrapped && document.text.chars().all(is_js_space) {
+    if whitespace_only {
+        cache = None;
+    }
+    let parsed: Cow<'_, str> = if whitespace_only && !is_wrapped {
         Cow::Owned(format!("{{{}}}", document.text))
     } else {
         Cow::Borrowed(document.text)
@@ -180,6 +215,7 @@ pub fn do_validation(
                     index,
                     schema_validators.of(input, index),
                     &positions,
+                    cache.as_deref_mut(),
                 ) {
                     Some(found) => found,
                     None => break,

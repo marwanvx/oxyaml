@@ -8,6 +8,7 @@ use oxyaml_schema::{
 use oxyaml_syntax::{AstKind, JsValue, YamlDocument};
 use serde_json::{Value, json};
 
+use super::cache::Revision;
 use super::positions::Positions;
 use super::{Diagnostic, DiagnosticCode, Range, Related, SOURCE, Severity};
 
@@ -92,6 +93,7 @@ impl<'a> SchemaInput<'a> {
         document_index: usize,
         validator: Option<&mut Validator<'_>>,
         positions: &Positions<'_>,
+        cache: Option<&mut Revision<'_>>,
     ) -> Option<Vec<Diagnostic>> {
         let resolved = self.resolved.ok()?;
         let selected = resolved.schema.sequence_item(document_index).is_some();
@@ -110,9 +112,12 @@ impl<'a> SchemaInput<'a> {
             ));
         }
         let validator = validator?;
+        let problems = match cache {
+            Some(cache) => cache.problems(document, self, document_index, resolved, validator),
+            None => validator.validate(&document.ast),
+        };
         Some(
-            validator
-                .validate(&document.ast)
+            problems
                 .into_iter()
                 .map(|problem| Diagnostic {
                     range: Range {

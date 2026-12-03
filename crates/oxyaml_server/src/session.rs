@@ -138,6 +138,7 @@ pub(crate) struct Session {
     pub(crate) client: ClientSupport,
     /// Shared with snapshots; a change copies it only while a background task still holds one.
     pub(crate) settings: Arc<Settings>,
+    pub(crate) settings_generation: u64,
     /// Requests the server sent to the client and has not seen answered.
     pub(crate) outgoing: Outgoing,
     pub(crate) formatter_registration: FormatterRegistration,
@@ -205,6 +206,7 @@ impl Session {
             client,
             schemas: Arc::new(SchemaState::new(&settings, &workspace, outgoing.content())),
             settings,
+            settings_generation: 0,
             workspace,
             client_associations: Arc::new(Value::Null),
             schema_settings_snapshot: None,
@@ -331,6 +333,7 @@ impl Session {
             action_settings_configured: self.action_settings_configured,
             show_document: self.client.show_document,
             settings: Arc::clone(&self.settings),
+            settings_generation: self.settings_generation,
             schemas: Arc::clone(&self.schemas),
             client: Arc::clone(self.outgoing.content()),
             configuration: self.client.configuration,
@@ -352,6 +355,7 @@ impl Session {
 pub(crate) struct Snapshot {
     pub(crate) position_encoding: PositionEncoding,
     pub(crate) settings: Arc<Settings>,
+    pub(crate) settings_generation: u64,
     pub(crate) action_settings_configured: bool,
     pub(crate) show_document: bool,
     pub(crate) schemas: Arc<SchemaState>,

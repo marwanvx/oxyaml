@@ -146,6 +146,7 @@ fn pull(session: &mut Session) {
 
 fn apply(session: &mut Session, sections: &Sections) {
     Arc::make_mut(&mut session.settings).apply(sections);
+    session.settings_generation += 1;
     session.action_settings_configured = true;
     session.refresh_schemas(true);
     session.maybe_refresh_code_lens();

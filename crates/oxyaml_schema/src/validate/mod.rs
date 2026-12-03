@@ -22,6 +22,7 @@ mod keywords;
 mod object;
 mod problem;
 mod regex;
+mod replay;
 mod result;
 mod uri;
 mod value;
@@ -45,6 +46,7 @@ pub(crate) use result::ValidationResult as Res;
 pub(crate) use value::json_stringify_val;
 
 use regex::RegexCache;
+pub use replay::ValidationReplay;
 use value::JVal;
 
 use crate::{Schema, SchemaRef, Section, Val};
@@ -125,7 +127,7 @@ pub(crate) struct Sch {
     pub identity: u32,
 }
 
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default, PartialEq, Eq, Debug)]
 struct Slot {
     url: Option<Arc<str>>,
     closest_title: Option<Arc<str>>,
@@ -190,8 +192,8 @@ pub struct Validator<'s> {
     schema: &'s Schema,
     options: ValidationOptions,
     hooks: &'static dyn DraftHooks,
-    slot_of: Vec<u32>,
-    slots: Vec<Slot>,
+    slot_of: Arc<Vec<u32>>,
+    slots: Arc<Vec<Slot>>,
     /// Copies and boolean-schema temporaries: released by [`Ctx::slot_release`].
     temps: Vec<Slot>,
     root_selection: RootSelection,
@@ -201,6 +203,7 @@ pub struct Validator<'s> {
     steps: u64,
     step_budget: u64,
     limit_hit: bool,
+    recorded_changes: usize,
 }
 
 #[derive(Clone, Copy)]
@@ -256,8 +259,8 @@ impl<'s> Validator<'s> {
             schema,
             options,
             hooks: drafts::hooks_for(draft),
-            slot_of: vec![u32::MAX; schema.arena().obj_count()],
-            slots: Vec::new(),
+            slot_of: Arc::new(vec![u32::MAX; schema.arena().obj_count()]),
+            slots: Arc::default(),
             temps: Vec::new(),
             root_selection: RootSelection::Original,
             root_url: None,
@@ -266,6 +269,7 @@ impl<'s> Validator<'s> {
             steps: 0,
             step_budget: MAX_STEPS.max(schema_budget),
             limit_hit: false,
+            recorded_changes: 0,
         }
     }
 
@@ -406,7 +410,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
 
     fn new_slot(&mut self, slot: Slot) -> u32 {
         let id = u32::try_from(self.st.slots.len()).unwrap_or(u32::MAX >> 1);
-        self.st.slots.push(slot);
+        Arc::make_mut(&mut self.st.slots).push(slot);
         id
     }
 
@@ -426,7 +430,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
 
     fn slot_mut(&mut self, s: Sch) -> &mut Slot {
         if s.slot & TEMP == 0 {
-            &mut self.st.slots[s.slot as usize]
+            &mut Arc::make_mut(&mut self.st.slots)[s.slot as usize]
         } else {
             &mut self.st.temps[(s.slot & !TEMP) as usize]
         }
@@ -451,7 +455,7 @@ impl<'s, 'a> Ctx<'s, 'a> {
                 compound,
                 ..Slot::default()
             });
-            self.st.slot_of[r.index()] = id;
+            Arc::make_mut(&mut self.st.slot_of)[r.index()] = id;
             id
         } else {
             at
@@ -549,7 +553,9 @@ impl<'s, 'a> Ctx<'s, 'a> {
     }
 
     pub fn set_url(&mut self, s: Sch, url: Option<Arc<str>>) {
-        self.slot_mut(s).url = url;
+        if self.slot(s).url != url {
+            self.slot_mut(s).url = url;
+        }
     }
 
     pub fn closest_title(&self, s: Sch) -> Option<Arc<str>> {
@@ -714,7 +720,9 @@ impl<'s, 'a> Ctx<'s, 'a> {
             .filter(|title| !title.is_empty())
             .map(Arc::<str>::from);
         let closest = title.or_else(|| self.closest_title(original));
-        self.slot_mut(schema).closest_title.clone_from(&closest);
+        if self.slot(schema).closest_title != closest {
+            self.slot_mut(schema).closest_title.clone_from(&closest);
+        }
         if collector.is_active() {
             self.closest_titles.insert(schema.identity, closest);
         }
