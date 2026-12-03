@@ -51,6 +51,13 @@ GitHub code scanning, use `upload-sarif: 'true'` with SARIF output and grant `se
 (`actions: read` is also required for private repositories). Set `fail-on-error: 'false'` to report
 validation errors without failing the job.
 
+## Editors
+- [Claude Code](editors/claude-code/README.md) (LSP plugin)
+- [Neovim](docs/editors/neovim.md) (`nvim-lspconfig` / `mason.nvim`)
+- [Helix](docs/editors/helix.md) (`languages.toml`)
+- [Sublime Text](docs/editors/sublime.md) (`LSP` / `LSP-yaml`)
+- [Emacs](docs/editors/emacs.md) (`eglot` / `lsp-mode`)
+
 ## Contributing
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
 
