@@ -1,0 +1,22 @@
+{
+  "name": "oxyaml-lsp",
+  "description": "YAML language server (oxyaml) for syntax diagnostics, schema validation, completion, hover, and formatting",
+  "version": "0.1.0",
+  "author": {
+    "name": "marwanvx"
+  },
+  "repository": "https://github.com/marwanvx/oxyaml",
+  "license": "MIT OR Apache-2.0",
+  "lspServers": {
+    "oxyaml": {
+      "command": "oxyaml",
+      "args": [
+        "--stdio"
+      ],
+      "extensionToLanguage": {
+        ".yaml": "yaml",
+        ".yml": "yaml"
+      }
+    }
+  }
+}
