@@ -1,7 +1,8 @@
 [files]
-# Corpus files, oracle recordings and parser test inputs hold third-party text and deliberately odd YAML.
+# Keep upstream spellings and deliberately odd YAML in test and vendor inputs.
 extend-exclude = [
   "tools/corpus/",
+  "tools/format-probe/vendor/",
   "tools/parity/recorded/",
   "tools/syntax-diff/cases/",
   "tools/oracle/glob-cases.mjs",
