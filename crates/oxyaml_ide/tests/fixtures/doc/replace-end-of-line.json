@@ -1,0 +1,29 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": {
+      "type": "indent",
+      "contents": [
+        "a\nb\n",
+        {
+          "type": "if-break",
+          "breakContents": "c\nd",
+          "flatContents": "e\nf"
+        },
+        {
+          "type": "line"
+        },
+        "g"
+      ]
+    },
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "replaceEndOfLine": true,
+  "formatted": "a\nb\nc\nd\n  g"
+}

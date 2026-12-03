@@ -1,0 +1,24 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   ",
+      "\t\t  ",
+      {
+        "type": "trim"
+      },
+      {
+        "type": "line"
+      },
+      "123456789"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 123456789"
+}

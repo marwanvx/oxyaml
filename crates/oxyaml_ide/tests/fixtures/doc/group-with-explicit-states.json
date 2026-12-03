@@ -1,0 +1,42 @@
+{
+  "doc": [
+    {
+      "type": "group",
+      "contents": "a",
+      "break": false,
+      "expandedStates": []
+    },
+    [
+      {
+        "type": "line",
+        "hard": true
+      },
+      {
+        "type": "break-parent"
+      }
+    ],
+    {
+      "type": "group",
+      "contents": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "break": false,
+      "expandedStates": [
+        "unused",
+        [
+          "alternate",
+          {
+            "type": "line"
+          },
+          "state"
+        ],
+        "fallback"
+      ]
+    }
+  ],
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\nalternate state"
+}

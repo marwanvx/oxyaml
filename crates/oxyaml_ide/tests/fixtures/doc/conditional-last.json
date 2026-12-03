@@ -1,0 +1,31 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "break": false,
+    "expandedStates": [
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      [
+        "fallback",
+        {
+          "type": "line"
+        },
+        "b"
+      ]
+    ]
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "fallback\nb"
+}

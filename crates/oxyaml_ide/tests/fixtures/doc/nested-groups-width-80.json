@@ -1,0 +1,58 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "(",
+      {
+        "type": "indent",
+        "contents": [
+          {
+            "type": "line",
+            "soft": true
+          },
+          {
+            "type": "group",
+            "contents": [
+              "(",
+              {
+                "type": "indent",
+                "contents": [
+                  {
+                    "type": "line",
+                    "soft": true
+                  },
+                  [
+                    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    {
+                      "type": "line"
+                    },
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "type": "line",
+                "soft": true
+              },
+              ")"
+            ],
+            "break": false
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "soft": true
+      },
+      ")"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 80,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "((xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx b))"
+}

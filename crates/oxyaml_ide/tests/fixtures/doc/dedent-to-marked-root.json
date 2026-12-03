@@ -1,0 +1,52 @@
+{
+  "doc": {
+    "type": "align",
+    "contents": {
+      "type": "align",
+      "contents": {
+        "type": "indent",
+        "contents": [
+          [
+            {
+              "type": "line",
+              "hard": true
+            },
+            {
+              "type": "break-parent"
+            }
+          ],
+          "a",
+          {
+            "type": "align",
+            "contents": [
+              [
+                {
+                  "type": "line",
+                  "hard": true
+                },
+                {
+                  "type": "break-parent"
+                }
+              ],
+              "b"
+            ],
+            "n": {
+              "$number": "-Infinity"
+            }
+          }
+        ]
+      },
+      "n": {
+        "type": "root"
+      }
+    },
+    "n": 3
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "\n     a\n   b"
+}

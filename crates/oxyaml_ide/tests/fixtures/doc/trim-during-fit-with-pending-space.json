@@ -1,0 +1,27 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ",
+      {
+        "type": "line"
+      },
+      {
+        "type": "trim"
+      },
+      "",
+      {
+        "type": "line"
+      },
+      "123"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 123"
+}

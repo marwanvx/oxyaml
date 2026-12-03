@@ -1,0 +1,41 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a  ",
+      {
+        "type": "indent",
+        "contents": [
+          [
+            {
+              "type": "line",
+              "hard": true
+            },
+            {
+              "type": "break-parent"
+            }
+          ],
+          "b\t  ",
+          [
+            {
+              "type": "line",
+              "hard": true
+            },
+            {
+              "type": "break-parent"
+            }
+          ],
+          "c"
+        ]
+      }
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 4,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\n    b\n    c"
+}

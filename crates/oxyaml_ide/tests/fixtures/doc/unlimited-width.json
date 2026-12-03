@@ -1,0 +1,30 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      {
+        "type": "line-suffix",
+        "contents": " # one"
+      },
+      {
+        "type": "line"
+      },
+      "b",
+      {
+        "type": "line-suffix-boundary"
+      },
+      "c"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": {
+      "$number": "Infinity"
+    },
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx b # one\nc"
+}

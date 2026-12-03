@@ -50,6 +50,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | one YAML document in a file | `YamlDocument` | oxyaml_syntax |
 | tree node | `Node` = Mapping / Sequence / Scalar / Alias, with range, tag, anchor | oxyaml_syntax |
 | document as the features read it (text, `LineIndex`, `ColumnUnit`) | `Document` | oxyaml_ide::doc_text |
+| formatting document IR | `Doc` (Prettier builders and layout) | oxyaml_ide::formatting::doc |
 | span of a document in the negotiated encoding | `Range` (`LineCol` start/end) | oxyaml_ide::doc_text |
 | cursor schema context (options, document schema, matches) | `CursorOptions`, `DocumentSchema`, `SchemaMatches` | oxyaml_ide::cursor |
 | JS primitive (`String(v)`, truthiness) of a key or scalar | `JsValue` | oxyaml_syntax |

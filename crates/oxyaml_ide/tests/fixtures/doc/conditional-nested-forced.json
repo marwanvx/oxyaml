@@ -1,0 +1,96 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a",
+      {
+        "type": "line"
+      },
+      {
+        "type": "group",
+        "contents": [
+          "first",
+          {
+            "type": "line"
+          },
+          "state"
+        ],
+        "break": true,
+        "expandedStates": [
+          [
+            "first",
+            {
+              "type": "line"
+            },
+            "state"
+          ],
+          [
+            "short",
+            {
+              "type": "line"
+            },
+            "last"
+          ]
+        ]
+      },
+      {
+        "type": "line"
+      },
+      "b"
+    ],
+    "break": false,
+    "expandedStates": [
+      [
+        "a",
+        {
+          "type": "line"
+        },
+        {
+          "type": "group",
+          "contents": [
+            "first",
+            {
+              "type": "line"
+            },
+            "state"
+          ],
+          "break": true,
+          "expandedStates": [
+            [
+              "first",
+              {
+                "type": "line"
+              },
+              "state"
+            ],
+            [
+              "short",
+              {
+                "type": "line"
+              },
+              "last"
+            ]
+          ]
+        },
+        {
+          "type": "line"
+        },
+        "b"
+      ],
+      [
+        "outer",
+        {
+          "type": "line"
+        },
+        "fallback"
+      ]
+    ]
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a first\nstate b"
+}

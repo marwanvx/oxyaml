@@ -1,0 +1,30 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a",
+      {
+        "type": "line"
+      },
+      {
+        "type": "if-break",
+        "breakContents": "broken",
+        "flatContents": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "groupId": "unknown"
+      },
+      {
+        "type": "if-break",
+        "breakContents": "broken",
+        "flatContents": "flat"
+      }
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\nbroken"
+}

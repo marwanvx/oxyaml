@@ -1,0 +1,43 @@
+{
+  "doc": {
+    "type": "fill",
+    "parts": [
+      {
+        "type": "group",
+        "contents": [
+          "a",
+          {
+            "type": "line"
+          },
+          "b"
+        ],
+        "break": false
+      },
+      {
+        "type": "line"
+      },
+      {
+        "type": "group",
+        "contents": [
+          "c",
+          {
+            "type": "line"
+          },
+          "d"
+        ],
+        "break": false
+      },
+      {
+        "type": "line"
+      },
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a b c d\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
