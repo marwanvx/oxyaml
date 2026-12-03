@@ -941,6 +941,15 @@ fn const_completion_replaces_partial_value_and_trailing_spaces() {
     );
 }
 
+/// yls lowercases Windows file paths in the schema URLs it offers.
+fn shown_uri(uri: &str) -> String {
+    if cfg!(windows) {
+        uri.to_lowercase()
+    } else {
+        uri.to_owned()
+    }
+}
+
 #[test]
 fn schema_modeline_completion_can_use_registered_urls_without_a_resolved_schema() {
     let fixture = Fixture::new(&json!({"type": "object"}));
@@ -956,8 +965,8 @@ fn schema_modeline_completion_can_use_registered_urls_without_a_resolved_schema(
         result["items"],
         json!([{
             "kind": 21,
-            "label": fixture.schema_uri,
-            "insertText": fixture.schema_uri,
+            "label": shown_uri(&fixture.schema_uri),
+            "insertText": shown_uri(&fixture.schema_uri),
             "insertTextFormat": 1,
             "insertTextMode": 1
         }])
@@ -1343,7 +1352,7 @@ fn registered_schema_urls_are_available_in_mid_file_modelines() {
             2,
             u32::try_from(marker.len()).unwrap(),
         );
-        assert_eq!(result["items"][0]["label"], fixture.schema_uri);
+        assert_eq!(result["items"][0]["label"], shown_uri(&fixture.schema_uri));
         assert_eq!(result["items"][0]["kind"], 21);
     }
 }
