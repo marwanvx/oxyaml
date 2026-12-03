@@ -81,6 +81,7 @@ fn execute(args: &[String]) -> Result<(), String> {
         git(&root, &["push"])?;
     }
     println!("{}", git(&root, &["rev-parse", "--short", "HEAD"])?.trim());
+    crate::gc::run_in(&root)?;
     Ok(())
 }
 

@@ -2,6 +2,7 @@
 
 mod corpus;
 mod done;
+mod gc;
 mod lint;
 mod parity;
 
@@ -19,6 +20,10 @@ const TASKS: &[(&str, &str)] = &[
     (
         "done",
         "<task-id> -m <msg> [--next <text>] [--no-push]: ci + parity replay, tick, STATUS.md, commit, push",
+    ),
+    (
+        "gc",
+        "prune stale workspace build and incremental units (> 90 min) across worktrees",
     ),
     (
         "corpus",
@@ -46,6 +51,9 @@ fn main() -> ExitCode {
     }
     if task == "done" {
         return done::run(&args[1..]);
+    }
+    if task == "gc" {
+        return gc::run();
     }
     if task == "corpus" {
         return corpus::run();
