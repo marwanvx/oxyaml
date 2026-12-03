@@ -29,6 +29,8 @@ pub(crate) enum Purpose {
     Register,
     /// `workspace/diagnostic/refresh`: only a failure is worth a log line.
     Refresh,
+    /// `workspace/codeLens/refresh`: only a failure is worth a log line.
+    CodeLensRefresh,
 }
 
 #[derive(Debug)]
@@ -163,14 +165,14 @@ impl ContentClient for ClientContent {
 }
 
 impl ClientContent {
-    fn request(&self, method: &str, param: &str) -> Result<Value, String> {
+    pub(crate) fn request_json(&self, method: &str, params: Value) -> Result<Value, String> {
         if self.closed.load(Ordering::Relaxed) {
             return Err("the server is stopping".to_owned());
         }
         let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
         let (answer, wait) = bounded(1);
         self.waiting().insert(id.clone(), answer);
-        let request = Request::new(id.clone(), method.to_owned(), json!([param]));
+        let request = Request::new(id.clone(), method.to_owned(), params);
         if self.sender.send(request.into()).is_err() {
             self.waiting().remove(&id);
             return Err("the client is gone".to_owned());
@@ -189,6 +191,19 @@ impl ClientContent {
                 })
             }
         }
+    }
+
+    pub(crate) fn fire_request(&self, method: &str, params: Value) {
+        if self.closed.load(Ordering::Relaxed) {
+            return;
+        }
+        let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
+        let request = Request::new(id, method.to_owned(), params);
+        let _ = self.sender.send(request.into());
+    }
+
+    fn request(&self, method: &str, param: &str) -> Result<Value, String> {
+        self.request_json(method, json!([param]))
     }
 }
 

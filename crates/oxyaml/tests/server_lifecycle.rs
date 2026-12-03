@@ -87,11 +87,13 @@ fn capabilities_per_milestone() {
             "hoverProvider",
             "definitionProvider",
             "documentSymbolProvider",
+            "codeLensProvider",
             "documentLinkProvider",
             "documentOnTypeFormattingProvider",
             "renameProvider",
             "foldingRangeProvider",
             "selectionRangeProvider",
+            "executeCommandProvider",
             "workspace"
         ]
     );
@@ -172,7 +174,7 @@ fn request_before_initialize_server_not_initialized() {
 fn unhandled_request_method_not_found() {
     let mut client = Client::spawn(&["--stdio"]);
     client.start();
-    let response = client.request("textDocument/codeLens", &json!({}));
+    let response = client.request("textDocument/typeDefinition", &json!({}));
     assert_eq!(response["error"]["code"], METHOD_NOT_FOUND);
 }
 

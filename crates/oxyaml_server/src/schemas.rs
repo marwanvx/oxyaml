@@ -6,8 +6,9 @@ use std::sync::{Arc, PoisonError, RwLock};
 use gen_lsp_types::{DidChangeWatchedFilesParams, LspNotificationMethod, Uri};
 use oxyaml_resolver::{
     AssociateAttempt, Associations, CatalogEntry, ClientAssociation, ContentClient, CrdCatalog,
-    CustomSchemaProvider, FetchTask, Http, Loader, ResolveAttempt, Resolved, SchemaDescription,
-    SchemaId, SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes, schema_from_modeline,
+    CustomSchemaProvider, FetchTask, Http, Loader, Registration, ResolveAttempt, Resolved,
+    SchemaDescription, SchemaId, SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes,
+    schema_from_modeline,
 };
 use oxyaml_settings::Settings;
 use oxyaml_syntax::ParsedFile;
@@ -33,6 +34,15 @@ pub(crate) enum ResolutionAttempt {
         configuration: Arc<SchemaConfiguration>,
         tasks: Vec<FetchTask>,
     },
+}
+
+/// Snapshot of `languageSettings.schemas` (`settingsHandlers.ts`) for `workspace/codeLens/refresh`.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub(crate) struct SchemaSettingsSnapshot {
+    disable_schema_detection: Vec<String>,
+    client: Vec<(Registration, Option<Value>)>,
+    configured: Vec<Registration>,
+    catalog: Option<usize>,
 }
 
 pub(crate) struct SchemaConfiguration {
@@ -133,6 +143,30 @@ impl SchemaState {
 
     pub(crate) fn has_custom_schema_provider(&self) -> bool {
         self.configuration().service.has_custom_schema_provider()
+    }
+
+    pub(crate) fn catalog_non_empty(&self) -> bool {
+        !self.configuration().catalog.is_empty()
+    }
+
+    pub(crate) fn schema_settings_snapshot(
+        &self,
+        settings: &Settings,
+        workspace: &Workspace,
+        client_associations: &Value,
+    ) -> SchemaSettingsSnapshot {
+        let catalog = Arc::clone(&self.configuration().catalog);
+        let client = ClientAssociation::registrations(client_associations, settings, workspace)
+            .into_iter()
+            .map(|entry| (entry.registration, entry.schema))
+            .collect();
+        SchemaSettingsSnapshot {
+            disable_schema_detection: settings.disable_schema_detection.clone(),
+            client,
+            configured: Associations::configured_registrations(settings, workspace),
+            catalog: (settings.schema_store.enable && !catalog.is_empty())
+                .then(|| Arc::as_ptr(&catalog).addr()),
+        }
     }
 
     /// Blocking schema resolution for a single document (e.g. `textDocument/hover`).

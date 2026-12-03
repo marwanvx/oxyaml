@@ -45,6 +45,7 @@ pub(crate) fn initialized(session: &mut Session, _params: &Value) {
         pull(session);
     } else {
         session.refresh_schemas(false);
+        session.record_schema_settings();
         crate::schema_protocol::settings_applied(session);
     }
 }
@@ -82,6 +83,7 @@ pub(crate) fn schema_associations(session: &mut Session, params: &Value) {
         pull(session);
     } else {
         session.refresh_schemas(true);
+        session.maybe_refresh_code_lens();
         crate::diagnostics::revalidate_all(session);
         crate::schema_protocol::settings_applied(session);
     }
@@ -111,7 +113,10 @@ pub(crate) fn response(session: &mut Session, response: Response) {
         (Purpose::Refresh, Err(error)) => {
             tracing::error!(error = %error.message, "diagnostic refresh failed");
         }
-        (Purpose::Register | Purpose::Refresh, Ok(_)) => {}
+        (Purpose::CodeLensRefresh, Err(error)) => {
+            tracing::error!(error = %error.message, "codeLens refresh failed");
+        }
+        (Purpose::Register | Purpose::Refresh | Purpose::CodeLensRefresh, Ok(_)) => {}
     }
 }
 
@@ -137,6 +142,7 @@ fn pull(session: &mut Session) {
 fn apply(session: &mut Session, sections: &Sections) {
     Arc::make_mut(&mut session.settings).apply(sections);
     session.refresh_schemas(true);
+    session.maybe_refresh_code_lens();
     // yls revalidates every open document whenever the settings change.
     crate::diagnostics::revalidate_all(session);
     crate::schema_protocol::settings_applied(session);

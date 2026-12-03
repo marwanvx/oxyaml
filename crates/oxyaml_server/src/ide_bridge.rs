@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use gen_lsp_types::Uri;
 use lsp_server::{ErrorCode, ResponseError};
+use oxyaml_ide::commands::Command;
 use oxyaml_ide::cursor::{CursorOptions, DocumentSchema};
 use oxyaml_ide::doc_text::{Document as IdeDocument, Range};
 use oxyaml_settings::{Settings, YamlVersion};
@@ -89,4 +90,12 @@ pub(crate) fn position_json(at: LineCol) -> Value {
 
 pub(crate) fn range_json(range: Range) -> Value {
     json!({"start": position_json(range.start), "end": position_json(range.end)})
+}
+
+pub(crate) fn command_json(command: &Command) -> Value {
+    json!({
+        "title": command.title,
+        "command": command.command,
+        "arguments": command.arguments,
+    })
 }
