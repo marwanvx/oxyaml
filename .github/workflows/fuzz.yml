@@ -1,102 +1,87 @@
 name: Fuzz
-# Scheduled fuzzing (docs/ARCHITECTURE.md, fuzz/): `fuzz_parse` feeds arbitrary bytes through parse -> compose -> AST,
-# and `fuzz_schema` through JSON-Schema parsing, `$ref` resolution and YAML validation. Needs nightly (libFuzzer
-# sanitizer flags). A crash fails the job and uploads the input.
+run-name: Fuzz (${{ inputs.target || 'all' }})
 on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
+      target:
+        description: Fuzz target or ClusterFuzzLite
+        type: choice
+        default: all
+        options:
+          - all
+          - fuzz_parse
+          - fuzz_schema
+          - clusterfuzzlite
       seconds:
-        description: Fuzzing time in seconds
+        description: LibFuzzer time per target in seconds
+        type: string
         default: "1200"
 permissions:
   contents: read
+  pull-requests: read
 env:
   CARGO_TERM_COLOR: always
+  CARGO_FUZZ_VERSION: "0.13.2"
 jobs:
-  fuzz_parse:
+  fuzz:
+    name: ${{ matrix.target }}
+    if: inputs.target != 'clusterfuzzlite'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(inputs.target == 'fuzz_parse' && '["fuzz_parse"]' || inputs.target == 'fuzz_schema' && '["fuzz_schema"]' || '["fuzz_parse","fuzz_schema"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      - name: Validate fuzz duration
+        env:
+          FUZZ_SECONDS: ${{ inputs.seconds || '1200' }}
+        run: |
+          if [[ ! "$FUZZ_SECONDS" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::seconds must be a positive integer"
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The stable toolchain pinned in rust-toolchain.toml builds xtask (corpus fetch); the fuzz build uses nightly.
       - run: rustup toolchain install
-      - run: rustup toolchain install nightly --profile minimal
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          workspaces: |
-            .
-            fuzz
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: tools/corpus/data
-          key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
-      - run: cargo xtask corpus
-      - id: cargo-fuzz
-        run: echo "version=$(cargo search cargo-fuzz --limit 1 | awk -F'"' 'NR==1 {print $2}')" >> "$GITHUB_OUTPUT"
+          workspaces: fuzz
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cargo-fuzz-cache
         with:
           path: ~/.cargo/bin/cargo-fuzz
-          key: cargo-fuzz-${{ steps.cargo-fuzz.outputs.version }}
+          key: cargo-fuzz-${{ runner.os }}-${{ runner.arch }}-${{ env.CARGO_FUZZ_VERSION }}
       - if: steps.cargo-fuzz-cache.outputs.cache-hit != 'true'
-        run: cargo install cargo-fuzz --locked
-      # The evolved corpus is kept between runs, so each night continues where the last one stopped.
+        run: cargo install cargo-fuzz --version "$CARGO_FUZZ_VERSION" --locked
+      # Keep each target's evolved corpus for subsequent runs.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        env:
+          CORPUS_CACHE: ${{ matrix.target == 'fuzz_parse' && 'fuzz-corpus' || 'fuzz-schema-corpus' }}
         with:
-          path: fuzz/corpus/fuzz_parse
-          key: fuzz-corpus-${{ github.run_id }}
-          restore-keys: fuzz-corpus-
+          path: fuzz/corpus/${{ matrix.target }}
+          key: ${{ env.CORPUS_CACHE }}-${{ github.run_id }}
+          restore-keys: ${{ env.CORPUS_CACHE }}-
       - run: fuzz/seed.sh
-      - run: >-
-          cargo +nightly fuzz run fuzz_parse --
-          -max_total_time=${{ inputs.seconds || '1200' }} -dict=fuzz/yaml.dict -timeout=10 -rss_limit_mb=2048
-      - if: failure()
+      - name: Fuzz with AddressSanitizer
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          FUZZ_TARGET: ${{ matrix.target }}
+          FUZZ_SECONDS: ${{ inputs.seconds || '1200' }}
+          FUZZ_MAX_LEN: ${{ matrix.target == 'fuzz_schema' && 8192 || 4096 }}
+        run: >-
+          cargo fuzz run "$FUZZ_TARGET" --
+          -max_total_time="$FUZZ_SECONDS" -dict=fuzz/yaml.dict
+          -timeout=10 -rss_limit_mb=2048 -max_len="$FUZZ_MAX_LEN"
+      - name: Upload crashes and timeouts
+        if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fuzz-parse-crashes
-          path: fuzz/artifacts/fuzz_parse
+          name: ${{ matrix.target }}-findings
+          path: fuzz/artifacts/${{ matrix.target }}
 
-  fuzz_schema:
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The stable toolchain pinned in rust-toolchain.toml builds xtask (corpus fetch); the fuzz build uses nightly.
-      - run: rustup toolchain install
-      - run: rustup toolchain install nightly --profile minimal
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          workspaces: |
-            .
-            fuzz
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: tools/corpus/data
-          key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
-      - run: cargo xtask corpus
-      - id: cargo-fuzz
-        run: echo "version=$(cargo search cargo-fuzz --limit 1 | awk -F'"' 'NR==1 {print $2}')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: cargo-fuzz-cache
-        with:
-          path: ~/.cargo/bin/cargo-fuzz
-          key: cargo-fuzz-${{ steps.cargo-fuzz.outputs.version }}
-      - if: steps.cargo-fuzz-cache.outputs.cache-hit != 'true'
-        run: cargo install cargo-fuzz --locked
-      # The evolved corpus is kept between runs, so each night continues where the last one stopped.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: fuzz/corpus/fuzz_schema
-          key: fuzz-schema-corpus-${{ github.run_id }}
-          restore-keys: fuzz-schema-corpus-
-      - run: fuzz/seed.sh
-      - run: >-
-          cargo +nightly fuzz run fuzz_schema --
-          -max_total_time=${{ inputs.seconds || '1200' }} -timeout=10 -rss_limit_mb=2048 -max_len=8192
-      - if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: fuzz-schema-crashes
-          path: fuzz/artifacts/fuzz_schema
+  clusterfuzzlite:
+    if: inputs.target == 'clusterfuzzlite'
+    # This workflow is already registered for dispatch before cflite_pr.yml reaches the default branch.
+    uses: ./.github/workflows/cflite_pr.yml

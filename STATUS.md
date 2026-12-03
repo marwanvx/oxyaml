@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: 1.3 Fuzzing on Actions: manual `gh workflow run fuzz.yml` and PR fuzzing with ClusterFuzzLite; verify one run of each.
+Current milestone: **M5 `m5-release`**. Next action: 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -70,9 +70,8 @@ Whole-repo audit; all 15 findings fixed and merged (`62f48f0f`), each with a reg
 ## Open infra work (repo public since 2026-12-02: Actions minutes are free, runners 4 vCPU/16 GB)
 Done: branch protection on main (8 required checks, no force push), auto-merge allowed, branches deleted on merge, secret
 scanning + push protection, Dependabot alerts and security fixes, private vulnerability reporting, CodeQL default setup.
-Next, after CI is green again (fix/ci PR): (1) `cargo xtask done` pushes a branch and opens a PR with auto-merge, then
-enforce protection for admins too, so a red commit cannot reach main; (2) long jobs run on Actions instead of the owner's
-machine: manual fuzz runs (`gh workflow run fuzz.yml`), PR fuzzing with ClusterFuzzLite. M5: release-plz + dist
+Since then (M5 1.1–1.3): `cargo xtask done` merges through auto-merge PRs and protection binds admins; an arm64 Linux
+test job; fuzzing on Actions (manual and per PR with ClusterFuzzLite). Next: release-plz + dist
 with artifact attestations and immutable releases.
 
 ### CI wall time
@@ -116,10 +115,27 @@ Cargo cache miss (parity 200 → 173 s, still above the 123 s main median) and s
 cache alone; only the `ubuntu-24.04-arm` test job was added (a release target, 115–177 s, runs in parallel).
 
 ## Fuzzing
-Policy (2026-12-03): no 1 h gates. The scheduled CI job fuzzes; every hang or crash it finds is fixed at the root and its input kept in
-`fuzz/regressions/<target>/`. M2: fuzz_schema found a `$recursiveRef` resolve blow-up (34 s for 823 bytes), fixed by memoizing resolution.
+Policy (2026-12-03): no 1 h gates. Fix each hang or crash at the root and keep its input in
+`fuzz/regressions/<target>/`. The nightly job runs both targets for 1,200 seconds each at 03:17 UTC.
+Manual runs default to both targets and accept `target=fuzz_parse` or `target=fuzz_schema` to run one.
+Both use `fuzz/yaml.dict`, checked-in seeds and regressions, and upload crash and timeout inputs.
+Pull requests run ClusterFuzzLite in code-change mode with AddressSanitizer and a 300-second fuzzing budget.
+
+```sh
+gh workflow run fuzz.yml --ref infra/fuzz-actions -f target=all -f seconds=120
+gh workflow run fuzz.yml --ref infra/fuzz-actions -f target=clusterfuzzlite
+gh workflow run cflite_pr.yml
+```
+
+Use the second command to exercise the ClusterFuzzLite job on the feature branch. Direct dispatch
+of `cflite_pr.yml` is available once the workflow is on the default branch.
+
+The [2026-12-03 scheduled run](https://github.com/marwanvx/oxyaml/actions/runs/47017774630)
+passed `fuzz_parse` and uploaded a `fuzz_schema` timeout.
+
+M2: fuzz_schema found a `$recursiveRef` resolve blow-up (34 s for 823 bytes), fixed by memoizing resolution.
 `fuzz/seed.sh && RUSTC_BOOTSTRAP=1 cargo fuzz run fuzz_parse -- -max_total_time=3600 -dict=fuzz/yaml.dict -timeout=10 -rss_limit_mb=2048`
-(2026-12-01): 1 h, 266,579 execs, 0 crashes. Open: alias-heavy inputs take 4–6 ms for < 1 KB. The scheduled CI fuzz job has not run yet.
+(2026-12-01): 1 h, 266,579 execs, 0 crashes. Open: alias-heavy inputs take 4–6 ms for < 1 KB.
 
 ## Parity
 
