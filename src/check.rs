@@ -53,7 +53,9 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
             return Ok(ExitCode::from(u8::try_from(error.exit_code()).unwrap_or(2)));
         }
     };
-    let cwd = std::env::current_dir().context("find the current directory")?;
+    let cwd = std::env::current_dir()
+        .and_then(|path| resolve_directory(&path))
+        .context("find the current directory")?;
     let (settings, root) = load_settings(&cwd, args.config.as_deref())?;
     let (paths, mut failures) = discover_files(&cwd, args.paths);
     let mut files = Vec::new();
@@ -115,7 +117,18 @@ fn read_config(path: &Path) -> Result<(Settings, PathBuf)> {
     let root = path
         .parent()
         .with_context(|| format!("find directory containing {}", path.display()))?;
-    Ok((settings, root.to_owned()))
+    let root = resolve_directory(root).with_context(|| format!("resolve {}", root.display()))?;
+    Ok((settings, root))
+}
+
+fn resolve_directory(path: &Path) -> io::Result<PathBuf> {
+    let path = path.canonicalize()?;
+    #[cfg(windows)]
+    // Canonicalization uses verbatim prefixes, which would leak into displayed paths.
+    let path = Url::from_file_path(&path)
+        .and_then(|uri| uri.to_file_path())
+        .unwrap_or(path);
+    Ok(path)
 }
 
 fn discover_files(cwd: &Path, inputs: Vec<PathBuf>) -> (Vec<PathBuf>, Vec<anyhow::Error>) {
@@ -123,19 +136,29 @@ fn discover_files(cwd: &Path, inputs: Vec<PathBuf>) -> (Vec<PathBuf>, Vec<anyhow
     let mut failures = Vec::new();
     for input in inputs {
         let path: PathBuf = cwd.join(input).components().collect();
-        match path.metadata() {
-            Ok(metadata) if metadata.is_dir() => walk_directory(&path, &mut files, &mut failures),
-            Ok(metadata) if metadata.is_file() => files.push(path),
-            Ok(_) => failures.push(anyhow!("{} is not a file or directory", path.display())),
-            Err(error) => {
-                failures
-                    .push(anyhow::Error::new(error).context(format!("read {}", path.display())));
-            }
+        match resolve_input(&path) {
+            Ok((path, true)) => walk_directory(&path, &mut files, &mut failures),
+            Ok((path, false)) => files.push(path),
+            Err(error) => failures.push(error.context(format!("read {}", path.display()))),
         }
     }
     files.sort_unstable();
     files.dedup();
     (files, failures)
+}
+
+fn resolve_input(path: &Path) -> Result<(PathBuf, bool)> {
+    let metadata = path.metadata()?;
+    if metadata.is_dir() {
+        return Ok((resolve_directory(path)?, true));
+    }
+    if metadata.is_file()
+        && let (Some(parent), Some(name)) = (path.parent(), path.file_name())
+    {
+        // Keep an explicit file symlink's name for matching globs and resolving modelines.
+        return Ok((resolve_directory(parent)?.join(name), false));
+    }
+    Err(anyhow!("not a file or directory"))
 }
 
 fn walk_directory(path: &Path, files: &mut Vec<PathBuf>, failures: &mut Vec<anyhow::Error>) {

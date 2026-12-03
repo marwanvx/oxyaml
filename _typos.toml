@@ -8,9 +8,16 @@ extend-exclude = [
   "tools/oracle/glob-cases.mjs",
   "LICENSE-*",
   "**/snapshots/",
+  "crates/oxyaml_ide/tests/fixtures/code_actions/",
+  "crates/oxyaml_ide/tests/fixtures/prettier-yaml/",
+  "crates/oxyaml_ide/tests/fixtures/yaml_ast_attach_cases.json",
   "crates/oxyaml_resolver/tests/glob_cases.json",
+  "tests/fixtures/sarif-2.1.0.json",
 ]
 
 [default]
 # yls test inputs mark the cursor inside a word, e.g. "post|i|nstall".
-extend-ignore-re = ["\\|[A-Za-z]\\|[A-Za-z]+"]
+extend-ignore-re = [
+  "\\|[A-Za-z]\\|[A-Za-z]+",
+  "\\bTrUe\\b", # Mixed-case input for the convert-to-boolean action.
+]

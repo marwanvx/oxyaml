@@ -26,7 +26,7 @@ impl Project {
     fn new(name: &str) -> Self {
         let path = std::env::temp_dir().join(format!("oxyaml-check-{name}-{}", std::process::id()));
         fs::create_dir(&path).unwrap();
-        Self(path)
+        Self(path.canonicalize().unwrap())
     }
 
     fn write(&self, path: &str, contents: &str) {
@@ -163,6 +163,50 @@ fn missing_explicit_path_fails_visibly() {
     let output = project.input(&["missing.yaml"]);
     stdout(&output, 1);
     assert!(String::from_utf8_lossy(&output.stderr).contains("missing.yaml"));
+}
+
+#[cfg(unix)]
+#[test]
+fn check_resolves_symlinked_directory_paths() {
+    let project = Project::new("symlink-directory");
+    let real = project.0.join("real");
+    fs::create_dir(&real).unwrap();
+    let alias = project.0.join("alias");
+    std::os::unix::fs::symlink(&real, &alias).unwrap();
+    project.write("real/.oxyaml.toml", OFFLINE);
+    project.write("real/invalid.yaml", "a: [\n");
+
+    let file = alias.join("invalid.yaml");
+    let output = project.input_from("real", &["--format", "json", file.to_str().unwrap(), "."]);
+    let report: Value = serde_json::from_str(stdout(&output, 1)).unwrap();
+    let files = report.as_array().unwrap();
+    assert_eq!(files.len(), 1, "{report}");
+    assert_eq!(files[0]["path"], "invalid.yaml");
+
+    let config = alias.join(".oxyaml.toml");
+    let output = project.input_from(
+        "real",
+        &[
+            "--format",
+            "sarif",
+            "--config",
+            config.to_str().unwrap(),
+            "invalid.yaml",
+        ],
+    );
+    let report: Value = serde_json::from_str(stdout(&output, 1)).unwrap();
+    let run = &report["runs"][0];
+    assert_eq!(
+        run["originalUriBaseIds"]["%SRCROOT%"]["uri"],
+        Url::from_directory_path(real.canonicalize().unwrap())
+            .unwrap()
+            .as_str(),
+    );
+    let location = &run["results"][0]["locations"][0]["physicalLocation"]["artifactLocation"];
+    assert_eq!(
+        location,
+        &json!({"uri": "invalid.yaml", "uriBaseId": "%SRCROOT%"})
+    );
 }
 
 #[test]
@@ -328,7 +372,15 @@ fn assert_valid_sarif(text: &str) {
 
 fn normalize_file_uri(uri: &str) -> String {
     if cfg!(windows) {
-        uri.to_ascii_lowercase()
+        // yls encodes the drive colon in configured schema URIs.
+        let url = Url::parse(uri).unwrap();
+        let path = url.to_file_path().unwrap();
+        let normalized = if url.path().ends_with('/') {
+            Url::from_directory_path(path)
+        } else {
+            Url::from_file_path(path)
+        };
+        normalized.unwrap().as_str().to_ascii_lowercase()
     } else {
         uri.to_owned()
     }

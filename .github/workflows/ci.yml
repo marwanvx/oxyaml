@@ -4,6 +4,7 @@ on:
     branches: [main]
   pull_request:
   merge_group:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -37,7 +38,7 @@ jobs:
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
   # Fetches the pinned corpus (cached by the manifest hash) so a broken manifest fails on main.
   corpus:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,6 +73,12 @@ jobs:
           key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
       - run: cargo xtask corpus
       - run: node tools/parity/run.mjs --set full --category schema-diagnostics --replay --check -- target/release/oxyaml --stdio
+      - name: Upload parity diff on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: parity-report
+          path: tools/parity/out/report.md
       # Corpus-wide Rust tests kept out of cargo xtask ci (AGENTS.md "Agents and cost").
       - run: npm ci --prefix tools/oracle
       - run: cargo test -p oxyaml_schema -- --ignored

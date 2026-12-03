@@ -22,7 +22,12 @@ export function variantClient(ctx, key, { caps = (c) => c, yaml = {}, requestHan
       ctx.extraClients.push(client);
       await client.request('initialize', { processId: process.pid, rootUri: null, capabilities: caps(vscodeCapabilities()), initializationOptions: ctx.initializationOptions });
       client.notify('initialized', {});
+      // settingsHandlers.ts sends this after applying the pulled settings. Requests sent
+      // before it can still run with the default limits on a busy runner.
+      client.notify('yaml/supportSchemaSelection');
       client.notify('workspace/didChangeConfiguration', { settings });
+      const applied = await client.waitNotification('yaml/schema/store/initialized', () => true, { timeoutMs: 10000 });
+      if (applied == null) throw new Error('timed out waiting for settings on variant ' + key);
       await setup?.(client);
       return client;
     })());
