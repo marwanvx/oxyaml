@@ -24,7 +24,7 @@ pub(crate) use convert::convert_document;
 
 /// `isLastLineEmpty` of yls's `parse()`: the last line of the document (after `\n`, `\r` or `\r\n`) is blank by JS `trim`.
 #[must_use]
-pub(crate) fn is_last_line_empty(document: &str) -> bool {
+pub fn is_last_line_empty(document: &str) -> bool {
     let last = document.rsplit(['\n', '\r']).next().unwrap_or("");
     js::trim(last).is_empty()
 }

@@ -37,6 +37,9 @@ This graph is the target. A crate declares a dependency on another only once its
 
 ## Caching
 - Parsed tree per (document, version). Schema compiled once per `SchemaId` and shared as `Arc`.
+- Each open file keeps schema problems from its previous validation, indexed by YAML document text,
+  resolved schema identity and validation context. Cached byte ranges are relative to the YAML document.
+  Replay includes the shared validator's schema metadata and work budget.
 - Remote schemas and the catalog cached on disk in the OS cache dir: fetched fresh when online, the cached copy
   used when a fetch fails (offline start).
 

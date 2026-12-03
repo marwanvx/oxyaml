@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: owner decision on the parse budget (docs/notes/m5-parse.md); 3.2 in flight
+Current milestone: **M5 `m5-release`**. Next action: 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -51,13 +51,26 @@ run) take 1.6–1.8 s and five Kestra schemas take about 1.1 s CPU each to compi
 below.
 
 ## Audit 2026-12-03 (after M4)
-Whole-repo audit; all 15 findings fixed and merged (`62f48f0f`), each with a regression test; full parity unchanged (100% every recorded category; a 7-file code-actions timeout burst under load re-ran clean). Measured (`oxyaml check`, release, schemas off): a 50k-key flat map 48.8 s → 0.14 s; a 540 KB one-line flow map 40 s → 0.21 s; cached-catalog startup 355 → 84 ms. New intentional differences: docs/DIFFERENCES.md rows 18–23. Remaining: a schema fetch already in flight holds one fetch worker until its 20 s timeout; top-down multi-edit didChange still rebuilds the line index per edit.
+Whole-repo audit; all 15 findings fixed and merged (`62f48f0f`), each with a regression test; full parity unchanged (100% every recorded category; a 7-file code-actions timeout burst under load re-ran clean). Measured (`oxyaml check`, release, schemas off): a 50k-key flat map 48.8 s → 0.14 s; a 540 KB one-line flow map 40 s → 0.21 s; cached-catalog startup 355 → 84 ms. New intentional differences: docs/DIFFERENCES.md rows 18–23. Remaining: a schema fetch already in flight holds one fetch worker until its 20 s timeout.
+
+### M5 edit latency (2026-12-03)
+
+Owner's workstation, with inputs from `node tools/bench/gen.mjs` and binaries built using `cargo build --release`.
+Paired runs of `taskset -c 0-2,4-6 node tools/bench/gate.mjs -- <release binary> --stdio` compared
+`40f5037a` with M5 task 3.2. The gate takes the median of five sessions for each size.
+
+| Metric | Small before → after | Big before → after |
+|---|---:|---:|
+| edit → diagnostics | 9.4 → 4.9 ms | 412.2 → 241.3 ms |
+| warm open → diagnostics | 10.8 → 10.7 ms | 451.3 → 507.1 ms |
+| peak RSS | 24.2 → 24.7 MB | 744.1 → 785.9 MB |
+
+The small edit budget passes. The big edit budget remains open for parse-speed work.
 
 ## Open performance work (M5)
 - **CLI throughput** (M4 numbers above): 16× vs the 50× budget. A fresh run refetches remote modeline schemas and recompiles every schema; use the disk cache when fresh and cache compiled schemas, then find the serial wait (wall 5 s vs 7.5 s CPU on 6 threads).
 - **Schema load** (M2 numbers above): open→diag on small is ~600 ms, almost all of it compiling the 665 KB Kubernetes schema on
-  first use; budget 15 ms assumes a cached schema, so cache the compiled schema (per URI + content hash). Big edit→diag 465 ms vs 60 ms:
-  full re-validation on every edit.
+  first use; budget 15 ms assumes a cached schema, so cache the compiled schema (per URI + content hash).
 - **Parse** (budget 20 ms on big): whole parse 144–150 ms, CST build + drop 57–62 ms, 653.4M Ir
   (`target/release/examples/dump run tools/bench/results/big.yaml` after `cargo build --release -p oxyaml_syntax --example dump`;
   Ir: `cargo bench -p oxyaml_benchmark`). The CST build is instruction-bound (~190 Ir/byte at ~1 IPC): fewer instructions in

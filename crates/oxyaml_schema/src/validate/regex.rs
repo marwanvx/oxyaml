@@ -3,6 +3,7 @@
 //! The translation is lenient like JS's non-`u` fallback; what still fails to compile counts as an invalid pattern.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use fancy_regex::{Regex, RegexBuilder};
 
@@ -40,8 +41,8 @@ impl JsRegex {
 }
 
 /// Compiled patterns of one validator, by source text.
-#[derive(Default, Debug)]
-pub(crate) struct RegexCache(HashMap<String, Option<JsRegex>>);
+#[derive(Clone, Default, Debug)]
+pub(crate) struct RegexCache(Arc<HashMap<String, Option<Arc<JsRegex>>>>);
 
 impl RegexCache {
     pub fn get(&mut self, pattern: &str) -> Option<&JsRegex> {
@@ -53,10 +54,16 @@ impl RegexCache {
         let compiled = if self.0.contains_key(pattern) {
             false
         } else {
-            self.0.insert(pattern.to_owned(), JsRegex::new(pattern, ""));
+            Arc::make_mut(&mut self.0)
+                .insert(pattern.to_owned(), JsRegex::new(pattern, "").map(Arc::new));
             true
         };
-        (self.0.get(pattern).and_then(Option::as_ref), compiled)
+        (self.0.get(pattern).and_then(Option::as_deref), compiled)
+    }
+
+    pub(super) fn same_patterns(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+            || (self.0.len() == other.0.len() && self.0.keys().all(|key| other.0.contains_key(key)))
     }
 }
 

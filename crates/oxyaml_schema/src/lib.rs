@@ -28,7 +28,7 @@ pub use text::{parse_schema_json, parse_schema_value};
 pub use validate::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, MAX_DEPTH,
     MAX_STEPS, Problem, ProblemData, SchemaDraft, SchemaMatch, Severity, ValidationOptions,
-    Validator, validate,
+    ValidationReplay, Validator, validate,
 };
 
 /// yls `ErrorCode.SchemaResolveError`; load errors add the loader's code to it.

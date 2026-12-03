@@ -8,6 +8,7 @@ use gen_lsp_types::{
 };
 use indexmap::IndexMap;
 use oxyaml_ide::code_actions::CodeActionState;
+use oxyaml_ide::diagnostics::ValidationCache;
 use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
 
 use crate::cancel::{CancelToken, Generation};
@@ -16,6 +17,13 @@ static NEXT_DOCUMENT_ID: AtomicU64 = AtomicU64::new(1);
 
 /// A parse, made once by the first caller.
 type ParseCell = Arc<OnceLock<Arc<ParsedFile>>>;
+
+#[derive(Clone, Debug)]
+struct ValidationVersion {
+    document_id: u64,
+    settings_generation: u64,
+    cache: Arc<ValidationCache>,
+}
 
 /// One version of an open document. Immutable: an edit makes a new `Document`.
 #[derive(Debug)]
@@ -31,6 +39,7 @@ pub(crate) struct Document {
     parses: Mutex<Vec<(ParseOptions, ParseCell)>>,
     /// The `{text}`-wrapped parse cached by validation for whitespace-only documents when `customTags` is empty.
     validated_wrapped: OnceLock<Arc<ParsedFile>>,
+    validation: Mutex<Option<ValidationVersion>>,
     pub(crate) code_actions: CodeActionState,
     /// Advanced by every diagnostics run, so a run superseded by a newer one for the same version is cancelled.
     diagnostics_run: Generation,
@@ -50,6 +59,7 @@ impl Document {
             generation: Generation::default(),
             parses: Mutex::default(),
             validated_wrapped: OnceLock::default(),
+            validation: Mutex::default(),
             code_actions: CodeActionState::default(),
             diagnostics_run: Generation::default(),
             published: AtomicBool::new(false),
@@ -82,6 +92,35 @@ impl Document {
 
     pub(crate) fn validated_wrapped(&self) -> Option<Arc<ParsedFile>> {
         self.validated_wrapped.get().map(Arc::clone)
+    }
+
+    pub(crate) fn validation_cache(
+        &self,
+        settings_generation: u64,
+    ) -> Option<Arc<ValidationCache>> {
+        self.validation
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .as_ref()
+            .filter(|version| version.settings_generation == settings_generation)
+            .map(|version| Arc::clone(&version.cache))
+    }
+
+    pub(crate) fn save_validation(&self, settings_generation: u64, cache: ValidationCache) {
+        let mut validation = self
+            .validation
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        if validation
+            .as_ref()
+            .is_none_or(|version| version.settings_generation <= settings_generation)
+        {
+            *validation = Some(ValidationVersion {
+                document_id: self.id,
+                settings_generation,
+                cache: Arc::new(cache),
+            });
+        }
     }
 
     /// A token for a diagnostics run of this version, cancelled by the next run (a settings change revalidates the
@@ -140,27 +179,36 @@ impl Document {
         version: i32,
         unit: ColumnUnit,
     ) -> Self {
-        let mut text = self.text.clone();
-        let mut rebuilt: Option<LineIndex> = None;
-        let mut unchanged_lines = self.line_index.line_count();
-        for change in changes {
-            match change {
+        let (mut text, mut line_index, partials) = changes
+            .iter()
+            .enumerate()
+            .rev()
+            .find_map(|(i, change)| match change {
                 TextDocumentContentChangeEvent::TextDocumentContentChangeWholeDocument(whole) => {
-                    text.clone_from(&whole.text);
-                    unchanged_lines = 0;
+                    Some((
+                        whole.text.clone(),
+                        LineIndex::new(&whole.text),
+                        &changes[i + 1..],
+                    ))
                 }
-                TextDocumentContentChangeEvent::TextDocumentContentChangePartial(partial) => {
-                    let Range { start, end } = partial.range;
-                    if start.line.max(end.line) as usize >= unchanged_lines {
-                        rebuilt = Some(LineIndex::new(&text));
-                    }
-                    let index = rebuilt.as_ref().unwrap_or(&self.line_index);
-                    unchanged_lines = apply_partial(&mut text, index, partial, unit);
-                }
+                TextDocumentContentChangeEvent::TextDocumentContentChangePartial(_) => None,
+            })
+            .unwrap_or_else(|| (self.text.clone(), self.line_index.clone(), changes));
+        for change in partials {
+            if let TextDocumentContentChangeEvent::TextDocumentContentChangePartial(partial) =
+                change
+            {
+                apply_partial(&mut text, &mut line_index, partial, unit);
             }
         }
         self.generation.advance();
-        let line_index = LineIndex::new(&text);
+        let validation = self
+            .validation
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .as_ref()
+            .filter(|version| version.document_id == self.id)
+            .cloned();
         Self {
             id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
             text,
@@ -170,6 +218,7 @@ impl Document {
             generation: self.generation.clone(),
             parses: Mutex::default(),
             validated_wrapped: OnceLock::default(),
+            validation: Mutex::new(validation),
             code_actions: CodeActionState::default(),
             diagnostics_run: Generation::default(),
             published: AtomicBool::new(false),
@@ -219,10 +268,10 @@ mod tests {
 
 fn apply_partial(
     text: &mut String,
-    index: &LineIndex,
+    index: &mut LineIndex,
     change: &TextDocumentContentChangePartial,
     unit: ColumnUnit,
-) -> usize {
+) {
     // `getWellformedRange`: a reversed range is read the other way round.
     let Range { start, end } = change.range;
     let (start, end) = if (start.line, start.character) > (end.line, end.character) {
@@ -232,13 +281,7 @@ fn apply_partial(
     };
     let start = usize::from(index.offset(text, line_col(start), unit));
     let end = usize::from(index.offset(text, line_col(end), unit));
-    let start_byte = start.min(end);
-    let (line, _) = index.raw_line_start(start_byte);
-    text.replace_range(start_byte..end.max(start), &change.text);
-    // Earlier lines can reuse their bounds unless the edit joins a lone CR with an LF.
-    let joins_crlf =
-        start_byte > 0 && text.as_bytes().get(start_byte - 1..=start_byte) == Some(b"\r\n");
-    line.saturating_sub(usize::from(joins_crlf))
+    index.replace(text, start.min(end)..end.max(start), &change.text);
 }
 
 const fn line_col(position: Position) -> LineCol {

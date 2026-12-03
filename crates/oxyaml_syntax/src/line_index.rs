@@ -9,6 +9,8 @@
 //! a byte inside a multi-byte character in UTF-8) snaps to the start of that character. yls would
 //! split the pair, which a Rust `str` cannot represent.
 
+use std::ops::Range;
+
 use text_size::TextSize;
 
 /// What one column counts (the negotiated LSP position encoding).
@@ -28,7 +30,7 @@ pub struct LineCol {
 }
 
 /// The start offset of every line of one text, plus cumulative non-ASCII widths for O(log W)
-/// UTF-16 conversions (O(1) on pure-ASCII texts). Rebuild it when the text changes; every
+/// UTF-16 conversions (O(1) on pure-ASCII texts). Update it with the text; every
 /// conversion takes the text it was built from.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LineIndex {
@@ -40,24 +42,62 @@ pub struct LineIndex {
 impl LineIndex {
     #[must_use]
     pub fn new(text: &str) -> Self {
-        let bytes = text.as_bytes();
         let mut line_starts = vec![TextSize::new(0)];
-        let mut index = 0;
-        while index < bytes.len() {
-            match bytes[index] {
-                b'\r' if bytes.get(index + 1) == Some(&b'\n') => {
-                    index += 1;
-                    line_starts.push(offset(index + 1));
-                }
-                b'\r' | b'\n' => line_starts.push(offset(index + 1)),
-                _ => {}
-            }
-            index += 1;
-        }
+        line_starts.extend(line_breaks(text, 0..text.len()));
         Self {
             line_starts,
             wide: compute_wide(text),
         }
+    }
+
+    /// Replaces a byte range and updates the index by rescanning the replacement and both sides of
+    /// the splice, where an edit can split or join a CRLF.
+    ///
+    /// # Panics
+    /// The index must describe `text`, and the range must be valid for `String::replace_range`.
+    pub fn replace(&mut self, text: &mut String, range: Range<usize>, replacement: &str) {
+        let scan_start = range.start.saturating_sub(1);
+        let scan_end = range.end.saturating_add(1).min(text.len());
+        let new_end = range.start + replacement.len();
+        let new_scan_end = new_end + (scan_end - range.end);
+        let first_line = self
+            .line_starts
+            .partition_point(|&at| usize::from(at) <= scan_start);
+        let past_line = self
+            .line_starts
+            .partition_point(|&at| usize::from(at) <= scan_end);
+        text.replace_range(range.clone(), replacement);
+        if new_end != range.end {
+            for at in &mut self.line_starts[past_line..] {
+                *at = shifted(*at, range.end, new_end);
+            }
+        }
+        self.line_starts.splice(
+            first_line..past_line,
+            line_breaks(text, scan_start..new_scan_end),
+        );
+
+        if self.wide.is_empty() && replacement.is_ascii() {
+            return;
+        }
+        let prefix = self
+            .wide
+            .partition_point(|&(at, _)| usize::from(at) <= range.start);
+        let suffix = self
+            .wide
+            .partition_point(|&(at, _)| usize::from(at) <= range.end);
+        let excess_at = |n: usize| n.checked_sub(1).map_or(0, |i| usize::from(self.wide[i].1));
+        let initial_excess = excess_at(prefix);
+        let old_excess = excess_at(suffix);
+        let mut new_excess = initial_excess;
+        let inserted = wide_offsets(replacement, range.start, &mut new_excess).collect::<Vec<_>>();
+        if new_end != range.end || old_excess != new_excess {
+            for (at, excess) in &mut self.wide[suffix..] {
+                *at = shifted(*at, range.end, new_end);
+                *excess = shifted(*excess, old_excess, new_excess);
+            }
+        }
+        self.wide.splice(prefix..suffix, inserted);
     }
 
     pub(crate) fn from_parser_starts(text: &str, starts: &[usize]) -> Self {
@@ -214,14 +254,37 @@ fn compute_wide(text: &str) -> Vec<(TextSize, TextSize)> {
     if text.is_ascii() {
         return Vec::new();
     }
-    let mut excess = 0usize;
+    wide_offsets(text, 0, &mut 0).collect()
+}
+
+fn wide_offsets<'a>(
+    text: &'a str,
+    start: usize,
+    excess: &'a mut usize,
+) -> impl Iterator<Item = (TextSize, TextSize)> + 'a {
     text.char_indices()
         .filter(|(_, c)| !c.is_ascii())
-        .map(|(byte, c)| {
-            excess += c.len_utf8() - c.len_utf16();
-            (offset(byte + c.len_utf8()), offset(excess))
+        .map(move |(byte, c)| {
+            *excess += c.len_utf8() - c.len_utf16();
+            (offset(start + byte + c.len_utf8()), offset(*excess))
         })
-        .collect()
+}
+
+fn line_breaks(text: &str, range: Range<usize>) -> impl Iterator<Item = TextSize> + '_ {
+    let bytes = text.as_bytes();
+    let start = range.start;
+    bytes[range]
+        .iter()
+        .enumerate()
+        .filter_map(move |(i, &byte)| {
+            let end = start + i + 1;
+            (byte == b'\n' || (byte == b'\r' && bytes.get(end) != Some(&b'\n')))
+                .then(|| offset(end))
+        })
+}
+
+fn shifted(value: TextSize, old_end: usize, new_end: usize) -> TextSize {
+    offset(usize::from(value).saturating_sub(old_end) + new_end)
 }
 
 fn offset(value: usize) -> TextSize {
@@ -277,6 +340,25 @@ mod tests {
         let text = "a😀b";
         assert_eq!(at(text, 0, 2, U16), 1, "inside the surrogate pair");
         assert_eq!(at(text, 0, 3, U8), 1, "inside the UTF-8 sequence");
+    }
+
+    #[test]
+    fn edits_update_the_index_across_crlf_and_unicode_boundaries() {
+        let original = "é\r😀x\r\nǆ\nlast";
+        for start in (0..=original.len()).filter(|&at| original.is_char_boundary(at)) {
+            for end in (start..=original.len()).filter(|&at| original.is_char_boundary(at)) {
+                for replacement in ["", "\n", "\r", "\r\n", "😀é\rline"] {
+                    let mut text = original.to_owned();
+                    let mut index = LineIndex::new(&text);
+                    index.replace(&mut text, start..end, replacement);
+                    assert_eq!(
+                        index,
+                        LineIndex::new(&text),
+                        "{start}..{end} replaced with {replacement:?}"
+                    );
+                }
+            }
+        }
     }
 
     #[test]
