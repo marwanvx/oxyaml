@@ -1,5 +1,6 @@
 //! `ISchemaCollector`, `SchemaCollector`, `NoOpSchemaCollector` and `IApplicableSchema` of yls `baseValidator.js`.
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use oxyaml_syntax::{Ast, AstId, TextSize};
@@ -13,7 +14,7 @@ pub struct SchemaMatch {
     /// `None` when the matching schema is a boolean or non-object schema (`asSchema(true/false/"string")`).
     pub schema: Option<SchemaRef>,
     pub inverted: bool,
-    /// `schema.closestTitle` at the point this match was recorded.
+    /// yls `SchemaCollector` keeps schema objects by reference; `yamlHover.ts` reads their final title after traversal.
     pub closest_title: Option<Arc<str>>,
     /// Distinct per `validateNode` schema object (arena ref or shallow copy in `anyOf`/`oneOf`),
     /// matching JS object reference identity (`!==`) in `isAllSchemasMatched`.
@@ -122,6 +123,16 @@ impl Collector {
                 }
                 cloned
             }));
+        }
+    }
+
+    pub fn finalize_closest_titles(&mut self, titles: &HashMap<u32, Option<Arc<str>>>) {
+        if let Self::Active(c) = self {
+            for schema in &mut c.schemas {
+                if let Some(title) = titles.get(&schema.identity) {
+                    schema.closest_title.clone_from(title);
+                }
+            }
         }
     }
 

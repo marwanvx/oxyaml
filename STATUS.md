@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M2 `m2-schemas` done 2026-12-03** (archived; M1 archived 2026-12-01). Next action: M3: completion 3.1 (Codex) and the 13 remaining hover mismatches on set full
+Current milestone: **M2 `m2-schemas` done 2026-12-03** (archived; M1 archived 2026-12-01). Next action: M3: completion 3.1 (Codex)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -50,7 +50,7 @@ Policy (2026-12-03): no 1 h gates. The scheduled CI job fuzzes; every hang or cr
 `cargo build && node tools/parity/run.mjs --set <all|full> --replay [--category <c>] -- target/debug/oxyaml --stdio` (2026-12-02):
 syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,953); diagnostics incl. schema files 793/793 = 100% (all);
 schema-diagnostics 1,093/1,093 = 100% (full, `target/release/oxyaml`: the debug build hits the replay timeout).
-schema-protocol 4/4 (all, full); style-diagnostics 793/793 (all, 2026-12-03 after 4.2 re-validation: all categories 100%) (all; style rules and keyOrdering on, 803 style diagnostics each side); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
+schema-protocol 4/4 (all, full); style-diagnostics 793/793 (all, 2026-12-03 after 4.2 re-validation: all categories 100%) (all; style rules and keyOrdering on, 803 style diagnostics each side); hover 793/793 (all) and 3,953/3,953 (full; release replay, 2026-12-03); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
 
 ## Token use per milestone (from `/cost`)
 | Milestone | Opus | Sonnet |

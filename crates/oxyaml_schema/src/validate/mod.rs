@@ -238,6 +238,8 @@ pub(crate) struct Ctx<'s, 'a> {
     active: Vec<(AstId, SchemaRef, u8)>,
     /// Memoized results for repeated `(node, schema)` validations inside combinators.
     memo: HashMap<MemoKey, MemoValue>,
+    /// yls hover reads `closestTitle` after traversal, so retain the last value for each shared schema object.
+    closest_titles: HashMap<u32, Option<Arc<str>>>,
 }
 
 impl<'s> Validator<'s> {
@@ -350,6 +352,7 @@ impl<'s> Validator<'s> {
             combinator_depth: 0,
             active: Vec::new(),
             memo: HashMap::new(),
+            closest_titles: HashMap::new(),
         };
         let sch = cx.sch_of(r);
         if let Some(url) = cx.st.root_url.clone() {
@@ -357,6 +360,7 @@ impl<'s> Validator<'s> {
         }
         let mut res = Res::new(cx.st.options.is_kubernetes);
         cx.validate_node(root, sch, sch, &mut res, collector);
+        collector.finalize_closest_titles(&cx.closest_titles);
         self.temps.clear();
         res
     }
@@ -703,9 +707,16 @@ impl<'s, 'a> Ctx<'s, 'a> {
             let url = self.url_of(original);
             self.set_url(schema, url);
         }
-        let title = self.kw(schema).text("title").map(Arc::from);
+        let title = self
+            .kw(schema)
+            .text("title")
+            .filter(|title| !title.is_empty())
+            .map(Arc::<str>::from);
         let closest = title.or_else(|| self.closest_title(original));
-        self.slot_mut(schema).closest_title = closest;
+        self.slot_mut(schema).closest_title.clone_from(&closest);
+        if collector.is_active() {
+            self.closest_titles.insert(schema.identity, closest);
+        }
 
         let compound = self.slot(schema).compound;
         let active_key = if compound {

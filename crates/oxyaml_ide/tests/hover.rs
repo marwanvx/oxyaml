@@ -669,6 +669,65 @@ fn hover_works_on_examples() {
 }
 
 #[test]
+fn hover_uses_final_closest_title_for_a_shared_reference() {
+    let schema = json!({
+        "type": "object",
+        "properties": {
+            "first": { "title": "First Parent", "$ref": "#/definitions/shared" },
+            "second": { "title": "Second Parent", "$ref": "#/definitions/shared" }
+        },
+        "definitions": {
+            "shared": {
+                "type": "object",
+                "properties": {
+                    "value": { "type": "string", "description": "Shared value" }
+                }
+            }
+        }
+    });
+    let hover = parse_setup(schema, "first:\n  va|l|ue: a\nsecond:\n  value: b");
+    assert_eq!(
+        hover.contents,
+        format!("#### Second Parent\n\nShared value\n\nSource: [{SCHEMA_ID}](file:///{SCHEMA_ID})")
+    );
+}
+
+#[test]
+fn hover_example_prefers_single_quotes_around_a_double_quoted_value() {
+    let schema = json!({
+        "type": "object",
+        "properties": {
+            "value": { "type": "string", "examples": ["\"quoted text\""] }
+        }
+    });
+    let hover = parse_setup(schema, "value: qu|o|ted");
+    assert_eq!(
+        hover.contents,
+        format!(
+            "Example:\n\n```yaml\n'\"quoted text\"'\n```\n\nSource: [{SCHEMA_ID}](file:///{SCHEMA_ID})"
+        )
+    );
+}
+
+#[test]
+fn hover_example_wraps_plain_scalars_at_yaml_line_width() {
+    let example = "A string-based path manipulation library. All of the path operations you know and love, with solid support for Windows, POSIX (Linux and Mac OS X), and the web.";
+    let schema = json!({
+        "type": "object",
+        "properties": {
+            "value": { "type": "string", "examples": [example] }
+        }
+    });
+    let hover = parse_setup(schema, "value: ex|a|mple");
+    assert_eq!(
+        hover.contents,
+        format!(
+            "Example:\n\n```yaml\nA string-based path manipulation library. All of the path operations you know\nand love, with solid support for Windows, POSIX (Linux and Mac OS X), and the\nweb.\n```\n\nSource: [{SCHEMA_ID}](file:///{SCHEMA_ID})"
+        )
+    );
+}
+
+#[test]
 fn hover_on_property_next_value_on_null() {
     let schema = json!({
         "type": "object",

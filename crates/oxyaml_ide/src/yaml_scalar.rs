@@ -372,7 +372,7 @@ fn stringify_string(s: &str, indent: usize, implicit_key: bool) -> String {
     }
     if needs_quoted_plain(s) {
         return if implicit_key || !s.contains('\n') {
-            double_quoted_string(s)
+            quoted_string(s, &indent_str(indent), implicit_key)
         } else {
             block_literal_string(s, indent)
         };
@@ -390,7 +390,126 @@ fn stringify_string(s: &str, indent: usize, implicit_key: bool) -> String {
     if is_yaml_1_2_non_string(s) {
         return double_quoted_string(s);
     }
-    s.to_owned()
+    let indent = indent_str(indent);
+    let mut plain = String::with_capacity(s.len());
+    let mut chars = s.chars().peekable();
+    while let Some(ch) = chars.next() {
+        plain.push(ch);
+        if ch == '\n' {
+            while chars.peek() == Some(&'\n') {
+                plain.push(chars.next().unwrap_or('\n'));
+            }
+            plain.push('\n');
+            plain.push_str(&indent);
+        }
+    }
+    fold_flow_lines(&plain, &indent)
+}
+
+fn quoted_string(s: &str, indent: &str, implicit_key: bool) -> String {
+    let has_double = s.contains('"');
+    let has_single = s.contains('\'');
+    if has_double && !has_single {
+        single_quoted_string(s, indent, implicit_key)
+    } else {
+        double_quoted_string(s)
+    }
+}
+
+fn single_quoted_string(s: &str, indent: &str, implicit_key: bool) -> String {
+    if (implicit_key && s.contains('\n'))
+        || s.contains(" \n")
+        || s.contains("\t\n")
+        || s.contains("\n ")
+        || s.contains("\n\t")
+    {
+        return double_quoted_string(s);
+    }
+    let mut quoted = String::with_capacity(s.len() + 2);
+    quoted.push('\'');
+    let mut chars = s.chars().peekable();
+    while let Some(ch) = chars.next() {
+        quoted.push(ch);
+        if ch == '\'' {
+            quoted.push('\'');
+        }
+        if ch == '\n' {
+            while chars.peek() == Some(&'\n') {
+                quoted.push(chars.next().unwrap_or('\n'));
+            }
+            quoted.push('\n');
+            quoted.push_str(indent);
+        }
+    }
+    quoted.push('\'');
+    if implicit_key {
+        quoted
+    } else {
+        fold_flow_lines(&quoted, indent)
+    }
+}
+
+fn fold_flow_lines(text: &str, indent: &str) -> String {
+    const LINE_WIDTH: usize = 80;
+    const MIN_CONTENT_WIDTH: usize = 20;
+
+    let indent_len = indent.encode_utf16().count();
+    let units: Vec<u16> = text.encode_utf16().collect();
+    let space = u16::from(b' ');
+    let newline = u16::from(b'\n');
+    let tab = u16::from(b'\t');
+    let end_step = (1 + MIN_CONTENT_WIDTH).max(1 + LINE_WIDTH.saturating_sub(indent_len));
+    if units.len() <= end_step {
+        return text.to_owned();
+    }
+
+    let mut byte_at_unit = Vec::with_capacity(units.len() + 1);
+    for (byte, ch) in text.char_indices() {
+        for _ in 0..ch.len_utf16() {
+            byte_at_unit.push(byte);
+        }
+    }
+    byte_at_unit.push(text.len());
+
+    let mut folds = Vec::new();
+    let mut end = LINE_WIDTH.saturating_sub(indent_len);
+    let mut split = None;
+    let mut prev = None;
+    for (i, ch) in units.iter().copied().enumerate() {
+        if ch == newline {
+            end = i + indent_len + end_step;
+            split = None;
+        } else {
+            if ch == space && prev.is_some_and(|p| p != space && p != newline && p != tab) {
+                let next = units.get(i + 1).copied();
+                if next.is_some_and(|next| next != space && next != newline && next != tab) {
+                    split = Some(i);
+                }
+            }
+            if i >= end
+                && let Some(split_at) = split.take()
+            {
+                folds.push(split_at);
+                end = split_at + end_step;
+            }
+        }
+        prev = Some(ch);
+    }
+    if folds.is_empty() {
+        return text.to_owned();
+    }
+
+    let mut out = String::with_capacity(text.len() + folds.len() * (indent.len() + 1));
+    let mut from = 0;
+    for fold in folds {
+        let byte = byte_at_unit[fold];
+        out.push_str(&text[from..byte]);
+        out.push('\n');
+        out.push_str(indent);
+        from = byte + 1;
+    }
+    out.push_str(&text[from..]);
+    out
 }
 
 fn double_quoted_string(s: &str) -> String {
