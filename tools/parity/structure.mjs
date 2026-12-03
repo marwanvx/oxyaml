@@ -5,7 +5,7 @@ import { defaultSettings } from '../lsp/client.mjs';
 import { vscodeCapabilities } from '../lsp/capabilities.mjs';
 
 const READABLE_MAX_BYTES = 200_000; // outside set full a result stays readable up to this size (a few workflow files give 5 MB)
-export const LIMIT_WAIT_MS = 4500; // yls sends yaml/resultLimitReached 2000 ms after the first exceeded feature
+export const LIMIT_WAIT_MS = 10000; // yls sends yaml/resultLimitReached 2000 ms after the first exceeded feature; 4.5 s missed it on loaded 4-vCPU CI runners
 
 /**
  * A second, initialized server for a variant of the client (capabilities and/or settings). Cached in ctx.state by key;
