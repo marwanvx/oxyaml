@@ -1,7 +1,7 @@
 # Tasks
 
 ## 1. Oracle first
-- [ ] 1.1 Parity categories `completion`, `hover`, `definition`, `rename`, `links` (positions per design Decision 3), recorded for sets all and full plus the schemastore inputs of `schema-diagnostics`; verify `node tools/parity/run.mjs --set all --record` and a live yls-vs-yls run at 100%.
+- [x] 1.1 Parity categories `completion`, `hover`, `definition`, `rename`, `links` (positions per design Decision 3), recorded for sets all and full plus the schemastore inputs of `schema-diagnostics`; verify `node tools/parity/run.mjs --set all --record` and a live yls-vs-yls run at 100%.
 
 ## 2. Schema match and hover
 - [ ] 2.1 `SchemaMatch`: port yls `getMatchingSchemas` (baseValidator.js) into oxyaml_schema's validator (focus offset, exclude node, `didCallFromAutoComplete`); verify unit tests from yls's hover/completion cases.
