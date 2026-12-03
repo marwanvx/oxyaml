@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 task 1.1b, own formatter over our CST (split into per-feature tasks first; pretty_yaml tuned reached 94.3%, see design.md Decision 1)
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 tasks 1.1b.1 (doc printer) and 1.1b.2 (Prettier YAML AST) in parallel, then 1.1b.3–1.1b.6 (tasks.md)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
