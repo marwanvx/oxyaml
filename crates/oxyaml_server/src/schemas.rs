@@ -150,11 +150,9 @@ impl SchemaState {
                     document,
                     self.crd_catalog.as_ref(),
                 )?;
-                let modeline_kubernetes =
-                    schema_from_modeline(&document.header_comments).is_some_and(is_kubernetes);
                 Some((
                     configuration.service.resolve(&association, resource),
-                    kubernetes || modeline_kubernetes,
+                    is_document_kubernetes(document, kubernetes),
                 ))
             })
             .collect();
@@ -205,10 +203,10 @@ impl SchemaState {
                     {
                         ResolveAttempt::Ready(resolved) => {
                             if !waiting {
-                                let modeline_kubernetes =
-                                    schema_from_modeline(&document.header_comments)
-                                        .is_some_and(is_kubernetes);
-                                documents.push(Some((resolved, kubernetes || modeline_kubernetes)));
+                                documents.push(Some((
+                                    resolved,
+                                    is_document_kubernetes(document, kubernetes),
+                                )));
                             }
                         }
                         ResolveAttempt::Pending(task) => {
@@ -343,6 +341,10 @@ impl SchemaState {
             }
         }
     }
+}
+
+fn is_document_kubernetes(document: &oxyaml_syntax::YamlDocument, file_kubernetes: bool) -> bool {
+    file_kubernetes || schema_from_modeline(&document.header_comments).is_some_and(is_kubernetes)
 }
 
 fn schema_descriptions_for_file(

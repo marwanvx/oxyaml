@@ -88,6 +88,7 @@ pub(crate) fn schedule(session: &mut Session, uri: &Uri) {
                     return;
                 }
                 let (Some(fetch), Some(internal)) = (fetch, internal) else {
+                    tracing::warn!("fetch pool unavailable; skipping schema fetch");
                     return;
                 };
                 for task in tasks {
@@ -167,6 +168,20 @@ enum ComputeOutcome {
     },
 }
 
+fn parse_for_diagnostics(
+    document: &Document,
+    settings: &Settings,
+) -> Option<(ParseOptions, Arc<oxyaml_syntax::ParsedFile>)> {
+    // `resolveValidationState`: the `[yaml]` scoped value wins over `yaml.validate`.
+    if !settings.validation_enabled() {
+        return None;
+    }
+    let options =
+        ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
+    let file = document.parsed(&options);
+    Some((options, file))
+}
+
 fn compute_nonblocking(
     document: &Document,
     uri: &Uri,
@@ -174,13 +189,9 @@ fn compute_nonblocking(
     schemas: &SchemaState,
     unit: ColumnUnit,
 ) -> ComputeOutcome {
-    // `resolveValidationState`: the `[yaml]` scoped value wins over `yaml.validate`.
-    if !settings.validation_enabled() {
+    let Some((options, file)) = parse_for_diagnostics(document, settings) else {
         return ComputeOutcome::Ready(Vec::new());
-    }
-    let options =
-        ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
-    let file = document.parsed(&options);
+    };
     match schemas.try_resolve(uri, &file, document.id()) {
         ResolutionAttempt::Ready(resolution) => ComputeOutcome::Ready(assemble(
             document,
@@ -208,13 +219,9 @@ fn compute(
     schemas: &SchemaState,
     unit: ColumnUnit,
 ) -> Vec<Value> {
-    // `resolveValidationState`: the `[yaml]` scoped value wins over `yaml.validate`.
-    if !settings.validation_enabled() {
+    let Some((options, file)) = parse_for_diagnostics(document, settings) else {
         return Vec::new();
-    }
-    let options =
-        ParseOptions::from_settings(version(settings.yaml_version), &settings.custom_tags);
-    let file = document.parsed(&options);
+    };
     let resolution = schemas.resolve(uri, &file);
     assemble(document, uri, settings, unit, &options, &file, &resolution)
 }

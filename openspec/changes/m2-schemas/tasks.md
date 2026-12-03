@@ -24,7 +24,7 @@ Order: 4.1 runs before 3.2 (yls fetches the catalog and CRD store itself over ht
 - [x] 4.1 Fetch thread, proxy and OS trust store, disk cache (fetch fresh, fall back to the cached copy when the fetch fails); verify integration tests with a local HTTP server.
 - [x] 4.2 Re-validate open documents when a fetched schema arrives and when a watched local schema file changes; verify the schema-loading scenario tests.
 - [ ] 4.3 Fuzz target `fuzz_schema` in the scheduled CI job; verify 1 hour without crash (command in STATUS.md).
-- [ ] 4.4 Refactor check; verify `cargo xtask ci`.
+- [x] 4.4 Refactor check; verify `cargo xtask ci`.
 
 ## 5. Style rules
 - [x] 5.1 flowMapping/flowSequence/keyOrdering; verify parity on yls fixtures.
