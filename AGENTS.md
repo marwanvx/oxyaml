@@ -57,10 +57,10 @@ In every other file, `openspec` means the OpenSpec command above.
 - Untrusted input (YAML aliases, schema `$ref`s): no recursion without a visited set or a limit; test harness limits
   (stack, timeouts) on CI, not only locally.
 - Subagents ignore tool-call caps (276, 326, then 277 against a stated hard cap of 150): split work by size (one feature, < ~1 k JS lines per agent) instead of trusting a cap.
-- Build hygiene (desktop lag, 2026-12-02): one target dir (the repo's) and ~/.cargo; never a CARGO_HOME/CARGO_TARGET_DIR in /tmp (tmpfs = RAM); run agents and long builds under `nice -n 10`; delete own /tmp files when done.
+- Build hygiene: one target dir (the repo's) and ~/.cargo, never in /tmp (tmpfs = RAM); agents and long builds under `nice -n 10`; keep incremental on (disabling it only slows edit loops).
 - The repo is public: Actions minutes are free, so long jobs (1 h fuzz, full parity, cross-OS checks) run on GitHub
   (`gh workflow run …`), not on the owner's machine; see STATUS.md "Open infra work".
-- Disk full shows as `ld terminated with signal 7 [Bus error]`: check `df -h /` and remove `target/debug/incremental` (regenerated).
+- Disk: target/ grows by one build unit per worktree and commit (483 stale `oxyaml` units = 17 GB on 2026-12-03); the cure is GC, not slower builds: delete workspace-crate dirs in `target/debug/build/<crate>/` not modified for 90 min, and `profile.dev` keeps debug info small. `ld … Bus error` = disk full.
 - Parity runs on `target/release/oxyaml`: the debug build needs over 10 s for some schemas and the replay timeout turns that into false misses (or set `PARITY_DIAGNOSTICS_TIMEOUT_MS=60000`).
 - Fuzzing: no long fuzz gates; fix each finding at the root and keep its input in `fuzz/regressions/`. Parity waits for timed notifications (2 s `yaml/resultLimitReached`) need ≥ 10 s on 4-vCPU CI runners.
 - Parity triage: classify mismatches (no oracle result, schema-only, other) before reading a percentage; re-run a lone

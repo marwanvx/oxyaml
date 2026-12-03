@@ -56,6 +56,18 @@ must_use_candidate = "allow"
 
 # Unwinding stays on: the server catches a panic per request and answers with an error
 # instead of dying (docs/ARCHITECTURE.md "Server model").
+# Cargo book "Optimizing Build Performance": panic backtraces keep file:line, dependencies carry no debug info
+# (smaller target/, faster links). Full debug info: --profile debugging.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.debugging]
+inherits = "dev"
+debug = true
+
 [profile.release]
 lto = "thin"
 debug = "line-tables-only"
