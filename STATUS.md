@@ -52,6 +52,10 @@ syntax-diagnostics, symbols, folding, selection 100% on all (793) and full (3,95
 schema-diagnostics 1,093/1,093 = 100% (full, `target/release/oxyaml`: the debug build hits the replay timeout).
 schema-protocol 4/4 (all, full); style-diagnostics 793/793 (all, 2026-12-03 after 4.2 re-validation: all categories 100%) (all; style rules and keyOrdering on, 803 style diagnostics each side); hover 793/793 (all) and 3,953/3,953 (full; release replay, 2026-12-03); harvested yls schema fixtures 710 equal to the oracle (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
 
+For M3 task 3.1, completion and completion-core both reached 793/793 (100%) on all and 3,088/3,953 (78.1%) on full.
+Measured with `cargo build --release` and
+`node tools/parity/run.mjs --set <all|full> --replay --category completion -- target/release/oxyaml --stdio`.
+
 ## Token use per milestone (from `/cost`)
 | Milestone | Opus | Sonnet |
 |---|---|---|

@@ -3,7 +3,7 @@
 use std::sync::{Arc, Weak};
 
 use crossbeam_channel::Sender;
-use gen_lsp_types::ClientCapabilities;
+use gen_lsp_types::{ClientCapabilities, MarkupKind};
 use lsp_server::Message;
 use oxyaml_resolver::{Waiter, Workspace};
 use oxyaml_settings::Settings;
@@ -53,6 +53,10 @@ pub(crate) struct ClientSupport {
     pub(crate) diagnostic_refresh: bool,
     /// `textDocument.documentSymbol.hierarchicalDocumentSymbolSupport`: symbols are a tree, else a flat list.
     pub(crate) hierarchical_document_symbols: bool,
+    /// `textDocument.completion.completionItem.snippetSupport`.
+    pub(crate) completion_snippet_support: bool,
+    /// Whether completion documentation may use Markdown.
+    pub(crate) completion_markdown_support: bool,
 }
 
 impl ClientSupport {
@@ -93,6 +97,20 @@ impl ClientSupport {
                 .and_then(|text_document| text_document.document_symbol.as_ref())
                 .and_then(|symbol| symbol.hierarchical_document_symbol_support)
                 .unwrap_or(false),
+            completion_snippet_support: capabilities
+                .text_document
+                .as_ref()
+                .and_then(|text_document| text_document.completion.as_ref())
+                .and_then(|completion| completion.completion_item.as_ref())
+                .and_then(|item| item.snippet_support)
+                .unwrap_or(false),
+            completion_markdown_support: capabilities
+                .text_document
+                .as_ref()
+                .and_then(|text_document| text_document.completion.as_ref())
+                .and_then(|completion| completion.completion_item.as_ref())
+                .and_then(|item| item.documentation_format.as_ref())
+                .is_some_and(|formats| formats.contains(&MarkupKind::Markdown)),
         }
     }
 }
@@ -214,6 +232,8 @@ impl Session {
             schemas: Arc::clone(&self.schemas),
             documents: self.documents.clone(),
             hierarchical_document_symbols: self.client.hierarchical_document_symbols,
+            completion_snippet_support: self.client.completion_snippet_support,
+            completion_markdown_support: self.client.completion_markdown_support,
             limit_warnings: self.limit_warnings.clone(),
         }
     }
@@ -227,5 +247,7 @@ pub(crate) struct Snapshot {
     pub(crate) schemas: Arc<SchemaState>,
     pub(crate) documents: Documents,
     pub(crate) hierarchical_document_symbols: bool,
+    pub(crate) completion_snippet_support: bool,
+    pub(crate) completion_markdown_support: bool,
     pub(crate) limit_warnings: LimitWarnings,
 }

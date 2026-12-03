@@ -132,6 +132,9 @@ pub struct Settings {
     pub key_ordering: bool,
     /// The indentation string derived from `[yaml] editor.tabSize`; `None` until one is set.
     pub indentation: Option<String>,
+    /// Completion detects document indentation unless an editor setting disables detection.
+    #[serde(skip)]
+    pub detect_completion_indentation: bool,
     pub http: HttpSettings,
     /// `[yaml]` `yaml.validate` when the client sent a boolean there. yls asks for it per document
     /// (`resolveValidationState`) and it wins over `yaml.validate`.
@@ -180,6 +183,7 @@ impl Default for Settings {
             },
             key_ordering: false,
             indentation: None,
+            detect_completion_indentation: true,
             http: HttpSettings {
                 proxy: String::new(),
                 proxy_strict_ssl: true,
@@ -352,16 +356,22 @@ impl Settings {
     }
 
     fn apply_indentation(&mut self, yaml_editor: &Value, editor: &Value) {
-        let tab_size = yaml_editor.get("editor.tabSize").unwrap_or(&Value::Null);
-        if !js::truthy(tab_size) {
-            return;
-        }
-        let uses_tab_size = js::truthy(editor)
-            && !js::truthy(editor.get("detectIndentation").unwrap_or(&Value::Null));
-        let width = if uses_tab_size {
-            js::number(tab_size)
+        let scoped_tab_size = yaml_editor.get("editor.tabSize").filter(|v| js::truthy(v));
+        let global_tab_size = editor.get("tabSize").filter(|v| js::truthy(v));
+        self.detect_completion_indentation = scoped_tab_size.is_none()
+            && editor.get("detectIndentation").and_then(Value::as_bool) != Some(false);
+        let width = if let Some(size) = scoped_tab_size {
+            let uses_tab_size = js::truthy(editor)
+                && !js::truthy(editor.get("detectIndentation").unwrap_or(&Value::Null));
+            if uses_tab_size {
+                js::number(size)
+            } else {
+                DEFAULT_INDENT
+            }
+        } else if let Some(size) = global_tab_size {
+            js::number(size)
         } else {
-            DEFAULT_INDENT
+            return;
         };
         // NaN counts as 0 like `' '.repeat(NaN)`; yls throws on a negative count and keeps the old value.
         if width >= 0.0 || width.is_nan() {
@@ -662,6 +672,14 @@ mod tests {
         assert_eq!(
             indentation(json!({}), json!({"detectIndentation": false})),
             None
+        );
+    }
+
+    #[test]
+    fn indentation_falls_back_to_general_editor_tab_size() {
+        assert_eq!(
+            indentation(json!({}), json!({"tabSize": 4})).as_deref(),
+            Some("    ")
         );
     }
 }

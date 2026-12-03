@@ -94,7 +94,21 @@ pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) ->
         (documents, tokens.line_starts)
     };
     for d in &mut documents {
-        d.ast = ast::convert_document(d, text, line_starts.as_deref());
+        d.ast = ast::convert_document(d.contents.as_ref(), text, line_starts.as_deref());
     }
     ParsedFile { documents }
+}
+
+impl Ast {
+    /// Update the converted tree after an IDE feature edits the composed contents.
+    #[must_use]
+    pub fn from_contents(contents: &Node, text: &str) -> Self {
+        let line_starts = if ast::is_last_line_empty(text) {
+            None
+        } else {
+            let bump = bumpalo::Bump::new();
+            cst::parse(text, true, &bump).line_starts
+        };
+        ast::convert_document(Some(contents), text, line_starts.as_deref())
+    }
 }
