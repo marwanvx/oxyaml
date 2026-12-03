@@ -62,6 +62,7 @@ In every other file, `openspec` means the OpenSpec command above.
   (`gh workflow run …`), not on the owner's machine; see STATUS.md "Open infra work".
 - Disk: target/ grows by one build unit per worktree and commit (483 stale `oxyaml` units = 17 GB on 2026-12-03); the cure is GC, not slower builds: delete workspace-crate dirs in `target/debug/build/<crate>/` not modified for 90 min, and `profile.dev` keeps debug info small. `ld … Bus error` = disk full.
 - Parity runs on `target/release/oxyaml`: the debug build needs over 10 s for some schemas and the replay timeout turns that into false misses (or set `PARITY_DIAGNOSTICS_TIMEOUT_MS=60000`).
+- Parallel agents share `target/release/oxyaml`: copy the binary right after building and replay the copy, or another agent's build is what gets measured. Codex worktrees need `/home/marwan/oxyaml/.git` in `writable_roots` to commit.
 - Fuzzing: no long fuzz gates; fix each finding at the root and keep its input in `fuzz/regressions/`. Parity waits for timed notifications (2 s `yaml/resultLimitReached`) need ≥ 10 s on 4-vCPU CI runners.
 - Parity triage: classify mismatches (no oracle result, schema-only, other) before reading a percentage; re-run a lone
   `yaml/resultLimitReached` mismatch on an idle machine (2 s debounce); a lone debug-build miss under load (folding 792/793 once) is re-run before triage.
