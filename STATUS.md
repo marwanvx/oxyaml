@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 1.1b.6 (formatting request) and 2.1+2.3 (code actions merge) in progress; then 3.3, 3.4, 4.1
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 1.1b.6 (formatting request), 2.1+2.3 (code actions merge), 3.3 (hooks), then 4.1
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -34,7 +34,24 @@ median and p95 is nearest rank (the slowest of 10).
 | big | completion | 2.7 / 3.5 | 122.8 / 135.3 | both within |
 | big | hover | 0.9 / 1.5 | 3.6 / 4.0 | both within |
 
+### M4 `oxyaml check` throughput (2026-12-03)
+
+Owner's workstation, 3 of 4 cores (`taskset -c 0-2,4-6`), `cargo build --release`, settings file with
+`schemaStore.enable = false` and `kubernetesCRDStore.enable = false` (the parity diagnostics settings). The corpus
+has 4,202 YAML files, not the 10,000 the budget names.
+
+| Run | Files | Wall time |
+|---|---:|---:|
+| `oxyaml check --config offline.toml tools/corpus/data` (2 runs) | 4,202 | 4.96–5.05 s (user 7.5 s, peak RSS 479 MB) |
+| `node tools/parity/run.mjs --set full --category diagnostics --live -- target/release/oxyaml --stdio` (yls plus oxyaml) | 3,953 | 82 s |
+
+About 16× less wall time per file than yls (budget: 50×, a gate at M5). Wall time is not CPU-bound: `schemastore/`
+takes 4.4 s of the 5 s, of which the CircleCI tests (modeline schema on raw.githubusercontent.com, fetched again every
+run) take 1.6–1.8 s and five Kestra schemas take about 1.1 s CPU each to compile (in parallel: 1.5 s wall). See M5 work
+below.
+
 ## Open performance work (M5)
+- **CLI throughput** (M4 numbers above): 16× vs the 50× budget. A fresh run refetches remote modeline schemas and recompiles every schema; use the disk cache when fresh and cache compiled schemas, then find the serial wait (wall 5 s vs 7.5 s CPU on 6 threads).
 - **Schema load** (M2 numbers above): open→diag on small is ~600 ms, almost all of it compiling the 665 KB Kubernetes schema on
   first use; budget 15 ms assumes a cached schema, so cache the compiled schema (per URI + content hash). Big edit→diag 465 ms vs 60 ms:
   full re-validation on every edit.
