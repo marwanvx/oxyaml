@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the seed corpora for fuzz_parse (fuzz/corpus/fuzz_parse) and fuzz_schema (fuzz/corpus/fuzz_schema);
-# both are generated and not committed. Each seed gets a leading option byte so the fuzzer starts with varied
-# options on every file. Run from anywhere; needs `cargo xtask corpus` first for the large corpus sets.
+# both are generated from checked-in fixtures. Generated seeds get a leading option byte so the fuzzer starts
+# with varied options. Checked-in regression inputs already include that byte. Run from anywhere.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/fuzz/corpus/fuzz_parse"
@@ -47,3 +47,12 @@ while IFS= read -r -d '' f; do
   fi
 done < <(find "$root/tools/corpus/yls-schema-tests" -maxdepth 1 -type f -name '*.json' -print0 2>/dev/null | sort -z)
 echo "fuzz/seed.sh: $m seeds in $schema_out"
+
+shopt -s nullglob
+for corpus in "$out" "$schema_out"; do
+  regressions=("$root/fuzz/regressions/${corpus##*/}/"*)
+  for input in "${regressions[@]}"; do
+    cp "$input" "$corpus/regression-${input##*/}"
+  done
+  echo "fuzz/seed.sh: ${#regressions[@]} regressions in $corpus"
+done
