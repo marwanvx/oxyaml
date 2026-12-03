@@ -1,4 +1,5 @@
-//! `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]`: verify, tick, commit, push.
+//! Verify and tick an `OpenSpec` task, commit on a task branch, and open a PR with auto-merge.
+//! `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]`.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -60,6 +61,11 @@ fn execute(args: &[String]) -> Result<(), String> {
     }
     parity_replay(&root)?;
 
+    let current = git(&root, &["symbolic-ref", "HEAD"])?;
+    let branch = current
+        .trim_end()
+        .strip_prefix("refs/heads/")
+        .ok_or("done: HEAD must point to a local branch")?;
     let ticked = tick(tasks, line);
     let next = options
         .next
@@ -74,15 +80,125 @@ fn execute(args: &[String]) -> Result<(), String> {
     )?;
     write_file(&status_path, &status)?;
 
+    let from_main = branch == "main";
+    let branch = if from_main {
+        let name = task_branch(change, &options.task);
+        git(&root, &["switch", "-c", &name])?;
+        name
+    } else {
+        branch.to_owned()
+    };
     git(&root, &["add", "-A"])?;
     let message = commit_message(&options.message, change, &options.task);
     git(&root, &["commit", "-q", "-m", &message])?;
-    if options.push {
-        git(&root, &["push"])?;
-    }
     println!("{}", git(&root, &["rev-parse", "--short", "HEAD"])?.trim());
+
+    let published = if options.push {
+        publish_task(&root, &branch, change, &options.task)
+    } else {
+        Ok(())
+    };
+    if from_main {
+        git(&root, &["switch", "main"]).map_err(|restore| match &published {
+            Ok(()) => restore,
+            Err(publish) => format!("{publish}\n{restore}"),
+        })?;
+        if options.push && published.is_ok() {
+            println!("git pull after the PR merges");
+        }
+    }
+    published?;
     crate::gc::run_in(&root)?;
     Ok(())
+}
+
+fn task_branch(change: &str, id: &str) -> String {
+    format!("task/{change}-{id}")
+}
+
+fn publish_task(root: &Path, branch: &str, change: &str, id: &str) -> Result<(), String> {
+    let origin = git(root, &["remote", "get-url", "--push", "origin"])?;
+    let origin = origin.trim_end();
+    git(root, &["push", "-u", "origin", branch])?;
+
+    // `--repo` also prevents gh merge from switching or pulling the local base branch.
+    let gh_pr = |action, args: &[&str]| {
+        command_output(
+            root,
+            Command::new("gh")
+                .args(["pr", action, "--repo", origin])
+                .args(args),
+            &format!("gh pr {action}"),
+        )
+    };
+    let find_pr = || {
+        let fields = "url,isCrossRepository,autoMergeRequest";
+        let filter =
+            ".[] | select(.isCrossRepository | not) | [.url, (.autoMergeRequest != null)] | @tsv";
+        let output = gh_pr(
+            "list",
+            &[
+                "--base", "main", "--head", branch, "--json", fields, "--jq", filter,
+            ],
+        )?;
+        parse_open_pr(&output)
+    };
+    let (url, auto_merge) = if let Some(pr) = find_pr()? {
+        pr
+    } else {
+        let subject = git(root, &["log", "-1", "--format=%s"])?;
+        let subject = subject.trim_end();
+        let body = format!("OpenSpec change {change}, task {id}.");
+        match gh_pr(
+            "create",
+            &[
+                "--base", "main", "--head", branch, "--title", subject, "--body", &body,
+            ],
+        ) {
+            Ok(url) => (url.trim().to_owned(), false),
+            // A concurrent run may have opened the PR after the first lookup.
+            Err(create) => find_pr().ok().flatten().ok_or(create)?,
+        }
+    };
+    println!("{url}");
+    if auto_merge {
+        return Ok(());
+    }
+
+    let settings = command_output(
+        root,
+        Command::new("gh").args(["repo", "view", origin]).args([
+            "--json",
+            "squashMergeAllowed,mergeCommitAllowed",
+            "--jq",
+            "[.squashMergeAllowed, .mergeCommitAllowed] | @tsv",
+        ]),
+        "gh repo view",
+    )?;
+    let method = merge_method(&settings)?;
+    gh_pr("merge", &[&url, "--auto", method, "--delete-branch"])?;
+    Ok(())
+}
+
+fn parse_open_pr(output: &str) -> Result<Option<(String, bool)>, String> {
+    let output = output.trim();
+    if output.is_empty() {
+        return Ok(None);
+    }
+    match output.split_once('\t') {
+        Some((url, "false")) => Ok(Some((url.to_owned(), false))),
+        Some((url, "true")) => Ok(Some((url.to_owned(), true))),
+        _ => Err("done: unexpected output from gh pr list".into()),
+    }
+}
+
+fn merge_method(output: &str) -> Result<&'static str, String> {
+    match output.trim() {
+        "true\ttrue" | "true\tfalse" => Ok("--squash"),
+        "false\ttrue" => Ok("--merge"),
+        "false\tfalse" => Err("done: GitHub allows neither squash merges nor merge commits".into()),
+        _ => Err("done: unexpected merge settings from gh repo view".into()),
+    }
 }
 
 fn write_file(path: &Path, text: &str) -> Result<(), String> {
@@ -90,17 +206,23 @@ fn write_file(path: &Path, text: &str) -> Result<(), String> {
 }
 
 fn git(root: &Path, args: &[&str]) -> Result<String, String> {
-    let output = Command::new("git")
-        .args(args)
+    command_output(
+        root,
+        Command::new("git").args(args),
+        &format!("git {}", args.join(" ")),
+    )
+}
+
+fn command_output(root: &Path, command: &mut Command, action: &str) -> Result<String, String> {
+    let output = command
         .current_dir(root)
         .output()
-        .map_err(|e| format!("git {}: {e}", args.join(" ")))?;
+        .map_err(|e| format!("{action}: {e}"))?;
     if output.status.success() {
         Ok(String::from_utf8_lossy(&output.stdout).into_owned())
     } else {
         Err(format!(
-            "git {} failed: {}",
-            args.join(" "),
+            "{action} failed: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         ))
     }
@@ -323,9 +445,43 @@ mod tests {
     #[test]
     fn arguments_require_a_task_and_a_message() {
         let a = |s: &[&str]| s.iter().map(|x| (*x).to_owned()).collect::<Vec<_>>();
+        let defaults = parse_args(&a(&["1.1", "-m", "feat: task"])).unwrap();
+        assert!(defaults.push);
+        assert_eq!(defaults.message, "feat: task");
+        assert_eq!(defaults.next, None);
         let ok = parse_args(&a(&["1.1", "-m", "msg", "--no-push", "--next", "n"])).unwrap();
         assert!(!ok.push && ok.next.as_deref() == Some("n") && ok.task == "1.1");
         assert!(parse_args(&a(&["1.1"])).is_err());
         assert!(parse_args(&a(&["-m", "x"])).is_err());
+        assert!(parse_args(&a(&["1.1", "-m", "x", "--next"])).is_err());
+    }
+
+    #[test]
+    fn task_branch_keeps_the_change_name_and_task_id() {
+        assert_eq!(task_branch("m5-release", "1.1"), "task/m5-release-1.1");
+    }
+
+    #[test]
+    fn merge_method_prefers_squash_and_falls_back_to_merge() {
+        assert_eq!(merge_method("true\ttrue\n").unwrap(), "--squash");
+        assert_eq!(merge_method("true\tfalse\n").unwrap(), "--squash");
+        assert_eq!(merge_method("false\ttrue\r\n").unwrap(), "--merge");
+        assert!(merge_method("false\tfalse\n").is_err());
+        assert!(merge_method("false\n").is_err());
+    }
+
+    #[test]
+    fn open_pr_output_reports_the_url_and_auto_merge_state() {
+        let url = "https://github.com/owner/repo/pull/17";
+        assert_eq!(parse_open_pr("\n").unwrap(), None);
+        assert_eq!(
+            parse_open_pr(&format!("{url}\tfalse\r\n")).unwrap(),
+            Some((url.to_owned(), false))
+        );
+        assert_eq!(
+            parse_open_pr(&format!("{url}\ttrue\n")).unwrap(),
+            Some((url.to_owned(), true))
+        );
+        assert!(parse_open_pr("unexpected output\n").is_err());
     }
 }

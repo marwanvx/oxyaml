@@ -42,4 +42,7 @@ category meets its gate in [docs/PLAN.md](docs/PLAN.md) and no other category re
 ## Commits and pull requests
 - [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, …), one task per commit.
 - A PR names the OpenSpec change and task it implements, and the parity or bench numbers it moved.
+- `cargo xtask done` commits on the current task branch and opens or reuses a PR to `main` with auto-merge. Starting
+  on `main` creates `task/<change>-<task-id>` and returns to `main` after the commit and PR step. Pull after the PR
+  merges. Use `--no-push` to keep the commit local.
 - Security issues: see [SECURITY.md](SECURITY.md). Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
