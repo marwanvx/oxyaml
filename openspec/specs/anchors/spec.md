@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Navigating and renaming YAML anchors and aliases.
+Go to definition, rename and hover for YAML anchors and their aliases, matching yaml-language-server.
 
 ## Requirements
 
