@@ -1,12 +1,15 @@
 //! What the handlers share to talk to `oxyaml_ide`: the document it reads, the YAML version setting as a parser
 //! version, and positions and ranges as LSP JSON.
 
+use std::sync::Arc;
+
 use oxyaml_ide::doc_text::{Document as IdeDocument, Range};
 use oxyaml_settings::YamlVersion;
-use oxyaml_syntax::{ColumnUnit, LineCol, Version};
+use oxyaml_syntax::{ColumnUnit, LineCol, ParseOptions, ParsedFile, Version};
 use serde_json::{Value, json};
 
 use crate::documents::Document;
+use crate::session::Snapshot;
 
 pub(crate) fn ide_document(document: &Document, unit: ColumnUnit) -> IdeDocument<'_> {
     IdeDocument {
@@ -14,6 +17,18 @@ pub(crate) fn ide_document(document: &Document, unit: ColumnUnit) -> IdeDocument
         line_index: document.line_index(),
         unit,
     }
+}
+
+/// The tree yls's `yamlDocumentsCache.getYamlDocument(document)` hands to IDE features: parsed with the
+/// options of the last validation unless it used custom tags, which this call's default options replace.
+pub(crate) fn parsed_for_ide(snapshot: &Snapshot, document: &Document) -> Arc<ParsedFile> {
+    let settings = &snapshot.settings;
+    let options = if settings.custom_tags.is_empty() {
+        ParseOptions::from_settings::<String>(version(settings.yaml_version), &[])
+    } else {
+        ParseOptions::default()
+    };
+    document.parsed(&options)
 }
 
 /// Neither crate depends on the other, so the mapping lives here.

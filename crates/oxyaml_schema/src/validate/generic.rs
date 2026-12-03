@@ -3,13 +3,13 @@
 
 use std::cmp::Ordering;
 
-use oxyaml_syntax::{AstKind, AstNode};
+use oxyaml_syntax::{AstId, AstKind, AstNode, JsString, TextSize};
 
 use super::problem::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ProblemData, ProblemType, l10n, warning_message,
 };
-use super::value::{json_stringify_val, val_to_json};
-use super::{Ctx, Res, Sch, Site};
+use super::value::{JVal, json_stringify_val, val_to_json};
+use super::{Collector, Ctx, Res, Sch, Site};
 use crate::Val;
 
 fn node_type(n: &AstNode) -> &'static str {
@@ -95,8 +95,27 @@ impl Ctx<'_, '_> {
         }
     }
 
+    /// yls `isAutoCompleteEqualMaybe`.
+    fn is_auto_complete_equal_maybe(
+        &self,
+        node: AstId,
+        node_value: &JVal,
+        schema_value: &Val,
+    ) -> bool {
+        if !self.call_from_auto_complete {
+            return false;
+        }
+        if matches!(node_value, JVal::Null) && self.n(node).length == TextSize::new(0) {
+            return true;
+        }
+        matches!(
+            (node_value, schema_value),
+            (JVal::Str(JsString::Valid(nv)), Val::Str(sv)) if sv.starts_with(nv.as_str())
+        )
+    }
+
     /// yls `validateGenericNode`.
-    pub fn validate_generic_node(&mut self, site: Site, res: &mut Res) {
+    pub fn validate_generic_node(&mut self, site: Site, res: &mut Res, collector: &mut Collector) {
         let Site {
             node,
             schema,
@@ -157,9 +176,11 @@ impl Ctx<'_, '_> {
                     continue;
                 };
                 let mut sr = self.new_result();
-                self.validate_node(node, sub, schema, &mut sr);
+                let mut sc = collector.new_sub();
+                self.validate_node(node, sub, schema, &mut sr, &mut sc);
                 self.charge(sr.work_cost());
                 res.merge_with_counts(sr);
+                collector.merge(sc);
             }
             self.leave_combinator();
         }
@@ -170,23 +191,25 @@ impl Ctx<'_, '_> {
         {
             self.enter_combinator();
             let mut sr = self.new_result();
-            self.validate_node(node, sub, schema, &mut sr);
+            let mut sc = collector.new_sub();
+            self.validate_node(node, sub, schema, &mut sr, &mut sc);
             self.leave_combinator();
             if !self.limit_exceeded() && !sr.has_problems() {
                 let m = "Matches a schema that is not allowed.".to_owned();
                 res.problems.push(self.problem_on_node(site, m));
             }
+            collector.merge_inverted(sc);
         }
 
         if !self.limit_exceeded()
             && let Some(Val::Arr(a)) = kw.get("anyOf")
         {
-            self.test_alternatives(site, res, self.schema.items(*a), false);
+            self.test_alternatives(site, res, collector, self.schema.items(*a), false);
         }
         if !self.limit_exceeded()
             && let Some(Val::Arr(a)) = kw.get("oneOf")
         {
-            self.test_alternatives(site, res, self.schema.items(*a), true);
+            self.test_alternatives(site, res, collector, self.schema.items(*a), true);
         }
 
         if !self.limit_exceeded()
@@ -196,7 +219,11 @@ impl Ctx<'_, '_> {
             let otherwise = kw.get("else").and_then(|v| self.as_schema(v));
             self.enter_combinator();
             let mut cr = self.new_result();
-            self.validate_node(node, cond, schema, &mut cr);
+            let mut cc = collector.new_sub();
+            self.validate_node(node, cond, schema, &mut cr, &mut cc);
+            if !self.call_from_auto_complete {
+                collector.merge(cc);
+            }
             if let Some(pattern) = self.kw(cond).text("filePatternAssociation") {
                 let uri = self.doc_uri();
                 if self.regex_match(&file_pattern_regex(&pattern), &uri) != Some(true) {
@@ -218,9 +245,11 @@ impl Ctx<'_, '_> {
                 && let Some(b) = branch
             {
                 let mut br = self.new_result();
-                self.validate_node(node, b, schema, &mut br);
+                let mut bc = collector.new_sub();
+                self.validate_node(node, b, schema, &mut br, &mut bc);
                 self.charge(br.work_cost());
                 res.merge_with_counts(br);
+                collector.merge(bc);
             }
             self.leave_combinator();
         }
@@ -238,7 +267,7 @@ impl Ctx<'_, '_> {
                 if self.limit_exceeded() {
                     return;
                 }
-                if self.value_equals(&val, e) {
+                if self.value_equals(&val, e) || self.is_auto_complete_equal_maybe(node, &val, e) {
                     matched = true;
                     break;
                 }
@@ -268,7 +297,7 @@ impl Ctx<'_, '_> {
             if self.limit_exceeded() {
                 return;
             }
-            if self.value_equals(&val, c) {
+            if self.value_equals(&val, c) || self.is_auto_complete_equal_maybe(node, &val, c) {
                 res.enum_value_match = true;
             } else {
                 let text = json_stringify_val(arena, c);
@@ -309,6 +338,7 @@ impl Ctx<'_, '_> {
         &mut self,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         alternatives: &[Val],
         max_one_match: bool,
     ) {
@@ -320,34 +350,38 @@ impl Ctx<'_, '_> {
         self.enter_combinator();
         let mut valid_eval = tracks_evaluated.then(|| self.new_result());
         let mut sub_matches = 0usize;
-        let mut best: Option<(Res, Sch)> = None;
+        let mut best: Option<(Res, Sch, Collector)> = None;
         for alt in alternatives {
             if self.limit_exceeded() {
                 break;
             }
             let sub_schema = self.copy_schema(alt);
             let mut sr = self.new_result();
-            self.validate_node(node, sub_schema, schema, &mut sr);
-            if !sr.has_problems() {
-                if self.kw(sub_schema).truthy("format").is_none() {
-                    sub_matches += 1;
-                }
-                if let Some(ref mut acc) = valid_eval {
-                    let cost = sr.work_cost();
-                    acc.merge_evaluated(&sr);
-                    if cost > 0 {
-                        self.charge(cost);
-                    }
+            let mut sc = collector.new_sub();
+            self.validate_node(node, sub_schema, schema, &mut sr, &mut sc);
+            if (!sr.has_problems() || self.call_from_auto_complete)
+                && self.kw(sub_schema).truthy("format").is_none()
+            {
+                sub_matches += 1;
+            }
+            if !sr.has_problems()
+                && let Some(ref mut acc) = valid_eval
+            {
+                let cost = sr.work_cost();
+                acc.merge_evaluated(&sr);
+                if cost > 0 {
+                    self.charge(cost);
                 }
             }
-            let Some((best_res, best_schema)) = best.as_mut() else {
-                best = Some((sr, sub_schema));
+            let Some((best_res, best_schema, best_col)) = best.as_mut() else {
+                best = Some((sr, sub_schema, sc));
                 continue;
             };
             if is_kubernetes {
                 match sr.compare_kubernetes(best_res) {
-                    Ordering::Greater => best = Some((sr, sub_schema)),
+                    Ordering::Greater => best = Some((sr, sub_schema, sc)),
                     Ordering::Equal => {
+                        best_col.merge(sc);
                         best_res.merge_enum_values(&sr, self.schema.arena());
                     }
                     Ordering::Less => {}
@@ -355,6 +389,7 @@ impl Ctx<'_, '_> {
                 continue;
             }
             if !max_one_match && !sr.has_problems() && !best_res.has_problems() {
+                best_col.merge(sc);
                 best_res.properties_matches = best_res
                     .properties_matches
                     .saturating_add(sr.properties_matches);
@@ -371,12 +406,13 @@ impl Ctx<'_, '_> {
                     && !matches!(n.kind, AstKind::Null)
                     && node_type(n) != "object");
             if replace {
-                best = Some((sr, sub_schema));
+                best = Some((sr, sub_schema, sc));
             } else if compare == Ordering::Equal
                 || (matches!(n.kind, AstKind::Null) && n.length == oxyaml_syntax::TextSize::new(0))
             {
                 let merge_cost =
                     (best_res.problems.len() as u64).saturating_mul(sr.problems.len() as u64);
+                best_col.merge(sc);
                 best_res.merge_enum_values(&sr, self.schema.arena());
                 best_res.merge_warning_generic(
                     &sr,
@@ -403,7 +439,7 @@ impl Ctx<'_, '_> {
             );
             res.problems.push(p);
         }
-        if let Some((mut best_res, _)) = best {
+        if let Some((mut best_res, _, best_col)) = best {
             let cost = best_res.work_cost();
             res.merge_evaluated(&best_res);
             res.problems.append(&mut best_res.problems);
@@ -417,6 +453,7 @@ impl Ctx<'_, '_> {
             if let Some(values) = best_res.enum_values.as_ref() {
                 res.extend_enum_values(values);
             }
+            collector.merge(best_col);
             if cost > 0 {
                 self.charge(cost);
             }

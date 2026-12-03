@@ -72,7 +72,7 @@ fn server_info() {
 #[test]
 fn capabilities_per_milestone() {
     // Only what is built is advertised: text synchronisation, since M1 3.2-3.4 symbols, folding and selection,
-    // (M2 3.1) workspace folders, and (M3 4.1-4.2) definition, document links and rename.
+    // (M2 3.1) workspace folders, and (M3) hover, definition, document links and rename.
     let mut client = Client::spawn(&["--stdio"]);
     let capabilities = client.start()["capabilities"].clone();
     let advertised: Vec<&String> = capabilities
@@ -84,6 +84,7 @@ fn capabilities_per_milestone() {
         advertised,
         [
             "textDocumentSync",
+            "hoverProvider",
             "definitionProvider",
             "documentSymbolProvider",
             "documentLinkProvider",
@@ -170,7 +171,7 @@ fn request_before_initialize_server_not_initialized() {
 fn unhandled_request_method_not_found() {
     let mut client = Client::spawn(&["--stdio"]);
     client.start();
-    let response = client.request("textDocument/hover", &json!({}));
+    let response = client.request("textDocument/codeLens", &json!({}));
     assert_eq!(response["error"]["code"], METHOD_NOT_FOUND);
 }
 

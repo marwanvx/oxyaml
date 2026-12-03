@@ -6,6 +6,7 @@ use serde_json::Value;
 use crate::cancel::CancelToken;
 use crate::diagnostics;
 use crate::document_sync;
+use crate::hover;
 use crate::navigation;
 use crate::schema_protocol;
 use crate::session::{Session, Snapshot};
@@ -47,6 +48,9 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentSelectionRange {
         return Some(RequestRoute::Background(structure::selection_range));
+    }
+    if method == LspRequestMethod::TextDocumentHover {
+        return Some(RequestRoute::Background(hover::hover));
     }
     if method == LspRequestMethod::TextDocumentDefinition {
         return Some(RequestRoute::Background(navigation::definition));

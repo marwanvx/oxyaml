@@ -320,3 +320,112 @@ fn large_array_200k_items_reports_trailing_errors() {
         );
     }
 }
+
+#[test]
+fn matching_schemas_tracks_not_combinators_and_autocomplete() {
+    let schema = r#"{
+        "type": "object",
+        "properties": {
+            "mode": {
+                "if": { "const": "a" },
+                "then": { "enum": ["alpha", "beta"] },
+                "else": { "enum": ["gamma"] }
+            },
+            "blocked": { "not": { "type": "string", "title": "NotString" } },
+            "double_not": { "not": { "not": { "type": "number", "title": "DoubleNot" } } }
+        }
+    }"#;
+    let loader = MemLoader::default().with("file:///s.json", schema);
+    let resolved = resolve_schema(&loader, &SchemaId::new("file:///s.json")).expect("resolves");
+    let file = parse(
+        "mode: a\nblocked: 1\ndouble_not: 2",
+        &ParseOptions::default(),
+    );
+    let ast = &file.documents[0].ast;
+
+    let mut v = Validator::new(&resolved.schema, ValidationOptions::default());
+    let matches_normal = v.matching_schemas(ast, None, None, false);
+    // `not` inverts `NotString`; double `not` flips `DoubleNot` back to non-inverted.
+    let not_str = matches_normal
+        .iter()
+        .find(|m| {
+            m.schema
+                .and_then(|r| resolved.schema.node(r).get_str("title"))
+                == Some("NotString")
+        })
+        .expect("NotString match");
+    assert!(not_str.inverted);
+    let double_not = matches_normal
+        .iter()
+        .find(|m| {
+            m.schema
+                .and_then(|r| resolved.schema.node(r).get_str("title"))
+                == Some("DoubleNot")
+        })
+        .expect("DoubleNot match");
+    assert!(!double_not.inverted);
+
+    // Without callFromAutoComplete, `if` branch's schema (`const: "a"`) is merged; with it, `if` is not merged.
+    let has_const_a = |matches: &[oxyaml_schema::SchemaMatch]| {
+        matches.iter().any(|m| {
+            m.schema
+                .and_then(|r| resolved.schema.node(r).get("const"))
+                .is_some()
+        })
+    };
+    assert!(has_const_a(&matches_normal));
+    let mut v_ac = Validator::new(&resolved.schema, ValidationOptions::default());
+    let matches_ac = v_ac.matching_schemas(ast, None, None, true);
+    assert!(!has_const_a(&matches_ac));
+
+    let has_enum = |matches: &[oxyaml_schema::SchemaMatch], target: &str| {
+        matches.iter().any(|m| {
+            m.schema
+                .and_then(|r| resolved.schema.node(r).get("enum"))
+                .is_some_and(|e| {
+                    matches!(e, oxyaml_schema::Val::Arr(a) if resolved.schema.items(*a).iter().any(|v| v.as_str() == Some(target)))
+                })
+        })
+    };
+
+    // `callFromAutoComplete` treats empty/prefix value as matching enum/const in `if`.
+    let partial_file = parse("mode: al\n", &ParseOptions::default());
+    let mut v_partial = Validator::new(&resolved.schema, ValidationOptions::default());
+    let m_partial_ac = v_partial.matching_schemas(&partial_file.documents[0].ast, None, None, true);
+    assert!(has_enum(&m_partial_ac, "gamma"));
+
+    // Empty property (`mode: `) matches `const: "a"` in `if` when `callFromAutoComplete` is true.
+    let empty_val = parse("mode: \n", &ParseOptions::default());
+    let mut v_empty = Validator::new(&resolved.schema, ValidationOptions::default());
+    let m_empty_ac = v_empty.matching_schemas(&empty_val.documents[0].ast, None, None, true);
+    assert!(has_enum(&m_empty_ac, "alpha"));
+}
+
+#[test]
+fn matching_schemas_skips_contains_and_property_names() {
+    let schema = r#"{
+        "type": "object",
+        "propertyNames": { "title": "PropNameOnly", "type": "string" },
+        "properties": {
+            "list": {
+                "type": "array",
+                "contains": { "title": "ContainsOnly", "type": "number" }
+            }
+        }
+    }"#;
+    let loader = MemLoader::default().with("file:///s.json", schema);
+    let resolved = resolve_schema(&loader, &SchemaId::new("file:///s.json")).expect("resolves");
+    let file = parse("list:\n  - 1\n", &ParseOptions::default());
+    let mut v = Validator::new(&resolved.schema, ValidationOptions::default());
+    let matches = v.matching_schemas(&file.documents[0].ast, None, None, false);
+    for forbidden in ["PropNameOnly", "ContainsOnly"] {
+        assert!(
+            !matches.iter().any(|m| {
+                m.schema
+                    .and_then(|r| resolved.schema.node(r).get_str("title"))
+                    == Some(forbidden)
+            }),
+            "NoOpSchemaCollector must skip {forbidden}"
+        );
+    }
+}

@@ -8,11 +8,12 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::cancel::CancelToken;
+use crate::ide_bridge::parsed_for_ide;
 use crate::ide_bridge::{ide_document, range_json};
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
 use crate::session::Snapshot;
-use crate::structure::{DocumentParams, Identifier, Position, invalid, parsed};
+use crate::structure::{DocumentParams, Identifier, Position, invalid};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -46,7 +47,7 @@ pub(crate) fn definition(
     let Some(document) = snapshot.documents.get(&uri) else {
         return Ok(Value::Null);
     };
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let Some(found) = definition::definition(&file, ide, to_line_col(&params.position)) else {
         return Ok(Value::Null);
@@ -75,7 +76,7 @@ pub(crate) fn prepare_rename(
     let Some(document) = snapshot.documents.get(&params.text_document.uri) else {
         return Ok(Value::Null);
     };
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let Some(range) = rename::prepare_rename(&file, ide, to_line_col(&params.position)) else {
         return Ok(Value::Null);
@@ -89,7 +90,7 @@ pub(crate) fn rename(snapshot: &Snapshot, _token: &CancelToken, params: Value) -
     let Some(document) = snapshot.documents.get(&uri) else {
         return Ok(Value::Null);
     };
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     match rename::rename(&file, ide, to_line_col(&params.position), &params.new_name) {
         Err(err) => Err(error(ErrorCode::InvalidParams, &err.to_string())),
@@ -119,7 +120,7 @@ pub(crate) fn document_link(
     let Some(document) = snapshot.documents.get(&uri) else {
         return Ok(Value::Array(Vec::new()));
     };
-    let file = parsed(snapshot, document);
+    let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
     let found = links::document_links(&file, ide, uri.as_str());
     Ok(Value::Array(

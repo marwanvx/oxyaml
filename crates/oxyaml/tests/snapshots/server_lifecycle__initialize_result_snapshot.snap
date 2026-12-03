@@ -5,6 +5,7 @@ expression: result
 {
   "capabilities": {
     "textDocumentSync": 2,
+    "hoverProvider": true,
     "definitionProvider": true,
     "documentSymbolProvider": true,
     "documentLinkProvider": {},

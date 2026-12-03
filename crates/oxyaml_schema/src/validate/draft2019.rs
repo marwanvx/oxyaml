@@ -6,7 +6,7 @@ use oxyaml_syntax::{AstKind, TextSize, number_to_string};
 
 use super::drafts::{DraftHooks, NumberLimits, SchemaDraft};
 use super::problem::{ERROR_CODE_PROPERTY_EXPECTED, l10n};
-use super::{Ctx, Kw, Res, Seen, Site};
+use super::{Collector, Ctx, Kw, Res, Seen, Site};
 use crate::Val;
 
 /// yls `Draft2019Validator`: `minContains`/`maxContains`, `dependentRequired`/`dependentSchemas`, `unevaluated*`.
@@ -48,9 +48,16 @@ impl DraftHooks for Draft2019 {
         cx.apply_contains_counted(site, res, false);
     }
 
-    fn apply_dependencies(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res, seen: &Seen) {
-        cx.base_apply_dependencies(site, res, seen);
-        cx.apply_dependent_keywords(site, res, seen);
+    fn apply_dependencies(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+        seen: &Seen,
+    ) {
+        cx.base_apply_dependencies(site, res, collector, seen);
+        cx.apply_dependent_keywords(site, res, collector, seen);
     }
 
     fn apply_unevaluated_properties(
@@ -58,13 +65,20 @@ impl DraftHooks for Draft2019 {
         cx: &mut Ctx<'_, '_>,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         seen: &Seen,
     ) {
-        cx.apply_unevaluated_properties(site, res, seen);
+        cx.apply_unevaluated_properties(site, res, collector, seen);
     }
 
-    fn apply_unevaluated_items(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res) {
-        cx.apply_unevaluated_items(site, res);
+    fn apply_unevaluated_items(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
+        cx.apply_unevaluated_items(site, res, collector);
     }
 }
 
@@ -85,16 +99,29 @@ impl DraftHooks for Draft2020 {
         true
     }
 
-    fn validate_array_node(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res) {
-        cx.validate_array_node_2020(site, res);
+    fn validate_array_node(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
+        cx.validate_array_node_2020(site, res, collector);
     }
 
     fn apply_contains(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res) {
         cx.apply_contains_counted(site, res, true);
     }
 
-    fn apply_dependencies(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res, seen: &Seen) {
-        Draft2019.apply_dependencies(cx, site, res, seen);
+    fn apply_dependencies(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+        seen: &Seen,
+    ) {
+        Draft2019.apply_dependencies(cx, site, res, collector, seen);
     }
 
     fn apply_unevaluated_properties(
@@ -102,13 +129,20 @@ impl DraftHooks for Draft2020 {
         cx: &mut Ctx<'_, '_>,
         site: Site,
         res: &mut Res,
+        collector: &mut Collector,
         seen: &Seen,
     ) {
-        cx.apply_unevaluated_properties(site, res, seen);
+        cx.apply_unevaluated_properties(site, res, collector, seen);
     }
 
-    fn apply_unevaluated_items(&self, cx: &mut Ctx<'_, '_>, site: Site, res: &mut Res) {
-        cx.apply_unevaluated_items(site, res);
+    fn apply_unevaluated_items(
+        &self,
+        cx: &mut Ctx<'_, '_>,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+    ) {
+        cx.apply_unevaluated_items(site, res, collector);
     }
 }
 
@@ -132,7 +166,7 @@ impl Ctx<'_, '_> {
                 break;
             }
             let mut ir = self.new_result();
-            self.validate_node(*item, sub, site.schema, &mut ir);
+            self.validate_node(*item, sub, site.schema, &mut ir, &mut Collector::NoOp);
             if !ir.has_problems() {
                 if mark_evaluated {
                     res.evaluated_items_of(site.node).insert(i);
@@ -170,7 +204,13 @@ impl Ctx<'_, '_> {
     }
 
     /// `dependentRequired` and `dependentSchemas` of `Draft2019Validator.applyDependencies`.
-    fn apply_dependent_keywords(&mut self, site: Site, res: &mut Res, seen: &Seen) {
+    fn apply_dependent_keywords(
+        &mut self,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+        seen: &Seen,
+    ) {
         let kw = self.kw(site.schema);
         let arena = self.schema.arena();
         // shortcut: an array as `dependentRequired`/`dependentSchemas` (yls iterates its indices) is ignored.
@@ -213,7 +253,7 @@ impl Ctx<'_, '_> {
                     continue;
                 };
                 let mut pr = self.new_result();
-                self.validate_node(site.node, sub, site.schema, &mut pr);
+                self.validate_node(site.node, sub, site.schema, &mut pr, collector);
                 self.charge(pr.work_cost());
                 res.merge_property_match(&mut pr, true);
                 res.merge_enum_values(&pr, arena);
@@ -223,7 +263,13 @@ impl Ctx<'_, '_> {
     }
 
     /// `Draft2019Validator.applyUnevaluatedProperties`.
-    fn apply_unevaluated_properties(&mut self, site: Site, res: &mut Res, seen: &Seen) {
+    fn apply_unevaluated_properties(
+        &mut self,
+        site: Site,
+        res: &mut Res,
+        collector: &mut Collector,
+        seen: &Seen,
+    ) {
         let kw = self.kw(site.schema);
         let Some(unevaluated) = kw.get("unevaluatedProperties") else {
             return;
@@ -287,7 +333,7 @@ impl Ctx<'_, '_> {
                         continue;
                     };
                     let mut sr = self.new_result();
-                    self.validate_node(value, sub, site.schema, &mut sr);
+                    self.validate_node(value, sub, site.schema, &mut sr, collector);
                     self.charge(sr.work_cost());
                     res.merge_property_match(&mut sr, true);
                     res.merge_enum_values(&sr, self.schema.arena());
@@ -298,7 +344,7 @@ impl Ctx<'_, '_> {
     }
 
     /// `Draft2019Validator.applyUnevaluatedItems`.
-    fn apply_unevaluated_items(&mut self, site: Site, res: &mut Res) {
+    fn apply_unevaluated_items(&mut self, site: Site, res: &mut Res, collector: &mut Collector) {
         let kw = self.kw(site.schema);
         let Some(unevaluated) = kw.get("unevaluatedItems") else {
             return;
@@ -342,7 +388,7 @@ impl Ctx<'_, '_> {
                         break;
                     }
                     let mut sr = self.new_result();
-                    self.validate_node(items[idx], sub, site.schema, &mut sr);
+                    self.validate_node(items[idx], sub, site.schema, &mut sr, collector);
                     self.charge(sr.work_cost());
                     res.merge_enum_values(&sr, self.schema.arena());
                     res.merge(sr);
@@ -353,7 +399,7 @@ impl Ctx<'_, '_> {
     }
 
     /// `Draft2020Validator.validateArrayNode`.
-    fn validate_array_node_2020(&mut self, site: Site, res: &mut Res) {
+    fn validate_array_node_2020(&mut self, site: Site, res: &mut Res, collector: &mut Collector) {
         let kw = self.kw(site.schema);
         let items = self.array_items(site.node);
         res.evaluated_items_of(site.node);
@@ -367,7 +413,7 @@ impl Ctx<'_, '_> {
             }
             if let Some(sub) = self.as_schema(sub) {
                 let mut ir = self.new_result();
-                self.validate_node(*item, sub, site.schema, &mut ir);
+                self.validate_node(*item, sub, site.schema, &mut ir, collector);
                 self.charge(ir.work_cost());
                 res.merge_property_match(&mut ir, false);
                 res.merge_enum_values(&ir, self.schema.arena());
@@ -392,7 +438,7 @@ impl Ctx<'_, '_> {
                         break;
                     }
                     let mut ir = self.new_result();
-                    self.validate_node(*item, tail, site.schema, &mut ir);
+                    self.validate_node(*item, tail, site.schema, &mut ir, collector);
                     self.charge(ir.work_cost());
                     res.merge_property_match(&mut ir, false);
                     res.merge_enum_values(&ir, self.schema.arena());
