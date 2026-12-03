@@ -11,7 +11,7 @@
   - [ ] 1.1b.4 YAML printer core: port `printer-yaml.js`, `print/{mapping-item,flow-mapping-sequence,misc}.js`, `utilities.js`, `print-preprocess.js`; verify Prettier's `tests/format/yaml` snapshots except block scalars.
   - [ ] 1.1b.5 Block scalars and prose wrap: port `print/block.js` and the block-value line contents; verify the block-folded, block-literal and prose-wrap snapshots.
   - [ ] 1.1b.6 `textDocument/formatting` with `yaml.format.*` (yls `yamlFormatter.js`); verify `node tools/parity/run.mjs --set all --category formatting --replay -- target/release/oxyaml --stdio` and full ≥ 98% per variant.
-- [ ] 1.2 On-type formatting; verify on-type parity on yls fixtures.
+- [x] 1.2 On-type formatting; verify on-type parity on yls fixtures.
 
 ## 2. Code actions and lens
 - [ ] 2.1 Code actions; verify code-actions parity on yls fixtures and the corpus.
