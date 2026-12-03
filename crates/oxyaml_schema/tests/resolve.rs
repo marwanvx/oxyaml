@@ -288,3 +288,57 @@ fn deep_json_and_long_document_chains_do_not_overflow() {
         r.errors.first()
     );
 }
+
+#[test]
+fn recursive_anchor_ref_cycle_terminates_without_work_limit() {
+    let schema_with_siblings = r#"{
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$id": "https://example.com/extended-tree",
+        "$recursiveAnchor": true,
+        "$ref": "./tree",
+        "properties": {"name": {"type": "string"}},
+        "$defs": {
+            "tree": {
+                "$id": "./tree",
+                "$recursiveAnchor": true,
+                "type": "object",
+                "properties": {
+                    "node": true,
+                    "branches": {
+                        "$recursiveAnchor": true,
+                        "$ref": "./tree",
+                        "unevaluatedProperties": false,
+                        "minProperties": 1
+                    }
+                }
+            }
+        }
+    }"#;
+    let t0 = std::time::Instant::now();
+    let r = resolve(schema_with_siblings, &[]).expect("cycle must not hit WORK_LIMIT");
+    assert!(
+        t0.elapsed() < std::time::Duration::from_millis(200),
+        "took {:?}",
+        t0.elapsed()
+    );
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+
+    let schema_plain = r#"{
+        "$schema": "https://json-schema.org/draft/2019-09/schema",
+        "$id": "https://example.com/extended",
+        "$recursiveAnchor": true,
+        "$ref": "./tree",
+        "$defs": {
+            "tree": {
+                "$id": "./tree",
+                "$recursiveAnchor": true,
+                "type": "object",
+                "properties": {
+                    "branches": { "$ref": "./tree" }
+                }
+            }
+        }
+    }"#;
+    let r = resolve(schema_plain, &[]).expect("plain cycle must not hit WORK_LIMIT");
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+}

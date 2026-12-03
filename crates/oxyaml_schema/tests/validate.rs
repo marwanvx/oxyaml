@@ -231,6 +231,12 @@ fn fuzz_schema_regression_inputs_finish_promptly() {
             "dynamic_ref_loop" => {
                 assert!(limit_hit, "dynamic_ref_loop should cut the recursion cycle");
             }
+            "recursive_anchor_ref_loop" => {
+                assert!(
+                    !limit_hit,
+                    "recursive_anchor_ref_loop should finish without hitting validator limit"
+                );
+            }
             _ => {}
         }
     }
