@@ -34,7 +34,7 @@
 ## 7. Editors
 - [ ] 7.1 `editors/vscode`: platform-specific VSIX bundling the binary, `yaml.*` settings like redhat.vscode-yaml, coexistence check; verify both VS Code scenarios on a clean profile.
 - [ ] 7.2 `editors/zed`: extension downloading the release binary; verify in Zed.
-- [ ] 7.3 Claude Code plugin registering `oxyaml --stdio`; verify the Claude Code scenario.
+- [x] 7.3 Claude Code plugin registering `oxyaml --stdio`; verify the Claude Code scenario.
 - [ ] 7.4 Docs for Neovim (lspconfig + mason), Helix, Sublime, Emacs; open upstream PRs (mason-registry, nvim-lspconfig doc, helix languages docs); verify each PR link in STATUS.md.
 
 ## 8. Launch
