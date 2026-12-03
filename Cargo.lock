@@ -839,9 +839,12 @@ dependencies = [
  "ignore",
  "insta",
  "oxyaml_ide",
+ "oxyaml_schema",
  "oxyaml_server",
  "oxyaml_settings",
+ "oxyaml_syntax",
  "rayon",
+ "serde",
  "serde_json",
  "url",
 ]

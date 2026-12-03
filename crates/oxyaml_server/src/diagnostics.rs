@@ -183,7 +183,7 @@ pub(crate) fn pull(snapshot: &Snapshot, token: &CancelToken, params: Value) -> H
         ),
         _ => Vec::new(),
     };
-    let items: Vec<_> = diagnostics.iter().map(to_json).collect();
+    let items: Vec<_> = diagnostics.iter().map(diagnostic_json).collect();
     Ok(json!({"kind": "full", "items": items}))
 }
 
@@ -288,7 +288,8 @@ fn assemble(
     )
 }
 
-fn to_json(diagnostic: &Diagnostic) -> Value {
+/// Serializes a diagnostic in the exact JSON shape published by `textDocument/publishDiagnostics`.
+pub fn diagnostic_json(diagnostic: &Diagnostic) -> Value {
     let code = match diagnostic.code {
         DiagnosticCode::Number(n) => json!(n),
         DiagnosticCode::String(s) => json!(s),
@@ -318,7 +319,7 @@ fn to_json(diagnostic: &Diagnostic) -> Value {
 
 /// `connection.sendDiagnostics({ uri, diagnostics })`: no `version`, as yls.
 fn publish(sender: &Sender<Message>, uri: &Uri, diagnostics: &[Diagnostic]) {
-    let diagnostics: Vec<_> = diagnostics.iter().map(to_json).collect();
+    let diagnostics: Vec<_> = diagnostics.iter().map(diagnostic_json).collect();
     // A closed channel means the client is gone; the main loop notices on its next read.
     notify(
         sender,
