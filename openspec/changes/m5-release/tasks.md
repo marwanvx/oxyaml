@@ -28,7 +28,7 @@
 - [x] 6.2 PyPI wheel via maturin `bindings = "bin"`; verify `uvx oxyaml --version`.
 - [ ] 6.3 winget manifest; verify `winget install` from the manifest on Windows CI.
 - [ ] 6.4 Install smoke tests on Linux/macOS/Windows in CI; verify each installer.
-- [ ] 6.5 Decide crates.io publishing of the binary (Decision 13); verify the decision is recorded and `cargo publish --dry-run` matches it.
+- [x] 6.5 Decide crates.io publishing of the binary (Decision 13); verify the decision is recorded and `cargo publish --dry-run` matches it.
 - [ ] 6.6 Reserve the name `oxyaml` on crates.io, npm and PyPI (public: needs the owner's OK); verify each registry shows the name.
 
 ## 7. Editors

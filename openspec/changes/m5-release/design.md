@@ -46,7 +46,10 @@ Gap to each budget (docs/PLAN.md), from STATUS.md:
     Red Hat's extension for the workspace. Marketplace and Open VSX. Its CI job runs only when `editors/` changes.
 11. **Zed:** extension that downloads the matching GitHub release binary. **Claude Code plugin** registering `oxyaml --stdio`.
 12. **winget** manifest generated from the release.
-13. **crates.io:** publish the binary crate (making its dependencies publishable) or keep `publish = false`; decided in 6.5.
+13. **crates.io:** keep `publish = false` for 1.0 (decided in 6.5). Publishing the binary needs all seven workspace crates published
+    under reserved names and a semver promise for library crates nobody else uses; Rust users install with the shell installer or
+    `cargo install --locked --git https://github.com/marwanvx/oxyaml oxyaml`. Revisit after launch if users ask for `cargo install oxyaml`.
+    Verified by `cargo publish --dry-run -p oxyaml` failing with "`oxyaml` cannot be published".
 
 ## Risks / Trade-offs
 - [Parse 20 ms may be out of reach for a faithful port] → Decision 5 checkpoint; never weaken the budget silently.
