@@ -7,7 +7,7 @@
   yaml-unist-parser 3.2.1 (`~/yaml-unist-parser-src`), in `oxyaml_ide::formatting`; done when 1.1b.1–1.1b.6 are.
 - [x] 1.1b.1 Doc IR and printer: port `src/document` (builders, printer, utilities the YAML printer uses); verify byte equality with `prettier/doc.js` `printDocToString` on ported doc fixtures.
 - [x] 1.1b.2 Prettier YAML AST: port yaml-unist-parser transforms, factories and helpers over our CST and composer (Prettier's composer options: strict, `uniqueKeys: false`, merge; a compose error rejects the file); verify AST equality with the oracle's `prettier/plugins/yaml` parser on the corpus.
-- [ ] 1.1b.3 Comment attachment and positions: port `attach.ts` and `update-positions.ts`; verify the same AST check including comments.
+- [x] 1.1b.3 Comment attachment and positions: port `attach.ts` and `update-positions.ts`; verify the same AST check including comments.
 - [ ] 1.1b.4 YAML printer core: port `printer-yaml.js`, `print/{mapping-item,flow-mapping-sequence,misc}.js`, `utilities.js`, `print-preprocess.js`; verify Prettier's `tests/format/yaml` snapshots except block scalars.
 - [ ] 1.1b.5 Block scalars and prose wrap: port `print/block.js` and the block-value line contents; verify the block-folded, block-literal and prose-wrap snapshots.
 - [ ] 1.1b.6 `textDocument/formatting` with `yaml.format.*` (yls `yamlFormatter.js`); verify `node tools/parity/run.mjs --set all --category formatting --replay -- target/release/oxyaml --stdio` and full ≥ 98% per variant.

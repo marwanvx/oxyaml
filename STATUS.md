@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 1.1b.3 (comment attachment) and 2.1 (code actions) in progress; then 1.1b.4
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 1.1b.4+1.1b.5 (printer), 2.1 (code actions), 3.1 (CLI) in progress
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
