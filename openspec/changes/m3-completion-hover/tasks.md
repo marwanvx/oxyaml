@@ -8,7 +8,7 @@
 - [x] 2.2 Hover markdown from schema (yamlHover.js: title, description/markdownDescription, enums, examples, `yaml.hoverSchemaSource`, anchor hover with `yaml.hoverAnchor`, `yaml.hover` off); verify the hover parity category meets its gate.
 
 ## 3. Completion
-- [ ] 3.1 Completion context and property items (yamlCompletion.js: doComplete, getPropertyCompletions, skeletons, `disableDefaultProperties`, `parentSkeletonSelectedFirst`, tab sizes, `yaml.completion` off); verify key positions of the completion category.
+- [x] 3.1 Completion context and property items (yamlCompletion.js: doComplete, getPropertyCompletions, skeletons, `disableDefaultProperties`, `parentSkeletonSelectedFirst`, tab sizes, `yaml.completion` off); verify key positions of the completion category.
 - [ ] 3.2 Value items (getValueCompletions: enums, consts, booleans, defaults, examples, defaultSnippets, `$schema` and modeline URLs); verify the completion parity category meets its gate.
 - [ ] 3.3 Refactor check; verify `cargo xtask ci` and one completion-context type shared by completion and hover.
 

@@ -53,7 +53,7 @@ pub(crate) fn complete(snapshot: &Snapshot, token: &CancelToken, params: Value) 
         completion: settings.completion,
         disable_default_properties: settings.disable_default_properties,
         parent_skeleton_selected_first: settings.suggest.parent_skeleton_selected_first,
-        indentation: settings.indentation.as_deref().unwrap_or("  "),
+        indentation: settings.completion_indentation.as_deref().unwrap_or("  "),
         detect_indentation: settings.detect_completion_indentation,
         snippet_support: snapshot.completion_snippet_support,
         markdown_support: snapshot.completion_markdown_support,
