@@ -1,20 +1,29 @@
 ---
-source: crates/oxyaml/tests/settings_intake.rs
+source: tests/settings_intake.rs
 expression: settings(&mut client)
 ---
 {
-  "validate": true,
+  "validate": false,
   "hover": true,
   "hoverAnchor": true,
   "completion": true,
   "hoverSchemaSource": true,
-  "schemas": [],
+  "schemas": [
+    {
+      "uri": "kubernetes",
+      "fileMatch": [
+        "*.k8s.yaml"
+      ]
+    }
+  ],
   "kubernetesVersion": null,
   "disableSchemaDetection": [],
-  "customTags": [],
+  "customTags": [
+    "!Ref"
+  ],
   "maxItemsComputed": 5000,
   "schemaStore": {
-    "enable": true,
+    "enable": false,
     "url": "https://www.schemastore.org/api/json/catalog.json"
   },
   "kubernetesCRDStore": {
@@ -40,9 +49,9 @@ expression: settings(&mut client)
     "flowSequence": "allow"
   },
   "keyOrdering": false,
-  "indentation": null,
+  "indentation": "    ",
   "http": {
-    "proxy": "",
+    "proxy": "http://127.0.0.1:9",
     "proxyStrictSSL": true
   }
 }

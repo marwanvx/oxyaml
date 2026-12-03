@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 
 const URI: &str = "file:///work/a.yaml";
 /// tools/corpus/broken/07-duplicate-key.yaml
-const DUPLICATE_KEY: &str = include_str!("../../../tools/corpus/broken/07-duplicate-key.yaml");
+const DUPLICATE_KEY: &str = include_str!("../tools/corpus/broken/07-duplicate-key.yaml");
 
 fn open(client: &mut Client, text: &str, version: i32) {
     client.notify(
@@ -36,7 +36,7 @@ fn published(client: &Client) -> Value {
 
 /// A corpus file and what the oracle published for it.
 fn corpus(rel: &str) -> (String, Value) {
-    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tools");
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/tools");
     let text = std::fs::read_to_string(format!("{root}/corpus/{rel}")).expect("corpus file");
     let recorded =
         std::fs::read_to_string(format!("{root}/parity/recorded/diagnostics/{rel}.json"))
