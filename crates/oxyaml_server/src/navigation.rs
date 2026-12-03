@@ -95,18 +95,10 @@ pub(crate) fn rename(snapshot: &Snapshot, _token: &CancelToken, params: Value) -
     match rename::rename(&file, ide, to_line_col(&params.position), &params.new_name) {
         Err(err) => Err(error(ErrorCode::InvalidParams, &err.to_string())),
         Ok(None) => Ok(Value::Null),
-        Ok(Some(edits)) => {
-            let edits_json: Vec<Value> = edits
-                .into_iter()
-                .map(|edit| {
-                    json!({
-                        "range": range_json(edit.range),
-                        "newText": edit.new_text,
-                    })
-                })
-                .collect();
-            Ok(json!({ "changes": { uri.as_str(): edits_json } }))
-        }
+        Ok(Some(edits)) => Ok(oxyaml_ide::edits::create_workspace_edit(
+            uri.as_str(),
+            edits,
+        )),
     }
 }
 

@@ -54,6 +54,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | formatting document IR | `Doc` (Prettier builders and layout) | oxyaml_ide::formatting::doc |
 | span of a document in the negotiated encoding | `Range` (`LineCol` start/end) | oxyaml_ide::doc_text |
 | text replacement in a document | `TextEdit` (`Range` and replacement text) | oxyaml_ide::doc_text |
+| editor command attached to an action or lens | `Command` and the registered command names | oxyaml_ide::commands |
 | cursor schema context (options, document schema, matches) | `CursorOptions`, `DocumentSchema`, `SchemaMatches` | oxyaml_ide::cursor |
 | JS primitive (`String(v)`, truthiness) of a key or scalar | `JsValue` | oxyaml_syntax |
 | texts yls adds itself (not composer errors) | functions and constants of `messages` | oxyaml_ide::messages (composer texts: oxyaml_syntax `errors.rs`) |
@@ -84,8 +85,9 @@ The single home of external dependency choices. Add a row before adding a depend
 |---|---|---|---|
 | `lsp-server` | 0.10 | sync LSP transport used by rust-analyzer and ruff | `tower-lsp-server` (async, less control over ordering), `async-lsp` |
 | `gen-lsp-types` | 0.11 | types generated from the official LSP 3.18 metamodel, used by ruff | `lsp-types` (no release since 2024-06) |
-| `serde` | 1, feature `derive` | `Serialize` for `Settings` (snapshots, test requests) and later `Deserialize` for `.oxyaml.toml` | hand-written impls |
+| `serde` | 1, feature `derive` | `Serialize` for `Settings` (snapshots, test requests) and `Deserialize` for protocol and configuration input | hand-written impls |
 | `serde_json` | 1, feature `preserve_order` | JSON values for LSP messages, settings sections and the test client; `lsp-server` and `gen-lsp-types` use it. `preserve_order` keeps the key order of `yaml.schemas`, which decides schema priority as in yls | none (already required by `lsp-server`) |
+| `toml` | 1.2, feature `preserve_order` | reads `.oxyaml.toml` and retains `yaml.schemas` registration order | `toml_edit` (CLI only reads configuration) |
 | `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
@@ -102,7 +104,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `tracing`, `tracing-subscriber` | 0.1, 0.3 (feature `env-filter`) | logging to stderr and `window/logMessage`; `env-filter` gives `OXYAML_LOG` the `RUST_LOG` syntax | `log` + `env_logger` |
 | `clap` | 4 | CLI parsing | `lexopt` |
 | `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
-| `serde-sarif` | 0.8 | SARIF output; or hand-written types, decided in M4 | hand-written |
+| `serde-sarif` | rejected (hand-written serde types) | evaluated in M4: `0.8.0` (2025-05-09, 3,384,100 downloads / 769,962 recent on crates.io) is >18 months old and runs `schemafy_lib`/`syn`/`prettyplease` build-time codegen plus `strum`/`typed-builder` for types only needed in `oxyaml check --format sarif` | small hand-written `serde` structs in `crates/oxyaml/src/sarif.rs`, validated against `sarif-2.1.0.json` in tests |
 | `insta` | 1.49 | snapshot tests | `expect-test` |
 | `gungraun` | 0.20 | instruction-count benchmarks, stable on CI (Linux); needs valgrind and the `gungraun-runner` binary of the same version | `criterion` (wall time, noisy on CI) |
 | `cargo-fuzz` | tool, nightly | fuzz targets in `fuzz/` | `afl.rs` |

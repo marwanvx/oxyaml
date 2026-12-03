@@ -59,6 +59,11 @@ fn jump_to_schema_is_registered_and_opens_local_and_remote_schemas() {
             json!([]),
             "json-schema://example.com/a.json#https%3A%2F%2Fexample.com%2Fa%3Fraw%3Dtrue",
         ),
+        (
+            "https://Ä.Example/a%41%ZZ%42",
+            json!([]),
+            "json-schema://%C3%A4.example/a%2541%25ZZB.json#https%3A%2F%2F%C3%84.Example%2Fa%2541%25ZZ%2542",
+        ),
     ] {
         client.send(&json!({
             "jsonrpc": "2.0", "id": "command", "method": "workspace/executeCommand",

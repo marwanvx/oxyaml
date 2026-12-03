@@ -4,6 +4,10 @@ use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
+use crate::code_actions;
+use crate::code_lens;
+use crate::commands;
+use crate::completion;
 use crate::diagnostics;
 use crate::document_sync;
 use crate::hover;
@@ -13,7 +17,6 @@ use crate::schema_protocol;
 use crate::session::{Session, Snapshot};
 use crate::settings_intake;
 use crate::structure;
-use crate::{code_actions, commands, completion};
 
 /// What a request handler returns: the result, or the error to answer with.
 pub(crate) type HandlerResult = Result<Value, lsp_server::ResponseError>;
@@ -28,7 +31,10 @@ pub(crate) type LocalNotification = fn(&mut Session, &Value);
 
 #[cfg_attr(
     not(feature = "test-requests"),
-    allow(dead_code, reason = "only test requests have a local handler")
+    allow(
+        dead_code,
+        reason = "no local request handler yet; the test requests have one"
+    )
 )]
 pub(crate) enum RequestRoute {
     Local(LocalRequest),
@@ -74,6 +80,12 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentOnTypeFormatting {
         return Some(RequestRoute::Background(on_type::format_on_type));
+    }
+    if method == LspRequestMethod::TextDocumentCodeLens {
+        return Some(RequestRoute::Background(code_lens::code_lens));
+    }
+    if method == LspRequestMethod::CodeLensResolve {
+        return Some(RequestRoute::Background(code_lens::code_lens_resolve));
     }
     if method == LspRequestMethod::Custom("yaml/get/jsonSchema") {
         return Some(RequestRoute::Background(schema_protocol::get_schema));

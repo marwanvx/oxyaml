@@ -1,0 +1,10 @@
+[
+  {
+    "name": "key.yml format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "{\"key\" # 1\n:value}\n---\n{[\"key\"] # 2\n:value}\n---\n{\n# 3\n\"key\"\n:value}\n---\n{\"key\": # 1\nvalue}\n",
+    "output": "{ ? \"key\" # 1\n  : value }\n---\n{ ? [\"key\"] # 2\n  : value }\n---\n{\n  # 3\n  \"key\": value,\n}\n---\n{ ? \"key\" # 1\n  : value }\n"
+  }
+]

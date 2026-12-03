@@ -1,0 +1,97 @@
+---
+source: crates/oxyaml/tests/cli_check.rs
+expression: report
+---
+[
+  {
+    "path": "deployment.yaml",
+    "diagnostics": [
+      {
+        "range": {
+          "start": {
+            "line": 3,
+            "character": 12
+          },
+          "end": {
+            "line": 3,
+            "character": 17
+          }
+        },
+        "message": "Incorrect type. Expected \"integer\".",
+        "severity": 1,
+        "code": 0,
+        "source": "yaml-schema: Deployment",
+        "data": {
+          "schemaUri": [
+            "file://[ROOT]/deployment.json"
+          ]
+        }
+      },
+      {
+        "range": {
+          "start": {
+            "line": 0,
+            "character": 8
+          },
+          "end": {
+            "line": 0,
+            "character": 15
+          }
+        },
+        "message": "Unused anchor \"&unused\"",
+        "severity": 3,
+        "code": 0,
+        "source": "YAML",
+        "tags": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "path": "sub/valid.yaml",
+    "diagnostics": []
+  },
+  {
+    "path": "unicode.yaml",
+    "diagnostics": [
+      {
+        "range": {
+          "start": {
+            "line": 1,
+            "character": 7
+          },
+          "end": {
+            "line": 1,
+            "character": 13
+          }
+        },
+        "message": "Flow style sequence is forbidden",
+        "severity": 1,
+        "code": "flowSeq",
+        "source": "YAML"
+      }
+    ]
+  },
+  {
+    "path": "unicode_line.yaml",
+    "diagnostics": [
+      {
+        "range": {
+          "start": {
+            "line": 0,
+            "character": 9
+          },
+          "end": {
+            "line": 0,
+            "character": 12
+          }
+        },
+        "message": "Flow style sequence is forbidden",
+        "severity": 1,
+        "code": "flowSeq",
+        "source": "YAML"
+      }
+    ]
+  }
+]

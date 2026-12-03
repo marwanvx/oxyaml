@@ -29,6 +29,8 @@ pub(crate) enum Purpose {
     Register,
     /// `workspace/diagnostic/refresh`: only a failure is worth a log line.
     Refresh,
+    /// `workspace/codeLens/refresh`: only a failure is worth a log line.
+    CodeLensRefresh,
 }
 
 #[derive(Debug)]
@@ -165,13 +167,6 @@ impl ContentClient for ClientContent {
 }
 
 impl ClientContent {
-    pub(crate) fn send_request(&self, method: LspRequestMethod<'_>, params: Value) {
-        let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
-        let _ = self
-            .sender
-            .send(Request::new(id, method.as_str().to_owned(), params).into());
-    }
-
     pub(crate) fn request(&self, method: &str, params: Value) -> Result<Value, String> {
         if self.closed.load(Ordering::Relaxed) {
             return Err("the server is stopping".to_owned());
@@ -198,6 +193,15 @@ impl ClientContent {
                 })
             }
         }
+    }
+
+    pub(crate) fn fire_request(&self, method: LspRequestMethod<'_>, params: Value) {
+        if self.closed.load(Ordering::Relaxed) {
+            return;
+        }
+        let id = RequestId::from(self.next_id.fetch_add(1, Ordering::Relaxed));
+        let request = Request::new(id, method.as_str().to_owned(), params);
+        let _ = self.sender.send(request.into());
     }
 }
 

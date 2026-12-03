@@ -20,6 +20,7 @@ use serde_json::{Value, json};
 
 use self::block_string_rewriter::BlockStringRewriter;
 use self::flow_style_rewriter::FlowStyleRewriter;
+use crate::commands::{command_json, jump_to_schema_command, path_basename};
 use crate::cursor::match_offset_to_document;
 use crate::diagnostics::SOURCE;
 use crate::diagnostics::style::{CODE_FLOW_MAP, CODE_FLOW_SEQ, CODE_MAP_KEY_ORDER};
@@ -27,9 +28,6 @@ use crate::doc_text::{Document, Range, Text, TextEdit, to_size};
 use crate::edits::create_workspace_edit;
 use crate::messages::UNUSED_ANCHOR;
 use crate::yaml_scalar::{number_as_text, to_yaml_string_scalar};
-
-/// `YamlCommands.JUMP_TO_SCHEMA` in yls `commands.ts`.
-pub const JUMP_TO_SCHEMA: &str = "jumpToSchema";
 
 const NO_INTERNAL_NODE: &str = "Cannot read properties of undefined (reading 'internalNode')";
 const NO_LENGTH: &str = "Cannot read properties of undefined (reading 'length')";
@@ -147,16 +145,11 @@ impl YamlCodeActions<'_> {
                 }
             }
         }
-        let separator = |ch| ch == '/' || (cfg!(windows) && ch == '\\');
         for (uri, diagnostics) in by_schema {
-            let basename = uri
-                .trim_end_matches(separator)
-                .rsplit(separator)
-                .next()
-                .unwrap_or("");
+            let basename = path_basename(uri);
             result.push(json!({
                 "title": format!("Jump to schema location ({basename})"),
-                "command": {"title": "JumpToSchema", "command": JUMP_TO_SCHEMA, "arguments": [uri]},
+                "command": command_json(&jump_to_schema_command("JumpToSchema", uri)),
                 "diagnostics": diagnostics,
             }));
         }

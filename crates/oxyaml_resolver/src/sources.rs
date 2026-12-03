@@ -70,9 +70,10 @@ impl CatalogEntry {
 }
 
 /// A client-supplied schema registration after URI resolution.
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub struct ClientAssociation {
-    pub(crate) registration: Registration,
-    pub(crate) schema: Option<Value>,
+    pub registration: Registration,
+    pub schema: Option<Value>,
 }
 
 impl ClientAssociation {

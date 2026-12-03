@@ -1,0 +1,3458 @@
+[
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n",
+    "output": "foo: >+\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n",
+    "output": "foo: >+\n  x\n   \n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n...",
+    "output": "foo: >+\n  x\n   \n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n\n",
+    "output": "foo: >+\n  x\n   \n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n\n...",
+    "output": "foo: >+\n  x\n   \n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n\n\n",
+    "output": "foo: >+\n  x\n   \n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n\n\n...",
+    "output": "foo: >+\n  x\n   \n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n   \\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n   \n\n\n\n\n...",
+    "output": "foo: >+\n  x\n   \n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n",
+    "output": "foo: >+\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n",
+    "output": "foo: >+\n  x\n  \t\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n...",
+    "output": "foo: >+\n  x\n  \t\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n\n",
+    "output": "foo: >+\n  x\n  \t\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n\n...",
+    "output": "foo: >+\n  x\n  \t\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n\n\n",
+    "output": "foo: >+\n  x\n  \t\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n\n\n...",
+    "output": "foo: >+\n  x\n  \t\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n  \\t\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n  \t\n\n\n\n\n...",
+    "output": "foo: >+\n  x\n  \t\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n",
+    "output": "foo: >+\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n",
+    "output": "foo: >+\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n",
+    "output": "foo: >+\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n",
+    "output": "foo: >+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n",
+    "output": "foo: >+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n",
+    "output": "foo: >+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n",
+    "output": "foo: >+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n...",
+    "output": "foo: >+\n  x\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n...",
+    "output": "foo: >+\n  x\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n...",
+    "output": "foo: >+\n  x\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n",
+    "output": "foo: >+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n",
+    "output": "foo: >+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n",
+    "output": "foo: >+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n",
+    "output": "foo: >+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n",
+    "output": "foo: >+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n",
+    "output": "foo: >+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n",
+    "output": "foo: >+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n",
+    "output": "foo: >+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n\n",
+    "output": "foo: >+\n  x\n\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n  x\\n\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n  x\n\n\n\n\n\n...",
+    "output": "foo: >+\n  x\n\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n",
+    "output": "foo: >+"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n",
+    "output": "foo: >+"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n",
+    "output": "foo: >+"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n",
+    "output": "foo: >+\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n",
+    "output": "foo: >+\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n",
+    "output": "foo: >+\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n...",
+    "output": "foo: >+\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n...",
+    "output": "foo: >+\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n...",
+    "output": "foo: >+\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n",
+    "output": "foo: >+\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n",
+    "output": "foo: >+\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n",
+    "output": "foo: >+\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n...",
+    "output": "foo: >+\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n...",
+    "output": "foo: >+\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n...",
+    "output": "foo: >+\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n",
+    "output": "foo: >+\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n",
+    "output": "foo: >+\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n",
+    "output": "foo: >+\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n...",
+    "output": "foo: >+\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n...",
+    "output": "foo: >+\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n...",
+    "output": "foo: >+\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n\n...",
+    "output": "foo: >+\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n\n...",
+    "output": "foo: >+\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >+\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >+\n\n\n\n\n...",
+    "output": "foo: >+\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n",
+    "output": "foo: >\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n",
+    "output": "foo: >\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n...",
+    "output": "foo: >\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n\n",
+    "output": "foo: >\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n\n...",
+    "output": "foo: >\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n\n\n",
+    "output": "foo: >\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n\n\n...",
+    "output": "foo: >\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n   \\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n   \n\n\n\n\n...",
+    "output": "foo: >\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n",
+    "output": "foo: >\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n",
+    "output": "foo: >\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n...",
+    "output": "foo: >\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n\n",
+    "output": "foo: >\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n\n...",
+    "output": "foo: >\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n\n\n",
+    "output": "foo: >\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n\n\n...",
+    "output": "foo: >\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n  \\t\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n  \t\n\n\n\n\n...",
+    "output": "foo: >\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n\n",
+    "output": "foo: >\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n  x\\n\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n  x\n\n\n\n\n\n...",
+    "output": "foo: >\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n",
+    "output": "foo: >\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >\n\n\n\n\n...",
+    "output": "foo: >\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n",
+    "output": "foo: >-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n",
+    "output": "foo: >-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n...",
+    "output": "foo: >-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n\n",
+    "output": "foo: >-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n\n...",
+    "output": "foo: >-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n\n\n",
+    "output": "foo: >-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n\n\n...",
+    "output": "foo: >-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n   \\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n   \n\n\n\n\n...",
+    "output": "foo: >-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n",
+    "output": "foo: >-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n",
+    "output": "foo: >-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n...",
+    "output": "foo: >-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n\n",
+    "output": "foo: >-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n\n...",
+    "output": "foo: >-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n\n\n",
+    "output": "foo: >-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n\n\n...",
+    "output": "foo: >-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n  \\t\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n  \t\n\n\n\n\n...",
+    "output": "foo: >-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n\n",
+    "output": "foo: >-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n  x\\n\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n  x\n\n\n\n\n\n...",
+    "output": "foo: >-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n",
+    "output": "foo: >-\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: >-\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: >-\n\n\n\n\n...",
+    "output": "foo: >-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n",
+    "output": "foo: |+\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n",
+    "output": "foo: |+\n  x\n   \n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n...",
+    "output": "foo: |+\n  x\n   \n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n\n",
+    "output": "foo: |+\n  x\n   \n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n\n...",
+    "output": "foo: |+\n  x\n   \n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n\n\n",
+    "output": "foo: |+\n  x\n   \n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n\n\n...",
+    "output": "foo: |+\n  x\n   \n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n   \\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n   \n\n\n\n\n...",
+    "output": "foo: |+\n  x\n   \n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n",
+    "output": "foo: |+\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n",
+    "output": "foo: |+\n  x\n  \t\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n...",
+    "output": "foo: |+\n  x\n  \t\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n\n",
+    "output": "foo: |+\n  x\n  \t\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n\n...",
+    "output": "foo: |+\n  x\n  \t\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n\n\n",
+    "output": "foo: |+\n  x\n  \t\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n\n\n...",
+    "output": "foo: |+\n  x\n  \t\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n  \\t\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n  \t\n\n\n\n\n...",
+    "output": "foo: |+\n  x\n  \t\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n",
+    "output": "foo: |+\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n",
+    "output": "foo: |+\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n",
+    "output": "foo: |+\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n",
+    "output": "foo: |+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n",
+    "output": "foo: |+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n",
+    "output": "foo: |+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n",
+    "output": "foo: |+\n  x\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n...",
+    "output": "foo: |+\n  x\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n...",
+    "output": "foo: |+\n  x\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n...",
+    "output": "foo: |+\n  x\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n",
+    "output": "foo: |+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n",
+    "output": "foo: |+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n",
+    "output": "foo: |+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n",
+    "output": "foo: |+\n  x\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n",
+    "output": "foo: |+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n",
+    "output": "foo: |+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n",
+    "output": "foo: |+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n",
+    "output": "foo: |+\n  x\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n\n",
+    "output": "foo: |+\n  x\n\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n  x\\n\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n  x\n\n\n\n\n\n...",
+    "output": "foo: |+\n  x\n\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n",
+    "output": "foo: |+"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n",
+    "output": "foo: |+"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n",
+    "output": "foo: |+"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n",
+    "output": "foo: |+\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n",
+    "output": "foo: |+\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n",
+    "output": "foo: |+\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n...",
+    "output": "foo: |+\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n...",
+    "output": "foo: |+\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n...",
+    "output": "foo: |+\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n",
+    "output": "foo: |+\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n",
+    "output": "foo: |+\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n",
+    "output": "foo: |+\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n...",
+    "output": "foo: |+\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n...",
+    "output": "foo: |+\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n...",
+    "output": "foo: |+\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n",
+    "output": "foo: |+\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n",
+    "output": "foo: |+\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n",
+    "output": "foo: |+\n\n\n\n"
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n...",
+    "output": "foo: |+\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n...",
+    "output": "foo: |+\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n...",
+    "output": "foo: |+\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n\n...",
+    "output": "foo: |+\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n\n...",
+    "output": "foo: |+\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |+\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |+\n\n\n\n\n...",
+    "output": "foo: |+\n\n\n\n\n..."
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n",
+    "output": "foo: |\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n",
+    "output": "foo: |\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n...",
+    "output": "foo: |\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n\n",
+    "output": "foo: |\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n\n...",
+    "output": "foo: |\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n\n\n",
+    "output": "foo: |\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n\n\n...",
+    "output": "foo: |\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n   \\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n   \n\n\n\n\n...",
+    "output": "foo: |\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n",
+    "output": "foo: |\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n",
+    "output": "foo: |\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n...",
+    "output": "foo: |\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n\n",
+    "output": "foo: |\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n\n...",
+    "output": "foo: |\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n\n\n",
+    "output": "foo: |\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n\n\n...",
+    "output": "foo: |\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n  \\t\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n  \t\n\n\n\n\n...",
+    "output": "foo: |\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n\n",
+    "output": "foo: |\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n  x\\n\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n  x\n\n\n\n\n\n...",
+    "output": "foo: |\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n",
+    "output": "foo: |\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |\n\n\n\n\n...",
+    "output": "foo: |\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n",
+    "output": "foo: |-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n",
+    "output": "foo: |-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n...",
+    "output": "foo: |-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n\n",
+    "output": "foo: |-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n\n...",
+    "output": "foo: |-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n\n\n",
+    "output": "foo: |-\n  x\n   \n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n\n\n...",
+    "output": "foo: |-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n   \\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n   \n\n\n\n\n...",
+    "output": "foo: |-\n  x\n   \n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n",
+    "output": "foo: |-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n",
+    "output": "foo: |-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n...",
+    "output": "foo: |-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n\n",
+    "output": "foo: |-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n\n...",
+    "output": "foo: |-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n\n\n",
+    "output": "foo: |-\n  x\n  \t\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n\n\n...",
+    "output": "foo: |-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n  \\t\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n  \t\n\n\n\n\n...",
+    "output": "foo: |-\n  x\n  \t\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n\n",
+    "output": "foo: |-\n  x\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\\n...\" format 4",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n  x\\n\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n  x\n\n\n\n\n\n...",
+    "output": "foo: |-\n  x\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n",
+    "output": "foo: |-\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n\\n...\" format 1",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n\\n...\" format 2",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n\n...",
+    "output": "foo: |-\n...\n"
+  },
+  {
+    "name": "snippet: \"foo: |-\\n\\n\\n\\n\\n...\" format 3",
+    "options": {
+      "printWidth": 80
+    },
+    "input": "foo: |-\n\n\n\n\n...",
+    "output": "foo: |-\n...\n"
+  }
+]

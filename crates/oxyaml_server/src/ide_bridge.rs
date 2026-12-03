@@ -6,11 +6,11 @@ use std::sync::Arc;
 use gen_lsp_types::Uri;
 use lsp_server::{ErrorCode, ResponseError};
 use oxyaml_ide::cursor::{CursorOptions, DocumentSchema};
-use oxyaml_ide::doc_text::{Document as IdeDocument, Range};
+use oxyaml_ide::doc_text::Document as IdeDocument;
+pub(crate) use oxyaml_ide::edits::range_json;
 use oxyaml_settings::{Settings, YamlVersion};
-use oxyaml_syntax::{ColumnUnit, LineCol, ParseOptions, ParsedFile, Version};
+use oxyaml_syntax::{ColumnUnit, ParseOptions, ParsedFile, Version};
 use serde::Deserialize;
-use serde_json::{Value, json};
 
 use crate::documents::Document;
 use crate::scheduler::error;
@@ -81,12 +81,4 @@ pub(crate) const fn version(setting: YamlVersion) -> Version {
         YamlVersion::V1_1 => Version::V1_1,
         YamlVersion::V1_2 => Version::V1_2,
     }
-}
-
-pub(crate) fn position_json(at: LineCol) -> Value {
-    json!({"line": at.line, "character": at.col})
-}
-
-pub(crate) fn range_json(range: Range) -> Value {
-    json!({"start": position_json(range.start), "end": position_json(range.end)})
 }

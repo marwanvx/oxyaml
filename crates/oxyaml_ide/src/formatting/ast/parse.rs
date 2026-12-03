@@ -1,11 +1,13 @@
 use oxyaml_syntax::{ComposerOptions, ErrorCode, YamlError, with_composed_cst};
 
+use super::attach::attach_comments;
 use super::context::Context;
 use super::factories::create_root;
 use super::transforms::transform_documents;
+use super::update_positions::update_positions;
 use super::{Ast, ParseOptions, Position};
 
-/// yaml-unist-parser's `yaml-syntax-error.ts`, plus errors from the AST transforms.
+/// yaml-unist-parser's `yaml-syntax-error.ts`, plus errors from AST transforms and attachment.
 #[derive(Debug, thiserror::Error)]
 #[error("{message}")]
 pub struct YamlSyntaxError {
@@ -42,8 +44,7 @@ impl YamlSyntaxError {
 /// Prettier's `parser-yaml.js` uses yaml-unist-parser with duplicate keys allowed.
 ///
 /// # Errors
-/// Returns the first composer error, or a transform error when the composed and concrete trees
-/// cannot be paired.
+/// Returns the first composer, transform or attachment error.
 pub fn parse(text: &str) -> Result<Ast, YamlSyntaxError> {
     parse_with(text, ParseOptions { unique_keys: false })
 }
@@ -51,7 +52,7 @@ pub fn parse(text: &str) -> Result<Ast, YamlSyntaxError> {
 /// yaml-unist-parser's `parse.ts`.
 ///
 /// # Errors
-/// Returns the first composer or transform error.
+/// Returns the first composer, transform or attachment error.
 pub fn parse_with(text: &str, options: ParseOptions) -> Result<Ast, YamlSyntaxError> {
     let options = ComposerOptions {
         strict: true,
@@ -76,7 +77,7 @@ pub fn parse_with(text: &str, options: ParseOptions) -> Result<Ast, YamlSyntaxEr
         let position = context.transform_range(0, text.len());
         let root = create_root(&mut context, position, children, comments);
         let mut ast = context.finish(root);
-        attach_comments(&mut ast);
+        attach_comments(&mut ast, text)?;
         update_positions(&mut ast);
         Ok(ast)
     })
@@ -87,9 +88,3 @@ pub fn parse_with(text: &str, options: ParseOptions) -> Result<Ast, YamlSyntaxEr
         message: error.to_string(),
     })?
 }
-
-/// yaml-unist-parser's `attach.ts` call site for M4 1.1b.3.
-fn attach_comments(_ast: &mut Ast) {}
-
-/// yaml-unist-parser's `utils/update-positions.ts` call site for M4 1.1b.3.
-fn update_positions(_ast: &mut Ast) {}

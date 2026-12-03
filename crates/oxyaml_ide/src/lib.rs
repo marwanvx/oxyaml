@@ -4,6 +4,8 @@
 
 mod anchors;
 pub mod code_actions;
+pub mod code_lens;
+pub mod commands;
 pub mod completion;
 pub mod cursor;
 pub mod definition;

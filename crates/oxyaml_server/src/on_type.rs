@@ -5,10 +5,10 @@ use lsp_server::ErrorCode;
 use oxyaml_ide::{messages, on_type};
 use oxyaml_syntax::LineCol;
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::Value;
 
 use crate::cancel::CancelToken;
-use crate::ide_bridge::{ide_document, range_json};
+use crate::ide_bridge::ide_document;
 use crate::routes::HandlerResult;
 use crate::scheduler::error;
 use crate::session::Snapshot;
@@ -31,7 +31,7 @@ pub(crate) fn format_on_type(
     };
     // yls only checks yaml.format.enable for whole-document formatting.
     match on_type::format_on_type(doc, position, &params.ch, params.options.tab_size) {
-        Ok(Some(edit)) => Ok(json!([{"range": range_json(edit.range), "newText": edit.new_text}])),
+        Ok(Some(edit)) => Ok(Value::Array(vec![oxyaml_ide::edits::text_edit_json(&edit)])),
         Ok(None) => Ok(Value::Null),
         Err(cause) => Err(error(
             ErrorCode::InternalError,

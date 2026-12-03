@@ -3,17 +3,19 @@
 use std::sync::{Arc, Weak};
 
 use crossbeam_channel::Sender;
-use gen_lsp_types::{ClientCapabilities, MarkupKind};
-use lsp_server::Message;
+use gen_lsp_types::{ClientCapabilities, LspRequestMethod, MarkupKind};
+use lsp_server::{Message, Request};
 use oxyaml_resolver::{Waiter, Workspace};
 use oxyaml_settings::Settings;
 use serde_json::Value;
 
+use crate::cancel::CancelToken;
 use crate::capabilities::PositionEncoding;
 use crate::documents::Documents;
 use crate::limit_warnings::LimitWarnings;
-use crate::outgoing::{ClientContent, Outgoing};
-use crate::schemas::{SchemaConfiguration, SchemaState};
+use crate::outgoing::{ClientContent, Outgoing, Purpose};
+use crate::routes::BackgroundRequest;
+use crate::schemas::{SchemaConfiguration, SchemaSettingsSnapshot, SchemaState};
 
 /// Work a local handler hands to the scheduler's pool once it returns.
 pub(crate) type BackgroundJob = Box<dyn FnOnce() + Send + 'static>;
@@ -51,6 +53,8 @@ pub(crate) struct ClientSupport {
     pub(crate) pull_diagnostics: bool,
     /// `workspace.diagnostics.refreshSupport`: the server may send `workspace/diagnostic/refresh`.
     pub(crate) diagnostic_refresh: bool,
+    /// `workspace.codeLens.refreshSupport`: the server may send `workspace/codeLens/refresh`.
+    pub(crate) code_lens_refresh: bool,
     /// `textDocument.documentSymbol.hierarchicalDocumentSymbolSupport`: symbols are a tree, else a flat list.
     pub(crate) hierarchical_document_symbols: bool,
     /// `textDocument.completion.completionItem.snippetSupport`.
@@ -96,6 +100,12 @@ impl ClientSupport {
                 .as_ref()
                 .and_then(|workspace| workspace.diagnostics.as_ref())
                 .and_then(|diagnostics| diagnostics.refresh_support)
+                .unwrap_or(false),
+            code_lens_refresh: capabilities
+                .workspace
+                .as_ref()
+                .and_then(|workspace| workspace.code_lens.as_ref())
+                .and_then(|code_lens| code_lens.refresh_support)
                 .unwrap_or(false),
             hierarchical_document_symbols: capabilities
                 .text_document
@@ -148,6 +158,10 @@ pub(crate) struct Session {
     pub(crate) schemas: Arc<SchemaState>,
     /// The last json/schemaAssociations payload. Relative paths resolve on each settings apply.
     pub(crate) client_associations: Arc<Value>,
+    /// Last applied schema registrations (`settingsHandlers.ts` `schemaSettings`), for `workspace/codeLens/refresh`.
+    pub(crate) schema_settings_snapshot: Option<SchemaSettingsSnapshot>,
+    /// Requests waiting for in-flight `workspace/configuration` pulls (`codeLensHandler`).
+    pending_after_pull: PendingAfterPull,
     /// Background jobs spawned by the running handler; the scheduler takes them after it returns.
     jobs: Jobs,
     /// Dedicated fetch workers for network/disk schema loads (never stalls request/diagnostics pool).
@@ -163,6 +177,15 @@ struct Jobs(Vec<BackgroundJob>);
 impl std::fmt::Debug for Jobs {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{} jobs", self.0.len())
+    }
+}
+
+#[derive(Default)]
+struct PendingAfterPull(Vec<(Request, CancelToken, BackgroundRequest)>);
+
+impl std::fmt::Debug for PendingAfterPull {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{} deferred", self.0.len())
     }
 }
 
@@ -182,6 +205,8 @@ impl Session {
             settings,
             workspace,
             client_associations: Arc::new(Value::Null),
+            schema_settings_snapshot: None,
+            pending_after_pull: PendingAfterPull::default(),
             pulls_in_flight: 0,
             action_settings_configured: false,
             pull_started: None,
@@ -231,6 +256,52 @@ impl Session {
         std::mem::take(&mut self.jobs.0)
     }
 
+    pub(crate) fn defer_after_pull(
+        &mut self,
+        request: Request,
+        token: CancelToken,
+        handler: BackgroundRequest,
+    ) {
+        self.pending_after_pull.0.push((request, token, handler));
+    }
+
+    pub(crate) fn take_pending_after_pull(
+        &mut self,
+    ) -> Vec<(Request, CancelToken, BackgroundRequest)> {
+        std::mem::take(&mut self.pending_after_pull.0)
+    }
+
+    /// Records the initial schema settings snapshot without sending `workspace/codeLens/refresh`.
+    pub(crate) fn record_schema_settings(&mut self) {
+        self.schema_settings_snapshot = Some(self.schemas.schema_settings_snapshot(
+            &self.settings,
+            &self.workspace,
+            &self.client_associations,
+        ));
+    }
+
+    /// Compares current schema settings against the last recorded snapshot and sends
+    /// `workspace/codeLens/refresh` if they changed (`settingsHandlers.ts` `refreshCodeLens`).
+    pub(crate) fn maybe_refresh_code_lens(&mut self) {
+        let current = self.schemas.schema_settings_snapshot(
+            &self.settings,
+            &self.workspace,
+            &self.client_associations,
+        );
+        let changed = self
+            .schema_settings_snapshot
+            .as_ref()
+            .is_some_and(|previous| previous != &current);
+        self.schema_settings_snapshot = Some(current);
+        if changed && self.client.code_lens_refresh {
+            self.outgoing.send(
+                Purpose::CodeLensRefresh,
+                LspRequestMethod::WorkspaceCodeLensRefresh,
+                (),
+            );
+        }
+    }
+
     /// An immutable, cheap-to-clone view for a background task. Fields that grow large (documents)
     /// are `Arc`ed when they are added, so this stays a few reference-count bumps.
     pub(crate) fn snapshot(&self) -> Snapshot {
@@ -238,9 +309,9 @@ impl Session {
             position_encoding: self.position_encoding,
             action_settings_configured: self.action_settings_configured,
             show_document: self.client.show_document,
-            client_requests: Arc::clone(self.outgoing.content()),
             settings: Arc::clone(&self.settings),
             schemas: Arc::clone(&self.schemas),
+            client: Arc::clone(self.outgoing.content()),
             documents: self.documents.clone(),
             hierarchical_document_symbols: self.client.hierarchical_document_symbols,
             completion_snippet_support: self.client.completion_snippet_support,
@@ -261,8 +332,8 @@ pub(crate) struct Snapshot {
     pub(crate) settings: Arc<Settings>,
     pub(crate) action_settings_configured: bool,
     pub(crate) show_document: bool,
-    pub(crate) client_requests: Arc<ClientContent>,
     pub(crate) schemas: Arc<SchemaState>,
+    pub(crate) client: Arc<ClientContent>,
     pub(crate) documents: Documents,
     pub(crate) hierarchical_document_symbols: bool,
     pub(crate) completion_snippet_support: bool,

@@ -12,6 +12,9 @@ expression: result
     "definitionProvider": true,
     "documentSymbolProvider": true,
     "codeActionProvider": true,
+    "codeLensProvider": {
+      "resolveProvider": false
+    },
     "documentLinkProvider": {},
     "documentOnTypeFormattingProvider": {
       "firstTriggerCharacter": "\n"

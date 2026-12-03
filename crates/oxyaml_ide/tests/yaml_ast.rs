@@ -1,16 +1,115 @@
 use std::fmt::Write as _;
 
-use oxyaml_ide::formatting::ast::{NodeKind, ParseOptions, parse, parse_with};
-use oxyaml_syntax::{ErrorCode, MAX_DEPTH};
+use oxyaml_ide::formatting::ast::{Ast, Node, NodeKind, ParseOptions, parse, parse_with};
+use oxyaml_syntax::{ErrorCode, MAX_DEPTH, json_stringify};
 use serde_json::Value;
 
-/// Inputs from yaml-unist-parser's `src/transforms/*.test.ts`, snapshotted before attachment.
+/// Inputs from yaml-unist-parser's `src/transforms/*.test.ts` through the full parser.
 #[test]
 fn transform_snapshots() {
     let groups: Value = serde_json::from_str(include_str!("fixtures/yaml_ast_cases.json")).unwrap();
     for (name, fixtures) in groups.as_object().unwrap() {
-        insta::assert_snapshot!(name.as_str(), test_cases(fixtures.as_array().unwrap()));
+        let output = test_cases(fixtures.as_array().unwrap());
+        insta::assert_snapshot!(name.as_str(), output);
     }
+}
+
+/// Inputs and parent snapshots from yaml-unist-parser's `attach.test.ts`, without code frames.
+#[test]
+fn attachment_snapshots() {
+    let cases: Vec<String> =
+        serde_json::from_str(include_str!("fixtures/yaml_ast_attach_cases.json")).unwrap();
+    let mut output = String::new();
+    for (index, source) in cases.iter().enumerate() {
+        if index != 0 {
+            output.push('\n');
+        }
+        writeln!(output, "case {}", index + 1).unwrap();
+        let ast = parse_with(source, ParseOptions::default()).unwrap();
+        let json = serde_json::from_str(&ast.to_json()).unwrap();
+        test_cr_lf(source, &json);
+        let NodeKind::Root { comments } = &ast.get(ast.root).unwrap().kind else {
+            panic!("expected root");
+        };
+        for &id in comments {
+            let comment = ast.get(id).unwrap();
+            describe_node(comment, &mut output);
+            if let Some(parent) = comment.parent.and_then(|id| ast.get(id)) {
+                describe_node(parent, &mut output);
+                snapshot_attachment(&ast, parent, &mut output);
+            } else {
+                writeln!(output, "unattached").unwrap();
+            }
+        }
+    }
+    insta::assert_snapshot!("attach", output);
+}
+
+/// yaml-unist-parser's `getNodeDescription` in `helpers.ts`.
+fn describe_node(node: &Node, output: &mut String) {
+    let p = node.position;
+    writeln!(
+        output,
+        "{} ({}:{} ~ {}:{})",
+        node.kind.as_str(),
+        p.start.line,
+        p.start.column,
+        p.end.line,
+        p.end.column
+    )
+    .unwrap();
+}
+
+/// yaml-unist-parser's `stringifyNode` in `helpers.ts` at the attachment suite's depth.
+fn snapshot_attachment(ast: &Ast, parent: &Node, output: &mut String) {
+    let kind = parent.kind.as_str();
+    write!(output, "<{kind}").unwrap();
+    match &parent.kind {
+        NodeKind::Plain(value) => {
+            write!(output, " value={}", json_stringify(&value.to_lossy())).unwrap();
+        }
+        NodeKind::Directive { name, parameters } => write!(
+            output,
+            " name={} parameters={}",
+            json_stringify(name),
+            serde_json::json!(parameters)
+        )
+        .unwrap(),
+        _ => {}
+    }
+    output.push_str(">\n");
+    if let Some(content) = &parent.content {
+        for id in [content.tag, content.anchor].into_iter().flatten() {
+            let property = ast.get(id).unwrap();
+            let value = match &property.kind {
+                NodeKind::Tag(value) | NodeKind::Anchor(Some(value)) => json_stringify(value),
+                NodeKind::Anchor(None) => "undefined".to_owned(),
+                _ => panic!("expected content property"),
+            };
+            writeln!(output, "  <{} value={value} />", property.kind.as_str()).unwrap();
+        }
+    }
+    for (slot, ids) in [
+        ("leadingComment", parent.leading_comments.as_slice()),
+        (
+            "middleComment",
+            parent
+                .content
+                .as_ref()
+                .map_or(&[], |c| c.middle_comments.as_slice()),
+        ),
+        ("indicatorComment", parent.indicator_comment.as_slice()),
+        ("trailingComment", parent.trailing_comment.as_slice()),
+        ("endComment", parent.end_comments.as_slice()),
+    ] {
+        for &id in ids {
+            let NodeKind::Comment(value) = &ast.get(id).unwrap().kind else {
+                panic!("expected comment");
+            };
+            writeln!(output, "  <{slot} value={}>", json_stringify(value)).unwrap();
+        }
+    }
+    writeln!(output, "</{kind}>").unwrap();
 }
 
 /// yaml-unist-parser's `testCases` in `helpers.ts`.

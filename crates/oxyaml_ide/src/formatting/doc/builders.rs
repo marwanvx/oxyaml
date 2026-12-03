@@ -263,8 +263,8 @@ pub fn indent_if_break(contents: Doc, group_id: Option<GroupId>, negate: bool) -
     })
 }
 
-/// `join` from Prettier's `document/builders/join.js`.
-pub fn join(separator: &Doc, docs: impl IntoIterator<Item = Doc>) -> Doc {
+/// `join` from Prettier's `document/builders/join.js`, returning the joined parts for `fill`.
+pub fn join_parts(separator: &Doc, docs: impl IntoIterator<Item = Doc>) -> Vec<Doc> {
     let mut parts = Vec::new();
     for doc in docs {
         if !parts.is_empty() {
@@ -272,7 +272,12 @@ pub fn join(separator: &Doc, docs: impl IntoIterator<Item = Doc>) -> Doc {
         }
         parts.push(doc);
     }
-    Doc::array(parts)
+    parts
+}
+
+/// `join` from Prettier's `document/builders/join.js`.
+pub fn join(separator: &Doc, docs: impl IntoIterator<Item = Doc>) -> Doc {
+    Doc::array(join_parts(separator, docs))
 }
 
 /// `label` from Prettier's `document/builders/label.js`.

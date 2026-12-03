@@ -15,11 +15,15 @@ Running the same YAML and schema checks from the command line, for CI and pre-co
 - **THEN** the command prints a summary and exits with code 0
 
 ### Requirement: Machine output
-The command SHALL support `--format text|json|sarif`; SARIF output SHALL be accepted by GitHub code scanning.
+The command SHALL support `--format text|json|sarif`. JSON output SHALL be an array of `{"path", "diagnostics"}` objects in sorted path order using server diagnostic JSON; SARIF 2.1.0 output SHALL be accepted by GitHub code scanning.
+
+#### Scenario: JSON
+- **WHEN** `--format json` is used
+- **THEN** stdout is a JSON array of `{"path", "diagnostics"}` objects for every checked file (relative `/` path inside cwd) with `diagnostics` matching `textDocument/publishDiagnostics`
 
 #### Scenario: SARIF
 - **WHEN** `--format sarif` is used
-- **THEN** the output validates against the SARIF 2.1.0 schema
+- **THEN** stdout validates against SARIF 2.1.0 (`utf16CodeUnits`, `%SRCROOT%` in `originalUriBaseIds`, 1-based `region`, `<source>/<code>` `ruleId`, `level`, `message.text`, `tool.driver`)
 
 ### Requirement: Fast batch
 The command SHALL check files in parallel and reuse compiled schemas across files.
