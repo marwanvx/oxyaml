@@ -11,12 +11,20 @@ expression: result
     "hoverProvider": true,
     "definitionProvider": true,
     "documentSymbolProvider": true,
+    "codeLensProvider": {
+      "resolveProvider": false
+    },
     "documentLinkProvider": {},
     "renameProvider": {
       "prepareProvider": true
     },
     "foldingRangeProvider": true,
     "selectionRangeProvider": true,
+    "executeCommandProvider": {
+      "commands": [
+        "jumpToSchema"
+      ]
+    },
     "workspace": {
       "workspaceFolders": {
         "supported": true,

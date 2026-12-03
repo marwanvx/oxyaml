@@ -23,7 +23,9 @@ use lsp_server::{ErrorCode, Message, Notification, Request, RequestId, Response,
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
-use crate::routes::{HandlerResult, RequestRoute, notification_route, request_route};
+use crate::routes::{
+    BackgroundRequest, HandlerResult, RequestRoute, notification_route, request_route,
+};
 use crate::session::{InternalEvent, Session};
 use crate::settings_intake;
 
@@ -191,6 +193,7 @@ impl Scheduler {
             });
             return;
         };
+        let method_kind = LspRequestMethod::from(method.as_str());
         let token = self.responder.register(id.clone());
         match route {
             RequestRoute::Local(handler) => {
@@ -198,18 +201,36 @@ impl Scheduler {
                 self.responder.respond(id, result);
             }
             RequestRoute::Background(handler) => {
-                let snapshot = session.snapshot();
-                let responder = Arc::clone(&self.responder);
-                self.pool.execute(Box::new(move || {
-                    // Cancelled while queued: already answered, nothing to compute.
-                    if token.is_cancelled() {
-                        return;
-                    }
-                    let result = guarded(&method, &id, || handler(&snapshot, &token, params));
-                    responder.respond(id, result);
-                }));
+                if method_kind == LspRequestMethod::TextDocumentCodeLens
+                    && session.pulls_in_flight > 0
+                {
+                    session.defer_after_pull(Request { id, method, params }, token, handler);
+                    return;
+                }
+                self.dispatch_background(session, id, method, params, token, handler);
             }
         }
+    }
+
+    fn dispatch_background(
+        &self,
+        session: &Session,
+        id: RequestId,
+        method: String,
+        params: Value,
+        token: CancelToken,
+        handler: BackgroundRequest,
+    ) {
+        let snapshot = session.snapshot();
+        let responder = Arc::clone(&self.responder);
+        self.pool.execute(Box::new(move || {
+            // Cancelled while queued: already answered, nothing to compute.
+            if token.is_cancelled() {
+                return;
+            }
+            let result = guarded(&method, &id, || handler(&snapshot, &token, params));
+            responder.respond(id, result);
+        }));
     }
 
     pub(crate) fn notification(&self, session: &mut Session, notification: Notification) {
@@ -239,6 +260,20 @@ impl Scheduler {
         let _ = catch_handler("a response from the client", || {
             settings_intake::response(session, response);
         });
+        if session.pulls_in_flight == 0 {
+            for (request, token, handler) in session.take_pending_after_pull() {
+                if !token.is_cancelled() {
+                    self.dispatch_background(
+                        session,
+                        request.id,
+                        request.method,
+                        request.params,
+                        token,
+                        handler,
+                    );
+                }
+            }
+        }
         self.run_jobs(session, "a response from the client");
     }
 
@@ -250,6 +285,9 @@ impl Scheduler {
                     .upgrade()
                     .is_some_and(|state| Arc::ptr_eq(&state, &session.schemas))
                 {
+                    if session.schemas.catalog_non_empty() {
+                        session.maybe_refresh_code_lens();
+                    }
                     crate::diagnostics::revalidate_all(session);
                 }
             }

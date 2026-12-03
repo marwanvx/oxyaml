@@ -3,6 +3,8 @@
 //! Positions leave this crate as line and column in the negotiated encoding; inside, everything is bytes.
 
 mod anchors;
+pub mod code_lens;
+pub mod commands;
 pub mod completion;
 pub mod cursor;
 pub mod definition;

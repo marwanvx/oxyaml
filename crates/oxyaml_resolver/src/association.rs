@@ -115,6 +115,28 @@ impl Associations {
             .filter(move |id| seen.insert(*id))
     }
 
+    /// Configured `yaml.schemas` entries after URI resolution (`configureSchemas`).
+    #[must_use]
+    pub fn configured_registrations(
+        settings: &Settings,
+        workspace: &Workspace,
+    ) -> Vec<Registration> {
+        settings
+            .schemas
+            .iter()
+            .map(|entry| Registration {
+                uri: configured_schema_uri(
+                    workspace,
+                    &entry.uri,
+                    settings.kubernetes_version.as_deref(),
+                    Source::Settings,
+                ),
+                file_match: entry.file_match.clone(),
+                priority: Priority::SETTINGS,
+            })
+            .collect()
+    }
+
     /// `updateConfiguration`: detection exclusions, client associations, settings and then the catalog.
     #[must_use]
     pub fn from_configuration(
@@ -128,16 +150,7 @@ impl Associations {
             file_match: settings.disable_schema_detection.clone(),
             priority: Priority::DETECTION_DISABLED,
         });
-        let configured = settings.schemas.iter().map(|entry| Registration {
-            uri: configured_schema_uri(
-                workspace,
-                &entry.uri,
-                settings.kubernetes_version.as_deref(),
-                Source::Settings,
-            ),
-            file_match: entry.file_match.clone(),
-            priority: Priority::SETTINGS,
-        });
+        let configured = Self::configured_registrations(settings, workspace);
         let mut associations = Self::new(
             disabled
                 .into_iter()

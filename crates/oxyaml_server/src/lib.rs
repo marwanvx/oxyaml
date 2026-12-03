@@ -6,6 +6,7 @@
 
 mod cancel;
 mod capabilities;
+mod code_lens;
 mod completion;
 mod diagnostics;
 mod document_sync;

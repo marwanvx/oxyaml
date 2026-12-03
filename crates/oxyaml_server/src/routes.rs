@@ -4,6 +4,7 @@ use gen_lsp_types::{LspNotificationMethod, LspRequestMethod};
 use serde_json::Value;
 
 use crate::cancel::CancelToken;
+use crate::code_lens;
 use crate::completion;
 use crate::diagnostics;
 use crate::document_sync;
@@ -67,6 +68,15 @@ pub(crate) fn request_route(method: LspRequestMethod<'_>) -> Option<RequestRoute
     }
     if method == LspRequestMethod::TextDocumentDocumentLink {
         return Some(RequestRoute::Background(navigation::document_link));
+    }
+    if method == LspRequestMethod::TextDocumentCodeLens {
+        return Some(RequestRoute::Background(code_lens::code_lens));
+    }
+    if method == LspRequestMethod::CodeLensResolve {
+        return Some(RequestRoute::Background(code_lens::code_lens_resolve));
+    }
+    if method == LspRequestMethod::WorkspaceExecuteCommand {
+        return Some(RequestRoute::Background(code_lens::execute_command));
     }
     if method == LspRequestMethod::Custom("yaml/get/jsonSchema") {
         return Some(RequestRoute::Background(schema_protocol::get_schema));
