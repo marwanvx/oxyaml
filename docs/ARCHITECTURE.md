@@ -115,7 +115,7 @@ The single home of external dependency choices. Add a row before adding a depend
 ## Repository tooling
 - Toolchain: pinned in `rust-toolchain.toml` (also `rust-version` in `Cargo.toml`); bumped by a deliberate PR.
   Build profiles and their use: comments in `Cargo.toml`.
-- CI: `cargo xtask ci` on Linux, macOS and Windows, plus cargo-deny and typos jobs; actions pinned by SHA.
+- CI: `cargo xtask ci` on Linux (x86-64 and arm64), macOS and Windows, plus cargo-deny and typos jobs; actions pinned by SHA.
   Fuzzing runs as a scheduled Linux job (from M1). Dependabot updates cargo and actions only; the
   oracle pin moves only by a deliberate change and re-recording.
 - `tools/oracle`: pinned yls with a committed lockfile (`npm ci --prefix tools/oracle`).
