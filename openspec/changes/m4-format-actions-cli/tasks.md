@@ -25,4 +25,4 @@
 - [x] 3.4 Throughput against the oracle via the parity harness on 10,000 corpus files; verify STATUS.md updated with numbers from `time oxyaml check tools/corpus/data` and `node tools/parity/run.mjs`.
 
 ## 4. Status
-- [ ] 4.1 Parity per category and token use; verify STATUS.md updated with numbers from `node tools/parity/run.mjs`.
+- [x] 4.1 Parity per category and token use; verify STATUS.md updated with numbers from `node tools/parity/run.mjs`.

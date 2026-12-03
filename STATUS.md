@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4: fix CI on macOS/Windows/typos/parity, then 4.1 and close the milestone
+Current milestone: **M5 `m5-release`**. Next action: re-plan M5 (design.md/tasks.md Draft check against openspec/specs/), then its first task group
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
@@ -81,32 +81,32 @@ Policy (2026-12-03): no 1 h gates. The scheduled CI job fuzzes; every hang or cr
 
 ## Parity
 
-M3 release parity (2026-12-03). The `all` column is from this worktree. The `full` column uses the supplied
-results from `main`. Every entry is 100%. Build with `cargo build --release` before replaying either set.
+M4 release parity (2026-12-03), every category, `cargo build --release` first:
 
 ```sh
 node tools/parity/run.mjs --set all --replay -- target/release/oxyaml --stdio
-node tools/parity/run.mjs --set full --replay --category completion --category hover \
-  --category definition --category rename --category links -- target/release/oxyaml --stdio
+node tools/parity/run.mjs --set full --replay -- target/release/oxyaml --stdio
 ```
 
 | Category | all | full |
 |---|---:|---:|
-| completion | 793/793 | 3,953/3,953 |
-| completion-core | 793/793 | 3,953/3,953 |
-| hover | 793/793 | 3,953/3,953 |
-| definition | 793/793 | 3,953/3,953 |
-| rename | 793/793 | 3,953/3,953 |
-| links | 793/793 | 3,953/3,953 |
+| diagnostics | 793/793 | 3,953/3,953 |
+| syntax-diagnostics | 754/754 | 2,860/2,860 |
+| schema-diagnostics | — | 1,093/1,093 |
+| style-diagnostics | 793/793 | not recorded |
+| completion, completion-core, hover, definition, rename, links | 793/793 each | 3,953/3,953 each |
+| symbols, folding, selection | 793/793 each | 3,953/3,953 each |
+| formatting (default, custom, disabled) | 793/793 | 3,953/3,953 |
+| on-type | 793/793 | 3,953/3,953 |
+| code-actions | 793/793 | 3,953/3,953 |
+| code-lens | 793/793 | 3,953/3,953 |
+| schema-protocol, lifecycle | 4/4, 3/3 | 4/4, 3/3 |
 
-The same `all` replay passed diagnostics, folding, selection, style-diagnostics and symbols at 793/793 each,
-syntax-diagnostics at 754/754, schema-protocol at 4/4 and lifecycle at 3/3. Oxyaml emitted 803 style diagnostics.
-
-Earlier `full` replays (2026-12-02) had 100% syntax-diagnostics, symbols, folding and selection, and 4/4
-schema-protocol (`cargo build && node tools/parity/run.mjs --set full --replay -- target/debug/oxyaml --stdio`).
-Schema-diagnostics reached 1,093/1,093 with
-`node tools/parity/run.mjs --set full --replay --category schema-diagnostics -- target/release/oxyaml --stdio`.
-All 710 harvested yls schema fixtures matched (`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
+Formatter vs the oracle's Prettier 3.10.1 on every variant (`cargo build --release -p oxyaml_ide --example format_probe`,
+`node tools/parity/format-probe.mjs target/release/examples/format_probe`): 793/793 and 3,953/3,953 per variant, same
+rejected files (101 and 97); default on `all` 79 ms vs Prettier's 1,177 ms. Prettier's own YAML tests: 1,432/1,432
+(`cargo test -p oxyaml_ide --test prettier_yaml`). All 710 harvested yls schema fixtures match
+(`cargo test -p oxyaml_ide --test yls_schema_fixtures`).
 
 ## Token use per milestone
 
@@ -116,3 +116,4 @@ All 710 harvested yls schema fixtures matched (`cargo test -p oxyaml_ide --test 
 | M1 | not recorded | not recorded | — |
 | M2 | owner to fill from `/cost` | — | — |
 | M3 | see `/cost` (not available to agents) | — | 3.1 ~293k + 3.2 ~277k tokens (gpt-6.2-sol xhigh), 5.1 ~2.6M session tokens through CI (~86k excluding cached input) |
+| M4 | see `/cost` | — | ~1.9M tokens over 11 gpt-6.2-sol xhigh runs (3 cut short by the usage limit); agy (Gemini 4 Hydrogen) 8 runs, no token report |
