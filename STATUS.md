@@ -50,6 +50,9 @@ takes 4.4 s of the 5 s, of which the CircleCI tests (modeline schema on raw.gith
 run) take 1.6–1.8 s and five Kestra schemas take about 1.1 s CPU each to compile (in parallel: 1.5 s wall). See M5 work
 below.
 
+## Audit 2026-12-03 (after M4)
+Whole-repo audit; all 15 findings fixed and merged (`62f48f0f`), each with a regression test; full parity unchanged (100% every recorded category; a 7-file code-actions timeout burst under load re-ran clean). Measured (`oxyaml check`, release, schemas off): a 50k-key flat map 48.8 s → 0.14 s; a 540 KB one-line flow map 40 s → 0.21 s; cached-catalog startup 355 → 84 ms. New intentional differences: docs/DIFFERENCES.md rows 18–23. Remaining: a schema fetch already in flight holds one fetch worker until its 20 s timeout; top-down multi-edit didChange still rebuilds the line index per edit.
+
 ## Open performance work (M5)
 - **CLI throughput** (M4 numbers above): 16× vs the 50× budget. A fresh run refetches remote modeline schemas and recompiles every schema; use the disk cache when fresh and cache compiled schemas, then find the serial wait (wall 5 s vs 7.5 s CPU on 6 threads).
 - **Schema load** (M2 numbers above): open→diag on small is ~600 ms, almost all of it compiling the 665 KB Kubernetes schema on
