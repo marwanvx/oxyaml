@@ -271,7 +271,8 @@ const pct = (s) => (s.total ? Number(((100 * s.passed) / s.total).toFixed(1)) : 
 function writeBaseline(summary) {
   const base = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath, 'utf8')) : { sets: {} };
   base.oracleVersion = oracleVersion;
-  base.sets[opts.set] = Object.fromEntries(summary.map((s) => [s.category, { passed: s.passed, total: s.total, percent: pct(s) }]));
+  // A category at 0 passed cannot regress, so it is left out until it passes something (--self-test needs that).
+  base.sets[opts.set] = Object.fromEntries(summary.filter((s) => s.passed > 0).map((s) => [s.category, { passed: s.passed, total: s.total, percent: pct(s) }]));
   base.sets = Object.fromEntries(Object.keys(base.sets).sort().map((k) => [k, base.sets[k]]));
   writeJson(baselinePath, base);
   console.log('wrote ' + path.relative(repoRoot, baselinePath) + ' for set ' + opts.set);

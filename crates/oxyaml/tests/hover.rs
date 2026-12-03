@@ -64,8 +64,26 @@ fn hover_returns_schema_markdown_and_anchor_content() {
         "textDocument/hover",
         &json!({"textDocument": {"uri": URI}, "position": {"line": 0, "character": 2}}),
     );
+    // yls lowercases Windows file paths in the source link.
+    let result = if cfg!(windows) {
+        let mut r = res["result"].clone();
+        r["contents"]["value"] = Value::from(
+            r["contents"]["value"]
+                .as_str()
+                .unwrap_or_default()
+                .to_lowercase(),
+        );
+        r
+    } else {
+        res["result"].clone()
+    };
+    let schema_uri = if cfg!(windows) {
+        schema_uri.to_lowercase()
+    } else {
+        schema_uri
+    };
     assert_eq!(
-        res["result"],
+        result,
         json!({
             "contents": {
                 "kind": "markdown",

@@ -9,3 +9,7 @@ extend-exclude = [
   "**/snapshots/",
   "crates/oxyaml_resolver/tests/glob_cases.json",
 ]
+
+[default]
+# yls test inputs mark the cursor inside a word, e.g. "post|i|nstall".
+extend-ignore-re = ["\\|[A-Za-z]\\|[A-Za-z]+"]
