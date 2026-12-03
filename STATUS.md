@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: 4.2 Implement the plan; verify `cargo bench -p oxyaml_benchmark` and parse ≤ 20 ms on big, syntax parity unchanged.
+Current milestone: **M5 `m5-release`**. Next action: owner decisions before the rest of M5: (1) parse budget, option A (tune + per-document reparse, parse-only budget ≤ 100 ms) or B (parser rewrite for 20 ms), see docs/notes/m5-parse.md; groups 4 and 5 wait on it; (2) a test pre-release tag for 6.3/6.4; (3) reserving `oxyaml` on npm/PyPI (6.6) and PyPI trusted publishing; (4) upstream editor PRs (7.4) and launch posts (8.2)
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
