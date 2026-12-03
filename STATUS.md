@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: M5 1.2 (CI speed: mold, sccache, arm runner)
+Current milestone: **M5 `m5-release`**. Next action: M5 1.2/1.3 in flight; then 2.2 (bench-gate workflow) and 3.1
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
