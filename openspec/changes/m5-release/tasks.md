@@ -24,7 +24,7 @@
 - [ ] 5.2 Allocator choice (Decision 6); verify peak RSS small ≤ 20 MB, big ≤ 150 MB with `drive.mjs` and no latency budget lost.
 
 ## 6. Release pipeline
-- [ ] 6.1 `dist init` with the distribution-spec targets, installers (shell, powershell, npm, homebrew), sha256 checksums and GitHub artifact attestations; verify a dry-run release on a tag in a fork/branch.
+- [x] 6.1 `dist init` with the distribution-spec targets, installers (shell, powershell, npm, homebrew), sha256 checksums and GitHub artifact attestations; verify a dry-run release on a tag in a fork/branch.
 - [ ] 6.2 PyPI wheel via maturin `bindings = "bin"`; verify `uvx oxyaml --version`.
 - [ ] 6.3 winget manifest; verify `winget install` from the manifest on Windows CI.
 - [ ] 6.4 Install smoke tests on Linux/macOS/Windows in CI; verify each installer.
