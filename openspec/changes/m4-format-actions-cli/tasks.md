@@ -1,8 +1,7 @@
-> Draft — re-plan at milestone start against the archived specs and the M0 parser decision.
-
 # Tasks
 
 ## 1. Formatting
+- [ ] 1.0 Add parity categories `formatting`, `on-type`, `code-actions`, `code-lens` and record the oracle; verify `node tools/parity/run.mjs --set all --category formatting` records results.
 - [ ] 1.1 Evaluate `pretty_yaml` against the oracle's Prettier output on the corpus; adopt it with adjustments or write our printer, and record the decision in design.md; verify the formatting parity category meets its gate in docs/PLAN.md.
 - [ ] 1.2 On-type formatting; verify on-type parity on yls fixtures.
 

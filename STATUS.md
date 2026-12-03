@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M4 `m4-format-actions-cli`**. Next action: start M4 m4-format-actions-cli
+Current milestone: **M4 `m4-format-actions-cli`**. Next action: M4 re-planned (design.md/tasks.md final); start task 1.0 (parity categories + oracle recording), then 1.1
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).

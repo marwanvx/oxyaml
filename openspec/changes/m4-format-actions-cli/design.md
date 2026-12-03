@@ -1,23 +1,33 @@
-> Draft — re-plan at milestone start against the archived specs and the M0 parser decision.
-
 # Design
 
 ## Context
-See proposal.md. yls formats through Prettier's YAML printer (services/yamlFormatter.ts) and on-type through
-yamlOnTypeFormatting.ts; code actions in yamlCodeActions.ts, lens in yamlCodeLens.ts.
+See proposal.md. yls 2.0.0 (oracle, source in `tools/oracle/node_modules/yaml-language-server/out/src/languageservice/services/`):
+- `yamlFormatter.js`: Prettier 3.10.1 (`parser: yaml`) over the whole text; options `tabWidth` (`tabWidth || tabSize`), `singleQuote`,
+  `bracketSpacing`, `proseWrap` (always/never, else preserve), `printWidth`, `trailingComma` (false → none, else all). One edit replacing
+  the whole document, none when output equals input, none when `yaml.format.enable` is false, none on any Prettier error.
+- `yamlOnTypeFormatting.js`: 40 lines, only `ch === "\n"`; four text rules (indent after `:`, `|` indent, `- ` continuation).
+- `yamlCodeActions.js`: 8 sources, driven by the request's diagnostics (and range for string→block): jump to schema (only if client
+  supports `showDocument`), tab→space (one line, all lines), delete unused anchor, convert to boolean, flow→block (`FlowStyleRewriter`),
+  string→folded/literal block (`BlockStringRewriter`), fix map key order (CST sort), enum/property quick fixes.
+- `yamlCodeLens.js`: one lens per schema URL per document, command `JumpToSchema`; `resolveCodeLens` is identity.
 
 ## Goals / Non-Goals
-**Goals:** formatting equal to the oracle's on the corpus (gate: docs/PLAN.md); a CLI that shares the engine. **Non-Goals:** our own style choices.
+**Goals:** results equal to the oracle's on the corpus (gates: docs/PLAN.md); a CLI sharing the engine. **Non-Goals:** our own style choices.
 
 ## Decisions
-1. **Formatter:** first measure `pretty_yaml` (Prettier-style, used by dprint and malva) against Prettier output
-   on the corpus; adopt it if patching it can reach the formatting gate in docs/PLAN.md; otherwise write a printer
-   over our tree.
-   Alternative: Biome's YAML formatter (100% Prettier-compatible, but its crates are unstable to depend on).
-2. **CLI:** `clap`, `ignore` (gitignore-aware walking), `rayon` for parallel checks; SARIF 2.1.0 through `serde-sarif` or
-   hand-written types, decided here. Positions come from `LineIndex` (oxyaml_syntax). Versions: docs/ARCHITECTURE.md.
-3. **CLI config:** `.oxyaml.toml` with the same keys as `yaml.*` (schemas, customTags, kubernetesVersion, …), parsed by
-   oxyaml_settings into the same `Settings` the server uses.
+1. **Formatter:** the oracle is Prettier's YAML printer, so the gate is byte equality with it. Task 1.1 measures `pretty_yaml` (0.6) against
+   `prettier.format` on the corpus (script in `tools/parity`, oracle's Prettier from `tools/oracle/node_modules`); adopt it if its
+   mismatch classes are patchable up to the gate, otherwise write a printer over our CST. Decide from the measured classes, not by guess.
+   Alternative: Biome's YAML formatter (unstable crates).
+2. **On-type, code actions, lens:** direct ports of the four files above; code actions take the diagnostics the client sends (as yls),
+   edits built by one shared helper (`createWorkspaceEdit` equivalent). Rewriters (`flow-style-rewriter`, `block-string-rewriter`) are
+   ported with their tests. Commands (`JumpToSchema` etc.) go through `workspace/executeCommand`: check capabilities in `yamlServerInit.js`.
+3. **CLI:** `clap`, `ignore` (gitignore-aware walking), `rayon` for parallel checks; SARIF 2.1.0 hand-written types if `serde-sarif`
+   is not maintained (decide in 3.2). Positions via `LineIndex`. Versions: docs/ARCHITECTURE.md.
+4. **CLI config:** `.oxyaml.toml` with the same keys as `yaml.*`, parsed by oxyaml_settings into the server's `Settings`.
+5. **Parity categories:** add `formatting` (several option sets per file), `on-type`, `code-actions` (request with the oracle's own
+   diagnostics for the file, plus whole-file range), `code-lens` to `tools/parity/categories/`; record the oracle first.
 
 ## Risks / Trade-offs
-- [Prettier YAML quirks] → keep a fixture per quirk; list deliberate deviations in docs/DIFFERENCES.md.
+- Prettier YAML quirks (comments, long flow collections, prose wrap) → one fixture per quirk; deliberate deviations in docs/DIFFERENCES.md.
+- Formatting is the largest unknown: 1.1 is a measurement gate; if the gate is out of reach with `pretty_yaml`, split the printer work into its own task group.
