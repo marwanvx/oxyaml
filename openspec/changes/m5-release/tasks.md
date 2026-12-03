@@ -32,7 +32,7 @@
 - [ ] 6.6 Reserve the name `oxyaml` on crates.io, npm and PyPI (public: needs the owner's OK); verify each registry shows the name.
 
 ## 7. Editors
-- [ ] 7.1 `editors/vscode`: platform-specific VSIX bundling the binary, `yaml.*` settings like redhat.vscode-yaml, coexistence check; verify both VS Code scenarios on a clean profile.
+- [x] 7.1 `editors/vscode`: platform-specific VSIX bundling the binary, `yaml.*` settings like redhat.vscode-yaml, coexistence check; verify both VS Code scenarios on a clean profile.
 - [ ] 7.2 `editors/zed`: extension downloading the release binary; verify in Zed.
 - [x] 7.3 Claude Code plugin registering `oxyaml --stdio`; verify the Claude Code scenario.
 - [ ] 7.4 Docs for Neovim (lspconfig + mason), Helix, Sublime, Emacs; open upstream PRs (mason-registry, nvim-lspconfig doc, helix languages docs); verify each PR link in STATUS.md.

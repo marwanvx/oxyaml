@@ -1,0 +1,14 @@
+{
+  "name": "vscode-yaml",
+  "displayName": "YAML",
+  "description": "Test stub for redhat.vscode-yaml coexistence verification",
+  "version": "2.0.0",
+  "publisher": "redhat",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:yaml"
+  ]
+}
