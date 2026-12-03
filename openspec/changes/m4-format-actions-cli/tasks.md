@@ -2,7 +2,8 @@
 
 ## 1. Formatting
 - [x] 1.0 Add parity categories `formatting`, `on-type`, `code-actions`, `code-lens` and record the oracle; verify `node tools/parity/run.mjs --set all --category formatting` records results.
-- [ ] 1.1 Evaluate `pretty_yaml` against the oracle's Prettier output on the corpus; adopt it with adjustments or write our printer, and record the decision in design.md; verify the formatting parity category meets its gate in docs/PLAN.md.
+- [x] 1.1 Evaluate `pretty_yaml` against the oracle's Prettier output on the corpus; decision (design.md Decision 1, docs/notes/m4-format-probe.md): own printer, tuned `pretty_yaml` reached 94.3% default and 90.9% custom against the 98% gate.
+- [ ] 1.1b Own formatter over our CST (comment ownership, block-scalar content, flow fit, quotes, prose wrap) behind `textDocument/formatting` with `yaml.format.*`; split into smaller tasks first (one feature per agent); verify `node tools/parity/run.mjs --set all --category formatting --replay -- target/release/oxyaml --stdio` and full ≥ 98% per variant.
 - [ ] 1.2 On-type formatting; verify on-type parity on yls fixtures.
 
 ## 2. Code actions and lens
