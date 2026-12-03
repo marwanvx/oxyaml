@@ -5,7 +5,9 @@ edition = "2024"
 publish = false
 
 [dependencies]
-pretty_yaml = "=0.6.0"
+oxyaml_syntax = { path = "../../crates/oxyaml_syntax" }
+pretty_yaml = { version = "=0.6.0", path = "vendor/pretty_yaml" }
 yaml_parser = "=0.3.0"
 
 [workspace]
+exclude = ["vendor/pretty_yaml"]

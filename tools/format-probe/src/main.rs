@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+use std::collections::BTreeSet;
 use std::env;
 use std::error::Error;
 use std::fs;
@@ -8,13 +9,23 @@ use std::panic;
 use std::path::Path;
 use std::time::Instant;
 
+use oxyaml_syntax::{ParseOptions, parse_with};
 use pretty_yaml::config::{DashSpacing, FormatOptions, ProseWrap, Quotes};
 use pretty_yaml::format_text;
 use yaml_parser::{SyntaxError, SyntaxKind, SyntaxToken};
 
 fn main() -> Result<(), Box<dyn Error>> {
+    let args: Vec<_> = env::args().skip(1).collect();
+    let mut paths = String::new();
+    io::stdin().read_to_string(&mut paths)?;
+    if let [mode, corpus] = args.as_slice()
+        && mode == "--syntax-errors"
+    {
+        return syntax_errors(Path::new(corpus), &paths);
+    }
+
     let [corpus, output, indent_width, print_width, single_quote, bracket_spacing, prose_wrap, trailing_comma]: [String; 8] =
-        env::args().skip(1).collect::<Vec<_>>().try_into().map_err(|_| {
+        args.try_into().map_err(|_| {
             "expected corpus, output, indent width, print width, single quote, bracket spacing, prose wrap, trailing comma"
         })?;
     let mut options = FormatOptions::default();
@@ -44,8 +55,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     options.language.ignore_comment_directive = "prettier-ignore".into();
 
-    let mut paths = String::new();
-    io::stdin().read_to_string(&mut paths)?;
     for path in paths.split_terminator('\0') {
         let text = fs::read_to_string(Path::new(&corpus).join(path))?;
         let start = Instant::now();
@@ -65,6 +74,22 @@ fn main() -> Result<(), Box<dyn Error>> {
             Err(_) => "panic",
         };
         println!("{status}\t{nanos}");
+    }
+    Ok(())
+}
+
+fn syntax_errors(corpus: &Path, paths: &str) -> Result<(), Box<dyn Error>> {
+    let options = ParseOptions::default();
+    for path in paths.split_terminator('\0') {
+        let source = fs::read_to_string(corpus.join(path))?;
+        let parsed = parse_with(&source, &options, Some(&source));
+        let codes: BTreeSet<_> = parsed
+            .documents
+            .iter()
+            .flat_map(|doc| &doc.errors)
+            .map(|error| error.code.as_str())
+            .collect();
+        println!("{}", codes.into_iter().collect::<Vec<_>>().join(","));
     }
     Ok(())
 }

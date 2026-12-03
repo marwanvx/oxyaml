@@ -42,6 +42,8 @@ const inputs = paths.map((rel) => ({
   recorded: JSON.parse(fs.readFileSync(path.join(recordingRoot, `${rel}.json`), 'utf8')),
 }));
 const expectedOnly = binary === '--expected-only';
+const syntaxErrors = expectedOnly ? [] : runProbe(['--syntax-errors', corpusRoot])
+  .map((codes) => codes ? codes.split(',') : []);
 
 for (const name of variant ? [variant] : Object.keys(variants)) {
   const options = { ...defaults, ...variants[name] };
@@ -79,12 +81,9 @@ for (const name of variant ? [variant] : Object.keys(variants)) {
 
   if (!expectedOnly) {
     const { tabWidth, printWidth, singleQuote, bracketSpacing, proseWrap, trailingComma } = options;
-    const result = spawnSync(path.resolve(binary), [corpusRoot, actualDir, ...[
+    const statuses = runProbe([corpusRoot, actualDir, ...[
       tabWidth, printWidth, singleQuote, bracketSpacing, proseWrap, trailingComma,
-    ].map(String)], { input: `${paths.join('\0')}\0`, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], timeout: 120_000 });
-    if (result.error || result.status !== 0) throw result.error ?? new Error(`probe failed: ${result.signal ?? result.status}`);
-    const statuses = result.stdout.trimEnd().split('\n');
-    if (statuses.length !== paths.length) throw new Error('invalid probe results');
+    ].map(String)]);
     for (const [index, { rel, source }] of inputs.entries()) {
       const [status, nanos] = statuses[index].split('\t');
       const rustMs = Number(nanos) / 1e6;
@@ -100,6 +99,11 @@ for (const name of variant ? [variant] : Object.keys(variants)) {
       row.match = status !== 'panic' && actual.equals(expected);
       // A known-invalid input gets no edit in the replay. Keep the unguarded score and status above.
       row.guardedMatch = row.match || Boolean(row.prettierError);
+      row.oxyamlSyntaxErrors = syntaxErrors[index];
+      const sourceMatches = expected.equals(Buffer.from(source));
+      row.localGuardedMatch = row.oxyamlSyntaxErrors.length ? sourceMatches : row.match;
+      row.localGuardedWithoutDuplicateKeysMatch = row.oxyamlSyntaxErrors.some((code) => code !== 'DUPLICATE_KEY')
+        ? sourceMatches : row.match;
     }
   }
 
@@ -115,6 +119,10 @@ for (const name of variant ? [variant] : Object.keys(variants)) {
       ...(!expectedOnly ? {
         rustMs: time('rustMs'),
         matches: count((r) => r.match), guardedMatches: count((r) => r.guardedMatch),
+        localGuardedMatches: count((r) => r.localGuardedMatch),
+        localGuardedWithoutDuplicateKeysMatches: count((r) => r.localGuardedWithoutDuplicateKeysMatch),
+        oxyamlOnlyRejected: count((r) => !r.prettierError && r.oxyamlSyntaxErrors.length),
+        prettierOnlyRejected: count((r) => r.prettierError && !r.oxyamlSyntaxErrors.length),
         changedOnRejection: count((r) => r.prettierError && r.status === 'changed'),
         rustRejected: count((r) => r.status === 'syntax-error'),
         panics: count((r) => r.status === 'panic'),
@@ -125,6 +133,16 @@ for (const name of variant ? [variant] : Object.keys(variants)) {
   fs.writeFileSync(path.join(run, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
   fs.writeFileSync(path.join(run, 'files.json'), `${JSON.stringify([...rows.values()], null, 2)}\n`);
   console.log(JSON.stringify(summary));
+}
+
+function runProbe(args) {
+  const result = spawnSync(path.resolve(binary), args, {
+    input: `${paths.join('\0')}\0`, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], timeout: 120_000,
+  });
+  if (result.error || result.status !== 0) throw result.error ?? new Error(`probe failed: ${result.signal ?? result.status}`);
+  const lines = result.stdout.split('\n');
+  if (lines.pop() !== '' || lines.length !== paths.length) throw new Error('invalid probe results');
+  return lines;
 }
 
 function dump(directory, relative, text) {

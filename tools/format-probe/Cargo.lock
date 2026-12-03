@@ -3,6 +3,12 @@
 version = 4
 
 [[package]]
+name = "bumpalo"
+version = "3.20.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+
+[[package]]
 name = "countme"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -24,15 +30,22 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 name = "oxyaml-format-probe"
 version = "0.0.0"
 dependencies = [
+ "oxyaml_syntax",
  "pretty_yaml",
  "yaml_parser",
 ]
 
 [[package]]
+name = "oxyaml_syntax"
+version = "0.0.0"
+dependencies = [
+ "bumpalo",
+ "text-size",
+]
+
+[[package]]
 name = "pretty_yaml"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f5db2b0044c0dae209c173c6049f210c9449092b07304c9c8b8d555c606e93e"
 dependencies = [
  "rowan",
  "tiny_pretty",
