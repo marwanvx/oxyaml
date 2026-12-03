@@ -19,7 +19,7 @@ const TASKS: &[(&str, &str)] = &[
     ),
     (
         "done",
-        "<task-id> -m <msg> [--next <text>] [--no-push]: ci + parity replay, tick, STATUS.md, commit, push",
+        "<task-id> -m <msg> [--next <text>] [--no-push]: verify, tick, update STATUS.md, commit on a task branch, open a PR with auto-merge",
     ),
     (
         "gc",

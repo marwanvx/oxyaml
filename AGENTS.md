@@ -12,7 +12,7 @@ Session start: this file → [CONTRIBUTING.md](CONTRIBUTING.md) → `STATUS.md` 
 |---|---|
 | Everything CI checks per task (lint, fmt, clippy `-D warnings`, tests) | `cargo xtask ci` |
 | Repo checks only (deps table, DIFFERENCES tests, LSP literals, stale paths, pinned actions) | `cargo xtask lint` |
-| Finish a task: ci + parity replay, tick, STATUS.md "Next action", commit, push | `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]` |
+| Finish a task: ci + parity replay, tick, update STATUS.md, commit to a task branch, and open or reuse a PR with auto-merge | `cargo xtask done <task-id> -m "<message>" [--next "<text>"] [--no-push]` |
 | Prune stale workspace build and incremental units (> 30 min) across worktrees | `cargo xtask gc` |
 | Corpus-wide Rust tests (CI parity job) | `cargo test -p <crate> -- --ignored` |
 | Instruction-count benchmarks (valgrind; setup: tools/bench/README.md) | `cargo bench -p oxyaml_benchmark`; vs a commit: `tools/bench/compare.sh <base>` |
