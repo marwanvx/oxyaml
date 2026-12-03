@@ -17,4 +17,4 @@
 - [x] 4.2 Document links (yamlLinks.js); verify the links category (until 1.1 lands: oracle LSP comparison over set all, 793/793).
 
 ## 5. Status
-- [ ] 5.1 Completion/hover latency, parity per category and token use; verify STATUS.md updated with numbers from `node tools/bench/drive.mjs` and `node tools/parity/run.mjs`.
+- [x] 5.1 Completion/hover latency, parity per category and token use; verify STATUS.md updated with numbers from `node tools/bench/drive.mjs` and `node tools/parity/run.mjs`.
