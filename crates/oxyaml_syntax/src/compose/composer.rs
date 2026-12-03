@@ -3,8 +3,7 @@
 
 use super::compose_doc::compose_doc;
 use super::resolve_end::resolve_end;
-use super::{Pos, Sink};
-use crate::ParseOptions;
+use super::{Pos, Profile, Sink};
 use crate::cst;
 use crate::doc::{Directives, YamlDocument};
 use crate::errors::{self, ErrorCode};
@@ -48,7 +47,7 @@ fn parse_prelude(prelude: &[&str]) -> (String, bool) {
 }
 
 struct Composer<'t, 'o> {
-    options: &'o ParseOptions,
+    options: Profile<'o>,
     max_depth: usize,
     directives: Directives,
     prelude: Vec<&'t str>,
@@ -64,13 +63,13 @@ pub(crate) fn compose<'t>(
     tokens: &[cst::Node<'t>],
     force_doc: bool,
     end_offset: usize,
-    options: &ParseOptions,
+    options: Profile<'_>,
     max_depth: usize,
 ) -> Vec<YamlDocument> {
     let mut c = Composer {
         options,
         max_depth,
-        directives: Directives::new(options.version),
+        directives: Directives::new(options.settings.version),
         prelude: Vec::new(),
         sink: Sink::new(text),
         at_directives: false,
@@ -203,7 +202,7 @@ impl<'t> Composer<'t, '_> {
                 let (end_comment, end_offset) = resolve_end(
                     d.end.as_deref(),
                     d.offset + d.source.len(),
-                    false,
+                    self.options.options.strict,
                     &mut self.sink,
                 );
                 self.decorate(&mut doc, true);

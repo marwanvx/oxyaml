@@ -3,8 +3,7 @@
 use super::compose_node::{compose_empty_node, compose_node};
 use super::resolve_end::resolve_end;
 use super::resolve_props::{Next, PropsOpts, resolve_props};
-use super::{Ctx, Pos, Sink, Thrown, node_offset};
-use crate::ParseOptions;
+use super::{Ctx, Pos, Profile, Sink, Thrown, node_offset};
 use crate::cst::{self, Ty};
 use crate::doc::{Directives, YamlDocument};
 use crate::errors::{self, ErrorCode};
@@ -14,7 +13,7 @@ use crate::schema::Schema;
 /// `composeDoc(options, directives, { offset, start, value, end }, onError)`. `stream` is the composer's
 /// stream-level directives, which `new Document` advances with `atDocument()`.
 pub(crate) fn compose_doc(
-    options: &ParseOptions,
+    profile: Profile<'_>,
     stream: &mut Directives,
     token: &cst::Document<'_>,
     sink: &mut Sink<'_>,
@@ -25,15 +24,21 @@ pub(crate) fn compose_doc(
     let version = if directives.yaml.explicit {
         directives.yaml.version
     } else {
-        options.version
+        profile.settings.version
     };
     directives.yaml.version = version;
     let mut ctx = Ctx {
         at_key: false,
         at_root: true,
         directives: directives.clone(),
-        schema: Schema::new(version, &options.custom_tags),
-        strict: false,
+        schema: Schema::with_options(
+            version,
+            &profile.settings.custom_tags,
+            profile.yls,
+            profile.options.merge,
+        ),
+        options: profile.options,
+        keep_scalar_source: !profile.yls,
         depth: 0,
         max_depth,
     };

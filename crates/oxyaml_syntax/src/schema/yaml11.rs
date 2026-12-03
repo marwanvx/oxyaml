@@ -51,6 +51,32 @@ pub(crate) fn binary(src: &JsString) -> Vec<u8> {
     out
 }
 
+/// `schema/yaml-1.1/binary.js` in the Prettier bundle uses the Web `atob` decoder.
+pub(crate) fn browser_binary(src: &JsString) -> Result<Vec<u8>, &'static str> {
+    let units: Vec<_> = src
+        .to_units()
+        .into_iter()
+        .filter(|unit| !matches!(unit, 9 | 10 | 12 | 13 | 32))
+        .collect();
+    let mut data = units.as_slice();
+    if data.len().is_multiple_of(4) {
+        data = data
+            .strip_suffix(&[61, 61])
+            .or_else(|| data.strip_suffix(&[61]))
+            .unwrap_or(data);
+    }
+    if data.len() % 4 == 1 {
+        return Err("The string to be decoded is not correctly encoded.");
+    }
+    if !data.iter().all(|&unit| {
+        u8::try_from(unit)
+            .is_ok_and(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'+' | b'/'))
+    }) {
+        return Err("Invalid character");
+    }
+    Ok(binary(src))
+}
+
 fn digits(s: &[u8], at: usize, min: usize, max: usize) -> Option<usize> {
     let n = s[at..]
         .iter()

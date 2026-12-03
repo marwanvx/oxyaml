@@ -1,0 +1,66 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: output
+---
+">\n  123\n  456\n\n\n"
+  root 1:1@0..6:1@16
+    document 1:1@0..6:1@16 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@16
+        blockFolded 1:1@0..4:1@14 value="123 456\n" chomping="clip" indent=null
+">+\n  123\n  456\n\n\n"
+  root 1:1@0..6:1@17
+    document 1:1@0..6:1@17 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@17
+        blockFolded 1:1@0..6:1@17 value="123 456\n\n\n" chomping="keep" indent=null
+">-\n  123\n  456\n\n\n"
+  root 1:1@0..6:1@17
+    document 1:1@0..6:1@17 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@17
+        blockFolded 1:1@0..4:1@15 value="123 456" chomping="strip" indent=null
+">1\n  123\n  456\n\n\n"
+  root 1:1@0..6:1@17
+    document 1:1@0..6:1@17 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@17
+        blockFolded 1:1@0..4:1@15 value=" 123\n 456\n" chomping="clip" indent=1
+">1+\n  123\n  456\n\n\n"
+  root 1:1@0..6:1@18
+    document 1:1@0..6:1@18 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@18
+        blockFolded 1:1@0..6:1@18 value=" 123\n 456\n\n\n" chomping="keep" indent=1
+">1-\n  123\n  456\n\n\n"
+  root 1:1@0..6:1@18
+    document 1:1@0..6:1@18 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@18
+        blockFolded 1:1@0..4:1@16 value=" 123\n 456" chomping="strip" indent=1
+"> # hello\n"
+  root 1:1@0..2:1@10
+    document 1:1@0..2:1@10 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:1@10
+        blockFolded 1:1@0..2:1@10 value="" chomping="clip" indent=null
+          indicator comment 1:3@2..1:10@9 value=" hello"
+    extracted comment 1:3@2..1:10@9 value=" hello"
+"> # hello \n  123\n  456\n\n\n"
+  root 1:1@0..6:1@25
+    document 1:1@0..6:1@25 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..6:1@25
+        blockFolded 1:1@0..4:1@23 value="123 456\n" chomping="clip" indent=null
+          indicator comment 1:3@2..1:11@10 value=" hello "
+    extracted comment 1:3@2..1:11@10 value=" hello "
+"  !!str &anchor \n  # comment  \n>\n  123\n  456\n\n\n"
+  root 1:1@0..8:1@47
+    document 3:1@31..8:1@47 directivesEndMarker=false documentEndMarker=false
+      documentHead 3:1@31..3:1@31
+      documentBody 3:1@31..8:1@47
+        blockFolded 3:1@31..6:1@45 value="123 456\n" chomping="clip" indent=null
+          anchor anchor 1:9@8..1:16@15 value="anchor"
+          tag tag 1:3@2..1:8@7 value="tag:yaml.org,2002:str"
+          middle comment 2:3@19..2:14@30 value=" comment  "
+    extracted comment 2:3@19..2:14@30 value=" comment  "

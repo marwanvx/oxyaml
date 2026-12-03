@@ -1,0 +1,6 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: output
+---
+"a: - 123"
+  Unexpected block-seq-ind on same line with key 1:4..1:5

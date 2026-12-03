@@ -1,0 +1,159 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: output
+---
+"- 123\na:\n"
+  Unexpected scalar at node end 2:1..2:2
+"\n123\n\n---\n\n456\n\n"
+  root 1:1@0..8:1@16
+    document 2:1@1..4:1@6 directivesEndMarker=false documentEndMarker=false
+      documentHead 2:1@1..2:1@1
+      documentBody 2:1@1..4:1@6
+        plain 2:1@1..2:4@4 value="123"
+    document 4:1@6..8:1@16 directivesEndMarker=true documentEndMarker=false
+      documentHead 4:1@6..4:4@9
+      documentBody 6:1@11..8:1@16
+        plain 6:1@11..6:4@14 value="456"
+"\n123\n\n...\n\n456\n\n"
+  root 1:1@0..8:1@16
+    document 2:1@1..4:4@9 directivesEndMarker=false documentEndMarker=true
+      documentHead 2:1@1..2:1@1
+      documentBody 2:1@1..3:1@5
+        plain 2:1@1..2:4@4 value="123"
+    document 6:1@11..8:1@16 directivesEndMarker=false documentEndMarker=false
+      documentHead 6:1@11..6:1@11
+      documentBody 6:1@11..8:1@16
+        plain 6:1@11..6:4@14 value="456"
+"\n%AAA\n---\n123\n\n...\n\n456\n\n"
+  root 1:1@0..10:1@25
+    document 2:1@1..6:4@18 directivesEndMarker=true documentEndMarker=true
+      documentHead 2:1@1..3:4@9
+        directive 2:1@1..2:5@5 name="AAA" parameters=[]
+      documentBody 4:1@10..5:1@14
+        plain 4:1@10..4:4@13 value="123"
+    document 8:1@20..10:1@25 directivesEndMarker=false documentEndMarker=false
+      documentHead 8:1@20..8:1@20
+      documentBody 8:1@20..10:1@25
+        plain 8:1@20..8:4@23 value="456"
+"\n%AAA\n---\n123\n\n---\n\n456\n\n"
+  root 1:1@0..10:1@25
+    document 2:1@1..6:1@15 directivesEndMarker=true documentEndMarker=false
+      documentHead 2:1@1..3:4@9
+        directive 2:1@1..2:5@5 name="AAA" parameters=[]
+      documentBody 4:1@10..6:1@15
+        plain 4:1@10..4:4@13 value="123"
+    document 6:1@15..10:1@25 directivesEndMarker=true documentEndMarker=false
+      documentHead 6:1@15..6:4@18
+      documentBody 8:1@20..10:1@25
+        plain 8:1@20..8:4@23 value="456"
+"\n%AAA\n---\n123\n\n...\n\n---\n\n456\n\n"
+  root 1:1@0..12:1@30
+    document 2:1@1..6:4@18 directivesEndMarker=true documentEndMarker=true
+      documentHead 2:1@1..3:4@9
+        directive 2:1@1..2:5@5 name="AAA" parameters=[]
+      documentBody 4:1@10..5:1@14
+        plain 4:1@10..4:4@13 value="123"
+    document 8:1@20..12:1@30 directivesEndMarker=true documentEndMarker=false
+      documentHead 8:1@20..8:4@23
+      documentBody 10:1@25..12:1@30
+        plain 10:1@25..10:4@28 value="456"
+"\n%AAA\n---\n123\n\n...\n\n%BBB\n---\n\n456\n\n"
+  root 1:1@0..13:1@35
+    document 2:1@1..6:4@18 directivesEndMarker=true documentEndMarker=true
+      documentHead 2:1@1..3:4@9
+        directive 2:1@1..2:5@5 name="AAA" parameters=[]
+      documentBody 4:1@10..5:1@14
+        plain 4:1@10..4:4@13 value="123"
+    document 8:1@20..13:1@35 directivesEndMarker=true documentEndMarker=false
+      documentHead 8:1@20..9:4@28
+        directive 8:1@20..8:5@24 name="BBB" parameters=[]
+      documentBody 11:1@30..13:1@35
+        plain 11:1@30..11:4@33 value="456"
+"- AAA\n# comment\n---\n- BBB"
+  root 1:1@0..4:6@25
+    document 1:1@0..3:1@16 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..3:1@16
+        end comment 2:1@6..2:10@15 value=" comment"
+        sequence 1:1@0..1:6@5
+          sequenceItem 1:1@0..1:6@5
+            plain 1:3@2..1:6@5 value="AAA"
+    document 3:1@16..4:6@25 directivesEndMarker=true documentEndMarker=false
+      documentHead 3:1@16..3:4@19
+      documentBody 4:1@20..4:6@25
+        sequence 4:1@20..4:6@25
+          sequenceItem 4:1@20..4:6@25
+            plain 4:3@22..4:6@25 value="BBB"
+    extracted comment 2:1@6..2:10@15 value=" comment"
+"---\nhello\n... #documentEndComment\n"
+  root 1:1@0..4:1@34
+    document 1:1@0..3:4@13 directivesEndMarker=true documentEndMarker=true
+      trailing comment 3:5@14..3:24@33 value="documentEndComment"
+      documentHead 1:1@0..1:4@3
+      documentBody 2:1@4..2:6@9
+        plain 2:1@4..2:6@9 value="hello"
+    extracted comment 3:5@14..3:24@33 value="documentEndComment"
+"&123 123 \"123\"\n\n... #123\n #\n\n123\n\n\n "
+  root 1:1@0..9:2@36
+    document 1:6@5..3:4@19 directivesEndMarker=false documentEndMarker=true
+      trailing comment 3:5@20..3:9@24 value="123"
+      documentHead 1:6@5..1:6@5
+      documentBody 1:6@5..2:1@15
+        plain 1:6@5..1:15@14 value="123 \"123\""
+          anchor anchor 1:1@0..1:5@4 value="123"
+    document 6:1@29..9:2@36 directivesEndMarker=false documentEndMarker=false
+      documentHead 6:1@29..6:1@29
+      documentBody 6:1@29..9:2@36
+        plain 6:1@29..6:4@32 value="123"
+    extracted comment 3:5@20..3:9@24 value="123"
+    extracted comment 4:2@26..4:3@27 value=""
+"...\n\n#\n\n"
+  root 1:1@0..5:1@8
+    document 1:1@0..1:4@3 directivesEndMarker=false documentEndMarker=true
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:1@0
+    extracted comment 3:1@5..3:2@6 value=""
+"#123\n#456\n---"
+  root 1:1@0..3:4@13
+    document 3:1@10..3:4@13 directivesEndMarker=true documentEndMarker=false
+      documentHead 3:1@10..3:4@13
+        end comment 1:1@0..1:5@4 value="123"
+        end comment 2:1@5..2:5@9 value="456"
+      documentBody 3:4@13..3:4@13
+    extracted comment 1:1@0..1:5@4 value="123"
+    extracted comment 2:1@5..2:5@9 value="456"
+"...\n\n# comment 1\n# comment 2\n"
+  root 1:1@0..5:1@29
+    document 1:1@0..1:4@3 directivesEndMarker=false documentEndMarker=true
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:1@0
+    extracted comment 3:1@5..3:12@16 value=" comment 1"
+    extracted comment 4:1@17..4:12@28 value=" comment 2"
+"123\n--- #666\n456"
+  root 1:1@0..3:4@16
+    document 1:1@0..2:1@4 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:1@4
+        plain 1:1@0..1:4@3 value="123"
+    document 2:1@4..3:4@16 directivesEndMarker=true documentEndMarker=false
+      documentHead 2:1@4..2:4@7
+        trailing comment 2:5@8..2:9@12 value="666"
+      documentBody 3:1@13..3:4@16
+        plain 3:1@13..3:4@16 value="456"
+    extracted comment 2:5@8..2:9@12 value="666"
+"123\n...\n456"
+  root 1:1@0..3:4@11
+    document 1:1@0..2:4@7 directivesEndMarker=false documentEndMarker=true
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..1:4@3
+        plain 1:1@0..1:4@3 value="123"
+    document 3:1@8..3:4@11 directivesEndMarker=false documentEndMarker=false
+      documentHead 3:1@8..3:1@8
+      documentBody 3:1@8..3:4@11
+        plain 3:1@8..3:4@11 value="456"
+""
+  root 1:1@0..1:1@0
+" "
+  root 1:1@0..1:2@1
+"\n"
+  root 1:1@0..2:1@1

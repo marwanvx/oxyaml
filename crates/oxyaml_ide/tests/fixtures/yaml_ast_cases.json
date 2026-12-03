@@ -1,0 +1,134 @@
+{
+  "alias": [
+    ["- &123 hi\n- *123  ",true],
+    ["- &123 hi\n- !!tag &anchor *123  ",false]
+  ],
+  "block-folded": [
+    [">\n  123\n  456\n\n\n",true],
+    [">+\n  123\n  456\n\n\n",true],
+    [">-\n  123\n  456\n\n\n",true],
+    [">1\n  123\n  456\n\n\n",true],
+    [">1+\n  123\n  456\n\n\n",true],
+    [">1-\n  123\n  456\n\n\n",true],
+    ["> # hello\n",true],
+    ["> # hello \n  123\n  456\n\n\n",true],
+    ["  !!str &anchor \n  # comment  \n>\n  123\n  456\n\n\n",true]
+  ],
+  "block-literal": [
+    ["|\n  123\n  456\n\n\n",true],
+    ["|+\n  123\n  456\n\n\n",true],
+    ["|-\n  123\n  456\n\n\n",true],
+    ["|1\n  123\n  456\n\n\n",true],
+    ["|1+\n  123\n  456\n\n\n",true],
+    ["|1-\n  123\n  456\n\n\n",true],
+    ["| # hello\n",true],
+    ["| # hello \n  123\n  456\n\n\n",true],
+    ["  !!str &anchor \n  # comment  \n|\n  123\n  456\n\n\n",true],
+    ["!!str\n#middleComment\n| #indicatorComment\n value",true]
+  ],
+  "directive": [
+    ["%TEST aaa bbb\n---\n",true]
+  ],
+  "document": [
+    ["- 123\na:\n",false],
+    ["\n123\n\n---\n\n456\n\n",true],
+    ["\n123\n\n...\n\n456\n\n",true],
+    ["\n%AAA\n---\n123\n\n...\n\n456\n\n",true],
+    ["\n%AAA\n---\n123\n\n---\n\n456\n\n",true],
+    ["\n%AAA\n---\n123\n\n...\n\n---\n\n456\n\n",true],
+    ["\n%AAA\n---\n123\n\n...\n\n%BBB\n---\n\n456\n\n",true],
+    ["- AAA\n# comment\n---\n- BBB",true],
+    ["---\nhello\n... #documentEndComment\n",true],
+    ["&123 123 \"123\"\n\n... #123\n #\n\n123\n\n\n ",true],
+    ["...\n\n#\n\n",true],
+    ["#123\n#456\n---",true],
+    ["...\n\n# comment 1\n# comment 2\n",true],
+    ["123\n--- #666\n456",true],
+    ["123\n...\n456",true],
+    ["",true],
+    [" ",true],
+    ["\n",true]
+  ],
+  "flow-collection": [
+    ["{",false],
+    ["{]",false],
+    ["{ : : }",false],
+    ["{ : ? }",false],
+    ["{ ? ? }",false]
+  ],
+  "flow-map": [
+    ["  { ? }  ",true],
+    ["  { : }  ",true],
+    ["  { ? : }  ",true],
+    ["  { 123 }  ",true],
+    ["  { ? : 123 }  ",true],
+    ["  { ? 123 : }  ",true],
+    ["  { ? 123 : 456 }  ",true],
+    ["  { ? 123 }  ",true],
+    ["  { 123 : }  ",true],
+    ["  { : 123 }  ",true],
+    ["  { 123 : 456 }  ",true],
+    ["  { 123, }  ",true],
+    ["  { 123, #123\n }  ",true],
+    ["  !!map\n #123 \n&anchor # 456 \n {}  ",true]
+  ],
+  "flow-seq": [
+    ["  [ ? ]  ",true],
+    ["  [ : ]  ",true],
+    ["  [ ? : ]  ",true],
+    ["  [ 123 ]  ",true],
+    ["  [ ? : 123 ]  ",true],
+    ["  [ ? 123 : ]  ",true],
+    ["  [ ? 123 : 456 ]  ",true],
+    ["  [ ? 123 ]  ",true],
+    ["  [ 123 : ]  ",true],
+    ["  [ : 123 ]  ",true],
+    ["  [ 123 : 456 ]  ",true],
+    ["  [ 123, ]  ",true],
+    ["  [ 123, #123\n ]  ",true],
+    ["  !!seq\n #123 \n&anchor # 456 \n []  ",true],
+    ["[!!str 123]",true]
+  ],
+  "map": [
+    ["asd: 123\nqwe\n",false],
+    [":   ",true],
+    [": 123  ",true],
+    ["a:   ",true],
+    ["a: 123  ",true],
+    ["a: 123  \nb: 456  ",true],
+    ["? a  \n: 123  \n? b  \n: 456  ",true],
+    ["? abc\n? def",true],
+    ["? 123",true],
+    ["def:     456 # hello",true],
+    ["!!map\n #123 \n&anchor # 456\na: 123",true],
+    ["x:\n  - &a\n    key1: value1\n  - &b\n    key2: value2\nfoo:\n  bar: baz\n  <<: *a\n  <<: *b",true],
+    ["merge:\n- &A { a: 1 }\n- &B { b: 2 }\n- <<: [ *A, *B ]",true],
+    ["a:\n  b:\n   #b\n #a\n",true],
+    ["a: !!str",true],
+    ["<<:\n  a: b",true]
+  ],
+  "plain": [
+    ["   123   ",true],
+    [" ! 12  ",true],
+    ["# comment\n&anchor !<tag> 123",true],
+    ["a: b\n c",true],
+    [" !!str # comment 1 \n &anchor # comment 2 \n  123   ",true]
+  ],
+  "quote-double": [
+    ["   \"123 \"  ",true],
+    [" !!str # comment 1 \n &anchor # comment 2 \n  \"123\"   ",true]
+  ],
+  "quote-single": [
+    ["   '123 '  ",true],
+    [" !!str # comment 1 \n &anchor # comment 2 \n  '123'   ",true]
+  ],
+  "seq": [
+    ["-   ",true],
+    ["- 123  ",true],
+    ["- 123  \n- 456  ",true],
+    ["  !!set #comment1\n\n&anchor    #comment2   \n- 123  \n- 456  ",true]
+  ],
+  "transform": [
+    ["a: - 123",false]
+  ]
+}

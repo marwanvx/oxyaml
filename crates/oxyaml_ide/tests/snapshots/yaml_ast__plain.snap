@@ -1,0 +1,49 @@
+---
+source: crates/oxyaml_ide/tests/yaml_ast.rs
+expression: output
+---
+"   123   "
+  root 1:1@0..1:10@9
+    document 1:4@3..1:10@9 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:4@3..1:4@3
+      documentBody 1:4@3..1:10@9
+        plain 1:4@3..1:7@6 value="123"
+" ! 12  "
+  root 1:1@0..1:8@7
+    document 1:4@3..1:8@7 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:4@3..1:4@3
+      documentBody 1:4@3..1:8@7
+        plain 1:4@3..1:6@5 value="12"
+          tag tag 1:2@1..1:3@2 value="tag:yaml.org,2002:str"
+"# comment\n&anchor !<tag> 123"
+  root 1:1@0..2:19@28
+    document 2:16@25..2:19@28 directivesEndMarker=false documentEndMarker=false
+      documentHead 2:16@25..2:16@25
+      documentBody 2:16@25..2:19@28
+        plain 2:16@25..2:19@28 value="123"
+          anchor anchor 2:1@10..2:8@17 value="anchor"
+          tag tag 2:9@18..2:15@24 value="tag"
+    extracted comment 1:1@0..1:10@9 value=" comment"
+"a: b\n c"
+  root 1:1@0..2:3@7
+    document 1:1@0..2:3@7 directivesEndMarker=false documentEndMarker=false
+      documentHead 1:1@0..1:1@0
+      documentBody 1:1@0..2:3@7
+        mapping 1:1@0..2:3@7
+          mappingItem 1:1@0..2:3@7
+            mappingKey 1:1@0..1:2@1
+              plain 1:1@0..1:2@1 value="a"
+            mappingValue 1:2@1..2:3@7
+              plain 1:4@3..2:3@7 value="b c"
+" !!str # comment 1 \n &anchor # comment 2 \n  123   "
+  root 1:1@0..3:9@50
+    document 3:3@44..3:9@50 directivesEndMarker=false documentEndMarker=false
+      documentHead 3:3@44..3:3@44
+      documentBody 3:3@44..3:9@50
+        plain 3:3@44..3:6@47 value="123"
+          anchor anchor 2:2@21..2:9@28 value="anchor"
+          tag tag 1:2@1..1:7@6 value="tag:yaml.org,2002:str"
+          middle comment 1:8@7..1:20@19 value=" comment 1 "
+          middle comment 2:10@29..2:22@41 value=" comment 2 "
+    extracted comment 1:8@7..1:20@19 value=" comment 1 "
+    extracted comment 2:10@29..2:22@41 value=" comment 2 "
