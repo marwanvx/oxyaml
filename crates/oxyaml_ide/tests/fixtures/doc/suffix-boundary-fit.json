@@ -1,0 +1,31 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a",
+      {
+        "type": "line-suffix",
+        "contents": " # one"
+      },
+      {
+        "type": "line"
+      },
+      "b",
+      {
+        "type": "line-suffix-boundary"
+      },
+      {
+        "type": "line"
+      },
+      "c"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a # one\nb\nc"
+}

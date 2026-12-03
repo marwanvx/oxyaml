@@ -1,0 +1,72 @@
+{
+  "doc": {
+    "type": "indent",
+    "contents": {
+      "type": "align",
+      "contents": [
+        [
+          {
+            "type": "line",
+            "hard": true
+          },
+          {
+            "type": "break-parent"
+          }
+        ],
+        "a",
+        {
+          "type": "align",
+          "contents": [
+            [
+              {
+                "type": "line",
+                "hard": true
+              },
+              {
+                "type": "break-parent"
+              }
+            ],
+            "b",
+            {
+              "type": "align",
+              "contents": {
+                "type": "align",
+                "contents": {
+                  "type": "align",
+                  "contents": {
+                    "type": "align",
+                    "contents": [
+                      [
+                        {
+                          "type": "line",
+                          "hard": true
+                        },
+                        {
+                          "type": "break-parent"
+                        }
+                      ],
+                      "c"
+                    ],
+                    "n": -1
+                  },
+                  "n": -1
+                },
+                "n": ""
+              },
+              "n": 0
+            }
+          ],
+          "n": -1
+        }
+      ],
+      "n": 4
+    }
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "\n      a\n  b\nc"
+}

@@ -1,0 +1,37 @@
+{
+  "doc": [
+    "a",
+    {
+      "type": "line-suffix",
+      "contents": " # first"
+    },
+    "!",
+    {
+      "type": "line-suffix",
+      "contents": [
+        " # next",
+        {
+          "type": "line-suffix",
+          "contents": " (nested)"
+        }
+      ]
+    },
+    [
+      {
+        "type": "line",
+        "hard": true
+      },
+      {
+        "type": "break-parent"
+      }
+    ],
+    "b"
+  ],
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a! # first # next (nested)\nb"
+}

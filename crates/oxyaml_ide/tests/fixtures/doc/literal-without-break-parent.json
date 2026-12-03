@@ -1,0 +1,29 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": {
+      "type": "indent",
+      "contents": [
+        "a ",
+        {
+          "type": "line",
+          "hard": true,
+          "literal": true
+        },
+        "b",
+        {
+          "type": "line"
+        },
+        "c"
+      ]
+    },
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a \nb c"
+}

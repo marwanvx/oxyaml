@@ -1,0 +1,28 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "first"
+    ],
+    "break": true,
+    "expandedStates": [
+      [
+        "first"
+      ],
+      [
+        "last",
+        {
+          "type": "line"
+        },
+        "b"
+      ]
+    ]
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "last\nb"
+}

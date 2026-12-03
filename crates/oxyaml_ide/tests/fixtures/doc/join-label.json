@@ -1,0 +1,34 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      {
+        "type": "label",
+        "label": "first",
+        "contents": "a"
+      },
+      [
+        ",",
+        {
+          "type": "line"
+        }
+      ],
+      "b",
+      [
+        ",",
+        {
+          "type": "line"
+        }
+      ],
+      "c"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a, b, c"
+}

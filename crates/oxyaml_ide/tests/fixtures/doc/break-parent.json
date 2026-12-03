@@ -1,0 +1,33 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a",
+      {
+        "type": "line"
+      },
+      {
+        "type": "group",
+        "contents": [
+          "b",
+          {
+            "type": "break-parent"
+          }
+        ],
+        "break": false
+      },
+      {
+        "type": "line"
+      },
+      "c"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\nb\nc"
+}

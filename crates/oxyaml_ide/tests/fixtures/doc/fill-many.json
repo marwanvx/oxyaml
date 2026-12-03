@@ -1,0 +1,34 @@
+{
+  "doc": {
+    "type": "indent",
+    "contents": {
+      "type": "fill",
+      "parts": [
+        "xxxxxxxxxxxxxxxxxxxx",
+        {
+          "type": "line"
+        },
+        "xxxxxxxxxxxxxxxxxxx",
+        {
+          "type": "line"
+        },
+        "xxxxxxxxxxxxxxx",
+        {
+          "type": "line"
+        },
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        {
+          "type": "line"
+        },
+        "end"
+      ]
+    }
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxx\n  xxxxxxxxxxxxxxx\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  end"
+}

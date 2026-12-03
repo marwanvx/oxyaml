@@ -1,0 +1,40 @@
+{
+  "doc": {
+    "type": "align",
+    "contents": {
+      "type": "align",
+      "contents": {
+        "type": "indent",
+        "contents": {
+          "type": "align",
+          "contents": {
+            "type": "align",
+            "contents": [
+              [
+                {
+                  "type": "line",
+                  "hard": true
+                },
+                {
+                  "type": "break-parent"
+                }
+              ],
+              "x"
+            ],
+            "n": 3
+          },
+          "n": ">"
+        }
+      },
+      "n": 2
+    },
+    "n": 1
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 4,
+    "useTabs": true,
+    "endOfLine": "lf"
+  },
+  "formatted": "\n\t\t\t>   x"
+}

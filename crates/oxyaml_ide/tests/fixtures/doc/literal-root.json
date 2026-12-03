@@ -1,0 +1,46 @@
+{
+  "doc": {
+    "type": "align",
+    "contents": {
+      "type": "align",
+      "contents": {
+        "type": "indent",
+        "contents": [
+          "a",
+          [
+            {
+              "type": "line",
+              "hard": true
+            },
+            {
+              "type": "break-parent"
+            }
+          ],
+          "b ",
+          [
+            {
+              "type": "line",
+              "hard": true,
+              "literal": true
+            },
+            {
+              "type": "break-parent"
+            }
+          ],
+          "c"
+        ]
+      },
+      "n": {
+        "type": "root"
+      }
+    },
+    "n": ">>"
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\n>>  b \n>>c"
+}

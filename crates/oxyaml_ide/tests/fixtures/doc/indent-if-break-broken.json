@@ -1,0 +1,44 @@
+{
+  "doc": [
+    {
+      "type": "group",
+      "id": "outer",
+      "contents": [
+        "a",
+        {
+          "type": "line"
+        },
+        "b"
+      ],
+      "break": true
+    },
+    {
+      "type": "indent-if-break",
+      "contents": [
+        {
+          "type": "line"
+        },
+        "indented"
+      ],
+      "groupId": "outer"
+    },
+    {
+      "type": "indent-if-break",
+      "contents": [
+        {
+          "type": "line"
+        },
+        "plain"
+      ],
+      "groupId": "outer",
+      "negate": true
+    }
+  ],
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\nb\n  indented\nplain"
+}

@@ -1,0 +1,44 @@
+{
+  "doc": [
+    {
+      "type": "group",
+      "contents": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "漢",
+        {
+          "type": "line"
+        },
+        "x"
+      ],
+      "break": false
+    },
+    [
+      {
+        "type": "line",
+        "hard": true
+      },
+      {
+        "type": "break-parent"
+      }
+    ],
+    {
+      "type": "group",
+      "contents": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "漢",
+        {
+          "type": "line"
+        },
+        "x"
+      ],
+      "break": false
+    }
+  ],
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx漢 x\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx漢\nx"
+}

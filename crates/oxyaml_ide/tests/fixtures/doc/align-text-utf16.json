@@ -1,0 +1,35 @@
+{
+  "doc": {
+    "type": "align",
+    "contents": [
+      [
+        {
+          "type": "line",
+          "hard": true
+        },
+        {
+          "type": "break-parent"
+        }
+      ],
+      {
+        "type": "group",
+        "contents": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          {
+            "type": "line"
+          },
+          "abc"
+        ],
+        "break": false
+      }
+    ],
+    "n": "🎉"
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "\n🎉xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n🎉abc"
+}

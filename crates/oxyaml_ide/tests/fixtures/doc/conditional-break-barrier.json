@@ -1,0 +1,56 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a",
+      {
+        "type": "line"
+      },
+      {
+        "type": "group",
+        "contents": [
+          "first",
+          {
+            "type": "line"
+          },
+          "state"
+        ],
+        "break": false,
+        "expandedStates": [
+          [
+            "first",
+            {
+              "type": "line"
+            },
+            "state"
+          ],
+          [
+            "last",
+            [
+              {
+                "type": "line",
+                "hard": true
+              },
+              {
+                "type": "break-parent"
+              }
+            ],
+            "alt"
+          ]
+        ]
+      },
+      {
+        "type": "line"
+      },
+      "b"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a first state b"
+}

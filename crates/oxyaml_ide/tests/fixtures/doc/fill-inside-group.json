@@ -1,0 +1,33 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "[",
+      {
+        "type": "fill",
+        "parts": [
+          "xxxxxxxxxxxxxxxxx",
+          {
+            "type": "line",
+            "soft": true
+          },
+          "xxxxxxxxxxxxxxxxxxx",
+          {
+            "type": "line",
+            "soft": true
+          },
+          "end"
+        ]
+      },
+      "]"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxend]"
+}

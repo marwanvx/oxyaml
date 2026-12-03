@@ -1,0 +1,26 @@
+{
+  "doc": {
+    "type": "indent",
+    "contents": [
+      "a  ",
+      [
+        {
+          "type": "line",
+          "hard": true,
+          "literal": true
+        },
+        {
+          "type": "break-parent"
+        }
+      ],
+      "b"
+    ]
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a  \nb"
+}

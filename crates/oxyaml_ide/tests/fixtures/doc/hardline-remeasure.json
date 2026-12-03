@@ -1,0 +1,35 @@
+{
+  "doc": {
+    "type": "group",
+    "contents": [
+      "a",
+      {
+        "type": "line",
+        "hard": true
+      },
+      {
+        "type": "group",
+        "contents": [
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          {
+            "type": "line"
+          },
+          "b"
+        ],
+        "break": false
+      },
+      {
+        "type": "line"
+      },
+      "tail"
+    ],
+    "break": false
+  },
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb tail"
+}

@@ -1,0 +1,34 @@
+{
+  "doc": [
+    {
+      "type": "group",
+      "id": "outer",
+      "contents": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        {
+          "type": "line"
+        },
+        "b"
+      ],
+      "break": false
+    },
+    {
+      "type": "if-break",
+      "breakContents": "!",
+      "flatContents": "?",
+      "groupId": "outer"
+    },
+    {
+      "type": "if-break",
+      "breakContents": " ordinary break",
+      "flatContents": ""
+    }
+  ],
+  "options": {
+    "printWidth": 40,
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf"
+  },
+  "formatted": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb! ordinary break"
+}
