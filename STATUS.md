@@ -1,6 +1,6 @@
 # Status
 
-Current milestone: **M5 `m5-release`**. Next action: owner decision on the parse budget (docs/notes/m5-parse.md); 3.2 in flight
+Current milestone: **M5 `m5-release`**. Next action: 2.2 `bench-gate` workflow on `ubuntu-latest` (manual and release tags); verify a run link and its numbers in STATUS.md.
 
 ## Measured numbers
 Owner's Linux x86-64 workstation, 2026-12-01; oracle yls 2.0.0 on Node v24.21.0. Budgets: [docs/PLAN.md](docs/PLAN.md#performance-budgets).
