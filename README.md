@@ -55,6 +55,7 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 | <img src="docs/assets/icons/homebrew.svg" height="16" alt=""> Homebrew | `brew install marwanvx/tap/oxyaml` |
 | <img src="docs/assets/icons/npm.svg" height="16" alt=""> npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
 | <img src="docs/assets/icons/pypi.svg" height="16" alt=""> PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
+| <img src="docs/assets/icons/docker.svg" height="16" alt=""> Docker | `docker run --rm -v "$PWD:/work" ghcr.io/marwanvx/oxyaml check .` |
 | <img src="docs/assets/icons/winget.svg" height="16" alt=""> WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
 | <img src="docs/assets/icons/rust.svg" height="16" alt=""> Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
 | <img src="docs/assets/icons/download.svg" height="16" alt=""> Prebuilt&nbsp;archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
@@ -75,7 +76,8 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 If you already use yaml-language-server, change your editor's server command to `oxyaml --stdio`
 and keep your `yaml.*` settings and schema modelines. In VS Code, use the extension's prompt
 to disable Red Hat YAML for the workspace and switch the default YAML formatter if you set it
-explicitly. See the [behaviour differences](docs/DIFFERENCES.md).
+explicitly. See the [behaviour differences](docs/DIFFERENCES.md) and
+[Editor integrators: LSP extensions](docs/lsp-extensions.md).
 
 ## Command line
 
@@ -144,6 +146,19 @@ repos:
 ```
 
 Run `pre-commit autoupdate` to get new versions.
+
+### GitLab CI
+
+Use the container image with an empty entrypoint:
+
+```yaml
+yaml:
+  image:
+    name: ghcr.io/marwanvx/oxyaml
+    entrypoint: [""]
+  script:
+    - oxyaml check .
+```
 
 ## Configuration
 

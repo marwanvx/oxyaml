@@ -1,0 +1,154 @@
+name: Docker
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to package (e.g. v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  docker:
+    name: Build and push GHCR image
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download and verify musl release binaries
+        id: prep
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$TAG"
+          version="${TAG#oxyaml-}"
+          version="${version#v}"
+
+          revision=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq '.object.sha')
+          obj_type=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" --jq '.object.type')
+          if [[ "$obj_type" == "tag" ]]; then
+            revision=$(gh api "repos/${GITHUB_REPOSITORY}/git/tags/${revision}" --jq '.object.sha')
+          fi
+
+          stage="$RUNNER_TEMP/musl-archives"
+          ctx="$RUNNER_TEMP/docker-ctx"
+          mkdir -p "$stage" "$ctx/amd64" "$ctx/arm64"
+
+          download_and_extract() {
+            local triple="$1"
+            local arch="$2"
+            local archive="oxyaml-${triple}.tar.xz"
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$stage" \
+              --pattern "$archive" --pattern "${archive}.sha256"
+            (cd "$stage" && sha256sum --check "${archive}.sha256")
+            local scratch
+            scratch=$(mktemp -d "$RUNNER_TEMP/extract-${arch}.XXXXXX")
+            tar -xJf "$stage/$archive" -C "$scratch"
+            local bin
+            bin=$(find "$scratch" -type f -name oxyaml | head -n 1)
+            test -n "$bin"
+            cp "$bin" "$ctx/$arch/oxyaml"
+            chmod 0755 "$ctx/$arch/oxyaml"
+          }
+
+          download_and_extract x86_64-unknown-linux-musl amd64
+          download_and_extract aarch64-unknown-linux-musl arm64
+
+          printf 'version=%s\nrevision=%s\ncontext=%s\n' \
+            "$version" "$revision" "$ctx" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}},value=${{ inputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.tag }}
+            type=semver,pattern={{major}},value=${{ inputs.tag }}
+          flavor: |
+            latest=auto
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.description=Fast YAML language server and command-line checker in Rust
+            org.opencontainers.image.licenses=MIT OR Apache-2.0
+            org.opencontainers.image.version=${{ steps.prep.outputs.version }}
+            org.opencontainers.image.revision=${{ steps.prep.outputs.revision }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ steps.prep.outputs.context }}
+          file: ${{ github.workspace }}/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: true
+          sbom: true
+
+      - name: Smoke test pushed amd64 image
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ steps.prep.outputs.version }}
+        run: |
+          set -euo pipefail
+          repo_lower=$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+          image="ghcr.io/${repo_lower}:${EXPECTED_VERSION}"
+
+          docker pull --platform linux/amd64 "$image"
+          docker image inspect "$image" --format 'amd64 unpacked size: {{.Size}} bytes'
+          docker buildx imagetools inspect "$image"
+
+          actual_version=$(docker run --rm "$image" --version | tr -d '\r')
+          echo "version=$actual_version"
+          test "$actual_version" = "$EXPECTED_VERSION"
+
+          bad_dir=$(mktemp -d)
+          printf 'key: [1, 2\n' > "$bad_dir/bad.yaml"
+          chmod 0755 "$bad_dir"
+          chmod 0644 "$bad_dir/bad.yaml"
+          set +e
+          bad_out=$(docker run --rm -v "$bad_dir:/work:ro" "$image" check . 2>&1)
+          bad_status=$?
+          set -e
+          printf '%s\n' "$bad_out"
+          test "$bad_status" -eq 1
+          grep -q "Flow sequence" <<< "$bad_out"
+
+          wf_dir=$(mktemp -d)
+          mkdir -p "$wf_dir/.github/workflows"
+          printf 'on: push\njobs:\n  test:\n    runs-on: 123\n' > "$wf_dir/.github/workflows/ci.yml"
+          chmod -R a+rX "$wf_dir"
+          set +e
+          wf_out=$(docker run --rm -v "$wf_dir:/work:ro" "$image" check --format json . 2>&1)
+          wf_status=$?
+          set -e
+          printf '%s\n' "$wf_out"
+          test "$wf_status" -eq 1
+          grep -q "github-workflow" <<< "$wf_out"
+
+          docker run --rm -v "${GITHUB_WORKSPACE}/.github/workflows:/work/.github/workflows:ro" "$image" check .github/workflows/ci.yml
