@@ -7,6 +7,8 @@
 [![npm](https://img.shields.io/npm/v/%40marwanvx%2Foxyaml)](https://npmjs.com/package/@marwanvx/oxyaml)
 [![Open VSX](https://img.shields.io/open-vsx/v/marwanvx/oxyaml)](https://open-vsx.org/extension/marwanvx/oxyaml)
 
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W4Y52BT776)
+
 **A fast YAML language server and command-line checker, written in Rust.**
 
 oxyaml validates YAML against JSON Schema as you edit and runs the same checks in CI. It is a
@@ -142,7 +144,9 @@ security reports, see the [security policy](SECURITY.md).
 
 ## Support
 
-If oxyaml saves you time, [star the repository](https://github.com/marwanvx/oxyaml) or support development on [Ko-fi](https://ko-fi.com/marwanvx).
+If oxyaml saves you time, [star the repository](https://github.com/marwanvx/oxyaml) or buy me a coffee:
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W4Y52BT776)
 
 ## Acknowledgements
 
