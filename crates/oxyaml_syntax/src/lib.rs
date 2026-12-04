@@ -102,9 +102,9 @@ pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) ->
     // the CST (and its arena) is freed before the AST is built, so the two are never in memory together
     let (mut documents, line_starts) = {
         let bump = bumpalo::Bump::new();
-        let tokens = cst::parse(text, count_lines, &bump);
+        let (tokens, depth_bound) = cst::parse_with_depth(text, count_lines, &bump);
         let mut documents =
-            compose::compose(text, count_lines, &tokens.tokens, true, text.len(), options);
+            compose::compose(text, count_lines, &tokens.tokens, depth_bound, options);
         let mut headers =
             doc::header_comments::document_header_comments(&tokens.tokens).into_iter();
         for d in &mut documents {
