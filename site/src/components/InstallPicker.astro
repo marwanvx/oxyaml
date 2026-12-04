@@ -1,0 +1,39 @@
+---
+import Copy from './Copy.astro';
+import { installs } from '../lib/snippets.mjs';
+const initial = installs.find(({ label }) => label === 'Homebrew') ?? installs[0];
+---
+
+<oxyaml-install class="install-picker">
+  <div class="install-top">
+    <label for="install-method">Install from your terminal</label>
+    <select id="install-method">
+      {installs.map(({ label, command }) => <option value={command} selected={label === initial.label}>{label}</option>)}
+    </select>
+  </div>
+  <div class="install-command">
+    <span aria-hidden="true" class="prompt">$</span>
+    <code data-command tabindex="0">{initial.command}</code>
+    <Copy label="Copy" accessibleLabel="Copy install command" source={initial.command} />
+  </div>
+</oxyaml-install>
+
+<script>
+  class InstallPicker extends HTMLElement {
+    connectedCallback() {
+      const select = this.querySelector('select');
+      const command = this.querySelector('code');
+      const copy = this.querySelector<HTMLButtonElement>('[data-copy]');
+      const prompt = this.querySelector('.prompt');
+      if (!select || !command || !copy || !prompt) return;
+      const sync = () => {
+        command.textContent = select.value;
+        copy.dataset.copy = select.value;
+        prompt.textContent = select.selectedOptions[0].textContent === 'PowerShell' ? '>' : '$';
+      };
+      select.addEventListener('change', sync);
+      sync();
+    }
+  }
+  customElements.define('oxyaml-install', InstallPicker);
+</script>

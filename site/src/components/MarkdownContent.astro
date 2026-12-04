@@ -1,0 +1,6 @@
+---
+import DefaultContent from '@astrojs/starlight/components/MarkdownContent.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+{hasSidebar ? <DefaultContent><slot /></DefaultContent> : <slot />}
