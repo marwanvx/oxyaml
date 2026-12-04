@@ -25,8 +25,8 @@ if (manifest.name === 'oxyaml') {
   throw new Error(`Unexpected npm package name: ${manifest.name}`);
 }
 
-// cargo-dist 0.34 passes a multiline command and positional paths to powershell.exe.
-// Pass paths as data and propagate extraction errors to the npm installer.
+// The runner's Expand-Archive can call a ZipFile overload missing in Windows PowerShell.
+// cargo-dist 0.34 already creates an empty destination, so two arguments suffice.
 const installerPath = join(destination, 'binary-install.js');
 const installer = readFileSync(installerPath, 'utf8');
 const originalExtractor = [
@@ -40,7 +40,9 @@ const originalExtractor = [
   '                  ]);',
 ].join('\n');
 const fixedExtractor = `                    "-Command",
-                    "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath $env:OXYAML_ARCHIVE -DestinationPath $env:OXYAML_EXTRACT_DIR -Force",
+                    "$ErrorActionPreference = 'Stop'; " +
+                      "Add-Type -AssemblyName System.IO.Compression.FileSystem; " +
+                      "[IO.Compression.ZipFile]::ExtractToDirectory($env:OXYAML_ARCHIVE, $env:OXYAML_EXTRACT_DIR)",
                   ], {
                     env: { ...process.env, OXYAML_ARCHIVE: tempFile, OXYAML_EXTRACT_DIR: this.installDirectory },
                   });`;
