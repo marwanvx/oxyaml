@@ -148,7 +148,6 @@ pub(in super::super) fn print_mapping_item(
         GroupOptions::default(),
     );
 
-    // Construct both explicit and implicit mapping values.
     let explicit_mapping_value = Doc::array(vec![
         hardline(),
         Doc::from(": "),
