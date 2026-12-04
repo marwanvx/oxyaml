@@ -13,24 +13,78 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only || 'false' }}
+    steps:
+      - if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: .github/workflows
+      - name: Classify PR changes
+        if: github.event_name == 'pull_request'
+        id: diff
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          paths="$RUNNER_TEMP/changed-paths"
+          # Include both sides of renames so moving code into docs still runs CI.
+          git diff --no-renames --name-only -z "$BASE_SHA...$HEAD_SHA" -- > "$paths"
+          docs_only=false
+          if [[ -s "$paths" ]]; then
+            docs_only=true
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                docs/*|.github/ISSUE_TEMPLATE/*|.github/PULL_REQUEST_TEMPLATE.md|editors/README.md|editors/*/README.md) ;;
+                # The remaining patterns match root files only.
+                */*) docs_only=false; break ;;
+                *.md|LICENSE*) ;;
+                *) docs_only=false; break ;;
+              esac
+            done < "$paths"
+          fi
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+  # Keep the named checks running on docs-only PRs for branch protection.
   rust:
+    needs: changes
+    if: ${{ !cancelled() }}
     name: rust (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.os }}
+    # Docs-only checks need no platform-specific runner.
+    runs-on: ${{ needs.changes.outputs.docs_only == 'true' && 'ubuntu-latest' || matrix.os }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Docs-only change
+        if: needs.changes.outputs.docs_only == 'true'
+        run: echo "Heavy checks skipped for docs-only changes."
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Installs the toolchain pinned in rust-toolchain.toml.
-      - run: rustup toolchain install
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: cargo xtask ci
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: rustup toolchain install
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: cargo xtask ci
   deny:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+      - name: Docs-only change
+        if: needs.changes.outputs.docs_only == 'true'
+        run: echo "Heavy checks skipped for docs-only changes."
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
   typos:
     runs-on: ubuntu-latest
     steps:
@@ -38,72 +92,111 @@ jobs:
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
   # Fetches the pinned corpus (cached by the manifest hash) so a broken manifest fails on main.
   corpus:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Docs-only change
+        if: needs.changes.outputs.docs_only == 'true'
+        run: echo "Heavy checks skipped for docs-only changes."
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: rustup toolchain install
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: tools/corpus/data
           key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
-      - run: cargo xtask corpus
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: cargo xtask corpus
   # Replays the recorded oracle output against oxyaml; fails on any regression versus
   # tools/parity/baseline.json. Needs Node but not yls, so no npm ci.
   parity:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Docs-only change
+        if: needs.changes.outputs.docs_only == 'true'
+        run: echo "Heavy checks skipped for docs-only changes."
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: rustup toolchain install
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
       # The harness itself: identical recordings match, a changed value is a REGRESSION.
-      - run: node tools/parity/run.mjs --self-test
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: node tools/parity/run.mjs --self-test
       # Release build: the debug build needs over 10 s for some schemas and the replay timeout turns that into misses.
-      - run: cargo build --release --bin oxyaml
-      - run: node tools/parity/run.mjs --set all --replay --check -- target/release/oxyaml --stdio
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: cargo build --release --bin oxyaml
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: node tools/parity/run.mjs --set all --replay --check -- target/release/oxyaml --stdio
       # Schema diagnostics over the schemastore test files (set full, needs the corpus; cache shared with the corpus job).
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: tools/corpus/data
           key: corpus-${{ hashFiles('tools/corpus/manifest.txt') }}
-      - run: cargo xtask corpus
-      - run: node tools/parity/run.mjs --set full --category schema-diagnostics --replay --check -- target/release/oxyaml --stdio
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: cargo xtask corpus
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: node tools/parity/run.mjs --set full --category schema-diagnostics --replay --check -- target/release/oxyaml --stdio
       - name: Upload parity diff on failure
-        if: failure()
+        if: failure() && needs.changes.outputs.docs_only != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: parity-report
           path: tools/parity/out/report.md
       # Corpus-wide Rust tests kept out of cargo xtask ci (fast local runs).
-      - run: cargo test -p oxyaml_syntax -- --ignored
-      - run: npm ci --prefix tools/oracle
-      - run: cargo test -p oxyaml_schema -- --ignored
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: cargo test -p oxyaml_syntax -- --ignored
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: npm ci --prefix tools/oracle
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: cargo test -p oxyaml_schema -- --ignored
   # Instruction-count regression guard: benchmarks the base
   # commit, then the head, and fails when Ir of any benchmark grew by more than 5%.
   bench:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Docs-only change
+        if: needs.changes.outputs.docs_only == 'true'
+        run: echo "Heavy checks skipped for docs-only changes."
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - run: rustup toolchain install
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: sudo apt-get update && sudo apt-get install -y valgrind
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: rustup toolchain install
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: sudo apt-get update && sudo apt-get install -y valgrind
       # gungraun-runner must have the version of the gungraun crate in Cargo.lock.
-      - id: runner
+      - if: needs.changes.outputs.docs_only != 'true'
+        id: runner
         run: echo "version=$(awk '/^name = "gungraun"$/ {getline; gsub(/[^0-9.]/, ""); print}' Cargo.lock)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - if: needs.changes.outputs.docs_only != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: runner-cache
         with:
           path: ~/.cargo/bin/gungraun-runner
           key: gungraun-runner-${{ steps.runner.outputs.version }}
-      - if: steps.runner-cache.outputs.cache-hit != 'true'
+      - if: needs.changes.outputs.docs_only != 'true' && steps.runner-cache.outputs.cache-hit != 'true'
         run: cargo install gungraun-runner --version ${{ steps.runner.outputs.version }} --locked
-      - run: |
+      - if: needs.changes.outputs.docs_only != 'true'
+        run: |
           case "${{ github.event_name }}" in
             pull_request) base="${{ github.event.pull_request.base.sha }}" ;;
             merge_group) base="${{ github.event.merge_group.base_sha }}" ;;

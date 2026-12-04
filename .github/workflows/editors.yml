@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - "editors/**"
+      - "!editors/**/README.md"
       - ".claude-plugin/**"
       - ".github/workflows/editors.yml"
       - "tools/release/pre-commit-mirror/**"
