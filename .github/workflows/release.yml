@@ -372,3 +372,110 @@ jobs:
       - name: Dispatch registry publishing
         if: ${{ !cancelled() && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
         run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
+
+  publish-pre-commit:
+    needs: [dispatch-follow-ups, publish-pypi]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check release token
+        id: token
+        env:
+          RELEASE_BOT_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}
+        run: |
+          if [[ -z "$RELEASE_BOT_TOKEN" ]]; then
+            echo "::warning::RELEASE_BOT_TOKEN is unset. Skipping the pre-commit mirror."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.token.outputs.available == 'true'
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/release/pre-commit-mirror
+      - name: Publish the pre-commit mirror
+        if: steps.token.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#oxyaml-}"
+          tag="v${version#v}"
+          mirror="$RUNNER_TEMP/oxyaml-pre-commit"
+          gh auth setup-git
+          git clone https://github.com/marwanvx/oxyaml-pre-commit.git "$mirror"
+          cd "$mirror"
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "Mirror tag $tag already exists."
+            exit 0
+          fi
+          cp -a "$GITHUB_WORKSPACE/tools/release/pre-commit-mirror/." .
+          git add .
+          if ! git diff --cached --quiet; then
+            git -c user.name=marwanvx -c user.email=154838093+marwanvx@users.noreply.github.com \
+              commit -m "chore(release): $tag"
+          fi
+          git tag "$tag"
+          git push --atomic origin HEAD "refs/tags/$tag"
+
+  publish-winget:
+    needs: [dispatch-follow-ups, host]
+    if: ${{ github.event_name == 'push' && github.ref_type == 'tag' && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check release token
+        id: token
+        env:
+          RELEASE_BOT_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}
+        run: |
+          if [[ -z "$RELEASE_BOT_TOKEN" ]]; then
+            echo "::warning::RELEASE_BOT_TOKEN is unset. Skipping WinGet submission."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.token.outputs.available == 'true'
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/release/winget.mjs
+          sparse-checkout-cone-mode: false
+      - name: Generate the WinGet manifests
+        if: steps.token.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: node tools/release/winget.mjs "$TAG" "$RUNNER_TEMP/winget-manifests"
+      - name: Install Komac 2.17.2
+        if: steps.token.outputs.available == 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          archive=komac-2.17.2-x86_64-unknown-linux-gnu.tar.gz
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/russellbanks/Komac/releases/download/v2.17.2/$archive" --output "$archive"
+          echo "b03b020eec98acfb0b53e284a6e21815b884be33de6785b97e7a120f0e748966  $archive" | sha256sum --check
+          tar -xzf "$archive" komac
+      - name: Submit marwanvx.oxyaml to WinGet
+        shell: bash
+        if: steps.token.outputs.available == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}
+          KOMAC_FORK_OWNER: marwanvx
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#oxyaml-}"
+          title="marwanvx.oxyaml version ${version#v}"
+          existing=$(gh api --method GET search/issues \
+            -f "q=repo:microsoft/winget-pkgs is:pr in:title \"$title\"" |
+            jq -r --arg title "$title" '
+              .items[] | select(.state == "open" or .pull_request.merged_at != null)
+              | select(.title | endswith($title)) | .html_url
+            ')
+          if [[ -n "$existing" ]]; then
+            echo "WinGet submission already exists at $existing"
+            exit 0
+          fi
+          "$RUNNER_TEMP/komac" sync-fork
+          "$RUNNER_TEMP/komac" submit "$RUNNER_TEMP/winget-manifests" --yes
