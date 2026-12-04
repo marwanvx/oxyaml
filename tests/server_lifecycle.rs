@@ -69,7 +69,7 @@ fn server_info() {
 }
 
 #[test]
-fn capabilities_per_milestone() {
+fn advertised_capabilities() {
     // Advertise each LSP feature once its route is implemented.
     let mut client = Client::spawn(&["--stdio"]);
     let capabilities = client.start()["capabilities"].clone();
