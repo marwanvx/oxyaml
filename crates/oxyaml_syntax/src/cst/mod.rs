@@ -20,6 +20,7 @@ mod parser;
 mod tokens;
 
 pub use lexer::{BOM, DOCUMENT, FLOW_END, SCALAR};
+pub(crate) use parser::parse_with_depth;
 pub use parser::{ParseResult, line_pos, parse};
 pub use tokens::*;
 
@@ -103,6 +104,15 @@ mod tests {
             let r = parse(&src, false, &bump);
             assert!(!r.tokens.is_empty());
             drop(r);
+        }
+    }
+
+    #[test]
+    fn depth_bound_falls_back_when_collection_keys_are_reparented() {
+        let bump = bumpalo::Bump::new();
+        for src in ["[a]: b", "? [a]: b"] {
+            let (_, bound) = parse_with_depth(src, true, &bump);
+            assert!(bound.is_none(), "{src}");
         }
     }
 
