@@ -107,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: marwanvx/oxyaml@v1.0.0
+      - uses: marwanvx/oxyaml@v1 # moves to the latest 1.x release
         with:
           format: text
 ```
@@ -124,6 +124,8 @@ repos:
     hooks:
       - id: oxyaml-check
 ```
+
+Run `pre-commit autoupdate` to get new versions.
 
 ## Configuration
 

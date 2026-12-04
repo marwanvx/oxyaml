@@ -305,3 +305,24 @@ jobs:
         env:
           INSTALLED_FROM: ${{ steps.oxyaml.outputs.installed-from }}
         run: test "$INSTALLED_FROM" != source
+
+  action-major-tag:
+    name: action (v1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: oxyaml
+        uses: ./
+        with:
+          version: v1
+          paths: .github/workflows/install-smoke.yml
+          format: text
+        env:
+          OXYAML_SKIP_CACHE: 'true'
+      - name: Release binary was used
+        shell: bash
+        env:
+          INSTALLED_FROM: ${{ steps.oxyaml.outputs.installed-from }}
+        run: |
+          echo "installed-from=$INSTALLED_FROM"
+          test "$INSTALLED_FROM" = release
