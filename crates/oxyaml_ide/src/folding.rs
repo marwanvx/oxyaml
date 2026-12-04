@@ -69,7 +69,7 @@ pub fn folding_ranges(
                         result.push(normalized(text, range));
                     }
                     AstKind::String(_) => {
-                        // a multi-line string
+                        // Multi-line strings only.
                         if text.position_at(range.start()).line
                             != text.position_at(ast.node(*value).end()).line
                         {

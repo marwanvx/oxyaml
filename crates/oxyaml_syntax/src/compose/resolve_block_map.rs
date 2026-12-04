@@ -39,7 +39,6 @@ pub(crate) fn resolve_block_map(
         let key = key_node(item);
         let sep = item.sep.as_deref();
         let value = item.value.as_deref();
-        // key properties
         let key_props = resolve_props(
             start,
             &PropsOpts {
@@ -88,7 +87,6 @@ pub(crate) fn resolve_block_map(
         } else if key_props.found.map(|f| f.indent) != Some(bm.indent) {
             sink.error(Pos::At(offset), ErrorCode::BadIndent, errors::START_COL);
         }
-        // key value
         ctx.at_key = true;
         let key_start = key_props.end;
         let mut key_node_c = match key {
@@ -106,7 +104,6 @@ pub(crate) fn resolve_block_map(
                 errors::DUPLICATE_KEY,
             );
         }
-        // value properties
         let value_props = resolve_props(
             sep.unwrap_or(&[]),
             &PropsOpts {
@@ -140,7 +137,6 @@ pub(crate) fn resolve_block_map(
                     );
                 }
             }
-            // value value
             let value_node = match value {
                 Some(v) => compose_node(ctx, v, &value_props, sink)?,
                 None => compose_empty_node(ctx, offset, sep, None, &value_props, sink),
@@ -154,7 +150,6 @@ pub(crate) fn resolve_block_map(
                 value: Some(value_node),
             });
         } else {
-            // key with no value
             if implicit_key {
                 sink.error(
                     Pos::Span(

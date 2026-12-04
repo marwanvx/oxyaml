@@ -1,4 +1,4 @@
-// Differential fuzz input generator: mutates corpus files with a seeded PRNG (the M0 spike's mutator).
+// Differential fuzz input generator: mutates corpus files with a seeded PRNG.
 import fs from 'node:fs';
 import path from 'node:path';
 import { corpusRoot } from '../corpus/sets.mjs';

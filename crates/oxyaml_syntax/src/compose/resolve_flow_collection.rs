@@ -157,8 +157,7 @@ pub(crate) fn resolve_flow_collection(
             }
         }
         if !is_map && sep.is_none() && props.found.is_none() {
-            // item is a value in a seq
-            // → key & sep are empty, start does not include ? or :
+            // Sequential value item (no key or separator).
             let value_node = match value {
                 Some(v) => compose_node(ctx, v, &props, sink)?,
                 None => compose_empty_node(ctx, props.end, sep, None, &props, sink),
@@ -176,8 +175,6 @@ pub(crate) fn resolve_flow_collection(
                 );
             }
         } else {
-            // item is a key+value pair
-            // key value
             ctx.at_key = true;
             let key_start = props.end;
             let mut key_node_c = match key {
@@ -195,7 +192,6 @@ pub(crate) fn resolve_flow_collection(
                 );
             }
             ctx.at_key = false;
-            // value properties
             let value_props: Props<'_> = resolve_props(
                 sep.unwrap_or(&[]),
                 &PropsOpts {
@@ -258,7 +254,6 @@ pub(crate) fn resolve_flow_collection(
                     );
                 }
             }
-            // value value
             let value_node = match value {
                 Some(v) => Some(compose_node(ctx, v, &value_props, sink)?),
                 None if value_props.found.is_some() => Some(compose_empty_node(

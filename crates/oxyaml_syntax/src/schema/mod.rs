@@ -208,7 +208,7 @@ impl Tag {
     }
 
     /// `tag.resolve(value, onError, options)` for a scalar. `on_error` is upstream's `onError(msg)` callback.
-    /// §Err§ is the message of an Error the upstream resolver throws.
+    /// `Err` is the message of an Error the upstream resolver throws.
     pub(crate) fn resolve_scalar(
         &self,
         s: &str,

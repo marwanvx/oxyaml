@@ -1,5 +1,5 @@
-//! Editor features over a document: diagnostics now; completion, hover, symbols, folding, selection, links,
-//! anchors, rename, formatting, on-type formatting, code actions and code lens as the milestones add them.
+//! Editor features over a document: diagnostics, completion, hover, symbols, folding, selection,
+//! links, anchors, rename, formatting, on-type formatting, code actions and code lens.
 //! Positions leave this crate as line and column in the negotiated encoding; inside, everything is bytes.
 
 mod anchors;
