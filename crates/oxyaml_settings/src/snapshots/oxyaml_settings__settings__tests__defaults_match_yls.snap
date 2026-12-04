@@ -28,6 +28,7 @@ expression: "Settings::default()"
   "format": {
     "enable": true,
     "singleQuote": false,
+    "preserveQuotes": false,
     "bracketSpacing": true,
     "proseWrap": "preserve",
     "printWidth": 80,

@@ -36,6 +36,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         tab_width: tab_width.parse()?,
         print_width: print_width.parse()?,
         single_quote: single_quote.parse()?,
+        preserve_quotes: false,
         bracket_spacing: bracket_spacing.parse()?,
         prose_wrap: match prose_wrap.as_str() {
             "always" => ProseWrap::Always,

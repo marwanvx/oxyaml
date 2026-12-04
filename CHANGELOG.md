@@ -9,6 +9,7 @@ All notable changes are listed here. The format follows
 ### Added
 
 - Opt-in YAML region folding with `yaml.folding.regions`.
+- Opt-in preservation of scalar quote styles with `yaml.format.preserveQuotes`.
 
 ## 1.0.1
 

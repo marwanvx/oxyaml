@@ -53,6 +53,7 @@ expression: settings
   "format": {
     "enable": true,
     "singleQuote": true,
+    "preserveQuotes": false,
     "bracketSpacing": false,
     "proseWrap": "always",
     "printWidth": 100,

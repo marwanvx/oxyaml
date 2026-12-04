@@ -57,6 +57,7 @@ The tables below summarize the measurements recorded in [`docs/benchmarks.md`](h
 | `yaml.kubernetesVersion` | — | Kubernetes version used to build the schema URL when yaml.schemas maps files to the Kubernetes keyword |
 | `yaml.format.enable` | `true` | Enable/disable default YAML formatter |
 | `yaml.format.singleQuote` | `false` | Use single quotes instead of double quotes |
+| `yaml.format.preserveQuotes` | `false` | Keep the original quoting style of YAML scalars when formatting. Takes precedence over yaml.format.singleQuote. |
 | `yaml.format.bracketSpacing` | `true` | Print spaces between brackets in objects |
 | `yaml.format.proseWrap` | `"preserve"` | Always: wrap prose if it exceeds the print width, Never: never wrap the prose, Preserve: wrap prose as-is |
 | `yaml.format.printWidth` | `80` | Specify the line length that the printer will wrap on |
