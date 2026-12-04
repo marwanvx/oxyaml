@@ -17,19 +17,12 @@ the same editor settings and schemas. The binary runs without Node.js.
   <img alt="Edit to diagnostics: oxyaml 2.6 ms, yaml-language-server 1,040 ms. Open to diagnostics: oxyaml 103 ms, yaml-language-server 1,064 ms. Peak memory: oxyaml 91.4 MB, yaml-language-server 1,345 MB." src="docs/assets/benchmark-light.svg">
 </picture>
 
-| | oxyaml | yaml-language-server | |
-|---|---:|---:|---:|
-| **Big file** (50,000 lines): edit → diagnostics | **2.6 ms** | 1,040 ms | 400× faster |
-| open → diagnostics | **103 ms** | 1,064 ms | 10× faster |
-| completion | **1 ms** | 81.1 ms | 81× faster |
-| peak memory | **91.4 MB** | 1,345 MB | 15× less |
-| **Small file** (500 lines): edit → diagnostics | **0.3 ms** | 214 ms | 712× faster |
-| startup | **2.6 ms** | 230 ms | 89× faster |
-| peak memory | **16.6 MB** | 123 MB | 7.4× less |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-table-dark.png">
+  <img alt="oxyaml vs yaml-language-server. Big file (50,000 lines): edit 2.6 ms vs 1,040 ms (400x faster), open 103 ms vs 1,064 ms, completion 1 ms vs 81.1 ms, peak memory 91.4 MB vs 1,345 MB. Small file (500 lines): edit 0.3 ms vs 214 ms, startup 2.6 ms vs 230 ms, peak memory 16.6 MB vs 123 MB." src="docs/assets/benchmark-table-light.png">
+</picture>
 
-Measured on a GitHub Actions `ubuntu-latest` runner (the [bench-gate workflow](.github/workflows/bench-gate.yml)):
-same files and the same Kubernetes schema for both servers, median of 5 sessions. yaml-language-server
-waits 200 ms before validating, which is part of what an editor sees. How to reproduce: [docs/benchmarks.md](docs/benchmarks.md).
+Measured on a GitHub Actions runner, median of 5 sessions. How to reproduce: [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Install
 
