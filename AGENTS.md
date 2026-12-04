@@ -72,5 +72,6 @@ In every other file, `openspec` means the OpenSpec command above.
   `yaml/resultLimitReached` mismatch on an idle machine (2 s debounce); a lone debug-build miss under load (folding 792/793 once) is re-run before triage.
 - Agent builds fill the disk between `done` runs (0 bytes free on 2026-12-03 with four slots building): run `cargo xtask gc` before each batch of agent launches.
 - A PR job that ends cancelled with zero steps never got a runner (macOS queue, three times on 2026-12-03): re-run it, it is not a code failure.
+- Open speed: profile one phase by running drive.mjs cut after the phase and after the one before, then subtract the two callgrind runs; a big multi-document file validates its documents on forks of the shared validator and replays them in order (`Validator::validate_ahead`), so keep that path equal to the sequential one (test in `diagnostics/cache.rs`).
 - Performance: callgrind (perf is blocked here); Ir ÷ wall time near 1 IPC means work, not memory. Measure RSS once more
   with `MALLOC_ARENA_MAX=1` to split live data from allocator retention.

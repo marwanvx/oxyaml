@@ -9,6 +9,7 @@
 //! - [`validate`]: validates YAML documents against a resolved [`Schema`].
 
 mod arena;
+pub(crate) mod fast;
 mod fingerprint;
 mod id;
 mod meta;

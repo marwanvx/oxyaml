@@ -36,10 +36,10 @@ fn main() -> anyhow::Result<ExitCode> {
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
 #[allow(unsafe_code)]
 fn cap_glibc_arenas() {
-    // Cap glibc to one arena before spawning server worker threads so freed per-edit
-    // parse buffers are reused instead of retained across per-thread arenas.
+    // Cap glibc at one arena per validation worker (4): unlimited arenas keep freed parse buffers
+    // per thread (5x peak RSS on big files), one arena serializes the parallel open.
     // SAFETY: called single-threaded before any worker threads exist; `M_ARENA_MAX` takes a plain integer.
     unsafe {
-        libc::mallopt(libc::M_ARENA_MAX, 1);
+        libc::mallopt(libc::M_ARENA_MAX, 4);
     }
 }
