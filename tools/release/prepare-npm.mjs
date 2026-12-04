@@ -24,3 +24,26 @@ if (manifest.name === 'oxyaml') {
 } else if (manifest.name !== scopedName) {
   throw new Error(`Unexpected npm package name: ${manifest.name}`);
 }
+
+// cargo-dist 0.34 passes a multiline command and positional paths to powershell.exe.
+// Pass paths as data and propagate extraction errors to the npm installer.
+const installerPath = join(destination, 'binary-install.js');
+const installer = readFileSync(installerPath, 'utf8');
+const originalExtractor = [
+  '                    "-Command",',
+  '                    `& {',
+  '                        param([string]$LiteralPath, [string]$DestinationPath)',
+  '                        Expand-Archive -LiteralPath $LiteralPath -DestinationPath $DestinationPath -Force',
+  '                    }`,',
+  '                    tempFile,',
+  '                    this.installDirectory,',
+  '                  ]);',
+].join('\n');
+const fixedExtractor = `                    "-Command",
+                    "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath $env:OXYAML_ARCHIVE -DestinationPath $env:OXYAML_EXTRACT_DIR -Force",
+                  ], {
+                    env: { ...process.env, OXYAML_ARCHIVE: tempFile, OXYAML_EXTRACT_DIR: this.installDirectory },
+                  });`;
+if (installer.includes(originalExtractor)) {
+  writeFileSync(installerPath, installer.replace(originalExtractor, () => fixedExtractor));
+}
