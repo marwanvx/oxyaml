@@ -1,8 +1,8 @@
 name: Install Smoke
 
+# Started by release.yml (dispatch-follow-ups) or by hand; not on release events, so a release
+# created with a personal token does not run it twice.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
