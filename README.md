@@ -1,14 +1,16 @@
 # oxyaml
 
-[![CI](https://github.com/marwanvx/oxyaml/actions/workflows/ci.yml/badge.svg)](https://github.com/marwanvx/oxyaml/actions/workflows/ci.yml)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+[![CI](https://img.shields.io/github/actions/workflow/status/marwanvx/oxyaml/ci.yml?branch=main&label=CI)](https://github.com/marwanvx/oxyaml/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/marwanvx/oxyaml)](https://github.com/marwanvx/oxyaml/releases/latest)
+[![MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+[![PyPI](https://img.shields.io/pypi/v/oxyaml)](https://pypi.org/project/oxyaml/)
+[![npm](https://img.shields.io/npm/v/%40marwanvx%2Foxyaml)](https://npmjs.com/package/@marwanvx/oxyaml)
+[![Open VSX](https://img.shields.io/open-vsx/v/marwanvx/oxyaml)](https://open-vsx.org/extension/marwanvx/oxyaml)
 
-**A YAML language server in Rust, up to 400× faster than yaml-language-server on large files, with the same settings and no Node.js.**
+**A fast YAML language server and command-line checker, written in Rust.**
 
-oxyaml is a YAML language server and command-line checker written in Rust. It brings schema
-validation, completion, hover, and formatting to your editor, and checks the same files in CI.
-Switch from [yaml-language-server](https://github.com/redhat-developer/yaml-language-server) using
-the same editor settings and schemas. The binary runs without Node.js.
+oxyaml validates YAML against JSON Schema as you edit and runs the same checks in CI. It can
+replace yaml-language-server in your editor and ships as a standalone binary.
 
 ## Benchmarks
 
@@ -24,73 +26,72 @@ the same editor settings and schemas. The binary runs without Node.js.
 
 Measured on a GitHub Actions runner, median of 5 sessions. How to reproduce: [docs/benchmarks.md](docs/benchmarks.md).
 
-## Install
+## Highlights
 
-Release binaries target Linux, macOS, and Windows on x86-64 and ARM64. For installers and archives,
-see [GitHub Releases](https://github.com/marwanvx/oxyaml/releases).
+- Validate YAML 1.1 and 1.2 with JSON Schema, SchemaStore, and Kubernetes schemas, including custom resource definitions (CRDs).
+- Get schema-aware completion and hover, document formatting, indentation as you type, and code actions.
+- Navigate with document symbols, folding, and links. Rename anchors and their aliases together.
+- Keep your yaml-language-server settings and schema modelines. The native binary runs without Node.js.
+- Check files and directories with `oxyaml check` and report diagnostics as text, JSON, or SARIF.
+- Bound alias expansion and schema validation work when processing hostile YAML and schemas.
 
-| Method | Command or location |
-|---|---|
-| Shell (Linux or macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
+## Installation
+
+Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM64.
+
+| Method | Command or download |
+| --- | --- |
+| Shell (Linux and macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
 | PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
-| Homebrew | `brew install marwanvx/tap/oxyaml` once the tap is published |
-| npm | `npm install -g @marwanvx/oxyaml` once the package is published |
-| PyPI | `pip install oxyaml` or `uvx oxyaml check` once the package is published |
-| WinGet | `winget install --id marwanvx.oxyaml --exact` once the package is listed |
-| VS Code | Look for `marwanvx.oxyaml` in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml) or [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml) once listed. You can also [build a VSIX](editors/vscode/README.md#development-and-packaging) and use **Install from VSIX** in Extensions. |
-| Zed | Search Extensions for `oxyaml` once listed, or [install the development extension](editors/zed/README.md#local-development). |
-| From source | `cargo install --locked --git https://github.com/marwanvx/oxyaml oxyaml` with the Rust toolchain in [`rust-toolchain.toml`](rust-toolchain.toml) |
+| Homebrew | `brew install marwanvx/tap/oxyaml` |
+| npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
+| PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
+| WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
+| Cargo | `cargo install --locked --git https://github.com/marwanvx/oxyaml --tag v1.0.0 oxyaml` using the [pinned Rust toolchain](rust-toolchain.toml). |
+| Prebuilt archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
 
-## Migrating from yaml-language-server / redhat.vscode-yaml
+## Editor setup
 
-Change your editor's server command to `oxyaml --stdio`. Keep your `yaml.*` settings,
-including `yaml.schemas` glob associations, and leave existing modelines such as
-`# yaml-language-server: $schema=./schema.json` in your YAML files. See
-[behaviour differences](docs/DIFFERENCES.md).
+| Editor | Setup |
+| --- | --- |
+| [VS Code](editors/vscode/README.md) | Install a VSIX from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases) while the one-click [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml) (`marwanvx.oxyaml`) is being published. The extension bundles the binary. |
+| Cursor, VSCodium, Windsurf | Install the extension from [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml). |
+| Zed | Store listing coming soon. [Install the development extension](editors/zed/README.md#local-development). |
+| Neovim, Helix | Follow the [Neovim](docs/editors/neovim.md) or [Helix](docs/editors/helix.md) guide. |
+| Sublime Text, Emacs | Follow the [Sublime Text](docs/editors/sublime.md) or [Emacs](docs/editors/emacs.md) guide. |
+| Claude Code | Install the [`oxyaml-lsp` plugin](editors/claude-code/README.md#install). |
 
-### Editors
+If you already use yaml-language-server, change your editor's server command to `oxyaml --stdio`
+and keep your `yaml.*` settings and schema modelines. In VS Code, use the extension's prompt
+to disable Red Hat YAML for the workspace and switch the default YAML formatter if you set it
+explicitly. See the [behaviour differences](docs/DIFFERENCES.md).
 
-| Editor | What to change |
-|---|---|
-| [VS Code](editors/vscode/README.md) | Install oxyaml and disable Red Hat YAML for the workspace when prompted. Switch `editor.defaultFormatter` to `marwanvx.oxyaml` if it points to Red Hat YAML. |
-| [Zed](editors/zed/README.md) | Set YAML's `language_servers` to `["oxyaml", "!yaml-language-server"]` and move `lsp.yaml-language-server.settings` to `lsp.oxyaml.settings`. |
-| [Neovim](docs/editors/neovim.md) | Set `yamlls`'s `cmd` to `{ "oxyaml", "--stdio" }`. |
-| [Helix](docs/editors/helix.md) | Set `command = "oxyaml"` and `args = ["--stdio"]` under `[language-server.yaml-language-server]`. |
-| [Sublime Text](docs/editors/sublime.md) | Set `command` to `["oxyaml", "--stdio"]` in LSP-yaml or configure a standalone LSP client. |
-| [Emacs](docs/editors/emacs.md) | Set the command to `("oxyaml" "--stdio")` in `eglot-server-programs` or `lsp-yaml-server-command`. |
-| [Claude Code](editors/claude-code/README.md) | Put `oxyaml` on your PATH and load the `oxyaml-lsp` plugin for YAML. |
+## Command line
 
-## Editor features
+Run `oxyaml check [PATH...]` to validate files or directories. With no paths, it checks the
+current directory. For all options, run `oxyaml check --help`.
 
-| Feature | What you get |
-|---|---|
-| Diagnostics | YAML 1.1 and 1.2 syntax, custom tags, style rules, and anchor hints |
-| JSON Schema validation | Local and remote schemas, SchemaStore, Kubernetes, and custom resource definitions (CRDs) |
-| Completion and hover | Schema-based keys, values, snippets, and documentation, plus anchor previews |
-| Formatting | Whole-document formatting and indentation as you type |
-| Code actions and lenses | Quick fixes and a link to the active schema |
-| Outline and navigation | Document symbols, folding, expand selection, clickable links, and go to anchor definition |
-| Rename | Rename an anchor and its aliases together |
-
-## Check YAML in CI and before committing
-
-Run `oxyaml check .` to validate YAML in the current directory. The checker looks for
-`.oxyaml.toml` in the current directory and its parents. Use `--config <FILE>` to choose another
-settings file and `--format json` or `--format sarif` for machine-readable output. Validation
-errors exit with status 1.
-
-Both integrations below use the `v1.0.0` tag. Add the hook to `.pre-commit-config.yaml` and run
-`pre-commit install`. The hook installs the oxyaml wheel from PyPI and needs no Rust toolchain.
-
-```yaml
-repos:
-  - repo: https://github.com/marwanvx/oxyaml-pre-commit
-    rev: v1.0.0
-    hooks:
-      - id: oxyaml-check
+```sh
+oxyaml check .
+oxyaml check --format json .github/workflows
+oxyaml check --format sarif . > oxyaml.sarif
 ```
 
-For GitHub Actions, check out your repository before running the action.
+The checker uses the nearest `.oxyaml.toml` in the current directory or its parents. Pass
+`--config <FILE>` to select a file explicitly. The default output format is `text`.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | No errors. Warnings alone pass. |
+| `1` | Validation errors or a check failure, such as an unreadable input or invalid config. |
+| `2` | Invalid command-line arguments to `check`. |
+
+## CI
+
+### GitHub Actions
+
+Add this workflow to check your repository's YAML on pushes and pull requests. On supported runners
+the release-tagged action downloads and verifies a prebuilt binary. See the [action inputs](action.yml).
 
 ```yaml
 name: Check YAML
@@ -104,24 +105,49 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: marwanvx/oxyaml@v1.0.0
         with:
-          paths: .github/workflows
           format: text
 ```
 
-On a release tag the action downloads the prebuilt binary (checksum-verified, cached); other refs build
-from source. It defaults to checking `.` and writing a SARIF report. See the
-[action inputs](action.yml) for configuration and uploading the report to code scanning.
+### pre-commit
 
-## Support
+Add the hook to `.pre-commit-config.yaml` and run `pre-commit install`. The hook installs the
+prebuilt PyPI wheel, so it runs without a Rust toolchain.
 
-oxyaml is free and open source. If it saves you time, you can support its development on
-[Ko-fi](https://ko-fi.com/marwanvx), or star the repository.
+```yaml
+repos:
+  - repo: https://github.com/marwanvx/oxyaml-pre-commit
+    rev: v1.0.0
+    hooks:
+      - id: oxyaml-check
+```
+
+## Configuration
+
+oxyaml accepts the same `yaml.*` settings as yaml-language-server, including `yaml.schemas`
+for file associations and `yaml.format.*` for formatting. For the CLI, use TOML sections such
+as `[yaml]` and `[yaml.schemas]` in `.oxyaml.toml`. See the [settings reference](editors/vscode/README.md#settings).
+
+## Roadmap
+
+The [roadmap issues](https://github.com/marwanvx/oxyaml/issues?q=label%3Aroadmap) cover yamllint
+rules, Helm templates, zero-config Kubernetes schemas, GitHub Actions expressions, cross-file
+`$ref` navigation, inlay hints and semantic tokens, Python and Node APIs, a web playground,
+`oxyaml check --fix`, `oxyaml schema infer`, and an MCP server.
 
 ## Contributing
 
-See the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md),
-[code of conduct](CODE_OF_CONDUCT.md), and [changelog](CHANGELOG.md).
+See the [contribution guide](CONTRIBUTING.md) for how to report bugs and submit changes. For
+security reports, see the [security policy](SECURITY.md).
+
+## Support
+
+If oxyaml saves you time, [star the repository](https://github.com/marwanvx/oxyaml) or support development on [Ko-fi](https://ko-fi.com/marwanvx).
+
+## Acknowledgements
+
+- [yaml-language-server](https://github.com/redhat-developer/yaml-language-server) is the reference for oxyaml's editor behaviour and the oracle for parity tests.
+- [eemeli/yaml](https://github.com/eemeli/yaml) is the basis for the Rust YAML parser port.
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
+Licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
