@@ -1,0 +1,9 @@
+- id: oxyaml-check
+  name: oxyaml check
+  entry: oxyaml check
+  args: [--]
+  language: python
+  types: [yaml]
+  additional_dependencies:
+    - --only-binary=oxyaml
+    - oxyaml==1.0.0

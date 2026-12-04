@@ -1,7 +1,7 @@
 {
   "name": "oxyaml-lsp",
   "description": "YAML language server (oxyaml) for syntax diagnostics, schema validation, completion, hover, and formatting",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": {
     "name": "marwanvx"
   },
@@ -9,10 +9,17 @@
   "license": "MIT OR Apache-2.0",
   "lspServers": {
     "oxyaml": {
-      "command": "oxyaml",
+      "command": "git",
       "args": [
-        "--stdio"
+        "-c",
+        "alias.oxyaml-stdio=!cd \"./$GIT_PREFIX\" && exec /bin/sh \"$CLAUDE_PLUGIN_ROOT/launch.sh\"",
+        "oxyaml-stdio"
       ],
+      "env": {
+        "CLAUDE_PLUGIN_ROOT": "${CLAUDE_PLUGIN_ROOT}",
+        "CLAUDE_PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}"
+      },
+      "startupTimeout": 180000,
       "extensionToLanguage": {
         ".yaml": "yaml",
         ".yml": "yaml"

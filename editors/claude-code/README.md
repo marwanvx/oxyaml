@@ -1,42 +1,29 @@
-# oxyaml-lsp
+# oxyaml-lsp for Claude Code
 
-YAML language server for Claude Code, providing syntax diagnostics, schema validation (SchemaStore, Kubernetes, CRDs), completion, hover, and formatting via [`oxyaml`](https://github.com/marwanvx/oxyaml) without Node.js.
+YAML syntax diagnostics and schema validation for `.yaml` and `.yml` files.
 
-## Supported Extensions
+## Install
 
-`.yaml`, `.yml`
+In Claude Code, add the marketplace once, then install the plugin.
 
-## Prerequisites
+```text
+/plugin marketplace add marwanvx/oxyaml
+/plugin install oxyaml-lsp@oxyaml
+```
 
-Install `oxyaml` so it is available on `PATH` (or build from source with `cargo build --release`).
+Run `/reload-plugins` if Claude Code prompts you to reload. The launcher uses `oxyaml` on
+`PATH` when available. Otherwise, the first YAML session downloads the GitHub release matching
+the plugin version, verifies its SHA-256 checksum, and caches the executable in Claude Code's
+plugin data directory. Automatic installation supports x86-64 and ARM64 on Linux, macOS, and
+Windows. On Windows, the Git for Windows installation used by the marketplace also provides the
+shell that dispatches to Windows PowerShell.
 
-## Local Installation
-
-Add a local marketplace pointing to this plugin directory (or use `--plugin-dir` for a single session):
+## Develop locally
 
 ```sh
 claude --plugin-dir ./editors/claude-code
+python3 editors/claude-code/test_launcher.py
 ```
 
-To install via a local marketplace directory:
-
-```sh
-mkdir -p /tmp/oxyaml-marketplace/.claude-plugin /tmp/oxyaml-marketplace/plugins
-cp -r ./editors/claude-code /tmp/oxyaml-marketplace/plugins/oxyaml-lsp
-cat > /tmp/oxyaml-marketplace/.claude-plugin/marketplace.json <<'EOF'
-{
-  "name": "oxyaml-local",
-  "description": "Local marketplace for the oxyaml Claude Code plugin",
-  "owner": { "name": "marwanvx" },
-  "plugins": [
-    {
-      "name": "oxyaml-lsp",
-      "source": "./plugins/oxyaml-lsp",
-      "description": "YAML language server (oxyaml)"
-    }
-  ]
-}
-EOF
-claude plugin marketplace add /tmp/oxyaml-marketplace
-claude plugin install oxyaml-lsp@oxyaml-local
-```
+The test serves a fake release on loopback via `OXYAML_RELEASE_BASE_URL` and checks stdio,
+PATH precedence, checksum rejection, and offline cache reuse.
