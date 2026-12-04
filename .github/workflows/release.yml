@@ -372,6 +372,9 @@ jobs:
       - name: Dispatch registry publishing
         if: ${{ !cancelled() && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
         run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
+      - name: Dispatch Docker image build
+        if: ${{ !cancelled() && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
+        run: gh workflow run docker.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
 
   publish-pre-commit:
     needs: [dispatch-follow-ups, publish-pypi]
