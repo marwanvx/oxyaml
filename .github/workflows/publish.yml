@@ -1,0 +1,100 @@
+name: Publish
+
+# Publishes a published (non-prerelease) GitHub release to the package registries. Each job needs one
+# repository secret (Settings → Secrets and variables → Actions); a missing secret fails only its job.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (e.g. v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  vscode:
+    name: VS Code Marketplace and Open VSX
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Download release binaries
+        run: |
+          mkdir -p "$RUNNER_TEMP/archives" artifacts
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/archives" \
+            --pattern 'oxyaml-*.tar.xz' --pattern 'oxyaml-*.zip'
+          for archive in "$RUNNER_TEMP"/archives/*; do
+            name=$(basename "$archive"); target=${name#oxyaml-}; target=${target%.tar.xz}; target=${target%.zip}
+            scratch=$(mktemp -d)
+            case "$archive" in
+              *.zip) unzip -q "$archive" -d "$scratch" ;;
+              *) tar -xJf "$archive" -C "$scratch" ;;
+            esac
+            mkdir -p "artifacts/$target"
+            find "$scratch" -type f \( -name oxyaml -o -name oxyaml.exe \) -exec cp {} "artifacts/$target/" \;
+          done
+      - name: Package one VSIX per platform
+        working-directory: editors/vscode
+        run: |
+          npm ci
+          node scripts/package.mjs --all-targets --artifacts-dir ../../artifacts --out-dir dist
+      - name: Publish to the VS Code Marketplace
+        working-directory: editors/vscode
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          test -n "$VSCE_PAT" || { echo "::error::secret VSCE_PAT is not set"; exit 1; }
+          npx vsce publish --packagePath dist/*.vsix
+      - name: Publish to Open VSX
+        working-directory: editors/vscode
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          test -n "$OVSX_PAT" || { echo "::error::secret OVSX_PAT is not set"; exit 1; }
+          for vsix in dist/*.vsix; do npx -y ovsx@1.4.0 publish "$vsix" -p "$OVSX_PAT"; done
+
+  npm:
+    name: npm
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN" || { echo "::error::secret NPM_TOKEN is not set"; exit 1; }
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern oxyaml-npm-package.tar.gz
+          npm publish ./oxyaml-npm-package.tar.gz --access public
+
+  homebrew:
+    name: Homebrew tap
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          test -n "$TAP_TOKEN" || { echo "::error::secret HOMEBREW_TAP_TOKEN is not set"; exit 1; }
+          git clone --depth 1 "https://x-access-token:$TAP_TOKEN@github.com/${GITHUB_REPOSITORY_OWNER}/homebrew-tap.git" tap
+          mkdir -p tap/Formula
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern oxyaml.rb --dir tap/Formula --clobber
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/oxyaml.rb
+          git diff --cached --quiet || git commit -m "oxyaml $TAG"
+          git push

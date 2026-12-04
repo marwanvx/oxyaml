@@ -40,6 +40,14 @@ Runs automatically on `release: [published]` or manually via `workflow_dispatch`
 
 Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against the budgets in [docs/benchmarks.md](benchmarks.md#performance-budgets).
 
+### [`.github/workflows/publish.yml`](../.github/workflows/publish.yml)
+
+Runs when a non-prerelease GitHub Release is published (or by `workflow_dispatch` with a `tag`):
+VS Code Marketplace and Open VSX (one VSIX per platform, built from the release binaries), npm
+(`oxyaml-npm-package.tar.gz`) and the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`).
+Repository secrets: `VSCE_PAT`, `OVSX_PAT`, `NPM_TOKEN`, `HOMEBREW_TAP_TOKEN` (fine-grained token with
+Contents read/write on the tap repository). PyPI needs no secret: it uses Trusted Publishing from `release.yml`.
+
 ## Zed registry submission
 
 After the first stable GitHub Release, smoke test an `editors/zed` dev install with the managed
