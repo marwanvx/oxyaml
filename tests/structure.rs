@@ -149,6 +149,62 @@ fn folding_ranges_of_mappings_and_sequences() {
 }
 
 #[test]
+fn region_folding_is_opt_in_and_shares_the_folding_limit() {
+    let mut client = Client::spawn_started(&json!({}));
+    open(&mut client, "#region outer\nb:\n  - x\n  - z\n# endregion");
+    let folding = |client: &mut Client| {
+        result(
+            client,
+            "textDocument/foldingRange",
+            &json!({"textDocument": {"uri": URI}}),
+        )
+    };
+    let default = folding(&mut client);
+    assert_eq!(
+        default,
+        json!([{"startLine": 1, "endLine": 3, "startCharacter": 0, "endCharacter": 5}])
+    );
+
+    let mut configure = |regions, limit| {
+        client.notify(
+            "workspace/didChangeConfiguration",
+            &json!({"settings": {"yaml": {"folding": {"regions": regions}, "maxItemsComputed": limit}}}),
+        );
+        folding(&mut client)
+    };
+    assert_eq!(
+        configure(true, 5000),
+        json!([default[0], {"startLine": 0, "endLine": 4, "kind": "region"}])
+    );
+    assert_eq!(configure(true, 1), default);
+    assert_eq!(configure(false, 5000), default);
+}
+
+#[test]
+fn explicit_regions_remain_visible_when_a_collection_fold_crosses_them() {
+    let mut client = Client::spawn_started(&json!({}));
+    client.notify(
+        "workspace/didChangeConfiguration",
+        &json!({"settings": {"yaml": {"folding": {"regions": true}}}}),
+    );
+    open(
+        &mut client,
+        "top:\n  #region\n  sub:\n    foo: 1\n  #endregion",
+    );
+    assert_eq!(
+        result(
+            &mut client,
+            "textDocument/foldingRange",
+            &json!({"textDocument": {"uri": URI}}),
+        ),
+        json!([
+            {"startLine": 2, "endLine": 3, "startCharacter": 2, "endCharacter": 10},
+            {"startLine": 1, "endLine": 4, "kind": "region"}
+        ])
+    );
+}
+
+#[test]
 fn selection_ranges_grow_from_the_value_to_the_document() {
     let mut client = Client::spawn_started(&json!({}));
     open(&mut client, TEXT);

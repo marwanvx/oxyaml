@@ -76,6 +76,12 @@ pub struct FormatSettings {
     pub trailing_comma: bool,
 }
 
+/// `yaml.folding.*`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct FoldingSettings {
+    pub regions: bool,
+}
+
 /// `yaml.suggest.*`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -100,7 +106,7 @@ pub struct HttpSettings {
     pub proxy_strict_ssl: bool,
 }
 
-/// Every setting the server reads, with yls's defaults.
+/// Every setting the server reads, with opt-in extensions disabled by default.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 #[allow(
@@ -120,6 +126,7 @@ pub struct Settings {
     pub disable_schema_detection: Vec<String>,
     pub custom_tags: Vec<String>,
     pub max_items_computed: u32,
+    pub folding: FoldingSettings,
     pub schema_store: StoreSettings,
     #[serde(rename = "kubernetesCRDStore")]
     pub kubernetes_crd_store: StoreSettings,
@@ -158,6 +165,7 @@ impl Default for Settings {
             disable_schema_detection: Vec::new(),
             custom_tags: Vec::new(),
             max_items_computed: DEFAULT_MAX_ITEMS_COMPUTED,
+            folding: FoldingSettings::default(),
             schema_store: StoreSettings {
                 enable: true,
                 url: SCHEMASTORE_URL.to_owned(),
@@ -339,6 +347,11 @@ impl Settings {
             .map_or(DEFAULT_MAX_ITEMS_COMPUTED, |value| {
                 positive_u32(js::number(value)).unwrap_or(DEFAULT_MAX_ITEMS_COMPUTED)
             });
+        self.folding.regions = yaml
+            .get("folding")
+            .and_then(|folding| folding.get("regions"))
+            .and_then(Value::as_bool)
+            .unwrap_or_default();
         if let Some(Value::Object(store)) = yaml.get("schemaStore") {
             self.schema_store.enable = flag_or(store, "enable", false);
             if let Some(Value::String(url)) = store.get("url").filter(|url| js::truthy(url)) {

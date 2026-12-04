@@ -6,7 +6,7 @@ use std::fmt::Write;
 use std::path::Path;
 
 use oxyaml_ide::doc_text::{Document, Range};
-use oxyaml_ide::folding::folding_ranges;
+use oxyaml_ide::folding::{FoldingRange, folding_ranges};
 use oxyaml_ide::selection_ranges::selection_ranges;
 use oxyaml_ide::symbols::{HierarchicalSymbol, flat_symbols, hierarchical_symbols};
 use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
@@ -162,23 +162,27 @@ fn symbol_limit_counts_per_document_root_breadth_first() {
 
 #[test]
 fn folding_snapshot() {
-    let body = each(
-        |_, out, file, doc, _| match folding_ranges(file, doc, 5000, &|| false) {
-            Ok(Some((ranges, _))) => {
-                for r in ranges {
-                    let _ = writeln!(
-                        out,
-                        "{}:{}-{}:{}",
-                        r.start.line, r.start.col, r.end.line, r.end.col
-                    );
+    let body =
+        each(
+            |_, out, file, doc, _| match folding_ranges(file, doc, 5000, false, &|| false) {
+                Ok(Some((ranges, _))) => {
+                    for range in ranges {
+                        let FoldingRange::Structure(r) = range else {
+                            panic!("region folding is disabled");
+                        };
+                        let _ = writeln!(
+                            out,
+                            "{}:{}-{}:{}",
+                            r.start.line, r.start.col, r.end.line, r.end.col
+                        );
+                    }
                 }
-            }
-            Ok(None) => out.push_str("cancelled\n"),
-            Err(e) => {
-                let _ = writeln!(out, "error: {}", e.message());
-            }
-        },
-    );
+                Ok(None) => out.push_str("cancelled\n"),
+                Err(e) => {
+                    let _ = writeln!(out, "error: {}", e.message());
+                }
+            },
+        );
     snapshot("folding", &body);
 }
 

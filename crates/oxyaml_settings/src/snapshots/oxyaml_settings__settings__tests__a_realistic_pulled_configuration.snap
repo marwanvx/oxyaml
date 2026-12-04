@@ -38,6 +38,9 @@ expression: settings
     "!Sub scalar"
   ],
   "maxItemsComputed": 10000,
+  "folding": {
+    "regions": false
+  },
   "schemaStore": {
     "enable": true,
     "url": "https://www.schemastore.org/api/json/catalog.json"
