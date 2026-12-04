@@ -11,8 +11,6 @@ os=$(uname -s)
 case "$os" in
     MINGW*|MSYS*|CYGWIN*)
         # Git for Windows provides the shell used by the marketplace's Git command.
-        # A PSModulePath inherited from pwsh hides Windows PowerShell 5.1's own modules (Get-FileHash).
-        unset PSModulePath
         exec "$(cygpath -u "${SYSTEMROOT:-${SystemRoot:-C:/Windows}}")/System32/WindowsPowerShell/v1.0/powershell.exe" \
             -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass \
             -File "$(cygpath -w "$plugin_dir/launch.ps1")"
