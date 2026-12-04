@@ -53,6 +53,7 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 | Homebrew | `brew install marwanvx/tap/oxyaml` |
 | npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
 | PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
+| Docker | `docker run --rm -v "$PWD:/work" ghcr.io/marwanvx/oxyaml check .` |
 | WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
 | Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
 | Prebuilt archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
@@ -71,7 +72,8 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 If you already use yaml-language-server, change your editor's server command to `oxyaml --stdio`
 and keep your `yaml.*` settings and schema modelines. In VS Code, use the extension's prompt
 to disable Red Hat YAML for the workspace and switch the default YAML formatter if you set it
-explicitly. See the [behaviour differences](docs/DIFFERENCES.md).
+explicitly. See the [behaviour differences](docs/DIFFERENCES.md) and
+[Editor integrators: LSP extensions](docs/lsp-extensions.md).
 
 ## Command line
 
@@ -129,6 +131,19 @@ repos:
 ```
 
 Run `pre-commit autoupdate` to get new versions.
+
+### GitLab CI
+
+Use the container image with an empty entrypoint:
+
+```yaml
+yaml:
+  image:
+    name: ghcr.io/marwanvx/oxyaml
+    entrypoint: [""]
+  script:
+    - oxyaml check .
+```
 
 ## Configuration
 
