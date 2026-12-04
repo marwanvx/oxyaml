@@ -27,7 +27,7 @@ pub(crate) fn resolve_block_map(
             flow_end: TextSize::new(0),
         }),
     );
-    let mut items: Vec<Pair> = Vec::new();
+    let mut items = Vec::with_capacity(bm.items.len());
     let mut key_set = MapKeySet::default();
     if ctx.at_root {
         ctx.at_root = false;

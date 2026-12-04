@@ -1,11 +1,10 @@
 //! Port of `compose/compose-scalar.js`.
 
 use super::resolve_block_scalar::resolve_block_scalar;
-use super::resolve_flow_scalar::resolve_flow_scalar;
+use super::resolve_flow_scalar::{ScalarText, resolve_flow_scalar};
 use super::{Ctx, Pos, Res, Sink};
 use crate::cst::{self, Tok, Ty};
 use crate::errors::{self, ErrorCode};
-use crate::js::JsString;
 use crate::nodes::{Node, NodeKind, NodeRange, Scalar, ScalarSrcKind, ScalarValue, text_size};
 use crate::schema::{Resolver, Schema, Tag, TagDefault, yaml11};
 
@@ -56,30 +55,43 @@ pub(crate) fn compose_scalar(
     };
     let err_pos = tag_token.map_or(token_pos, Pos::tok);
     // try { tag.resolve(...) } catch (error) { onError(...); scalar = new Scalar(value) }
-    let resolved_tag = if ctx.keep_scalar_source && tag.resolver == Resolver::Binary {
-        yaml11::browser_binary(&resolved.value)
-            .map(ScalarValue::Binary)
-            .map_err(str::to_owned)
+    let mut decoded = resolved.value;
+    let resolved_tag = if tag.resolver == Resolver::Binary {
+        let text = decoded.into_owned();
+        let result = if ctx.keep_scalar_source {
+            yaml11::browser_binary(&text).map_err(str::to_owned)
+        } else {
+            Ok(yaml11::binary(&text))
+        };
+        decoded = ScalarText::Decoded(text);
+        result.map(|bytes| Some(ScalarValue::Binary(bytes)))
     } else {
-        tag.resolve_scalar(&resolved.value, &mut |msg| {
+        tag.resolve_scalar(&decoded.to_lossy(), &mut |msg| {
             sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
         })
     };
-    let value = match resolved_tag {
-        Ok(v) => v,
-        Err(msg) => {
-            sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
-            resolved.value.clone().into()
+    let (value, source) = match resolved_tag.unwrap_or_else(|msg| {
+        sink.error(err_pos, ErrorCode::TagResolveFailed, msg);
+        None
+    }) {
+        Some(value) => {
+            let source = (ctx.keep_scalar_source
+                || matches!(
+                    value,
+                    ScalarValue::Bool(_)
+                        | ScalarValue::Undefined
+                        | ScalarValue::Binary(_)
+                        | ScalarValue::Timestamp(_)
+                        | ScalarValue::MergeKey
+                ))
+            .then(|| decoded.into_owned());
+            (value, source)
         }
-    };
-    let source = match value {
-        _ if ctx.keep_scalar_source => Some(resolved.value),
-        ScalarValue::Bool(_)
-        | ScalarValue::Undefined
-        | ScalarValue::Binary(_)
-        | ScalarValue::Timestamp(_)
-        | ScalarValue::MergeKey => Some(resolved.value.clone()),
-        _ => None,
+        None => {
+            let text = decoded.into_owned();
+            let source = ctx.keep_scalar_source.then(|| text.clone());
+            (text.into(), source)
+        }
     };
     let [start, value_end, end] = resolved.range;
     let mut node = Node::new(
@@ -92,7 +104,9 @@ pub(crate) fn compose_scalar(
             src_token_len,
         }),
     );
-    node.tag = tag_name;
+    if let Some(name) = tag_name {
+        node.tag = Some(name);
+    }
     node.custom_tag_return_type = tag.return_type;
     if !resolved.comment.is_empty() {
         node.comment = Some(resolved.comment);
@@ -103,7 +117,7 @@ pub(crate) fn compose_scalar(
 /// `findScalarTagByName(schema, value, tagName, tagToken, onError)`
 fn find_scalar_tag_by_name(
     ctx: &mut Ctx,
-    value: &JsString,
+    value: &ScalarText<'_>,
     tag_name: &str,
     tag_token: &Tok<'_>,
     sink: &mut Sink<'_>,
@@ -153,11 +167,16 @@ fn find_scalar_tag_by_name(
 /// `findScalarTagByTest(ctx, value, token, onError)`
 fn find_scalar_tag_by_test(
     ctx: &Ctx,
-    value: &JsString,
+    value: &ScalarText<'_>,
     token_pos: Pos,
     sink: &mut Sink<'_>,
 ) -> Tag {
     let lossy = value.to_lossy();
+    if ctx.schema.compat.is_none()
+        && !Schema::may_resolve_plain(ctx.directives.yaml.version, &lossy)
+    {
+        return Schema::scalar_tag();
+    }
     let tag = ctx
         .schema
         .tags

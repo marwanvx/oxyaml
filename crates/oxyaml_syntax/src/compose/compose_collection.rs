@@ -61,7 +61,7 @@ pub(crate) fn compose_collection(
     props: &Props<'_>,
     sink: &mut Sink<'_>,
 ) -> Res<Node> {
-    let tag_token = props.tag.as_ref();
+    let tag_token = props.tag;
     let tag_name: Option<String> = tag_token
         .and_then(|t| {
             ctx.directives.tag_name(t.source, &mut |msg| {
@@ -70,10 +70,10 @@ pub(crate) fn compose_collection(
         })
         .filter(|n| !n.is_empty());
     if matches!(token, cst::Node::BlockSeq(_)) {
-        let nl = props.newline_after_prop.as_ref();
-        let last_prop = match (&props.anchor, tag_token) {
+        let nl = props.newline_after_prop;
+        let last_prop = match (props.anchor, tag_token) {
             (Some(a), Some(t)) => Some(if a.offset > t.offset { a } else { t }),
-            (a, t) => a.as_ref().or(t),
+            (a, t) => a.or(t),
         };
         if let Some(lp) = last_prop {
             if nl.is_none_or(|nl| nl.offset < lp.offset) {

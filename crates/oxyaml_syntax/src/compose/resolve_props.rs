@@ -41,25 +41,52 @@ pub(crate) struct PropsOpts {
 
 /// The result of `resolveProps`.
 pub(crate) struct Props<'a> {
-    pub comma: Option<Tok<'a>>,
-    pub found: Option<Tok<'a>>,
+    pub comma: Option<&'a Tok<'a>>,
+    pub found: Option<&'a Tok<'a>>,
     pub space_before: bool,
     pub comment: String,
     pub has_newline: bool,
-    pub anchor: Option<Tok<'a>>,
+    pub anchor: Option<&'a Tok<'a>>,
     /// The first anchor token (`anchor` is the last one).
-    pub first_anchor: Option<Tok<'a>>,
-    pub tag: Option<Tok<'a>>,
-    pub newline_after_prop: Option<Tok<'a>>,
+    pub first_anchor: Option<&'a Tok<'a>>,
+    pub tag: Option<&'a Tok<'a>>,
+    pub newline_after_prop: Option<&'a Tok<'a>>,
     pub end: usize,
     pub start: usize,
 }
 
 pub(crate) fn resolve_props<'a>(
-    tokens: &[Tok<'a>],
+    tokens: &'a [Tok<'a>],
     o: &PropsOpts,
     sink: &mut Sink<'_>,
 ) -> Props<'a> {
+    let found = tokens.first().filter(|t| t.ty == o.indicator);
+    let spaces = &tokens[usize::from(found.is_some())..];
+    if spaces
+        .iter()
+        .all(|t| t.ty == Ty::Space && (o.flow.is_some() || !t.source.contains('\t')))
+    {
+        let end = tokens
+            .last()
+            .map_or(o.offset, |t| t.offset + t.source.len());
+        return Props {
+            comma: None,
+            found,
+            space_before: false,
+            comment: String::new(),
+            has_newline: false,
+            anchor: None,
+            first_anchor: None,
+            tag: None,
+            newline_after_prop: None,
+            end,
+            start: end,
+        };
+    }
+    resolve_props_full(tokens, o, sink)
+}
+
+fn resolve_props_full<'a>(tokens: &'a [Tok<'a>], o: &PropsOpts, sink: &mut Sink<'_>) -> Props<'a> {
     let mut space_before = false;
     let mut at_newline = o.start_on_newline;
     let mut has_space = o.start_on_newline;
@@ -67,13 +94,13 @@ pub(crate) fn resolve_props<'a>(
     let mut comment_sep = String::new();
     let mut has_newline = false;
     let mut req_space = false;
-    let mut tab: Option<Tok<'a>> = None;
-    let mut anchor: Option<Tok<'a>> = None;
-    let mut first_anchor: Option<Tok<'a>> = None;
-    let mut tag: Option<Tok<'a>> = None;
-    let mut newline_after_prop: Option<Tok<'a>> = None;
-    let mut comma: Option<Tok<'a>> = None;
-    let mut found: Option<Tok<'a>> = None;
+    let mut tab: Option<&Tok<'_>> = None;
+    let mut anchor = None;
+    let mut first_anchor = None;
+    let mut tag = None;
+    let mut newline_after_prop = None;
+    let mut comma = None;
+    let mut found = None;
     let mut start: Option<usize> = None;
     let flow = o.flow;
     for token in tokens {
@@ -89,7 +116,7 @@ pub(crate) fn resolve_props<'a>(
         }
         if let Some(t) = tab.take() {
             if at_newline && token.ty != Ty::Comment && token.ty != Ty::Newline {
-                sink.error(Pos::tok(&t), ErrorCode::TabAsIndent, errors::TAB_AS_INDENT);
+                sink.error(Pos::tok(t), ErrorCode::TabAsIndent, errors::TAB_AS_INDENT);
             }
         }
         match token.ty {
@@ -101,7 +128,7 @@ pub(crate) fn resolve_props<'a>(
                         || o.next.is_none_or(|n| n.ty != "flow-collection"))
                     && token.source.contains('\t')
                 {
-                    tab = Some(*token);
+                    tab = Some(token);
                 }
                 has_space = true;
             }
@@ -140,7 +167,7 @@ pub(crate) fn resolve_props<'a>(
                 at_newline = true;
                 has_newline = true;
                 if anchor.is_some() || tag.is_some() {
-                    newline_after_prop = Some(*token);
+                    newline_after_prop = Some(token);
                 }
                 has_space = true;
             }
@@ -160,8 +187,8 @@ pub(crate) fn resolve_props<'a>(
                         true,
                     );
                 }
-                anchor = Some(*token);
-                first_anchor.get_or_insert(*token);
+                anchor = Some(token);
+                first_anchor.get_or_insert(token);
                 start.get_or_insert(token.offset);
                 at_newline = false;
                 has_space = false;
@@ -175,7 +202,7 @@ pub(crate) fn resolve_props<'a>(
                         errors::MULTIPLE_TAGS,
                     );
                 }
-                tag = Some(*token);
+                tag = Some(token);
                 start.get_or_insert(token.offset);
                 at_newline = false;
                 has_space = false;
@@ -197,7 +224,7 @@ pub(crate) fn resolve_props<'a>(
                         errors::unexpected_in(token.source, flow),
                     );
                 }
-                found = Some(*token);
+                found = Some(token);
                 at_newline = o.indicator == Ty::SeqItemInd || o.indicator == Ty::ExplicitKeyInd;
                 has_space = false;
             }
@@ -209,7 +236,7 @@ pub(crate) fn resolve_props<'a>(
                         errors::unexpected_comma_in(flow.unwrap_or_default()),
                     );
                 }
-                comma = Some(*token);
+                comma = Some(token);
                 at_newline = false;
                 has_space = false;
             }
@@ -247,7 +274,7 @@ pub(crate) fn resolve_props<'a>(
             || o.next
                 .is_some_and(|n| n.ty == "block-map" || n.ty == "block-seq")
         {
-            sink.error(Pos::tok(&t), ErrorCode::TabAsIndent, errors::TAB_AS_INDENT);
+            sink.error(Pos::tok(t), ErrorCode::TabAsIndent, errors::TAB_AS_INDENT);
         }
     }
     Props {
