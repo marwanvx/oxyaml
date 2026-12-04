@@ -9,14 +9,27 @@ use gen_lsp_types::{
 use indexmap::IndexMap;
 use oxyaml_ide::code_actions::CodeActionState;
 use oxyaml_ide::diagnostics::ValidationCache;
-use oxyaml_syntax::{ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_with};
+use oxyaml_syntax::{
+    ColumnUnit, LineCol, LineIndex, ParseOptions, ParsedFile, parse_edited, parse_with,
+};
 
 use crate::cancel::{CancelToken, Generation};
 
 static NEXT_DOCUMENT_ID: AtomicU64 = AtomicU64::new(1);
 
 /// A parse, made once by the first caller.
-type ParseCell = Arc<OnceLock<Arc<ParsedFile>>>;
+#[derive(Debug, Default)]
+struct ParseCell {
+    value: OnceLock<Arc<ParsedFile>>,
+    previous: Mutex<Option<PreviousParse>>,
+}
+
+#[derive(Debug)]
+struct PreviousParse {
+    value: Arc<ParsedFile>,
+    text: Arc<String>,
+    edit: std::ops::Range<usize>,
+}
 
 #[derive(Clone, Debug)]
 struct ValidationVersion {
@@ -29,14 +42,14 @@ struct ValidationVersion {
 #[derive(Debug)]
 pub(crate) struct Document {
     id: u64,
-    text: String,
+    text: Arc<String>,
     version: i32,
     language_id: String,
     line_index: LineIndex,
     /// Advanced by every edit, so work started for an older version sees its token cancelled.
     generation: Generation,
     /// One parse per options (yls's `yamlDocumentsCache`); at most two: diagnostics and structure differ only with custom tags.
-    parses: Mutex<Vec<(ParseOptions, ParseCell)>>,
+    parses: Mutex<Vec<(ParseOptions, Arc<ParseCell>)>>,
     /// The `{text}`-wrapped parse cached by validation for whitespace-only documents when `customTags` is empty.
     validated_wrapped: OnceLock<Arc<ParsedFile>>,
     validation: Mutex<Option<ValidationVersion>>,
@@ -52,7 +65,7 @@ impl Document {
         let line_index = LineIndex::new(&text);
         Self {
             id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
-            text,
+            text: Arc::new(text),
             version,
             language_id,
             line_index,
@@ -79,7 +92,23 @@ impl Document {
                 cell
             }
         };
-        Arc::clone(cell.get_or_init(|| Arc::new(parse_with(&self.text, options, Some(&self.text)))))
+        Arc::clone(cell.value.get_or_init(|| {
+            let previous = cell
+                .previous
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .take();
+            Arc::new(match previous {
+                Some(previous) => parse_edited(
+                    previous.value,
+                    &previous.text,
+                    &self.text,
+                    options,
+                    previous.edit,
+                ),
+                None => parse_with(&self.text, options, Some(&self.text)),
+            })
+        }))
     }
 
     /// Parses `{text}` for whitespace-only validation (`addRootObject = true`) and caches it for code actions.
@@ -193,12 +222,16 @@ impl Document {
                 }
                 TextDocumentContentChangeEvent::TextDocumentContentChangePartial(_) => None,
             })
-            .unwrap_or_else(|| (self.text.clone(), self.line_index.clone(), changes));
+            .unwrap_or_else(|| ((*self.text).clone(), self.line_index.clone(), changes));
+        let mut parses = Vec::new();
         for change in partials {
             if let TextDocumentContentChangeEvent::TextDocumentContentChangePartial(partial) =
                 change
             {
-                apply_partial(&mut text, &mut line_index, partial, unit);
+                let edit = apply_partial(&mut text, &mut line_index, partial, unit);
+                if changes.len() == 1 {
+                    parses = self.incremental_parses(edit);
+                }
             }
         }
         self.generation.advance();
@@ -211,18 +244,43 @@ impl Document {
             .cloned();
         Self {
             id: NEXT_DOCUMENT_ID.fetch_add(1, Ordering::Relaxed),
-            text,
+            text: Arc::new(text),
             version,
             language_id: self.language_id.clone(),
             line_index,
             generation: self.generation.clone(),
-            parses: Mutex::default(),
+            parses: Mutex::new(parses),
             validated_wrapped: OnceLock::default(),
             validation: Mutex::new(validation),
             code_actions: CodeActionState::default(),
             diagnostics_run: Generation::default(),
             published: AtomicBool::new(false),
         }
+    }
+
+    fn incremental_parses(
+        &self,
+        edit: std::ops::Range<usize>,
+    ) -> Vec<(ParseOptions, Arc<ParseCell>)> {
+        self.parses
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .iter()
+            .filter_map(|(options, cell)| {
+                let value = cell.value.get().filter(|file| file.documents.len() > 1)?;
+                Some((
+                    options.clone(),
+                    Arc::new(ParseCell {
+                        value: OnceLock::new(),
+                        previous: Mutex::new(Some(PreviousParse {
+                            value: Arc::clone(value),
+                            text: Arc::clone(&self.text),
+                            edit: edit.clone(),
+                        })),
+                    }),
+                ))
+            })
+            .collect()
     }
 }
 
@@ -242,6 +300,42 @@ mod tests {
         );
         let next = doc.updated(&[edit], 2, ColumnUnit::Utf16);
         assert!(!Arc::ptr_eq(&doc.parsed(&options), &next.parsed(&options)));
+    }
+
+    #[test]
+    fn ranged_changes_reuse_the_previous_parse_with_matching_options() {
+        let doc = Document::new("a: 1\n---\nb: 🌿2 end".to_owned(), 1, "yaml".to_owned());
+        let options = ParseOptions::default();
+        let before = doc.parsed(&options);
+        let edit = TextDocumentContentChangeEvent::TextDocumentContentChangePartial(
+            TextDocumentContentChangePartial::new(
+                Range {
+                    start: Position {
+                        line: 2,
+                        character: 5,
+                    },
+                    end: Position {
+                        line: 2,
+                        character: 6,
+                    },
+                },
+                None,
+                "42".to_owned(),
+            ),
+        );
+        let next = doc.updated(&[edit], 2, ColumnUnit::Utf16);
+        let after = next.parsed(&options);
+        assert_eq!(next.text(), "a: 1\n---\nb: 🌿42 end");
+        assert!(Arc::ptr_eq(&before.documents[0], &after.documents[0]));
+        assert_eq!(*after, parse_with(next.text(), &options, Some(next.text())));
+        let yaml11 = ParseOptions {
+            version: oxyaml_syntax::Version::V1_1,
+            ..options
+        };
+        assert!(!Arc::ptr_eq(
+            &before.documents[0],
+            &next.parsed(&yaml11).documents[0]
+        ));
     }
 
     #[test]
@@ -271,7 +365,7 @@ fn apply_partial(
     index: &mut LineIndex,
     change: &TextDocumentContentChangePartial,
     unit: ColumnUnit,
-) {
+) -> std::ops::Range<usize> {
     // `getWellformedRange`: a reversed range is read the other way round.
     let Range { start, end } = change.range;
     let (start, end) = if (start.line, start.character) > (end.line, end.character) {
@@ -281,7 +375,9 @@ fn apply_partial(
     };
     let start = usize::from(index.offset(text, line_col(start), unit));
     let end = usize::from(index.offset(text, line_col(end), unit));
-    index.replace(text, start.min(end)..end.max(start), &change.text);
+    let range = start.min(end)..end.max(start);
+    index.replace(text, range.clone(), &change.text);
+    range
 }
 
 const fn line_col(position: Position) -> LineCol {

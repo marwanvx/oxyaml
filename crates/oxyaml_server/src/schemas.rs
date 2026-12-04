@@ -216,13 +216,13 @@ impl SchemaState {
         let configuration = self.configuration();
         let resource = uri.as_str();
         let kubernetes = configuration.associations.is_kubernetes_document(resource);
+        let associations = configuration.associations.matching_resource(resource);
         let documents = file
             .documents
             .iter()
             .map(|document| {
-                let association = configuration.service.associate(
-                    &configuration.associations,
-                    resource,
+                let association = configuration.service.associate_matched(
+                    &associations,
                     document,
                     self.crd_catalog.as_ref(),
                 )?;
@@ -253,12 +253,12 @@ impl SchemaState {
             document_id,
         };
         let mut waiting = false;
+        let associations = configuration.associations.matching_resource(resource);
         let mut tasks = Vec::new();
         let mut documents = Vec::with_capacity(file.documents.len());
         for document in &file.documents {
             match configuration.service.try_associate(
-                &configuration.associations,
-                resource,
+                &associations,
                 document,
                 self.crd_catalog.as_ref(),
                 &waiter,
