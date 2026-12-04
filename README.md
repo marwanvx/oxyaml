@@ -16,6 +16,8 @@ oxyaml validates YAML against JSON Schema as you edit and runs the same checks i
 drop-in replacement for yaml-language-server (the engine behind Red Hat's YAML extension): same
 settings, same schemas, no Node.js, and up to 400× faster edits with 15× less memory on large files.
 
+<img alt="oxyaml check finds a misspelled runs-on key, a wrong type and a YAML syntax error" src="docs/assets/check-demo.png" width="760">
+
 ## Benchmarks
 
 <picture>
