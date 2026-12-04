@@ -1,12 +1,15 @@
 [package]
 name = "oxyaml_server"
-description = "Language Server Protocol front end: event loop, local and background tasks, panic isolation, document state, settings intake, yaml-language-server custom requests."
+description = "Internal crate of oxyaml; no stable API."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish = false
+readme.workspace = true
+include.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [lints]
 workspace = true

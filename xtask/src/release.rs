@@ -12,7 +12,7 @@ const CHANGELOGS: &[(&str, &str, &str)] = &[
     ("editors/vscode/CHANGELOG.md", "## [", "]"),
 ];
 const FILES: &[(&str, Fields)] = &[
-    (CARGO, Fields::toml("[workspace.package]")),
+    (CARGO, Fields::Workspace),
     ("editors/vscode/package.json", Fields::Json(&["/version"])),
     (
         "editors/vscode/package-lock.json",
@@ -37,20 +37,12 @@ const FILES: &[(&str, Fields)] = &[
         "tools/release/pre-commit-mirror/README.md",
         Fields::Text(None, &[("    rev: v", "")]),
     ),
-    (
-        "README.md",
-        Fields::Text(
-            None,
-            &[
-                ("https://github.com/marwanvx/oxyaml --tag v", " oxyaml"),
-                ("    rev: v", ""),
-            ],
-        ),
-    ),
+    ("README.md", Fields::Text(None, &[("    rev: v", "")])),
 ];
 
 #[derive(Clone, Copy)]
 enum Fields {
+    Workspace,
     Json(&'static [&'static str]),
     LockPackage(&'static str),
     Text(
@@ -66,6 +58,7 @@ impl Fields {
 
     fn edit(self, text: &str, version: &str) -> Result<(String, Vec<String>), String> {
         match self {
+            Self::Workspace => edit_workspace(text, version),
             Self::Json(paths) => update_json(text, paths, version),
             Self::LockPackage(name) => edit_lock_package(text, name, version),
             Self::Text(section, pins) => {
@@ -80,6 +73,33 @@ impl Fields {
             }
         }
     }
+}
+
+fn edit_workspace(text: &str, version: &str) -> Result<(String, Vec<String>), String> {
+    let manifest: toml::Value = toml::from_str(text).map_err(|error| error.to_string())?;
+    let dependencies = manifest
+        .get("workspace")
+        .and_then(|workspace| workspace.get("dependencies"))
+        .and_then(toml::Value::as_table)
+        .ok_or("missing [workspace.dependencies]")?;
+    let (mut updated, mut versions) = Fields::toml("[workspace.package]").edit(text, version)?;
+    for (name, dependency) in dependencies {
+        if !name.starts_with("oxyaml_") || dependency.get("path").is_none() {
+            continue;
+        }
+        let line = locate(
+            &updated,
+            Some("[workspace.dependencies]"),
+            &format!("{name} = "),
+            "",
+        )?;
+        let pin = locate(&updated[line.clone()], None, "version = \"=", "\"")
+            .map_err(|error| format!("{name}: {error}"))?;
+        let range = line.start + pin.start..line.start + pin.end;
+        versions.push(updated[range.clone()].to_owned());
+        updated.replace_range(range, version);
+    }
+    Ok((updated, versions))
 }
 
 fn locate(
@@ -191,7 +211,7 @@ pub fn check(root: &Path, errors: &mut Vec<String>) {
             return;
         }
     };
-    for &(file, fields) in &FILES[1..] {
+    for &(file, fields) in FILES {
         match read(root, file).and_then(|text| {
             fields
                 .edit(&text, &expected)
@@ -390,14 +410,27 @@ mod tests {
     use super::*;
 
     #[test]
-    fn release_changes_the_workspace_version_without_changing_rust_version() {
-        let original = "[workspace.package]\nversion = \"1.0.0\"\nrust-version = \"1.100\"\n";
-        let (updated, _) = Fields::toml("[workspace.package]")
-            .edit(original, "1.2.3")
-            .unwrap();
+    fn release_updates_workspace_version_and_internal_dependency_pins() {
+        let original = r#"[workspace.package]
+version = "1.0.0"
+rust-version = "1.100"
+
+[workspace.dependencies]
+serde = "1"
+oxyaml_syntax = { path = "crates/oxyaml_syntax", version = "=1.0.0" }
+"#;
+        let (updated, versions) = FILES[0].1.edit(original, "1.2.3").unwrap();
+        assert_eq!(versions, ["1.0.0", "1.0.0"]);
         assert_eq!(
             updated,
-            "[workspace.package]\nversion = \"1.2.3\"\nrust-version = \"1.100\"\n"
+            r#"[workspace.package]
+version = "1.2.3"
+rust-version = "1.100"
+
+[workspace.dependencies]
+serde = "1"
+oxyaml_syntax = { path = "crates/oxyaml_syntax", version = "=1.2.3" }
+"#
         );
     }
 
@@ -424,6 +457,28 @@ mod tests {
     }
 
     #[test]
+    fn lint_reports_a_stale_internal_dependency_pin() {
+        let root =
+            std::env::temp_dir().join(format!("oxyaml-xtask-release-cargo-{}", std::process::id()));
+        fs::create_dir_all(&root).unwrap();
+        fs::write(
+            root.join(CARGO),
+            r#"[workspace.package]
+version = "1.0.0"
+
+[workspace.dependencies]
+oxyaml_syntax = { path = "crates/oxyaml_syntax", version = "=0.9.0" }
+"#,
+        )
+        .unwrap();
+        let mut errors = Vec::new();
+        check(&root, &mut errors);
+        fs::remove_dir_all(&root).unwrap();
+        let expected = "Cargo.toml: version 0.9.0 disagrees with Cargo.toml (expected 1.0.0)";
+        assert!(errors.iter().any(|error| error == expected), "{errors:?}");
+    }
+
+    #[test]
     fn lint_reports_a_stale_npm_root_package_version() {
         let file = "editors/vscode/package-lock.json";
         let root =
@@ -431,7 +486,7 @@ mod tests {
         fs::create_dir_all(root.join("editors/vscode")).unwrap();
         fs::write(
             root.join(CARGO),
-            "[workspace.package]\nversion = \"1.0.0\"\n",
+            "[workspace.package]\nversion = \"1.0.0\"\n\n[workspace.dependencies]\n",
         )
         .unwrap();
         fs::write(
