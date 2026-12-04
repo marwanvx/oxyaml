@@ -215,7 +215,7 @@ impl<'a> Converter<'a, '_> {
         if let Some(v) = &pair.value {
             range_end = v.range.value_end_usize();
         }
-        // Pair does not return a range using the key/value ranges to fake one.
+        // Pair has no own range; derive it from its key and value.
         let at = to_fixed_offset_length(range_start, range_end, self.lines, self.text);
         let result = self.add(
             Some(parent),
@@ -256,7 +256,6 @@ impl<'a> Converter<'a, '_> {
             let mut items = Vec::with_capacity(seq.items.len());
             let mut item_idx = idx + 1;
             for _ in &seq.items {
-                // due to recursion protection, convertAST may return undefined
                 if let Some(c) = self.convert_ast(Some(result), item_idx) {
                     items.push(c);
                 }
@@ -292,7 +291,7 @@ impl<'a> Converter<'a, '_> {
                 value: *n,
                 is_integer: n.is_finite() && n.fract() == 0.0,
             },
-            // fail safe converting, we need to return some node anyway
+            // Fallback: every scalar produces an AST node.
             ScalarValue::Undefined
             | ScalarValue::Binary(_)
             | ScalarValue::Timestamp(_)
