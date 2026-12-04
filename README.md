@@ -87,11 +87,11 @@ settings file and `--format json` or `--format sarif` for machine-readable outpu
 errors exit with status 1.
 
 Both integrations below use the `v1.0.0` tag. Add the hook to `.pre-commit-config.yaml` and run
-`pre-commit install`. The hook requires Rust to build oxyaml.
+`pre-commit install`. The hook installs the oxyaml wheel from PyPI and needs no Rust toolchain.
 
 ```yaml
 repos:
-  - repo: https://github.com/marwanvx/oxyaml
+  - repo: https://github.com/marwanvx/oxyaml-pre-commit
     rev: v1.0.0
     hooks:
       - id: oxyaml-check
