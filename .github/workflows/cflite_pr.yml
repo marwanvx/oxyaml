@@ -1,6 +1,15 @@
 name: ClusterFuzzLite
 on:
   pull_request:
+    # Keep in sync with CI's docs-only paths.
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+      - 'LICENSE*'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/PULL_REQUEST_TEMPLATE.md'
+      - 'docs/assets/**'
+      - 'editors/**/README.md'
   workflow_dispatch:
 permissions:
   contents: read
