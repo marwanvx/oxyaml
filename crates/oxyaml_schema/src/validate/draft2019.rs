@@ -1,6 +1,6 @@
 //! yls `draft2019Validator.js` (`Draft2019Validator`) and `draft2020Validator.js` (`Draft2020Validator`, which extends it).
 
-use std::collections::HashSet;
+use crate::fast::Set as HashSet;
 
 use oxyaml_syntax::{AstKind, TextSize, number_to_string};
 
@@ -274,7 +274,9 @@ impl Ctx<'_, '_> {
         let Some(unevaluated) = kw.get("unevaluatedProperties") else {
             return;
         };
-        let evaluated = res.evaluated_properties.get_or_insert_with(HashSet::new);
+        let evaluated = res
+            .evaluated_properties
+            .get_or_insert_with(HashSet::default);
         let remaining: Vec<&str> = seen
             .keys()
             .into_iter()

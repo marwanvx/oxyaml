@@ -10,12 +10,7 @@
 // the test schema provider, the languageService settings (configure), specificValidatorPaths, the document uri/text,
 // the schema fixture files read, and the oracle's diagnostics. Calls that touch the network are dropped (not reproducible).
 // Writes tools/corpus/yls-schema-tests/<test-file>-<n>.json, deduped by input across all files, stable order.
-// Cases not extracted are counted by reason below.
-// COUNTS (2026-12-02, 726 fixtures; the script prints the full table): cases per file: schemaValidation 131, schema2019Validation 376,
-// schema2020Validation 195, schema 9, integration 7, multipleDocuments 3, settingsHandlers 3, code-action-schema 2.
-// Skipped: needs network 8 calls (schemaValidation 6, integration 2); no schema in case 32 (yamlValidation 25, customTags 7);
-// duplicate input 4 (2019); yamlSchemaService 53 tests + schema 52 + diagnostic-filter 27 + others make no validation call
-// (schema-service resolution, completion, hover: no diagnostics to expect, not extractable by this method).
+// Prints counts of extracted and skipped cases by reason.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -29,7 +24,7 @@ const oracle = path.resolve(here, '../oracle/node_modules/yaml-language-server')
 const sha = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD']).toString().trim();
 if (sha !== '6301340c3dd5386a801605bde244486cc24581e0') throw new Error('wrong yls commit ' + sha);
 
-// Files that call validation (grep validateTextDocument|doValidation); the first three are the brief's targets.
+// Files that call validation (grep validateTextDocument|doValidation).
 const FILES = ['schemaValidation', 'schema2019Validation', 'schema2020Validation', 'schema', 'yamlSchemaService', 'yamlValidation',
   'customTags', 'multipleDocuments', 'code-action-schema', 'integration', 'settingsHandlers', 'invalid-metaschema', 'diagnostic-filter'];
 

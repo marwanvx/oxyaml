@@ -1,13 +1,15 @@
 //! JSON Schema model and validator (draft-04/07/2019-09/2020-12) over YAML trees with the same messages and best-match rules as yaml-language-server; defines the `SchemaLoader` trait, does no I/O.
 //!
-//! This module tree so far holds the schema model and `$ref` resolution, a port of yls's `yamlSchemaService.js`
+//! Schema model and `$ref` resolution port yls's `yamlSchemaService.js`
 //! (`loadSchema`, `resolveSchemaContent`, `ResolvedSchema.getSection`):
 //! - [`Arena`]/[`Val`]: yls mutates JS objects (`_merge` shares sub-objects between the referencing node and the `$ref`
 //!   target), so resolution runs on an arena of keyword maps where shared references and cycles are plain indices;
 //! - [`Schema`]: the frozen arena, shared as `Arc`; the validator reads it through [`Schema::node`];
-//! - [`resolve_schema`]: loads a [`SchemaId`] through a [`SchemaLoader`] and resolves every reference.
+//! - [`resolve_schema`]: loads a [`SchemaId`] through a [`SchemaLoader`] and resolves every reference;
+//! - [`validate`]: validates YAML documents against a resolved [`Schema`].
 
 mod arena;
+pub(crate) mod fast;
 mod fingerprint;
 mod id;
 mod meta;

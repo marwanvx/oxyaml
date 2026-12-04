@@ -1,6 +1,6 @@
 //! The `yaml-1.1` tags eemeli/yaml 2.8.3 resolves even in a YAML 1.2 document when written explicitly (its
 //! `knownTags`): `!!binary`, `!!merge`, `!!omap`, `!!pairs`, `!!set`, `!!timestamp`. Port of the `resolve` parts of
-//! `schema/yaml-1.1/{binary,merge,omap,pairs,set,timestamp}.js` (no stringify). The YAML 1.1 schema itself is task 1.3.
+//! `schema/yaml-1.1/{binary,merge,omap,pairs,set,timestamp}.js` (no stringify).
 
 #![allow(
     clippy::many_single_char_names,

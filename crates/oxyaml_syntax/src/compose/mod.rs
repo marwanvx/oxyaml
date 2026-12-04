@@ -54,7 +54,7 @@ pub const MAX_DEPTH: usize = 500;
 
 /// Documents nested deeper than this (in the CST) are composed on a thread with a big stack: a debug build
 /// needs about 20 KiB of stack per level, so `MAX_DEPTH` levels would not fit the 2 MiB of a test thread.
-const INLINE_DEPTH: usize = 48;
+pub(crate) const INLINE_DEPTH: usize = 48;
 const DEEP_STACK: usize = 96 << 20;
 
 /// The composer settings for the LSP and source-token consumers.

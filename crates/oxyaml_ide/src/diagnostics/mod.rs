@@ -201,6 +201,11 @@ fn collect(
     let positions = Positions::new(document, &parsed);
     let mut collected = Vec::new();
     let mut schema_validators = schema::Validators::default();
+    let mut ahead = schema::Ahead::new(
+        &file.documents,
+        &schemas.documents,
+        cache.as_ref().is_none_or(|cache| cache.is_fresh()),
+    );
     // `suppressKubernetesMatchesMultiple`
     let mut suppress_matches_multiple = schemas.kubernetes;
     for (index, yaml_document) in file.documents.iter().enumerate() {
@@ -216,6 +221,7 @@ fn collect(
                     schema_validators.of(input, index),
                     &positions,
                     cache.as_deref_mut(),
+                    &mut ahead,
                 ) {
                     Some(found) => found,
                     None => break,

@@ -1,7 +1,7 @@
 // Dump what yls 2.0.0's YAMLSchemaService makes of every SchemaStore schema (offline), for the oxyaml_schema test.
 // Usage: node tools/corpus/dump-schema-resolution.mjs [--only a.json,b.json] [--out file]
-// Writes tools/corpus/schema-resolution/expected.json: per schema file the resolve errors (message, code; the AJV
-// meta-validation errors are left out, oxyaml does not port them yet), a fingerprint of the resolved schema, or the
+// Writes tools/corpus/schema-resolution/expected.json: per schema file the resolve errors (message, code; AJV
+// meta-validation errors are left out), a fingerprint of the resolved schema, or the
 // JS exception that rejected the resolution. The Rust twin is crates/oxyaml_schema/src/fingerprint.rs and the test
 // crates/oxyaml_schema/tests/corpus.rs (same offline URL mapping: tests/common/mod.rs).
 // Fingerprint: one line per path reachable from the root to depth 6 (<json pointer>\t<tag>, tags o a z b:<v> n s:<v>),

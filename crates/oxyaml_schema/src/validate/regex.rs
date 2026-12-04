@@ -1,4 +1,4 @@
-//! JavaScript regular expressions on `fancy-regex` (Decision 5): `safeCreateUnicodeRegExp` and a translation of the
+//! JavaScript regular expressions on `fancy-regex`: `safeCreateUnicodeRegExp` and a translation of the
 //! JS-only syntax (ASCII `\d`/`\w`, JS `.`, literal braces, `[` inside classes, `\u` escapes, identity escapes).
 //! The translation is lenient like JS's non-`u` fallback; what still fails to compile counts as an invalid pattern.
 

@@ -7,6 +7,7 @@ use oxyaml_syntax::{
     ColumnUnit, Directives, LineCol, TextRange, TextSize, YamlDocument, ast::is_last_line_empty,
 };
 
+use super::schema::Ahead;
 use super::{Diagnostic, Document, Positions, SchemaInput, StyleOptions, Thrown, local_checks};
 
 /// Reusable schema problems and their validator effects from one version of a file.
@@ -64,6 +65,11 @@ impl<'a> Revision<'a> {
         }
     }
 
+    /// No earlier version to reuse: every document will be validated.
+    pub(super) fn is_fresh(&self) -> bool {
+        self.previous.is_none()
+    }
+
     pub(super) fn checks(
         &mut self,
         doc: &Arc<YamlDocument>,
@@ -115,6 +121,7 @@ impl<'a> Revision<'a> {
         index: usize,
         resolved: &ResolvedSchema,
         validator: &mut Validator<'_>,
+        ahead: &mut Ahead<'_>,
     ) -> Vec<Problem> {
         let start = usize::from(doc.range.start);
         let range = start..usize::from(doc.range.end);
@@ -125,6 +132,7 @@ impl<'a> Revision<'a> {
         else {
             return validator.validate(&doc.ast);
         };
+        let document_index = index;
         let index = resolved.schema.sequence_item(index).map(|_| index);
         let start_column = start - self.document.line_index.raw_line_start(start).1;
         let schema = Arc::as_ptr(&resolved.schema);
@@ -161,7 +169,7 @@ impl<'a> Revision<'a> {
             self.next.entries.insert(hash, Arc::clone(entry));
             return problems;
         }
-        let (problems, replay) = validator.validate_recorded(&doc.ast);
+        let (problems, replay) = ahead.problems(validator, document_index);
         if let Some(replay) = replay
             && problems
                 .iter()
@@ -281,6 +289,38 @@ mod tests {
                 .get(key)
                 .is_none_or(|previous| !Arc::ptr_eq(found, previous))
         }));
+    }
+
+    #[test]
+    fn many_documents_validated_ahead_match_the_sequential_result() {
+        let schema = resolve_schema(
+            &InlineSchema(
+                r##"{"properties":{"a":{"type":"integer"},
+                "b":{"anyOf":[{"type":"string","pattern":"^x"},{"type":"array","items":{"$ref":"#/definitions/n"}}]},
+                "c":{"$ref":"#/definitions/n"}},
+                "definitions":{"n":{"type":"object","properties":{"k":{"type":"integer","minimum":1}},"required":["k"]}}}"##,
+            ),
+            &SchemaId::new("file:///schema.json"),
+        )
+        .unwrap();
+        let variants = [
+            "a: 1",
+            "a: bad",
+            "b: xyz",
+            "b: [{k: 1}, {k: 0}]",
+            "c: {k: 5}",
+            "c: {}",
+            "a: 1\nb: nope",
+        ];
+        let text = (0..150)
+            .map(|i| variants[(i * i + i / 3) % variants.len()])
+            .collect::<Vec<_>>()
+            .join("\n---\n");
+        let (ahead, _) = run(&text, &schema, None);
+        // a previous (empty) revision turns the parallel pass off: every document runs in order
+        let (sequential, _) = run(&text, &schema, Some(&ValidationCache::default()));
+        assert!(ahead.len() > 50);
+        assert_eq!(ahead, sequential);
     }
 
     #[test]

@@ -6,7 +6,7 @@
 //!   char boundaries and give the same token boundaries as UTF-16 positions.
 //! - The only non-ASCII char it names is the BOM (U+FEFF): JS "1 unit" becomes 3 bytes.
 //! - A JS lexeme length ("source.length", used for offsets) is a UTF-16 count; here it is bytes,
-//!   which is what the oxyaml API wants. cst-dump.mjs converts JS offsets to bytes to compare.
+//!   which is what the oxyaml API wants. `tools/syntax-diff/modes/cst.mjs` converts JS offsets to bytes to compare.
 //! - JS "undefined" (reading past the end) is modelled as `None` from `at()`.
 //! - `Lexer.lex(source, incomplete)` is ported for complete input only (atEnd = true), so every
 //!   "if (!ch && !this.atEnd) return setNext(..)" buffering path is dropped: it can never run.
@@ -385,7 +385,6 @@ impl<'a, F: FnMut(Option<Ty>, &'a str)> Lexer<'a, F> {
                 State::Flow
             }
             Some(ch @ (b'}' | b']')) => {
-                // this is an error
                 self.push_count(1, flow_delimiter_type(ch));
                 State::Doc
             }
@@ -433,7 +432,6 @@ impl<'a, F: FnMut(Option<Ty>, &'a str)> Lexer<'a, F> {
                 && self.flow_level == 1
                 && matches!(lb.first(), Some(b']' | b'}'));
             if !at_flow_end_marker {
-                // this is an error
                 self.flow_level = 0;
                 (self.emit)(Some(Ty::FlowErrorEnd), FLOW_END);
                 return self.parse_line_start();

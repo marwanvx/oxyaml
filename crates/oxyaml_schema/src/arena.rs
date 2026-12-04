@@ -67,7 +67,7 @@ impl Val {
 }
 
 /// The keys of one object, in insertion order (JS order is applied by [`Arena::js_keys`]).
-pub type Map = IndexMap<Arc<str>, Val>;
+pub type Map = IndexMap<Arc<str>, Val, crate::fast::State>;
 
 #[derive(Default, Debug, Clone)]
 pub struct Arena {
@@ -77,7 +77,7 @@ pub struct Arena {
 
 impl Arena {
     pub(crate) fn new_obj(&mut self) -> SchemaRef {
-        self.new_obj_from(Map::new())
+        self.new_obj_from(Map::default())
     }
 
     pub(crate) fn new_obj_from(&mut self, map: Map) -> SchemaRef {
@@ -189,7 +189,7 @@ impl Arena {
                 Val::Arr(self.new_arr(items))
             }
             Value::Object(map) => {
-                let mut m = Map::with_capacity(map.len());
+                let mut m = Map::with_capacity_and_hasher(map.len(), crate::fast::State::default());
                 for (k, x) in map {
                     let x = self.add_json(x);
                     m.insert(Arc::from(k.as_str()), x);
