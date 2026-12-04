@@ -45,7 +45,8 @@ Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against th
 Runs when a non-prerelease GitHub Release is published (or by `workflow_dispatch` with a `tag`):
 VS Code Marketplace and Open VSX (one VSIX per platform, built from the release binaries), npm
 (`oxyaml-npm-package.tar.gz`) and the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`).
-Repository secrets: `VSCE_PAT`, `OVSX_PAT`, `NPM_TOKEN`, `HOMEBREW_TAP_TOKEN` (fine-grained token with
+The VSIX files are also attached to the release; without `VSCE_PAT` the Marketplace step only warns, and the files are
+uploaded by hand at https://marketplace.visualstudio.com/manage. Repository secrets: `VSCE_PAT` (optional), `OVSX_PAT`, `NPM_TOKEN`, `HOMEBREW_TAP_TOKEN` (fine-grained token with
 Contents read/write on the tap repository). PyPI needs no secret: it uses Trusted Publishing from `release.yml`.
 
 ## Zed registry submission
