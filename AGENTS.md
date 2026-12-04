@@ -47,3 +47,8 @@ Read first: [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/ARCHITECTURE.md](docs
   more with `MALLOC_ARENA_MAX=1` to split live data from allocator retention.
 - Long jobs (fuzzing, full parity, cross-OS checks, the bench gate) run on GitHub Actions (`gh workflow run …`).
 - A PR job cancelled with zero steps never got a runner: re-run it.
+- Releases: `cargo xtask release X.Y.Z`, merge, tag a commit whose main CI passed (a newer push cancels older main runs).
+  GITHUB_TOKEN got 403 creating the v1.0.1 release, so release.yml uses `RELEASE_BOT_TOKEN`; follow-up workflows
+  start only by dispatch. Snapshots must not contain the crate version.
+- Site: `site/` (Astro + Starlight) deploys on push to main; Pagefind's native binary crashes on the owner's old CPU,
+  so local previews have no search.
