@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="422" viewBox="-20 0 800 422" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="-20" y="0" width="800" height="422" fill="#0d1117" rx="8"/>
+<text x="0" y="32" font-size="17" font-weight="700" fill="#e6edf3">Big file: 50,000 lines, 2,000 Kubernetes Deployments (lower is better)</text>
+<text x="0" y="70" font-size="15" font-weight="600" fill="#e6edf3">Edit → diagnostics</text>
+<text x="760" y="70" font-size="13" text-anchor="end" fill="#fb923c" font-weight="600">274× faster</text>
+<text x="178" y="100" font-size="14" text-anchor="end" fill="#e6edf3" font-weight="600">oxyaml</text>
+<rect x="190" y="82" width="2.0" height="26" rx="4" fill="#fb923c"/>
+<text x="200" y="100" font-size="14" fill="#e6edf3">7.5 ms</text>
+<text x="178" y="136" font-size="14" text-anchor="end" fill="#e6edf3">yaml-language-server</text>
+<rect x="190" y="118" width="450.0" height="26" rx="4" fill="#6e7681"/>
+<text x="648" y="136" font-size="14" fill="#e6edf3">2,055 ms</text>
+<text x="0" y="184" font-size="15" font-weight="600" fill="#e6edf3">Open → diagnostics</text>
+<text x="760" y="184" font-size="13" text-anchor="end" fill="#fb923c" font-weight="600">8.8× faster</text>
+<text x="178" y="214" font-size="14" text-anchor="end" fill="#e6edf3" font-weight="600">oxyaml</text>
+<rect x="190" y="196" width="51.1" height="26" rx="4" fill="#fb923c"/>
+<text x="249.13202207443047" y="214" font-size="14" fill="#e6edf3">241 ms</text>
+<text x="178" y="250" font-size="14" text-anchor="end" fill="#e6edf3">yaml-language-server</text>
+<rect x="190" y="232" width="450.0" height="26" rx="4" fill="#6e7681"/>
+<text x="648" y="250" font-size="14" fill="#e6edf3">2,120 ms</text>
+<text x="0" y="298" font-size="15" font-weight="600" fill="#e6edf3">Peak memory</text>
+<text x="760" y="298" font-size="13" text-anchor="end" fill="#fb923c" font-weight="600">12× less</text>
+<text x="178" y="328" font-size="14" text-anchor="end" fill="#e6edf3" font-weight="600">oxyaml</text>
+<rect x="190" y="310" width="37.4" height="26" rx="4" fill="#fb923c"/>
+<text x="235.44157058273606" y="328" font-size="14" fill="#e6edf3">107 MB</text>
+<text x="178" y="364" font-size="14" text-anchor="end" fill="#e6edf3">yaml-language-server</text>
+<rect x="190" y="346" width="450.0" height="26" rx="4" fill="#6e7681"/>
+<text x="648" y="364" font-size="14" fill="#e6edf3">1,284 MB</text>
+</svg>
