@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXT_DIR = path.resolve(__dirname, "..");
 const REPO_ROOT = path.resolve(EXT_DIR, "..", "..");
 
-// Maps distribution spec Rust targets (openspec/changes/m5-release/specs/distribution/spec.md)
+// Maps the release targets in dist-workspace.toml
 // to VS Code Marketplace / vsce --target platform identifiers.
 export const DIST_TARGETS = [
   { rustTarget: "x86_64-unknown-linux-gnu", vsceTarget: "linux-x64", binary: "oxyaml" },

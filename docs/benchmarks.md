@@ -4,7 +4,7 @@
 
 The table uses the December 3, 2026 measurements from an x86-64 GitHub `ubuntu-latest` runner.
 The workflow uses Rust 1.100.1, Node.js 24, and a release build of oxyaml.
-[Workflow run](https://github.com/marwanvx/oxyaml/actions/runs/47181545914) · [Recorded results](../STATUS.md#bench-gate-github-ubuntu-latest)
+[Workflow run](https://github.com/marwanvx/oxyaml/actions/runs/47181545914)
 
 | Metric | Small (~500 lines) | Big (~50,000 lines) |
 |---|---:|---:|
@@ -18,7 +18,24 @@ The workflow uses Rust 1.100.1, Node.js 24, and a release build of oxyaml.
 
 This run missed the peak RSS budgets for both files and the warm open and edit budgets for the
 big file. The table is refreshed at release from the [bench-gate workflow](../.github/workflows/bench-gate.yml).
-See the [performance budgets](PLAN.md#performance-budgets).
+See the [performance budgets](#performance-budgets).
+
+## Performance budgets
+
+Release targets for Linux x86-64 with a release build and the inputs from `tools/bench/gen.mjs`.
+[`gate.mjs`](../tools/bench/gate.mjs) reads this table and fails when a median misses a budget; it runs in the
+[bench-gate workflow](../.github/workflows/bench-gate.yml) on release tags.
+
+| Metric | small (500 lines) | big (50k lines) |
+|---|---|---|
+| startup to initialize response | ≤ 10 ms | ≤ 10 ms |
+| open → diagnostics (schema cached) | ≤ 15 ms | ≤ 250 ms |
+| edit → diagnostics | ≤ 10 ms | ≤ 60 ms |
+| completion / hover | ≤ 5 ms | ≤ 30 ms |
+| peak RSS | ≤ 20 MB | ≤ 150 MB |
+| `oxyaml check`, corpus files, schemas cached | at least 50× less wall time than the parity harness collecting yaml-language-server's diagnostics for the same files | |
+
+Pull requests are guarded separately by instruction counts (`cargo bench -p oxyaml_benchmark`, the CI `bench` job).
 
 ## Reproduce the editor benchmark
 
@@ -50,7 +67,6 @@ MiB because it divides the kernel's KiB value by 1,024.
 
 These measurements are from December 1, 2026 on Linux x86-64, with yaml-language-server 2.0.0 and
 Node.js v24.21.0. They come from a different machine and use one session per file.
-[Recorded baseline](../STATUS.md#measured-numbers)
 
 | Metric | Small (~500 lines) | Big (~50,000 lines) |
 |---|---:|---:|
@@ -77,7 +93,6 @@ done
 
 Recorded December 3, 2026 on Linux x86-64 with an Intel Core i7-2600 and Rust 1.100.1.
 Each CLI run checked 4,202 files. The warm runs reused HTTP caches seeded by the cold runs.
-[Recorded throughput](../STATUS.md#m5-oxyaml-check-throughput-34-2026-12-03)
 
 | Cache state | Wall times |
 |---|---:|
@@ -87,7 +102,7 @@ Each CLI run checked 4,202 files. The warm runs reused HTTP caches seeded by the
 
 The warm median was 1.615 s and peak RSS was 470–496 MiB. The same day's live LSP
 comparison took 82 s across both servers and used 3,953 files. A direct comparison would use
-the same files and time each server separately. [Recorded LSP comparison](../STATUS.md#m4-oxyaml-check-throughput-2026-12-03)
+the same files and time each server separately.
 
 Use the same [corpus revisions](../tools/corpus/manifest.txt), a release build, and GNU time.
 Run both cold/warm pairs followed by one repeat per cache. The configuration disables automatic

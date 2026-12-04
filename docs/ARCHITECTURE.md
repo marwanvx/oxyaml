@@ -32,7 +32,7 @@ This graph is the target. A crate declares a dependency on another only once its
 - Diagnostics are pushed (`publishDiagnostics`); pull diagnostics when the client supports them
   (docs/DIFFERENCES.md).
 - Incremental text sync. A single ranged change within a verifiably isolated YAML document reparses
-  that document and shifts following ranges. Other changes reparse the stream (budgets: docs/PLAN.md).
+  that document and shifts following ranges. Other changes reparse the stream (budgets: docs/benchmarks.md).
 - Logging: `tracing`, written to stderr and `window/logMessage`; level from the `OXYAML_LOG` env variable.
 
 ## Caching
@@ -73,7 +73,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | schema URI as reported by yls | `SchemaUri` (a `SchemaId` with its original spelling when different) | oxyaml_resolver::paths |
 | compiled schema | `Schema` (+ `SchemaRef`) | oxyaml_schema |
 | loading a schema by id | trait `SchemaLoader` (`load` uses cacheable content; `load_uncached` follows direct yls `loadSchema` calls) | defined in oxyaml_schema, implemented in oxyaml_resolver |
-| schemas applicable to a node (M3) | `SchemaMatch` | oxyaml_schema |
+| schemas applicable to a node | `SchemaMatch` | oxyaml_schema |
 | validation problem | `Problem` {range, code, severity, message, source schema} | oxyaml_schema |
 | association result and origin | `Association`, `Source` | oxyaml_resolver::association |
 | file pattern registration | `Registration` (schema URI, globs and `Priority`) | oxyaml_resolver::association |
@@ -105,16 +105,16 @@ The single home of external dependency choices. Add a row before adding a depend
 | `indexmap` | 2 | insertion-ordered object maps of the schema arena (JS object key order; already required by `serde_json` `preserve_order`) | `Vec` of pairs (quadratic on big `properties`) |
 | `bumpalo` | 3.20 | arena for the CST: building it does no per-node malloc and dropping it is free | hand-written index-based flat token buffer |
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |
-| YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; decision and numbers: `m0-foundation` design, Decision 3 | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
-| `pretty_yaml` | 0.6 | formatter candidate, measured in M4 | own printer over our tree |
-| `fancy-regex` | 0.20 | JSON Schema `pattern`/`patternProperties` are JS regexes; SchemaStore uses lookaround and backreferences, which `regex` lacks (M2) | `regex` (no lookaround), `regress` (JS semantics, far fewer users) |
+| YAML parser | own port of eemeli/yaml 2.8.3 | oracle-identical errors, messages and CST; chosen over the alternatives on error parity and speed | `saphyr-parser`, `biome_yaml_parser`, `rlsp-yaml-parser`, `yaml_parser` (measured, rejected) |
+| `pretty_yaml` | 0.6 | formatter candidate, measured against the oracle | own printer over our tree |
+| `fancy-regex` | 0.20 | JSON Schema `pattern`/`patternProperties` are JS regexes; SchemaStore uses lookaround and backreferences, which `regex` lacks | `regex` (no lookaround), `regress` (JS semantics, far fewer users) |
 | `icu_collator` | 2 (compiled data) | `yaml.keyOrdering` compares keys with JS `String.prototype.localeCompare` (ICU root/en collation: case/accent weights, punctuation before digits before letters) | `str::cmp` (byte order disagrees on case and punctuation), `rust_icu` (requires system libicu) |
 | `ureq` | 3, feature `platform-verifier` | blocking HTTP; OS trust store works behind TLS-inspecting corporate proxies | `reqwest` (pulls tokio) |
 | `etcetera` | 0.11 | OS cache dir (as ruff) | `dirs` |
 | `tracing`, `tracing-subscriber` | 0.1, 0.3 (feature `env-filter`) | logging to stderr and `window/logMessage`; `env-filter` gives `OXYAML_LOG` the `RUST_LOG` syntax | `log` + `env_logger` |
 | `clap` | 4 | CLI parsing | `lexopt` |
 | `ignore`, `rayon` | 0.4, 1 | gitignore-aware walking and parallel checks in `oxyaml check` | `walkdir` + threads |
-| `serde-sarif` | rejected (hand-written serde types) | evaluated in M4: `0.8.0` (2025-05-09, 3,384,100 downloads / 769,962 recent on crates.io) is >18 months old and runs `schemafy_lib`/`syn`/`prettyplease` build-time codegen plus `strum`/`typed-builder` for types only needed in `oxyaml check --format sarif` | small hand-written `serde` structs in `src/sarif.rs`, validated against `sarif-2.1.0.json` in tests |
+| `serde-sarif` | rejected (hand-written serde types) | evaluated: `0.8.0` (2025-05-09, 3,384,100 downloads / 769,962 recent on crates.io) is >18 months old and runs `schemafy_lib`/`syn`/`prettyplease` build-time codegen plus `strum`/`typed-builder` for types only needed in `oxyaml check --format sarif` | small hand-written `serde` structs in `src/sarif.rs`, validated against `sarif-2.1.0.json` in tests |
 | `insta` | 1.49 | snapshot tests | `expect-test` |
 | `gungraun` | 0.20 | instruction-count benchmarks, stable on CI (Linux); needs valgrind and the `gungraun-runner` binary of the same version | `criterion` (wall time, noisy on CI) |
 | `cargo-fuzz` | tool, nightly | fuzz targets in `fuzz/` | `afl.rs` |
@@ -127,10 +127,10 @@ The single home of external dependency choices. Add a row before adding a depend
 - Toolchain: pinned in `rust-toolchain.toml` (also `rust-version` in `Cargo.toml`); bumped by a deliberate PR.
   Build profiles and their use: comments in `Cargo.toml`.
 - CI: `cargo xtask ci` on Linux (x86-64 and arm64), macOS and Windows, plus cargo-deny and typos jobs; actions pinned by SHA.
-  Fuzzing runs as a scheduled Linux job (from M1). Dependabot updates cargo and actions only; the
+  Fuzzing runs as a scheduled Linux job. Dependabot updates cargo and actions only; the
   oracle pin moves only by a deliberate change and re-recording.
 - `tools/oracle`: pinned yls with a committed lockfile (`npm ci --prefix tools/oracle`).
-- `tools/parity` (M0): Node harness, because it must run yls. Record mode runs both servers; replay
+- `tools/parity`: Node harness, because it must run yls. Record mode runs both servers; replay
   mode compares oxyaml against recorded oracle output, so it needs Node but not yls. Regressions are
   checked against `tools/parity/baseline.json`.
 - `tools/corpus`: committed manifest with pinned commit SHAs, a small committed smoke set

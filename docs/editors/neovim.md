@@ -33,7 +33,7 @@ require('lspconfig').yamlls.setup({
 
 ## mason.nvim
 
-A `oxyaml` package for `mason-registry` is planned once release binaries are published (see [upstream PR drafts](upstream-prs.md)). Until that registry entry is live:
+A `oxyaml` package for `mason-registry` is planned once release binaries are published. Until that registry entry is live:
 
 - Install `oxyaml` on your `PATH` instead of installing `yaml-language-server` through Mason.
 - If you use `mason-lspconfig.nvim`, keep `yamlls` out of `ensure_installed` (or avoid letting `mason-lspconfig` override `cmd` back to `yaml-language-server`).

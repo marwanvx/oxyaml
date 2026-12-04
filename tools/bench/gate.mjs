@@ -1,11 +1,11 @@
-// Compares five-session LSP medians with the release budgets in docs/PLAN.md.
+// Compares five-session LSP medians with the performance budgets in docs/benchmarks.md.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-const defaultPlan = new URL('../../docs/PLAN.md', import.meta.url);
+const defaultPlan = new URL('../../docs/benchmarks.md', import.meta.url);
 const drive = fileURLToPath(new URL('./drive.mjs', import.meta.url));
 const inputs = new URL('./results/', import.meta.url);
 const sizes = ['small', 'big'];
@@ -115,16 +115,16 @@ function main(args) {
     if (sep === -1 || sep === args.length - 1) throw new Error('expected a server command after --');
     ({ values: options } = parseArgs({
       args: args.slice(0, sep),
-      options: { plan: { type: 'string' }, json: { type: 'string' } },
+      options: { budgets: { type: 'string' }, json: { type: 'string' } },
     }));
   } catch (error) {
     console.error(error.message);
-    console.error('usage: node gate.mjs [--plan <PLAN.md>] [--json <report.json>] -- <server command> [args...]\n       node gate.mjs --self-test');
+    console.error('usage: node gate.mjs [--budgets <file.md>] [--json <report.json>] -- <server command> [args...]\n       node gate.mjs --self-test');
     return 2;
   }
 
   try {
-    const budgets = parseBudgets(fs.readFileSync(options.plan ?? defaultPlan, 'utf8'));
+    const budgets = parseBudgets(fs.readFileSync(options.budgets ?? defaultPlan, 'utf8'));
     return gate(budgets, args.slice(sep + 1), options.json);
   } catch (error) {
     console.error(`gate: ${error.message}`);

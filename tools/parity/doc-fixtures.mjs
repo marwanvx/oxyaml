@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { builders, printer, utils } = require(
-  '/home/marwan/oxyaml/tools/oracle/node_modules/prettier/doc.js',
+  new URL('../oracle/node_modules/prettier/doc.js', import.meta.url).pathname,
 );
 const {
   align, breakParent, conditionalGroup, dedent, dedentToRoot, fill, group,

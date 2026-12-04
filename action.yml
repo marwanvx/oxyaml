@@ -59,7 +59,6 @@ runs:
         path: ${{ steps.source.outputs.install-dir }}
         key: oxyaml-${{ runner.os }}-${{ runner.arch }}-${{ steps.source.outputs.rev }}
 
-    # M5 replaces this step with a release binary download.
     - name: Install oxyaml
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash

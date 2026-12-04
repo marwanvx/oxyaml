@@ -1,7 +1,6 @@
 //! Repository automation. Run `cargo xtask help` for the list of tasks.
 
 mod corpus;
-mod done;
 mod gc;
 mod lint;
 mod parity;
@@ -15,11 +14,7 @@ const TASKS: &[(&str, &str)] = &[
     ),
     (
         "lint",
-        "repository checks: dependency docs, DIFFERENCES tests, LSP literals, stale paths, pinned actions",
-    ),
-    (
-        "done",
-        "<task-id> -m <msg> [--next <text>] [--no-push]: verify, tick, update STATUS.md, commit on a task branch, open a PR with auto-merge",
+        "repository checks: dependency docs, DIFFERENCES tests, LSP literals, pinned actions",
     ),
     (
         "gc",
@@ -48,9 +43,6 @@ fn main() -> ExitCode {
     }
     if task == "lint" {
         return lint::run();
-    }
-    if task == "done" {
-        return done::run(&args[1..]);
     }
     if task == "gc" {
         return gc::run();

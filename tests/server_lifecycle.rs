@@ -1,5 +1,4 @@
-//! Server-lifecycle scenarios of openspec/changes/m0-foundation/specs/server-lifecycle,
-//! against the built binary.
+//! Server lifecycle (launch, initialize, shutdown, exit) against the built binary.
 
 mod common;
 

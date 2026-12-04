@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Script } from 'node:vm';
 
-const bundle = readFileSync('/home/marwan/oxyaml/tools/oracle/node_modules/prettier/doc.js', 'utf8');
+const bundle = readFileSync(new URL('../oracle/node_modules/prettier/doc.js', import.meta.url), 'utf8');
 const read = (pattern) => {
   const match = bundle.match(pattern);
   if (!match) throw new Error(`Missing width data: ${pattern}`);
