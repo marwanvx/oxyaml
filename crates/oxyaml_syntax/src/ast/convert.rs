@@ -276,7 +276,8 @@ impl<'a> Converter<'a, '_> {
         let source = || {
             scalar
                 .source
-                .clone()
+                .as_deref()
+                .cloned()
                 .unwrap_or(JsString::Valid(String::new()))
         };
         let kind = match &scalar.value {
@@ -285,7 +286,7 @@ impl<'a> Converter<'a, '_> {
             ScalarValue::LoneSurrogateString(u) => AstKind::String(JsString::Lone(u.clone())),
             ScalarValue::Bool(b) => AstKind::Boolean {
                 value: *b,
-                source: source(),
+                source: Box::new(source()),
             },
             ScalarValue::Number(n) => AstKind::Number {
                 value: *n,

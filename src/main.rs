@@ -25,8 +25,21 @@ fn main() -> anyhow::Result<ExitCode> {
             Ok(ExitCode::from(2))
         }
         cli::Command::ServeStdio => {
+            #[cfg(all(target_os = "linux", target_env = "gnu"))]
+            cap_glibc_arenas();
             let status = oxyaml_server::serve_stdio().context("language server failed")?;
             Ok(ExitCode::from(status.code()))
         }
+    }
+}
+
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+#[allow(unsafe_code)]
+fn cap_glibc_arenas() {
+    // Cap glibc to one arena before spawning server worker threads so freed per-edit
+    // parse buffers are reused instead of retained across per-thread arenas.
+    // SAFETY: called single-threaded before any worker threads exist; `M_ARENA_MAX` takes a plain integer.
+    unsafe {
+        libc::mallopt(libc::M_ARENA_MAX, 1);
     }
 }

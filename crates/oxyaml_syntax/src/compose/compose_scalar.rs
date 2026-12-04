@@ -99,7 +99,7 @@ pub(crate) fn compose_scalar(
         NodeKind::Scalar(Scalar {
             value,
             style: resolved.style,
-            source,
+            source: source.map(Box::new),
             src_token_kind,
             src_token_len,
         }),
