@@ -9,7 +9,9 @@ mod paths;
 mod service;
 mod sources;
 
-pub use association::{Association, Associations, Priority, Registration, Source};
+pub use association::{
+    Association, Associations, Priority, Registration, ResourceAssociations, Source,
+};
 pub use http::Http;
 pub use kubernetes::CrdCatalog;
 pub use loader::{ContentClient, CustomSchemaProvider, Loader};

@@ -9,6 +9,7 @@ mod compose;
 pub mod cst;
 pub mod doc;
 pub mod errors;
+mod incremental;
 mod js;
 mod line_index;
 pub mod nodes;
@@ -18,6 +19,7 @@ pub use ast::{Ast, AstId, AstKind, AstNode, KeyPath, PathSegment, Source, Source
 pub use compose::{MAX_DEPTH, with_composed_cst};
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
+pub use incremental::parse_edited;
 pub use js::{
     JsString, JsValue, decode_uri_component, is_js_space, json_stringify, number_to_string,
     percent_decode, trim as js_trim,
@@ -28,6 +30,7 @@ pub use nodes::{
     ScalarValue, Seq,
 };
 pub use schema::{CustomReturnType, CustomTag, CustomTagKind};
+use std::sync::Arc;
 pub use text_size::{TextRange, TextSize};
 
 /// The options yls passes to the composer: `{ strict: false, version, keepSourceTokens: true, customTags }`.
@@ -81,7 +84,7 @@ impl Default for ComposerOptions {
 /// The documents of one file.
 #[derive(Clone, PartialEq, Debug)]
 pub struct ParsedFile {
-    pub documents: Vec<YamlDocument>,
+    pub documents: Vec<Arc<YamlDocument>>,
 }
 
 /// Parses and composes `text`: `new Composer(options).compose(new Parser().parse(text), true, text.length)`.
@@ -99,6 +102,10 @@ pub fn parse(text: &str, options: &ParseOptions) -> ParsedFile {
 pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) -> ParsedFile {
     // yls: `isLastLineEmpty ? new Parser() : new Parser(lineCounter.addNewLine)`
     let count_lines = !document.is_some_and(ast::is_last_line_empty);
+    parse_with_lines(text, options, count_lines)
+}
+
+fn parse_with_lines(text: &str, options: &ParseOptions, count_lines: bool) -> ParsedFile {
     // the CST (and its arena) is freed before the AST is built, so the two are never in memory together
     let (mut documents, line_starts) = {
         let bump = bumpalo::Bump::new();
@@ -115,7 +122,9 @@ pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) ->
     for d in &mut documents {
         d.ast = ast::convert_document(d.contents.as_ref(), text, line_starts.as_deref());
     }
-    ParsedFile { documents }
+    ParsedFile {
+        documents: documents.into_iter().map(Arc::new).collect(),
+    }
 }
 
 impl Ast {

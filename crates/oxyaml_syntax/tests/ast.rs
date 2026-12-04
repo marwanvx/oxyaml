@@ -8,6 +8,7 @@ fn ast_of(text: &str) -> Ast {
         .documents
         .remove(0)
         .ast
+        .clone()
 }
 
 /// Runs `f` on a thread with the stack the server's workers have.

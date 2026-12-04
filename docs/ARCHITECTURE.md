@@ -31,8 +31,8 @@ This graph is the target. A crate declares a dependency on another only once its
   `$/cancelRequest` is honoured.
 - Diagnostics are pushed (`publishDiagnostics`); pull diagnostics when the client supports them
   (docs/DIFFERENCES.md).
-- Incremental text sync; each version is reparsed in full (parse budget: docs/PLAN.md). Move to
-  incremental parsing only if the numbers say so.
+- Incremental text sync. A single ranged change within a verifiably isolated YAML document reparses
+  that document and shifts following ranges. Other changes reparse the stream (budgets: docs/PLAN.md).
 - Logging: `tracing`, written to stderr and `window/logMessage`; level from the `OXYAML_LOG` env variable.
 
 ## Caching
@@ -42,6 +42,8 @@ This graph is the target. A crate declares a dependency on another only once its
 - Each open file keeps schema problems from its previous validation, indexed by YAML document text,
   resolved schema identity and validation context. Cached byte ranges are relative to the YAML document.
   Replay includes the shared validator's schema metadata and work budget.
+- Consecutive versions can reuse style and anchor diagnostics for the same parsed tree, line origin,
+  position encoding and style settings. Schema resolution matches file patterns once per pass.
 - The OS cache directory stores URL-tagged entries for remote schemas, their references and meta-schemas, and the
   catalog. `oxyaml check` uses an entry if its modification time is less than one hour old. LSP fetches from the
   network when loading a schema or catalog. Both use a matching cached entry if a fetch fails, and only a successful

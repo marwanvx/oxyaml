@@ -13,7 +13,7 @@ use oxyaml_schema::{
 use oxyaml_syntax::YamlDocument;
 use serde_json::{Map, Value};
 
-use crate::association::{Association, Associations, Source};
+use crate::association::{Association, Associations, ResourceAssociations, Source};
 use crate::kubernetes::CrdCatalog;
 use crate::loader::{CustomSchemaProvider, Loader};
 use crate::paths::{SchemaUri, is_kubernetes};
@@ -154,8 +154,22 @@ impl<L: SchemaLoader> SchemaService<L> {
         document: &YamlDocument,
         crd_catalog: Option<&CrdCatalog>,
     ) -> Option<Association> {
+        self.associate_matched(
+            &associations.matching_resource(resource),
+            document,
+            crd_catalog,
+        )
+    }
+
+    #[must_use]
+    pub fn associate_matched(
+        &self,
+        associations: &ResourceAssociations<'_>,
+        document: &YamlDocument,
+        crd_catalog: Option<&CrdCatalog>,
+    ) -> Option<Association> {
+        let resource = associations.resource;
         associations.for_document_with_candidates(
-            resource,
             document,
             || self.custom_provider_association(resource),
             |id| {
@@ -176,8 +190,7 @@ impl<L: SchemaLoader> SchemaService<L> {
     #[must_use]
     pub fn try_associate(
         &self,
-        associations: &Associations,
-        resource: &str,
+        associations: &ResourceAssociations<'_>,
         document: &YamlDocument,
         crd_catalog: Option<&CrdCatalog>,
         waiter: &Waiter,
@@ -185,9 +198,8 @@ impl<L: SchemaLoader> SchemaService<L> {
         let mut waiting = false;
         let mut pending = Vec::new();
         let association = associations.for_document_with_candidates(
-            resource,
             document,
-            || self.custom_provider_association(resource),
+            || self.custom_provider_association(associations.resource),
             |id| {
                 let catalog = crd_catalog?;
                 let uri = id.as_str();

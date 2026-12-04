@@ -80,6 +80,7 @@ jobs:
           name: parity-report
           path: tools/parity/out/report.md
       # Corpus-wide Rust tests kept out of cargo xtask ci (AGENTS.md "Agents and cost").
+      - run: cargo test -p oxyaml_syntax -- --ignored
       - run: npm ci --prefix tools/oracle
       - run: cargo test -p oxyaml_schema -- --ignored
   # Instruction-count regression guard (docs/PLAN.md "Performance budgets"): benchmarks the base
