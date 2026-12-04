@@ -9,8 +9,9 @@
 
 **A fast YAML language server and command-line checker, written in Rust.**
 
-oxyaml validates YAML against JSON Schema as you edit and runs the same checks in CI. It can
-replace yaml-language-server in your editor and ships as a standalone binary.
+oxyaml validates YAML against JSON Schema as you edit and runs the same checks in CI. It is a
+drop-in replacement for yaml-language-server (the engine behind Red Hat's YAML extension): same
+settings, same schemas, no Node.js, and up to 400× faster edits with 15× less memory on large files.
 
 ## Benchmarks
 
