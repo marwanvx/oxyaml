@@ -108,13 +108,13 @@ fn the_symbol_limit_truncates_and_notifies_after_two_seconds() {
     );
     client.notify("initialized", &json!({}));
     open(&mut client, TEXT);
+    let started = std::time::Instant::now();
     let symbols = result(
         &mut client,
         "textDocument/documentSymbol",
         &json!({"textDocument": {"uri": URI}}),
     );
     assert_eq!(symbols.as_array().map(Vec::len), Some(1));
-    let started = std::time::Instant::now();
     let note = loop {
         let message = client.recv();
         if message["method"] == "yaml/resultLimitReached" {

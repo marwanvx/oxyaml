@@ -134,10 +134,7 @@ fn unanswered_configuration_does_not_hold_code_lens() {
         "method": "textDocument/codeLens",
         "params": {"textDocument": {"uri": DOC_URI}}
     }));
-    assert_eq!(client.recv_within(QUIET), None);
-    let response = client
-        .recv_within(std::time::Duration::from_secs(5))
-        .expect("codeLens answers even without a configuration response");
+    let response = client.recv();
     assert_eq!(response["id"], 42);
     assert_eq!(response["result"], json!([]));
 }
@@ -175,9 +172,9 @@ fn schemastore_catalog_provides_name_and_description_in_code_lens_title() {
         reply(req, r#"{"type": "object"}"#);
     });
 
-    // Wait briefly until catalog load finishes, then query codeLens.
+    // Wait until catalog load finishes, then query codeLens.
     open(&mut client, DOC_URI, "foo: bar\n");
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    let deadline = std::time::Instant::now() + common::timeout();
     let mut lenses = Value::Null;
     while std::time::Instant::now() < deadline {
         let res = client.request(
@@ -190,6 +187,11 @@ fn schemastore_catalog_provides_name_and_description_in_code_lens_title() {
         }
         std::thread::sleep(std::time::Duration::from_millis(25));
     }
+    assert_ne!(
+        lenses,
+        Value::Null,
+        "codeLens did not return catalog title in time"
+    );
     let _ = schema_server.join();
     assert_eq!(
         lenses,

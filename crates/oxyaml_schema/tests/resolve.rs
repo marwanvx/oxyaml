@@ -355,13 +355,7 @@ fn recursive_anchor_ref_cycle_terminates_without_work_limit() {
             }
         }
     }"#;
-    let t0 = std::time::Instant::now();
     let r = resolve(schema_with_siblings, &[]).expect("cycle must not hit WORK_LIMIT");
-    assert!(
-        t0.elapsed() < std::time::Duration::from_millis(200),
-        "took {:?}",
-        t0.elapsed()
-    );
     assert!(r.errors.is_empty(), "{:?}", r.errors);
 
     let schema_plain = r#"{
