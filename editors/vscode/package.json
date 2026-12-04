@@ -42,7 +42,16 @@
     }
   },
   "activationEvents": [
-    "onLanguage:yaml"
+    "onLanguage:yaml",
+    "onLanguage:yaml-textmate",
+    "onLanguage:yaml-tmlanguage",
+    "onLanguage:ansible",
+    "onLanguage:azure-pipelines",
+    "onLanguage:dockercompose",
+    "onLanguage:github-actions-workflow",
+    "onLanguage:home-assistant",
+    "onLanguage:manifest-yaml",
+    "onLanguage:spring-boot-properties-yaml"
   ],
   "main": "./dist/extension.js",
   "scripts": {
@@ -57,6 +66,70 @@
     "vsce:package": "node ./scripts/package.mjs"
   },
   "contributes": {
+    "languages": [
+      {
+        "id": "yaml",
+        "aliases": [
+          "YAML",
+          "yaml"
+        ],
+        "extensions": [
+          ".yml",
+          ".eyaml",
+          ".eyml",
+          ".yaml"
+        ],
+        "filenames": [
+          ".clang-format",
+          "_clang-format",
+          ".clang-tidy"
+        ],
+        "firstLine": "^#cloud-config",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "yaml",
+        "scopeName": "source.yaml",
+        "path": "./syntaxes/yaml.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "yaml.select.json.schema",
+        "title": "Select schema",
+        "category": "YAML"
+      },
+      {
+        "command": "oxyaml.checkWorkspace",
+        "title": "Check workspace",
+        "category": "oxyaml"
+      },
+      {
+        "command": "oxyaml.restartServer",
+        "title": "Restart server",
+        "category": "oxyaml"
+      },
+      {
+        "command": "oxyaml.showOutput",
+        "title": "Show output",
+        "category": "oxyaml"
+      },
+      {
+        "command": "oxyaml.showVersion",
+        "title": "Show version",
+        "category": "oxyaml"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "yaml.select.json.schema",
+          "when": "editorLangId =~ /^(yaml|yaml-textmate|yaml-tmlanguage|ansible|azure-pipelines|dockercompose|github-actions-workflow|home-assistant|manifest-yaml|spring-boot-properties-yaml)$/"
+        }
+      ]
+    },
     "configuration": {
       "title": "YAML",
       "properties": {
