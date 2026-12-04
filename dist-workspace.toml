@@ -12,6 +12,7 @@ cargo-dist-version = "0.34.0"
 ci = "github"
 # The installers to generate for each app
 installers = ["shell", "powershell", "npm", "homebrew"]
+npm-scope = "@marwanvx"
 # A GitHub repo to push Homebrew formulas to
 tap = "marwanvx/homebrew-tap"
 # Customize the Homebrew formula name

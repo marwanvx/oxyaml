@@ -6,7 +6,7 @@
 
 ## Prerequisites
 
-Make sure `oxyaml` is on your `PATH` (for example, after `cargo build --release` or `cargo install --path .`).
+[Install oxyaml](../../README.md#install) and make sure `oxyaml` is on your `PATH`.
 
 ## Eglot (built-in in Emacs 29+)
 

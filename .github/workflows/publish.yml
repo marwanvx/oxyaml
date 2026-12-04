@@ -78,16 +78,22 @@ jobs:
     if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - env:
+      - name: Prepare npm package
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP" --pattern oxyaml-npm-package.tar.gz
+          node tools/release/prepare-npm.mjs "$RUNNER_TEMP/oxyaml-npm-package.tar.gz" "$RUNNER_TEMP/npm-package"
+      - name: Publish npm package
+        working-directory: ${{ runner.temp }}/npm-package
+        env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           test -n "$NODE_AUTH_TOKEN" || { echo "::error::secret NPM_TOKEN is not set"; exit 1; }
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern oxyaml-npm-package.tar.gz
-          npm publish ./oxyaml-npm-package.tar.gz --access public
+          npm publish --access public
 
   homebrew:
     name: Homebrew tap
