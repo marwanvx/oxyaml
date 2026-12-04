@@ -1,5 +1,8 @@
 name: oxyaml check
-description: Validate YAML files with oxyaml
+description: Fast YAML validation against JSON Schema (Kubernetes, GitHub Actions, SchemaStore), with SARIF code scanning output
+branding:
+  icon: check-circle
+  color: orange
 inputs:
   paths:
     description: Files or directories to check, one path per line
