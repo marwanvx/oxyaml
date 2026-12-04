@@ -51,7 +51,7 @@ suite("oxyaml schema content", () => {
       const schemaUri = `http://127.0.0.1:${address.port}/schema.json`;
 
       await schemaStore.update("enable", false, vscode.ConfigurationTarget.Workspace);
-      const extension = vscode.extensions.getExtension("oxyaml.oxyaml");
+      const extension = vscode.extensions.getExtension("marwanvx.oxyaml");
       assert.ok(extension);
       await extension.activate();
       await vscode.workspace.fs.writeFile(
