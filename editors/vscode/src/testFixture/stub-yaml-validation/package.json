@@ -1,0 +1,11 @@
+{
+  "name": "yaml-validation",
+  "publisher": "oxyaml-fixtures",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.91.0" },
+  "contributes": {
+    "yamlValidation": [
+      { "fileMatch": "**/contributed-schema.yaml", "url": "./schema.json" }
+    ]
+  }
+}

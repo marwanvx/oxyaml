@@ -138,7 +138,6 @@ impl Http {
         let hash = url.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
             (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
         });
-        // Keep URL-tagged entries separate from the old URL-less files.
         Some(self.cache.as_ref()?.join(format!("{hash:016x}.cache")))
     }
 

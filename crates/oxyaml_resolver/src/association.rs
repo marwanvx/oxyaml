@@ -1,5 +1,6 @@
 //! Which schemas apply to a YAML document, including modelines and the precedence of registered globs.
 
+use std::cell::OnceCell;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
@@ -97,6 +98,13 @@ pub struct Associations {
     priorities: HashMap<SchemaId, Priority>,
     /// `specificValidatorPaths`: the globs of the Kubernetes associations.
     kubernetes: SimplePatterns,
+}
+
+/// File-pattern candidates shared by documents of the same stream during one resolution pass.
+pub struct ResourceAssociations<'a> {
+    pub(crate) resource: &'a str,
+    associations: &'a Associations,
+    candidates: OnceCell<Vec<(&'a SchemaId, Priority)>>,
 }
 
 impl Associations {
@@ -213,16 +221,34 @@ impl Associations {
         document: &YamlDocument,
         custom: impl FnOnce() -> Option<Association>,
     ) -> Option<Association> {
-        self.for_document_with_candidates(resource, document, custom, |_| None)
+        self.matching_resource(resource)
+            .for_document_with_candidates(document, custom, |_| None)
     }
 
+    #[must_use]
+    pub fn matching_resource<'a>(&'a self, resource: &'a str) -> ResourceAssociations<'a> {
+        ResourceAssociations {
+            resource,
+            associations: self,
+            candidates: OnceCell::new(),
+        }
+    }
+
+    /// Schema URIs for a resource from its matching file patterns.
+    #[must_use]
+    pub fn for_resource(&self, resource: &str) -> Option<Association> {
+        self.matching_resource(resource).select(|_| None)
+    }
+}
+
+impl ResourceAssociations<'_> {
     pub(crate) fn for_document_with_candidates(
         &self,
-        resource: &str,
         document: &YamlDocument,
         custom: impl FnOnce() -> Option<Association>,
         substitute: impl FnMut(&SchemaId) -> Option<SchemaUri>,
     ) -> Option<Association> {
+        let resource = self.resource;
         if let Some(reference) = schema_from_modeline(&document.header_comments) {
             if reference.trim().eq_ignore_ascii_case("none") {
                 return None;
@@ -238,37 +264,37 @@ impl Associations {
                 source: Source::Inline,
             });
         }
-        custom().or_else(|| self.for_resource_with_candidates(resource, substitute))
+        custom().or_else(|| self.select(substitute))
     }
 
-    /// Schema URIs for a resource from its matching file patterns.
-    #[must_use]
-    pub fn for_resource(&self, resource: &str) -> Option<Association> {
-        self.for_resource_with_candidates(resource, |_| None)
-    }
-
-    fn for_resource_with_candidates(
+    fn select(
         &self,
-        resource: &str,
         mut substitute: impl FnMut(&SchemaId) -> Option<SchemaUri>,
     ) -> Option<Association> {
-        let mut seen = HashSet::new();
-        let candidates = self
-            .entries
-            .iter()
-            .filter(|entry| entry.globs.matches(resource))
-            .filter(|entry| seen.insert(&entry.id))
-            .map(|entry| {
-                let priority = self
-                    .priorities
-                    .get(&entry.id)
-                    .copied()
-                    .unwrap_or(Priority::NONE);
-                let uri =
-                    substitute(&entry.id).unwrap_or_else(|| SchemaUri::new(entry.id.as_str()));
-                (priority, uri)
-            });
-        Self::highest_priority(candidates)
+        let candidates = self.candidates.get_or_init(|| {
+            let mut seen = HashSet::new();
+            self.associations
+                .entries
+                .iter()
+                .filter(|entry| entry.globs.matches(self.resource))
+                .filter(|entry| seen.insert(&entry.id))
+                .map(|entry| {
+                    let priority = self
+                        .associations
+                        .priorities
+                        .get(&entry.id)
+                        .copied()
+                        .unwrap_or(Priority::NONE);
+                    (&entry.id, priority)
+                })
+                .collect()
+        });
+        Self::highest_priority(candidates.iter().map(|&(id, priority)| {
+            (
+                priority,
+                substitute(id).unwrap_or_else(|| SchemaUri::new(id.as_str())),
+            )
+        }))
     }
 
     /// `highestPrioritySchemas`: a substituted URI inherits the original schema's priority.

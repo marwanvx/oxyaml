@@ -188,6 +188,7 @@ impl<'s> Kw<'s> {
 }
 
 /// Validates the documents of one file against one schema; keeps yls's per-schema state between documents.
+#[derive(Clone)]
 pub struct Validator<'s> {
     schema: &'s Schema,
     options: ValidationOptions,

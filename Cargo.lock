@@ -838,6 +838,7 @@ dependencies = [
  "clap",
  "ignore",
  "insta",
+ "libc",
  "oxyaml_ide",
  "oxyaml_schema",
  "oxyaml_server",
@@ -893,6 +894,7 @@ name = "oxyaml_schema"
 version = "0.0.0"
 dependencies = [
  "fancy-regex",
+ "foldhash",
  "indexmap",
  "oxyaml_syntax",
  "serde_json",

@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 use oxyaml_syntax::{ErrorCode, Node, NodeKind, ParseOptions, ScalarValue, YamlDocument, parse};
 
 fn doc(text: &str) -> YamlDocument {
-    parse(text, &ParseOptions::default()).documents.remove(0)
+    std::sync::Arc::unwrap_or_clone(parse(text, &ParseOptions::default()).documents.remove(0))
 }
 
 fn duplicate_errors(text: &str) -> usize {

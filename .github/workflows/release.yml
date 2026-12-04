@@ -302,8 +302,10 @@ jobs:
           gh release create "${{ needs.plan.outputs.tag }}" --target "$RELEASE_COMMIT" $PRERELEASE_FLAG --title "$ANNOUNCEMENT_TITLE" --notes-file "$RUNNER_TEMP/notes.txt" artifacts/*
 
   publish-pypi:
-    needs: host
-    if: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+    needs:
+      - plan
+      - host
+    if: ${{ github.event_name == 'push' && github.ref_type == 'tag' && !fromJson(needs.plan.outputs.val).announcement_is_prerelease }}
     runs-on: ubuntu-24.04
     environment: pypi
     permissions:

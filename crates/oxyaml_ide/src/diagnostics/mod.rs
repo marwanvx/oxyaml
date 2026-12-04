@@ -18,7 +18,7 @@ use std::collections::HashSet;
 use std::fmt;
 
 use oxyaml_syntax::{
-    ErrorCode, LineCol, ParseOptions, ParsedFile, YamlError, is_js_space, parse_with,
+    ErrorCode, LineCol, ParseOptions, ParsedFile, YamlDocument, YamlError, is_js_space, parse_with,
 };
 
 pub use crate::doc_text::{Document, Range};
@@ -124,7 +124,7 @@ pub fn diagnostics_cached(
     style: StyleOptions,
     previous: Option<&ValidationCache>,
 ) -> (Vec<Diagnostic>, ValidationCache) {
-    let mut cache = cache::Revision::new(document, previous);
+    let mut cache = cache::Revision::new(document, style, previous);
     let diagnostics = collect(document, options, file, schemas, style, Some(&mut cache));
     (finish(diagnostics), cache.next)
 }
@@ -201,6 +201,11 @@ fn collect(
     let positions = Positions::new(document, &parsed);
     let mut collected = Vec::new();
     let mut schema_validators = schema::Validators::default();
+    let mut ahead = schema::Ahead::new(
+        &file.documents,
+        &schemas.documents,
+        cache.as_ref().is_none_or(|cache| cache.is_fresh()),
+    );
     // `suppressKubernetesMatchesMultiple`
     let mut suppress_matches_multiple = schemas.kubernetes;
     for (index, yaml_document) in file.documents.iter().enumerate() {
@@ -216,6 +221,7 @@ fn collect(
                     schema_validators.of(input, index),
                     &positions,
                     cache.as_deref_mut(),
+                    &mut ahead,
                 ) {
                     Some(found) => found,
                     None => break,
@@ -223,15 +229,11 @@ fn collect(
             }
             None => Vec::new(),
         };
-        let Ok(style_diagnostics) = style::validate_style(yaml_document, style, &positions) else {
-            break;
+        let checks = match cache.as_deref_mut() {
+            Some(cache) => cache.checks(yaml_document, style, &parsed, &positions),
+            None => local_checks(yaml_document, style, &parsed, &positions),
         };
-        let Ok(key_order_diagnostics) =
-            style::validate_key_order(yaml_document, style, &parsed, &positions)
-        else {
-            break;
-        };
-        let Ok(anchor_diagnostics) = anchors::validate(yaml_document, &parsed, &positions) else {
+        let Ok(checks) = checks else {
             break;
         };
         collected.extend(
@@ -242,9 +244,7 @@ fn collect(
                 .map(|error| composer_diagnostic(error, &positions)),
         );
         collected.extend(schema_diagnostics);
-        collected.extend(style_diagnostics);
-        collected.extend(key_order_diagnostics);
-        collected.extend(anchor_diagnostics);
+        collected.extend(checks);
     }
 
     if suppress_matches_multiple {
@@ -252,6 +252,18 @@ fn collect(
     }
     let merged = merge::merge_and_dedup(collected);
     filter::filter_suppressed(merged, &positions)
+}
+
+fn local_checks(
+    doc: &YamlDocument,
+    style: StyleOptions,
+    text: &str,
+    positions: &Positions<'_>,
+) -> Result<Vec<Diagnostic>, Thrown> {
+    let mut checks = style::validate_style(doc, style, positions)?;
+    checks.extend(style::validate_key_order(doc, style, text, positions)?);
+    checks.extend(anchors::validate(doc, text, positions)?);
+    Ok(checks)
 }
 
 /// `yamlDiagToLSDiag` for a composer error or warning (`YAMLErrorToYamlDocDiagnostics`: severity error, range to the

@@ -32,13 +32,13 @@ pub(crate) fn compose_node(
     props: &Props<'_>,
     sink: &mut Sink<'_>,
 ) -> Res<Node> {
-    let mut node: Option<Node> = None;
-    match token {
+    let mut node = match token {
         cst::Node::Scalar(s) if s.ty == Ty::Alias => {
-            node = Some(compose_alias(ctx, s, sink));
+            let alias = compose_alias(ctx, s, sink);
             if props.anchor.is_some() || props.tag.is_some() {
                 sink.error(Pos::node(token), ErrorCode::AliasProps, errors::ALIAS_PROPS);
             }
+            alias
         }
         cst::Node::Scalar(_) | cst::Node::BlockScalar(_) => {
             let tok = match token {
@@ -46,11 +46,11 @@ pub(crate) fn compose_node(
                 cst::Node::BlockScalar(b) => ScalarTok::Block(b),
                 _ => unreachable!(),
             };
-            let mut n = compose_scalar(ctx, tok, props.tag.as_ref(), sink)?;
-            if let Some(a) = &props.anchor {
-                n.anchor = Some(anchor_of(a, props.first_anchor.as_ref()));
+            let mut n = compose_scalar(ctx, tok, props.tag, sink)?;
+            if let Some(a) = props.anchor {
+                n.anchor = Some(anchor_of(a, props.first_anchor));
             }
-            node = Some(n);
+            n
         }
         cst::Node::BlockMap(_) | cst::Node::BlockSeq(_) | cst::Node::Flow(_) => {
             if ctx.depth >= ctx.max_depth {
@@ -60,20 +60,22 @@ pub(crate) fn compose_node(
                     ErrorCode::ResourceExhaustion,
                     errors::STACK_OVERFLOW,
                 );
+                compose_empty_node(ctx, super::node_offset(token), None, None, props, sink)
             } else {
                 ctx.depth += 1;
                 let r = compose_collection(ctx, token, props, sink);
                 ctx.depth -= 1;
                 match r {
                     Ok(mut n) => {
-                        if let Some(a) = &props.anchor {
-                            n.anchor = Some(anchor_of(a, props.first_anchor.as_ref()));
+                        if let Some(a) = props.anchor {
+                            n.anchor = Some(anchor_of(a, props.first_anchor));
                         }
-                        node = Some(n);
+                        n
                     }
-                    // Almost certainly here due to a stack overflow (or a JS exception of the resolvers)
+                    // Stack overflow or resolver failure propagated from a nested call.
                     Err(Thrown(message)) => {
                         sink.error(Pos::node(token), ErrorCode::ResourceExhaustion, message);
+                        compose_empty_node(ctx, super::node_offset(token), None, None, props, sink)
                     }
                 }
             }
@@ -85,13 +87,10 @@ pub(crate) fn compose_node(
                 errors::unsupported_token(super::node_type(token))
             };
             sink.error(Pos::node(token), ErrorCode::UnexpectedToken, message);
+            compose_empty_node(ctx, super::node_offset(token), None, None, props, sink)
         }
-    }
-    let mut node = match node {
-        Some(n) => n,
-        None => compose_empty_node(ctx, super::node_offset(token), None, None, props, sink),
     };
-    if let Some(a) = &props.anchor {
+    if let Some(a) = props.anchor {
         if node.anchor.as_ref().is_some_and(|x| x.name.is_empty()) {
             sink.error(Pos::tok(a), ErrorCode::BadAlias, errors::EMPTY_ANCHOR);
         }
@@ -126,8 +125,8 @@ pub(crate) fn compose_empty_node(
         end: None,
     };
     // an empty plain scalar cannot throw
-    let mut node = compose_scalar(ctx, ScalarTok::Flow(&token), props.tag.as_ref(), sink)
-        .unwrap_or_else(|_| {
+    let mut node =
+        compose_scalar(ctx, ScalarTok::Flow(&token), props.tag, sink).unwrap_or_else(|_| {
             Node::new(
                 NodeRange::new(token.offset, token.offset, token.offset),
                 NodeKind::Scalar(Scalar {
@@ -144,8 +143,8 @@ pub(crate) fn compose_empty_node(
         scalar.src_token_kind = ScalarSrcKind::None;
         scalar.src_token_len = TextSize::new(0);
     }
-    if let Some(a) = &props.anchor {
-        let anchor = anchor_of(a, props.first_anchor.as_ref());
+    if let Some(a) = props.anchor {
+        let anchor = anchor_of(a, props.first_anchor);
         let empty = anchor.name.is_empty();
         node.anchor = Some(anchor);
         if empty {

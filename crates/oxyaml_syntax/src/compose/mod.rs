@@ -54,7 +54,7 @@ pub const MAX_DEPTH: usize = 500;
 
 /// Documents nested deeper than this (in the CST) are composed on a thread with a big stack: a debug build
 /// needs about 20 KiB of stack per level, so `MAX_DEPTH` levels would not fit the 2 MiB of a test thread.
-const INLINE_DEPTH: usize = 48;
+pub(crate) const INLINE_DEPTH: usize = 48;
 const DEEP_STACK: usize = 96 << 20;
 
 /// The composer settings for the LSP and source-token consumers.
@@ -84,8 +84,8 @@ pub fn with_composed_cst<R: Send>(
         yls: false,
     };
     let bump = bumpalo::Bump::new();
-    let parsed = cst::parse(text, true, &bump);
-    if cst_depth(&parsed.tokens) <= INLINE_DEPTH {
+    let (parsed, depth_bound) = cst::parse_with_depth(text, true, &bump);
+    if fits_inline(&parsed.tokens, depth_bound) {
         return Ok(consume_composed_cst(text, parsed, profile, consume));
     }
     drop(parsed);
@@ -123,8 +123,7 @@ pub(crate) fn compose<'t>(
     text: &'t str,
     count_lines: bool,
     tokens: &[cst::Node<'t>],
-    force_doc: bool,
-    end_offset: usize,
+    depth_bound: Option<usize>,
     settings: &ParseOptions,
 ) -> Vec<YamlDocument> {
     let options = Profile {
@@ -135,8 +134,8 @@ pub(crate) fn compose<'t>(
         },
         yls: true,
     };
-    if cst_depth(tokens) <= INLINE_DEPTH {
-        return composer::compose(text, tokens, force_doc, end_offset, options, MAX_DEPTH);
+    if fits_inline(tokens, depth_bound) {
+        return composer::compose(text, tokens, true, text.len(), options, MAX_DEPTH);
     }
     std::thread::scope(|s| {
         let spawned = std::thread::Builder::new()
@@ -145,23 +144,20 @@ pub(crate) fn compose<'t>(
             .spawn_scoped(s, || {
                 let bump = bumpalo::Bump::new();
                 let again = cst::parse(text, count_lines, &bump);
-                composer::compose(
-                    text,
-                    &again.tokens,
-                    force_doc,
-                    end_offset,
-                    options,
-                    MAX_DEPTH,
-                )
+                composer::compose(text, &again.tokens, true, text.len(), options, MAX_DEPTH)
             });
         match spawned {
             Ok(handle) => handle
                 .join()
                 .unwrap_or_else(|panic| std::panic::resume_unwind(panic)),
             // no thread to be had: stay within the stack we are on
-            Err(_) => composer::compose(text, tokens, force_doc, end_offset, options, INLINE_DEPTH),
+            Err(_) => composer::compose(text, tokens, true, text.len(), options, INLINE_DEPTH),
         }
     })
+}
+
+fn fits_inline(tokens: &[cst::Node<'_>], depth_bound: Option<usize>) -> bool {
+    depth_bound.is_some_and(|depth| depth <= INLINE_DEPTH) || cst_depth(tokens) <= INLINE_DEPTH
 }
 
 /// The deepest nesting of collections in the CST (iterative: the CST can be far deeper than the stack).

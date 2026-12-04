@@ -134,7 +134,7 @@ pub(crate) fn match_offset_to_document(
             return Some((index, doc));
         }
     }
-    (file.documents.len() == 1).then(|| (0, &file.documents[0]))
+    (file.documents.len() == 1).then(|| (0, file.documents[0].as_ref()))
 }
 
 pub(crate) fn truthy_string(schema: &Schema, r: SchemaRef, key: &str) -> Option<String> {

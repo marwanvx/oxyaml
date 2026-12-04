@@ -7,7 +7,7 @@ use crate::arena::{Arena, ArrRef, Map, SchemaRef, Val};
 /// Keywords are stored as yls leaves them after `resolveSchemaContent`: `$ref` already merged into the referencing
 /// node (sub-objects shared by index), plus the keys yls adds (`url`, `_baseUri`, `_sourceUri`, `_schemaDraft`, `_$ref`).
 /// The validator reads every keyword it needs (`type`, `enum`, `const`, `properties`, `items`, `allOf`, ...) through
-/// [`Node`]; a typed layer on top of it belongs to the validator port.
+/// [`Node`].
 #[derive(Debug)]
 pub struct Schema {
     arena: Arena,
@@ -89,8 +89,7 @@ impl Schema {
         }
     }
 
-    /// yls `ResolvedSchema.getSection(path)`. `pattern_matches(pattern, key)` is the JS-regex test of a
-    /// `patternProperties` key (the validator port supplies it; this crate has no regex engine yet).
+    /// yls `ResolvedSchema.getSection(path)`. `pattern_matches(pattern, key)` tests `patternProperties` keys.
     #[must_use]
     pub fn get_section(
         &self,

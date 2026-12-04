@@ -8,7 +8,7 @@ fn ast_of(text: &str, open_document: bool) -> Ast {
         &ParseOptions::default(),
         open_document.then_some(text),
     );
-    file.documents.remove(0).ast
+    std::sync::Arc::unwrap_or_clone(file.documents.remove(0)).ast
 }
 
 fn root_of(ast: &Ast) -> &AstNode {

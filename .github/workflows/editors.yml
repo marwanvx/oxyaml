@@ -5,9 +5,15 @@ on:
     branches: [main]
     paths:
       - "editors/**"
+      - ".claude-plugin/**"
+      - ".github/workflows/editors.yml"
+      - "tools/release/pre-commit-mirror/**"
   pull_request:
     paths:
       - "editors/**"
+      - ".claude-plugin/**"
+      - ".github/workflows/editors.yml"
+      - "tools/release/pre-commit-mirror/**"
   workflow_dispatch:
 
 permissions:
@@ -44,11 +50,11 @@ jobs:
       - name: Lint
         working-directory: editors/vscode
         run: npm run lint
-      # TODO(task 6.1): wire cargo-dist release artifacts into
-      # `node scripts/package.mjs --all-targets --artifacts-dir <dir>` (do not publish).
       - name: Package linux-x64 VSIX
         working-directory: editors/vscode
-        run: npm run vsce:package -- --target linux-x64 --binary ../../target/release/oxyaml
+        run: |
+          npm run vsce:package -- --target linux-x64 --binary ../../target/release/oxyaml
+          ./node_modules/.bin/vsce ls --no-dependencies
       - name: Run VS Code integration tests (clean profile)
         working-directory: editors/vscode
         run: xvfb-run -a npm test
@@ -56,7 +62,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: oxyaml-vscode-linux-x64
-          path: editors/vscode/dist/*.vsix
+          path: editors/vscode/dist/oxyaml-linux-x64.vsix
+          if-no-files-found: error
 
   zed:
     name: zed extension
@@ -75,3 +82,29 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - run: cargo build --locked --target wasm32-wasip2 --release
+
+  claude-launcher:
+    name: Claude Code launcher (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python editors/claude-code/test_launcher.py
+
+  pre-commit-mirror:
+    name: pre-commit mirror
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m pip install pre-commit==4.7.0
+      - run: pre-commit validate-manifest .pre-commit-hooks.yaml tools/release/pre-commit-mirror/.pre-commit-hooks.yaml
+      - name: Check mirror version update
+        run: |
+          mkdir -p target
+          cp -R tools/release/pre-commit-mirror target/
+          cd target/pre-commit-mirror
+          python3 update.py 1.2.3
+          grep -F 'oxyaml==1.2.3' .pre-commit-hooks.yaml
+          grep -F 'rev: v1.2.3' README.md

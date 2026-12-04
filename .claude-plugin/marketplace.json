@@ -1,0 +1,12 @@
+{
+  "name": "oxyaml",
+  "description": "oxyaml language server plugins for Claude Code",
+  "owner": { "name": "marwanvx" },
+  "plugins": [
+    {
+      "name": "oxyaml-lsp",
+      "source": "./editors/claude-code",
+      "description": "YAML language server powered by oxyaml"
+    }
+  ]
+}

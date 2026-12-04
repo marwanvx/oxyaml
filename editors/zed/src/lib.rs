@@ -14,6 +14,7 @@ use zed_extension_api::{
 const GITHUB_REPO: &str = "marwanvx/oxyaml";
 const BINARY_STEM: &str = "oxyaml";
 const VERSION_DIR_PREFIX: &str = "oxyaml-";
+const USE_SYSTEM_BINARY: &str = "use_system_binary";
 
 struct OxyamlExtension {
     cached_binary_path: Option<String>,
@@ -39,12 +40,12 @@ impl ReleaseTarget {
             (Os::Mac, Architecture::Aarch64) => ("aarch64-apple-darwin", None),
             (Os::Mac, Architecture::X8664) => ("x86_64-apple-darwin", None),
             (Os::Linux, Architecture::Aarch64) => (
-                "aarch64-unknown-linux-gnu",
-                Some("aarch64-unknown-linux-musl"),
+                "aarch64-unknown-linux-musl",
+                Some("aarch64-unknown-linux-gnu"),
             ),
             (Os::Linux, Architecture::X8664) => (
-                "x86_64-unknown-linux-gnu",
-                Some("x86_64-unknown-linux-musl"),
+                "x86_64-unknown-linux-musl",
+                Some("x86_64-unknown-linux-gnu"),
             ),
             (Os::Windows, Architecture::Aarch64) => ("aarch64-pc-windows-msvc", None),
             (Os::Windows, Architecture::X8664) => ("x86_64-pc-windows-msvc", None),
@@ -84,7 +85,7 @@ impl ReleaseTarget {
 impl OxyamlExtension {
     fn release_binary(&mut self, language_server_id: &LanguageServerId) -> Result<String> {
         if let Some(path) = &self.cached_binary_path
-            && is_file(path)
+            && is_release_binary(path)
         {
             return Ok(path.clone());
         }
@@ -97,24 +98,42 @@ impl OxyamlExtension {
             &LanguageServerInstallationStatus::CheckingForUpdate,
         );
 
-        let release = match zed::latest_github_release(
+        let install = Self::install_latest_release(language_server_id, &target);
+        let binary_path = match install {
+            Ok(path) => path,
+            Err(err) => {
+                let Some(path) = find_existing_binary(target.binary_name) else {
+                    return Err(err);
+                };
+                eprintln!("oxyaml update failed, using {path}: {err}");
+                path
+            }
+        };
+        self.cached_binary_path = Some(binary_path.clone());
+        Ok(binary_path)
+    }
+
+    fn install_latest_release(
+        language_server_id: &LanguageServerId,
+        target: &ReleaseTarget,
+    ) -> Result<String> {
+        let release = zed::latest_github_release(
             GITHUB_REPO,
             GithubReleaseOptions {
                 require_assets: true,
                 pre_release: false,
             },
-        ) {
-            Ok(release) => release,
-            Err(err) => {
-                if let Some(path) = find_existing_binary(target.binary_name) {
-                    self.cached_binary_path = Some(path.clone());
-                    return Ok(path);
-                }
-                return Err(format!("could not find an oxyaml release: {err}"));
-            }
-        };
+        )
+        .map_err(|err| format!("could not find an oxyaml release: {err}"))?;
 
         validate_version_segment(&release.version)?;
+
+        let version_dir = format!("{VERSION_DIR_PREFIX}{}", release.version);
+        let binary_path = format!("{version_dir}/{}", target.binary_name);
+        if is_release_binary(&binary_path) {
+            remove_outdated_versions(&version_dir);
+            return Ok(binary_path);
+        }
 
         let candidate_names = target.candidate_asset_names();
         let asset = candidate_names
@@ -122,38 +141,31 @@ impl OxyamlExtension {
             .find_map(|name| release.assets.iter().find(|asset| &asset.name == name))
             .ok_or_else(|| format!("no release asset found matching {candidate_names:?}"))?;
 
-        let version_dir = format!("{VERSION_DIR_PREFIX}{}", release.version);
-        let binary_path = format!("{version_dir}/{}", target.binary_name);
+        zed::set_language_server_installation_status(
+            language_server_id,
+            &LanguageServerInstallationStatus::Downloading,
+        );
 
-        if !is_file(&binary_path) {
-            zed::set_language_server_installation_status(
-                language_server_id,
-                &LanguageServerInstallationStatus::Downloading,
-            );
-
-            // Only completed, executable installations belong in the cache.
-            let staging_dir = format!("{version_dir}/download");
-            match fs::remove_dir_all(&staging_dir) {
-                Ok(()) => (),
-                Err(err) if err.kind() == io::ErrorKind::NotFound => (),
-                Err(err) => return Err(format!("failed to clear {staging_dir}: {err}")),
-            }
-            fs::create_dir_all(&staging_dir)
-                .map_err(|err| format!("failed to create directory {staging_dir}: {err}"))?;
-            let install = install_release_asset(
-                &asset.download_url,
-                &asset.name,
-                target.archive_format,
-                &staging_dir,
-                target.binary_name,
-                &binary_path,
-            );
-            let _ = fs::remove_dir_all(&staging_dir);
-            install?;
-            remove_outdated_versions(&version_dir);
+        // Only completed, executable installations belong in the cache.
+        let staging_dir = format!("{version_dir}/download");
+        match fs::remove_dir_all(&staging_dir) {
+            Ok(()) => (),
+            Err(err) if err.kind() == io::ErrorKind::NotFound => (),
+            Err(err) => return Err(format!("failed to clear {staging_dir}: {err}")),
         }
-
-        self.cached_binary_path = Some(binary_path.clone());
+        fs::create_dir_all(&staging_dir)
+            .map_err(|err| format!("failed to create directory {staging_dir}: {err}"))?;
+        let install = install_release_asset(
+            &asset.download_url,
+            &asset.name,
+            target.archive_format,
+            &staging_dir,
+            target.binary_name,
+            &binary_path,
+        );
+        let _ = fs::remove_dir_all(&staging_dir);
+        install?;
+        remove_outdated_versions(&version_dir);
         Ok(binary_path)
     }
 }
@@ -172,17 +184,11 @@ fn install_release_asset(
             zed::download_file(download_url, staging_dir, DownloadedFileType::Zip)
                 .map_err(|err| format!("failed to download {asset_name}: {err}"))?;
 
-            if is_file(&staged_binary) {
+            if is_release_binary(&staged_binary) {
                 staged_binary
             } else {
                 let stem = asset_name.strip_suffix(".zip").unwrap_or(asset_name);
-                let nested = format!("{staging_dir}/{stem}/{binary_name}");
-                if !is_file(&nested) {
-                    return Err(format!(
-                        "downloaded zip {asset_name} did not contain {binary_name}"
-                    ));
-                }
-                nested
+                format!("{staging_dir}/{stem}/{binary_name}")
             }
         }
         ArchiveFormat::TarXz => {
@@ -201,12 +207,19 @@ fn install_release_asset(
                 Path::new(&staged_binary),
                 binary_name,
             )?;
-            zed::make_file_executable(&staged_binary)
-                .map_err(|err| format!("failed to make {staged_binary} executable: {err}"))?;
             staged_binary
         }
     };
 
+    if !is_release_binary(&executable) {
+        return Err(format!(
+            "{asset_name} did not contain a usable {binary_name} (invalid size or missing file)"
+        ));
+    }
+    if archive_format == ArchiveFormat::TarXz {
+        zed::make_file_executable(&executable)
+            .map_err(|err| format!("failed to make {executable} executable: {err}"))?;
+    }
     fs::rename(&executable, binary_path)
         .map_err(|err| format!("failed to move {executable} to {binary_path}: {err}"))
 }
@@ -261,17 +274,20 @@ fn extract_tar_xz_binary(
 
 fn validate_version_segment(version: &str) -> Result<()> {
     if version.is_empty()
-        || version.contains('/')
-        || version.contains('\\')
         || version.contains("..")
+        || !version
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-' | b'+'))
     {
         return Err(format!("invalid release version: {version:?}"));
     }
     Ok(())
 }
 
-fn is_file(path: &str) -> bool {
-    fs::metadata(path).is_ok_and(|stat| stat.is_file())
+fn is_release_binary(path: impl AsRef<Path>) -> bool {
+    // Release binaries are several MiB on each target.
+    fs::symlink_metadata(path)
+        .is_ok_and(|stat| stat.is_file() && (64 * 1024..=128 * 1024 * 1024).contains(&stat.len()))
 }
 
 fn find_existing_binary(binary_name: &str) -> Option<String> {
@@ -282,9 +298,7 @@ fn find_existing_binary(binary_name: &str) -> Option<String> {
             return None;
         }
         let candidate = entry.path().join(binary_name);
-        candidate
-            .is_file()
-            .then(|| candidate.to_string_lossy().into_owned())
+        is_release_binary(&candidate).then(|| candidate.to_string_lossy().into_owned())
     })
 }
 
@@ -319,10 +333,9 @@ fn build_workspace_configuration(tab_size: Option<u32>, user_settings: Option<Va
     }
 
     let mut config = Value::Object(root);
-    if let Some(Value::Object(settings_map)) = user_settings
-        && !settings_map.is_empty()
-    {
+    if let Some(Value::Object(mut settings_map)) = user_settings {
         const SECTION_KEYS: [&str; 4] = ["yaml", "http", "[yaml]", "editor"];
+        settings_map.shift_remove(USE_SYSTEM_BINARY);
         let has_section_key = SECTION_KEYS
             .iter()
             .any(|key| settings_map.contains_key(*key));
@@ -330,9 +343,7 @@ fn build_workspace_configuration(tab_size: Option<u32>, user_settings: Option<Va
         if has_section_key {
             merge_json(&mut config, Value::Object(settings_map));
         } else {
-            let mut wrapped = Map::new();
-            wrapped.insert("yaml".to_owned(), Value::Object(settings_map));
-            merge_json(&mut config, Value::Object(wrapped));
+            merge_json(&mut config["yaml"], Value::Object(settings_map));
         }
     }
 
@@ -391,28 +402,22 @@ impl zed::Extension for OxyamlExtension {
         language_server_id: &LanguageServerId,
         worktree: &Worktree,
     ) -> Result<zed::Command> {
-        let command = if let Some(path) = worktree.which(BINARY_STEM) {
-            path
-        } else {
-            match self.release_binary(language_server_id) {
-                Ok(path) => {
-                    zed::set_language_server_installation_status(
-                        language_server_id,
-                        &LanguageServerInstallationStatus::None,
-                    );
-                    path
-                }
-                Err(err) => {
-                    zed::set_language_server_installation_status(
-                        language_server_id,
-                        &LanguageServerInstallationStatus::Failed(err.clone()),
-                    );
-                    return Err(err);
-                }
-            }
+        let use_system_binary = LspSettings::for_worktree(language_server_id.as_ref(), worktree)
+            .ok()
+            .and_then(|lsp| lsp.settings)
+            .and_then(|settings| settings.get(USE_SYSTEM_BINARY)?.as_bool())
+            .unwrap_or_default();
+        let command = use_system_binary
+            .then(|| worktree.which(BINARY_STEM))
+            .flatten()
+            .map_or_else(|| self.release_binary(language_server_id), Ok);
+        let status = match &command {
+            Ok(_) => LanguageServerInstallationStatus::None,
+            Err(err) => LanguageServerInstallationStatus::Failed(err.clone()),
         };
+        zed::set_language_server_installation_status(language_server_id, &status);
         Ok(zed::Command {
-            command,
+            command: command?,
             args: vec!["--stdio".to_owned()],
             env: worktree.shell_env(),
         })
@@ -486,10 +491,10 @@ mod tests {
             (
                 Os::Linux,
                 Architecture::Aarch64,
-                "aarch64-unknown-linux-gnu",
+                "aarch64-unknown-linux-musl",
                 vec![
-                    "oxyaml-aarch64-unknown-linux-gnu.tar.xz",
                     "oxyaml-aarch64-unknown-linux-musl.tar.xz",
+                    "oxyaml-aarch64-unknown-linux-gnu.tar.xz",
                 ],
                 ArchiveFormat::TarXz,
                 "oxyaml",
@@ -497,10 +502,10 @@ mod tests {
             (
                 Os::Linux,
                 Architecture::X8664,
-                "x86_64-unknown-linux-gnu",
+                "x86_64-unknown-linux-musl",
                 vec![
-                    "oxyaml-x86_64-unknown-linux-gnu.tar.xz",
                     "oxyaml-x86_64-unknown-linux-musl.tar.xz",
+                    "oxyaml-x86_64-unknown-linux-gnu.tar.xz",
                 ],
                 ArchiveFormat::TarXz,
                 "oxyaml",
@@ -585,6 +590,14 @@ mod tests {
             .expect("extract binary");
         let extracted = fs::read(&dest_path).expect("read extracted binary");
         assert_eq!(extracted, payload);
+        assert!(!is_release_binary(&dest_path), "reject a truncated binary");
+        File::options()
+            .write(true)
+            .open(&dest_path)
+            .expect("open dummy binary")
+            .set_len(4 * 1024 * 1024)
+            .expect("size the dummy binary");
+        assert!(is_release_binary(&dest_path));
 
         let _ = fs::remove_dir_all(&temp_dir);
     }
@@ -603,6 +616,7 @@ mod tests {
         let nested_cfg = build_workspace_configuration(
             Some(4),
             Some(serde_json::json!({
+                "use_system_binary": true,
                 "yaml": {
                     "keyOrdering": true,
                     "format": { "singleQuote": true },
@@ -627,6 +641,7 @@ mod tests {
         let flat_cfg = build_workspace_configuration(
             Some(2),
             Some(serde_json::json!({
+                "use_system_binary": false,
                 "validate": false,
                 "hover": true
             })),

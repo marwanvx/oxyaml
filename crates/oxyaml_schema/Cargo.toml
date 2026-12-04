@@ -13,6 +13,7 @@ workspace = true
 
 [dependencies]
 fancy-regex.workspace = true
+foldhash.workspace = true
 indexmap.workspace = true
 oxyaml_syntax.workspace = true
 serde_json.workspace = true

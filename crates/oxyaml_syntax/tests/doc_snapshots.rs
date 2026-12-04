@@ -143,7 +143,7 @@ fn snapshots(dir: &str) {
         let body: String = parsed
             .documents
             .iter()
-            .map(render)
+            .map(|doc| render(doc))
             .collect::<Vec<_>>()
             .join("---\n");
         let name = format!(

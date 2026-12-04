@@ -1,7 +1,7 @@
 //! yls `ValidationResult`: the problems of one (sub)validation plus the counters oneOf/anyOf best-match ranks by.
 
+use crate::fast::{Map as HashMap, Set as HashSet};
 use std::cmp::Ordering;
-use std::collections::{HashMap, HashSet};
 
 use oxyaml_syntax::AstId;
 
@@ -49,14 +49,14 @@ impl ValidationResult {
 
     pub fn add_evaluated_property(&mut self, name: &str) {
         self.evaluated_properties
-            .get_or_insert_with(HashSet::new)
+            .get_or_insert_with(HashSet::default)
             .insert(name.to_owned());
     }
 
     /// `getEvaluatedItems(node)`.
     pub fn evaluated_items_of(&mut self, node: AstId) -> &mut HashSet<usize> {
         self.evaluated_items
-            .get_or_insert_with(HashMap::new)
+            .get_or_insert_with(HashMap::default)
             .entry(node)
             .or_default()
     }
@@ -65,11 +65,11 @@ impl ValidationResult {
     pub fn merge_evaluated(&mut self, other: &ValidationResult) {
         if let Some(props) = &other.evaluated_properties {
             self.evaluated_properties
-                .get_or_insert_with(HashSet::new)
+                .get_or_insert_with(HashSet::default)
                 .extend(props.iter().cloned());
         }
         if let Some(items) = &other.evaluated_items {
-            let target = self.evaluated_items.get_or_insert_with(HashMap::new);
+            let target = self.evaluated_items.get_or_insert_with(HashMap::default);
             for (node, set) in items {
                 target.entry(*node).or_default().extend(set.iter().copied());
             }

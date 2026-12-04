@@ -1,6 +1,6 @@
 //! The `yaml-1.1` tags eemeli/yaml 2.8.3 resolves even in a YAML 1.2 document when written explicitly (its
 //! `knownTags`): `!!binary`, `!!merge`, `!!omap`, `!!pairs`, `!!set`, `!!timestamp`. Port of the `resolve` parts of
-//! `schema/yaml-1.1/{binary,merge,omap,pairs,set,timestamp}.js` (no stringify). The YAML 1.1 schema itself is task 1.3.
+//! `schema/yaml-1.1/{binary,merge,omap,pairs,set,timestamp}.js` (no stringify).
 
 #![allow(
     clippy::many_single_char_names,
@@ -273,17 +273,7 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
             let flow_end = seq.flow_end;
             let mut pairs = Vec::with_capacity(seq.items.len());
             for item in std::mem::take(&mut seq.items) {
-                let Node {
-                    range,
-                    tag,
-                    anchor,
-                    comment,
-                    comment_before,
-                    space_before,
-                    custom_tag_return_type,
-                    kind,
-                } = item;
-                pairs.push(match kind {
+                pairs.push(match item.kind {
                     NodeKind::Map(m) => {
                         if m.items.len() > 1 {
                             on_error(errors::PAIRS_OWN_INDICATOR);
@@ -301,35 +291,29 @@ pub(crate) fn resolve_pairs(node: &mut Node, on_error: &mut dyn FnMut(&str)) {
                             ),
                             value: None,
                         });
-                        if let Some(cb) = comment_before {
-                            pair.key.comment_before = Some(match pair.key.comment_before.take() {
-                                Some(k) => format!("{cb}\n{k}"),
-                                None => cb,
-                            });
-                        }
-                        if let Some(c) = comment {
-                            let cn = match &mut pair.value {
-                                Some(v) => v,
-                                None => &mut pair.key,
-                            };
-                            cn.comment = Some(match cn.comment.take() {
-                                Some(x) => format!("{c}\n{x}"),
-                                None => c,
-                            });
+                        if let Some(metadata) = item.metadata {
+                            if let Some(cb) = metadata.comment_before {
+                                pair.key.comment_before =
+                                    Some(match pair.key.comment_before.take() {
+                                        Some(k) => format!("{cb}\n{k}"),
+                                        None => cb,
+                                    });
+                            }
+                            if let Some(c) = metadata.comment {
+                                let cn = match &mut pair.value {
+                                    Some(v) => v,
+                                    None => &mut pair.key,
+                                };
+                                cn.comment = Some(match cn.comment.take() {
+                                    Some(x) => format!("{c}\n{x}"),
+                                    None => c,
+                                });
+                            }
                         }
                         pair
                     }
-                    kind => Pair {
-                        key: Node {
-                            range,
-                            tag,
-                            anchor,
-                            comment,
-                            comment_before,
-                            space_before,
-                            custom_tag_return_type,
-                            kind,
-                        },
+                    _ => Pair {
+                        key: item,
                         value: None,
                     },
                 });

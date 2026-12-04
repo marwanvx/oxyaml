@@ -1,4 +1,4 @@
-//! Translation of `/home/marwan/yls-src/test/hover.test.ts` plus anchor and hover-toggle cases.
+//! Translation of yls `test/hover.test.ts` plus anchor and hover-toggle cases.
 
 use std::collections::HashMap;
 use std::sync::Arc;

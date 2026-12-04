@@ -12,7 +12,7 @@ pub use custom_tags::{CustomReturnType, CustomTag, CustomTagKind};
 
 use crate::doc::Version;
 use crate::errors;
-use crate::js::{JsString, parse_int_digits, trim};
+use crate::js::{parse_int_digits, trim};
 use crate::nodes::ScalarValue;
 use std::borrow::Cow;
 
@@ -208,16 +208,14 @@ impl Tag {
     }
 
     /// `tag.resolve(value, onError, options)` for a scalar. `on_error` is upstream's `onError(msg)` callback.
-    /// §Err§ is the message of an Error the upstream resolver throws.
+    /// `Err` is the message of an Error the upstream resolver throws.
     pub(crate) fn resolve_scalar(
         &self,
-        value: &JsString,
+        s: &str,
         on_error: &mut dyn FnMut(&str),
-    ) -> Result<ScalarValue, String> {
-        let s = value.to_lossy();
-        let s: &str = &s;
-        Ok(match self.resolver {
-            Resolver::Binary => ScalarValue::Binary(yaml11::binary(value)),
+    ) -> Result<Option<ScalarValue>, String> {
+        Ok(Some(match self.resolver {
+            Resolver::Binary => unreachable!("binary resolution requires the original UTF-16 text"),
             Resolver::Merge => ScalarValue::MergeKey,
             Resolver::Timestamp => {
                 ScalarValue::Timestamp(yaml11::timestamp(s).map_err(str::to_owned)?)
@@ -259,23 +257,20 @@ impl Tag {
                 ScalarValue::Number(s.replace('_', "").parse::<f64>().unwrap_or(f64::NAN))
             }
             Resolver::IntTime | Resolver::FloatTime => ScalarValue::Number(yaml11::sexagesimal(s)),
-            Resolver::Include => {
-                if !value.is_empty() && !trim(s).is_empty() {
-                    value.clone().into()
-                } else {
-                    on_error(errors::INCLUDE_WITHOUT_VALUE);
-                    ScalarValue::Undefined
-                }
+            Resolver::Include if trim(s).is_empty() => {
+                on_error(errors::INCLUDE_WITHOUT_VALUE);
+                ScalarValue::Undefined
             }
-            Resolver::Str
+            Resolver::Include
+            | Resolver::Str
             | Resolver::CustomScalar
             | Resolver::Map
             | Resolver::Seq
             | Resolver::CustomCollection
             | Resolver::Omap
             | Resolver::Pairs
-            | Resolver::Set => value.clone().into(),
-        })
+            | Resolver::Set => return Ok(None),
+        }))
     }
 }
 
@@ -438,6 +433,21 @@ pub struct Schema {
 }
 
 impl Schema {
+    /// Built-in tests that can match a plain scalar. Explicit and custom tags use name lookup.
+    pub(crate) fn may_resolve_plain(version: Version, s: &str) -> bool {
+        match s.as_bytes() {
+            []
+            | [b'~']
+            | [b'<', b'<']
+            | [b'0'..=b'9' | b'.' | b'+' | b'-', ..]
+            | [b'n' | b'N', b'u' | b'U', _, _]
+            | [b't' | b'T', b'r' | b'R', _, _]
+            | [b'f' | b'F', b'a' | b'A', _, _, _] => true,
+            [b'e' | b'E' | b'y' | b'Y' | b'n' | b'N' | b'o' | b'O', ..] => version == Version::V1_1,
+            _ => false,
+        }
+    }
+
     /// `new Schema({ schema, resolveKnownTags, customTags })` the way Document.setSchema calls it, with yls's
     /// `customTags` array: the schema's tags, then `custom`, then yls's `!include` (`getCustomTags`).
     #[must_use]

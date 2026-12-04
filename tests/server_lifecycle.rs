@@ -1,4 +1,4 @@
-//! Server-lifecycle scenarios of openspec/changes/m0-foundation/specs/server-lifecycle,
+//! Server-lifecycle scenarios of `openspec/specs/server-lifecycle`,
 //! against the built binary.
 
 mod common;

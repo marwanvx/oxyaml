@@ -1,4 +1,4 @@
-//! Translation of `/home/marwan/yls-src/test/yamlCodeLens.test.ts` (except the configuration-pull
+//! Translation of yls `test/yamlCodeLens.test.ts` (except the configuration-pull
 //! waiting test, which lives in `tests/code_lens.rs`) plus SchemaStore/command cases.
 
 use std::collections::HashMap;

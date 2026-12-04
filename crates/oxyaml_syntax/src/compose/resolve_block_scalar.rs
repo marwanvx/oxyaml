@@ -1,6 +1,6 @@
 //! Port of `compose/resolve-block-scalar.js`.
 
-use super::resolve_flow_scalar::Resolved;
+use super::resolve_flow_scalar::{Resolved, ScalarText};
 use super::{Ctx, Pos, Res, Sink, Thrown, node_source_len, node_type};
 use crate::cst::{BlockScalar, Prop, Ty};
 use crate::errors::{self, ErrorCode};
@@ -19,11 +19,11 @@ pub(crate) fn resolve_block_scalar(
     ctx: &Ctx,
     scalar: &BlockScalar<'_>,
     sink: &mut Sink<'_>,
-) -> Res<Resolved> {
+) -> Res<Resolved<'static>> {
     let start = scalar.offset;
     let Some(header) = parse_block_scalar_header(scalar, ctx.options.strict, sink)? else {
         return Ok(Resolved {
-            value: JsString::Valid(String::new()),
+            value: ScalarText::Borrowed(""),
             style: None,
             comment: String::new(),
             range: [start, start, start],
@@ -49,7 +49,6 @@ pub(crate) fn resolve_block_scalar(
             break;
         }
     }
-    // shortcut for empty contents
     if chomp_start == 0 {
         let value = if header.chomp == '+' && !lines.is_empty() {
             "\n".repeat(1.max(lines.len() - 1))
@@ -61,7 +60,7 @@ pub(crate) fn resolve_block_scalar(
             end += scalar.source.len();
         }
         return Ok(Resolved {
-            value: JsString::Valid(value),
+            value: ScalarText::Decoded(JsString::Valid(value)),
             style: Some(style),
             comment: header.comment,
             range: [start, end, end],
@@ -153,7 +152,6 @@ pub(crate) fn resolve_block_scalar(
             sep = "\n";
             prev_more_indented = true;
         } else if content.is_empty() {
-            // empty line
             if sep == "\n" {
                 value.push('\n');
             } else {
@@ -181,7 +179,7 @@ pub(crate) fn resolve_block_scalar(
     }
     let end = start + header.length + scalar.source.len();
     Ok(Resolved {
-        value: JsString::Valid(value),
+        value: ScalarText::Decoded(JsString::Valid(value)),
         style: Some(style),
         comment: header.comment,
         range: [start, end, end],

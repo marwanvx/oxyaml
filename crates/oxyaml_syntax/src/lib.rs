@@ -9,6 +9,7 @@ mod compose;
 pub mod cst;
 pub mod doc;
 pub mod errors;
+mod incremental;
 mod js;
 mod line_index;
 pub mod nodes;
@@ -18,6 +19,7 @@ pub use ast::{Ast, AstId, AstKind, AstNode, KeyPath, PathSegment, Source, Source
 pub use compose::{MAX_DEPTH, with_composed_cst};
 pub use doc::{Directives, Version, YamlDocument};
 pub use errors::{ErrorCode, YamlError};
+pub use incremental::parse_edited;
 pub use js::{
     JsString, JsValue, decode_uri_component, is_js_space, json_stringify, number_to_string,
     percent_decode, trim as js_trim,
@@ -28,6 +30,7 @@ pub use nodes::{
     ScalarValue, Seq,
 };
 pub use schema::{CustomReturnType, CustomTag, CustomTagKind};
+use std::sync::Arc;
 pub use text_size::{TextRange, TextSize};
 
 /// The options yls passes to the composer: `{ strict: false, version, keepSourceTokens: true, customTags }`.
@@ -81,7 +84,7 @@ impl Default for ComposerOptions {
 /// The documents of one file.
 #[derive(Clone, PartialEq, Debug)]
 pub struct ParsedFile {
-    pub documents: Vec<YamlDocument>,
+    pub documents: Vec<Arc<YamlDocument>>,
 }
 
 /// Parses and composes `text`: `new Composer(options).compose(new Parser().parse(text), true, text.length)`.
@@ -95,27 +98,55 @@ pub fn parse(text: &str, options: &ParseOptions) -> ParsedFile {
 /// when it sets `SingleYAMLDocument.internalDocument`. `document` is the text of the open document (`text` itself, or
 /// the whitespace-only original when the caller wrapped it in `{}`); when its last line is empty or blank yls's parser
 /// gets no line counter and the AST keeps the trailing line break in the lengths of multi-line nodes.
+/// Documents from which `parse_with` converts their trees on several threads.
+const PARALLEL_DOCUMENTS: usize = 64;
+
 #[must_use]
 pub fn parse_with(text: &str, options: &ParseOptions, document: Option<&str>) -> ParsedFile {
     // yls: `isLastLineEmpty ? new Parser() : new Parser(lineCounter.addNewLine)`
     let count_lines = !document.is_some_and(ast::is_last_line_empty);
+    parse_with_lines(text, options, count_lines)
+}
+
+fn parse_with_lines(text: &str, options: &ParseOptions, count_lines: bool) -> ParsedFile {
     // the CST (and its arena) is freed before the AST is built, so the two are never in memory together
-    let (mut documents, line_starts) = {
+    let (mut documents, line_starts, shallow) = {
         let bump = bumpalo::Bump::new();
-        let tokens = cst::parse(text, count_lines, &bump);
+        let (tokens, depth_bound) = cst::parse_with_depth(text, count_lines, &bump);
         let mut documents =
-            compose::compose(text, count_lines, &tokens.tokens, true, text.len(), options);
+            compose::compose(text, count_lines, &tokens.tokens, depth_bound, options);
         let mut headers =
             doc::header_comments::document_header_comments(&tokens.tokens).into_iter();
         for d in &mut documents {
             d.header_comments = headers.next().unwrap_or_default();
         }
-        (documents, tokens.line_starts)
+        let shallow = depth_bound.is_some_and(|depth| depth <= compose::INLINE_DEPTH);
+        (documents, tokens.line_starts, shallow)
     };
-    for d in &mut documents {
-        d.ast = ast::convert_document(d.contents.as_ref(), text, line_starts.as_deref());
+    let lines = line_starts.as_deref();
+    let convert = |documents: &mut [doc::YamlDocument]| {
+        for d in documents {
+            d.ast = ast::convert_document(d.contents.as_ref(), text, lines);
+        }
+    };
+    // Converting is per document and about two thirds of the parse of a file with thousands of them. Shallow trees
+    // only: a spawned thread has a small stack and a deep tree recurses.
+    let threads = std::thread::available_parallelism()
+        .map_or(1, usize::from)
+        .min(4);
+    if shallow && threads > 1 && documents.len() >= PARALLEL_DOCUMENTS {
+        let size = documents.len().div_ceil(threads);
+        std::thread::scope(|scope| {
+            for chunk in documents.chunks_mut(size) {
+                scope.spawn(|| convert(chunk));
+            }
+        });
+    } else {
+        convert(&mut documents);
     }
-    ParsedFile { documents }
+    ParsedFile {
+        documents: documents.into_iter().map(Arc::new).collect(),
+    }
 }
 
 impl Ast {

@@ -43,8 +43,6 @@ fn resolve_collection(
         NodeKind::Map(_) => MAP_TAG,
         _ => SEQ_TAG,
     };
-    // If we got a tagName matching the class, or the tag name is '!',
-    // then use the tagName from the node class used to create it.
     if tag_name == Some("!") || tag_name == Some(coll_tag_name) {
         coll.tag = Some(coll_tag_name.to_owned());
         return Ok(coll);
@@ -61,7 +59,7 @@ pub(crate) fn compose_collection(
     props: &Props<'_>,
     sink: &mut Sink<'_>,
 ) -> Res<Node> {
-    let tag_token = props.tag.as_ref();
+    let tag_token = props.tag;
     let tag_name: Option<String> = tag_token
         .and_then(|t| {
             ctx.directives.tag_name(t.source, &mut |msg| {
@@ -70,10 +68,10 @@ pub(crate) fn compose_collection(
         })
         .filter(|n| !n.is_empty());
     if matches!(token, cst::Node::BlockSeq(_)) {
-        let nl = props.newline_after_prop.as_ref();
-        let last_prop = match (&props.anchor, tag_token) {
+        let nl = props.newline_after_prop;
+        let last_prop = match (props.anchor, tag_token) {
             (Some(a), Some(t)) => Some(if a.offset > t.offset { a } else { t }),
-            (a, t) => a.as_ref().or(t),
+            (a, t) => a.or(t),
         };
         if let Some(lp) = last_prop {
             if nl.is_none_or(|nl| nl.offset < lp.offset) {
@@ -91,7 +89,6 @@ pub(crate) fn compose_collection(
         cst::Node::Flow(f) if f.start.source == "{" => CollectionKind::Map,
         _ => CollectionKind::Seq,
     };
-    // shortcut: check if it's a generic YAMLMap or YAMLSeq before jumping into the custom tag logic.
     let (Some(tag_token), Some(name)) = (tag_token, tag_name.as_deref()) else {
         return resolve_collection(ctx, token, sink, tag_name.as_deref(), None);
     };

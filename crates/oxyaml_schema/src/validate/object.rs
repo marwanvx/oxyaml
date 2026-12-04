@@ -1,6 +1,6 @@
 //! `validateObjectNode` and the `apply*` object keywords of `baseValidator.js`.
 
-use std::collections::{HashMap, HashSet};
+use crate::fast::{Map as HashMap, Set as HashSet};
 
 use oxyaml_syntax::{AstId, AstKind, JsValue, TextSize, number_to_string};
 
@@ -26,7 +26,7 @@ impl Seen {
 
     /// `Object.keys(seenKeys)`: integer-like keys ascending, then the others in insertion order.
     pub fn keys(&self) -> Vec<&str> {
-        let mut seen = HashSet::new();
+        let mut seen = HashSet::default();
         let mut index: Vec<(u32, &str)> = Vec::new();
         let mut rest: Vec<&str> = Vec::new();
         for k in &self.order {
@@ -92,7 +92,7 @@ impl Ctx<'_, '_> {
     /// yls `validateObjectNode`.
     pub fn validate_object_node(&mut self, site: Site, res: &mut Res, collector: &mut Collector) {
         let seen = self.collect_seen_keys(site.node);
-        let mut done: HashSet<String> = HashSet::new();
+        let mut done: HashSet<String> = HashSet::default();
         let hooks = self.hooks;
         self.apply_required(site, res, &seen);
         self.apply_properties(site, res, collector, &seen, &mut done);

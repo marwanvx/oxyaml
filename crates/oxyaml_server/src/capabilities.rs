@@ -47,12 +47,7 @@ impl PositionEncoding {
     }
 }
 
-/// The capabilities of this build (docs/DIFFERENCES.md entry 4: never advertise what is not
-/// implemented). Each milestone adds its providers here, with the option shape yls uses, until the
-/// set equals yls's at M4.
-///
-/// M0 advertises text synchronisation only. yls sends the bare kind `2` (incremental), so we do
-/// too. Not yet advertised although yls does: every feature provider (M1 onwards).
+/// Capabilities advertised by this server (matching yls; docs/DIFFERENCES.md entries 1-4).
 fn server_capabilities(
     encoding: PositionEncoding,
     pull_diagnostics: bool,
