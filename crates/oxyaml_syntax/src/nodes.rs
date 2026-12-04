@@ -193,7 +193,7 @@ pub struct Scalar {
     pub style: Option<ScalarStyle>,
     /// upstream's `scalar.source`: the text the value was resolved from. Only kept where the AST converter reads it
     /// (a value that is not a string, number or null: booleans, `!!binary`, `!!timestamp`, `<<`, empty `!include`).
-    pub source: Option<JsString>,
+    pub source: Option<Box<JsString>>,
     pub(crate) src_token_kind: ScalarSrcKind,
     pub(crate) src_token_len: TextSize,
 }

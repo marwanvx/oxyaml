@@ -62,7 +62,7 @@ pub enum AstKind {
     /// `NumberASTNodeImpl`: `isInteger` is `Number.isInteger(value)`.
     Number { value: f64, is_integer: bool },
     /// `BooleanASTNodeImpl`: `source` is the text the scalar resolved from (`true`, `True`, `yes`, ...).
-    Boolean { value: bool, source: JsString },
+    Boolean { value: bool, source: Box<JsString> },
     /// `NullASTNodeImpl`.
     Null,
 }

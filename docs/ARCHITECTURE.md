@@ -96,7 +96,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `serde_json` | 1, feature `preserve_order` | JSON values for LSP messages, settings sections and the test client; `lsp-server`, `gen-lsp-types` and the standalone Zed extension use it. `preserve_order` keeps the key order of `yaml.schemas`, which decides schema priority as in yls | none (already required by `lsp-server`) |
 | `toml` | 1.2, feature `preserve_order` | reads `.oxyaml.toml` and retains `yaml.schemas` registration order | `toml_edit` (CLI only reads configuration) |
 | `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
-| `libc` | 0.2 | Unix `O_NONBLOCK` keeps a schema open from blocking if the file is replaced with a FIFO | a metadata check alone leaves a race before open |
+| `libc` | 0.2 | Unix `O_NONBLOCK` keeps a schema open from blocking if the file is replaced with a FIFO; Linux glibc `mallopt(M_ARENA_MAX, 1)` keeps server worker threads from retaining per-thread arenas | a metadata check alone leaves a race before open |
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
 | `url` | 2 (through `gen-lsp-types` feature `url`) | `Url` as the document identity instead of a bare string; oxyaml_schema resolves `$ref`/`$id` with it because yls uses WHATWG `new URL(ref, base)` | `fluent-uri`, plain `String` |

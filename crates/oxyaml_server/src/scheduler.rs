@@ -161,18 +161,16 @@ pub(crate) struct Scheduler {
 }
 
 impl Scheduler {
-    /// Two workers at least, so one blocked task never starves the rest; eight at most.
+    /// Two workers at least, so one blocked task never starves the rest; four at most.
     pub(crate) fn new(sender: Sender<Message>) -> io::Result<Self> {
-        let size = thread::available_parallelism()
-            .map_or(2, usize::from)
-            .clamp(2, 8);
+        let size = (thread::available_parallelism().map_or(2, usize::from) / 2).clamp(2, 4);
         Ok(Self {
             responder: Arc::new(Responder {
                 sender,
                 pending: Mutex::default(),
             }),
             pool: Pool::new(size, "oxyaml-worker", None)?,
-            fetch_pool: Pool::new(4, "oxyaml-fetch", Some("schema fetch"))?,
+            fetch_pool: Pool::new(2, "oxyaml-fetch", Some("schema fetch"))?,
         })
     }
 
