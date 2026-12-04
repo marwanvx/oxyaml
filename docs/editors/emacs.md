@@ -6,7 +6,7 @@
 
 ## Prerequisites
 
-[Install oxyaml](../../README.md#install) and make sure `oxyaml` is on your `PATH`.
+[Install oxyaml](../../README.md#installation) and make sure `oxyaml` is on your `PATH`.
 
 ## Eglot (built-in in Emacs 29+)
 

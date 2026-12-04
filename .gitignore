@@ -16,3 +16,7 @@ node_modules/
 # worktree symlinks to the main checkout
 tools/oracle/node_modules
 tools/corpus/data
+
+/site/node_modules/
+/site/dist/
+/site/.astro/

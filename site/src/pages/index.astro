@@ -1,0 +1,132 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Icon } from '@astrojs/starlight/components';
+import Benchmarks from '../components/Benchmarks.astro';
+import Copy from '../components/Copy.astro';
+import InstallPicker from '../components/InstallPicker.astro';
+import Integrations from '../components/Integrations.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { description, kofi, marketplace, repository, title } from '../lib/project.mjs';
+import { ciExamples } from '../lib/snippets.mjs';
+import capture from '../../../docs/assets/check-demo.png?url';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
+  name: 'oxyaml',
+  description,
+  operatingSystem: 'Linux, macOS, Windows',
+  applicationCategory: 'DeveloperApplication',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  license: 'MIT OR Apache-2.0',
+  codeRepository: repository,
+  author: { '@type': 'Person', name: 'Marwan', url: 'https://velixsoft.net' },
+};
+---
+
+<StarlightPage frontmatter={{ title, description, template: 'splash' }}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <div class="marketing">
+    <section class="hero contain" aria-labelledby="_top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="oxide-dot"></span> YAML tooling in Rust</p>
+        <h1 id="_top" tabindex="-1">The fast YAML <br />language server<span class="heading-dot">.</span></h1>
+        <p class="hero-summary">A drop-in replacement for yaml-language-server. Keep your settings and schemas. Run it in your editor and in CI without Node.js.</p>
+        <div class="hero-actions">
+          <a class="button primary" href={marketplace}>Install for VS Code <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="/docs/introduction/">Read the docs <span aria-hidden="true">→</span></a>
+        </div>
+        <InstallPicker />
+      </div>
+      <figure class="terminal">
+        <figcaption class="terminal-bar">
+          <span class="terminal-prompt" aria-hidden="true">&gt;_</span>
+          <code>oxyaml check .</code>
+          <a href={capture}>Full capture <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <div class="terminal-body">
+          <div class="terminal-file">.github/workflows/ci.yml</div>
+          <div class="terminal-line"><span>4:3</span><div><b>error</b> Missing property "runs-on".</div></div>
+          <div class="terminal-line"><span>10:26</span><div><b>error</b> Incorrect type. Expected "number".</div></div>
+          <div class="terminal-line"><span>5:5</span><div><b>error</b> Property run-on is not allowed.</div></div>
+          <div class="terminal-file">config.yaml</div>
+          <div class="terminal-line"><span>4:1</span><div><b>error</b> Flow sequence in block collection must be sufficiently indented and end with a ]</div></div>
+        </div>
+        <div class="terminal-status"><span>Checked 3 files</span><strong>4 errors</strong></div>
+      </figure>
+    </section>
+
+    <section class="benchmark-band" aria-labelledby="benchmarks">
+      <div class="contain"><Benchmarks /></div>
+    </section>
+
+    <section class="contain features section-space" aria-labelledby="features">
+      <div class="section-top">
+        <div><p class="eyebrow">Capabilities</p><h2 id="features">From your first key to CI</h2></div>
+      </div>
+      <div class="feature-layout">
+        <article class="feature-lead">
+          <div class="file-tab"><span aria-hidden="true">{'{ }'}</span> JSON Schema</div>
+          <h3>Validate against the schemas you already use.</h3>
+          <p>Use SchemaStore, Kubernetes schemas and custom resource definitions. Associate local or remote schemas with file globs or an inline modeline.</p>
+          <a href="/docs/configuration/schemas/">Configure schemas <span aria-hidden="true">→</span></a>
+        </article>
+        <div class="feature-list">
+          <article><h3>Completion &amp; hover</h3><p>Suggest keys and values from the active schema and see descriptions at the cursor.</p></article>
+          <article><h3>Formatting</h3><p>Format whole documents and get indentation as you type with your <code>yaml.format.*</code> settings.</p></article>
+          <article><h3>Code actions &amp; navigation</h3><p>Apply quick fixes, jump through document symbols, and rename an anchor and its aliases together.</p></article>
+          <article><h3><code>oxyaml check</code></h3><p>Check files and directories and report diagnostics as text, JSON, or SARIF.</p></article>
+          <article><h3>Bounded validation</h3><p>Limits on alias expansion and schema validation bound work on hostile YAML and schemas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="integration-band section-space" aria-labelledby="integrations">
+      <div class="contain">
+        <div class="section-top"><h2 id="integrations">Works where you work</h2></div>
+        <Integrations />
+      </div>
+    </section>
+
+    <section class="contain section-space migration" aria-labelledby="migrate">
+      <div>
+        <p class="eyebrow">Migration</p><h2 id="migrate">Switch from Red Hat YAML</h2>
+        <a href="/docs/migration/">Read the migration guide <span aria-hidden="true">→</span></a>
+      </div>
+      <ol>
+        <li><strong>Install oxyaml.</strong> Keep your existing <code>yaml.*</code> settings and modelines.</li>
+        <li><strong>Disable Red Hat YAML for the workspace.</strong> In VS Code, accept the prompt from oxyaml.</li>
+        <li><strong>Update the default formatter</strong> if you set it to Red Hat YAML. Choose <code>marwanvx.oxyaml</code>.</li>
+      </ol>
+    </section>
+
+    <section class="ci-band section-space" aria-labelledby="ci">
+      <div class="contain">
+        <div class="section-top"><div><p class="eyebrow">Continuous integration</p><h2 id="ci">Check YAML before it ships</h2></div></div>
+        <div class="ci-grid">
+          {(['GitHub Actions', 'pre-commit'] as const).map((label, index) => (
+            <figure class="ci-example">
+              <figcaption>
+                <a href={index === 0 ? '/docs/ci/github-actions/' : '/docs/ci/pre-commit/'}>{label} <span aria-hidden="true">↗</span></a>
+                <Copy label="Copy" accessibleLabel={`Copy ${label} example`} source={ciExamples[index]} />
+              </figcaption>
+              <pre tabindex="0" aria-label={`${label} YAML example`}><code>{ciExamples[index]}</code></pre>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="contain closing" aria-labelledby="closing">
+      <div>
+        <p class="eyebrow"><span class="oxide-dot"></span> Open source</p>
+        <h2 id="closing">Support oxyaml</h2>
+      </div>
+      <div class="hero-actions">
+        <a class="button primary" href={repository}><Icon name="github" size="1.1rem" /> Star on GitHub</a>
+        <a class="button secondary" href={kofi}>Support on Ko-fi <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+  <SiteFooter />
+</StarlightPage>

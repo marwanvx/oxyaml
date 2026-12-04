@@ -1,0 +1,15 @@
+---
+import SiteFooter from './SiteFooter.astro';
+const { title } = Astro.locals.starlightRoute.entry.data;
+---
+
+<section class="contain missing">
+  <p class="eyebrow">404</p>
+  <h1 id="_top" tabindex="-1">{title}<span class="heading-dot">.</span></h1>
+  <p>Try searching the docs or start again from the home page.</p>
+  <div class="hero-actions">
+    <a class="button primary" href="/">Back to home <span aria-hidden="true">→</span></a>
+    <a class="button secondary" href="/docs/introduction/">Read the docs</a>
+  </div>
+</section>
+<SiteFooter />

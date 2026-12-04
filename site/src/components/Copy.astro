@@ -1,0 +1,48 @@
+---
+interface Props {
+  label: string;
+  source: string;
+  accessibleLabel?: string;
+}
+const { label, source, accessibleLabel = label } = Astro.props;
+---
+
+<oxyaml-copy>
+  <button class="copy-button" type="button" aria-label={accessibleLabel} data-copy={source}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="15" height="15" stroke="currentColor" stroke-width="1.7">
+      <rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </svg>
+    <span>{label}</span>
+  </button>
+  <span class="sr-only" role="status"></span>
+</oxyaml-copy>
+
+<script>
+  class CopyButton extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const label = button?.querySelector('span');
+      const status = this.querySelector('[role="status"]');
+      if (!button || !label || !status) return;
+      const defaultLabel = label.textContent;
+      let timer: ReturnType<typeof setTimeout>;
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? '');
+          label.textContent = 'Copied';
+          status.textContent = 'Copied to clipboard';
+        } catch {
+          label.textContent = 'Copy failed';
+          status.textContent = 'Clipboard unavailable. Select and copy the text manually.';
+        }
+        timer = setTimeout(() => {
+          label.textContent = defaultLabel;
+          status.textContent = '';
+        }, 2300);
+      });
+    }
+  }
+
+  customElements.define('oxyaml-copy', CopyButton);
+</script>

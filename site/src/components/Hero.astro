@@ -1,0 +1,7 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import NotFound from './NotFound.astro';
+const { id } = Astro.locals.starlightRoute;
+---
+
+{id === '404' ? <NotFound /> : <DefaultHero />}

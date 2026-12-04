@@ -4,6 +4,23 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.1
+
+### Added
+
+- Published on crates.io: `cargo install --locked oxyaml` or `cargo binstall oxyaml`.
+- The GitHub Action resolves the moving `v1` tag to the latest release binary, and has a
+  Marketplace icon and description.
+
+### Changed
+
+- Releases publish to the VS Code Marketplace with trusted publishing, and update the winget
+  package and the pre-commit mirror automatically.
+
+### Fixed
+
+- npm install command in the release notes now uses the `@marwanvx/oxyaml` package name.
+
 ## 1.0.0
 
 ### Added

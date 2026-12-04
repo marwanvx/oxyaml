@@ -19,6 +19,8 @@ settings, same schemas, no Node.js, and up to 400× faster edits with 15× less 
 
 <img alt="oxyaml check finds a misspelled runs-on key, a wrong type and a YAML syntax error" src="docs/assets/check-demo.png" width="760">
 
+[Website](https://oxyaml.velixsoft.net)
+
 ## Benchmarks
 
 <picture>
@@ -48,26 +50,28 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 
 | Method | Command or download |
 | --- | --- |
-| Shell (Linux and macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
-| PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
-| Homebrew | `brew install marwanvx/tap/oxyaml` |
-| npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
-| PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
-| Docker | `docker run --rm -v "$PWD:/work" ghcr.io/marwanvx/oxyaml check .` |
-| WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
-| Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
-| Prebuilt archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
+| <img src="docs/assets/icons/terminal.svg" height="16" alt=""> Shell (Linux and macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
+| <img src="docs/assets/icons/terminal.svg" height="16" alt=""> PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
+| <img src="docs/assets/icons/homebrew.svg" height="16" alt=""> Homebrew | `brew install marwanvx/tap/oxyaml` |
+| <img src="docs/assets/icons/npm.svg" height="16" alt=""> npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
+| <img src="docs/assets/icons/pypi.svg" height="16" alt=""> PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
+| <img src="docs/assets/icons/docker.svg" height="16" alt=""> Docker | `docker run --rm -v "$PWD:/work" ghcr.io/marwanvx/oxyaml check .` |
+| <img src="docs/assets/icons/winget.svg" height="16" alt=""> WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
+| <img src="docs/assets/icons/rust.svg" height="16" alt=""> Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
+| <img src="docs/assets/icons/download.svg" height="16" alt=""> Prebuilt&nbsp;archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
 
 ## Editor setup
 
-| Editor | Setup |
+| Editor or coding assistant | Setup |
 | --- | --- |
-| [VS Code](editors/vscode/README.md) | Install [oxyaml from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml). The extension bundles the binary. |
-| Cursor, VSCodium, Windsurf | Install the extension from [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml). |
-| Zed | Store listing coming soon. [Install the development extension](editors/zed/README.md#local-development). |
-| Neovim, Helix | Follow the [Neovim](docs/editors/neovim.md) or [Helix](docs/editors/helix.md) guide. |
-| Sublime Text, Emacs | Follow the [Sublime Text](docs/editors/sublime.md) or [Emacs](docs/editors/emacs.md) guide. |
-| Claude Code | Install the [`oxyaml-lsp` plugin](editors/claude-code/README.md#install). |
+| <img src="docs/assets/icons/vscode.svg" height="16" alt=""> [VS Code](editors/vscode/README.md) | Install [oxyaml from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml). The extension bundles the binary. |
+| <img src="docs/assets/icons/cursor.svg" height="16" alt=""> Cursor<br><img src="docs/assets/icons/vscodium.svg" height="16" alt=""> VSCodium<br><img src="docs/assets/icons/windsurf.svg" height="16" alt=""> Windsurf | Install the extension from [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml). |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/icons/zed-dark.svg"><img src="docs/assets/icons/zed.svg" height="16" alt=""></picture> Zed | Store listing coming soon. [Install the development extension](editors/zed/README.md#local-development). |
+| <img src="docs/assets/icons/neovim.svg" height="16" alt=""> Neovim | Follow the [Neovim](docs/editors/neovim.md) guide. |
+| <img src="docs/assets/icons/helix.svg" height="16" alt=""> Helix | Follow the [Helix](docs/editors/helix.md) guide. |
+| <img src="docs/assets/icons/sublime-text.svg" height="16" alt=""> Sublime Text | Follow the [Sublime Text](docs/editors/sublime.md) guide. |
+| <img src="docs/assets/icons/emacs.svg" height="16" alt=""> Emacs | Follow the [Emacs](docs/editors/emacs.md) guide. |
+| <img src="docs/assets/icons/claude-code.svg" height="16" alt=""> Claude Code | Install the [`oxyaml-lsp` plugin](editors/claude-code/README.md#install). |
 
 If you already use yaml-language-server, change your editor's server command to `oxyaml --stdio`
 and keep your `yaml.*` settings and schema modelines. In VS Code, use the extension's prompt
@@ -77,23 +81,34 @@ explicitly. See the [behaviour differences](docs/DIFFERENCES.md) and
 
 ## Command line
 
+### Usage
+
 Run `oxyaml check [PATH...]` to validate files or directories. With no paths, it checks the
 current directory. For all options, run `oxyaml check --help`.
 
 ```sh
 oxyaml check .
-oxyaml check --format json .github/workflows
-oxyaml check --format sarif . > oxyaml.sarif
 ```
 
 The checker uses the nearest `.oxyaml.toml` in the current directory or its parents. Pass
-`--config <FILE>` to select a file explicitly. The default output format is `text`.
+`--config <FILE>` to select a file explicitly.
+
+### Exit codes
 
 | Exit code | Meaning |
 | --- | --- |
 | `0` | No errors. Warnings alone pass. |
 | `1` | Validation errors or a check failure, such as an unreadable input or invalid config. |
 | `2` | Invalid command-line arguments to `check`. |
+
+### Output formats
+
+The default output format is `text`. Use `--format` to select JSON or SARIF.
+
+```sh
+oxyaml check --format json .github/workflows
+oxyaml check --format sarif . > oxyaml.sarif
+```
 
 ## CI
 
@@ -125,7 +140,7 @@ prebuilt PyPI wheel, so it runs without a Rust toolchain.
 ```yaml
 repos:
   - repo: https://github.com/marwanvx/oxyaml-pre-commit
-    rev: v1.0.0
+    rev: v1.0.1
     hooks:
       - id: oxyaml-check
 ```

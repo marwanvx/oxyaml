@@ -539,6 +539,12 @@ fn sarif_output_validates_against_schema_and_matches_snapshot() {
         normalize_file_uri(expected_root.as_str())
     );
     sarif["runs"][0]["originalUriBaseIds"]["%SRCROOT%"]["uri"] = json!("[SRCROOT_URI]");
+    // The tool version changes every release; assert it, then keep it out of the snapshot.
+    assert_eq!(
+        sarif["runs"][0]["tool"]["driver"]["version"],
+        json!(env!("CARGO_PKG_VERSION"))
+    );
+    sarif["runs"][0]["tool"]["driver"]["version"] = json!("[VERSION]");
     insta::assert_json_snapshot!(sarif);
 }
 
