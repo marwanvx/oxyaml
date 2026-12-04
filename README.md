@@ -5,6 +5,7 @@
 [![MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 [![PyPI](https://img.shields.io/pypi/v/oxyaml)](https://pypi.org/project/oxyaml/)
 [![npm](https://img.shields.io/npm/v/%40marwanvx%2Foxyaml)](https://npmjs.com/package/@marwanvx/oxyaml)
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/marwanvx.oxyaml)](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml)
 [![Open VSX](https://img.shields.io/open-vsx/v/marwanvx/oxyaml)](https://open-vsx.org/extension/marwanvx/oxyaml)
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W4Y52BT776)
@@ -57,7 +58,7 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 
 | Editor | Setup |
 | --- | --- |
-| [VS Code](editors/vscode/README.md) | Install a VSIX from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases) while the one-click [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml) (`marwanvx.oxyaml`) is being published. The extension bundles the binary. |
+| [VS Code](editors/vscode/README.md) | Install [oxyaml from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml). The extension bundles the binary. |
 | Cursor, VSCodium, Windsurf | Install the extension from [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml). |
 | Zed | Store listing coming soon. [Install the development extension](editors/zed/README.md#local-development). |
 | Neovim, Helix | Follow the [Neovim](docs/editors/neovim.md) or [Helix](docs/editors/helix.md) guide. |

@@ -49,9 +49,11 @@ It publishes to the VS Code Marketplace and Open VSX (one VSIX per platform, bui
 (`@marwanvx/oxyaml` from `oxyaml-npm-package.tar.gz`) and the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`).
 The npm job applies the scope to legacy release assets, fixes Windows extraction in the generated installer, and publishes the package publicly.
 Install with `npm install -g @marwanvx/oxyaml` and run `oxyaml`.
-The VSIX files are also attached to the release; without `VSCE_PAT` the Marketplace step only warns, and the files are
-uploaded by hand at https://marketplace.visualstudio.com/manage. Repository secrets: `VSCE_PAT` (optional), `OVSX_PAT`, `NPM_TOKEN`, `HOMEBREW_TAP_TOKEN` (fine-grained token with
-Contents read/write on the tap repository). PyPI needs no secret: it uses Trusted Publishing from `release.yml`.
+The VSIX files are also attached to the release. The VS Code Marketplace uses
+[GitHub Actions Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
+with a policy for `marwanvx/oxyaml` and `publish.yml`. Repository secrets are `OVSX_PAT`, `NPM_TOKEN` and
+`HOMEBREW_TAP_TOKEN` (fine-grained token with Contents read/write on the tap repository).
+PyPI uses Trusted Publishing from `release.yml`.
 
 ## Zed registry submission
 
