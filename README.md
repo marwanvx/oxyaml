@@ -1,5 +1,10 @@
 # oxyaml
 
+[![CI](https://github.com/marwanvx/oxyaml/actions/workflows/ci.yml/badge.svg)](https://github.com/marwanvx/oxyaml/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+
+**A YAML language server in Rust, up to 400× faster than yaml-language-server on large files, with the same settings and no Node.js.**
+
 oxyaml is a YAML language server and command-line checker written in Rust. It brings schema
 validation, completion, hover, and formatting to your editor, and checks the same files in CI.
 Switch from [yaml-language-server](https://github.com/redhat-developer/yaml-language-server) using

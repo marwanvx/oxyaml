@@ -5,7 +5,16 @@ build-backend = "maturin"
 [project]
 name = "oxyaml"
 dynamic = ["version"]
-description = "A fast YAML language server and schema checker"
+description = "Fast YAML language server and checker in Rust. Drop-in replacement for yaml-language-server: same settings, no Node.js."
+keywords = ["yaml", "lsp", "language-server", "json-schema", "kubernetes", "linter", "pre-commit"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Rust",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Text Editors :: Integrated Development Environments (IDE)",
+]
 readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT OR Apache-2.0"

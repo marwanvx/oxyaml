@@ -1,6 +1,9 @@
 [package]
 name = "oxyaml"
-description = "A fast YAML language server and schema checker"
+description = "Fast YAML language server and checker in Rust. Drop-in replacement for yaml-language-server: same settings, no Node.js."
+keywords = ["yaml", "lsp", "language-server", "json-schema", "kubernetes"]
+categories = ["development-tools", "command-line-utilities", "text-editors"]
+homepage = "https://github.com/marwanvx/oxyaml"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
