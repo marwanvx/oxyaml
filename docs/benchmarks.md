@@ -2,23 +2,25 @@
 
 ## Results
 
-Measured 2026-12-04 on Linux x86-64, Intel Core i7-2600 (3 cores pinned), Node.js 24.21.0, yaml-language-server 2.0.0; oxyaml release build. Both servers get the same generated files and
+Measured 2026-12-04 on GitHub Actions ubuntu-latest, linux x64, AMD EPYC 9V74 80-Core Processor (4 threads), Node.js 24.22.3, yaml-language-server 2.0.0; oxyaml release build. Both servers get the same generated files and
 the same Kubernetes Deployment schema; each number is the median of 5 sessions (`drive.mjs --runs 5`).
 yaml-language-server validates 200 ms after an open or edit (`validationDelayMs`), which is included because an
 editor waits for it too.
 
 | Metric | oxyaml, small | yaml-language-server, small | oxyaml, big | yaml-language-server, big |
 |---|---:|---:|---:|---:|
-| Startup | **4.9 ms** | 413 ms | **4.8 ms** | 405 ms |
-| Warm open → diagnostics | **7.2 ms** | 269 ms | **241 ms** | 2,120 ms |
-| Edit → diagnostics | **1.4 ms** | 263 ms | **7.5 ms** | 2,055 ms |
-| Completion | **1.8 ms** | 30.1 ms | **3.4 ms** | 112 ms |
-| Hover | **0.9 ms** | 3.2 ms | **1 ms** | 3.1 ms |
-| Peak RSS | **17.3 MB** | 123 MB | **107 MB** | 1,284 MB |
+| Startup | **2.6 ms** | 230 ms | **2.8 ms** | 232 ms |
+| Warm open → diagnostics | **1.7 ms** | 217 ms | **103 ms** | 1,064 ms |
+| Edit → diagnostics | **0.3 ms** | 214 ms | **2.6 ms** | 1,040 ms |
+| Completion | **0.6 ms** | 9.5 ms | **1 ms** | 81.1 ms |
+| Hover | **0.3 ms** | 1.2 ms | **0.3 ms** | 1.7 ms |
+| Peak RSS | **16.6 MB** | 123 MB | **91.4 MB** | 1,345 MB |
 
 Small: 500 lines, 20 Deployments. Big: 50,000 lines, 2,000 Deployments in one multi-document file.
-The README chart is generated from [`docs/assets/benchmarks.json`](assets/benchmarks.json) by
-`node tools/bench/chart.mjs`.
+The [bench-gate workflow](../.github/workflows/bench-gate.yml) produces these numbers with
+`node tools/bench/readme.mjs` and uploads [`benchmarks.json`](assets/benchmarks.json) with the rendered chart;
+`node tools/bench/chart.mjs` redraws the README chart from it. On an Intel Core i7-2600 (2011) every number is
+about 2–3× slower for both servers; the ratios stay the same.
 
 ## Performance budgets
 

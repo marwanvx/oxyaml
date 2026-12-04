@@ -9,22 +9,22 @@ the same editor settings and schemas. The binary runs without Node.js.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
-  <img alt="Edit to diagnostics: oxyaml 7.5 ms, yaml-language-server 2,055 ms. Open to diagnostics: oxyaml 241 ms, yaml-language-server 2,120 ms. Peak memory: oxyaml 107 MB, yaml-language-server 1,284 MB." src="docs/assets/benchmark-light.svg">
+  <img alt="Edit to diagnostics: oxyaml 2.6 ms, yaml-language-server 1,040 ms. Open to diagnostics: oxyaml 103 ms, yaml-language-server 1,064 ms. Peak memory: oxyaml 91.4 MB, yaml-language-server 1,345 MB." src="docs/assets/benchmark-light.svg">
 </picture>
 
 | | oxyaml | yaml-language-server | |
 |---|---:|---:|---:|
-| **Big file** (50,000 lines): edit → diagnostics | **7.5 ms** | 2,055 ms | 274× faster |
-| open → diagnostics | **241 ms** | 2,120 ms | 8.8× faster |
-| completion | **3.4 ms** | 112 ms | 33× faster |
-| peak memory | **107 MB** | 1,284 MB | 12× less |
-| **Small file** (500 lines): edit → diagnostics | **1.4 ms** | 263 ms | 188× faster |
-| startup | **4.9 ms** | 413 ms | 84× faster |
-| peak memory | **17.3 MB** | 123 MB | 7.1× less |
+| **Big file** (50,000 lines): edit → diagnostics | **2.6 ms** | 1,040 ms | 400× faster |
+| open → diagnostics | **103 ms** | 1,064 ms | 10× faster |
+| completion | **1 ms** | 81.1 ms | 81× faster |
+| peak memory | **91.4 MB** | 1,345 MB | 15× less |
+| **Small file** (500 lines): edit → diagnostics | **0.3 ms** | 214 ms | 712× faster |
+| startup | **2.6 ms** | 230 ms | 89× faster |
+| peak memory | **16.6 MB** | 123 MB | 7.4× less |
 
-Same machine, same files and the same Kubernetes schema for both servers; median of 5 sessions.
-yaml-language-server waits 200 ms before validating, which is part of what an editor sees.
-How to reproduce: [docs/benchmarks.md](docs/benchmarks.md).
+Measured on a GitHub Actions `ubuntu-latest` runner (the [bench-gate workflow](.github/workflows/bench-gate.yml)):
+same files and the same Kubernetes schema for both servers, median of 5 sessions. yaml-language-server
+waits 200 ms before validating, which is part of what an editor sees. How to reproduce: [docs/benchmarks.md](docs/benchmarks.md).
 
 ## Install
 

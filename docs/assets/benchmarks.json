@@ -1,45 +1,45 @@
 {
   "measured": "2026-12-04",
-  "machine": "Linux x86-64, Intel Core i7-2600 (3 cores pinned), Node.js 24.21.0, yaml-language-server 2.0.0",
+  "machine": "GitHub Actions ubuntu-latest, linux x64, AMD EPYC 9V74 80-Core Processor (4 threads), Node.js 24.22.3, yaml-language-server 2.0.0",
   "method": "node tools/bench/drive.mjs --runs 5 (median), warm open (schema compiled), mean of 10 edits",
   "small": {
     "lines": 500,
     "documents": 20,
     "oxyaml": {
-      "open": 7.2,
-      "edit": 1.4,
-      "rss": 17.3,
-      "completion": 1.8,
-      "hover": 0.9,
-      "startup": 4.9
+      "open": 1.7,
+      "edit": 0.3,
+      "rss": 16.6,
+      "completion": 0.6,
+      "hover": 0.3,
+      "startup": 2.6
     },
     "yls": {
-      "open": 268.7,
-      "edit": 263,
-      "rss": 122.6,
-      "completion": 30.1,
-      "hover": 3.2,
-      "startup": 413.2
+      "open": 216.6,
+      "edit": 213.7,
+      "rss": 122.9,
+      "completion": 9.5,
+      "hover": 1.2,
+      "startup": 230.2
     }
   },
   "big": {
     "lines": 50000,
     "documents": 2000,
     "oxyaml": {
-      "open": 240.9,
-      "edit": 7.5,
-      "rss": 106.8,
-      "completion": 3.4,
-      "hover": 1,
-      "startup": 4.8
+      "open": 102.9,
+      "edit": 2.6,
+      "rss": 91.4,
+      "completion": 1,
+      "hover": 0.3,
+      "startup": 2.8
     },
     "yls": {
-      "open": 2120.1,
-      "edit": 2055.3,
-      "rss": 1283.6,
-      "completion": 111.7,
-      "hover": 3.1,
-      "startup": 405
+      "open": 1064.1,
+      "edit": 1040.2,
+      "rss": 1345.1,
+      "completion": 81.1,
+      "hover": 1.7,
+      "startup": 232.1
     }
   }
 }

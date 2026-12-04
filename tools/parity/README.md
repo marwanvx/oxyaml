@@ -47,6 +47,7 @@ Output: one line per category (`lifecycle: 3/3 = 100.0%`) and a diff report in `
 - `normalize.mjs`: sortKeys, sortSets (only LSP set-like lists: diagnostics, trigger/commit characters, command ids; all other arrays keep server order), relativizeUris (corpus root), maskServerName (diagnostic `source`).
 - `differences.mjs`: allow-list keyed by docs/DIFFERENCES.md entry number; neutralizes an intentional difference on both sides before diffing (1 positionEncoding, 3 serverInfo, 4 capabilities not built yet: oracle-only capabilities are dropped, anything the candidate advertises must equal yls).
 - `diff.mjs`: small structural JSON diff.
+- Fixture generators (run by hand when the pinned upstream changes): `doc-fixtures.mjs` and `doc-width-table.mjs` (Prettier doc printer fixtures and width table), `prettier-yaml-fixtures.mjs` (Prettier YAML formatter fixtures from a Prettier checkout), `yaml-ast.mjs` (compares the formatter AST with Prettier's).
 - Shared client: `tools/lsp/client.mjs` (also collects server notifications: `client.notifications`, `client.waitNotification`) (also used by tools/bench/drive.mjs).
 - `recorded/<category>/<relative path under tools/corpus>.json` (lifecycle: `recorded/lifecycle/<scenario>.json`) and
   `recorded/meta.json` `{ oracleVersion, sets: { <set>: corpusHash } }` (one hash per recorded set; the old `{ corpusHash, set }` form is still read); corpusHash = sha256 over sorted relative paths and contents of the selected files plus tools/corpus/manifest.txt.
