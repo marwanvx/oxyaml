@@ -67,9 +67,15 @@ impl LineIndex {
             .line_starts
             .partition_point(|&at| usize::from(at) <= scan_end);
         text.replace_range(range.clone(), replacement);
-        if new_end != range.end {
+        if new_end < range.end {
+            let removed = offset(range.end - new_end);
             for at in &mut self.line_starts[past_line..] {
-                *at = shifted(*at, range.end, new_end);
+                *at -= removed;
+            }
+        } else if new_end > range.end {
+            let added = u32::from(offset(new_end - range.end));
+            for at in &mut self.line_starts[past_line..] {
+                *at = TextSize::new(u32::from(*at).saturating_add(added));
             }
         }
         self.line_starts.splice(

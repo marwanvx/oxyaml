@@ -22,4 +22,20 @@ export default tseslint.config(
       eqeqeq: ["error", "smart"],
     },
   },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: {
+        Buffer: "readonly",
+        console: "readonly",
+        process: "readonly",
+      },
+    },
+    rules: {
+      curly: "error",
+      eqeqeq: ["error", "smart"],
+    },
+  },
 );

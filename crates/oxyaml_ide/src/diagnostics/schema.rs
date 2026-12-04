@@ -83,7 +83,7 @@ const MIN_AHEAD: usize = 32;
 /// of many documents that no earlier version validated. The results are replayed in order, so they are exactly what
 /// the sequential loop would have found.
 pub(super) struct Ahead<'a> {
-    documents: &'a [YamlDocument],
+    documents: &'a [std::sync::Arc<YamlDocument>],
     inputs: &'a [Option<SchemaInput<'a>>],
     enabled: bool,
     found: HashMap<usize, (Vec<Problem>, ValidationReplay)>,
@@ -91,7 +91,7 @@ pub(super) struct Ahead<'a> {
 
 impl<'a> Ahead<'a> {
     pub(super) fn new(
-        documents: &'a [YamlDocument],
+        documents: &'a [std::sync::Arc<YamlDocument>],
         inputs: &'a [Option<SchemaInput<'a>>],
         enabled: bool,
     ) -> Self {

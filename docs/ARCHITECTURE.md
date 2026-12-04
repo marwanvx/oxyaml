@@ -31,8 +31,8 @@ This graph is the target. A crate declares a dependency on another only once its
   `$/cancelRequest` is honoured.
 - Diagnostics are pushed (`publishDiagnostics`); pull diagnostics when the client supports them
   (docs/DIFFERENCES.md).
-- Incremental text sync; each version is reparsed in full (parse budget: docs/PLAN.md). Move to
-  incremental parsing only if the numbers say so.
+- Incremental text sync. A single ranged change within a verifiably isolated YAML document reparses
+  that document and shifts following ranges. Other changes reparse the stream (budgets: docs/PLAN.md).
 - Logging: `tracing`, written to stderr and `window/logMessage`; level from the `OXYAML_LOG` env variable.
 
 ## Caching
@@ -42,6 +42,8 @@ This graph is the target. A crate declares a dependency on another only once its
 - Each open file keeps schema problems from its previous validation, indexed by YAML document text,
   resolved schema identity and validation context. Cached byte ranges are relative to the YAML document.
   Replay includes the shared validator's schema metadata and work budget.
+- Consecutive versions can reuse style and anchor diagnostics for the same parsed tree, line origin,
+  position encoding and style settings. Schema resolution matches file patterns once per pass.
 - The OS cache directory stores URL-tagged entries for remote schemas, their references and meta-schemas, and the
   catalog. `oxyaml check` uses an entry if its modification time is less than one hour old. LSP fetches from the
   network when loading a schema or catalog. Both use a matching cached entry if a fetch fails, and only a successful
@@ -96,7 +98,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `serde_json` | 1, feature `preserve_order` | JSON values for LSP messages, settings sections and the test client; `lsp-server`, `gen-lsp-types` and the standalone Zed extension use it. `preserve_order` keeps the key order of `yaml.schemas`, which decides schema priority as in yls | none (already required by `lsp-server`) |
 | `toml` | 1.2, feature `preserve_order` | reads `.oxyaml.toml` and retains `yaml.schemas` registration order | `toml_edit` (CLI only reads configuration) |
 | `thiserror` | 2 | error enums in library crates | hand-written `Display`/`Error` impls |
-| `libc` | 0.2 | Unix `O_NONBLOCK` keeps a schema open from blocking if the file is replaced with a FIFO | a metadata check alone leaves a race before open |
+| `libc` | 0.2 | Unix `O_NONBLOCK` keeps a schema open from blocking if the file is replaced with a FIFO; Linux glibc `mallopt(M_ARENA_MAX, 1)` keeps server worker threads from retaining per-thread arenas | a metadata check alone leaves a race before open |
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
 | `url` | 2 (through `gen-lsp-types` feature `url`) | `Url` as the document identity instead of a bare string; oxyaml_schema resolves `$ref`/`$id` with it because yls uses WHATWG `new URL(ref, base)` | `fluent-uri`, plain `String` |

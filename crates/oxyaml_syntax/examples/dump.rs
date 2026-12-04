@@ -525,7 +525,7 @@ fn anode(
         }
         AstKind::Boolean { value: v, source } => {
             let _ = write!(out, ",\"value\":{v},\"source\":");
-            value(out, &ScalarValue::from(source.clone()));
+            value(out, &ScalarValue::from((**source).clone()));
         }
         AstKind::Null => {}
     }

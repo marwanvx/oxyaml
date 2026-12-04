@@ -6,7 +6,7 @@ use oxyaml_syntax::{
 };
 
 fn doc_of(text: &str, options: &ParseOptions) -> oxyaml_syntax::YamlDocument {
-    parse(text, options).documents.remove(0)
+    std::sync::Arc::unwrap_or_clone(parse(text, options).documents.remove(0))
 }
 
 /// The values of the scalars of a flow sequence document `[a, b, ...]`.

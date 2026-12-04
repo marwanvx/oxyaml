@@ -4,10 +4,11 @@
 src/
 out/
 scripts/
+images/*.svg
 tsconfig.json
 tsconfig.test.json
 eslint.config.mjs
 .gitignore
 *.ts
-*.vsix
+**/*.vsix
 dist/*.map

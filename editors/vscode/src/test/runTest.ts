@@ -54,6 +54,22 @@ async function runScenario(
   copyFixtures(workspaceDir);
 
   const markerPath = path.join(tempRoot, "server-invoked.marker");
+  if (scenario === "diagnostics") {
+    fs.cpSync(
+      path.join(EXT_DIR, "src", "testFixture", "stub-yaml-validation"),
+      path.join(extensionsDir, "oxyaml-fixtures.yaml-validation-1.0.0"),
+      { recursive: true },
+    );
+    fs.mkdirSync(path.join(workspaceDir, ".vscode"), { recursive: true });
+    fs.writeFileSync(
+      path.join(workspaceDir, ".vscode", "settings.json"),
+      JSON.stringify({
+        "yaml.schemaStore.enable": false,
+        "yaml.kubernetesCRDStore.enable": false,
+      }),
+    );
+  }
+
   if (scenario === "coexistence") {
     const stubSrc = path.join(EXT_DIR, "src", "testFixture", "stub-redhat-vscode-yaml");
     const stubDest = path.join(extensionsDir, "redhat.vscode-yaml-2.0.0");
@@ -99,6 +115,7 @@ async function runScenario(
         extensionsDir,
         "--disable-workspace-trust",
         "--disable-telemetry",
+        "--disable-gpu",
       ],
     });
   } finally {
