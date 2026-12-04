@@ -2,8 +2,14 @@
   "name": "oxyaml",
   "displayName": "oxyaml",
   "description": "Fast YAML language support powered by oxyaml",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "preview": false,
   "publisher": "oxyaml",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
   "license": "MIT OR Apache-2.0",
   "homepage": "https://github.com/marwanvx/oxyaml",
   "repository": {
@@ -16,10 +22,12 @@
   "keywords": [
     "yaml",
     "kubernetes",
+    "schema",
     "json-schema",
-    "linting",
-    "formatting",
-    "oxyaml"
+    "github-actions",
+    "docker-compose",
+    "helm",
+    "lsp"
   ],
   "engines": {
     "vscode": "^1.91.0"
@@ -59,7 +67,7 @@
     "package:ext": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
     "vscode:prepublish": "npm run package:ext",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
-    "lint": "eslint src",
+    "lint": "eslint src scripts && node ./scripts/settings-table.mjs --check",
     "compile-tests": "tsc -p tsconfig.test.json",
     "pretest": "npm run bundle && npm run compile-tests",
     "test": "node ./out/test/runTest.js",
@@ -130,6 +138,56 @@
         }
       ]
     },
+    "walkthroughs": [
+      {
+        "id": "oxyaml.gettingStarted",
+        "title": "Get Started with oxyaml",
+        "description": "Fast YAML diagnostics, schemas, formatting, and workspace checking powered by Rust.",
+        "steps": [
+          {
+            "id": "openYaml",
+            "title": "Open a YAML file",
+            "description": "Open any `.yaml` or `.yml` file to activate `oxyaml` for syntax diagnostics, schema validation, completion, hover, and formatting.",
+            "completionEvents": [
+              "onLanguage:yaml"
+            ],
+            "media": {
+              "markdown": "walkthrough/open-yaml.md"
+            }
+          },
+          {
+            "id": "selectSchema",
+            "title": "Select a schema",
+            "description": "Bind a JSON Schema to the active file from the status bar or Command Palette.\n[Select Schema](command:yaml.select.json.schema)",
+            "completionEvents": [
+              "onCommand:yaml.select.json.schema"
+            ],
+            "media": {
+              "markdown": "walkthrough/select-schema.md"
+            }
+          },
+          {
+            "id": "checkWorkspace",
+            "title": "Run Check workspace",
+            "description": "Validate every YAML file across your workspace, including unopened files, and inspect results in the Problems panel.\n[Check Workspace](command:oxyaml.checkWorkspace)",
+            "completionEvents": [
+              "onCommand:oxyaml.checkWorkspace"
+            ],
+            "media": {
+              "markdown": "walkthrough/check-workspace.md"
+            }
+          },
+          {
+            "id": "migrateRedHat",
+            "title": "Migrate from Red Hat YAML",
+            "description": "Keep your existing `yaml.*` settings and modelines. Disable `redhat.vscode-yaml` for your workspace when prompted so `oxyaml` can take over.\n[Find Red Hat YAML](command:workbench.extensions.search?%22@id:redhat.vscode-yaml%22)",
+            "media": {
+              "markdown": "walkthrough/migrate-redhat.md"
+            }
+          }
+        ]
+      }
+    ],
     "configuration": {
       "title": "YAML",
       "properties": {
