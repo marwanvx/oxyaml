@@ -18,6 +18,9 @@ inputs:
     description: Fail the job when validation finds errors
     default: 'true'
 outputs:
+  installed-from:
+    description: release (prebuilt binary) or source (cargo install); empty when the binary came from the cache
+    value: ${{ steps.install.outputs.installed-from }}
   sarif-path:
     description: Path to the SARIF report when format is sarif
     value: ${{ steps.check.outputs.sarif-path }}
@@ -60,13 +63,54 @@ runs:
         key: oxyaml-${{ runner.os }}-${{ runner.arch }}-${{ steps.source.outputs.rev }}
 
     - name: Install oxyaml
+      id: install
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       env:
         SOURCE_URL: ${{ steps.source.outputs.url }}
         SOURCE_REV: ${{ steps.source.outputs.rev }}
         INSTALL_DIR: ${{ steps.source.outputs.install-dir }}
+        OXYAML_REF: ${{ inputs.version || github.action_ref }}
       run: |
+        # Release tags download the prebuilt, checksum-verified binary; other refs build from source.
+        tag=${OXYAML_REF:-}
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          Linux-X64) target=x86_64-unknown-linux-gnu ;;
+          Linux-ARM64) target=aarch64-unknown-linux-gnu ;;
+          macOS-X64) target=x86_64-apple-darwin ;;
+          macOS-ARM64) target=aarch64-apple-darwin ;;
+          Windows-X64) target=x86_64-pc-windows-msvc ;;
+          Windows-ARM64) target=aarch64-pc-windows-msvc ;;
+          *) target= ;;
+        esac
+        if [[ "$tag" =~ ^v[0-9] && -n "$target" ]]; then
+          ext=tar.xz; [[ "$RUNNER_OS" == Windows ]] && ext=zip
+          url="$SOURCE_URL"; url="${url%.git}/releases/download/$tag/oxyaml-$target.$ext"
+          stage=$(mktemp -d "$RUNNER_TEMP/oxyaml-download.XXXXXX")
+          if curl -fsSL --retry 3 -o "$stage/archive.$ext" "$url" && curl -fsSL --retry 3 -o "$stage/sum" "$url.sha256"; then
+            expected=$(awk '{ print tolower($1); exit }' "$stage/sum")
+            actual=$( (sha256sum "$stage/archive.$ext" 2>/dev/null || shasum -a 256 "$stage/archive.$ext") | cut -d' ' -f1)
+            if [[ "$actual" != "$expected" ]]; then
+              echo "SHA-256 checksum mismatch for $url" >&2
+              exit 1
+            fi
+            if [[ "$ext" == zip ]]; then
+              pwsh -NoProfile -Command "Expand-Archive -LiteralPath '$stage/archive.zip' -DestinationPath '$stage/x'"
+            else
+              mkdir "$stage/x" && tar -xJf "$stage/archive.tar.xz" -C "$stage/x"
+            fi
+            binary=$(find "$stage/x" -type f \( -name oxyaml -o -name oxyaml.exe \) | head -n 1)
+            if [[ -n "$binary" ]]; then
+              mkdir -p "$INSTALL_DIR/bin"
+              cp "$binary" "$INSTALL_DIR/bin/"
+              chmod +x "$INSTALL_DIR/bin/$(basename "$binary")"
+              echo installed-from=release >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "No release binary for $tag on $target; building from source" >&2
+        fi
+        echo installed-from=source >> "$GITHUB_OUTPUT"
         toolchain=$(sed -n 's/^channel = "\(.*\)"$/\1/p' "$GITHUB_ACTION_PATH/rust-toolchain.toml")
         if ! rustup run "$toolchain" rustc --version >/dev/null 2>&1; then
           rustup toolchain install "$toolchain" --profile minimal

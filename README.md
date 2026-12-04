@@ -110,7 +110,8 @@ jobs:
           format: text
 ```
 
-The action defaults to checking `.` and writing a SARIF report. See the
+On a release tag the action downloads the prebuilt binary (checksum-verified, cached); other refs build
+from source. It defaults to checking `.` and writing a SARIF report. See the
 [action inputs](action.yml) for configuration and uploading the report to code scanning.
 
 ## Contributing

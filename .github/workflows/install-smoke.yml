@@ -262,3 +262,24 @@ jobs:
             $env:Path = $savedPath
             winget uninstall --id marwanvx.oxyaml --accept-source-agreements --disable-interactivity
           }
+
+  action:
+    name: action (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: oxyaml
+        uses: ./
+        with:
+          version: ${{ env.RELEASE_TAG }}
+          paths: .github/workflows
+          format: text
+      - name: Release binary was used
+        shell: bash
+        env:
+          INSTALLED_FROM: ${{ steps.oxyaml.outputs.installed-from }}
+        run: test "$INSTALLED_FROM" != source
