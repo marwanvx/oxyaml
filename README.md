@@ -1,32 +1,88 @@
 # oxyaml
 
-A fast YAML language server written in Rust. Drop-in replacement for
-[yaml-language-server](https://github.com/redhat-developer/yaml-language-server): same settings,
-same schemas (SchemaStore, Kubernetes, CRDs), same diagnostics, without Node.js.
+oxyaml is a YAML language server and command-line checker written in Rust. It brings schema
+validation, completion, hover, and formatting to your editor, and checks the same files in CI.
+Switch from [yaml-language-server](https://github.com/redhat-developer/yaml-language-server) using
+the same editor settings and schemas. The binary runs without Node.js.
 
-> **Status: under construction (pre-alpha).** The integrations below build from source. [Project plan](docs/PLAN.md)
+## Benchmarks
 
-## Why
-On large files yaml-language-server takes seconds to update diagnostics after each edit and over a
-gigabyte of memory. Measured numbers and the commands behind them: [STATUS.md](STATUS.md).
-oxyaml's targets: [performance budgets](docs/PLAN.md#performance-budgets).
+| Server on GitHub `ubuntu-latest` | File | Open → diagnostics (warm / first) | Edit → diagnostics | Completion | Peak RSS |
+|---|---|---:|---:|---:|---:|
+| oxyaml | ~500 lines | 3.8 / 203.2 ms | 3.1 ms | 0.8 ms | 21.7 MiB |
+| oxyaml | ~50,000 lines | 373.6 / 623.3 ms | 320.2 ms | 1.5 ms | 526.6 MiB |
+| yaml-language-server | Both sizes | — | — | — | — |
 
-## Check YAML in pre-commit and GitHub Actions
+The [GitHub bench-gate run](https://github.com/marwanvx/oxyaml/actions/runs/47181545914) measured oxyaml only.
+The [benchmark guide](docs/benchmarks.md) has the separate yaml-language-server baseline and reproduction commands.
 
-`oxyaml check` reads `.oxyaml.toml` from your project. To check staged YAML files, install Rust with
-rustup and add this to `.pre-commit-config.yaml`, replacing `OXYAML_SHA` with an oxyaml commit SHA.
-Then run `pre-commit install`.
+## Install
+
+Release binaries target Linux, macOS, and Windows on x86-64 and ARM64. For installers and archives,
+see [GitHub Releases](https://github.com/marwanvx/oxyaml/releases).
+
+| Method | Command or location |
+|---|---|
+| Shell (Linux or macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
+| PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
+| Homebrew | `brew install marwanvx/tap/oxyaml` once the tap is published |
+| npm | `npm install -g oxyaml` once the package is published |
+| PyPI | `pip install oxyaml` or `uvx oxyaml check` once the package is published |
+| WinGet | `winget install --id marwanvx.oxyaml --exact` once the package is listed |
+| VS Code | Look for `oxyaml.oxyaml` in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=oxyaml.oxyaml) or [Open VSX](https://open-vsx.org/extension/oxyaml/oxyaml) once listed. You can also [build a VSIX](editors/vscode/README.md#development-and-packaging) and use **Install from VSIX** in Extensions. |
+| Zed | Search Extensions for `oxyaml` once listed, or [install the development extension](editors/zed/README.md#local-development). |
+| From source | `cargo install --locked --git https://github.com/marwanvx/oxyaml oxyaml` with the Rust toolchain in [`rust-toolchain.toml`](rust-toolchain.toml) |
+
+## Migrating from yaml-language-server / redhat.vscode-yaml
+
+Change your editor's server command to `oxyaml --stdio`. Keep your `yaml.*` settings,
+including `yaml.schemas` glob associations, and leave existing modelines such as
+`# yaml-language-server: $schema=./schema.json` in your YAML files. See
+[behaviour differences](docs/DIFFERENCES.md).
+
+### Editors
+
+| Editor | What to change |
+|---|---|
+| [VS Code](editors/vscode/README.md) | Install oxyaml and disable Red Hat YAML for the workspace when prompted. Switch `editor.defaultFormatter` to `oxyaml.oxyaml` if it points to Red Hat YAML. |
+| [Zed](editors/zed/README.md) | Set YAML's `language_servers` to `["oxyaml", "!yaml-language-server"]` and move `lsp.yaml-language-server.settings` to `lsp.oxyaml.settings`. |
+| [Neovim](docs/editors/neovim.md) | Set `yamlls`'s `cmd` to `{ "oxyaml", "--stdio" }`. |
+| [Helix](docs/editors/helix.md) | Set `command = "oxyaml"` and `args = ["--stdio"]` under `[language-server.yaml-language-server]`. |
+| [Sublime Text](docs/editors/sublime.md) | Set `command` to `["oxyaml", "--stdio"]` in LSP-yaml or configure a standalone LSP client. |
+| [Emacs](docs/editors/emacs.md) | Set the command to `("oxyaml" "--stdio")` in `eglot-server-programs` or `lsp-yaml-server-command`. |
+| [Claude Code](editors/claude-code/README.md) | Put `oxyaml` on your PATH and load the `oxyaml-lsp` plugin for YAML. |
+
+## Editor features
+
+| Feature | What you get |
+|---|---|
+| Diagnostics | YAML 1.1 and 1.2 syntax, custom tags, style rules, and anchor hints |
+| JSON Schema validation | Local and remote schemas, SchemaStore, Kubernetes, and custom resource definitions (CRDs) |
+| Completion and hover | Schema-based keys, values, snippets, and documentation, plus anchor previews |
+| Formatting | Whole-document formatting and indentation as you type |
+| Code actions and lenses | Quick fixes and a link to the active schema |
+| Outline and navigation | Document symbols, folding, expand selection, clickable links, and go to anchor definition |
+| Rename | Rename an anchor and its aliases together |
+
+## Check YAML in CI and before committing
+
+Run `oxyaml check .` to validate YAML in the current directory. The checker looks for
+`.oxyaml.toml` in the current directory and its parents. Use `--config <FILE>` to choose another
+settings file and `--format json` or `--format sarif` for machine-readable output. Validation
+errors exit with status 1.
+
+Both integrations below use the `v1.0.0` tag. Add the hook to `.pre-commit-config.yaml` and run
+`pre-commit install`. The hook requires Rust to build oxyaml.
 
 ```yaml
 repos:
   - repo: https://github.com/marwanvx/oxyaml
-    rev: OXYAML_SHA
+    rev: v1.0.0
     hooks:
       - id: oxyaml-check
 ```
 
-In a GitHub Actions workflow, check out your repository before running the action. Replace
-`OXYAML_SHA` with the oxyaml commit SHA in this example too.
+For GitHub Actions, check out your repository before running the action.
 
 ```yaml
 name: Check YAML
@@ -38,28 +94,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: marwanvx/oxyaml@OXYAML_SHA
+      - uses: marwanvx/oxyaml@v1.0.0
         with:
           paths: .github/workflows
           format: text
 ```
 
-`paths` defaults to `.` and accepts one file or directory per line. `config` overrides
-`.oxyaml.toml`, and `version` overrides the action ref with a Git tag, branch, or commit SHA.
-`format` defaults to `sarif`, which writes a report at the `sarif-path` output. To publish it to
-GitHub code scanning, use `upload-sarif: 'true'` with SARIF output and grant `security-events: write`
-(`actions: read` is also required for private repositories). Set `fail-on-error: 'false'` to report
-validation errors without failing the job.
-
-## Editors
-- [Claude Code](editors/claude-code/README.md) (LSP plugin)
-- [Neovim](docs/editors/neovim.md) (`nvim-lspconfig` / `mason.nvim`)
-- [Helix](docs/editors/helix.md) (`languages.toml`)
-- [Sublime Text](docs/editors/sublime.md) (`LSP` / `LSP-yaml`)
-- [Emacs](docs/editors/emacs.md) (`eglot` / `lsp-mode`)
+The action defaults to checking `.` and writing a SARIF report. See the
+[action inputs](action.yml) for configuration and uploading the report to code scanning.
 
 ## Contributing
-[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [CHANGELOG.md](CHANGELOG.md)
+
+See the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md),
+[code of conduct](CODE_OF_CONDUCT.md), and [changelog](CHANGELOG.md).
 
 ## License
-MIT OR Apache-2.0.
+
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
