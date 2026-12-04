@@ -146,3 +146,133 @@ fn previous_unclosed_quote_can_depend_on_a_later_document() {
     let actual = parse_edited(before, text, &edited, &options, range);
     assert_eq!(actual, parse_with(&edited, &options, Some(&edited)));
 }
+
+/// Multi-document streams built from the corpus, so most edits take the fast path; tricky replacements
+/// (indicators, quotes, block scalars, markers, directives, tabs, CR) must still match a full parse.
+fn stress(texts: &[String], edits_per_stream: usize) -> (usize, usize) {
+    const REPLACEMENTS: &[&str] = &[
+        "",
+        "x",
+        " ",
+        "\t",
+        "\r",
+        "\n",
+        "\r\n",
+        ":",
+        ": ",
+        "- ",
+        "#",
+        " #c",
+        "\"",
+        "'",
+        "|",
+        ">-",
+        "&a ",
+        "*a",
+        "!!str ",
+        "{",
+        "}",
+        "[",
+        "]",
+        ",",
+        "?",
+        "---",
+        "...",
+        "\n---\n",
+        "\n...\n",
+        "%YAML 1.1\n",
+        "\u{feff}",
+        "🌿",
+        "\\",
+        "  ",
+        "\n  - b\n",
+    ];
+    let options = ParseOptions::default();
+    let mut random = 0x2545_f491_u32;
+    let (mut total, mut reused) = (0, 0);
+    for chunk in texts.chunks(3) {
+        let text = chunk.join("\n---\n");
+        let before = Arc::new(parse_with(&text, &options, Some(&text)));
+        for _ in 0..edits_per_stream {
+            random ^= random << 13;
+            random ^= random >> 17;
+            random ^= random << 5;
+            let replacement = REPLACEMENTS[random as usize % REPLACEMENTS.len()];
+            let mut start = (random >> 7) as usize % (text.len() + 1);
+            while !text.is_char_boundary(start) {
+                start -= 1;
+            }
+            let mut end = (start + (random >> 27) as usize % 6).min(text.len());
+            while !text.is_char_boundary(end) {
+                end += 1;
+            }
+            let mut edited = text.clone();
+            edited.replace_range(start..end, replacement);
+            let actual = parse_edited(Arc::clone(&before), &text, &edited, &options, start..end);
+            let expected = parse_with(&edited, &options, Some(&edited));
+            assert!(
+                actual == expected || format!("{actual:?}") == format!("{expected:?}"),
+                "incremental parse diverged for {start}..{end} → {replacement:?} in {text:?}"
+            );
+            total += 1;
+            let unchanged = before
+                .documents
+                .iter()
+                .filter(|d| actual.documents.iter().any(|a| Arc::ptr_eq(a, d)))
+                .count();
+            reused += usize::from(unchanged > 0);
+        }
+    }
+    (total, reused)
+}
+
+fn yaml_files(root: &Path, out: &mut Vec<String>) {
+    let mut entries: Vec<_> = fs::read_dir(root)
+        .unwrap_or_else(|e| panic!("{}: {e}", root.display()))
+        .map(|e| e.unwrap().path())
+        .collect();
+    entries.sort();
+    for path in entries {
+        if path.is_dir() {
+            yaml_files(&path, out);
+        } else if path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("yaml") || e.eq_ignore_ascii_case("yml"))
+        {
+            if let Ok(text) = fs::read_to_string(&path) {
+                out.push(text);
+            }
+        }
+    }
+}
+
+#[test]
+fn multi_document_edits_match_full_parse() {
+    let mut texts = Vec::new();
+    for subdir in ["smoke", "broken", "unicode"] {
+        yaml_files(
+            &Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../tools/corpus")
+                .join(subdir),
+            &mut texts,
+        );
+    }
+    let (total, reused) = stress(&texts, 60);
+    assert!(
+        reused * 20 > total,
+        "fast path taken for only {reused} of {total} edits"
+    );
+}
+
+#[test]
+#[ignore = "requires tools/corpus/data"]
+fn multi_document_edits_match_full_parse_on_full_corpus() {
+    let mut texts = Vec::new();
+    yaml_files(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tools/corpus/data"),
+        &mut texts,
+    );
+    let (total, reused) = stress(&texts, 40);
+    eprintln!("{reused} of {total} edits reused unchanged documents");
+}
