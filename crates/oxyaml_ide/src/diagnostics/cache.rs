@@ -29,7 +29,7 @@ struct Checks {
 struct Entry {
     text: Box<str>,
     schema: Weak<Schema>,
-    url: Box<str>,
+    url: Arc<str>,
     index: Option<usize>,
     kubernetes: bool,
     start_column: usize,
@@ -41,6 +41,7 @@ struct Entry {
 pub(super) struct Revision<'a> {
     document: Document<'a>,
     previous: Option<&'a ValidationCache>,
+    last_url: Option<Arc<str>>,
     pub(super) next: ValidationCache,
 }
 
@@ -54,6 +55,7 @@ impl<'a> Revision<'a> {
         Self {
             document,
             previous: previous.filter(|cache| cache.blank_last_line == blank_last_line),
+            last_url: None,
             next: ValidationCache {
                 blank_last_line,
                 check_context: Some((document.unit, style)),
@@ -93,6 +95,17 @@ impl<'a> Revision<'a> {
         let diagnostics = entry.diagnostics.clone();
         self.next.checks.insert(key, entry);
         Ok(diagnostics)
+    }
+
+    fn share_url(&mut self, url: &str) -> Arc<str> {
+        if let Some(shared) = &self.last_url
+            && shared.as_ref() == url
+        {
+            return Arc::clone(shared);
+        }
+        let shared: Arc<str> = Arc::from(url);
+        self.last_url = Some(Arc::clone(&shared));
+        shared
     }
 
     pub(super) fn problems(
@@ -154,12 +167,13 @@ impl<'a> Revision<'a> {
                 .iter()
                 .all(|p| p.range.start() >= doc.range.start && p.range.end() <= doc.range.end)
         {
+            let url = self.share_url(input.url);
             self.next.entries.insert(
                 hash,
                 Arc::new(Entry {
                     text: text.into(),
                     schema: Arc::downgrade(&resolved.schema),
-                    url: input.url.into(),
+                    url,
                     index,
                     kubernetes: input.is_kubernetes,
                     start_column,

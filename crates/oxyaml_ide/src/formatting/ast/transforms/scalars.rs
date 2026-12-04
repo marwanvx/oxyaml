@@ -259,7 +259,7 @@ fn scalar_position(node: &YamlNode, ctx: &Context<'_>) -> Position {
 }
 
 fn scalar_source(node: &YamlNode, scalar: &Scalar, ctx: &Context<'_>) -> Res<JsString> {
-    scalar.source.clone().ok_or_else(|| {
+    scalar.source.as_deref().cloned().ok_or_else(|| {
         YamlSyntaxError::transform(
             ctx,
             node.range.start.into(),

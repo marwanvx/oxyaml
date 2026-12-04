@@ -239,10 +239,9 @@ fn yaml_files(root: &Path, out: &mut Vec<String>) {
             .extension()
             .and_then(|e| e.to_str())
             .is_some_and(|e| e.eq_ignore_ascii_case("yaml") || e.eq_ignore_ascii_case("yml"))
+            && let Ok(text) = fs::read_to_string(&path)
         {
-            if let Ok(text) = fs::read_to_string(&path) {
-                out.push(text);
-            }
+            out.push(text);
         }
     }
 }
