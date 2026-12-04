@@ -336,3 +336,20 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
+
+  dispatch-follow-ups:
+    needs: [announce, host]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      # GitHub suppresses release events from GITHUB_TOKEN but allows workflow_dispatch.
+      - name: Dispatch install smoke tests
+        run: gh workflow run install-smoke.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
+      - name: Dispatch registry publishing
+        if: ${{ !cancelled() && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
