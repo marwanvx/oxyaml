@@ -441,5 +441,4 @@ mod tests {
         assert_eq!(lsp_literal("    // \"window/logMessage\""), None);
         assert_eq!(lsp_literal("let s = \"a textDocument/b\";"), None);
     }
-
 }
