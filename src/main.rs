@@ -1,5 +1,5 @@
 //! `oxyaml` binary. `oxyaml` (or `oxyaml --stdio`) runs the language server;
-//! `oxyaml check` validates files from the command line (milestone M4).
+//! `oxyaml check` validates files from the command line.
 
 mod check;
 mod cli;
