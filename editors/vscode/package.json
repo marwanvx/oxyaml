@@ -1,7 +1,7 @@
 {
   "name": "oxyaml",
-  "displayName": "oxyaml",
-  "description": "Fast YAML language support powered by oxyaml",
+  "displayName": "oxyaml: Fast YAML",
+  "description": "YAML validation, completion, hover and formatting with JSON Schema, Kubernetes and SchemaStore. Same settings as Red Hat YAML, written in Rust: up to 400x faster edits and 15x less memory on large files.",
   "version": "1.0.0",
   "preview": false,
   "publisher": "oxyaml",
@@ -21,13 +21,25 @@
   },
   "keywords": [
     "yaml",
+    "yml",
     "kubernetes",
-    "schema",
+    "k8s",
     "json-schema",
+    "schemastore",
     "github-actions",
     "docker-compose",
+    "openapi",
+    "ansible",
     "helm",
-    "lsp"
+    "crd",
+    "validation",
+    "linter",
+    "formatter",
+    "lsp",
+    "language-server",
+    "yaml-language-server",
+    "rust",
+    "fast"
   ],
   "engines": {
     "vscode": "^1.91.0"
