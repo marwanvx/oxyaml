@@ -9,27 +9,46 @@ use crate::cst::{Scalar, Ty};
 use crate::errors::{self, ErrorCode};
 use crate::js::JsString;
 use crate::nodes::ScalarStyle;
+use std::borrow::Cow;
+
+pub(crate) enum ScalarText<'a> {
+    Borrowed(&'a str),
+    Decoded(JsString),
+}
+
+impl ScalarText<'_> {
+    pub(crate) fn to_lossy(&self) -> Cow<'_, str> {
+        match self {
+            Self::Borrowed(s) => Cow::Borrowed(s),
+            Self::Decoded(s) => s.to_lossy(),
+        }
+    }
+
+    pub(crate) fn into_owned(self) -> JsString {
+        match self {
+            Self::Borrowed(s) => JsString::Valid(s.to_owned()),
+            Self::Decoded(s) => s,
+        }
+    }
+}
 
 /// What the scalar resolvers return: `{ value, type, comment, range }`.
-pub(crate) struct Resolved {
-    pub value: JsString,
+pub(crate) struct Resolved<'a> {
+    pub value: ScalarText<'a>,
     pub style: Option<ScalarStyle>,
     pub comment: String,
     pub range: [usize; 3],
 }
 
-pub(crate) fn resolve_flow_scalar(
-    scalar: &Scalar<'_>,
+pub(crate) fn resolve_flow_scalar<'a>(
+    scalar: &Scalar<'a>,
     strict: bool,
     sink: &mut Sink<'_>,
-) -> Res<Resolved> {
+) -> Res<Resolved<'a>> {
     let offset = scalar.offset;
     let source = scalar.source;
     let (style, value) = match scalar.ty {
-        Ty::Scalar => (
-            ScalarStyle::Plain,
-            JsString::Valid(plain_value(source, offset, sink)),
-        ),
+        Ty::Scalar => (ScalarStyle::Plain, plain_value(source, offset, sink)),
         Ty::SingleQuotedScalar => (
             ScalarStyle::QuoteSingle,
             single_quoted_value(source, offset, sink),
@@ -45,7 +64,7 @@ pub(crate) fn resolve_flow_scalar(
                 errors::expected_flow_scalar(ty.as_str()),
             );
             return Ok(Resolved {
-                value: JsString::Valid(String::new()),
+                value: ScalarText::Borrowed(""),
                 style: None,
                 comment: String::new(),
                 range: [offset, offset + source.len(), offset + source.len()],
@@ -62,7 +81,7 @@ pub(crate) fn resolve_flow_scalar(
     })
 }
 
-fn plain_value(source: &str, offset: usize, sink: &mut Sink<'_>) -> String {
+fn plain_value<'a>(source: &'a str, offset: usize, sink: &mut Sink<'_>) -> ScalarText<'a> {
     let bad_char = match source.chars().next() {
         Some('\t') => "a tab character".to_owned(),
         Some(',') => "flow indicator character ,".to_owned(),
@@ -78,10 +97,18 @@ fn plain_value(source: &str, offset: usize, sink: &mut Sink<'_>) -> String {
             errors::plain_bad_start(&bad_char),
         );
     }
-    fold_lines(source)
+    match source.find('\n') {
+        Some(first_nl) => ScalarText::Decoded(JsString::Valid(fold_lines(source, first_nl))),
+        None => ScalarText::Borrowed(source),
+    }
 }
 
-fn single_quoted_value(source: &str, offset: usize, sink: &mut Sink<'_>) -> JsString {
+fn single_quoted_value<'a>(source: &'a str, offset: usize, sink: &mut Sink<'_>) -> ScalarText<'a> {
+    if let Some(body) = source.strip_prefix('\'').and_then(|s| s.strip_suffix('\''))
+        && !body.bytes().any(|c| matches!(c, b'\'' | b'\n'))
+    {
+        return ScalarText::Borrowed(body);
+    }
     if !source.ends_with('\'') || source.len() == 1 {
         sink.error(
             Pos::At(offset + source.len()),
@@ -103,24 +130,24 @@ fn single_quoted_value(source: &str, offset: usize, sink: &mut Sink<'_>) -> JsSt
         }
         &source[1..cut.max(1)]
     };
-    let folded = fold_lines(body).replace("''", "'");
-    match lone_high {
+    let folded = match body.find('\n') {
+        Some(first_nl) => fold_lines(body, first_nl).replace("''", "'"),
+        None => body.replace("''", "'"),
+    };
+    ScalarText::Decoded(match lone_high {
         None => JsString::Valid(folded),
         Some(hi) => {
             let mut units: Vec<u16> = folded.encode_utf16().collect();
             units.push(hi);
             JsString::Lone(units)
         }
-    }
+    })
 }
 
 /// `foldLines(source)`: the sticky regexes of upstream, by hand. A line's content is trimmed of the white space
 /// around it (leading only after the first line) and of one trailing `\r`.
-fn fold_lines(source: &str) -> String {
+fn fold_lines(source: &str, first_nl: usize) -> String {
     let b = source.as_bytes();
-    let Some(first_nl) = source.find('\n') else {
-        return source.to_owned();
-    };
     let mut end = first_nl;
     if end > 0 && b[end - 1] == b'\r' {
         end -= 1;
@@ -207,14 +234,15 @@ const TAB: u16 = 0x09;
 const LF: u16 = 0x0a;
 const CR: u16 = 0x0d;
 
-fn double_quoted_value(source: &str, offset: usize, sink: &mut Sink<'_>) -> Res<JsString> {
-    // Fast path: a terminated, ASCII, single-line string without escapes is its own content.
-    if source.len() >= 2
-        && source.is_ascii()
-        && source.ends_with('"')
-        && !source.bytes().any(|c| matches!(c, b'\\' | b'\n' | b'\r'))
+fn double_quoted_value<'a>(
+    source: &'a str,
+    offset: usize,
+    sink: &mut Sink<'_>,
+) -> Res<ScalarText<'a>> {
+    if let Some(body) = source.strip_prefix('"').and_then(|s| s.strip_suffix('"'))
+        && !body.bytes().any(|c| matches!(c, b'\\' | b'\n' | b'\r'))
     {
-        return Ok(JsString::Valid(source[1..source.len() - 1].to_owned()));
+        return Ok(ScalarText::Borrowed(body));
     }
     let src: Vec<u16> = source.encode_utf16().collect();
     let at = |i: usize| src.get(i).copied();
@@ -295,7 +323,7 @@ fn double_quoted_value(source: &str, offset: usize, sink: &mut Sink<'_>) -> Res<
             errors::MISSING_DOUBLE_QUOTE,
         );
     }
-    Ok(JsString::from_units(res))
+    Ok(ScalarText::Decoded(JsString::from_units(res)))
 }
 
 /// `foldNewline(source, offset)`: a single newline folds to a space, N newlines to N - 1 newlines.
@@ -362,7 +390,10 @@ mod tests {
         let mut sink = Sink::new(s);
         let v = double_quoted_value(s, 0, &mut sink).ok();
         (
-            v.unwrap_or(JsString::Valid("<thrown>".into())),
+            v.map_or_else(
+                || JsString::Valid("<thrown>".into()),
+                ScalarText::into_owned,
+            ),
             sink.errors.into_iter().map(|e| e.message).collect(),
         )
     }
@@ -404,20 +435,28 @@ mod tests {
 
     #[test]
     fn folding() {
-        assert_eq!(fold_lines("a  \n  b\n\n c \nd"), "a b\nc d");
+        let mut sink = Sink::new("");
+        let plain = |text, sink: &mut Sink<'_>| plain_value(text, 0, sink).into_owned();
+        assert_eq!(
+            plain("a  \n  b\n\n c \nd", &mut sink),
+            JsString::Valid("a b\nc d".into())
+        );
         assert_eq!(dq("\"a \n b\\\n   c\"").0, JsString::Valid("a bc".into()));
-        assert_eq!(fold_lines("no newline "), "no newline ");
+        assert_eq!(
+            plain("no newline ", &mut sink),
+            JsString::Valid("no newline ".into())
+        );
     }
 
     #[test]
     fn unterminated_quotes_drop_the_last_unit() {
         let mut sink = Sink::new("");
         assert_eq!(
-            single_quoted_value("'ab", 0, &mut sink),
+            single_quoted_value("'ab", 0, &mut sink).into_owned(),
             JsString::Valid("a".into())
         );
         assert_eq!(
-            single_quoted_value("'\u{1F600}", 0, &mut sink),
+            single_quoted_value("'\u{1F600}", 0, &mut sink).into_owned(),
             JsString::Lone(vec![0xD83D])
         );
         assert_eq!(dq("\"\u{1F600}").0, JsString::Lone(vec![0xD83D]));

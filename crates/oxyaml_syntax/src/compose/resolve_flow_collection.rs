@@ -31,9 +31,9 @@ pub(crate) fn resolve_flow_collection(
     let is_map = fc.start.source == "{";
     let fc_name = if is_map { "flow map" } else { "flow sequence" };
     let mut items = if is_map {
-        Items::Map(Vec::new())
+        Items::Map(Vec::with_capacity(fc.items.len()))
     } else {
-        Items::Seq(Vec::new())
+        Items::Seq(Vec::with_capacity(fc.items.len()))
     };
     let mut coll_comment: Option<String> = None;
     fn append(c: &mut Option<String>, text: &str) {
@@ -77,7 +77,7 @@ pub(crate) fn resolve_flow_collection(
         if props.found.is_none() {
             if props.anchor.is_none() && props.tag.is_none() && sep.is_none() && value.is_none() {
                 if i == 0 && props.comma.is_some() {
-                    if let Some(c) = &props.comma {
+                    if let Some(c) = props.comma {
                         sink.error(
                             Pos::tok(c),
                             ErrorCode::UnexpectedToken,
@@ -108,7 +108,7 @@ pub(crate) fn resolve_flow_collection(
             }
         }
         if i == 0 {
-            if let Some(c) = &props.comma {
+            if let Some(c) = props.comma {
                 sink.error(
                     Pos::tok(c),
                     ErrorCode::UnexpectedToken,
@@ -227,7 +227,7 @@ pub(crate) fn resolve_flow_collection(
                     }
                     if sink.exceeds_key_length(props.start, found.offset) {
                         sink.error(
-                            Pos::tok(&found),
+                            Pos::tok(found),
                             ErrorCode::Key1024Chars,
                             errors::FLOW_KEY_OVER_1024,
                         );
@@ -295,38 +295,38 @@ pub(crate) fn resolve_flow_collection(
             let next_offset = value_node
                 .as_ref()
                 .map_or(value_props.end, |v| v.range.end_usize());
-            let pair = Pair {
-                key: key_node_c,
-                value: value_node,
-            };
             match &mut items {
-                Items::Map(pairs) => pairs.push(pair),
+                Items::Map(pairs) => pairs.push(Pair {
+                    key: key_node_c,
+                    value: value_node,
+                }),
                 Items::Seq(seq_items) => {
-                    let end_range = pair.value.as_ref().map_or(pair.key.range, |v| v.range);
+                    let end_range = value_node.as_ref().map_or(key_node_c.range, |v| v.range);
                     let range = NodeRange {
-                        start: pair.key.range.start,
+                        start: key_node_c.range.start,
                         value_end: end_range.value_end,
                         end: end_range.end,
                     };
-                    let mut m = Node::new(
+                    seq_items.push(Node::new(
                         range,
                         NodeKind::Map(Map {
-                            items: vec![pair],
+                            items: vec![Pair {
+                                key: key_node_c,
+                                value: value_node,
+                            }],
                             flow: true,
                             // Implicit single-pair map in a flow sequence has no `srcToken` upstream.
                             flow_token_state: FlowTokenState::None,
                             flow_end: TextSize::new(0),
                         }),
-                    );
-                    m.range = range;
-                    seq_items.push(m);
+                    ));
                 }
             }
             offset = next_offset;
         }
     }
     let expected_end = if is_map { '}' } else { ']' };
-    let mut ee: Vec<cst::Tok<'_>> = fc.end.iter().skip(1).copied().collect();
+    let mut ee = fc.end.get(1..).unwrap_or_default();
     let ce = fc.end.first();
     let mut ce_pos = offset;
     if let Some(ce) = ce.filter(|c| c.source.len() == 1 && c.source.starts_with(expected_end)) {
@@ -342,14 +342,14 @@ pub(crate) fn resolve_flow_collection(
             },
             errors::flow_must_end(name, expected_end, at_root),
         );
-        if let Some(ce) = ce.filter(|c| c.source.len() != 1) {
-            ee.insert(0, *ce);
+        if ce.is_some_and(|c| c.source.len() != 1) {
+            ee = &fc.end;
         }
     }
     let range = if ee.is_empty() {
         NodeRange::new(fc.offset, ce_pos, ce_pos)
     } else {
-        let (comment, end) = resolve_end(Some(&ee), ce_pos, ctx.options.strict, sink);
+        let (comment, end) = resolve_end(Some(ee), ce_pos, ctx.options.strict, sink);
         if !comment.is_empty() {
             append(&mut coll_comment, &comment);
         }
@@ -371,6 +371,8 @@ pub(crate) fn resolve_flow_collection(
         }),
     };
     let mut node = Node::new(range, kind);
-    node.comment = coll_comment;
+    if let Some(comment) = coll_comment {
+        node.comment = Some(comment);
+    }
     Ok(node)
 }

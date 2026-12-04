@@ -17,7 +17,7 @@ pub(crate) fn resolve_block_seq(
     _tag: Option<&Tag>,
 ) -> Res<Node> {
     let mut comment: Option<String> = None;
-    let mut items: Vec<Node> = Vec::new();
+    let mut items = Vec::with_capacity(bs.items.len());
     if ctx.at_root {
         ctx.at_root = false;
     }
@@ -83,6 +83,8 @@ pub(crate) fn resolve_block_seq(
             flow_end: TextSize::new(0),
         }),
     );
-    seq.comment = comment;
+    if let Some(comment) = comment {
+        seq.comment = Some(comment);
+    }
     Ok(seq)
 }

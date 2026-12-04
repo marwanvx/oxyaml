@@ -6,6 +6,7 @@
 
 use crate::js::{JsString, JsValue};
 use crate::schema::CustomReturnType;
+use std::ops::{Deref, DerefMut};
 use text_size::{TextRange, TextSize};
 
 /// `TextSize` of a byte offset (offsets of inputs over 4 GiB saturate; the server never parses those).
@@ -271,9 +272,9 @@ pub enum NodeKind {
     Alias(Alias),
 }
 
-#[derive(Clone, PartialEq, Debug)]
-pub struct Node {
-    pub range: NodeRange,
+/// Metadata present only on tagged, anchored or commented nodes.
+#[derive(Clone, Default, PartialEq, Eq, Debug)]
+pub struct NodeMetadata {
     /// Resolved tag name (`tag:yaml.org,2002:map`, `!local`, ...); `None` when the node has no explicit tag.
     pub tag: Option<String>,
     pub anchor: Option<Anchor>,
@@ -281,10 +282,46 @@ pub struct Node {
     pub comment: Option<String>,
     /// Comment lines before the node (`node.commentBefore`); never empty.
     pub comment_before: Option<String>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Node {
+    pub range: NodeRange,
+    pub(crate) metadata: Option<Box<NodeMetadata>>,
     pub space_before: bool,
     /// The `returnType` of the yls custom tag that resolved this node (`customTagReturnType`).
     pub custom_tag_return_type: Option<CustomReturnType>,
     pub kind: NodeKind,
+}
+
+impl Deref for Node {
+    type Target = NodeMetadata;
+
+    fn deref(&self) -> &Self::Target {
+        static EMPTY: NodeMetadata = NodeMetadata {
+            tag: None,
+            anchor: None,
+            comment: None,
+            comment_before: None,
+        };
+        self.metadata.as_deref().unwrap_or(&EMPTY)
+    }
+}
+
+impl DerefMut for Node {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        self.metadata.get_or_insert_with(Box::default)
+    }
+}
+
+impl PartialEq for Node {
+    fn eq(&self, other: &Self) -> bool {
+        self.range == other.range
+            && self.space_before == other.space_before
+            && self.custom_tag_return_type == other.custom_tag_return_type
+            && self.kind == other.kind
+            && **self == **other
+    }
 }
 
 impl Node {
@@ -320,10 +357,7 @@ impl Node {
     pub(crate) fn new(range: NodeRange, kind: NodeKind) -> Self {
         Node {
             range,
-            tag: None,
-            anchor: None,
-            comment: None,
-            comment_before: None,
+            metadata: None,
             space_before: false,
             custom_tag_return_type: None,
             kind,

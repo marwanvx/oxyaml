@@ -2,7 +2,6 @@
 
 use super::index::{Index, NONE, Source, SourceId};
 use super::{Ast, AstId, AstKind, AstNode};
-use crate::cst;
 use crate::js::JsString;
 use crate::nodes::{Node, NodeKind, NodeRange, Pair, ScalarValue};
 use std::collections::HashMap;
@@ -53,13 +52,14 @@ fn to_fixed_offset_length(
     text: &str,
 ) -> (u32, u32) {
     let mut length = end.saturating_sub(start);
-    if let Some(lc) = lines {
-        let s = cst::line_pos(lc, start);
-        let e = cst::line_pos(lc, end);
-        // -1 as range may include '\n'
-        if s.0 != e.0 && (lc.len() != e.0 || e.1 == 1) {
-            length = length.saturating_sub(last_char_len(text, end));
-        }
+    if start < end
+        && let Some(lc) = lines
+        && lc.last().is_some_and(|&last| end <= last)
+        && lc
+            .get(lc.partition_point(|&line| line <= start))
+            .is_some_and(|&next| next <= end)
+    {
+        length = length.saturating_sub(last_char_len(text, end));
     }
     (to_u32(start), to_u32(length))
 }
@@ -99,7 +99,7 @@ pub(crate) fn convert_document(
         lines,
         index: &index,
         ast: Ast {
-            nodes: Vec::with_capacity(index.src.len()),
+            nodes: Vec::with_capacity(index.entries.len()),
             root: None,
             levels_exceeded: false,
         },
@@ -137,7 +137,7 @@ impl<'a> Converter<'a, '_> {
     }
 
     fn node(&self, idx: u32) -> &'a Node {
-        match self.index.src[idx as usize] {
+        match self.index.entries[idx as usize].source {
             Source::Node(n) => n,
             Source::Pair(_) => unreachable!("index {idx} is a pair"),
         }
@@ -191,17 +191,16 @@ impl<'a> Converter<'a, '_> {
             idx,
             at,
             AstKind::Object {
-                properties: Vec::with_capacity(map.items.len()),
+                properties: Vec::new(),
             },
         );
+        let mut properties = Vec::with_capacity(map.items.len());
         let mut pair_idx = idx + 1;
         for pair in &map.items {
-            let p = self.convert_pair(result, pair, pair_idx);
-            if let AstKind::Object { properties } = &mut self.ast.node_mut(result).kind {
-                properties.push(p);
-            }
-            pair_idx += self.index.size[pair_idx as usize];
+            properties.push(self.convert_pair(result, pair, pair_idx));
+            pair_idx = self.index.entries[pair_idx as usize].end;
         }
+        self.ast.node_mut(result).kind = AstKind::Object { properties };
         result
     }
 
@@ -212,7 +211,7 @@ impl<'a> Converter<'a, '_> {
         let key_range = pair.key.range;
         let range_start = key_range.start_usize();
         let mut range_end = key_range.value_end_usize();
-        let value_idx = key_idx + self.index.size[key_idx as usize];
+        let value_idx = self.index.entries[key_idx as usize].end;
         if let Some(v) = &pair.value {
             range_end = v.range.value_end_usize();
         }
@@ -254,17 +253,16 @@ impl<'a> Converter<'a, '_> {
         let at = to_offset_length(node.range);
         let result = self.add(parent, idx, at, AstKind::Array { items: Vec::new() });
         if let NodeKind::Seq(seq) = &node.kind {
+            let mut items = Vec::with_capacity(seq.items.len());
             let mut item_idx = idx + 1;
             for _ in &seq.items {
-                let converted = self.convert_ast(Some(result), item_idx);
                 // due to recursion protection, convertAST may return undefined
-                if let Some(c) = converted
-                    && let AstKind::Array { items } = &mut self.ast.node_mut(result).kind
-                {
+                if let Some(c) = self.convert_ast(Some(result), item_idx) {
                     items.push(c);
                 }
-                item_idx += self.index.size[item_idx as usize];
+                item_idx = self.index.entries[item_idx as usize].end;
             }
+            self.ast.node_mut(result).kind = AstKind::Array { items };
         }
         result
     }
@@ -308,7 +306,7 @@ impl<'a> Converter<'a, '_> {
             return cached;
         }
         self.depth += 1;
-        let target = self.index.alias_target[idx as usize];
+        let target = self.index.entries[idx as usize].alias_target;
         let ans = if target == NONE {
             let NodeKind::Alias(a) = &node.kind else {
                 unreachable!("convert_alias on a non-alias");
