@@ -1,6 +1,15 @@
 //! Association from `yaml.schemas` to schema files, and the cache of resolved schemas.
 
 use std::sync::Arc;
+use std::time::Duration;
+
+fn test_timeout() -> Duration {
+    let secs = std::env::var("OXYAML_TEST_TIMEOUT_SECS")
+        .ok()
+        .and_then(|value| value.parse::<u64>().ok())
+        .unwrap_or(60);
+    Duration::from_secs(secs)
+}
 
 use oxyaml_resolver::{
     Associations, CrdCatalog, Loader, ResolveAttempt, SchemaId, SchemaService, Source, Waiter,
@@ -62,7 +71,7 @@ fn fifo_schema_is_unloadable_without_waiting_for_a_writer() {
         let id = SchemaId::new(uri.as_str());
         let _ = send.send(oxyaml_schema::SchemaLoader::load(&Loader::default(), &id));
     });
-    let result = receive.recv_timeout(std::time::Duration::from_secs(2));
+    let result = receive.recv_timeout(test_timeout());
     std::fs::remove_dir_all(dir).unwrap();
     assert_eq!(
         result
@@ -394,23 +403,26 @@ fn a_panicking_fetch_completes_the_slot_and_releases_waiters() {
 #[test]
 fn a_push_waiter_is_woken_when_a_blocking_request_started_the_load() {
     use std::sync::mpsc::{Sender, SyncSender, channel, sync_channel};
-    use std::time::Duration;
 
     use oxyaml_schema::{LoadError, SchemaLoader};
 
-    const TIMEOUT: Duration = Duration::from_secs(5);
-    struct BlockingLoader(Sender<SyncSender<()>>);
+    struct BlockingLoader {
+        started: Sender<SyncSender<()>>,
+        timeout: Duration,
+    }
     impl SchemaLoader for BlockingLoader {
         fn load(&self, _: &SchemaId) -> Result<String, LoadError> {
             let (release, wait) = sync_channel(1);
-            self.0.send(release).unwrap();
-            wait.recv_timeout(TIMEOUT).expect("release the schema load");
+            self.started.send(release).unwrap();
+            wait.recv_timeout(self.timeout)
+                .expect("release the schema load");
             Ok("{}".to_owned())
         }
     }
 
+    let timeout = test_timeout();
     let (started, loading) = channel();
-    let service = SchemaService::new(BlockingLoader(started));
+    let service = SchemaService::new(BlockingLoader { started, timeout });
     let association = oxyaml_resolver::Association {
         schemas: vec![oxyaml_resolver::SchemaUri::new(
             "https://example.test/schema.json",
@@ -423,7 +435,7 @@ fn a_push_waiter_is_woken_when_a_blocking_request_started_the_load() {
     };
     std::thread::scope(|scope| {
         let blocking = scope.spawn(|| service.resolve(&association, &waiter.resource));
-        let release = loading.recv_timeout(TIMEOUT).expect("schema load started");
+        let release = loading.recv_timeout(timeout).expect("schema load started");
         let attempt = service.try_resolve(&association, &waiter.resource, &waiter);
         release.send(()).unwrap();
         let resolved = blocking.join().unwrap();

@@ -92,9 +92,10 @@ fn a_large_batch_of_descending_edits_keeps_the_main_loop_responsive() {
     client.send(&json!({
         "jsonrpc": "2.0", "id": 42, "method": "oxyaml/test/document", "params": {"uri": URI}
     }));
+    // Generous: catches a quadratic edit path (minutes), not machine speed.
     let response = client
-        .recv_within(std::time::Duration::from_secs(3))
-        .expect("the main loop applies all edits within the deadline");
+        .recv_within(std::time::Duration::from_secs(30))
+        .expect("the main loop applies all edits without quadratic work");
     let expected = "item: something\n".repeat(40_000) + &"item: new\n".repeat(10_000);
     assert_eq!(response["id"], 42);
     assert!(

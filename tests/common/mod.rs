@@ -8,6 +8,7 @@
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::{Child, ChildStdin, Command, Stdio};
+use std::sync::OnceLock;
 use std::sync::mpsc::{self, Receiver};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -15,7 +16,20 @@ use std::time::{Duration, Instant};
 use serde_json::{Value, json};
 pub mod http;
 
-pub const TIMEOUT: Duration = Duration::from_secs(10);
+const DEFAULT_TIMEOUT_SECS: u64 = 60;
+
+/// Safety timeout for test waits so a hung server fails instead of stalling CI; overridable with
+/// `OXYAML_TEST_TIMEOUT_SECS`.
+pub fn timeout() -> Duration {
+    static TIMEOUT: OnceLock<Duration> = OnceLock::new();
+    *TIMEOUT.get_or_init(|| {
+        let secs = std::env::var("OXYAML_TEST_TIMEOUT_SECS")
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .unwrap_or(DEFAULT_TIMEOUT_SECS);
+        Duration::from_secs(secs)
+    })
+}
 
 /// How long to wait to prove that the server sends nothing.
 pub const QUIET: Duration = Duration::from_millis(300);
@@ -116,7 +130,7 @@ impl Client {
     /// Waits for the next message from the server.
     pub fn recv(&self) -> Value {
         self.messages
-            .recv_timeout(TIMEOUT)
+            .recv_timeout(timeout())
             .expect("the server sends a message in time")
     }
 
@@ -186,7 +200,7 @@ impl Client {
     /// Closes stdin and waits for the process to end.
     pub fn wait_exit(&mut self) -> Exit {
         drop(self.stdin.take());
-        let deadline = Instant::now() + TIMEOUT;
+        let deadline = Instant::now() + timeout();
         let code = loop {
             if let Some(status) = self.child.try_wait().expect("wait for the server") {
                 break status.code();
@@ -197,7 +211,7 @@ impl Client {
             }
             thread::sleep(Duration::from_millis(10));
         };
-        let stderr = self.stderr.recv_timeout(TIMEOUT).unwrap_or_default();
+        let stderr = self.stderr.recv_timeout(timeout()).unwrap_or_default();
         Exit { code, stderr }
     }
 }

@@ -22,10 +22,9 @@ impl HttpServer {
     }
 
     pub fn request(&self, path: &str) -> TcpStream {
-        let stream = self.accept(super::TIMEOUT).expect("fixture HTTP request");
-        stream
-            .set_read_timeout(Some(super::TIMEOUT))
-            .expect("read timeout");
+        let wait = super::timeout();
+        let stream = self.accept(wait).expect("fixture HTTP request");
+        stream.set_read_timeout(Some(wait)).expect("read timeout");
         let mut reader = BufReader::new(&stream);
         let mut line = String::new();
         reader.read_line(&mut line).expect("HTTP request line");

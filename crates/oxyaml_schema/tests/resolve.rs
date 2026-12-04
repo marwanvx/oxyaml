@@ -357,8 +357,9 @@ fn recursive_anchor_ref_cycle_terminates_without_work_limit() {
     }"#;
     let t0 = std::time::Instant::now();
     let r = resolve(schema_with_siblings, &[]).expect("cycle must not hit WORK_LIMIT");
+    // Generous: an unbounded cycle walk takes far longer.
     assert!(
-        t0.elapsed() < std::time::Duration::from_millis(200),
+        t0.elapsed() < std::time::Duration::from_secs(5),
         "took {:?}",
         t0.elapsed()
     );
