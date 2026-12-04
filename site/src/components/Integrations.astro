@@ -1,5 +1,5 @@
 ---
-import VsCode from '../../../docs/assets/icons/vscode.svg';
+import vsCode from '../../../docs/assets/icons/vscode.svg?url';
 import Cursor from '../../../docs/assets/icons/cursor.svg';
 import Vscodium from '../../../docs/assets/icons/vscodium.svg';
 import Windsurf from '../../../docs/assets/icons/windsurf.svg';
@@ -17,29 +17,30 @@ import Homebrew from '../../../docs/assets/icons/homebrew.svg';
 import Npm from '../../../docs/assets/icons/npm.svg';
 import PyPI from '../../../docs/assets/icons/pypi.svg';
 import Rust from '../../../docs/assets/icons/rust.svg';
-import Winget from '../../../docs/assets/icons/winget.svg';
+import winget from '../../../docs/assets/icons/winget.png?url';
 import OpenVsx from '../../../docs/assets/icons/open-vsx.svg';
 import Kubernetes from '../../../docs/assets/icons/kubernetes.svg';
 
 type Integration = {
   name: string;
   href: string;
-  icon: typeof Cursor;
+  icon: typeof Cursor | string;
   color?: string;
-  treatment?: 'outline' | 'zed' | 'detailed';
+  darkColor?: string;
+  treatment?: 'detailed';
 };
 
 const openVsxGuide = '/docs/editors/open-vsx/';
 const installGuide = '/docs/installation/';
 const schemaGuide = '/docs/configuration/schemas/';
 const editors: Integration[] = [
-  { name: 'VS Code', href: '/docs/editors/vscode/', icon: VsCode, treatment: 'outline' },
-  { name: 'Cursor', href: openVsxGuide, icon: Cursor, color: '#000' },
+  { name: 'VS Code', href: '/docs/editors/vscode/', icon: vsCode },
+  { name: 'Cursor', href: openVsxGuide, icon: Cursor, color: '#000', darkColor: '#fff' },
   { name: 'VSCodium', href: openVsxGuide, icon: Vscodium, color: '#2f80ed' },
-  { name: 'Windsurf', href: openVsxGuide, icon: Windsurf, color: '#0b100f' },
+  { name: 'Windsurf', href: openVsxGuide, icon: Windsurf, color: '#0b100f', darkColor: '#fff' },
   { name: 'Neovim', href: '/docs/editors/neovim/', icon: Neovim, color: '#57a143' },
-  { name: 'Helix', href: '/docs/editors/helix/', icon: Helix, color: '#281733' },
-  { name: 'Zed', href: '/docs/editors/zed/', icon: Zed, treatment: 'zed' },
+  { name: 'Helix', href: '/docs/editors/helix/', icon: Helix, color: '#281733', darkColor: '#a277ff' },
+  { name: 'Zed', href: '/docs/editors/zed/', icon: Zed, color: '#1348dc', darkColor: '#fff' },
   { name: 'Sublime Text', href: '/docs/editors/sublime/', icon: SublimeText, color: '#ff9800' },
   { name: 'Emacs', href: '/docs/editors/emacs/', icon: Emacs, color: '#7f5ab6' },
   { name: 'Claude Code', href: '/docs/editors/claude-code/', icon: ClaudeCode, color: '#d97757' },
@@ -54,8 +55,8 @@ const integrations: Integration[] = [
   { name: 'Homebrew', href: installGuide, icon: Homebrew, color: '#fbb040', treatment: 'detailed' },
   { name: 'npm', href: 'https://www.npmjs.com/package/@marwanvx/oxyaml', icon: Npm, color: '#cb3837' },
   { name: 'PyPI', href: 'https://pypi.org/project/oxyaml/', icon: PyPI, color: '#3775a9' },
-  { name: 'crates.io', href: installGuide, icon: Rust, color: '#000' },
-  { name: 'WinGet', href: installGuide, icon: Winget, treatment: 'outline' },
+  { name: 'crates.io', href: installGuide, icon: Rust, color: '#000', darkColor: '#fff' },
+  { name: 'WinGet', href: installGuide, icon: winget },
 ];
 
 const groups = [
@@ -68,15 +69,14 @@ const groups = [
   <div class="integration-group">
     <h3 id={id}>{label}</h3>
     <ul class="integration-list" role="list" aria-labelledby={id}>
-      {links.map(({ name, href, icon: Mark, color, treatment }) => (
+      {links.map(({ name, href, icon: Mark, color, darkColor, treatment }) => (
         <li>
-          <a href={href} style={color && `--brand: ${color}`}>
-            <Mark
-              aria-hidden="true"
-              class:list={['integration-icon', treatment]}
-              fill={treatment === 'outline' ? 'none' : 'currentColor'}
-              stroke={treatment === 'outline' ? 'currentColor' : undefined}
-            />
+          <a href={href} style={color && { '--brand': color, '--brand-dark': darkColor ?? color }}>
+            {typeof Mark === 'string' ? (
+              <span class="integration-icon brand-image" style={{ '--brand-image': `url("${Mark}")` }}>
+                <img src={Mark} width="20" height="20" alt="" />
+              </span>
+            ) : <Mark aria-hidden="true" class:list={['integration-icon', treatment]} fill="currentColor" />}
             <span>{name}</span>
           </a>
         </li>
@@ -143,30 +143,46 @@ const groups = [
     color: var(--muted);
   }
 
-  .zed {
-    color: #fff;
+  .brand-image {
+    position: relative;
+  }
+
+  .brand-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    mask: var(--brand-image) center / contain no-repeat;
+  }
+
+  .brand-image img {
+    opacity: 0;
   }
 
   .detailed {
     transform: scale(1.12);
   }
 
-  :global([data-theme='light']) .zed {
-    color: #000;
+  a:is(:hover, :focus-visible) .integration-icon {
+    color: var(--brand-dark, var(--muted));
+  }
+
+  :global([data-theme='light']) a:is(:hover, :focus-visible) .integration-icon {
+    color: var(--brand, var(--muted));
+  }
+
+  a:is(:hover, :focus-visible) .brand-image::before {
+    opacity: 0;
+  }
+
+  a:is(:hover, :focus-visible) .brand-image img {
+    opacity: 1;
   }
 
   @media (hover: hover) {
     a:hover span {
       text-decoration: underline;
       text-underline-offset: .18em;
-    }
-
-    a[style]:hover .integration-icon {
-      color: color-mix(in srgb, var(--brand) 55%, var(--text));
-    }
-
-    :global([data-theme='light']) a:hover .zed {
-      color: #1348dc;
     }
   }
 

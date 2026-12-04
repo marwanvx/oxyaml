@@ -56,7 +56,7 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 | <img src="docs/assets/icons/npm.svg" height="16" alt=""> npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
 | <img src="docs/assets/icons/pypi.svg" height="16" alt=""> PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
 | <img src="docs/assets/icons/docker.svg" height="16" alt=""> Docker | `docker run --rm -v "$PWD:/work" ghcr.io/marwanvx/oxyaml check .` |
-| <img src="docs/assets/icons/winget.svg" height="16" alt=""> WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
+| <img src="docs/assets/icons/winget.png" height="16" alt=""> WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
 | <img src="docs/assets/icons/rust.svg" height="16" alt=""> Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
 | <img src="docs/assets/icons/download.svg" height="16" alt=""> Prebuilt&nbsp;archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
 

@@ -57,7 +57,6 @@
   --sl-color-hairline: var(--line);
   --sl-color-hairline-shade: var(--line);
   --sl-nav-height: 4.25rem;
-  --sl-content-width: 46rem;
 }
 
 html { scrollbar-color: var(--border) var(--bg); }
@@ -211,6 +210,7 @@ html { scrollbar-color: var(--border) var(--bg); }
   letter-spacing: -.075em;
   font-weight: 760;
 }
+.hero h1 { font-size: clamp(3rem, 5.2vw, 4.75rem); }
 .heading-dot { color: var(--accent-text); }
 .hero-summary {
   max-width: 35rem;
@@ -313,6 +313,10 @@ html { scrollbar-color: var(--border) var(--bg); }
 
 .benchmark-band, .integration-band, .ci-band { background: var(--surface); border-block: 1px solid var(--line); }
 .bench { display: block; padding-block: 2.7rem 2.35rem; }
+.bench.docs-bench { padding-block: 0; }
+.docs-bench h2 { font-size: var(--sl-text-h3); line-height: 1.2; }
+.docs-bench .bench-result strong { font-size: 1.65rem; }
+.docs-bench .section-top { flex-wrap: wrap; }
 .section-top { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.65rem; }
 .marketing h2 {
   margin: 0;
@@ -449,9 +453,38 @@ html { scrollbar-color: var(--border) var(--bg); }
 :root:not([data-has-sidebar]) .content-panel > .sl-container { max-width: none; }
 :root:not([data-has-sidebar], [data-has-hero]) .content-panel:first-child { display: none; }
 :root[data-has-sidebar] #_top { font-size: clamp(2.35rem, 4vw, 3.4rem); line-height: 1.08; font-weight: 750; letter-spacing: -.055em; overflow-wrap: anywhere; }
-:root[data-has-sidebar] .site-footer { margin-block-start: 2rem; }
-:root[data-has-sidebar] .site-footer .footer-inner { width: calc(100% - 2rem); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
-:root[data-has-sidebar] .site-footer .brand { grid-column: 1 / -1; }
+.docs-layout .main-pane { --sl-content-margin-inline: 0 auto; min-inline-size: 0; }
+.docs-layout .expressive-code .copy button { inline-size: 2rem; block-size: 2rem; }
+
+@media screen and (min-width: 50rem) {
+  :root[data-has-sidebar] .page {
+    display: grid;
+    grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  :root[data-has-sidebar] .main-frame { display: contents; }
+  .docs-layout, :root[data-has-sidebar] .page > .sidebar { padding-block-start: var(--sl-nav-height); }
+  :root[data-has-sidebar] .page .site-footer { grid-column: 1 / -1; }
+  :root[data-has-sidebar] .sidebar-pane {
+    position: sticky;
+    inset-block-end: auto;
+    block-size: calc(100dvh - var(--sl-nav-height));
+  }
+}
+
+@media screen and (min-width: 72rem) {
+  .docs-layout .right-sidebar-container { flex: 1 0 var(--sl-sidebar-width); }
+  .docs-layout .right-sidebar {
+    position: sticky;
+    inset-block-start: var(--sl-nav-height);
+    inline-size: var(--sl-sidebar-width);
+    block-size: calc(100dvh - var(--sl-nav-height));
+    padding-block-start: 0;
+  }
+  :root[data-has-sidebar][data-has-toc] .docs-layout .main-pane {
+    inline-size: min(calc(100% - var(--sl-sidebar-width)), calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x)));
+  }
+}
 :root[data-has-sidebar] .sl-markdown-content { overflow-wrap: anywhere; }
 :root[data-has-sidebar] .sl-markdown-content :is(p, ul, ol) { max-width: 72ch; }
 :root[data-has-sidebar] .sl-markdown-content table { max-width: 100%; }

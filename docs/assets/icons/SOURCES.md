@@ -23,8 +23,8 @@ The SVGs from [Simple Icons 16.39.0](https://www.npmjs.com/package/simple-icons/
 | `rust.svg` | [Simple Icons](https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/rust.svg), based on the [Rust logo](https://www.rust-lang.org/policies/media-guide) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `open-vsx.svg` | [Simple Icons](https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/openvsx.svg) | |
 | `kubernetes.svg` | [Simple Icons](https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons/kubernetes.svg) | |
-| `vscode.svg` | Original code window glyph. See the [VS Code brand guidelines](https://code.visualstudio.com/brand). | [MIT](../../../LICENSE-MIT) or [Apache-2.0](../../../LICENSE-APACHE) |
-| `winget.svg` | Original package glyph. See [Microsoft's trademark guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks). | [MIT](../../../LICENSE-MIT) or [Apache-2.0](../../../LICENSE-APACHE) |
+| `vscode.svg` | Official stable icon from the [Visual Studio Code icon kit](https://code.visualstudio.com/assets/branding/visual-studio-code-icons.zip). | [VS Code brand guidelines](https://code.visualstudio.com/brand) |
+| `winget.png` | Official 40 px icon used in the [Microsoft WinGet README](https://github.com/microsoft/winget-cli/blob/master/README.md), from the [WinGet icon assets](https://github.com/microsoft/winget-cli/blob/master/.github/images/WindowsPackageManager_Assets/ICO/PNG/_40.png). | [Microsoft trademark guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) |
 | `terminal.svg`, `download.svg` | Original terminal and download glyphs. | [MIT](../../../LICENSE-MIT) or [Apache-2.0](../../../LICENSE-APACHE) |
 
-The README uses fixed monochrome fills. The home page renders the same shapes inline with `currentColor`. The Simple Icons SVGs were stripped of embedded labels and optimized where needed.
+The home page shows monochrome marks by default and the brand colours on hover or keyboard focus. The Microsoft assets retain their original colours in the source files. The Simple Icons SVGs were stripped of embedded labels and optimized where needed.

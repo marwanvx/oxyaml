@@ -1,12 +1,6 @@
 ---
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
-import SiteFooter from './SiteFooter.astro';
 const { id } = Astro.locals.starlightRoute;
 ---
 
-{id.startsWith('docs/') && (
-  <>
-    <DefaultFooter />
-    <SiteFooter />
-  </>
-)}
+{id.startsWith('docs/') && <DefaultFooter />}

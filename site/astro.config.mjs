@@ -19,10 +19,15 @@ export default defineConfig({
       locales: { root: { label: 'English', lang: 'en' } },
       favicon: '/logo.svg',
       sidebar,
+      expressiveCode: {
+        defaultProps: { frame: 'none' },
+        frames: { extractFileNameFromCode: false },
+      },
       customCss: ['./src/styles/site.css'],
       components: {
         Head: './src/components/Head.astro',
         Header: './src/components/Header.astro',
+        PageFrame: './src/components/PageFrame.astro',
         Hero: './src/components/Hero.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
         Footer: './src/components/DocsFooter.astro',

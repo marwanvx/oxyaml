@@ -369,6 +369,9 @@ jobs:
       # GitHub suppresses release events from GITHUB_TOKEN but allows workflow_dispatch.
       - name: Dispatch install smoke tests
         run: gh workflow run install-smoke.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
+      - name: Rebuild the website
+        if: ${{ !cancelled() && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: Dispatch registry publishing
         if: ${{ !cancelled() && !fromJson(needs.host.outputs.val).announcement_is_prerelease }}
         run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" -f tag="$TAG"
