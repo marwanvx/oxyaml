@@ -13,6 +13,7 @@ use oxyaml_resolver::{Http, Loader, SchemaId};
 use oxyaml_schema::{SchemaLoader, Section, Val, resolve_schema};
 use oxyaml_settings::HttpSettings;
 
+#[cfg(unix)]
 fn test_timeout() -> Duration {
     let secs = std::env::var("OXYAML_TEST_TIMEOUT_SECS")
         .ok()
