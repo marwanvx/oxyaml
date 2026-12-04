@@ -1,9 +1,11 @@
 //! `getSchemaDiagnostics` of `yamlValidation.js`: the schema's own problems (`addSchemaProblem`) or, when it loaded, the
 //! validator's problems for one document.
 
+use std::collections::HashMap;
+
 use oxyaml_schema::{
-    ProblemData, ResolveError, ResolvedSchema, Severity as ProblemSeverity, ValidationOptions,
-    Validator,
+    Problem, ProblemData, ResolveError, ResolvedSchema, Severity as ProblemSeverity,
+    ValidationOptions, ValidationReplay, Validator,
 };
 use oxyaml_syntax::{AstKind, JsValue, YamlDocument};
 use serde_json::{Value, json};
@@ -43,22 +45,27 @@ type ValidatorKey = (usize, bool, Option<usize>);
 #[derive(Default)]
 pub(super) struct Validators<'a>(Vec<(ValidatorKey, Validator<'a>)>);
 
+/// Which validator (and so which shared state) a document uses.
+fn validator_key(input: &SchemaInput<'_>, document_index: usize) -> Option<ValidatorKey> {
+    let resolved = input.resolved.ok()?;
+    let sequence_index = resolved
+        .schema
+        .sequence_item(document_index)
+        .map(|_| document_index);
+    Some((
+        std::ptr::from_ref(resolved).addr(),
+        input.is_kubernetes,
+        sequence_index,
+    ))
+}
+
 impl<'a> Validators<'a> {
     pub(super) fn of(
         &mut self,
         input: &SchemaInput<'a>,
         document_index: usize,
     ) -> Option<&mut Validator<'a>> {
-        let resolved = input.resolved.ok()?;
-        let sequence_index = resolved
-            .schema
-            .sequence_item(document_index)
-            .map(|_| document_index);
-        let key = (
-            std::ptr::from_ref(resolved).addr(),
-            input.is_kubernetes,
-            sequence_index,
-        );
+        let key = validator_key(input, document_index)?;
         let at = if let Some(at) = self.0.iter().position(|(k, _)| *k == key) {
             at
         } else {
@@ -66,6 +73,88 @@ impl<'a> Validators<'a> {
             self.0.len() - 1
         };
         self.0.get_mut(at).map(|(_, validator)| validator)
+    }
+}
+
+/// Fewer following documents than this are not worth the threads.
+const MIN_AHEAD: usize = 32;
+
+/// Validates the documents after the current one in parallel (`Validator::validate_ahead`), which pays off on a file
+/// of many documents that no earlier version validated. The results are replayed in order, so they are exactly what
+/// the sequential loop would have found.
+pub(super) struct Ahead<'a> {
+    documents: &'a [YamlDocument],
+    inputs: &'a [Option<SchemaInput<'a>>],
+    enabled: bool,
+    found: HashMap<usize, (Vec<Problem>, ValidationReplay)>,
+}
+
+impl<'a> Ahead<'a> {
+    pub(super) fn new(
+        documents: &'a [YamlDocument],
+        inputs: &'a [Option<SchemaInput<'a>>],
+        enabled: bool,
+    ) -> Self {
+        Self {
+            documents,
+            inputs,
+            enabled: enabled && documents.len() > MIN_AHEAD,
+            found: HashMap::new(),
+        }
+    }
+
+    /// `validate_recorded` for document `index`: from the parallel results when they still apply.
+    pub(super) fn problems(
+        &mut self,
+        validator: &mut Validator<'_>,
+        index: usize,
+    ) -> (Vec<Problem>, Option<ValidationReplay>) {
+        if let Some((problems, replay)) = self.found.remove(&index)
+            && validator.reuse_validation(&replay)
+        {
+            return (problems, Some(replay));
+        }
+        let out = validator.validate_recorded(&self.documents[index].ast);
+        if self.enabled && out.1.is_some() {
+            self.fill(validator, index);
+        }
+        out
+    }
+
+    /// Validates the run of documents after `index` that use the same validator.
+    fn fill(&mut self, validator: &Validator<'_>, index: usize) {
+        self.found.clear();
+        let Some(key) = self.inputs[index]
+            .as_ref()
+            .and_then(|input| validator_key(input, index))
+        else {
+            return;
+        };
+        let run = (index + 1..self.documents.len())
+            .take_while(|&at| {
+                let document = &self.documents[at];
+                document.errors.is_empty()
+                    && document.warnings.is_empty()
+                    && self.inputs[at].as_ref().is_some_and(|input| {
+                        input
+                            .resolved
+                            .is_ok_and(|resolved| resolved.errors.is_empty())
+                            && validator_key(input, at) == Some(key)
+                    })
+            })
+            .count();
+        if run < MIN_AHEAD {
+            return;
+        }
+        let asts: Vec<_> = self.documents[index + 1..=index + run]
+            .iter()
+            .map(|document| &document.ast)
+            .collect();
+        for (offset, found) in validator.validate_ahead(&asts).into_iter().enumerate() {
+            if let Some(found) = found {
+                self.found.insert(index + 1 + offset, found);
+            }
+        }
     }
 }
 
@@ -94,6 +183,7 @@ impl<'a> SchemaInput<'a> {
         validator: Option<&mut Validator<'_>>,
         positions: &Positions<'_>,
         cache: Option<&mut Revision<'_>>,
+        ahead: &mut Ahead<'_>,
     ) -> Option<Vec<Diagnostic>> {
         let resolved = self.resolved.ok()?;
         let selected = resolved.schema.sequence_item(document_index).is_some();
@@ -113,8 +203,10 @@ impl<'a> SchemaInput<'a> {
         }
         let validator = validator?;
         let problems = match cache {
-            Some(cache) => cache.problems(document, self, document_index, resolved, validator),
-            None => validator.validate(&document.ast),
+            Some(cache) => {
+                cache.problems(document, self, document_index, resolved, validator, ahead)
+            }
+            None => ahead.problems(validator, document_index).0,
         };
         Some(
             problems

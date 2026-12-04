@@ -1,7 +1,7 @@
 //! Which schemas apply to a YAML document, including modelines and the precedence of registered globs.
 
 use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use oxyaml_schema::SchemaId;
 use oxyaml_settings::Settings;
@@ -97,6 +97,8 @@ pub struct Associations {
     priorities: HashMap<SchemaId, Priority>,
     /// `specificValidatorPaths`: the globs of the Kubernetes associations.
     kubernetes: SimplePatterns,
+    /// The entries whose globs matched the last resource: every document of a file asks for the same ones.
+    matched: Mutex<Option<(String, Arc<[usize]>)>>,
 }
 
 impl Associations {
@@ -190,6 +192,10 @@ impl Associations {
             self.kubernetes.extend(&registration.file_match);
         }
         if !registration.file_match.is_empty() {
+            *self
+                .matched
+                .get_mut()
+                .unwrap_or_else(PoisonError::into_inner) = None;
             self.entries.push(Entry {
                 globs: globs(),
                 id: id.clone(),
@@ -247,16 +253,30 @@ impl Associations {
         self.for_resource_with_candidates(resource, |_| None)
     }
 
+    fn matching(&self, resource: &str) -> Arc<[usize]> {
+        let mut last = self.matched.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some((cached, found)) = last.as_ref()
+            && cached == resource
+        {
+            return Arc::clone(found);
+        }
+        let found: Arc<[usize]> = (0..self.entries.len())
+            .filter(|&at| self.entries[at].globs.matches(resource))
+            .collect();
+        *last = Some((resource.to_owned(), Arc::clone(&found)));
+        found
+    }
+
     fn for_resource_with_candidates(
         &self,
         resource: &str,
         mut substitute: impl FnMut(&SchemaId) -> Option<SchemaUri>,
     ) -> Option<Association> {
         let mut seen = HashSet::new();
-        let candidates = self
-            .entries
+        let matching = self.matching(resource);
+        let candidates = matching
             .iter()
-            .filter(|entry| entry.globs.matches(resource))
+            .map(|&at| &self.entries[at])
             .filter(|entry| seen.insert(&entry.id))
             .map(|entry| {
                 let priority = self

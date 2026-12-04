@@ -1,6 +1,7 @@
 //! A cached document must leave the shared validator in the same state as a real traversal.
 
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use oxyaml_syntax::Ast;
 
@@ -8,6 +9,8 @@ use super::{Problem, RegexCache, Slot, Validator};
 
 // Bound copies of the schema-sized state even when documents keep changing the shared slots.
 const MAX_RECORDED_CHANGES: usize = 8;
+// Forks of one file's documents; the server's own workers share the cores.
+const MAX_THREADS: usize = 4;
 
 #[derive(Clone, Debug)]
 struct State {
@@ -83,6 +86,55 @@ impl Validator<'_> {
             limit_hit: document_limit,
         });
         (problems, replay)
+    }
+
+    /// Validates `asts` in parallel, each on a fork of this validator's current state, for
+    /// [`Self::reuse_validation`] to replay in order. Stops at the first document that changes the shared state: the
+    /// forks after it started from a state that no longer holds. Entry `i` is `None` when it was not validated.
+    #[must_use]
+    pub fn validate_ahead(&self, asts: &[&Ast]) -> Vec<Option<(Vec<Problem>, ValidationReplay)>> {
+        let threads = std::thread::available_parallelism()
+            .map_or(1, usize::from)
+            .min(MAX_THREADS);
+        let next = AtomicUsize::new(0);
+        let stop = AtomicUsize::new(usize::MAX);
+        let worker = || {
+            let mut done = Vec::new();
+            loop {
+                let at = next.fetch_add(1, Ordering::Relaxed);
+                if at >= asts.len() || at > stop.load(Ordering::Relaxed) {
+                    return done;
+                }
+                let (problems, replay) = self.clone().validate_recorded(asts[at]);
+                match replay {
+                    Some(replay) => {
+                        if replay.after.is_some() {
+                            stop.fetch_min(at, Ordering::Relaxed);
+                        }
+                        done.push((at, problems, replay));
+                    }
+                    None => {
+                        stop.fetch_min(at, Ordering::Relaxed);
+                    }
+                }
+            }
+        };
+        let mut found: Vec<Option<(Vec<Problem>, ValidationReplay)>> =
+            asts.iter().map(|_| None).collect();
+        std::thread::scope(|scope| {
+            let helpers: Vec<_> = (1..threads).map(|_| scope.spawn(worker)).collect();
+            let mut all = worker();
+            for helper in helpers {
+                all.extend(helper.join().unwrap_or_default());
+            }
+            let stop = stop.load(Ordering::Relaxed);
+            for (at, problems, replay) in all {
+                if at <= stop {
+                    found[at] = Some((problems, replay));
+                }
+            }
+        });
+        found
     }
 
     /// Replays a result for the same document and schema when the shared state and budget allow it.

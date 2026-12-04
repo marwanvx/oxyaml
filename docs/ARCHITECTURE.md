@@ -100,6 +100,7 @@ The single home of external dependency choices. Add a row before adding a depend
 | `anyhow` | 1 | error context in the `oxyaml` binary only (never in libraries) | `Box<dyn Error>` |
 | `crossbeam-channel` | 0.5 | channels of `lsp-server` and the scheduler | `std::sync::mpsc` |
 | `url` | 2 (through `gen-lsp-types` feature `url`) | `Url` as the document identity instead of a bare string; oxyaml_schema resolves `$ref`/`$id` with it because yls uses WHATWG `new URL(ref, base)` | `fluent-uri`, plain `String` |
+| `foldhash` | 0.2 | fast randomly seeded hasher for the validator's per-node key sets and the schema arena maps (SipHash was 17% of a warm big-file open; already a dependency of `hashbrown`) | `std` SipHash (measured slower), `ahash` |
 | `indexmap` | 2 | insertion-ordered object maps of the schema arena (JS object key order; already required by `serde_json` `preserve_order`) | `Vec` of pairs (quadratic on big `properties`) |
 | `bumpalo` | 3.20 | arena for the CST: building it does no per-node malloc and dropping it is free | hand-written index-based flat token buffer |
 | `text-size` | 1.1.1 | `TextSize`/`TextRange` byte offsets | own newtypes |

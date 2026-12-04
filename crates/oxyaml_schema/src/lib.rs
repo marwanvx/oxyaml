@@ -8,6 +8,7 @@
 //! - [`resolve_schema`]: loads a [`SchemaId`] through a [`SchemaLoader`] and resolves every reference.
 
 mod arena;
+pub(crate) mod fast;
 mod fingerprint;
 mod id;
 mod meta;
