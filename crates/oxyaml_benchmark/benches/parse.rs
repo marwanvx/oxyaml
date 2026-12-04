@@ -1,7 +1,6 @@
 //! `cargo bench -p oxyaml_benchmark`: instruction counts (Ir) of `oxyaml_syntax::parse`.
 //!
-//! The input is built by `setup`, outside the measured function. Syntax-diagnostics benchmarks
-//! (M1 task 2.x) get their own `#[library_benchmark]` function and group next to `parse`.
+//! The input is built by `setup`, outside the measured function.
 
 use std::hint::black_box;
 

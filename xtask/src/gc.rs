@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::{Duration, SystemTime};
 
-// Four agents rebuild every few minutes; 90 min let the disk fill up (2026-12-03), 30 min keeps the live units.
+// 30 min keeps live build units while bounding disk growth across worktrees.
 const MAX_AGE: Duration = Duration::from_mins(30);
 
 pub fn run() -> ExitCode {

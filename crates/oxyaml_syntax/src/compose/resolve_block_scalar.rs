@@ -49,7 +49,6 @@ pub(crate) fn resolve_block_scalar(
             break;
         }
     }
-    // shortcut for empty contents
     if chomp_start == 0 {
         let value = if header.chomp == '+' && !lines.is_empty() {
             "\n".repeat(1.max(lines.len() - 1))
@@ -153,7 +152,6 @@ pub(crate) fn resolve_block_scalar(
             sep = "\n";
             prev_more_indented = true;
         } else if content.is_empty() {
-            // empty line
             if sep == "\n" {
                 value.push('\n');
             } else {

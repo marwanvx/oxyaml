@@ -1321,7 +1321,6 @@ impl<'l> Resolver<'l> {
                 seen_refs.insert(reference.into_owned());
             }
         }
-        // recursively process children
         let base = self
             .a
             .get_str(next, "_baseUri")

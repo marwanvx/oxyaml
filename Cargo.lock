@@ -894,6 +894,7 @@ name = "oxyaml_schema"
 version = "0.0.0"
 dependencies = [
  "fancy-regex",
+ "foldhash",
  "indexmap",
  "oxyaml_syntax",
  "serde_json",

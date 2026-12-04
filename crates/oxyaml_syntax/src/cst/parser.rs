@@ -39,7 +39,7 @@ fn prev_props<'b, 'a>(parent: Option<&'b mut Node<'a>>) -> Option<&'b mut BVec<'
     }
 }
 
-/// getFirstKeyStartProps(prev): note, may modify the input array (splices the tail out).
+/// `getFirstKeyStartProps(prev)`: splices the tail out of `prev`.
 fn first_key_start_props<'a>(
     prev: Option<&mut BVec<'a, Tok<'a>>>,
     bump: &'a Bump,
@@ -628,7 +628,6 @@ impl<'a> Parser<'a> {
                 }
                 return;
             }
-            // space | comment
             let Some(it) = map.items.last_mut() else {
                 return;
             };

@@ -72,7 +72,7 @@ pub(crate) fn compose_node(
                         }
                         n
                     }
-                    // Almost certainly here due to a stack overflow (or a JS exception of the resolvers)
+                    // Stack overflow or resolver failure propagated from a nested call.
                     Err(Thrown(message)) => {
                         sink.error(Pos::node(token), ErrorCode::ResourceExhaustion, message);
                         compose_empty_node(ctx, super::node_offset(token), None, None, props, sink)

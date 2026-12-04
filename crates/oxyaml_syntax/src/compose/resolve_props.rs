@@ -209,7 +209,6 @@ fn resolve_props_full<'a>(tokens: &'a [Tok<'a>], o: &PropsOpts, sink: &mut Sink<
                 req_space = true;
             }
             ty if ty == o.indicator => {
-                // Could here handle preceding comments differently
                 if anchor.is_some() || tag.is_some() {
                     sink.error(
                         Pos::tok(token),
