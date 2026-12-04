@@ -34,7 +34,7 @@ suite("YAML schema contributors", () => {
   });
 
   test("activation exports the Red Hat contributor API and retains it across restart", async () => {
-    const extension = vscode.extensions.getExtension<{ registerContributor: RegisterContributor }>("oxyaml.oxyaml");
+    const extension = vscode.extensions.getExtension<{ registerContributor: RegisterContributor }>("marwanvx.oxyaml");
     assert.ok(extension);
     const api = await extension.activate();
     assert.equal(typeof api.registerContributor, "function");

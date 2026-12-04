@@ -4,7 +4,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import type { OxyamlExtensionApi } from "../../extension.js";
 
-const EXTENSION_ID = "oxyaml.oxyaml";
+const EXTENSION_ID = "marwanvx.oxyaml";
 const REDHAT_ID = "redhat.vscode-yaml";
 
 async function sleep(ms: number): Promise<void> {

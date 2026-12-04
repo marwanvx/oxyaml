@@ -3,7 +3,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import type { OxyamlExtensionApi } from "../../extension.js";
 
-const EXTENSION_ID = "oxyaml.oxyaml";
+const EXTENSION_ID = "marwanvx.oxyaml";
 
 async function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));

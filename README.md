@@ -44,7 +44,7 @@ see [GitHub Releases](https://github.com/marwanvx/oxyaml/releases).
 | npm | `npm install -g oxyaml` once the package is published |
 | PyPI | `pip install oxyaml` or `uvx oxyaml check` once the package is published |
 | WinGet | `winget install --id marwanvx.oxyaml --exact` once the package is listed |
-| VS Code | Look for `oxyaml.oxyaml` in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=oxyaml.oxyaml) or [Open VSX](https://open-vsx.org/extension/oxyaml/oxyaml) once listed. You can also [build a VSIX](editors/vscode/README.md#development-and-packaging) and use **Install from VSIX** in Extensions. |
+| VS Code | Look for `marwanvx.oxyaml` in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml) or [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml) once listed. You can also [build a VSIX](editors/vscode/README.md#development-and-packaging) and use **Install from VSIX** in Extensions. |
 | Zed | Search Extensions for `oxyaml` once listed, or [install the development extension](editors/zed/README.md#local-development). |
 | From source | `cargo install --locked --git https://github.com/marwanvx/oxyaml oxyaml` with the Rust toolchain in [`rust-toolchain.toml`](rust-toolchain.toml) |
 
@@ -59,7 +59,7 @@ including `yaml.schemas` glob associations, and leave existing modelines such as
 
 | Editor | What to change |
 |---|---|
-| [VS Code](editors/vscode/README.md) | Install oxyaml and disable Red Hat YAML for the workspace when prompted. Switch `editor.defaultFormatter` to `oxyaml.oxyaml` if it points to Red Hat YAML. |
+| [VS Code](editors/vscode/README.md) | Install oxyaml and disable Red Hat YAML for the workspace when prompted. Switch `editor.defaultFormatter` to `marwanvx.oxyaml` if it points to Red Hat YAML. |
 | [Zed](editors/zed/README.md) | Set YAML's `language_servers` to `["oxyaml", "!yaml-language-server"]` and move `lsp.yaml-language-server.settings` to `lsp.oxyaml.settings`. |
 | [Neovim](docs/editors/neovim.md) | Set `yamlls`'s `cmd` to `{ "oxyaml", "--stdio" }`. |
 | [Helix](docs/editors/helix.md) | Set `command = "oxyaml"` and `args = ["--stdio"]` under `[language-server.yaml-language-server]`. |
