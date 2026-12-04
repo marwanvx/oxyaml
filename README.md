@@ -6,7 +6,7 @@
 [![crates.io](https://img.shields.io/crates/v/oxyaml)](https://crates.io/crates/oxyaml)
 [![PyPI](https://img.shields.io/pypi/v/oxyaml)](https://pypi.org/project/oxyaml/)
 [![npm](https://img.shields.io/npm/v/%40marwanvx%2Foxyaml)](https://npmjs.com/package/@marwanvx/oxyaml)
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/marwanvx.oxyaml)](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml)
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC)](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml)
 [![Open VSX](https://img.shields.io/open-vsx/v/marwanvx/oxyaml)](https://open-vsx.org/extension/marwanvx/oxyaml)
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W4Y52BT776)
