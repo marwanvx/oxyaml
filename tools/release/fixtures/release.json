@@ -1,0 +1,23 @@
+{
+  "tag_name": "v0.1.0-rc.1",
+  "assets": [
+    {
+      "name": "oxyaml-x86_64-pc-windows-msvc.zip",
+      "browser_download_url": "https://github.com/marwanvx/oxyaml/releases/download/v0.1.0-rc.1/oxyaml-x86_64-pc-windows-msvc.zip"
+    },
+    {
+      "name": "oxyaml-x86_64-pc-windows-msvc.zip.sha256",
+      "browser_download_url": "fixture://oxyaml-x86_64-pc-windows-msvc.zip.sha256",
+      "content": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef *oxyaml-x86_64-pc-windows-msvc.zip\n"
+    },
+    {
+      "name": "oxyaml-aarch64-pc-windows-msvc.zip",
+      "browser_download_url": "https://github.com/marwanvx/oxyaml/releases/download/v0.1.0-rc.1/oxyaml-aarch64-pc-windows-msvc.zip"
+    },
+    {
+      "name": "oxyaml-aarch64-pc-windows-msvc.zip.sha256",
+      "browser_download_url": "fixture://oxyaml-aarch64-pc-windows-msvc.zip.sha256",
+      "content": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 *oxyaml-aarch64-pc-windows-msvc.zip\n"
+    }
+  ]
+}

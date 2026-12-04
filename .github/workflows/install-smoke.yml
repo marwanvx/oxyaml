@@ -1,0 +1,264 @@
+name: Install Smoke
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to smoke-test (e.g. v0.1.0-rc.1)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-smoke-${{ github.event.release.tag_name || inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  unix:
+    name: install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Prepare smoke check
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$RELEASE_TAG"
+          expected="${RELEASE_TAG#oxyaml-}"
+          expected="${expected#v}"
+          printf 'EXPECTED_VERSION=%s\n' "$expected" >> "$GITHUB_ENV"
+          printf 'key: [1, 2\n' > "$RUNNER_TEMP/bad.yaml"
+          cat <<'EOF' > "$RUNNER_TEMP/verify.sh"
+          #!/usr/bin/env bash
+          set -euo pipefail
+          expected_bin="${1:-}"
+          actual_bin="$(command -v oxyaml)"
+          if [[ -n "$expected_bin" && "$actual_bin" != "$expected_bin" ]]; then
+            echo "Expected oxyaml at $expected_bin, got $actual_bin" >&2
+            exit 1
+          fi
+          actual_version="$(oxyaml --version | tr -d '\r')"
+          if [[ "$actual_version" != "$EXPECTED_VERSION" ]]; then
+            echo "Expected version '$EXPECTED_VERSION', got '$actual_version'" >&2
+            exit 1
+          fi
+          set +e
+          check_out="$(oxyaml check "$RUNNER_TEMP/bad.yaml" 2>&1)"
+          check_status=$?
+          set -e
+          printf '%s\n' "$check_out"
+          if [[ "$check_status" -eq 0 ]]; then
+            echo "Expected oxyaml check on invalid YAML to exit non-zero" >&2
+            exit 1
+          fi
+          if ! grep -q "Flow sequence" <<< "$check_out"; then
+            echo "Expected oxyaml check output to name the syntax error" >&2
+            exit 1
+          fi
+          EOF
+          chmod +x "$RUNNER_TEMP/verify.sh"
+      - name: Smoke test shell installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -LsSf \
+            "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml-installer.sh" | sh
+          cargo_bin="${CARGO_HOME:-$HOME/.cargo}/bin"
+          test -x "$cargo_bin/oxyaml"
+          PATH="$cargo_bin:$PATH" "$RUNNER_TEMP/verify.sh" "$cargo_bin/oxyaml"
+          rm -f "$cargo_bin/oxyaml"
+      - name: Smoke test npm package
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install -g "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml-npm-package.tar.gz"
+          npm_bin="$(npm prefix -g)/bin/oxyaml"
+          test -e "$npm_bin"
+          "$RUNNER_TEMP/verify.sh" "$npm_bin"
+          npm uninstall -g oxyaml
+      - name: Smoke test Homebrew formula
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$RUNNER_TEMP/oxyaml.rb" \
+            "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml.rb"
+          brew install --formula "$RUNNER_TEMP/oxyaml.rb"
+          brew_bin="$(brew --prefix)/bin/oxyaml"
+          test -x "$brew_bin"
+          "$RUNNER_TEMP/verify.sh" "$brew_bin"
+          brew uninstall oxyaml
+      - name: Smoke test pip wheel (if attached)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          wheels_tsv="$(gh api "repos/${{ github.repository }}/releases/tags/${RELEASE_TAG}" \
+            --jq '.assets[] | select(.name | endswith(".whl")) | [.name, .browser_download_url] | @tsv')"
+          if [[ -z "$wheels_tsv" ]]; then
+            echo "::notice::No .whl assets attached to ${RELEASE_TAG}; skipping pip install smoke test (PyPI fallback disabled)."
+            exit 0
+          fi
+          wheel_dir="$RUNNER_TEMP/wheels"
+          venv_dir="$RUNNER_TEMP/pip-venv"
+          mkdir -p "$wheel_dir"
+          while IFS=$'\t' read -r name url; do
+            curl --proto '=https' --tlsv1.2 -fsSL -o "$wheel_dir/$name" "$url"
+          done <<< "$wheels_tsv"
+          python -m venv "$venv_dir"
+          "$venv_dir/bin/python" -m pip install --no-index --find-links "$wheel_dir" oxyaml
+          PATH="$venv_dir/bin:$PATH" "$RUNNER_TEMP/verify.sh" "$venv_dir/bin/oxyaml"
+          rm -rf "$venv_dir" "$wheel_dir"
+
+  windows:
+    name: install (windows-latest)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Prepare smoke check
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:RELEASE_TAG)) {
+            throw 'RELEASE_TAG must not be empty'
+          }
+          $expected = ($env:RELEASE_TAG -replace '^oxyaml-', '') -replace '^v', ''
+          "EXPECTED_VERSION=$expected" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          [System.IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'bad.yaml'), "key: [1, 2`n")
+          @'
+          param([string]$ExpectedPrefix)
+          $ErrorActionPreference = 'Stop'
+          $cmd = Get-Command oxyaml -ErrorAction Stop
+          if ($ExpectedPrefix -and -not $cmd.Source.StartsWith($ExpectedPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw "Expected oxyaml under '$ExpectedPrefix', got '$($cmd.Source)'"
+          }
+          $versionOut = (& oxyaml --version | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $versionOut -ne $env:EXPECTED_VERSION) {
+            throw "Expected version '$($env:EXPECTED_VERSION)', got '$versionOut' (exit $LASTEXITCODE)"
+          }
+          $badFile = Join-Path $env:RUNNER_TEMP 'bad.yaml'
+          $checkOut = (& oxyaml check $badFile 2>&1 | Out-String)
+          $checkExit = $LASTEXITCODE
+          Write-Host $checkOut
+          if ($checkExit -eq 0) {
+            throw 'Expected oxyaml check on invalid YAML to exit non-zero'
+          }
+          if ($checkOut -notmatch 'Flow sequence') {
+            throw "Expected oxyaml check output to name the syntax error, got: $checkOut"
+          }
+          '@ | Set-Content -Path (Join-Path $env:RUNNER_TEMP 'verify.ps1') -Encoding utf8
+      - name: Smoke test PowerShell installer
+        run: |
+          $ErrorActionPreference = 'Stop'
+          irm "https://github.com/${{ github.repository }}/releases/download/$($env:RELEASE_TAG)/oxyaml-installer.ps1" | iex
+          $cargoBin = if ($env:CARGO_HOME) { Join-Path $env:CARGO_HOME 'bin' } else { Join-Path $HOME '.cargo\bin' }
+          $exe = Join-Path $cargoBin 'oxyaml.exe'
+          if (-not (Test-Path $exe)) {
+            throw "Expected $exe to exist"
+          }
+          $savedPath = $env:Path
+          try {
+            $env:Path = "$cargoBin;$env:Path"
+            & (Join-Path $env:RUNNER_TEMP 'verify.ps1') -ExpectedPrefix $cargoBin
+          } finally {
+            $env:Path = $savedPath
+            Remove-Item $exe -Force -ErrorAction SilentlyContinue
+          }
+      - name: Smoke test npm package
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm install -g "https://github.com/${{ github.repository }}/releases/download/$($env:RELEASE_TAG)/oxyaml-npm-package.tar.gz"
+          if ($LASTEXITCODE -ne 0) { throw "npm install failed with exit $LASTEXITCODE" }
+          $npmPrefix = (npm prefix -g).Trim()
+          try {
+            & (Join-Path $env:RUNNER_TEMP 'verify.ps1') -ExpectedPrefix $npmPrefix
+          } finally {
+            npm uninstall -g oxyaml
+          }
+      - name: Smoke test pip wheel (if attached)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $assetsJson = gh api "repos/${{ github.repository }}/releases/tags/$($env:RELEASE_TAG)" `
+            --jq '[.assets[] | select(.name | endswith(".whl")) | {name: .name, url: .browser_download_url}]'
+          if ($LASTEXITCODE -ne 0) { throw "gh api failed with exit $LASTEXITCODE" }
+          $wheels = $assetsJson | ConvertFrom-Json
+          if (-not $wheels -or $wheels.Count -eq 0) {
+            Write-Host "::notice::No .whl assets attached to $($env:RELEASE_TAG); skipping pip install smoke test (PyPI fallback disabled)."
+            exit 0
+          }
+          $wheelDir = Join-Path $env:RUNNER_TEMP 'wheels'
+          $venvDir = Join-Path $env:RUNNER_TEMP 'pip-venv'
+          New-Item -ItemType Directory -Force -Path $wheelDir | Out-Null
+          foreach ($wheel in $wheels) {
+            Invoke-WebRequest -Uri $wheel.url -OutFile (Join-Path $wheelDir $wheel.name)
+          }
+          python -m venv $venvDir
+          if ($LASTEXITCODE -ne 0) { throw "python -m venv failed with exit $LASTEXITCODE" }
+          $venvScripts = Join-Path $venvDir 'Scripts'
+          & (Join-Path $venvScripts 'python.exe') -m pip install --no-index --find-links $wheelDir oxyaml
+          if ($LASTEXITCODE -ne 0) { throw "pip install failed with exit $LASTEXITCODE" }
+          $savedPath = $env:Path
+          try {
+            $env:Path = "$venvScripts;$env:Path"
+            & (Join-Path $env:RUNNER_TEMP 'verify.ps1') -ExpectedPrefix $venvScripts
+          } finally {
+            $env:Path = $savedPath
+            Remove-Item $venvDir, $wheelDir -Recurse -Force -ErrorAction SilentlyContinue
+          }
+      - name: Smoke test winget manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manifestDir = Join-Path $env:RUNNER_TEMP 'winget'
+          node tools/release/winget.mjs $env:RELEASE_TAG $manifestDir
+          if ($LASTEXITCODE -ne 0) { throw "winget.mjs failed with exit $LASTEXITCODE" }
+          winget settings --enable LocalManifestFiles
+          if ($LASTEXITCODE -ne 0) { throw "winget settings failed with exit $LASTEXITCODE" }
+          winget validate --manifest $manifestDir
+          if ($LASTEXITCODE -ne 0) { throw "winget validate failed with exit $LASTEXITCODE" }
+          winget install --manifest $manifestDir --accept-source-agreements --accept-package-agreements --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "winget install failed with exit $LASTEXITCODE" }
+          $wingetLinks = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links'
+          $exe = Join-Path $wingetLinks 'oxyaml.exe'
+          if (-not (Test-Path $exe)) {
+            throw "Expected $exe after winget install"
+          }
+          $savedPath = $env:Path
+          try {
+            $env:Path = "$wingetLinks;$env:Path"
+            & (Join-Path $env:RUNNER_TEMP 'verify.ps1') -ExpectedPrefix $wingetLinks
+          } finally {
+            $env:Path = $savedPath
+            winget uninstall --id marwanvx.oxyaml --accept-source-agreements --disable-interactivity
+          }
