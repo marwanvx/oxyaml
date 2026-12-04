@@ -119,6 +119,11 @@ On a release tag the action downloads the prebuilt binary (checksum-verified, ca
 from source. It defaults to checking `.` and writing a SARIF report. See the
 [action inputs](action.yml) for configuration and uploading the report to code scanning.
 
+## Support
+
+oxyaml is free and open source. If it saves you time, you can support its development on
+[Ko-fi](https://ko-fi.com/marwanvx), or star the repository.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md),
