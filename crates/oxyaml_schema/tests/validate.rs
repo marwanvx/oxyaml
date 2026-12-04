@@ -273,17 +273,19 @@ fn generate_large_array(items: usize) -> String {
     text
 }
 
-fn assert_large_array_errors(items: usize) {
+fn assert_large_array_errors(items: usize) -> std::time::Duration {
     let loader = MemLoader::default().with("file:///s.json", LARGE_ARRAY_SCHEMA);
     let resolved = resolve_schema(&loader, &SchemaId::new("file:///s.json")).expect("resolves");
     let text = generate_large_array(items);
     let file = parse(&text, &ParseOptions::default());
+    let t0 = std::time::Instant::now();
     let mut validator = Validator::new(&resolved.schema, ValidationOptions::default());
     let problems: Vec<Problem> = file
         .documents
         .iter()
         .flat_map(|d| validator.validate(&d.ast))
         .collect();
+    let elapsed = t0.elapsed();
     assert!(
         !validator.limit_hit(),
         "legitimate {items}-item file must not hit the step limit"
@@ -300,16 +302,24 @@ fn assert_large_array_errors(items: usize) {
         .map(|p| text[..usize::from(p.range.start())].matches('\n').count())
         .collect();
     assert_eq!(lines, [items * 3 + 1, items * 3 + 2]);
+    elapsed
 }
 
 #[test]
 fn large_array_20k_items_reports_trailing_errors() {
-    assert_large_array_errors(20_000);
+    let _ = assert_large_array_errors(20_000);
 }
 
 #[test]
 fn large_array_200k_items_reports_trailing_errors() {
-    assert_large_array_errors(200_000);
+    let elapsed = assert_large_array_errors(200_000);
+    // Generous (10x the expected time): catches quadratic validation, not a slow machine.
+    if !cfg!(debug_assertions) {
+        assert!(
+            elapsed < std::time::Duration::from_secs(20),
+            "200k-item validation took {elapsed:?}"
+        );
+    }
 }
 
 #[test]
