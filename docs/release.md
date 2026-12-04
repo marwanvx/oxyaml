@@ -59,7 +59,7 @@ Prepare these three changes in a checkout of [`zed-industries/extensions`](https
    [oxyaml]
    submodule = "extensions/oxyaml"
    path = "editors/zed"
-   version = "0.1.0"
+   version = "1.0.0"
    ```
 
 Run `pnpm sort-extensions` in the registry checkout. The registry builds the extension from the
@@ -81,12 +81,12 @@ Submit stable releases (not prereleases) after `install-smoke.yml` passes:
 
 1. Generate the schema 1.10.0 manifests (`version`, `installer`, `defaultLocale`) from the published GitHub Release assets and their `.sha256` files:
    ```sh
-   node tools/release/winget.mjs v0.1.0 path/to/winget-pkgs/manifests/m/marwanvx/oxyaml/0.1.0
+   node tools/release/winget.mjs v1.0.0 path/to/winget-pkgs/manifests/m/marwanvx/oxyaml/1.0.0
    ```
 2. On Windows, verify the manifests locally before opening a PR:
    ```powershell
    winget settings --enable LocalManifestFiles
-   winget validate --manifest manifests/m/marwanvx/oxyaml/0.1.0
-   winget install --manifest manifests/m/marwanvx/oxyaml/0.1.0 --accept-source-agreements --accept-package-agreements
+   winget validate --manifest manifests/m/marwanvx/oxyaml/1.0.0
+   winget install --manifest manifests/m/marwanvx/oxyaml/1.0.0 --accept-source-agreements --accept-package-agreements
    ```
 3. Fork `microsoft/winget-pkgs`, commit the three generated YAML files (`marwanvx.oxyaml.yaml`, `marwanvx.oxyaml.installer.yaml`, `marwanvx.oxyaml.locale.en-US.yaml`) under `manifests/m/marwanvx/oxyaml/<version>/`, and open a pull request.

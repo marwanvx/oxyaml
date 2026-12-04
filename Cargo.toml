@@ -46,7 +46,7 @@ default-members = [".", "crates/*", "xtask"]
 exclude = ["fuzz", "editors/zed"]
 
 [workspace.package]
-version = "0.0.0"
+version = "1.0.0"
 edition = "2024"
 # Same as rust-toolchain.toml: oxyaml ships binaries, so there is one supported toolchain.
 rust-version = "1.100"
