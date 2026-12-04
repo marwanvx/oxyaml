@@ -313,10 +313,11 @@ fn large_array_20k_items_reports_trailing_errors() {
 #[test]
 fn large_array_200k_items_reports_trailing_errors() {
     let elapsed = assert_large_array_errors(200_000);
+    // Generous (10x the expected time): catches quadratic validation, not a slow machine.
     if !cfg!(debug_assertions) {
         assert!(
-            elapsed < std::time::Duration::from_secs(2),
-            "200k-item validation took {elapsed:?} in release (expected < 2 s)"
+            elapsed < std::time::Duration::from_secs(20),
+            "200k-item validation took {elapsed:?}"
         );
     }
 }

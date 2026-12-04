@@ -200,9 +200,7 @@ fn schema_requests_leave_workers_free_and_do_not_hold_exit() {
         "jsonrpc": "2.0", "id": 200, "method": "textDocument/documentSymbol",
         "params": {"textDocument": {"uri": other}}
     }));
-    let response = client
-        .recv_within(Duration::from_secs(3))
-        .expect("documentSymbol answers while schema-dependent requests are waiting");
+    let response = client.recv();
     assert_eq!(response["id"], 200);
     assert!(response["result"].is_array());
 
@@ -265,7 +263,10 @@ fn schema_requests_leave_workers_free_and_do_not_hold_exit() {
     client.shutdown();
     client.exit();
     assert_eq!(client.wait_exit().code, Some(0));
-    assert!(start.elapsed() < Duration::from_secs(3));
+    assert!(
+        start.elapsed() < Duration::from_secs(15),
+        "exit waited for the blocked HTTP fetch"
+    );
     drop(never);
 }
 

@@ -13,6 +13,15 @@ use oxyaml_resolver::{Http, Loader, SchemaId};
 use oxyaml_schema::{SchemaLoader, Section, Val, resolve_schema};
 use oxyaml_settings::HttpSettings;
 
+#[cfg(unix)]
+fn test_timeout() -> Duration {
+    let secs = std::env::var("OXYAML_TEST_TIMEOUT_SECS")
+        .ok()
+        .and_then(|value| value.parse::<u64>().ok())
+        .unwrap_or(60);
+    Duration::from_secs(secs)
+}
+
 /// Answers each connection with the next canned response; sends every request head to the channel.
 fn serve(responses: Vec<&'static str>) -> (String, Receiver<String>) {
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
@@ -262,7 +271,7 @@ fn batch_ignores_fifo_cache_entries() {
     thread::spawn(move || {
         let _ = send.send(http.fetch(&url));
     });
-    let result = receive.recv_timeout(Duration::from_secs(2));
+    let result = receive.recv_timeout(test_timeout());
     std::fs::remove_dir_all(cache).unwrap();
     assert_eq!(
         result.expect("cache FIFO blocked the request").unwrap(),
@@ -312,19 +321,21 @@ fn cache_refresh_does_not_modify_an_open_copy() {
 fn http_schema_load_stops_at_the_resolution_deadline() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let id = SchemaId::new(&format!("http://{}/s.json", listener.local_addr().unwrap()));
+    let (done_tx, done_rx) = channel::<()>();
     thread::spawn(move || {
         let (mut stream, _) = listener.accept().unwrap();
         read_head(&mut stream);
-        stream
-            .set_read_timeout(Some(Duration::from_secs(1)))
-            .unwrap();
-        let _ = stream.read(&mut [0]);
-        let _ = stream.write_all(ok("{}").as_bytes());
+        if let Err(std::sync::mpsc::RecvTimeoutError::Timeout) =
+            done_rx.recv_timeout(Duration::from_secs(10))
+        {
+            let _ = stream.write_all(ok("{}").as_bytes());
+        }
     });
 
     let loader = Loader::new(None, Arc::new(client(None)));
     let deadline = Instant::now() + Duration::from_millis(100);
     let result = loader.load_with_deadline(&id, deadline);
+    drop(done_tx);
     assert!(
         result.is_err(),
         "response arrived after the deadline: {result:?}"

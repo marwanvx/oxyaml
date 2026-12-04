@@ -4,7 +4,7 @@
 mod common;
 
 use std::process::Command;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use common::{Client, INTERNAL_ERROR, editor_capabilities};
 use serde_json::{Value, json};
@@ -263,16 +263,12 @@ fn background_task_does_not_block_other_requests() {
 fn shutdown_while_a_background_task_runs_exits_cleanly() {
     let mut client = Client::spawn(&["--stdio"]);
     client.start();
-    client.send(&json!({"jsonrpc": "2.0", "id": 100, "method": "oxyaml/test/block", "params": {}}));
+    // Block longer than `common::timeout()` so exit would time out if it waited for the task.
+    client.send(&json!({"jsonrpc": "2.0", "id": 100, "method": "oxyaml/test/block", "params": {"timeoutMs": 120_000}}));
     let response = client.shutdown();
     assert_eq!(response["result"], Value::Null);
     client.exit();
-    let started = Instant::now();
     assert_eq!(client.wait_exit().code, Some(0));
-    assert!(
-        started.elapsed() < Duration::from_secs(5),
-        "exit waited for the blocked task"
-    );
 }
 
 #[test]
