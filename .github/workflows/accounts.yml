@@ -1,0 +1,49 @@
+name: Check publishing accounts
+
+# Manual check that the publishing secrets work, without publishing anything. Also creates the
+# Open VSX namespace on its first run. Run it after rotating a token.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: npm token
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test -n "$NPM_TOKEN" || { echo "::error::NPM_TOKEN is not set"; exit 1; }
+          echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > ~/.npmrc
+          echo "npm user: $(npm whoami)"
+      - name: Open VSX token and namespace
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          test -n "$OVSX_PAT" || { echo "::error::OVSX_PAT is not set"; exit 1; }
+          publisher=$(curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/editors/vscode/package.json | node -pe 'JSON.parse(require("fs").readFileSync(0)).publisher')
+          if curl -fsS "https://open-vsx.org/api/$publisher" >/dev/null; then
+            echo "Open VSX namespace $publisher exists"
+          else
+            npx -y ovsx@1.4.0 create-namespace "$publisher" -p "$OVSX_PAT"
+          fi
+          npx -y ovsx@1.4.0 verify-pat "$publisher" -p "$OVSX_PAT"
+      - name: Homebrew tap token
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          test -n "$TAP_TOKEN" || { echo "::error::HOMEBREW_TAP_TOKEN is not set"; exit 1; }
+          git ls-remote "https://x-access-token:$TAP_TOKEN@github.com/${GITHUB_REPOSITORY_OWNER}/homebrew-tap.git" HEAD
+      - name: VS Code Marketplace token
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then echo "::warning::VSCE_PAT is not set: VSIX files are uploaded by hand"; exit 0; fi
+          publisher=$(curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/editors/vscode/package.json | node -pe 'JSON.parse(require("fs").readFileSync(0)).publisher')
+          npx -y @vscode/vsce@4.1.1 verify-pat "$publisher" -p "$VSCE_PAT"
