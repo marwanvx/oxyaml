@@ -1,12 +1,15 @@
 [package]
 name = "oxyaml_syntax"
-description = "YAML parsing: lossless tree with byte ranges, multi-document, YAML 1.1/1.2, custom tags; `LineIndex` for line/column and UTF-16 conversion."
+description = "Internal crate of oxyaml; no stable API."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish = false
+readme.workspace = true
+include.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [lints]
 workspace = true

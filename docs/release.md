@@ -4,7 +4,8 @@ Releases are built with `cargo-dist` (`dist-workspace.toml`) and `maturin` (`pyp
 
 ## Cutting a release
 
-1. On a release branch, run `cargo xtask release X.Y.Z`. Fill in the new entries in
+1. On a release branch, run `cargo xtask release X.Y.Z` to update the workspace version,
+   internal crate dependency pins, and other release pins. Fill in the new entries in
    `CHANGELOG.md` and `editors/vscode/CHANGELOG.md`.
 2. Commit the changes, push the branch, and open a PR against `main`.
 3. Merge the PR and confirm [CI](../.github/workflows/ci.yml) passes on the merged commit.
@@ -55,7 +56,8 @@ Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against th
 
 Starts on dispatch from `release.yml` for a stable release, on a non-prerelease `release: [published]` event, or on manual dispatch with a `tag`.
 It publishes to the VS Code Marketplace and Open VSX (one VSIX per platform, built from the release binaries), npm
-(`@marwanvx/oxyaml` from `oxyaml-npm-package.tar.gz`) and the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`).
+(`@marwanvx/oxyaml` from `oxyaml-npm-package.tar.gz`), the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`),
+and crates.io (the binary crate and its six internal crates in dependency order).
 The npm job applies the scope to legacy release assets, fixes Windows extraction in the generated installer, and publishes the package publicly.
 Install with `npm install -g @marwanvx/oxyaml` and run `oxyaml`.
 The VSIX files are also attached to the release. The VS Code Marketplace uses
@@ -63,6 +65,13 @@ The VSIX files are also attached to the release. The VS Code Marketplace uses
 with a policy for `marwanvx/oxyaml` and `publish.yml`. Repository secrets are `OVSX_PAT`, `NPM_TOKEN` and
 `HOMEBREW_TAP_TOKEN` (fine-grained token with Contents read/write on the tap repository).
 PyPI uses Trusted Publishing from `release.yml`.
+
+Set the repository secret `CARGO_REGISTRY_TOKEN` to a crates.io token that can publish new crates
+for the first crates.io release. The job checks out the selected release tag, so the first publish
+requires a stable tag with the publishable manifests. It warns and skips if the secret is unset
+and skips versions that already exist on crates.io. The first run may pause between crates to
+respect the [crates.io rate limits](https://crates.io/docs/rate-limits). After each crate's first publish,
+[crates.io Trusted Publishing](https://crates.io/docs/trusted-publishing) can replace the token.
 
 ## Zed registry submission
 

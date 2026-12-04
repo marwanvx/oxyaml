@@ -690,10 +690,10 @@ mod tests {
     /// yls `test/flow-style-rewriter.test.ts`.
     #[test]
     fn yls_flow_style_rewriter() {
-        let cases: Vec<Value> = serde_json::from_str(include_str!(
-            "../../tests/fixtures/code_actions/flow-style-rewriter.json"
-        ))
-        .unwrap();
+        let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/fixtures/code_actions/flow-style-rewriter.json");
+        let fixture = std::fs::read_to_string(fixture).unwrap();
+        let cases: Vec<Value> = serde_json::from_str(&fixture).unwrap();
         for case in cases {
             let input = case["input"].as_str().unwrap();
             let offset = case["offset"].as_u64().unwrap().try_into().unwrap();

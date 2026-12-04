@@ -1,12 +1,15 @@
 [package]
 name = "oxyaml_ide"
-description = "Editor features over a document and its schemas: diagnostics, completion, hover, symbols, folding, selection, links, anchors, rename, formatting, on-type formatting, code actions, code lens."
+description = "Internal crate of oxyaml; no stable API."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish = false
+readme.workspace = true
+include.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [lints]
 workspace = true

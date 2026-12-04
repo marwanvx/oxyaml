@@ -3,13 +3,26 @@ name = "oxyaml"
 description = "Fast YAML language server and checker in Rust. Drop-in replacement for yaml-language-server: same settings, no Node.js."
 keywords = ["yaml", "lsp", "language-server", "json-schema", "kubernetes"]
 categories = ["development-tools", "command-line-utilities", "text-editors"]
-homepage = "https://github.com/marwanvx/oxyaml"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish = false
+readme = "README.md"
+include.workspace = true
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }{ archive-suffix }"
+pkg-fmt = "txz"
+bin-dir = "{ name }-{ target }/{ bin }{ binary-ext }"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
+bin-dir = "{ bin }{ binary-ext }"
+
+[package.metadata.binstall.overrides.aarch64-pc-windows-msvc]
+pkg-fmt = "zip"
+bin-dir = "{ bin }{ binary-ext }"
 
 [lints.rust]
 unsafe_code = "deny"
@@ -55,10 +68,13 @@ edition = "2024"
 rust-version = "1.100"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/marwanvx/oxyaml"
+readme = "crates/README.md"
+include = ["/src", "/Cargo.toml", "/README.md", "/LICENSE-*", "!**/*.snap"]
+keywords = ["yaml", "lsp", "language-server"]
+categories = ["development-tools"]
 
-# Internal crates are added here as `oxyaml_x = { path = "crates/oxyaml_x" }` once another crate uses them
-# (cargo warns on unused ones);
-# the intended graph is in docs/ARCHITECTURE.md. External dependencies are added by the change
+# Internal crates are listed once another crate uses them. The dependency graph is in
+# docs/ARCHITECTURE.md. External dependencies are added by the change
 # that first needs them, with the version chosen in docs/ARCHITECTURE.md "Dependencies".
 [workspace.dependencies]
 bumpalo = { version = "3.20", features = ["collections"] }
@@ -88,13 +104,13 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 ureq = { version = "3", features = ["platform-verifier"] }
 url = "2"
 
-# Internal crates
-oxyaml_ide = { path = "crates/oxyaml_ide" }
-oxyaml_resolver = { path = "crates/oxyaml_resolver" }
-oxyaml_schema = { path = "crates/oxyaml_schema" }
-oxyaml_syntax = { path = "crates/oxyaml_syntax" }
-oxyaml_server = { path = "crates/oxyaml_server" }
-oxyaml_settings = { path = "crates/oxyaml_settings" }
+# Internal crates are pinned to workspace.package.version for crates.io.
+oxyaml_ide = { path = "crates/oxyaml_ide", version = "=1.0.0" }
+oxyaml_resolver = { path = "crates/oxyaml_resolver", version = "=1.0.0" }
+oxyaml_schema = { path = "crates/oxyaml_schema", version = "=1.0.0" }
+oxyaml_syntax = { path = "crates/oxyaml_syntax", version = "=1.0.0" }
+oxyaml_server = { path = "crates/oxyaml_server", version = "=1.0.0" }
+oxyaml_settings = { path = "crates/oxyaml_settings", version = "=1.0.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

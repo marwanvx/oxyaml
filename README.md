@@ -3,6 +3,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/marwanvx/oxyaml/ci.yml?branch=main&label=CI)](https://github.com/marwanvx/oxyaml/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/marwanvx/oxyaml)](https://github.com/marwanvx/oxyaml/releases/latest)
 [![MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+[![crates.io](https://img.shields.io/crates/v/oxyaml)](https://crates.io/crates/oxyaml)
 [![PyPI](https://img.shields.io/pypi/v/oxyaml)](https://pypi.org/project/oxyaml/)
 [![npm](https://img.shields.io/npm/v/%40marwanvx%2Foxyaml)](https://npmjs.com/package/@marwanvx/oxyaml)
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/marwanvx.oxyaml)](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml)
@@ -53,7 +54,7 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 | npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
 | PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
 | WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
-| Cargo | `cargo install --locked --git https://github.com/marwanvx/oxyaml --tag v1.0.0 oxyaml` using the [pinned Rust toolchain](rust-toolchain.toml). |
+| Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
 | Prebuilt archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
 
 ## Editor setup
