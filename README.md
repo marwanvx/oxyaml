@@ -19,6 +19,8 @@ settings, same schemas, no Node.js, and up to 400× faster edits with 15× less 
 
 <img alt="oxyaml check finds a misspelled runs-on key, a wrong type and a YAML syntax error" src="docs/assets/check-demo.png" width="760">
 
+[Website](https://oxyaml.velixsoft.net)
+
 ## Benchmarks
 
 <picture>
@@ -75,23 +77,34 @@ explicitly. See the [behaviour differences](docs/DIFFERENCES.md).
 
 ## Command line
 
+### Usage
+
 Run `oxyaml check [PATH...]` to validate files or directories. With no paths, it checks the
 current directory. For all options, run `oxyaml check --help`.
 
 ```sh
 oxyaml check .
-oxyaml check --format json .github/workflows
-oxyaml check --format sarif . > oxyaml.sarif
 ```
 
 The checker uses the nearest `.oxyaml.toml` in the current directory or its parents. Pass
-`--config <FILE>` to select a file explicitly. The default output format is `text`.
+`--config <FILE>` to select a file explicitly.
+
+### Exit codes
 
 | Exit code | Meaning |
 | --- | --- |
 | `0` | No errors. Warnings alone pass. |
 | `1` | Validation errors or a check failure, such as an unreadable input or invalid config. |
 | `2` | Invalid command-line arguments to `check`. |
+
+### Output formats
+
+The default output format is `text`. Use `--format` to select JSON or SARIF.
+
+```sh
+oxyaml check --format json .github/workflows
+oxyaml check --format sarif . > oxyaml.sarif
+```
 
 ## CI
 

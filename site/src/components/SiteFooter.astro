@@ -1,0 +1,35 @@
+---
+import { kofi, repository } from '../lib/project.mjs';
+const links = [
+  { title: 'Product', links: [
+    ['Install', '/docs/installation/'], ['Docs', '/docs/introduction/'], ['Benchmarks', '/docs/benchmarks/'],
+    ['Changelog', `${repository}/releases`], ['Roadmap', `${repository}/issues?q=label%3Aroadmap`],
+  ] },
+  { title: 'Community', links: [
+    ['GitHub', repository], ['Discussions', `${repository}/discussions`],
+    ['Report a bug', `${repository}/issues/new?template=bug.yml`],
+    ['Security policy', `${repository}/blob/main/SECURITY.md`],
+    ['Contributing', `${repository}/blob/main/CONTRIBUTING.md`],
+  ] },
+  { title: 'Support', links: [
+    ['Ko-fi', kofi], ['Sponsor via GitHub', `${repository}/?sponsor=1`],
+  ] },
+];
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="" /> oxyaml</a>
+    {links.map(({ title, links }) => (
+      <div>
+        <h2>{title}</h2>
+        <ul>{links.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul>
+      </div>
+    ))}
+    <div class="footer-meta">
+      <span>Made by Marwan · <a href="https://velixsoft.net">velixsoft.net</a></span>
+      <span>MIT OR Apache-2.0</span>
+      <span>© {new Date().getUTCFullYear()}</span>
+    </div>
+  </div>
+</footer>
