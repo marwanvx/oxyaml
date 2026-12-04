@@ -64,14 +64,32 @@ jobs:
             echo "::warning::VSCE_PAT is not set: upload the VSIX files from the release to the Marketplace by hand"
             exit 0
           fi
-          npx vsce publish --packagePath dist/*.vsix
+          for vsix in dist/*.vsix; do
+            if output=$(npx vsce publish --packagePath "$vsix" 2>&1); then
+              printf '%s\n' "$output"
+            elif [[ "$output" == *"already exists"* ]]; then
+              echo "::notice::$vsix is already published to the VS Code Marketplace"
+            else
+              printf '%s\n' "$output" >&2
+              exit 1
+            fi
+          done
       - name: Publish to Open VSX
         working-directory: editors/vscode
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
           test -n "$OVSX_PAT" || { echo "::error::secret OVSX_PAT is not set"; exit 1; }
-          for vsix in dist/*.vsix; do npx -y ovsx@1.4.0 publish "$vsix" -p "$OVSX_PAT"; done
+          for vsix in dist/*.vsix; do
+            if output=$(npx -y ovsx@1.4.0 publish "$vsix" -p "$OVSX_PAT" 2>&1); then
+              printf '%s\n' "$output"
+            elif [[ "$output" == *"is already published"* ]]; then
+              echo "::notice::$vsix is already published to Open VSX"
+            else
+              printf '%s\n' "$output" >&2
+              exit 1
+            fi
+          done
 
   npm:
     name: npm
@@ -92,6 +110,11 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          package=$(node -p 'const { name, version } = require("./package.json"); name + "@" + version')
+          if published_version=$(npm view "$package" version 2>/dev/null) && [ "$published_version" = "${package##*@}" ]; then
+            echo "::notice::$package is already published to npm"
+            exit 0
+          fi
           test -n "$NODE_AUTH_TOKEN" || { echo "::error::secret NPM_TOKEN is not set"; exit 1; }
           npm publish --access public
 
