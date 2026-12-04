@@ -38,7 +38,7 @@ Runs automatically on `release: [published]` or manually via `workflow_dispatch`
 
 ### [`.github/workflows/bench-gate.yml`](../.github/workflows/bench-gate.yml)
 
-Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against the budgets in [docs/PLAN.md](PLAN.md#performance-budgets).
+Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against the budgets in [docs/benchmarks.md](benchmarks.md#performance-budgets).
 
 ## Zed registry submission
 

@@ -62,7 +62,6 @@ jobs:
           node-version: 24
       # The harness itself: identical recordings match, a changed value is a REGRESSION.
       - run: node tools/parity/run.mjs --self-test
-      - run: OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.2.0 validate --all --strict
       # Release build: the debug build needs over 10 s for some schemas and the replay timeout turns that into misses.
       - run: cargo build --release --bin oxyaml
       - run: node tools/parity/run.mjs --set all --replay --check -- target/release/oxyaml --stdio
@@ -79,11 +78,11 @@ jobs:
         with:
           name: parity-report
           path: tools/parity/out/report.md
-      # Corpus-wide Rust tests kept out of cargo xtask ci (AGENTS.md "Agents and cost").
+      # Corpus-wide Rust tests kept out of cargo xtask ci (fast local runs).
       - run: cargo test -p oxyaml_syntax -- --ignored
       - run: npm ci --prefix tools/oracle
       - run: cargo test -p oxyaml_schema -- --ignored
-  # Instruction-count regression guard (docs/PLAN.md "Performance budgets"): benchmarks the base
+  # Instruction-count regression guard: benchmarks the base
   # commit, then the head, and fails when Ir of any benchmark grew by more than 5%.
   bench:
     runs-on: ubuntu-latest

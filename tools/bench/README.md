@@ -21,8 +21,8 @@ node tools/bench/drive.mjs --init-only tools/bench/results/big.yaml tools/bench/
 each. `sample` and `badEdit` come from the first session. `--init-only` measures only `initMs` and
 `peakRssMB` for servers that lack diagnostics, completion, or hover.
 
-Baseline numbers and the machine they came from are in ../../STATUS.md. Every number there names
-the command that produced it.
+Measured numbers, the machines they came from and the commands are in
+[docs/benchmarks.md](../../docs/benchmarks.md).
 
 ## Release budget gate
 
@@ -36,10 +36,10 @@ node tools/bench/gate.mjs --self-test
 ```
 
 `gate.mjs` runs `drive.mjs --runs 5` on each generated file. It prints the median and its
-[PLAN.md budget](../../docs/PLAN.md#performance-budgets) for startup, warm open, edit, completion,
+[budget](../../docs/benchmarks.md#performance-budgets) for startup, warm open, edit, completion,
 hover, and peak RSS. It exits 1 and names every file and metric that misses its budget.
 Parse-only and `oxyaml check` use separate benchmarks and appear as “not gated here”. Pass
-`--plan path/to/PLAN.md` before `--` to test different budgets, or `--json report.json` to save
+`--budgets path/to/file.md` before `--` to test different budgets, or `--json report.json` to save
 the measurements and budgets alongside the printed table. `--self-test` checks the table parser
 without starting a server.
 

@@ -30,7 +30,6 @@ pub fn check() -> bool {
     deps_table(&root, &mut errors);
     differences_tests(&root, &mut errors);
     lsp_method_literals(&root, &mut errors);
-    stale_change_paths(&root, &mut errors);
     actions_pinned(&root, &mut errors);
     no_test_requests_in_release(&root, &mut errors);
     let skipped = optional_tools(&root, &mut errors);
@@ -196,8 +195,6 @@ struct DiffRow {
     line: usize,
     module: String,
     function: String,
-    planned: bool,
-    milestone: Option<char>,
 }
 
 fn differences_rows(markdown: &str) -> Vec<DiffRow> {
@@ -217,42 +214,20 @@ fn differences_rows(markdown: &str) -> Vec<DiffRow> {
         else {
             continue;
         };
-        let milestone = test
-            .find("(M")
-            .and_then(|at| test[at + 2..].chars().next().filter(char::is_ascii_digit));
         rows.push(DiffRow {
             line: index + 1,
             module: module.to_owned(),
             function: function.to_owned(),
-            planned: test.starts_with("test:"),
-            milestone,
         });
     }
     rows
 }
 
 fn differences_tests(root: &Path, errors: &mut Vec<String>) {
-    let archive: Vec<String> = fs::read_dir(root.join("openspec/changes/archive"))
-        .into_iter()
-        .flatten()
-        .flatten()
-        .map(|e| e.file_name().to_string_lossy().into_owned())
-        .collect();
     let mut tests = walk(root, "crates", ".rs");
     tests.extend(walk(root, "tests", ".rs"));
     for row in differences_rows(&read(root, "docs/DIFFERENCES.md")) {
         let at = format!("docs/DIFFERENCES.md:{}", row.line);
-        if row.planned {
-            if let Some(x) = row.milestone
-                && archive.iter().any(|name| name.contains(&format!("-m{x}-")))
-            {
-                errors.push(format!(
-                    "{at}: planned test for archived milestone M{x}; write `{}::{}` and drop the `test:` prefix",
-                    row.module, row.function
-                ));
-            }
-            continue;
-        }
         let test_path = format!("tests/{}.rs", row.module);
         let suffix = format!("/{test_path}");
         let needle = format!("fn {}(", row.function);
@@ -295,52 +270,6 @@ fn lsp_method_literals(root: &Path, errors: &mut Vec<String>) {
                     "{rel}:{}: string literal \"{prefix}...\"; use the gen-lsp-types enum or constant instead of a method name literal",
                     index + 1
                 ));
-            }
-        }
-    }
-}
-
-// ---- 4. stale change paths
-
-/// Names after `openspec/changes/` in a line (skips `archive` and placeholders like `<name>`).
-fn change_names(line: &str) -> Vec<&str> {
-    const MARK: &str = "openspec/changes/";
-    let mut out = Vec::new();
-    let mut rest = line;
-    while let Some(at) = rest.find(MARK) {
-        rest = &rest[at + MARK.len()..];
-        let end = rest
-            .find(|c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'))
-            .unwrap_or(rest.len());
-        let name = &rest[..end];
-        if !name.is_empty() && name != "archive" {
-            out.push(name);
-        }
-    }
-    out
-}
-
-fn stale_change_paths(root: &Path, errors: &mut Vec<String>) {
-    let listing = Command::new("git")
-        .args(["ls-files", "*.md"])
-        .current_dir(root)
-        .output();
-    let Ok(listing) = listing else {
-        errors.push("git ls-files failed; install git".to_owned());
-        return;
-    };
-    for rel in String::from_utf8_lossy(&listing.stdout).lines() {
-        if rel.starts_with("openspec/changes/archive/") {
-            continue;
-        }
-        for (index, line) in read(root, rel).lines().enumerate() {
-            for name in change_names(line) {
-                if !root.join("openspec/changes").join(name).is_dir() {
-                    errors.push(format!(
-                        "{rel}:{}: `openspec/changes/{name}` does not exist; it was archived or renamed, point at openspec/changes/archive/<date>-{name} or remove the reference",
-                        index + 1
-                    ));
-                }
             }
         }
     }
@@ -474,16 +403,14 @@ mod tests {
     }
 
     #[test]
-    fn differences_rows_parse_module_function_state_and_milestone() {
-        let md = "| # | Area | Test |\n|---|---|---|\n| 1 | a | b | `m::f` (M0 5.4) |\n| 2 | a | b | test: `d::g` (M1 2.2) |\n";
+    fn differences_rows_parse_module_and_function() {
+        let md = "| # | Area | Test |\n|---|---|---|\n| 1 | a | b | `m::f` |\n| 2 | a | b | `d::g`, `d::h` |\n";
         let rows = differences_rows(md);
         assert_eq!(rows.len(), 2);
         assert_eq!(
             (rows[0].module.as_str(), rows[0].function.as_str()),
             ("m", "f")
         );
-        assert!(!rows[0].planned && rows[1].planned);
-        assert_eq!(rows[1].milestone, Some('1'));
         assert_eq!(rows[1].line, 4);
     }
 
@@ -513,11 +440,5 @@ mod tests {
         assert_eq!(lsp_literal("f(\"$/cancelRequest\")"), Some("$/"));
         assert_eq!(lsp_literal("    // \"window/logMessage\""), None);
         assert_eq!(lsp_literal("let s = \"a textDocument/b\";"), None);
-    }
-
-    #[test]
-    fn change_names_skip_archive_and_placeholders() {
-        let line = "see openspec/changes/m1-syntax and openspec/changes/archive/x and openspec/changes/<name>/";
-        assert_eq!(change_names(line), ["m1-syntax"]);
     }
 }
