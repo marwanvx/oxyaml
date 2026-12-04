@@ -1,0 +1,76 @@
+---
+import data from '../../../docs/assets/benchmarks.json';
+const cases = [['big', data.big], ['small', data.small]] as const;
+const metrics = [
+  { key: 'edit', label: 'Edit → diagnostics', unit: 'ms', suffix: 'faster' },
+  { key: 'open', label: 'Warm open → diagnostics', unit: 'ms', suffix: 'faster' },
+  { key: 'rss', label: 'Peak memory', unit: 'MB', suffix: 'less' },
+] as const;
+const format = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+---
+
+<oxyaml-bench class="bench">
+  <div class="section-top">
+    <div>
+      <p class="eyebrow">Benchmarks</p>
+      <h2 id="benchmarks">From edit to diagnostics</h2>
+    </div>
+    <fieldset class="bench-controls" hidden>
+      <legend class="sr-only">YAML file size</legend>
+      {cases.map(([id, test], index) => (
+        <label><input class="sr-only" type="radio" name="benchmark-file" value={id} checked={index === 0} />
+          <span>{format.format(test.lines)} lines</span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+  <div class="bench-legend">
+    <span><i></i> oxyaml</span><span><i></i> yaml-language-server</span>
+  </div>
+  {cases.map(([id, test]) => (
+    <div class="bench-set" data-bench={id} hidden={id === 'small'}>
+      <h3 class="file-size">{format.format(test.lines)} lines</h3>
+      <dl class="bench-grid">
+        {metrics.map(({ key, label, unit, suffix }) => {
+          const ours = test.oxyaml[key];
+          const theirs = test.yls[key];
+          return (
+            <div class="bench-metric">
+              <dt>{label}</dt>
+              <dd>
+                <div class="bench-result">
+                  <strong><span class="sr-only">oxyaml </span>{format.format(ours)} <small>{unit}</small></strong>
+                  <span>{Math.round(theirs / ours)}× {suffix}</span>
+                </div>
+                <div class="bench-bar" aria-hidden="true"><i style={`--share: ${100 * ours / theirs}%`}></i></div>
+                <div class="bench-bar baseline" aria-hidden="true"><i></i></div>
+                <div class="bench-reference"><span class="sr-only">yaml-language-server </span>{format.format(theirs)} {unit}</div>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  ))}
+  <p class="bench-note">Measured on GitHub Actions with the same YAML files and schema. <a href="/docs/benchmarks/">See methodology and results <span aria-hidden="true">↗</span></a></p>
+</oxyaml-bench>
+
+<script>
+  class BenchmarkPicker extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector('fieldset');
+      if (!controls) return;
+      const sets = this.querySelectorAll<HTMLElement>('[data-bench]');
+      const update = () => {
+        const active = controls.querySelector<HTMLInputElement>('input:checked')?.value;
+        for (const set of sets) set.hidden = set.dataset.bench !== active;
+      };
+      controls.addEventListener('change', update);
+      update();
+      controls.hidden = false;
+      this.classList.add('interactive');
+    }
+  }
+
+  customElements.define('oxyaml-bench', BenchmarkPicker);
+</script>

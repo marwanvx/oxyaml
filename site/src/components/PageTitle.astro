@@ -1,0 +1,16 @@
+---
+import Copy from './Copy.astro';
+import { marketplace } from '../lib/project.mjs';
+const { id, entry } = Astro.locals.starlightRoute;
+---
+
+{id.startsWith('docs/') && <h1 id="_top" tabindex="-1">{entry.data.title}</h1>}
+{id.startsWith('docs/') && entry.body && (
+  <div class="doc-actions">
+    <Copy label="Copy as Markdown" source={entry.body} />
+    <a class="copy-button" href={`/${id}.md`}>View as Markdown <span aria-hidden="true">↗</span></a>
+  </div>
+)}
+{id === 'docs/editors/vscode' && <p class="editor-install">
+  <a class="button primary" href={marketplace}>Install from Marketplace <span aria-hidden="true">↗</span></a>
+</p>}

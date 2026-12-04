@@ -6,7 +6,7 @@
 
 ## Prerequisites
 
-[Install oxyaml](../../README.md#install) and make sure `oxyaml` is on your `PATH`.
+[Install oxyaml](../../README.md#installation) and make sure `oxyaml` is on your `PATH`.
 Install the [LSP](https://packagecontrol.io/packages/LSP) package from Package Control.
 
 ## Option 1: Standalone `LSP` client config (no Node.js / no `LSP-yaml`)
