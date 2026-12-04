@@ -5,6 +5,12 @@ All notable changes to the `oxyaml` VS Code extension are documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this extension
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1]
+
+### Changed
+
+- Bundles oxyaml 1.0.1. No extension changes.
+
 ## [1.0.0]
 
 ### Added
