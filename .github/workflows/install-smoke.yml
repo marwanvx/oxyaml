@@ -88,11 +88,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install -g "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml-npm-package.tar.gz"
+          archive="$RUNNER_TEMP/oxyaml-npm-package.tar.gz"
+          npm_dir="$RUNNER_TEMP/npm-package"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+            "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml-npm-package.tar.gz"
+          node tools/release/prepare-npm.mjs "$archive" "$npm_dir"
+          npm_tarball=$(npm pack "$npm_dir" --pack-destination "$RUNNER_TEMP" --quiet)
+          npm install -g "$RUNNER_TEMP/$npm_tarball"
           npm_bin="$(npm prefix -g)/bin/oxyaml"
           test -e "$npm_bin"
           "$RUNNER_TEMP/verify.sh" "$npm_bin"
-          npm uninstall -g oxyaml
+          npm uninstall -g @marwanvx/oxyaml
       - name: Smoke test Homebrew formula
         if: runner.os == 'macOS'
         shell: bash
@@ -100,13 +106,15 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
           set -euo pipefail
-          curl --proto '=https' --tlsv1.2 -fsSL -o "$RUNNER_TEMP/oxyaml.rb" \
+          tap=marwanvx/release-smoke
+          brew tap-new --no-git "$tap"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$(brew --repository "$tap")/Formula/oxyaml.rb" \
             "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml.rb"
-          brew install --formula "$RUNNER_TEMP/oxyaml.rb"
+          brew install --formula "$tap/oxyaml"
           brew_bin="$(brew --prefix)/bin/oxyaml"
           test -x "$brew_bin"
           "$RUNNER_TEMP/verify.sh" "$brew_bin"
-          brew uninstall oxyaml
+          brew uninstall "$tap/oxyaml"
       - name: Smoke test pip wheel (if attached)
         shell: bash
         env:
@@ -165,6 +173,7 @@ jobs:
             throw "Expected version '$($env:EXPECTED_VERSION)', got '$versionOut' (exit $LASTEXITCODE)"
           }
           $badFile = Join-Path $env:RUNNER_TEMP 'bad.yaml'
+          $PSNativeCommandUseErrorActionPreference = $false
           $checkOut = (& oxyaml check $badFile 2>&1 | Out-String)
           $checkExit = $LASTEXITCODE
           Write-Host $checkOut
@@ -174,6 +183,7 @@ jobs:
           if ($checkOut -notmatch 'Flow sequence') {
             throw "Expected oxyaml check output to name the syntax error, got: $checkOut"
           }
+          exit 0
           '@ | Set-Content -Path (Join-Path $env:RUNNER_TEMP 'verify.ps1') -Encoding utf8
       - name: Smoke test PowerShell installer
         run: |
@@ -195,13 +205,20 @@ jobs:
       - name: Smoke test npm package
         run: |
           $ErrorActionPreference = 'Stop'
-          npm install -g "https://github.com/${{ github.repository }}/releases/download/$($env:RELEASE_TAG)/oxyaml-npm-package.tar.gz"
+          $archive = Join-Path $env:RUNNER_TEMP 'oxyaml-npm-package.tar.gz'
+          $npmDir = Join-Path $env:RUNNER_TEMP 'npm-package'
+          Invoke-WebRequest "https://github.com/${{ github.repository }}/releases/download/$($env:RELEASE_TAG)/oxyaml-npm-package.tar.gz" -OutFile $archive
+          node tools/release/prepare-npm.mjs $archive $npmDir
+          if ($LASTEXITCODE -ne 0) { throw "npm package preparation failed with exit $LASTEXITCODE" }
+          $npmTarball = npm pack $npmDir --pack-destination $env:RUNNER_TEMP --quiet
+          if ($LASTEXITCODE -ne 0) { throw "npm pack failed with exit $LASTEXITCODE" }
+          npm install -g (Join-Path $env:RUNNER_TEMP $npmTarball)
           if ($LASTEXITCODE -ne 0) { throw "npm install failed with exit $LASTEXITCODE" }
           $npmPrefix = (npm prefix -g).Trim()
           try {
             & (Join-Path $env:RUNNER_TEMP 'verify.ps1') -ExpectedPrefix $npmPrefix
           } finally {
-            npm uninstall -g oxyaml
+            npm uninstall -g '@marwanvx/oxyaml'
           }
       - name: Smoke test pip wheel (if attached)
         env:

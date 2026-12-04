@@ -41,7 +41,7 @@ see [GitHub Releases](https://github.com/marwanvx/oxyaml/releases).
 | Shell (Linux or macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
 | PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
 | Homebrew | `brew install marwanvx/tap/oxyaml` once the tap is published |
-| npm | `npm install -g oxyaml` once the package is published |
+| npm | `npm install -g @marwanvx/oxyaml` once the package is published |
 | PyPI | `pip install oxyaml` or `uvx oxyaml check` once the package is published |
 | WinGet | `winget install --id marwanvx.oxyaml --exact` once the package is listed |
 | VS Code | Look for `marwanvx.oxyaml` in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml) or [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml) once listed. You can also [build a VSIX](editors/vscode/README.md#development-and-packaging) and use **Install from VSIX** in Extensions. |

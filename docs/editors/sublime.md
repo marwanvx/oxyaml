@@ -6,7 +6,8 @@
 
 ## Prerequisites
 
-Make sure `oxyaml` is on your `PATH` (for example, after `cargo build --release` or `cargo install --path .`), and install the [LSP](https://packagecontrol.io/packages/LSP) package from Package Control.
+[Install oxyaml](../../README.md#install) and make sure `oxyaml` is on your `PATH`.
+Install the [LSP](https://packagecontrol.io/packages/LSP) package from Package Control.
 
 ## Option 1: Standalone `LSP` client config (no Node.js / no `LSP-yaml`)
 

@@ -32,8 +32,8 @@ Releases are built with `cargo-dist` (`dist-workspace.toml`) and `maturin` (`pyp
 
 Runs automatically on `release: [published]` or manually via `workflow_dispatch` with a `tag` input across `ubuntu-latest`, `ubuntu-24.04-arm`, `macos-latest`, and `windows-latest`:
 
-- `unix`: tests `oxyaml-installer.sh`, `oxyaml-npm-package.tar.gz`, `oxyaml.rb` on macOS, and attached `.whl` files via `pip install --no-index` (skips with a notice if no wheels are attached to the GitHub Release; never falls back to PyPI).
-- `windows`: tests `oxyaml-installer.ps1`, `oxyaml-npm-package.tar.gz`, attached `.whl` files (same `--no-index` rule), and a generated `winget` manifest set.
+- `unix`: tests `oxyaml-installer.sh`, `@marwanvx/oxyaml` packed from the release asset, `oxyaml.rb` from a local tap on macOS, and attached `.whl` files via `pip install --no-index` (skips with a notice if no wheels are attached to the GitHub Release; never falls back to PyPI).
+- `windows`: tests `oxyaml-installer.ps1`, the same scoped npm package, attached `.whl` files (same `--no-index` rule), and a generated `winget` manifest set.
 - Each installer must pass `oxyaml --version` (matching the tag version) and `oxyaml check` on a YAML file with a syntax error (non-zero exit naming the error).
 
 ### [`.github/workflows/bench-gate.yml`](../.github/workflows/bench-gate.yml)
@@ -44,7 +44,9 @@ Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against th
 
 Runs when a non-prerelease GitHub Release is published (or by `workflow_dispatch` with a `tag`):
 VS Code Marketplace and Open VSX (one VSIX per platform, built from the release binaries), npm
-(`oxyaml-npm-package.tar.gz`) and the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`).
+(`@marwanvx/oxyaml` from `oxyaml-npm-package.tar.gz`) and the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`).
+The npm job applies the scope to legacy release assets and publishes the package publicly.
+Install with `npm install -g @marwanvx/oxyaml` and run `oxyaml`.
 The VSIX files are also attached to the release; without `VSCE_PAT` the Marketplace step only warns, and the files are
 uploaded by hand at https://marketplace.visualstudio.com/manage. Repository secrets: `VSCE_PAT` (optional), `OVSX_PAT`, `NPM_TOKEN`, `HOMEBREW_TAP_TOKEN` (fine-grained token with
 Contents read/write on the tap repository). PyPI needs no secret: it uses Trusted Publishing from `release.yml`.

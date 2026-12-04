@@ -89,7 +89,8 @@ runs:
           stage=$(mktemp -d "$RUNNER_TEMP/oxyaml-download.XXXXXX")
           if curl -fsSL --retry 3 -o "$stage/archive.$ext" "$url" && curl -fsSL --retry 3 -o "$stage/sum" "$url.sha256"; then
             expected=$(awk '{ print tolower($1); exit }' "$stage/sum")
-            actual=$( (sha256sum "$stage/archive.$ext" 2>/dev/null || shasum -a 256 "$stage/archive.$ext") | cut -d' ' -f1)
+            # GNU sha256sum escapes filenames containing backslashes and prefixes the digest with a backslash.
+            actual=$( (sha256sum -b < "$stage/archive.$ext" 2>/dev/null || shasum -a 256 -b < "$stage/archive.$ext") | cut -d' ' -f1)
             if [[ "$actual" != "$expected" ]]; then
               echo "SHA-256 checksum mismatch for $url" >&2
               exit 1
