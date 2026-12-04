@@ -74,7 +74,10 @@ suite("oxyaml schema content", () => {
       const firstViewRequest = etags.length;
       const online = await vscode.workspace.openTextDocument(schemaView(schemaUri));
       assert.equal(online.getText(), SCHEMA);
-      assert.deepEqual(etags.slice(firstViewRequest), ['"schema-v1"']);
+      // VS Code may open the view more than once; every request must reuse the cached ETag.
+      const viewRequests = etags.slice(firstViewRequest);
+      assert.ok(viewRequests.length > 0, "Expected the schema view to revalidate");
+      assert.ok(viewRequests.every((etag) => etag === '"schema-v1"'), `Expected cached ETags, got: ${viewRequests.join(", ")}`);
 
       const closed = once(server, "close");
       server.close();
