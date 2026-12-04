@@ -56,6 +56,7 @@ jobs:
     runs-on: "ubuntu-22.04"
     outputs:
       val: ${{ steps.plan.outputs.manifest }}
+      windows-arm-build: ${{ steps.plan.outputs.windows-arm-build }}
       tag: ${{ github.event_name == 'push' && github.ref_name || '' }}
       tag-flag: ${{ github.event_name == 'push' && format('--tag={0}', github.ref_name) || '' }}
       publishing: ${{ github.event_name == 'push' }}
@@ -87,6 +88,9 @@ jobs:
           echo "dist ran successfully"
           cat plan-dist-manifest.json
           echo "manifest=$(jq -c "." plan-dist-manifest.json)" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo "windows-arm-build=$(jq -ce '.ci.github.artifacts_matrix.include[] | select(.targets == ["aarch64-pc-windows-msvc"])' plan-dist-manifest.json)" >> "$GITHUB_OUTPUT"
+          fi
       - name: "Upload dist-manifest.json"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -178,6 +182,41 @@ jobs:
           path: |
             ${{ steps.cargo-dist.outputs.paths }}
             ${{ env.BUILD_MANIFEST_NAME }}
+
+  verify-windows-arm:
+    name: Verify release artifact (aarch64-pc-windows-msvc)
+    needs: plan
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ${{ fromJson(needs.plan.outputs.windows-arm-build).runner }}
+    permissions:
+      contents: read
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - name: Install dist
+        run: ${{ fromJson(needs.plan.outputs.windows-arm-build).install_dist.run }}
+      - name: Fetch local artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: artifacts-*
+          path: target/distrib/
+          merge-multiple: true
+      - name: Build artifacts
+        run: |
+          rustc -vV
+          dist build --tag=v1.0.0 --print=linkage --output-format=json ${{ fromJson(needs.plan.outputs.windows-arm-build).dist_args }} > dist-manifest.json
+          exit $LASTEXITCODE
+      - name: Upload Windows ARM64 release archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: artifacts-build-local-aarch64-pc-windows-msvc
+          path: |
+            target/distrib/oxyaml-aarch64-pc-windows-msvc.zip
+            target/distrib/oxyaml-aarch64-pc-windows-msvc.zip.sha256
+          if-no-files-found: error
 
   # Build and package all the platform-agnostic(ish) things
   build-global-artifacts:
