@@ -311,7 +311,7 @@ html { scrollbar-color: var(--border) var(--bg); }
   font-size: .75rem;
 }
 
-.benchmark-band, .editor-band, .ci-band { background: var(--surface); border-block: 1px solid var(--line); }
+.benchmark-band, .integration-band, .ci-band { background: var(--surface); border-block: 1px solid var(--line); }
 .bench { display: block; padding-block: 2.7rem 2.35rem; }
 .section-top { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.65rem; }
 .marketing h2 {
@@ -383,21 +383,6 @@ html { scrollbar-color: var(--border) var(--bg); }
 .feature-list p { color: var(--muted); }
 .marketing code { font-family: var(--mono); }
 
-.editor-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block-start: 1px solid var(--line);
-}
-.editor-list li { border-block-end: 1px solid var(--line); }
-.editor-list li:not(:nth-child(4n)) { border-inline-end: 1px solid var(--line); }
-.editor-list a { display: grid; grid-template-columns: 1fr auto; gap: .25rem .5rem; padding: .95rem .95rem 1.15rem; color: var(--text); }
-.editor-list a:hover { background: var(--bg); }
-.editor-list strong { font-size: .97rem; line-height: 1.3; }
-.editor-list span { grid-row: 2; color: var(--muted); font-size: .78rem; }
-.editor-list b { grid-column: 2; grid-row: 1; color: var(--accent-text); font-weight: 500; }
 .migration { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 2rem; }
 .migration a { display: inline-block; margin-top: 1rem; }
 .migration ol { list-style: none; counter-reset: migration; margin: 0; padding: 0; }
@@ -473,7 +458,7 @@ html { scrollbar-color: var(--border) var(--bg); }
 :root[data-has-sidebar] .sl-markdown-content :is(h2,h3,h4) { letter-spacing: -.025em; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.button, .icon-button, .site-nav a, .copy-button, .editor-list a) { transition: background-color .15s, color .15s; }
+  :is(.button, .icon-button, .site-nav a, .copy-button) { transition: background-color .15s, color .15s; }
 }
 
 @media (max-width: 68rem) {
@@ -509,9 +494,6 @@ html { scrollbar-color: var(--border) var(--bg); }
   .bench-legend { font-size: .68rem; }
   .feature-layout, .migration, .ci-grid { grid-template-columns: 1fr; }
   .feature-list article { grid-template-columns: 1fr 1.45fr; gap: .65rem; }
-  .editor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .editor-list li:nth-child(2n) { border-inline-end: 0; }
-  .editor-list a { padding-inline: .55rem; }
   .ci-example pre { font-size: .74rem; }
   .closing { align-items: start; flex-direction: column; }
   .footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }

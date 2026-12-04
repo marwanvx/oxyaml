@@ -19,3 +19,6 @@ export function section(markdown, heading, level = 2) {
   const end = lines.findIndex((line, index) => index > start && /^#{1,6} /.test(line) && line.indexOf(' ') <= level);
   return lines.slice(start, end === -1 ? undefined : end).join('\n').trimEnd() + '\n';
 }
+
+export const installation = section(readme, 'Installation')
+  .replace(/^\| <img src="docs\/assets\/icons\/[^"]+" height="16" alt=""> /gm, '| ');

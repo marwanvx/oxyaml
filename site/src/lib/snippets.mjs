@@ -1,6 +1,5 @@
-import { readme, section } from './project.mjs';
+import { installation, readme, section } from './project.mjs';
 
-const installation = section(readme, 'Installation');
 export const installs = [
   ['Shell', 'Shell (Linux and macOS)', 0],
   ['PowerShell', 'PowerShell (Windows)', 0],

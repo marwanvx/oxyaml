@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { repository, repoFile, section } from './project.mjs';
+import { installation, repository, repoFile, section } from './project.mjs';
 
 export const groups = [
   { label: 'Getting started', pages: [
@@ -29,6 +29,7 @@ export const groups = [
   { label: 'CI', pages: [
     ['ci/github-actions', 'GitHub Action', 'Use the oxyaml action to validate YAML on pushes and pull requests.', 'README.md', 'GitHub Actions', 3],
     ['ci/pre-commit', 'pre-commit', 'Run oxyaml on staged YAML files with the pre-commit hook.', 'README.md', 'pre-commit', 3],
+    ['ci/gitlab-ci', 'GitLab CI', 'Check YAML in a GitLab CI pipeline.', 'site/src/guide/gitlab-ci.md'],
     ['ci/sarif', 'SARIF code scanning', 'Send oxyaml diagnostics to GitHub code scanning.', 'site/src/guide/sarif.md'],
   ] },
   { label: 'Configuration', pages: [
@@ -61,6 +62,7 @@ export const sidebar = groups.map(({ label, pages, standalone }) => {
 });
 
 export function sourceFor(page) {
+  if (page.id === 'docs/installation') return installation;
   const text = repoFile(page.file);
   if (!page.headings) return text;
   return [page.headings].flat().map((heading) => section(text, heading, page.level)).join('\n');

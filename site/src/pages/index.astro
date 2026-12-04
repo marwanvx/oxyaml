@@ -4,21 +4,12 @@ import { Icon } from '@astrojs/starlight/components';
 import Benchmarks from '../components/Benchmarks.astro';
 import Copy from '../components/Copy.astro';
 import InstallPicker from '../components/InstallPicker.astro';
+import Integrations from '../components/Integrations.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { description, kofi, marketplace, repository, title } from '../lib/project.mjs';
 import { ciExamples } from '../lib/snippets.mjs';
 import capture from '../../../docs/assets/check-demo.png?url';
 
-const editors = [
-  ['VS Code', 'Marketplace extension', 'vscode'],
-  ['Cursor, VSCodium & Windsurf', 'Open VSX extension', 'open-vsx'],
-  ['Neovim', 'nvim-lspconfig or Mason', 'neovim'],
-  ['Helix', 'Language server configuration', 'helix'],
-  ['Zed', 'Extension setup', 'zed'],
-  ['Sublime Text', 'LSP package', 'sublime'],
-  ['Emacs', 'Eglot or lsp-mode', 'emacs'],
-  ['Claude Code', 'oxyaml-lsp plugin', 'claude-code'],
-];
 const schema = {
   '@context': 'https://schema.org',
   '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
@@ -90,14 +81,10 @@ const schema = {
       </div>
     </section>
 
-    <section class="editor-band section-space" aria-labelledby="editors">
+    <section class="integration-band section-space" aria-labelledby="integrations">
       <div class="contain">
-        <div class="section-top"><div><p class="eyebrow">Editor setup</p><h2 id="editors">Works where you work</h2></div></div>
-        <ul class="editor-list">
-          {editors.map(([name, detail, slug]) => (
-            <li><a href={`/docs/editors/${slug}/`}><strong>{name}</strong><span>{detail}</span><b aria-hidden="true">↗</b></a></li>
-          ))}
-        </ul>
+        <div class="section-top"><h2 id="integrations">Works where you work</h2></div>
+        <Integrations />
       </div>
     </section>
 

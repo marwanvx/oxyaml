@@ -50,25 +50,27 @@ Prebuilt binaries are available for Linux, macOS, and Windows on x86-64 and ARM6
 
 | Method | Command or download |
 | --- | --- |
-| Shell (Linux and macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
-| PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
-| Homebrew | `brew install marwanvx/tap/oxyaml` |
-| npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
-| PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
-| WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
-| Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
-| Prebuilt archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
+| <img src="docs/assets/icons/terminal.svg" height="16" alt=""> Shell (Linux and macOS) | `curl -fsSL https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.sh \| sh` |
+| <img src="docs/assets/icons/terminal.svg" height="16" alt=""> PowerShell (Windows) | `irm https://github.com/marwanvx/oxyaml/releases/latest/download/oxyaml-installer.ps1 \| iex` |
+| <img src="docs/assets/icons/homebrew.svg" height="16" alt=""> Homebrew | `brew install marwanvx/tap/oxyaml` |
+| <img src="docs/assets/icons/npm.svg" height="16" alt=""> npm | `npm install -g @marwanvx/oxyaml` installs the `oxyaml` command. |
+| <img src="docs/assets/icons/pypi.svg" height="16" alt=""> PyPI | `pip install oxyaml` or `pipx install oxyaml`. Run via `uvx oxyaml check`. |
+| <img src="docs/assets/icons/winget.svg" height="16" alt=""> WinGet | `marwanvx.oxyaml` is coming soon ([package submission](https://github.com/microsoft/winget-pkgs/pull/497034)). |
+| <img src="docs/assets/icons/rust.svg" height="16" alt=""> Cargo | `cargo install --locked oxyaml` (or `cargo binstall oxyaml` for the prebuilt binary). |
+| <img src="docs/assets/icons/download.svg" height="16" alt=""> Prebuilt&nbsp;archives | Download an archive for your platform from [GitHub Releases](https://github.com/marwanvx/oxyaml/releases). |
 
 ## Editor setup
 
-| Editor | Setup |
+| Editor or coding assistant | Setup |
 | --- | --- |
-| [VS Code](editors/vscode/README.md) | Install [oxyaml from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml). The extension bundles the binary. |
-| Cursor, VSCodium, Windsurf | Install the extension from [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml). |
-| Zed | Store listing coming soon. [Install the development extension](editors/zed/README.md#local-development). |
-| Neovim, Helix | Follow the [Neovim](docs/editors/neovim.md) or [Helix](docs/editors/helix.md) guide. |
-| Sublime Text, Emacs | Follow the [Sublime Text](docs/editors/sublime.md) or [Emacs](docs/editors/emacs.md) guide. |
-| Claude Code | Install the [`oxyaml-lsp` plugin](editors/claude-code/README.md#install). |
+| <img src="docs/assets/icons/vscode.svg" height="16" alt=""> [VS Code](editors/vscode/README.md) | Install [oxyaml from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=marwanvx.oxyaml). The extension bundles the binary. |
+| <img src="docs/assets/icons/cursor.svg" height="16" alt=""> Cursor<br><img src="docs/assets/icons/vscodium.svg" height="16" alt=""> VSCodium<br><img src="docs/assets/icons/windsurf.svg" height="16" alt=""> Windsurf | Install the extension from [Open VSX](https://open-vsx.org/extension/marwanvx/oxyaml). |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/icons/zed-dark.svg"><img src="docs/assets/icons/zed.svg" height="16" alt=""></picture> Zed | Store listing coming soon. [Install the development extension](editors/zed/README.md#local-development). |
+| <img src="docs/assets/icons/neovim.svg" height="16" alt=""> Neovim | Follow the [Neovim](docs/editors/neovim.md) guide. |
+| <img src="docs/assets/icons/helix.svg" height="16" alt=""> Helix | Follow the [Helix](docs/editors/helix.md) guide. |
+| <img src="docs/assets/icons/sublime-text.svg" height="16" alt=""> Sublime Text | Follow the [Sublime Text](docs/editors/sublime.md) guide. |
+| <img src="docs/assets/icons/emacs.svg" height="16" alt=""> Emacs | Follow the [Emacs](docs/editors/emacs.md) guide. |
+| <img src="docs/assets/icons/claude-code.svg" height="16" alt=""> Claude Code | Install the [`oxyaml-lsp` plugin](editors/claude-code/README.md#install). |
 
 If you already use yaml-language-server, change your editor's server command to `oxyaml --stdio`
 and keep your `yaml.*` settings and schema modelines. In VS Code, use the extension's prompt
