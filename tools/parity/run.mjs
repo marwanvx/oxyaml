@@ -215,14 +215,14 @@ function compare(oracle, candidate) {
     }
     summary.push({ category: cat.name, total: keys.length, passed: keys.length - mismatches.length, mismatches });
     if (cat.name === 'diagnostics') {
-      // M1 gate (docs/PLAN.md "syntax-diagnostic parity"): the same results, limited to files no schema applies to.
+      // Syntax-diagnostic parity gate (docs/PLAN.md): the same results, limited to files no schema applies to.
       // Schema store is off and there are no yaml.schemas, so only a $schema modeline or a root $schema key associates one.
       const schemaFree = keys.filter((k) => !hasSchemaAssociation(k));
       const bad = mismatches.filter((m) => schemaFree.includes(m.key));
       summary.push({ category: 'syntax-diagnostics', derived: true, total: schemaFree.length, passed: schemaFree.length - bad.length, mismatches: [] });
     }
     if (cat.name === 'completion') {
-      // M3 gate (docs/PLAN.md): label, kind, insertText, filterText, sortText and textEdit.newText of each item.
+      // Completion parity gate (docs/PLAN.md): label, kind, insertText, filterText, sortText and textEdit.newText of each item.
       const bad = mismatches.filter((m) => {
         if (m.note) return true;
         const { oracle: no, candidate: nc } = applyDifferences(oracle[cat.name][m.key], candidate[cat.name][m.key], { category: 'completion-core', input: m.key });
