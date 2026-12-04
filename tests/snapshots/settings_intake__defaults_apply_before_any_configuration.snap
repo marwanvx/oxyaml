@@ -13,6 +13,9 @@ expression: settings(&mut client)
   "disableSchemaDetection": [],
   "customTags": [],
   "maxItemsComputed": 5000,
+  "folding": {
+    "regions": false
+  },
   "schemaStore": {
     "enable": true,
     "url": "https://www.schemastore.org/api/json/catalog.json"

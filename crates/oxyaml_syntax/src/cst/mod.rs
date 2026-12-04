@@ -30,6 +30,20 @@ pub fn with_tokens<R>(text: &str, consume: impl FnOnce(&[Node<'_>]) -> R) -> R {
     consume(&parse(text, false, &bump).tokens)
 }
 
+/// Visits comment lexemes in source order without building a syntax tree.
+pub fn visit_comments(text: &str, mut visit: impl FnMut(usize, &str)) {
+    let mut offset = 0;
+    lexer::Lexer::new(text, |ty, source| {
+        if ty == Some(Ty::Comment) {
+            visit(offset, source);
+        }
+        if !matches!(ty, Some(Ty::DocMode | Ty::FlowErrorEnd)) {
+            offset += source.len();
+        }
+    })
+    .lex();
+}
+
 /// `isInComment` (yls utils/yamlAstUtils.js), used for completion on schema modelines.
 #[must_use]
 pub fn is_in_comment(text: &str, offset: usize) -> bool {

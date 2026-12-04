@@ -8,6 +8,6 @@ mod js;
 mod settings;
 
 pub use settings::{
-    FlowStyle, FormatSettings, HttpSettings, ProseWrap, SchemaAssociation, Sections, Settings,
-    StoreSettings, StyleSettings, SuggestSettings, YamlVersion,
+    FlowStyle, FoldingSettings, FormatSettings, HttpSettings, ProseWrap, SchemaAssociation,
+    Sections, Settings, StoreSettings, StyleSettings, SuggestSettings, YamlVersion,
 };

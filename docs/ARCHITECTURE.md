@@ -62,6 +62,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | document as the features read it (text, `LineIndex`, `ColumnUnit`) | `Document` | oxyaml_ide::doc_text |
 | formatting document IR | `Doc` (Prettier builders and layout) | oxyaml_ide::formatting::doc |
 | span of a document in the negotiated encoding | `Range` (`LineCol` start/end) | oxyaml_ide::doc_text |
+| folding range | `FoldingRange` (structural positions or marker lines) | oxyaml_ide::folding |
 | text replacement in a document | `TextEdit` (`Range` and replacement text) | oxyaml_ide::doc_text |
 | editor command attached to an action or lens | `Command` and the registered command names | oxyaml_ide::commands |
 | cursor schema context (options, document schema, matches) | `CursorOptions`, `DocumentSchema`, `SchemaMatches` | oxyaml_ide::cursor |
@@ -85,7 +86,7 @@ This graph is the target. A crate declares a dependency on another only once its
 | schema picker metadata | `SchemaDescription` (title, description, versions, catalog origin) | oxyaml_resolver::service |
 | schema modification action | `SchemaAction` (add, delete, delete all) | oxyaml_server::schema_protocol |
 | modified schema content | `Loader`'s in-memory override for `json/schema/modify`, cleared when settings rebuild the schema service | oxyaml_resolver |
-| settings | `Settings` mirroring `yaml.*`, `http.*`, `[yaml]`/`editor` 1:1; also read from `.oxyaml.toml` | oxyaml_settings |
+| settings | `Settings` for `yaml.*`, `http.*`, `[yaml]`/`editor`, including opt-in [extensions](DIFFERENCES.md). Also read from `.oxyaml.toml`. | oxyaml_settings |
 
 ## Dependencies
 The single home of external dependency choices. Add a row before adding a dependency.

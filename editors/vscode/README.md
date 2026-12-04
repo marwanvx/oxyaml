@@ -70,6 +70,7 @@ The tables below summarize the measurements recorded in [`docs/benchmarks.md`](h
 | `yaml.schemaStore.url` | `"https://www.schemastore.org/api/json/catalog.json"` | URL of schema store catalog to use |
 | `yaml.disableAdditionalProperties` | `false` | Globally set additionalProperties to false for all objects. So if its true, no extra properties are allowed inside yaml. |
 | `yaml.disableDefaultProperties` | `false` | Disable adding not required properties with default values into completion text. |
+| `yaml.folding.regions` | `false` | Fold matching #region and #endregion markers, including # region and # endregion. Nested regions count towards yaml.maxItemsComputed. |
 | `yaml.maxItemsComputed` | `5000` | The maximum number of outline symbols and folding regions computed (limited for performance reasons). |
 | `yaml.suggest.parentSkeletonSelectedFirst` | `false` | If true, the user must select some parent skeleton first before autocompletion starts to suggest the rest of the properties. When yaml object is not empty, autocompletion ignores this setting and returns all properties and skeletons |
 | `yaml.style.flowMapping` | `"allow"` | Forbid flow style mappings |

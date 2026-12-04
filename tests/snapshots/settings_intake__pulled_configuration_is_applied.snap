@@ -22,6 +22,9 @@ expression: settings(&mut client)
     "!Ref"
   ],
   "maxItemsComputed": 5000,
+  "folding": {
+    "regions": false
+  },
   "schemaStore": {
     "enable": false,
     "url": "https://www.schemastore.org/api/json/catalog.json"

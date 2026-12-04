@@ -5,7 +5,7 @@
 use gen_lsp_types::{LspRequestMethod, Uri};
 use lsp_server::ErrorCode;
 use oxyaml_ide::doc_text::Range;
-use oxyaml_ide::folding;
+use oxyaml_ide::folding::{self, FoldingRange};
 use oxyaml_ide::messages;
 use oxyaml_ide::selection_ranges;
 use oxyaml_ide::symbols::{self, FlatSymbol, HierarchicalSymbol, JsValue};
@@ -174,7 +174,13 @@ pub(crate) fn folding_range(
     let limit = snapshot.settings.max_items_computed;
     let file = parsed_for_ide(snapshot, document);
     let ide = ide_document(document, snapshot.position_encoding.column_unit());
-    let found = folding::folding_ranges(&file, ide, limit, &|| token.is_cancelled());
+    let found = folding::folding_ranges(
+        &file,
+        ide,
+        limit,
+        snapshot.settings.folding.regions,
+        &|| token.is_cancelled(),
+    );
     match found {
         Err(failure) => Err(error(
             ErrorCode::InternalError,
@@ -195,13 +201,23 @@ pub(crate) fn folding_range(
     }
 }
 
-fn folding_json(range: &Range) -> Value {
-    json!({
-        "startLine": range.start.line,
-        "endLine": range.end.line,
-        "startCharacter": range.start.col,
-        "endCharacter": range.end.col,
-    })
+fn folding_json(range: &FoldingRange) -> Value {
+    match range {
+        FoldingRange::Structure(range) => json!({
+            "startLine": range.start.line,
+            "endLine": range.end.line,
+            "startCharacter": range.start.col,
+            "endCharacter": range.end.col,
+        }),
+        FoldingRange::Region {
+            start_line,
+            end_line,
+        } => json!({
+            "startLine": start_line,
+            "endLine": end_line,
+            "kind": "region",
+        }),
+    }
 }
 
 pub(crate) fn selection_range(
