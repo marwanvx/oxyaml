@@ -1,0 +1,188 @@
+---
+import VsCode from '../../../docs/assets/icons/vscode.svg';
+import Cursor from '../../../docs/assets/icons/cursor.svg';
+import Vscodium from '../../../docs/assets/icons/vscodium.svg';
+import Windsurf from '../../../docs/assets/icons/windsurf.svg';
+import Neovim from '../../../docs/assets/icons/neovim.svg';
+import Helix from '../../../docs/assets/icons/helix.svg';
+import Zed from '../../../docs/assets/icons/zed.svg';
+import SublimeText from '../../../docs/assets/icons/sublime-text.svg';
+import Emacs from '../../../docs/assets/icons/emacs.svg';
+import ClaudeCode from '../../../docs/assets/icons/claude-code.svg';
+import GitHubActions from '../../../docs/assets/icons/github-actions.svg';
+import PreCommit from '../../../docs/assets/icons/pre-commit.svg';
+import GitLab from '../../../docs/assets/icons/gitlab-ci.svg';
+import Docker from '../../../docs/assets/icons/docker.svg';
+import Homebrew from '../../../docs/assets/icons/homebrew.svg';
+import Npm from '../../../docs/assets/icons/npm.svg';
+import PyPI from '../../../docs/assets/icons/pypi.svg';
+import Rust from '../../../docs/assets/icons/rust.svg';
+import Winget from '../../../docs/assets/icons/winget.svg';
+import OpenVsx from '../../../docs/assets/icons/open-vsx.svg';
+import Kubernetes from '../../../docs/assets/icons/kubernetes.svg';
+
+type Integration = {
+  name: string;
+  href: string;
+  icon: typeof Cursor;
+  color?: string;
+  treatment?: 'outline' | 'zed' | 'detailed';
+};
+
+const openVsxGuide = '/docs/editors/open-vsx/';
+const installGuide = '/docs/installation/';
+const schemaGuide = '/docs/configuration/schemas/';
+const editors: Integration[] = [
+  { name: 'VS Code', href: '/docs/editors/vscode/', icon: VsCode, treatment: 'outline' },
+  { name: 'Cursor', href: openVsxGuide, icon: Cursor, color: '#000' },
+  { name: 'VSCodium', href: openVsxGuide, icon: Vscodium, color: '#2f80ed' },
+  { name: 'Windsurf', href: openVsxGuide, icon: Windsurf, color: '#0b100f' },
+  { name: 'Neovim', href: '/docs/editors/neovim/', icon: Neovim, color: '#57a143' },
+  { name: 'Helix', href: '/docs/editors/helix/', icon: Helix, color: '#281733' },
+  { name: 'Zed', href: '/docs/editors/zed/', icon: Zed, treatment: 'zed' },
+  { name: 'Sublime Text', href: '/docs/editors/sublime/', icon: SublimeText, color: '#ff9800' },
+  { name: 'Emacs', href: '/docs/editors/emacs/', icon: Emacs, color: '#7f5ab6' },
+  { name: 'Claude Code', href: '/docs/editors/claude-code/', icon: ClaudeCode, color: '#d97757' },
+];
+const integrations: Integration[] = [
+  { name: 'GitHub Actions', href: '/docs/ci/github-actions/', icon: GitHubActions, color: '#2088ff', treatment: 'detailed' },
+  { name: 'pre-commit', href: '/docs/ci/pre-commit/', icon: PreCommit, color: '#fab040' },
+  { name: 'GitLab CI', href: '/docs/ci/gitlab-ci/', icon: GitLab, color: '#fc6d26' },
+  { name: 'Docker Compose', href: schemaGuide + '#docker-compose', icon: Docker, color: '#6172ff' },
+  { name: 'Kubernetes', href: schemaGuide + '#kubernetes', icon: Kubernetes, color: '#326ce5' },
+  { name: 'Open VSX', href: openVsxGuide, icon: OpenVsx, color: '#8b1fd6' },
+  { name: 'Homebrew', href: installGuide, icon: Homebrew, color: '#fbb040', treatment: 'detailed' },
+  { name: 'npm', href: 'https://www.npmjs.com/package/@marwanvx/oxyaml', icon: Npm, color: '#cb3837' },
+  { name: 'PyPI', href: 'https://pypi.org/project/oxyaml/', icon: PyPI, color: '#3775a9' },
+  { name: 'crates.io', href: 'https://crates.io/crates/oxyaml', icon: Rust, color: '#000' },
+  { name: 'WinGet', href: installGuide, icon: Winget, treatment: 'outline' },
+];
+
+const groups = [
+  { id: 'editor-integrations', label: 'Editors', links: editors },
+  { id: 'tool-integrations', label: 'CI, packaging & schemas', links: integrations },
+];
+---
+
+{groups.map(({ id, label, links }) => (
+  <div class="integration-group">
+    <h3 id={id}>{label}</h3>
+    <ul class="integration-list" role="list" aria-labelledby={id}>
+      {links.map(({ name, href, icon: Mark, color, treatment }) => (
+        <li>
+          <a href={href} style={color && `--brand: ${color}`}>
+            <Mark
+              aria-hidden="true"
+              class:list={['integration-icon', treatment]}
+              fill={treatment === 'outline' ? 'none' : 'currentColor'}
+              stroke={treatment === 'outline' ? 'currentColor' : undefined}
+            />
+            <span>{name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
+
+<style>
+  .integration-group + .integration-group {
+    margin-block-start: 1.65rem;
+  }
+
+  h3 {
+    margin: 0 0 .55rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .integration-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0 .8rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-block-start: 1px solid var(--line);
+  }
+
+  li {
+    display: flex;
+    border-block-end: 1px solid var(--line);
+  }
+
+  a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-block-size: 3rem;
+    padding: .5rem .55rem;
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  a:is(:hover, :focus-visible) {
+    background: var(--bg);
+  }
+
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .integration-icon {
+    display: block;
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--muted);
+  }
+
+  .zed {
+    color: #fff;
+  }
+
+  .detailed {
+    transform: scale(1.12);
+  }
+
+  :global([data-theme='light']) .zed {
+    color: #000;
+  }
+
+  @media (hover: hover) {
+    a:hover span {
+      text-decoration: underline;
+      text-underline-offset: .18em;
+    }
+
+    a[style]:hover .integration-icon {
+      color: color-mix(in srgb, var(--brand) 55%, var(--text));
+    }
+
+    :global([data-theme='light']) a:hover .zed {
+      color: #1348dc;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .integration-list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    #tool-integrations + .integration-list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .integration-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
