@@ -60,6 +60,7 @@ runs:
 
     - name: Restore oxyaml binary
       id: cache
+      if: env.OXYAML_SKIP_CACHE != 'true'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.source.outputs.install-dir }}
@@ -77,6 +78,14 @@ runs:
       run: |
         # Release tags download the prebuilt, checksum-verified binary; other refs build from source.
         tag=${OXYAML_REF:-}
+        if [[ "$tag" =~ ^v[0-9]+$ ]]; then
+          tags=$(git ls-remote --tags "$SOURCE_URL" "refs/tags/$tag.*") || tags=
+          tag=$(awk -v rev="$SOURCE_REV" -v major="$tag" '$1 == rev {
+            sub(/\^\{\}$/, "", $2)
+            sub(/^refs\/tags\//, "", $2)
+            if ($2 ~ ("^" major "\\.[0-9]+\\.[0-9]+$")) print $2
+          }' <<< "$tags" | LC_ALL=C sort -t. -k2,2n -k3,3n | tail -n 1)
+        fi
         case "$RUNNER_OS-$RUNNER_ARCH" in
           Linux-X64) target=x86_64-unknown-linux-gnu ;;
           Linux-ARM64) target=aarch64-unknown-linux-gnu ;;
@@ -123,7 +132,7 @@ runs:
           --root "$INSTALL_DIR" --bin oxyaml oxyaml
 
     - name: Cache oxyaml binary
-      if: steps.cache.outputs.cache-hit != 'true'
+      if: env.OXYAML_SKIP_CACHE != 'true' && steps.cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.source.outputs.install-dir }}

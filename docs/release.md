@@ -27,7 +27,7 @@ Releases are built with `cargo-dist` (`dist-workspace.toml`) and `maturin` (`pyp
 - `host`: uploads the `cargo-dist` artifacts and creates the GitHub Release with `gh release create`.
 - `publish-pypi`: uploads the built wheels to PyPI via Trusted Publishing (`pypa/gh-action-pypi-publish`). Skipped when `announcement_is_prerelease` is true.
 - `announce`: post-release job that runs once `host` finishes.
-- On tag pushes, `dispatch-follow-ups` waits for `announce`, then starts install smoke tests for every release and registry publishing for stable releases.
+- On tag pushes, `dispatch-follow-ups` waits for `announce`, moves the major action tag (such as `v1`) to the stable release commit, then starts install smoke tests for every release and registry publishing for stable releases.
 
 ### [`.github/workflows/install-smoke.yml`](../.github/workflows/install-smoke.yml)
 
@@ -36,6 +36,7 @@ It tests installs across `ubuntu-latest`, `ubuntu-24.04-arm`, `macos-latest`, an
 
 - `unix`: tests `oxyaml-installer.sh`, `@marwanvx/oxyaml` packed from the release asset, `oxyaml.rb` from a local tap on macOS, and attached `.whl` files via `pip install --no-index` (skips with a notice if no wheels are attached to the GitHub Release; never falls back to PyPI).
 - `windows`: tests `oxyaml-installer.ps1`, the same scoped npm package, attached `.whl` files (same `--no-index` rule), and a generated `winget` manifest set.
+- The `action (v1)` job runs the local action with `version: v1` and checks that it installs the release binary with the cache disabled.
 - Each installer must pass `oxyaml --version` (matching the tag version) and `oxyaml check` on a YAML file with a syntax error (non-zero exit naming the error).
 
 ### [`.github/workflows/bench-gate.yml`](../.github/workflows/bench-gate.yml)
@@ -82,13 +83,11 @@ submodule's `editors/zed` directory. [Zed publishing guide](https://zed.dev/docs
 
 ## Wheel-backed pre-commit mirror
 
-Once the first stable oxyaml wheels are available on PyPI, create `marwanvx/oxyaml-pre-commit`
-and copy all four files from [`tools/release/pre-commit-mirror/`](../tools/release/pre-commit-mirror)
-to its root, including the hidden `.pre-commit-hooks.yaml`. Run `python3 update.py <version>`
-there to pin the wheel and update the example revision. Validate the manifest with
-`pre-commit validate-manifest .pre-commit-hooks.yaml`, commit the mirror files, and tag the commit
-`v<version>`. Verify `pre-commit run oxyaml-check --all-files` in a test project using that tag.
-Repeat the pin update after each stable PyPI release.
+After each stable PyPI release, manually update the [pre-commit mirror](https://github.com/marwanvx/oxyaml-pre-commit).
+Run `python3 update.py <version>` in the mirror to pin the wheel and update the example revision,
+then run `pre-commit validate-manifest .pre-commit-hooks.yaml`. Commit the changes, tag the commit
+`v<version>`, and push both the commit and the tag. Verify `pre-commit run oxyaml-check --all-files`
+in a test project using that tag.
 
 ## Submitting to `microsoft/winget-pkgs`
 
