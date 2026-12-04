@@ -1,24 +1,26 @@
 # Benchmarks
 
-## GitHub Ubuntu results
+## Results
 
-The table uses the December 3, 2026 measurements from an x86-64 GitHub `ubuntu-latest` runner.
-The workflow uses Rust 1.100.1, Node.js 24, and a release build of oxyaml.
-[Workflow run](https://github.com/marwanvx/oxyaml/actions/runs/47181545914)
+Measured 2026-12-04 on GitHub Actions ubuntu-latest, linux x64, AMD EPYC 9V74 80-Core Processor (4 threads), Node.js 24.22.3, yaml-language-server 2.0.0; oxyaml release build. Both servers get the same generated files and
+the same Kubernetes Deployment schema; each number is the median of 5 sessions (`drive.mjs --runs 5`).
+yaml-language-server validates 200 ms after an open or edit (`validationDelayMs`), which is included because an
+editor waits for it too.
 
-| Metric | Small (~500 lines) | Big (~50,000 lines) |
-|---|---:|---:|
-| Startup | 3.2 ms | 3.5 ms |
-| First open → diagnostics | 203.2 ms | 623.3 ms |
-| Warm open → diagnostics | 3.8 ms | 373.6 ms |
-| Edit → diagnostics | 3.1 ms | 320.2 ms |
-| Completion | 0.8 ms | 1.5 ms |
-| Hover | 0.4 ms | 0.4 ms |
-| Peak RSS | 21.7 MiB | 526.6 MiB |
+| Metric | oxyaml, small | yaml-language-server, small | oxyaml, big | yaml-language-server, big |
+|---|---:|---:|---:|---:|
+| Startup | **2.6 ms** | 230 ms | **2.8 ms** | 232 ms |
+| Warm open → diagnostics | **1.7 ms** | 217 ms | **103 ms** | 1,064 ms |
+| Edit → diagnostics | **0.3 ms** | 214 ms | **2.6 ms** | 1,040 ms |
+| Completion | **0.6 ms** | 9.5 ms | **1 ms** | 81.1 ms |
+| Hover | **0.3 ms** | 1.2 ms | **0.3 ms** | 1.7 ms |
+| Peak RSS | **16.6 MB** | 123 MB | **91.4 MB** | 1,345 MB |
 
-This run missed the peak RSS budgets for both files and the warm open and edit budgets for the
-big file. The table is refreshed at release from the [bench-gate workflow](../.github/workflows/bench-gate.yml).
-See the [performance budgets](#performance-budgets).
+Small: 500 lines, 20 Deployments. Big: 50,000 lines, 2,000 Deployments in one multi-document file.
+The [bench-gate workflow](../.github/workflows/bench-gate.yml) produces these numbers with
+`node tools/bench/readme.mjs` and uploads [`benchmarks.json`](assets/benchmarks.json) with the rendered chart;
+`node tools/bench/chart.mjs` redraws the README chart from it. On an Intel Core i7-2600 (2011) every number is
+about 2–3× slower for both servers; the ratios stay the same.
 
 ## Performance budgets
 
@@ -63,28 +65,15 @@ valid and invalid `replicas` values. Completion and hover each time one request 
 Peak RSS is Linux's process memory high-water mark (`VmHWM`). The report field `peakRssMB` holds
 MiB because it divides the kernel's KiB value by 1,024.
 
-## yaml-language-server baseline
+## Run yaml-language-server
 
-These measurements are from December 1, 2026 on Linux x86-64, with yaml-language-server 2.0.0 and
-Node.js v24.21.0. They come from a different machine and use one session per file.
-
-| Metric | Small (~500 lines) | Big (~50,000 lines) |
-|---|---:|---:|
-| Startup | 443 ms | 460 ms |
-| First open → diagnostics | 1,376 ms | 3,608 ms |
-| Edit → diagnostics | 264 ms | 2,394 ms |
-| Completion | 22 ms | 135 ms |
-| Peak RSS | 124 MiB | 1,288 MiB |
-
-Install the pinned yaml-language-server and run one session per size to repeat the baseline.
-For a direct comparison, add `--runs 5` and run both servers on the same machine with the same
-inputs and the same number of sessions.
+Install the pinned yaml-language-server and run it on the same inputs.
 
 ```sh
 npm ci --prefix tools/oracle
 node tools/bench/gen.mjs
 for size in small big; do
-  node tools/bench/drive.mjs "tools/bench/results/$size.yaml" tools/bench/results/deployment.json \
+  node tools/bench/drive.mjs --runs 5 "tools/bench/results/$size.yaml" tools/bench/results/deployment.json \
     -- node tools/oracle/node_modules/yaml-language-server/bin/yaml-language-server --stdio
 done
 ```

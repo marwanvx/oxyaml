@@ -2,7 +2,6 @@ name: ClusterFuzzLite
 on:
   pull_request:
   workflow_dispatch:
-  workflow_call:
 permissions:
   contents: read
   pull-requests: read

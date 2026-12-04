@@ -31,6 +31,12 @@ jobs:
         run: |
           node tools/bench/gate.mjs --json tools/bench/results/gate.json -- target/release/oxyaml --stdio \
             | tee tools/bench/results/gate.md
+      - name: Compare with yaml-language-server (README chart)
+        run: |
+          npm ci --prefix tools/oracle
+          node tools/bench/readme.mjs target/release/oxyaml
+          node tools/bench/chart.mjs
+          cp docs/assets/benchmarks.json docs/assets/benchmark-*.svg tools/bench/results/
       - name: Upload benchmark report
         if: ${{ !cancelled() && (steps.gate.outcome == 'success' || steps.gate.outcome == 'failure') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -39,4 +45,6 @@ jobs:
           path: |
             tools/bench/results/gate.json
             tools/bench/results/gate.md
+            tools/bench/results/benchmarks.json
+            tools/bench/results/benchmark-*.svg
           if-no-files-found: error

@@ -6,14 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Fuzz target or ClusterFuzzLite
+        description: Fuzz target
         type: choice
         default: all
         options:
           - all
           - fuzz_parse
           - fuzz_schema
-          - clusterfuzzlite
       seconds:
         description: LibFuzzer time per target in seconds
         type: string
@@ -27,7 +26,6 @@ env:
 jobs:
   fuzz:
     name: ${{ matrix.target }}
-    if: inputs.target != 'clusterfuzzlite'
     strategy:
       fail-fast: false
       matrix:
@@ -81,7 +79,3 @@ jobs:
           name: ${{ matrix.target }}-findings
           path: fuzz/artifacts/${{ matrix.target }}
 
-  clusterfuzzlite:
-    if: inputs.target == 'clusterfuzzlite'
-    # This workflow is already registered for dispatch before cflite_pr.yml reaches the default branch.
-    uses: ./.github/workflows/cflite_pr.yml

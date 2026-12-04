@@ -41,7 +41,7 @@ try {
                 if ($expected -notmatch '^[0-9a-f]{64}$') {
                     throw "Invalid SHA-256 checksum for $asset"
                 }
-                if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash -ne $expected) {
+                if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($archive))).Replace('-', '') -ne $expected) {
                     throw "SHA-256 checksum mismatch for $asset"
                 }
 
