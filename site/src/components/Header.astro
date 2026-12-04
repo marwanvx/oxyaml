@@ -61,3 +61,17 @@ const links = [
     labelToggle();
   });
 </script>
+
+<script>
+  if (import.meta.env.PROD) {
+    const dialog = document.querySelector<HTMLDialogElement>('site-search dialog');
+    let warmup: Promise<void> | undefined;
+    dialog?.addEventListener('toggle', () => {
+      if (!dialog.open || warmup) return;
+      const path = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/pagefind.js`;
+      warmup = import(/* @vite-ignore */ path)
+        .then((pagefind) => pagefind.init())
+        .catch(() => { warmup = undefined; });
+    });
+  }
+</script>

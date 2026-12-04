@@ -1,0 +1,16 @@
+---
+import DefaultPageFrame from '@astrojs/starlight/components/PageFrame.astro';
+import SiteFooter from './SiteFooter.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<DefaultPageFrame>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  {hasSidebar ? (
+    <>
+      <div class="docs-layout"><slot /></div>
+      <SiteFooter />
+    </>
+  ) : <slot />}
+</DefaultPageFrame>

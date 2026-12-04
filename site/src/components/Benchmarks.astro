@@ -1,5 +1,6 @@
 ---
 import data from '../../../docs/assets/benchmarks.json';
+const { docs = false } = Astro.props;
 const cases = [['big', data.big], ['small', data.small]] as const;
 const metrics = [
   { key: 'edit', label: 'Edit → diagnostics', unit: 'ms', suffix: 'faster' },
@@ -9,11 +10,11 @@ const metrics = [
 const format = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 ---
 
-<oxyaml-bench class="bench">
+<oxyaml-bench class:list={['bench', { 'docs-bench': docs }]}>
   <div class="section-top">
     <div>
-      <p class="eyebrow">Benchmarks</p>
-      <h2 id="benchmarks">From edit to diagnostics</h2>
+      {!docs && <p class="eyebrow">Benchmarks</p>}
+      <h2 id="benchmarks">{docs ? 'Results' : 'From edit to diagnostics'}</h2>
     </div>
     <fieldset class="bench-controls" hidden>
       <legend class="sr-only">YAML file size</legend>
@@ -52,7 +53,7 @@ const format = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
       </dl>
     </div>
   ))}
-  <p class="bench-note">Measured on GitHub Actions with the same YAML files and schema. <a href="/docs/benchmarks/">See methodology and results <span aria-hidden="true">↗</span></a></p>
+  {!docs && <p class="bench-note">Measured on GitHub Actions with the same YAML files and schema. <a href="/docs/benchmarks/">See methodology and results <span aria-hidden="true">↗</span></a></p>}
 </oxyaml-bench>
 
 <script>
