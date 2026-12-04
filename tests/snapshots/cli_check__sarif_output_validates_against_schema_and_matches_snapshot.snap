@@ -10,7 +10,7 @@ expression: sarif
       "tool": {
         "driver": {
           "name": "oxyaml",
-          "version": "1.0.0",
+          "version": "[VERSION]",
           "informationUri": "https://github.com/marwanvx/oxyaml"
         }
       },
