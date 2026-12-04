@@ -40,7 +40,7 @@ owned by `marwanvx` with the `public_repo` and `workflow` scopes. WinGet submiss
 
 ### [`.github/workflows/install-smoke.yml`](../.github/workflows/install-smoke.yml)
 
-Starts on dispatch from `release.yml`, on `release: [published]`, or on manual dispatch with a `tag` input.
+Starts on dispatch from `release.yml` or on manual dispatch with a `tag` input.
 It tests installs across `ubuntu-latest`, `ubuntu-24.04-arm`, `macos-latest`, and `windows-latest`.
 
 - `unix`: tests `oxyaml-installer.sh`, `@marwanvx/oxyaml` packed from the release asset, `oxyaml.rb` from a local tap on macOS, and attached `.whl` files via `pip install --no-index` (skips with a notice if no wheels are attached to the GitHub Release; never falls back to PyPI).
@@ -54,7 +54,7 @@ Runs on `v*` tags (and `workflow_dispatch`) to check five-run medians against th
 
 ### [`.github/workflows/publish.yml`](../.github/workflows/publish.yml)
 
-Starts on dispatch from `release.yml` for a stable release, on a non-prerelease `release: [published]` event, or on manual dispatch with a `tag`.
+Starts on dispatch from `release.yml` for a stable release, or on manual dispatch with a `tag`.
 It publishes to the VS Code Marketplace and Open VSX (one VSIX per platform, built from the release binaries), npm
 (`@marwanvx/oxyaml` from `oxyaml-npm-package.tar.gz`), the Homebrew tap (`oxyaml.rb` pushed to `<owner>/homebrew-tap`),
 and crates.io (the binary crate and its six internal crates in dependency order).
