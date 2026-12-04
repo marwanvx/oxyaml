@@ -11,6 +11,7 @@ Read first: [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/ARCHITECTURE.md](docs
 |---|---|
 | Everything CI checks per change (lint, fmt, clippy `-D warnings`, tests) | `cargo xtask ci` |
 | Repo checks only (deps table, DIFFERENCES tests, LSP literals, stale paths, pinned actions) | `cargo xtask lint` |
+| Prepare a release and its changelogs | `cargo xtask release X.Y.Z` |
 | Prune stale build units in `target/` | `cargo xtask gc` |
 | Corpus-wide Rust tests (CI parity job) | `cargo test -p <crate> -- --ignored` |
 | Instruction-count benchmarks (valgrind; setup: tools/bench/README.md) | `cargo bench -p oxyaml_benchmark`; vs a commit: `tools/bench/compare.sh <base>` |

@@ -2,7 +2,7 @@
 //! Every error is one line: `file:line: what is wrong; how to fix`.
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::{Command, ExitCode};
 
 const LSP_PREFIXES: [&str; 5] = ["textDocument/", "workspace/", "window/", "client/", "$/"];
@@ -15,22 +15,16 @@ pub fn run() -> ExitCode {
     }
 }
 
-fn root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .expect("xtask lives in the workspace root")
-        .to_path_buf()
-}
-
 /// Runs every check, prints the errors, returns true when there are none.
 pub fn check() -> bool {
     println!("$ cargo xtask lint");
-    let root = root();
+    let root = crate::root();
     let mut errors = Vec::new();
     deps_table(&root, &mut errors);
     differences_tests(&root, &mut errors);
     lsp_method_literals(&root, &mut errors);
     actions_pinned(&root, &mut errors);
+    crate::release::check(&root, &mut errors);
     no_test_requests_in_release(&root, &mut errors);
     let skipped = optional_tools(&root, &mut errors);
     for error in &errors {

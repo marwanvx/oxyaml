@@ -4,17 +4,23 @@ Releases are built with `cargo-dist` (`dist-workspace.toml`) and `maturin` (`pyp
 
 ## Cutting a release
 
-1. Update `workspace.package.version` in `Cargo.toml` and add the release notes to `CHANGELOG.md`.
-   For a stable release, set `version` in [the Claude Code plugin manifest](../editors/claude-code/.claude-plugin/plugin.json)
-   to the same value. Both launchers read that field and download the archive and checksum from
-   `v<version>`. The plugin manifest owns the version pin.
-2. Merge to `main` and confirm [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) is green.
-3. Push a version tag matching `Cargo.toml` (for example `v1.0.0-rc.1` for a prerelease or `v1.0.0` for a stable release):
+1. On a release branch, run `cargo xtask release X.Y.Z`. Fill in the new entries in
+   `CHANGELOG.md` and `editors/vscode/CHANGELOG.md`.
+2. Commit the changes, push the branch, and open a PR against `main`.
+3. Merge the PR and confirm [CI](../.github/workflows/ci.yml) passes on the merged commit.
+4. Tag that commit and push the tag.
+
    ```sh
-   git tag v1.0.0-rc.1
-   git push origin v1.0.0-rc.1
+   git tag vX.Y.Z <merged-release-commit>
+   git push origin vX.Y.Z
    ```
-   Prerelease tags mark the GitHub Release as a prerelease and skip publishing to PyPI.
+
+## Release bot setup
+
+Add `RELEASE_BOT_TOKEN` as a repository secret. Use a classic GitHub personal access token
+owned by `marwanvx` with the `public_repo` and `workflow` scopes. WinGet submission uses
+[the `marwanvx/winget-pkgs` fork](https://github.com/marwanvx/winget-pkgs) of
+`microsoft/winget-pkgs`. If the secret is unset, both follow-ups log a warning and skip.
 
 ## Workflows and jobs
 
@@ -28,6 +34,8 @@ Releases are built with `cargo-dist` (`dist-workspace.toml`) and `maturin` (`pyp
 - `publish-pypi`: uploads the built wheels to PyPI via Trusted Publishing (`pypa/gh-action-pypi-publish`). Skipped when `announcement_is_prerelease` is true.
 - `announce`: post-release job that runs once `host` finishes.
 - On tag pushes, `dispatch-follow-ups` waits for `announce`, moves the major action tag (such as `v1`) to the stable release commit, then starts install smoke tests for every release and registry publishing for stable releases.
+- For stable releases, `publish-pre-commit` copies, commits, and tags the hook mirror after PyPI publishing succeeds.
+- For stable releases, `publish-winget` submits the generated `marwanvx.oxyaml` manifests with [Komac](https://github.com/russellbanks/Komac).
 
 ### [`.github/workflows/install-smoke.yml`](../.github/workflows/install-smoke.yml)
 
@@ -75,32 +83,8 @@ Prepare these three changes in a checkout of [`zed-industries/extensions`](https
    [oxyaml]
    submodule = "extensions/oxyaml"
    path = "editors/zed"
-   version = "1.0.0"
+   version = "X.Y.Z"
    ```
 
 Run `pnpm sort-extensions` in the registry checkout. The registry builds the extension from the
 submodule's `editors/zed` directory. [Zed publishing guide](https://zed.dev/docs/extensions/publishing/publishing-guide)
-
-## Wheel-backed pre-commit mirror
-
-After each stable PyPI release, manually update the [pre-commit mirror](https://github.com/marwanvx/oxyaml-pre-commit).
-Run `python3 update.py <version>` in the mirror to pin the wheel and update the example revision,
-then run `pre-commit validate-manifest .pre-commit-hooks.yaml`. Commit the changes, tag the commit
-`v<version>`, and push both the commit and the tag. Verify `pre-commit run oxyaml-check --all-files`
-in a test project using that tag.
-
-## Submitting to `microsoft/winget-pkgs`
-
-Submit stable releases (not prereleases) after `install-smoke.yml` passes:
-
-1. Generate the schema 1.10.0 manifests (`version`, `installer`, `defaultLocale`) from the published GitHub Release assets and their `.sha256` files:
-   ```sh
-   node tools/release/winget.mjs v1.0.0 path/to/winget-pkgs/manifests/m/marwanvx/oxyaml/1.0.0
-   ```
-2. On Windows, verify the manifests locally before opening a PR:
-   ```powershell
-   winget settings --enable LocalManifestFiles
-   winget validate --manifest manifests/m/marwanvx/oxyaml/1.0.0
-   winget install --manifest manifests/m/marwanvx/oxyaml/1.0.0 --accept-source-agreements --accept-package-agreements
-   ```
-3. Fork `microsoft/winget-pkgs`, commit the three generated YAML files (`marwanvx.oxyaml.yaml`, `marwanvx.oxyaml.installer.yaml`, `marwanvx.oxyaml.locale.en-US.yaml`) under `manifests/m/marwanvx/oxyaml/<version>/`, and open a pull request.
