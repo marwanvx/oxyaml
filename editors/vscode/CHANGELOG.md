@@ -5,6 +5,16 @@ All notable changes to the `oxyaml` VS Code extension are documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this extension
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Integer keys larger than 2^53, such as `123456789012345671` and `123456789012345672`, are no
+  longer reported as duplicates.
+- Flow collection keys such as `{ a: 1 }: 1` on consecutive lines, or after a blank or comment
+  line, no longer report "Map comment with trailing content".
+- Accepting a completion inside an empty quoted string (`key: ""`) no longer leaves a stray quote.
+
 ## [1.1.0]
 
 ### Added

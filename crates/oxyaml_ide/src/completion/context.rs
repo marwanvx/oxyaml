@@ -391,7 +391,12 @@ impl<'a> CompletionContext<'a> {
             start.col += 1;
             end.col += 1;
             Range { start, end }
-        } else if let Some((range, _)) = scalar.filter(|(_, value)| value.js_value().truthy()) {
+        } else if let Some((range, _)) = scalar.filter(|(range, value)| {
+            // yls#1377: an empty quoted string is replaced whole, quotes included.
+            value.js_value().truthy()
+                || (matches!(value, ScalarValue::String(s) if s.is_empty())
+                    && range.value_end > range.start)
+        }) {
             Range {
                 start: text.position_at(range.start),
                 end: text.position_at(range.value_end),

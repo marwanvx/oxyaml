@@ -4,6 +4,16 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Integer keys larger than 2^53, such as `123456789012345671` and `123456789012345672`, are no
+  longer reported as duplicates.
+- Flow collection keys such as `{ a: 1 }: 1` on consecutive lines, or after a blank or comment
+  line, no longer report "Map comment with trailing content".
+- Accepting a completion inside an empty quoted string (`key: ""`) no longer leaves a stray quote.
+
 ## 1.1.0
 
 ### Added

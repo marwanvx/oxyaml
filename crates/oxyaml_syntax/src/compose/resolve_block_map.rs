@@ -97,7 +97,7 @@ pub(crate) fn resolve_block_map(
             flow_indent_check(bm.indent, key, sink)?;
         }
         ctx.at_key = false;
-        if key_set.check_and_insert(ctx, &items, &key_node_c) {
+        if key_set.check_and_insert(ctx, sink.text(), &items, &key_node_c) {
             sink.error(
                 Pos::At(key_start),
                 ErrorCode::DuplicateKey,

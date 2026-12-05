@@ -871,7 +871,12 @@ impl<'a> Parser<'a> {
                         }));
                         return;
                     }
-                } else if at_map_indent && let Some(Node::BlockMap(map)) = self.stack.last_mut() {
+                } else if at_map_indent
+                    && let Some(Node::BlockMap(map)) = self.stack.last_mut()
+                    // eemeli/yaml#700: a key after a blank or comment line joins the last item.
+                    && (!start.is_empty()
+                        || map.items.last().is_some_and(|it| it.sep.is_some() || it.explicit_key))
+                {
                     map.items.push(Item::new(start));
                 }
                 self.stack.push(bv);
