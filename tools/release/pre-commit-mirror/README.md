@@ -7,7 +7,7 @@ Add this to `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/marwanvx/oxyaml-pre-commit
-    rev: v1.1.0
+    rev: v1.1.1
     hooks:
       - id: oxyaml-check
 ```

@@ -36,7 +36,7 @@ owned by `marwanvx` with the `public_repo` and `workflow` scopes. WinGet submiss
 - `announce`: post-release job that runs once `host` finishes.
 - On tag pushes, `dispatch-follow-ups` waits for `announce`, moves the major action tag (such as `v1`) to the stable release commit, then starts install smoke tests for every release and registry publishing and Docker image builds for stable releases.
 - For stable releases, `publish-pre-commit` copies, commits, and tags the hook mirror after PyPI publishing succeeds.
-- For stable releases, `publish-winget` submits the generated `marwanvx.oxyaml` manifests with [Komac](https://github.com/russellbanks/Komac).
+- For stable releases, `publish-winget` submits the generated `marwanvx.oxyaml` manifests with [Komac](https://github.com/russellbanks/Komac). While the first "New package" PR is still open it skips, so each release does not open another one.
 
 ### [`.github/workflows/install-smoke.yml`](../.github/workflows/install-smoke.yml)
 
