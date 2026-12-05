@@ -70,6 +70,7 @@ pub struct StoreSettings {
 pub struct FormatSettings {
     pub enable: bool,
     pub single_quote: bool,
+    pub preserve_quotes: bool,
     pub bracket_spacing: bool,
     pub prose_wrap: ProseWrap,
     pub print_width: u32,
@@ -178,6 +179,7 @@ impl Default for Settings {
             format: FormatSettings {
                 enable: true,
                 single_quote: false,
+                preserve_quotes: false,
                 bracket_spacing: true,
                 prose_wrap: ProseWrap::Preserve,
                 print_width: DEFAULT_PRINT_WIDTH,
@@ -504,6 +506,7 @@ fn parse_format(format: &Map<String, Value>) -> FormatSettings {
     FormatSettings {
         enable: flag_or(format, "enable", false),
         single_quote: flag_or(format, "singleQuote", false),
+        preserve_quotes: flag_or(format, "preserveQuotes", false),
         bracket_spacing: flag_or(format, "bracketSpacing", true),
         prose_wrap,
         print_width,

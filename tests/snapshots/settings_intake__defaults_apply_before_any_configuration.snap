@@ -28,6 +28,7 @@ expression: settings(&mut client)
   "format": {
     "enable": true,
     "singleQuote": false,
+    "preserveQuotes": false,
     "bracketSpacing": true,
     "proseWrap": "preserve",
     "printWidth": 80,

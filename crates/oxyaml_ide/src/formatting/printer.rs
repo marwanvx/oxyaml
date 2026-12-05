@@ -430,7 +430,10 @@ fn print_node(ctx: &mut PrintContext<'_>, path: &mut AstPath<'_>) -> Res<Doc> {
             let is_single = matches!(node.kind, NodeKind::QuoteSingle(_));
             let is_double = matches!(node.kind, NodeKind::QuoteDouble(_));
 
-            if (is_single && raw.contains('\\')) || (is_double && has_non_quote_escape(raw)) {
+            if ctx.options.preserve_quotes
+                || (is_single && raw.contains('\\'))
+                || (is_double && has_non_quote_escape(raw))
+            {
                 let original_quote = if is_double {
                     double_quote
                 } else {

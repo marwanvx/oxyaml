@@ -299,6 +299,12 @@
           "description": "Use single quotes instead of double quotes",
           "scope": "resource"
         },
+        "yaml.format.preserveQuotes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep the original quoting style of YAML scalars when formatting. Takes precedence over yaml.format.singleQuote.",
+          "scope": "resource"
+        },
         "yaml.format.bracketSpacing": {
           "type": "boolean",
           "default": true,

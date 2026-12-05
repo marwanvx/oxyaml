@@ -144,6 +144,84 @@ fn yls_formatter_cases() {
     }
 }
 
+#[test]
+fn preserve_quotes_keeps_scalar_styles_and_is_idempotent() {
+    let mut client = Client::spawn_started(&json!({}));
+    let options = json!({"tabSize": 2, "insertSpaces": true});
+    open(&mut client, URI, "yaml", "key: 'value'\n");
+    assert_eq!(
+        formatted(&request(&mut client, &options)),
+        Some("key: \"value\"\n")
+    );
+
+    let cases = [
+        (
+            "mixed keys and values without a final newline",
+            "root:\n    'single key':   \"double value\"\n    \"double key\": 'single value'\n    plain:     plain",
+            "root:\n  'single key': \"double value\"\n  \"double key\": 'single value'\n  plain: plain\n",
+        ),
+        (
+            "escapes",
+            concat!(
+                r#"newline:   "a\nb""#,
+                "\n",
+                r#"double:    "\"hello\"""#,
+                "\n",
+                r#"single:    'can''t'"#,
+                "\n",
+            ),
+            concat!(
+                r#"newline: "a\nb""#,
+                "\n",
+                r#"double: "\"hello\"""#,
+                "\n",
+                r#"single: 'can''t'"#,
+                "\n",
+            ),
+        ),
+        (
+            "flow collections across documents",
+            concat!(
+                r#"list:  [ "one" , 'two', plain ]"#,
+                "\n---\n",
+                r#"map:  {'single': "double", "double": 'single'}"#,
+            ),
+            concat!(
+                r#"list: ["one", 'two', plain]"#,
+                "\n---\n",
+                r#"map: { 'single': "double", "double": 'single' }"#,
+                "\n",
+            ),
+        ),
+    ];
+    for single_quote in [false, true] {
+        changed(
+            &mut client,
+            &json!({"enable": true, "singleQuote": single_quote, "preserveQuotes": true}),
+        );
+        for (name, input, expected) in cases {
+            open(&mut client, URI, "yaml", input);
+            assert_eq!(
+                formatted(&request(&mut client, &options)),
+                Some(expected),
+                "{name}"
+            );
+            open(&mut client, URI, "yaml", expected);
+            assert_eq!(formatted(&request(&mut client, &options)), None, "{name}");
+        }
+    }
+
+    changed(
+        &mut client,
+        &json!({"enable": true, "preserveQuotes": false}),
+    );
+    open(&mut client, URI, "yaml", "key: 'value'\n");
+    assert_eq!(
+        formatted(&request(&mut client, &options)),
+        Some("key: \"value\"\n")
+    );
+}
+
 /// Indentation cases from yls's `test/formatter.test.ts`.
 #[test]
 fn tab_width_falls_back_to_tab_size() {
@@ -317,6 +395,30 @@ fn resolves_scoped_formatter_and_language_settings_per_document() {
         Some(json!([{}, {"yaml.format.enable": true}])),
     );
     assert_eq!(formatted(&response), None);
+}
+
+#[test]
+fn preserve_quotes_respects_document_scoped_settings() {
+    let mut capabilities = configuration_capabilities();
+    capabilities["textDocument"] = json!({"diagnostic": {}});
+    let mut client = Client::spawn_started(&capabilities);
+    let pull = client.recv();
+    client.respond(
+        &pull,
+        &json!([
+            {"validate": false, "schemaStore": {"enable": false}, "format": {"enable": true, "preserveQuotes": true}},
+            {}, {}, {}
+        ]),
+    );
+    open(&mut client, URI, "yaml", "key:    'value'\n");
+    for (scoped, expected) in [
+        (json!({}), "key: 'value'\n"),
+        (json!({"preserveQuotes": false}), "key: \"value\"\n"),
+        (json!({"preserveQuotes": true}), "key: 'value'\n"),
+    ] {
+        let response = scoped_request(&mut client, URI, "yaml", Some(json!([scoped, {}])));
+        assert_eq!(formatted(&response), Some(expected));
+    }
 }
 
 #[test]

@@ -132,6 +132,10 @@ fn format(
         Some(Value::Null) => defaults.single_quote,
         Some(flag) => flag.as_bool()?,
     };
+    let preserve_quotes = match scoped.get("preserveQuotes") {
+        None => fallback.preserve_quotes,
+        Some(value) => value.as_bool().unwrap_or(defaults.preserve_quotes),
+    };
     let bracket_spacing = match scoped.get("bracketSpacing") {
         None => fallback.bracket_spacing,
         Some(Value::Null) => defaults.bracket_spacing,
@@ -151,6 +155,7 @@ fn format(
         tab_width,
         print_width,
         single_quote,
+        preserve_quotes,
         bracket_spacing,
         prose_wrap,
         trailing_comma: if trailing_comma {
