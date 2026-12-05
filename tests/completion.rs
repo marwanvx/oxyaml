@@ -161,6 +161,27 @@ fn empty_root_property_matches_yls_item() {
 }
 
 #[test]
+fn enum_value_inside_empty_quotes_replaces_both_quotes() {
+    // yls#1377: the edit used to keep the closing quote
+    let fixture = Fixture::new(&json!({
+        "type": "object",
+        "properties": {"security": {"type": "string", "enum": ["off", "on"]}}
+    }));
+    let mut client = fixture.client("security: \"\"\n");
+    let result = completion(&mut client, &fixture.document_uri, 0, 11);
+    let item = result["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["label"].as_str().unwrap().trim_matches('"') == "on")
+        .unwrap();
+    assert_eq!(
+        item["textEdit"]["range"],
+        json!({"start": {"line": 0, "character": 10}, "end": {"line": 0, "character": 12}})
+    );
+}
+
+#[test]
 fn partial_root_key_replaces_only_the_typed_key() {
     let fixture = Fixture::new(&json!({
         "type": "object",

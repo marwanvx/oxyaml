@@ -279,7 +279,7 @@ pub(crate) fn resolve_flow_collection(
             }
             if is_map
                 && let Items::Map(pairs) = &items
-                && key_set.check_and_insert(ctx, pairs, &key_node_c)
+                && key_set.check_and_insert(ctx, sink.text(), pairs, &key_node_c)
             {
                 sink.error(
                     Pos::At(key_start),

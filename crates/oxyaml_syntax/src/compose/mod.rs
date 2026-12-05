@@ -316,6 +316,10 @@ impl<'t> Sink<'t> {
     }
 
     /// The implicit-key limit is measured in JavaScript string units.
+    pub(crate) fn text(&self) -> &'t str {
+        self.text
+    }
+
     pub(crate) fn exceeds_key_length(&self, start: usize, end: usize) -> bool {
         end.saturating_sub(start) > 1024
             && self

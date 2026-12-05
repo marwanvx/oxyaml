@@ -66,16 +66,28 @@ export const differences = [
       return { notes: dropped.length ? ['not advertised: ' + dropped.join(', ')] : [] };
     },
   },
+  {
+    id: 27,
+    title: 'Flow collection keys (eemeli/yaml#700)',
+    applies: (r, ctx) => ctx?.input === 'yls-tests/hover-9.yaml',
+    neutralize() {
+      // This invalid file's errors and node ranges follow eemeli/yaml 3.0.0-2, which yls 2.0.0
+      // (yaml 2.8.3) predates; the fix itself is pinned by the entry's Rust test.
+      return { oracle: null, candidate: null, notes: ['excluded: follows eemeli/yaml 3.0.0-2'] };
+    },
+  },
 ];
 
 /** Applies every applicable entry. Returns { oracle, candidate, applied: [{id,title,notes}] }. */
 export function applyDifferences(oracle, candidate, ctx) {
-  const o = clone(oracle);
-  const c = clone(candidate);
+  let o = clone(oracle);
+  let c = clone(candidate);
   const applied = [];
   for (const d of differences) {
-    if (!d.applies({ oracle: o, candidate: c })) continue;
-    const { notes } = d.neutralize(o, c, ctx);
+    if (!d.applies({ oracle: o, candidate: c }, ctx)) continue;
+    const res = d.neutralize(o, c, ctx);
+    const { notes } = res;
+    if ('oracle' in res) ({ oracle: o, candidate: c } = res);
     applied.push({ id: d.id, title: d.title, notes });
   }
   return { oracle: o, candidate: c, applied };

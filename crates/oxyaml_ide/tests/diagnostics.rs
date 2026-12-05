@@ -67,3 +67,48 @@ fn broken_corpus() {
 fn unicode_corpus() {
     snapshots("unicode");
 }
+
+/// `line:col message` for each diagnostic in `text`.
+fn messages(text: &str) -> Vec<String> {
+    let index = LineIndex::new(text);
+    let file = parse_with(text, &ParseOptions::default(), Some(text));
+    diagnostics(
+        Document {
+            text,
+            line_index: &index,
+            unit: ColumnUnit::Utf16,
+        },
+        &ParseOptions::default(),
+        &file,
+        &FileSchemas::default(),
+        StyleOptions::default(),
+    )
+    .iter()
+    .map(|d| format!("{}:{} {}", d.range.start.line, d.range.start.col, d.message))
+    .collect()
+}
+
+#[test]
+fn integer_keys_past_2_pow_53_are_compared_exactly() {
+    // yls#1145: both keys round to the same f64
+    assert_eq!(
+        messages("123456789012345671: 1\n123456789012345672: 2\n"),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        messages("123456789012345671: 1\n0x1b69b4ba630f347: 2\n"),
+        ["1:0 Map keys must be unique"]
+    );
+}
+
+#[test]
+fn flow_collection_keys_on_following_lines_are_map_entries() {
+    // yls#1216, eemeli/yaml#700
+    for doc in [
+        "foo:\n  { bar: 1 }: 1\n  { bar: 2 }: 1\n",
+        "1: 2\n\n[3]: 4\n",
+        "1: 2\n# c\n[3]: 4\n",
+    ] {
+        assert_eq!(messages(doc), Vec::<String>::new(), "{doc:?}");
+    }
+}
