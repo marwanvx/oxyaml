@@ -485,5 +485,15 @@ jobs:
             echo "WinGet submission already exists at $existing"
             exit 0
           fi
+          # Until the first package is merged, a new version would open another "New package" PR.
+          if ! gh api repos/microsoft/winget-pkgs/contents/manifests/m/marwanvx/oxyaml --silent 2>/dev/null; then
+            pending=$(gh api --method GET search/issues \
+              -f 'q=repo:microsoft/winget-pkgs is:pr is:open in:title "New package: marwanvx.oxyaml"' \
+              --jq '.items[0].html_url // empty')
+            if [[ -n "$pending" ]]; then
+              echo "::notice::marwanvx.oxyaml is still in review at $pending. Skipping WinGet submission."
+              exit 0
+            fi
+          fi
           "$RUNNER_TEMP/komac" sync-fork
           "$RUNNER_TEMP/komac" submit "$RUNNER_TEMP/winget-manifests" --yes
