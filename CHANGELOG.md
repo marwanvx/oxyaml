@@ -4,12 +4,13 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.1.0
 
 ### Added
 
-- Opt-in YAML region folding with `yaml.folding.regions`.
-- Opt-in preservation of scalar quote styles with `yaml.format.preserveQuotes`.
+- `yaml.folding.regions`: fold `#region` / `#endregion` comment blocks. Off by default.
+- `yaml.format.preserveQuotes`: the formatter keeps each string's quote style as written. Off by
+  default.
 
 ## 1.0.1
 
