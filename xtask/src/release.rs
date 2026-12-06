@@ -38,6 +38,11 @@ const FILES: &[(&str, Fields)] = &[
         Fields::Text(None, &[("    rev: v", "")]),
     ),
     ("README.md", Fields::Text(None, &[("    rev: v", "")])),
+    ("README.zh-CN.md", Fields::Text(None, &[("    rev: v", "")])),
+    ("README.ja.md", Fields::Text(None, &[("    rev: v", "")])),
+    ("README.ko.md", Fields::Text(None, &[("    rev: v", "")])),
+    ("README.es.md", Fields::Text(None, &[("    rev: v", "")])),
+    ("README.pt-BR.md", Fields::Text(None, &[("    rev: v", "")])),
 ];
 
 #[derive(Clone, Copy)]

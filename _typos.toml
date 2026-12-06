@@ -6,6 +6,7 @@ extend-exclude = [
   "tools/syntax-diff/cases/",
   "tools/oracle/glob-cases.mjs",
   "LICENSE-*",
+  "README.*.md", # translations; typos checks English only
   "**/snapshots/",
   "crates/oxyaml_ide/tests/fixtures/code_actions/",
   "crates/oxyaml_ide/tests/fixtures/prettier-yaml/",
