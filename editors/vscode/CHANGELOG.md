@@ -5,11 +5,13 @@ All notable changes to the `oxyaml` VS Code extension are documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this extension
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0]
 
 ### Added
 
-- `yaml.kubernetesCRDs`: load Kubernetes CRD schemas from local `CustomResourceDefinition` YAML files and globs (including multi-document files and `kubectl` `kind: List`).
+- `yaml.kubernetesCRDs`: validate custom resources against your own CRD files, such as
+  `kubectl get crd -o yaml` output. They take precedence over the remote CRD catalog and work
+  offline.
 
 ### Fixed
 
