@@ -26,7 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        # macos-latest is Apple Silicon; macos-15-intel covers Intel Macs.
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -139,8 +140,12 @@ jobs:
           rm -rf "$venv_dir" "$wheel_dir"
 
   windows:
-    name: install (windows-latest)
-    runs-on: windows-latest
+    name: install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         shell: pwsh
@@ -284,6 +289,50 @@ jobs:
             winget uninstall --product-code $installed[0].PSChildName --exact --accept-source-agreements --disable-interactivity
             if ($LASTEXITCODE -ne 0) { throw "winget uninstall failed with exit $LASTEXITCODE" }
           }
+
+  distros:
+    # A fresh install on clean distributions, not only on the preloaded GitHub runner images.
+    name: install (${{ matrix.image }}, ${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+        image: ['alpine:3', 'debian:stable-slim', 'fedora:latest', 'archlinux:latest']
+        exclude:
+          - runner: ubuntu-24.04-arm
+            image: 'archlinux:latest' # no arm64 image
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install prerequisites
+        shell: sh
+        run: |
+          set -eu
+          if command -v apk >/dev/null; then apk add --no-cache bash curl
+          elif command -v apt-get >/dev/null; then apt-get update && apt-get install -y --no-install-recommends bash curl ca-certificates xz-utils
+          elif command -v dnf >/dev/null; then dnf install -y --setopt=install_weak_deps=False bash curl xz tar gzip
+          elif command -v pacman >/dev/null; then pacman -Sy --noconfirm --needed bash curl tar gzip xz
+          fi
+      - name: Smoke test shell installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$RELEASE_TAG"
+          expected="${RELEASE_TAG#oxyaml-}"
+          expected="${expected#v}"
+          curl --proto '=https' --tlsv1.2 -LsSf \
+            "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}/oxyaml-installer.sh" | sh
+          bin="${CARGO_HOME:-$HOME/.cargo}/bin/oxyaml"
+          actual="$("$bin" --version | tr -d '\r')"
+          test "$actual" = "$expected" || { echo "Expected version '$expected', got '$actual'" >&2; exit 1; }
+          printf 'key: [1, 2\n' > /tmp/bad.yaml
+          set +e
+          out="$("$bin" check /tmp/bad.yaml 2>&1)"
+          status=$?
+          set -e
+          printf '%s\n' "$out"
+          test "$status" -ne 0
+          grep -q "Flow sequence" <<< "$out"
 
   action:
     name: action (${{ matrix.os }})
