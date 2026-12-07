@@ -95,6 +95,14 @@ oxyaml check .
 The checker uses the nearest `.oxyaml.toml` in the current directory or its parents. Pass
 `--config <FILE>` to select a file explicitly.
 
+Use `-` to check standard input, for example rendered Helm output. `--stdin-filename` sets the
+name that schema associations match (default `stdin.yaml`). A directory walk skips the
+`templates/` folder of each Helm chart, because templates are not YAML until Helm renders them.
+
+```sh
+helm template my-release ./chart | oxyaml check - --stdin-filename rendered.yaml
+```
+
 ### Exit codes
 
 | Exit code | Meaning |

@@ -5,6 +5,13 @@ All notable changes to the `oxyaml` VS Code extension are documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this extension
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Kubernetes manifests associated with the `kubernetes` schema were not validated: resolving the
+  Kubernetes schema bundle exceeded an internal work limit, and the documents got no schema.
+
 ## [1.1.1]
 
 ### Fixed

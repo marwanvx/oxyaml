@@ -31,6 +31,7 @@ export const groups = [
     ['ci/pre-commit', 'pre-commit', 'Run oxyaml on staged YAML files with the pre-commit hook.', 'README.md', 'pre-commit', 3],
     ['ci/gitlab-ci', 'GitLab CI', 'Check YAML in a GitLab CI pipeline.', 'site/src/guide/gitlab-ci.md'],
     ['ci/sarif', 'SARIF code scanning', 'Send oxyaml diagnostics to GitHub code scanning.', 'site/src/guide/sarif.md'],
+    ['ci/kubernetes', 'Kubernetes and Helm', 'Validate Kubernetes manifests, custom resources and rendered Helm charts.', 'site/src/guide/kubernetes.md'],
   ] },
   { label: 'Configuration', pages: [
     ['configuration/settings', 'Settings reference', 'Look up VS Code extension settings and supported yaml.* options.', 'editors/vscode/README.md', 'Settings'],

@@ -4,6 +4,7 @@ use std::io::{self, Write};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::{Arc, Mutex};
 
 use anyhow::{Context, Result, anyhow};
 use clap::{Parser, ValueEnum};
@@ -32,6 +33,9 @@ struct Args {
     /// Diagnostic output format.
     #[arg(long, value_enum, default_value = "text")]
     format: OutputFormat,
+    /// File name that schema associations match when a PATH is `-` (standard input).
+    #[arg(long, value_name = "NAME", default_value = "stdin.yaml")]
+    stdin_filename: PathBuf,
 }
 
 #[derive(Clone, ValueEnum)]
@@ -59,21 +63,47 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
         .context("find the current directory")?;
     let (settings, root) = load_settings(&cwd, args.config.as_deref())?;
     let explicit = !args.paths.is_empty();
-    let (paths, mut failures) = discover_files(
-        &cwd,
-        if explicit {
-            args.paths
-        } else {
-            vec![cwd.clone()]
-        },
-    );
+    let (stdin, inputs): (Vec<_>, Vec<_>) = args
+        .paths
+        .into_iter()
+        .partition(|path| path == Path::new("-"));
+    let stdin = if stdin.is_empty() {
+        None
+    } else {
+        let mut text = String::new();
+        io::Read::read_to_string(&mut io::stdin().lock(), &mut text)
+            .context("read standard input")?;
+        Some((
+            cwd.join(&args.stdin_filename)
+                .components()
+                .collect::<PathBuf>(),
+            text,
+        ))
+    };
+    let mut discovered = Discovered::default();
+    if explicit {
+        discovered.add(&cwd, inputs);
+    } else {
+        discovered.walk(&cwd);
+    }
+    let Discovered {
+        files: mut paths,
+        mut failures,
+        helm_templates,
+    } = discovered;
+    paths.sort_unstable();
+    paths.dedup();
     let mut files = Vec::new();
-    if paths.is_empty() {
+    if paths.is_empty() && stdin.is_none() {
         if explicit && failures.is_empty() {
             failures.push(anyhow!("no YAML files found in the specified paths"));
         }
     } else {
         let validator = BatchDiagnostics::new(settings, &file_uri(&root)?);
+        if let Some((path, text)) = stdin {
+            let diagnostics = validator.check(&file_uri(&path)?, text);
+            files.push(FileDiagnostics { path, diagnostics });
+        }
         let pool = rayon::ThreadPoolBuilder::new()
             .stack_size(WORKER_STACK)
             .build()
@@ -95,6 +125,18 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
         OutputFormat::Text => write_text(io::stdout().lock(), &cwd, &files, errors)?,
         OutputFormat::Json => write_json(io::stdout().lock(), &cwd, &files)?,
         OutputFormat::Sarif => crate::sarif::write_sarif(io::stdout().lock(), &root, &files)?,
+    }
+    if !helm_templates.is_empty() {
+        let charts = helm_templates.len();
+        let plural = if charts == 1 { "" } else { "s" };
+        eprintln!(
+            "oxyaml: skipped the templates of {charts} Helm chart{plural} ({}); check the rendered output: helm template <chart> | oxyaml check -",
+            helm_templates
+                .iter()
+                .map(|dir| display_path(&cwd, dir))
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
     }
     for error in &failures {
         eprintln!("oxyaml: {error:#}");
@@ -139,20 +181,76 @@ fn resolve_directory(path: &Path) -> io::Result<PathBuf> {
     Ok(path)
 }
 
-fn discover_files(cwd: &Path, inputs: Vec<PathBuf>) -> (Vec<PathBuf>, Vec<anyhow::Error>) {
-    let mut files = Vec::new();
-    let mut failures = Vec::new();
-    for input in inputs {
-        let path: PathBuf = cwd.join(input).components().collect();
-        match resolve_input(&path) {
-            Ok((path, true)) => walk_directory(&path, &mut files, &mut failures),
-            Ok((path, false)) => files.push(path),
-            Err(error) => failures.push(error.context(format!("read {}", path.display()))),
+/// YAML files found under the inputs, and the Helm chart template directories a walk skipped.
+#[derive(Default)]
+struct Discovered {
+    files: Vec<PathBuf>,
+    failures: Vec<anyhow::Error>,
+    helm_templates: Vec<PathBuf>,
+}
+
+impl Discovered {
+    fn add(&mut self, cwd: &Path, inputs: Vec<PathBuf>) {
+        for input in inputs {
+            let path: PathBuf = cwd.join(input).components().collect();
+            match resolve_input(&path) {
+                Ok((path, true)) => self.walk(&path),
+                Ok((path, false)) => self.files.push(path),
+                Err(error) => self
+                    .failures
+                    .push(error.context(format!("read {}", path.display()))),
+            }
         }
     }
-    files.sort_unstable();
-    files.dedup();
-    (files, failures)
+
+    fn walk(&mut self, path: &Path) {
+        let skipped = Arc::new(Mutex::new(Vec::new()));
+        let skip = Arc::clone(&skipped);
+        for entry in WalkBuilder::new(path)
+            .hidden(false)
+            .ignore(false)
+            .git_global(false)
+            .require_git(false)
+            .filter_entry(move |entry| {
+                if entry.file_name() == ".git" {
+                    return false;
+                }
+                // Helm templates are not YAML until rendered; a named file is still checked.
+                let helm = entry.depth() > 0
+                    && entry.file_name() == "templates"
+                    && entry.file_type().is_some_and(|kind| kind.is_dir())
+                    && entry
+                        .path()
+                        .parent()
+                        .is_some_and(|chart| chart.join("Chart.yaml").is_file());
+                if helm {
+                    skip.lock().unwrap().push(entry.path().to_owned());
+                }
+                !helm
+            })
+            .build()
+        {
+            match entry {
+                Ok(entry) => {
+                    if let Some(error) = entry.error() {
+                        self.failures
+                            .push(anyhow!("{}: {error}", entry.path().display()));
+                    }
+                    if entry.file_type().is_some_and(|kind| kind.is_file())
+                        && entry.path().extension().is_some_and(|extension| {
+                            extension.eq_ignore_ascii_case("yaml")
+                                || extension.eq_ignore_ascii_case("yml")
+                        })
+                    {
+                        self.files.push(entry.into_path());
+                    }
+                }
+                Err(error) => self.failures.push(error.into()),
+            }
+        }
+        self.helm_templates
+            .extend(std::mem::take(&mut *skipped.lock().unwrap()));
+    }
 }
 
 fn resolve_input(path: &Path) -> Result<(PathBuf, bool)> {
@@ -167,34 +265,6 @@ fn resolve_input(path: &Path) -> Result<(PathBuf, bool)> {
         return Ok((resolve_directory(parent)?.join(name), false));
     }
     Err(anyhow!("not a file or directory"))
-}
-
-fn walk_directory(path: &Path, files: &mut Vec<PathBuf>, failures: &mut Vec<anyhow::Error>) {
-    for entry in WalkBuilder::new(path)
-        .hidden(false)
-        .ignore(false)
-        .git_global(false)
-        .require_git(false)
-        .filter_entry(|entry| entry.file_name() != ".git")
-        .build()
-    {
-        match entry {
-            Ok(entry) => {
-                if let Some(error) = entry.error() {
-                    failures.push(anyhow!("{}: {error}", entry.path().display()));
-                }
-                if entry.file_type().is_some_and(|kind| kind.is_file())
-                    && entry.path().extension().is_some_and(|extension| {
-                        extension.eq_ignore_ascii_case("yaml")
-                            || extension.eq_ignore_ascii_case("yml")
-                    })
-                {
-                    files.push(entry.into_path());
-                }
-            }
-            Err(error) => failures.push(error.into()),
-        }
-    }
 }
 
 pub(crate) fn file_uri(path: &Path) -> Result<Url> {
