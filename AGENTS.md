@@ -31,6 +31,8 @@ Read first: [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/ARCHITECTURE.md](docs
 - Differential tests also cover multi-document files and files without a trailing newline.
 - Untrusted input (YAML aliases, schema `$ref`s): no recursion without a visited set or a limit; test harness limits
   (stack, timeouts) on CI, not only locally.
+- A limit that trips drops the schema silently: size each limit against the largest real schema (Kubernetes
+  `all.json` needs ~3.5M resolution steps) and test it; the parity corpus has no `kubernetes` association.
 - Tests assert behaviour and ordering, not machine speed: timeouts only catch hangs or quadratic work (generous,
   `OXYAML_TEST_TIMEOUT_SECS`); speed is checked by the bench gate.
 - Never point two worktrees at one `CARGO_TARGET_DIR` (cargo hashes workspace members without their path: stale
