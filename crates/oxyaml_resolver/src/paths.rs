@@ -111,6 +111,46 @@ impl Workspace {
             folders,
         }
     }
+
+    /// Resolves a workspace-relative path against a matching folder prefix or the workspace root.
+    #[must_use]
+    pub(crate) fn resolve_relative(&self, rel: &str) -> String {
+        for folder in &self.folders {
+            if let Some(rest) = rel.strip_prefix(&folder.name)
+                && (rest.starts_with('/') || (cfg!(windows) && rest.starts_with('\\')))
+            {
+                return join(&uri_path(&folder.uri), rest);
+            }
+        }
+        match &self.root {
+            Some(WorkspaceRoot::Url(url)) => join(&fs_path(url), rel),
+            Some(WorkspaceRoot::Path(path)) => join(path, rel),
+            None => normalize(rel),
+        }
+    }
+}
+
+/// Converts a `file://` URL to a local filesystem path string, or resolves a path against `workspace`.
+pub(crate) fn resolve_crd_entry(workspace: &Workspace, entry: &str) -> Option<String> {
+    if entry.starts_with("file:") {
+        return Url::parse(entry)
+            .ok()
+            .and_then(|url| url.to_file_path().ok())
+            .map(|path| path.to_string_lossy().into_owned());
+    }
+    if is_absolute_schema_uri(entry) {
+        return Some(normalize(entry));
+    }
+    Some(workspace.resolve_relative(entry))
+}
+
+/// Builds a `file://` URI for a local CRD schema with a `#group/version/kind` fragment.
+pub(crate) fn crd_schema_uri(path: &Path, group: &str, version: &str, kind: &str) -> SchemaUri {
+    let base =
+        Url::from_file_path(path).map_or_else(|()| file_uri(&path.to_string_lossy()), String::from);
+    let normalized_base = SchemaId::new(&base);
+    // A `#` fragment would be read as a JSON pointer into the schema, so name the type in the query.
+    SchemaUri::new(format!("{normalized_base}?crd={group}/{version}/{kind}"))
 }
 
 /// `isRelativePath` (`utils/paths.js`).
@@ -128,18 +168,17 @@ fn is_relative_path(path: &str) -> bool {
 /// other against the workspace root; without a root the path stays relative.
 #[must_use]
 fn relative_to_absolute_path(workspace: &Workspace, uri: &str) -> String {
-    for folder in &workspace.folders {
-        if let Some(rest) = uri.strip_prefix(&folder.name)
-            && (rest.starts_with('/') || (cfg!(windows) && rest.starts_with('\\')))
-        {
-            return file_uri(&join(&uri_path(&folder.uri), rest));
-        }
+    let resolved = workspace.resolve_relative(uri);
+    if workspace.root.is_none()
+        && !workspace.folders.iter().any(|folder| {
+            uri.strip_prefix(&folder.name).is_some_and(|rest| {
+                rest.starts_with('/') || (cfg!(windows) && rest.starts_with('\\'))
+            })
+        })
+    {
+        return resolved;
     }
-    match &workspace.root {
-        Some(WorkspaceRoot::Url(url)) => file_uri(&join(&fs_path(url), uri)),
-        Some(WorkspaceRoot::Path(path)) => file_uri(&join(path, uri)),
-        None => normalize(uri),
-    }
+    file_uri(&resolved)
 }
 
 /// `isKubernetes` of `utils/schemaUrls.js`: the keyword or a yannh/kubernetes-json-schema URL.

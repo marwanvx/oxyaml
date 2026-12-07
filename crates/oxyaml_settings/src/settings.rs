@@ -131,6 +131,8 @@ pub struct Settings {
     pub schema_store: StoreSettings,
     #[serde(rename = "kubernetesCRDStore")]
     pub kubernetes_crd_store: StoreSettings,
+    #[serde(rename = "kubernetesCRDs")]
+    pub kubernetes_crds: Vec<String>,
     pub yaml_version: YamlVersion,
     pub format: FormatSettings,
     pub disable_additional_properties: bool,
@@ -175,6 +177,7 @@ impl Default for Settings {
                 enable: true,
                 url: CRD_CATALOG_URL.to_owned(),
             },
+            kubernetes_crds: Vec::new(),
             yaml_version: YamlVersion::V1_2,
             format: FormatSettings {
                 enable: true,
@@ -368,6 +371,10 @@ impl Settings {
                 _ => CRD_CATALOG_URL.clone_into(&mut self.kubernetes_crd_store.url),
             }
         }
+        self.kubernetes_crds = match yaml.get("kubernetesCRDs") {
+            Some(Value::Array(items)) => strings(items),
+            _ => Vec::new(),
+        };
         self.yaml_version = match yaml.get("yamlVersion") {
             Some(Value::String(version)) if version == "1.1" => YamlVersion::V1_1,
             _ => YamlVersion::V1_2,
@@ -559,6 +566,7 @@ mod tests {
                 "customTags": ["!Ref", "!Sub scalar"],
                 "schemaStore": {"enable": true, "url": "https://www.schemastore.org/api/json/catalog.json"},
                 "kubernetesCRDStore": {"enable": false, "url": ""},
+                "kubernetesCRDs": ["crds/*.yaml"],
                 "format": {"enable": true, "singleQuote": true, "bracketSpacing": false,
                            "proseWrap": "always", "printWidth": 100},
                 "style": {"flowMapping": "forbid", "flowSequence": "allow"},
@@ -756,5 +764,26 @@ mod tests {
             indentation(json!({}), json!({"tabSize": 4})).as_deref(),
             Some("    ")
         );
+    }
+
+    #[test]
+    fn kubernetes_crds_parses_strings_and_resets_when_absent() {
+        let mut settings = applied(json!({"kubernetesCRDs": ["crds/*.yaml", 42, "extra.yml"]}));
+        assert_eq!(settings.kubernetes_crds, ["crds/*.yaml", "extra.yml"]);
+        settings.apply(&Sections {
+            yaml: json!({}),
+            ..Sections::default()
+        });
+        assert_eq!(settings.kubernetes_crds.len(), 0);
+
+        let toml_settings = Settings::from_toml(
+            r#"
+            kubernetesCRDs = ["crds.yaml"]
+            [yaml]
+            kubernetesCRDs = ["more/*.yaml"]
+            "#,
+        )
+        .unwrap();
+        assert_eq!(toml_settings.kubernetes_crds, ["more/*.yaml"]);
     }
 }

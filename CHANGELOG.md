@@ -8,6 +8,7 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- `yaml.kubernetesCRDs`: load Kubernetes CRD schemas from local `CustomResourceDefinition` YAML files and globs (including multi-document files and `kubectl` `kind: List`), taking precedence over the remote CRD catalog and working offline.
 - `oxyaml check -` checks standard input, such as `helm template` output. `--stdin-filename`
   sets the name that schema associations match.
 - A directory walk skips the `templates/` folder of each Helm chart and says so, instead of

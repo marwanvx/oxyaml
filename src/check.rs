@@ -24,7 +24,7 @@ const CONFIG_NAME: &str = ".oxyaml.toml";
     about = "Validate YAML files against their schemas"
 )]
 struct Args {
-    /// Files or directories to check (defaults to the current directory).
+    /// Files or directories to check (defaults to the current directory); `-` reads standard input.
     #[arg(value_name = "PATH")]
     paths: Vec<PathBuf>,
     /// Use this settings file in place of .oxyaml.toml.
@@ -94,12 +94,14 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
     paths.sort_unstable();
     paths.dedup();
     let mut files = Vec::new();
+    let mut warnings = Vec::new();
     if paths.is_empty() && stdin.is_none() {
         if explicit && failures.is_empty() {
             failures.push(anyhow!("no YAML files found in the specified paths"));
         }
     } else {
         let validator = BatchDiagnostics::new(settings, &file_uri(&root)?);
+        warnings.extend(validator.warnings().iter().cloned());
         if let Some((path, text)) = stdin {
             let diagnostics = validator.check(&file_uri(&path)?, text);
             files.push(FileDiagnostics { path, diagnostics });
@@ -137,6 +139,9 @@ pub(crate) fn run(args: Vec<OsString>) -> Result<ExitCode> {
                 .collect::<Vec<_>>()
                 .join(", ")
         );
+    }
+    for warning in &warnings {
+        eprintln!("oxyaml: warning: {warning}");
     }
     for error in &failures {
         eprintln!("oxyaml: {error:#}");

@@ -30,14 +30,25 @@ use oxyaml_resolver::{FetchTask, Workspace};
 pub struct BatchDiagnostics {
     settings: Settings,
     schemas: SchemaState,
+    warnings: Vec<String>,
 }
 
 impl BatchDiagnostics {
     /// Loads the schema catalog for this settings set before checking files.
     pub fn new(settings: Settings, root: &Uri) -> Self {
         let workspace = Workspace::new(Some(root.as_str()), Vec::new());
-        let schemas = SchemaState::for_batch(&settings, &workspace);
-        Self { settings, schemas }
+        let (schemas, warnings) = SchemaState::for_batch(&settings, &workspace);
+        Self {
+            settings,
+            schemas,
+            warnings,
+        }
+    }
+
+    /// Warnings emitted while loading local CRD manifests.
+    #[must_use]
+    pub fn warnings(&self) -> &[String] {
+        &self.warnings
     }
 
     /// Returns the same diagnostics as the server with zero-based UTF-16 positions.

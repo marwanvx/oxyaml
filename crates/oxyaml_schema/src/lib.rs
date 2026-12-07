@@ -26,7 +26,7 @@ pub use fingerprint::{Fingerprint, fingerprint};
 pub use id::SchemaId;
 pub use resolve::{MAX_EXTERNAL_DEPTH, ResolveError, resolve_schema};
 pub use schema::{Node as SchemaNode, Schema, Section};
-pub use text::{parse_schema_json, parse_schema_value};
+pub use text::{parse_schema_json, parse_schema_value, parse_yaml_documents_json};
 pub use validate::{
     ERROR_CODE_ENUM_VALUE_MISMATCH, ERROR_CODE_PROPERTY_EXPECTED, ERROR_CODE_UNDEFINED, MAX_DEPTH,
     MAX_STEPS, Problem, ProblemData, SchemaDraft, SchemaMatch, Severity, ValidationOptions,

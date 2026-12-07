@@ -449,3 +449,72 @@ fn a_push_waiter_is_woken_when_a_blocking_request_started_the_load() {
         assert!(resolved.outcome.is_ok());
     });
 }
+
+#[test]
+fn local_crd_associates_and_validates() {
+    let dir = std::env::temp_dir().join(format!("oxyaml-local-crd-svc-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("crds")).unwrap();
+    std::fs::write(
+        dir.join("crds/cert.yaml"),
+        r"apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+spec:
+  group: cert-manager.io
+  names:
+    kind: Certificate
+  versions:
+    - name: v1
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                secretName:
+                  type: string
+",
+    )
+    .unwrap();
+    let root = url::Url::from_directory_path(&dir).unwrap();
+    let workspace = oxyaml_resolver::Workspace::new(Some(root.as_str()), Vec::new());
+    let crds = oxyaml_resolver::LocalCrds::load(&["crds/*.yaml".to_owned()], &workspace);
+    assert_eq!(crds.schemas.len(), 1, "warnings: {:?}", crds.warnings);
+    let catalog = CrdCatalog::with_local(None, &crds.schemas);
+    let service = SchemaService::new(Loader::default().with_local_crds(crds.schemas));
+    let settings = Settings {
+        schemas: vec![SchemaAssociation {
+            uri: "kubernetes".into(),
+            file_match: vec!["manifests/*.yaml".into()],
+        }],
+        ..Settings::default()
+    };
+    let associations = Associations::from_settings(&settings, &workspace);
+    let resource = format!("{root}manifests/cert.yaml");
+    let parsed = oxyaml_syntax::parse(
+        "apiVersion: cert-manager.io/v1\nkind: Certificate\nspec:\n  secretName: 123\n  extra: 1\n",
+        &oxyaml_syntax::ParseOptions::default(),
+    );
+    let association = service
+        .associate(
+            &associations,
+            &resource,
+            &parsed.documents[0],
+            Some(&catalog),
+        )
+        .expect("associated");
+    let resolved = service.resolve(&association, &resource);
+    let schema = resolved.outcome.as_ref().as_ref().unwrap();
+    assert!(schema.errors.is_empty(), "{:?}", schema.errors);
+    let mut validator = oxyaml_schema::Validator::new(
+        &schema.schema,
+        oxyaml_schema::ValidationOptions {
+            is_kubernetes: true,
+            disable_additional_properties: false,
+        },
+    );
+    let problems = validator.validate(&parsed.documents[0].ast);
+    assert_eq!(problems.len(), 2, "{problems:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

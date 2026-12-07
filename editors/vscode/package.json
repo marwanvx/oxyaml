@@ -282,6 +282,14 @@
           "description": "The base URL for fetching well-known Custom Resource Definition (CRD) schemas",
           "default": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main"
         },
+        "yaml.kubernetesCRDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Paths or glob patterns of local Kubernetes CustomResourceDefinition (CRD) YAML manifests to validate custom resources against instead of fetching from the CRD catalog. Supports multi-document files and `kind: List`."
+        },
         "yaml.kubernetesVersion": {
           "type": "string",
           "description": "Kubernetes version used to build the schema URL when yaml.schemas maps files to the Kubernetes keyword",

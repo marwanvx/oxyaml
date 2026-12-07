@@ -13,7 +13,7 @@ pub use association::{
     Association, Associations, Priority, Registration, ResourceAssociations, Source,
 };
 pub use http::Http;
-pub use kubernetes::CrdCatalog;
+pub use kubernetes::{CrdCatalog, LocalCrd, LocalCrds, convert_openapi_v3_schema};
 pub use loader::{ContentClient, CustomSchemaProvider, Loader};
 pub use modeline::schema_from_modeline;
 pub use oxyaml_schema::SchemaId;
