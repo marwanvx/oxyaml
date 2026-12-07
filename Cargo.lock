@@ -832,7 +832,7 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 
 [[package]]
 name = "oxyaml"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -852,7 +852,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_benchmark"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "gungraun",
  "oxyaml_syntax",
@@ -860,7 +860,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_ide"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "icu_collator",
  "indexmap",
@@ -876,7 +876,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_resolver"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "etcetera",
  "fancy-regex",
@@ -891,7 +891,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_schema"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "fancy-regex",
  "foldhash",
@@ -904,7 +904,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_server"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "crossbeam-channel",
  "gen-lsp-types",
@@ -923,7 +923,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_settings"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "insta",
  "serde",
@@ -933,7 +933,7 @@ dependencies = [
 
 [[package]]
 name = "oxyaml_syntax"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "bumpalo",
  "insta",
@@ -1785,7 +1785,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "serde_json",
  "toml",

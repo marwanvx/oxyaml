@@ -62,7 +62,7 @@ default-members = [".", "crates/*", "xtask"]
 exclude = ["fuzz", "editors/zed"]
 
 [workspace.package]
-version = "1.1.1"
+version = "1.2.0"
 edition = "2024"
 # Same as rust-toolchain.toml: oxyaml ships binaries, so there is one supported toolchain.
 rust-version = "1.100"
@@ -105,12 +105,12 @@ ureq = { version = "3", features = ["platform-verifier"] }
 url = "2"
 
 # Internal crates are pinned to workspace.package.version for crates.io.
-oxyaml_ide = { path = "crates/oxyaml_ide", version = "=1.1.1" }
-oxyaml_resolver = { path = "crates/oxyaml_resolver", version = "=1.1.1" }
-oxyaml_schema = { path = "crates/oxyaml_schema", version = "=1.1.1" }
-oxyaml_syntax = { path = "crates/oxyaml_syntax", version = "=1.1.1" }
-oxyaml_server = { path = "crates/oxyaml_server", version = "=1.1.1" }
-oxyaml_settings = { path = "crates/oxyaml_settings", version = "=1.1.1" }
+oxyaml_ide = { path = "crates/oxyaml_ide", version = "=1.2.0" }
+oxyaml_resolver = { path = "crates/oxyaml_resolver", version = "=1.2.0" }
+oxyaml_schema = { path = "crates/oxyaml_schema", version = "=1.2.0" }
+oxyaml_syntax = { path = "crates/oxyaml_syntax", version = "=1.2.0" }
+oxyaml_server = { path = "crates/oxyaml_server", version = "=1.2.0" }
+oxyaml_settings = { path = "crates/oxyaml_settings", version = "=1.2.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

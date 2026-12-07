@@ -4,11 +4,13 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.2.0
 
 ### Added
 
-- `yaml.kubernetesCRDs`: load Kubernetes CRD schemas from local `CustomResourceDefinition` YAML files and globs (including multi-document files and `kubectl` `kind: List`), taking precedence over the remote CRD catalog and working offline.
+- `yaml.kubernetesCRDs`: validate custom resources against your own CRD files, such as
+  `kubectl get crd -o yaml` output or a chart's `crds/` folder. They take precedence over the remote
+  CRD catalog and work offline.
 - `oxyaml check -` checks standard input, such as `helm template` output. `--stdin-filename`
   sets the name that schema associations match.
 - A directory walk skips the `templates/` folder of each Helm chart and says so, instead of
@@ -18,6 +20,11 @@ All notable changes are listed here. The format follows
 
 - Kubernetes manifests associated with the `kubernetes` schema were not validated: resolving the
   Kubernetes schema bundle exceeded an internal work limit, and the documents got no schema.
+
+### Security
+
+- serde_json 1.0.157, for two advisories published on 2026-12-07 (stack overflow on deeply nested
+  JSON, `RawValue` from `Map`).
 
 ## 1.1.1
 

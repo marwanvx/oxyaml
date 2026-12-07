@@ -142,7 +142,7 @@ wheel pré-compilado do PyPI, então funciona sem uma toolchain Rust.
 ```yaml
 repos:
   - repo: https://github.com/marwanvx/oxyaml-pre-commit
-    rev: v1.1.1
+    rev: v1.2.0
     hooks:
       - id: oxyaml-check
 ```
