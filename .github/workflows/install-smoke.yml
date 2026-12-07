@@ -258,6 +258,8 @@ jobs:
             Remove-Item $venvDir, $wheelDir -Recurse -Force -ErrorAction SilentlyContinue
           }
       - name: Smoke test winget manifest
+        # The windows-11-arm runner image has no winget.
+        if: matrix.os == 'windows-latest'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
