@@ -775,32 +775,54 @@ spec:
             .any(|m| m.contains("Property bogusField is not allowed")),
         "{cert_diags}"
     );
-    let expected_cert_uri = normalize_file_uri(&format!(
+    let expected_cert_uri = format!(
         "{}?crd=cert-manager.io/v1/Certificate",
-        Url::from_file_path(project.0.join("crds/certificate.yaml")).unwrap()
-    ));
+        normalize_file_uri(
+            Url::from_file_path(project.0.join("crds/certificate.yaml"))
+                .unwrap()
+                .as_str()
+        )
+    );
     let actual_cert_uri = cert_diags[0]["data"]["schemaUri"][0].as_str().unwrap();
     let actual_cert_uri = if cfg!(windows) {
         actual_cert_uri.to_ascii_lowercase()
     } else {
         actual_cert_uri.to_owned()
     };
-    assert_eq!(actual_cert_uri, expected_cert_uri);
+    assert_eq!(
+        actual_cert_uri,
+        if cfg!(windows) {
+            expected_cert_uri.to_ascii_lowercase()
+        } else {
+            expected_cert_uri
+        }
+    );
 
     let widget_diags = &files[1]["diagnostics"];
     assert_eq!(
         widget_diags[0]["message"],
         "Incorrect type. Expected \"integer\"."
     );
-    let expected_list_uri = normalize_file_uri(&format!(
+    let expected_list_uri = format!(
         "{}?crd=example.io/v1/Widget",
-        Url::from_file_path(project.0.join("crds/list.yaml")).unwrap()
-    ));
+        normalize_file_uri(
+            Url::from_file_path(project.0.join("crds/list.yaml"))
+                .unwrap()
+                .as_str()
+        )
+    );
     let actual_list_uri = widget_diags[0]["data"]["schemaUri"][0].as_str().unwrap();
     let actual_list_uri = if cfg!(windows) {
         actual_list_uri.to_ascii_lowercase()
     } else {
         actual_list_uri.to_owned()
     };
-    assert_eq!(actual_list_uri, expected_list_uri);
+    assert_eq!(
+        actual_list_uri,
+        if cfg!(windows) {
+            expected_list_uri.to_ascii_lowercase()
+        } else {
+            expected_list_uri
+        }
+    );
 }
