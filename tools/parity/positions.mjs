@@ -31,7 +31,7 @@ function samplePool(pool, cap, rnd) {
 }
 
 // Match an unquoted mapping key: optional indentation/sequence dashes, key, colon, then spaces or EOL.
-const KV_RE = /^(\s*(?:-\s+)*)((?:"(?:\\.|[^"])*"|'(?:''|[^'])*'|[^#\s{}\[\],][^:#{}\[\]]*?))\s*:([ \t]+|$)/;
+const KV_RE = /^(\s*(?:-\s+)*)((?:"(?:\\.|[^"\\])*"|'(?:''|[^'])*'|[^#\s{}\[\],][^:#{}\[\]]*?))\s*:([ \t]+|$)/;
 const DASH_RE = /^(\s*(?:-\s+)+)/;
 const BLOCK_SCALAR_RE = /(?:^|:\s*|-\s+)[|>][+-]?\d*\s*(?:#.*)?$/;
 
