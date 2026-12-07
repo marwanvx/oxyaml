@@ -307,17 +307,18 @@ fn reset_schema_clears_transitive_dependents_and_content_cache() {
     let second = service.resolve(&assoc, "file:///w/a/doc.yaml");
     assert!(!Arc::ptr_eq(&first.outcome, &second.outcome));
     let resolved = second.outcome.as_ref().as_ref().unwrap();
-    let prop_a = resolved
-        .schema
-        .get_section(&["a"], &|_, _| false)
-        .expect("a section");
-    let oxyaml_schema::Section::Schema(prop_a_ref) = prop_a else {
-        panic!("expected schema object for properties.a");
+    let schema = &resolved.schema;
+    let oxyaml_schema::Val::Obj(schema_root) = schema.root() else {
+        panic!("expected a schema object");
     };
-    assert_eq!(
-        resolved.schema.node(prop_a_ref).get_str("type"),
-        Some("integer")
-    );
+    let Some(oxyaml_schema::Val::Obj(properties)) = schema.node(*schema_root).get("properties")
+    else {
+        panic!("expected properties");
+    };
+    let Some(oxyaml_schema::Val::Obj(prop_a)) = schema.node(*properties).get("a") else {
+        panic!("expected properties.a");
+    };
+    assert_eq!(schema.node(*prop_a).get_str("type"), Some("integer"));
 
     // Verify `try_resolve` deduplicates waiters and `reset_schema` discards in-flight waiters.
     let waiter1 = Waiter {

@@ -263,25 +263,6 @@ fn js_exceptions_abort_like_yls() {
 }
 
 #[test]
-fn get_section_walks_properties_items_and_additional_properties() {
-    let r = resolve(
-        r#"{"properties":{"a":{"items":{"type":"string"}},"b":{"additionalProperties":{"type":"integer"}}}}"#,
-        &[],
-    )
-    .unwrap();
-    let never = |_: &str, _: &str| false;
-    let Some(Section::Schema(s)) = r.schema.get_section(&["a", "3"], &never) else {
-        panic!("no section")
-    };
-    assert_eq!(r.schema.node(s).get_str("type"), Some("string"));
-    let Some(Section::Schema(s)) = r.schema.get_section(&["b", "anything"], &never) else {
-        panic!("no section")
-    };
-    assert_eq!(r.schema.node(s).get_str("type"), Some("integer"));
-    assert!(r.schema.get_section(&["zzz"], &never).is_none());
-}
-
-#[test]
 fn cycles_and_chains_terminate() {
     // self and mutual references
     let r = resolve(r##"{"definitions":{"a":{"$ref":"#/definitions/b"},"b":{"$ref":"#/definitions/a"}},"$ref":"#"}"##, &[]).unwrap();
