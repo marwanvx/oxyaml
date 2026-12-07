@@ -11,7 +11,7 @@ use std::time::{Duration, SystemTime};
 const MAX_AGE: Duration = Duration::from_mins(30);
 
 pub fn run() -> ExitCode {
-    let root = workspace_root();
+    let root = crate::root();
     match run_in(&root) {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {
@@ -38,13 +38,6 @@ pub fn run_in(root: &Path) -> Result<(), String> {
     }
     println!("total: {}", format_freed(total));
     Ok(())
-}
-
-fn workspace_root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .expect("xtask lives in the workspace root")
-        .to_path_buf()
 }
 
 fn git_worktrees(root: &Path) -> Result<Vec<PathBuf>, String> {
