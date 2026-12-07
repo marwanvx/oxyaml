@@ -40,7 +40,8 @@ pub const MAX_EXTERNAL_DEPTH: usize = 64;
 const MAX_EXTERNAL_LOADS: usize = 64;
 const RESOLUTION_TIMEOUT: Duration = Duration::from_secs(30);
 /// Upper bound on walk steps and cloned nodes for one resolution (yls has none; a hostile schema graph must not spin forever).
-const WORK_LIMIT: u64 = 2_000_000;
+/// The Kubernetes `all.json` bundle needs about 3.5M; at 2M every Kubernetes document lost its schema silently.
+const WORK_LIMIT: u64 = 16_000_000;
 
 /// Resolution stopped: yls would have thrown (its promise rejects and no schema comes back).
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

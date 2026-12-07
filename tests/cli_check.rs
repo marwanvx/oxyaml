@@ -39,6 +39,26 @@ impl Project {
         self.input_from("", args)
     }
 
+    fn input_with_stdin(&self, args: &[&str], stdin: &str) -> Output {
+        use std::io::Write;
+        let mut child = Command::new(env!("CARGO_BIN_EXE_oxyaml"))
+            .current_dir(&self.0)
+            .arg("check")
+            .args(args)
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(stdin.as_bytes())
+            .unwrap();
+        child.wait_with_output().unwrap()
+    }
+
     fn input_from(&self, cwd: &str, args: &[&str]) -> Output {
         Command::new(env!("CARGO_BIN_EXE_oxyaml"))
             .current_dir(self.0.join(cwd))
@@ -87,6 +107,54 @@ fn invalid_deployment_reports_its_location_and_exits_one() {
     let text = stdout(&output, 1);
     assert!(text.contains("deployment.yaml:3:13: error: "), "{text}");
     assert!(text.contains("Expected \"integer\"."), "{text}");
+}
+
+#[test]
+fn standard_input_is_checked_under_the_stdin_filename() {
+    let project = Project::new("stdin");
+    project.deployment_schema("/rendered/*.yaml");
+    let rendered =
+        "---\n# Source: demo/templates/deploy.yaml\nkind: Deployment\nspec:\n  replicas: \"two\"\n";
+
+    let output =
+        project.input_with_stdin(&["-", "--stdin-filename", "rendered/all.yaml"], rendered);
+    let text = stdout(&output, 1).replace('\\', "/");
+    assert!(text.contains("rendered/all.yaml:5:13: error: "), "{text}");
+    assert!(text.contains("Checked 1 file, 1 error"), "{text}");
+
+    // without a matching name the schema does not apply
+    let output = project.input_with_stdin(&["-"], rendered);
+    assert!(stdout(&output, 0).contains("Checked 1 file, 0 errors"));
+}
+
+#[test]
+fn directory_walk_skips_helm_chart_templates() {
+    let project = Project::new("helm");
+    project.write(".oxyaml.toml", OFFLINE);
+    project.write(
+        "chart/Chart.yaml",
+        "apiVersion: v2\nname: demo\nversion: 0.1.0\n",
+    );
+    project.write("chart/values.yaml", "replicas: 2\n");
+    let template = "metadata:\n  labels:\n    {{- include \"demo.labels\" . | nindent 4 }}\n";
+    project.write("chart/templates/deploy.yaml", template);
+    // a templates directory outside a chart is ordinary YAML
+    project.write("other/templates/bad.yaml", "a: [\n");
+
+    let output = project.input(&[]);
+    let text = stdout(&output, 1).replace('\\', "/");
+    assert!(!text.contains("deploy.yaml"), "{text}");
+    assert!(text.contains("other/templates/bad.yaml"), "{text}");
+    assert!(text.contains("Checked 3 files"), "{text}");
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains("skipped the templates of 1 Helm chart (chart/templates)"),
+        "{stderr}"
+    );
+
+    // a template named on the command line is still checked
+    let output = project.input(&["chart/templates/deploy.yaml"]);
+    assert!(stdout(&output, 1).contains("deploy.yaml"));
 }
 
 #[test]

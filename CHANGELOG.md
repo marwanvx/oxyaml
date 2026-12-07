@@ -4,6 +4,20 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `oxyaml check -` checks standard input, such as `helm template` output. `--stdin-filename`
+  sets the name that schema associations match.
+- A directory walk skips the `templates/` folder of each Helm chart and says so, instead of
+  reporting errors on templates that are not YAML until Helm renders them.
+
+### Fixed
+
+- Kubernetes manifests associated with the `kubernetes` schema were not validated: resolving the
+  Kubernetes schema bundle exceeded an internal work limit, and the documents got no schema.
+
 ## 1.1.1
 
 ### Fixed

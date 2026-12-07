@@ -384,3 +384,59 @@ fn recursive_anchor_ref_cycle_terminates_without_work_limit() {
     let r = resolve(schema_plain, &[]).expect("plain cycle must not hit WORK_LIMIT");
     assert!(r.errors.is_empty(), "{:?}", r.errors);
 }
+
+/// Shaped like the Kubernetes `all.json` bundle: a root `oneOf` of external refs into one large
+/// definitions document whose types share nested references. The real bundle needs about 3.5M work
+/// steps; the limit must leave room for it.
+#[test]
+fn kubernetes_sized_bundle_resolves_within_the_work_limit() {
+    const TYPES: usize = 700;
+    let mut defs = String::from(r#"{"definitions":{"Meta":{"type":"object","properties":{"#);
+    for p in 0..40 {
+        let _ = write!(
+            defs,
+            r#"{}"m{p}":{{"type":"string","description":"field {p}"}}"#,
+            if p == 0 { "" } else { "," }
+        );
+    }
+    defs.push_str(
+        r##","owner":{"$ref":"#/definitions/Ref"}}},"Ref":{"type":"object","properties":{"##,
+    );
+    for p in 0..20 {
+        let _ = write!(
+            defs,
+            r#"{}"r{p}":{{"type":"string"}}"#,
+            if p == 0 { "" } else { "," }
+        );
+    }
+    defs.push_str("}}");
+    for t in 0..TYPES {
+        let _ = write!(
+            defs,
+            r##","T{t}":{{"type":"object","properties":{{"metadata":{{"$ref":"#/definitions/Meta"}},"spec":{{"type":"object","properties":{{"a":{{"$ref":"#/definitions/Ref"}},"b":{{"type":"integer"}}}}}}}}}}"##
+        );
+    }
+    defs.push_str("}}");
+    let mut root = String::from(r#"{"oneOf":["#);
+    for t in 0..TYPES {
+        let _ = write!(
+            root,
+            r#"{}{{"$ref":"defs.json#/definitions/T{t}"}}"#,
+            if t == 0 { "" } else { "," }
+        );
+    }
+    root.push_str("]}");
+    let r = resolve(&root, &[("https://example.com/defs.json", &defs)])
+        .expect("a Kubernetes-sized bundle must not hit WORK_LIMIT");
+    assert!(r.errors.is_empty(), "{:?}", r.errors);
+    assert_eq!(
+        at(
+            &r.schema,
+            &format!(
+                "/oneOf/{}/properties/metadata/properties/owner/properties/r0/type",
+                TYPES - 1
+            )
+        ),
+        Some(Val::str_for_test("string"))
+    );
+}
