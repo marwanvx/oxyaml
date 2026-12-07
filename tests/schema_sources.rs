@@ -5,6 +5,7 @@ mod common;
 use common::http::{HttpServer, reply};
 use common::{Client, QUIET, configuration_capabilities};
 use serde_json::{Value, json};
+use url::Url;
 
 const WORKFLOW: &str = "file:///work/.github/workflows/ci.yml";
 const WORKFLOW_GLOB: &str = ".github/workflows/*.yml";
@@ -277,4 +278,111 @@ fn client_notifications_replace_associations_and_accept_inline_schemas() {
         diagnostics(&client.recv(), uri),
         json!([type_error(inline, 0, 7, "Client array", "integer")])
     );
+}
+
+#[test]
+fn local_crd_wins_over_remote_catalog() {
+    let temp = std::env::temp_dir().join(format!("oxyaml-local-crd-lsp-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&temp);
+    std::fs::create_dir_all(temp.join("crds")).unwrap();
+    let crd_path = temp.join("crds/certificate.yaml");
+    std::fs::write(
+        &crd_path,
+        r"apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+spec:
+  group: cert-manager.io
+  names:
+    kind: Certificate
+  versions:
+    - name: v1
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                secretName:
+                  type: string
+",
+    )
+    .unwrap();
+
+    let http = HttpServer::bind();
+    let root_uri = Url::from_directory_path(&temp).unwrap();
+    let mut client = Client::spawn(&["--stdio"]);
+    client.initialize_with(
+        &json!({ "rootUri": root_uri }),
+        &configuration_capabilities(),
+    );
+    client.notify("initialized", &json!({}));
+
+    let yaml = json!({
+        "schemaStore": {"enable": false},
+        "schemas": {"kubernetes": ["k8s/**"]},
+        "kubernetesCRDStore": {"enable": true, "url": http.url("/crds")},
+        "kubernetesCRDs": ["crds/*.yaml"],
+    });
+    answer_settings(&mut client, &yaml);
+
+    let doc_uri = format!("{root_uri}k8s/cert.yaml");
+    open(
+        &mut client,
+        &doc_uri,
+        "apiVersion: cert-manager.io/v1\nkind: Certificate\nspec:\n  secretName: 123\n",
+    );
+
+    let diags = diagnostics(&client.recv(), &doc_uri);
+    assert_eq!(diags.as_array().unwrap().len(), 1, "{diags}");
+    assert_eq!(diags[0]["message"], "Incorrect type. Expected \"string\".");
+    let mut expected_crd_uri = format!(
+        "{}?crd=cert-manager.io/v1/Certificate",
+        Url::from_file_path(&crd_path).unwrap()
+    );
+    if cfg!(windows) {
+        expected_crd_uri = expected_crd_uri.to_ascii_lowercase();
+    }
+    let mut actual_crd_uri = diags[0]["data"]["schemaUri"][0]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    if cfg!(windows) {
+        actual_crd_uri = actual_crd_uri.to_ascii_lowercase();
+    }
+    assert_eq!(actual_crd_uri, expected_crd_uri);
+    // Remote CRD catalog must not be contacted when the local CRD matched.
+    assert!(http.accept(QUIET).is_none());
+
+    // Reloading settings picks up new CRD files and warns via window/logMessage on unreadable ones.
+    let updated_yaml = json!({
+        "schemaStore": {"enable": false},
+        "schemas": {"kubernetes": ["k8s/**"]},
+        "kubernetesCRDStore": {"enable": false},
+        "kubernetesCRDs": ["crds/*.yaml", "crds/missing.yaml"],
+    });
+    client.notify("workspace/didChangeConfiguration", &json!({}));
+    answer_settings(&mut client, &updated_yaml);
+
+    let mut saw_warning = false;
+    let mut saw_revalidated = false;
+    while !saw_warning || !saw_revalidated {
+        let msg = client.recv();
+        if msg["method"] == "window/logMessage"
+            && msg["params"]["message"]
+                .as_str()
+                .is_some_and(|text| text.contains("missing.yaml"))
+        {
+            saw_warning = true;
+        } else if msg["method"] == "textDocument/publishDiagnostics"
+            && msg["params"]["uri"] == doc_uri
+        {
+            saw_revalidated = true;
+        }
+    }
+
+    client.shutdown();
+    client.exit();
+    let _ = client.wait_exit();
+    let _ = std::fs::remove_dir_all(&temp);
 }

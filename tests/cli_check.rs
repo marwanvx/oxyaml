@@ -665,3 +665,164 @@ fn sarif_output_uses_absolute_uri_for_file_outside_root() {
     );
     assert!(location.get("uriBaseId").is_none());
 }
+
+#[test]
+fn local_crd_files_and_kubectl_list_validate_manifests_offline() {
+    let project = Project::new("local-crds");
+    project.write(
+        "crds/certificate.yaml",
+        r"apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: certificates.cert-manager.io
+spec:
+  group: cert-manager.io
+  names:
+    kind: Certificate
+  versions:
+    - name: v1
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                secretName:
+                  type: string
+                duration:
+                  type: string
+",
+    );
+    project.write(
+        "crds/list.yaml",
+        r"apiVersion: v1
+kind: List
+items:
+  - apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      name: widgets.example.io
+    spec:
+      group: example.io
+      names:
+        kind: Widget
+      versions:
+        - name: v1
+          schema:
+            openAPIV3Schema:
+              type: object
+              properties:
+                spec:
+                  type: object
+                  properties:
+                    replicas:
+                      type: integer
+",
+    );
+    project.write("crds/broken.yaml", "spec: [\n");
+    project.write(
+        ".oxyaml.toml",
+        &format!(
+            "{OFFLINE}kubernetesCRDs = [\"crds/*.yaml\"]\n[schemas]\nkubernetes = \"manifests/*.yaml\"\n"
+        ),
+    );
+    project.write(
+        "manifests/cert.yaml",
+        r"apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: web-tls
+spec:
+  secretName: 123
+  bogusField: true
+",
+    );
+    project.write(
+        "manifests/widget.yaml",
+        r#"apiVersion: example.io/v1
+kind: Widget
+spec:
+  replicas: "many"
+"#,
+    );
+
+    let output = project.input(&["--format", "json", "manifests"]);
+    let raw = stdout(&output, 1);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(stderr.contains("broken.yaml"), "{stderr}");
+
+    let report: Value = serde_json::from_str(raw).unwrap();
+    let files = report.as_array().unwrap();
+    assert_eq!(files.len(), 2, "{report}");
+
+    let cert_diags = &files[0]["diagnostics"];
+    let cert_messages: Vec<&str> = cert_diags
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|d| d["message"].as_str().unwrap())
+        .collect();
+    assert!(
+        cert_messages
+            .iter()
+            .any(|m| m.contains("Expected \"string\"")),
+        "{cert_diags}"
+    );
+    assert!(
+        cert_messages
+            .iter()
+            .any(|m| m.contains("Property bogusField is not allowed")),
+        "{cert_diags}"
+    );
+    let expected_cert_uri = format!(
+        "{}?crd=cert-manager.io/v1/Certificate",
+        normalize_file_uri(
+            Url::from_file_path(project.0.join("crds/certificate.yaml"))
+                .unwrap()
+                .as_str()
+        )
+    );
+    let actual_cert_uri = cert_diags[0]["data"]["schemaUri"][0].as_str().unwrap();
+    let actual_cert_uri = if cfg!(windows) {
+        actual_cert_uri.to_ascii_lowercase()
+    } else {
+        actual_cert_uri.to_owned()
+    };
+    assert_eq!(
+        actual_cert_uri,
+        if cfg!(windows) {
+            expected_cert_uri.to_ascii_lowercase()
+        } else {
+            expected_cert_uri
+        }
+    );
+
+    let widget_diags = &files[1]["diagnostics"];
+    assert_eq!(
+        widget_diags[0]["message"],
+        "Incorrect type. Expected \"integer\"."
+    );
+    let expected_list_uri = format!(
+        "{}?crd=example.io/v1/Widget",
+        normalize_file_uri(
+            Url::from_file_path(project.0.join("crds/list.yaml"))
+                .unwrap()
+                .as_str()
+        )
+    );
+    let actual_list_uri = widget_diags[0]["data"]["schemaUri"][0].as_str().unwrap();
+    let actual_list_uri = if cfg!(windows) {
+        actual_list_uri.to_ascii_lowercase()
+    } else {
+        actual_list_uri.to_owned()
+    };
+    assert_eq!(
+        actual_list_uri,
+        if cfg!(windows) {
+            expected_list_uri.to_ascii_lowercase()
+        } else {
+            expected_list_uri
+        }
+    );
+}

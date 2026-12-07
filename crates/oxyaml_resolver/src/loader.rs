@@ -12,6 +12,7 @@ use serde_json::{Map, Value};
 use url::Url;
 
 use crate::http::{Http, MAX_BODY};
+use crate::kubernetes::LocalCrd;
 use crate::paths::{EMPTY_SCHEMA_URL, SchemaUri, open_regular_file};
 use crate::sources::{CatalogEntry, ClientAssociation};
 
@@ -127,6 +128,15 @@ impl Loader {
             .write()
             .unwrap_or_else(PoisonError::into_inner)
             .remove(id);
+    }
+
+    /// Registers converted local CRD schemas in memory under their `file://...#group/version/kind` URIs.
+    #[must_use]
+    pub fn with_local_crds(mut self, crds: Vec<LocalCrd>) -> Self {
+        for crd in crds {
+            self.inline.insert(crd.uri.id().clone(), crd.schema);
+        }
+        self
     }
 
     /// `registerExternalSchema`: the last inline schema and catalog metadata for each URI win.

@@ -54,6 +54,7 @@ The tables below summarize the measurements recorded in [`docs/benchmarks.md`](h
 | `yaml.disableSchemaDetection` | `[]` | Disable schema detection for YAML files matching the configured glob pattern or list of glob patterns. Modelines still apply. |
 | `yaml.kubernetesCRDStore.enable` | `true` | Enable/disable validation of Kubernetes custom resources using schemas from well-known Custom Resource Definitions (CRDs) |
 | `yaml.kubernetesCRDStore.url` | `"https://raw.githubusercontent.com/datreeio/CRDs-catalog/main"` | The base URL for fetching well-known Custom Resource Definition (CRD) schemas |
+| `yaml.kubernetesCRDs` | `[]` | Paths or glob patterns of local Kubernetes CustomResourceDefinition (CRD) YAML manifests to validate custom resources against instead of fetching from the CRD catalog. Supports multi-document files and `kind: List`. |
 | `yaml.kubernetesVersion` | — | Kubernetes version used to build the schema URL when yaml.schemas maps files to the Kubernetes keyword |
 | `yaml.format.enable` | `true` | Enable/disable default YAML formatter |
 | `yaml.format.singleQuote` | `false` | Use single quotes instead of double quotes |

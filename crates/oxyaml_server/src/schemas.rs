@@ -6,8 +6,8 @@ use std::sync::{Arc, PoisonError, RwLock};
 use gen_lsp_types::{DidChangeWatchedFilesParams, LspNotificationMethod, Uri};
 use oxyaml_resolver::{
     AssociateAttempt, Associations, CatalogEntry, ClientAssociation, ContentClient, CrdCatalog,
-    FetchTask, Http, Loader, Registration, ResolveAttempt, Resolved, SchemaDescription, SchemaId,
-    SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes, schema_from_modeline,
+    FetchTask, Http, Loader, LocalCrds, Registration, ResolveAttempt, Resolved, SchemaDescription,
+    SchemaId, SchemaService, SchemaUri, Waiter, Workspace, is_kubernetes, schema_from_modeline,
 };
 use oxyaml_settings::Settings;
 use oxyaml_syntax::ParsedFile;
@@ -48,6 +48,7 @@ pub(crate) struct SchemaConfiguration {
     associations: Associations,
     pub(crate) service: SchemaService,
     catalog: Arc<[CatalogEntry]>,
+    crd_catalog: Option<CrdCatalog>,
 }
 
 impl SchemaConfiguration {
@@ -59,33 +60,45 @@ impl SchemaConfiguration {
         http: Arc<Http>,
         catalog: Arc<[CatalogEntry]>,
         previous: Option<&Self>,
-    ) -> Arc<Self> {
+    ) -> (Arc<Self>, Vec<String>) {
         let client = ClientAssociation::registrations(client_associations, settings, workspace);
         let associations = Associations::from_configuration(settings, workspace, &client, &catalog);
+        let local_crds = LocalCrds::load(&settings.kubernetes_crds, workspace);
+        let remote_url = settings
+            .kubernetes_crd_store
+            .enable
+            .then(|| settings.kubernetes_crd_store.url.clone());
+        let crd_catalog = (remote_url.is_some() || !local_crds.schemas.is_empty())
+            .then(|| CrdCatalog::with_local(remote_url, &local_crds.schemas));
         let content_client: Option<Arc<dyn ContentClient>> =
             content.cloned().map(|client| client as _);
-        let loader = Loader::new(content_client, http).with_registrations(
-            client,
-            &catalog,
-            previous.map(|previous| previous.service.loader()),
-        );
+        let loader = Loader::new(content_client, http)
+            .with_registrations(
+                client,
+                &catalog,
+                previous.map(|previous| previous.service.loader()),
+            )
+            .with_local_crds(local_crds.schemas);
         let service = SchemaService::new(loader);
         let service = match content {
             Some(client) => service.with_custom_schema_provider(client.clone()),
             None => service,
         };
-        Arc::new(Self {
-            associations,
-            service,
-            catalog,
-        })
+        (
+            Arc::new(Self {
+                associations,
+                service,
+                catalog,
+                crd_catalog,
+            }),
+            local_crds.warnings,
+        )
     }
 }
 
 /// A single settings application. A catalog worker can publish only to the application that started it.
 pub(crate) struct SchemaState {
     configuration: RwLock<Arc<SchemaConfiguration>>,
-    crd_catalog: Option<CrdCatalog>,
 }
 
 fn http(settings: &Settings) -> Arc<Http> {
@@ -104,21 +117,19 @@ impl SchemaState {
         workspace: &Workspace,
         content: &Arc<ClientContent>,
     ) -> Self {
-        Self::with_configuration(
+        let (configuration, _warnings) = SchemaConfiguration::new(
             settings,
-            SchemaConfiguration::new(
-                settings,
-                workspace,
-                Some(content),
-                &Value::Null,
-                http(settings),
-                Arc::default(),
-                None,
-            ),
-        )
+            workspace,
+            Some(content),
+            &Value::Null,
+            http(settings),
+            Arc::default(),
+            None,
+        );
+        Self::with_configuration(configuration)
     }
 
-    pub(crate) fn for_batch(settings: &Settings, workspace: &Workspace) -> Self {
+    pub(crate) fn for_batch(settings: &Settings, workspace: &Workspace) -> (Self, Vec<String>) {
         let http = Arc::new(Http::for_batch(&settings.http, Http::cache_dir()));
         let catalog = if settings.validation_enabled() && settings.schema_store.enable {
             CatalogEntry::fetch(&http, &settings.schema_store.url)
@@ -127,19 +138,14 @@ impl SchemaState {
         } else {
             Arc::default()
         };
-        Self::with_configuration(
-            settings,
-            SchemaConfiguration::new(settings, workspace, None, &Value::Null, http, catalog, None),
-        )
+        let (configuration, warnings) =
+            SchemaConfiguration::new(settings, workspace, None, &Value::Null, http, catalog, None);
+        (Self::with_configuration(configuration), warnings)
     }
 
-    fn with_configuration(settings: &Settings, configuration: Arc<SchemaConfiguration>) -> Self {
+    fn with_configuration(configuration: Arc<SchemaConfiguration>) -> Self {
         Self {
             configuration: RwLock::new(configuration),
-            crd_catalog: settings
-                .kubernetes_crd_store
-                .enable
-                .then(|| CrdCatalog::new(settings.kubernetes_crd_store.url.clone())),
         }
     }
 
@@ -200,7 +206,7 @@ impl SchemaState {
             &configuration.associations,
             resource,
             document,
-            self.crd_catalog.as_ref(),
+            configuration.crd_catalog.as_ref(),
         )?;
         Some(configuration.service.resolve(&association, resource))
     }
@@ -224,7 +230,7 @@ impl SchemaState {
                 let association = configuration.service.associate_matched(
                     &associations,
                     document,
-                    self.crd_catalog.as_ref(),
+                    configuration.crd_catalog.as_ref(),
                 )?;
                 Some((
                     configuration.service.resolve(&association, resource),
@@ -260,7 +266,7 @@ impl SchemaState {
             match configuration.service.try_associate(
                 &associations,
                 document,
-                self.crd_catalog.as_ref(),
+                configuration.crd_catalog.as_ref(),
                 &waiter,
             ) {
                 AssociateAttempt::Pending(pending) => {
@@ -311,7 +317,7 @@ impl SchemaState {
     /// `getSchemas`: describe schemas that `getSchemaIdsForResource` selected for each YAML document.
     pub(crate) fn schemas_for_file(&self, uri: &Uri, file: &ParsedFile) -> Vec<Value> {
         let configuration = self.configuration();
-        schema_descriptions_for_file(&configuration, uri, file, self.crd_catalog.as_ref())
+        schema_descriptions_for_file(&configuration, uri, file)
             .into_iter()
             .map(|(uri, description)| schema_description(&uri, description, None))
             .collect()
@@ -320,8 +326,7 @@ impl SchemaState {
     /// `getAllSchemas`: the current file's schemas precede registered schemas.
     pub(crate) fn all_schemas_for_file(&self, uri: &Uri, file: &ParsedFile) -> Vec<Value> {
         let configuration = self.configuration();
-        let file_schemas =
-            schema_descriptions_for_file(&configuration, uri, file, self.crd_catalog.as_ref());
+        let file_schemas = schema_descriptions_for_file(&configuration, uri, file);
         let used: HashSet<_> = file_schemas.iter().map(|(uri, _)| uri.as_str()).collect();
         let registered: Vec<_> = configuration
             .associations
@@ -427,7 +432,6 @@ fn schema_descriptions_for_file(
     configuration: &SchemaConfiguration,
     uri: &Uri,
     file: &ParsedFile,
-    crd_catalog: Option<&CrdCatalog>,
 ) -> Vec<(SchemaUri, SchemaDescription)> {
     let resource = uri.as_str();
     let mut positions = HashMap::new();
@@ -437,7 +441,7 @@ fn schema_descriptions_for_file(
             &configuration.associations,
             resource,
             document,
-            crd_catalog,
+            configuration.crd_catalog.as_ref(),
         ) else {
             continue;
         };
@@ -521,8 +525,8 @@ impl Session {
         } else {
             Arc::default()
         };
-        let configuration = if fetch_catalog && catalog.is_empty() {
-            prior
+        let (configuration, warnings) = if fetch_catalog && catalog.is_empty() {
+            (prior, Vec::new())
         } else {
             SchemaConfiguration::new(
                 &settings,
@@ -534,7 +538,12 @@ impl Session {
                 Some(&prior),
             )
         };
-        self.schemas = Arc::new(SchemaState::with_configuration(&settings, configuration));
+        if self.internal_sender().is_some() {
+            for warning in warnings {
+                tracing::warn!("{warning}");
+            }
+        }
+        self.schemas = Arc::new(SchemaState::with_configuration(configuration));
 
         // yls fetches the catalog only while none is set; disabling the store clears it
         if fetch_catalog && catalog.is_empty() {
@@ -555,7 +564,7 @@ impl Session {
                     Some(entries) => Arc::from(entries),
                     None => catalog,
                 };
-                let configuration = SchemaConfiguration::new(
+                let (configuration, warnings) = SchemaConfiguration::new(
                     &settings,
                     &workspace,
                     Some(&content),
@@ -564,6 +573,9 @@ impl Session {
                     catalog,
                     Some(&state.configuration()),
                 );
+                for warning in warnings {
+                    tracing::warn!("{warning}");
+                }
                 let previous = std::mem::replace(
                     &mut *state
                         .configuration

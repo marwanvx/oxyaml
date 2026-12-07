@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `yaml.kubernetesCRDs`: load Kubernetes CRD schemas from local `CustomResourceDefinition` YAML files and globs (including multi-document files and `kubectl` `kind: List`).
+
 ### Fixed
 
 - Kubernetes manifests associated with the `kubernetes` schema were not validated: resolving the

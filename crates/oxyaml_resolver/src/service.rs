@@ -178,6 +178,9 @@ impl<L: SchemaLoader> SchemaService<L> {
                 if !is_kubernetes(uri) {
                     return None;
                 }
+                if let Some(local) = catalog.detect_local(document) {
+                    return Some(local);
+                }
                 let outcome = self.resolve_cached(SchemaUri::new(uri), None);
                 let resolved = outcome.outcome.as_ref().as_ref().ok()?;
                 catalog.detect(document, &resolved.schema, id)
@@ -205,6 +208,9 @@ impl<L: SchemaLoader> SchemaService<L> {
                 let uri = id.as_str();
                 if !is_kubernetes(uri) {
                     return None;
+                }
+                if let Some(local) = catalog.detect_local(document) {
+                    return Some(local);
                 }
                 match self.try_resolve_cached(SchemaUri::new(uri), None, waiter) {
                     ResolveAttempt::Ready(outcome) => {

@@ -105,6 +105,41 @@ fn any_match(patterns: &[Regex], file_name: &str) -> bool {
         .any(|regex| regex.is_match(file_name).unwrap_or(false))
 }
 
+/// Compiles an anchored glob pattern (relative to a base directory) against `/`-separated paths.
+pub(crate) fn compile_anchored(pattern: &str) -> Option<Regex> {
+    let mut segments: Vec<&str> = pattern.split('/').filter(|s| !s.is_empty()).collect();
+    while segments.first() == Some(&"**") && segments.get(1) == Some(&"**") {
+        segments.remove(0);
+    }
+    if segments.is_empty() {
+        return None;
+    }
+    let mut out = String::new();
+    let mut slash_written = true;
+    let last = segments.len() - 1;
+    for (i, segment) in segments.iter().enumerate() {
+        if *segment == "**" {
+            if i == 0 && last == 0 {
+                out.push_str(r"(?!\.)(?:(?:(?!(?:^|/)\.).)*?)");
+            } else if i == 0 {
+                out.push_str(PREFIX);
+            } else if i == last {
+                out.push_str(GLOBSTAR_LAST);
+            } else {
+                out.push_str(GLOBSTAR_MIDDLE);
+            }
+            slash_written = true;
+            continue;
+        }
+        if !slash_written {
+            out.push('/');
+        }
+        segment_regex(segment, &mut out)?;
+        slash_written = false;
+    }
+    Regex::new(&format!("^(?:{out})$")).ok()
+}
+
 /// A picomatch glob (starting with `**/`) as an anchored regular expression.
 fn translate(glob: &str) -> Option<Regex> {
     let mut segments: Vec<&str> = glob.split('/').skip(1).collect();
@@ -285,5 +320,23 @@ mod tests {
         let depth = MAX_BRACE_DEPTH + 1;
         let pattern = format!("{}a{}", "{".repeat(depth), ",b}".repeat(depth));
         assert!(segment_regex(&pattern, &mut String::new()).is_none());
+    }
+
+    #[test]
+    fn anchored_globs_match_relative_paths() {
+        let shallow = compile_anchored("*.yaml").unwrap();
+        assert!(shallow.is_match("cert.yaml").unwrap());
+        assert!(!shallow.is_match("sub/cert.yaml").unwrap());
+        assert!(!shallow.is_match(".hidden.yaml").unwrap());
+
+        let deep = compile_anchored("crds/**/*.yaml").unwrap();
+        assert!(deep.is_match("crds/cert.yaml").unwrap());
+        assert!(deep.is_match("crds/sub/cert.yaml").unwrap());
+        assert!(!deep.is_match("other/crds/cert.yaml").unwrap());
+
+        let brace = compile_anchored("**/*.{yaml,yml}").unwrap();
+        assert!(brace.is_match("a.yaml").unwrap());
+        assert!(brace.is_match("crds/b.yml").unwrap());
+        assert!(!brace.is_match(".git/b.yml").unwrap());
     }
 }

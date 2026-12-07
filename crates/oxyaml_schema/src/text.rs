@@ -126,6 +126,33 @@ pub fn parse_schema_json(content: &str) -> Option<serde_json::Value> {
     }
 }
 
+/// Parses a YAML stream into one JSON value per document (`Value::Null` for empty documents).
+///
+/// # Errors
+/// Returns the first YAML syntax/compose error, or an error if a document contains cyclic aliases
+/// or exceeds the maximum conversion depth.
+pub fn parse_yaml_documents_json(content: &str) -> Result<Vec<serde_json::Value>, String> {
+    let parsed = oxyaml_syntax::parse(content, &ParseOptions::default());
+    let mut values = Vec::with_capacity(parsed.documents.len());
+    for document in &parsed.documents {
+        if let Some(error) = document.errors.first() {
+            return Err(error.message.clone());
+        }
+        let Some(root) = document.contents.as_ref() else {
+            values.push(serde_json::Value::Null);
+            continue;
+        };
+        let mut arena = Arena::default();
+        let value = yaml_to_val(&mut arena, root, &mut HashMap::new());
+        let json = value_json(&arena, &value, &mut HashSet::new(), &mut HashSet::new(), 0)
+            .ok_or_else(|| {
+                "document contains cyclic aliases or exceeds maximum depth".to_owned()
+            })?;
+        values.push(json);
+    }
+    Ok(values)
+}
+
 /// Parses a schema as JSONC or, for `.yaml` and `.yml` URLs, as one YAML document.
 #[must_use]
 pub fn parse_schema_value(uri: &str, content: &str) -> Option<serde_json::Value> {
